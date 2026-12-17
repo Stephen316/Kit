@@ -357,6 +357,7 @@ public sealed partial class SolidWorksCapture
     }
     IModelDoc2 Open(string path, out object status, bool readOnly = false)
     {
+        int documentType=DocumentType(path);
         string pin=Hash(path);
         int initialDocuments=app.GetDocumentCount();
         var elapsed=System.Diagnostics.Stopwatch.StartNew();
@@ -368,7 +369,7 @@ public sealed partial class SolidWorksCapture
             var clock=System.Diagnostics.Stopwatch.StartNew();
             Exception operationFailure=null;
             try {
-                doc=app.OpenDoc6(path,1,readOnly ? 3 : 1,"",ref errors,ref warnings);
+                doc=app.OpenDoc6(path,documentType,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
                     "Open "+path+": errors "+errors+", warnings "+warnings);
                 Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
@@ -610,7 +611,22 @@ public sealed partial class SolidWorksCapture
         }
         finally { Close(doc); }
     }
-    static string Filename(string id, string suffix) { return id + "-solidworks-" + suffix + ".SLDPRT"; }
+    static int DocumentType(string path)
+    {
+        string extension=Path.GetExtension(path);
+        if(String.Equals(extension,".SLDPRT",StringComparison.OrdinalIgnoreCase)) return 1;
+        if(String.Equals(extension,".SLDASM",StringComparison.OrdinalIgnoreCase)) return 2;
+        if(String.Equals(extension,".SLDDRW",StringComparison.OrdinalIgnoreCase)) return 3;
+        throw new ArgumentException("recipe input refused: unsupported native document extension " + extension);
+    }
+    string Filename(string id, string suffix)
+    {
+        object value;
+        string kind=configuredCase!=null && configuredCase.TryGetValue("document_kind",out value) ? value as string : "part";
+        string extension=kind=="part"?".SLDPRT":kind=="assembly"?".SLDASM":kind=="drawing"?".SLDDRW":null;
+        Check(extension!=null,"recipe input refused: unsupported document kind");
+        return id + "-solidworks-" + suffix + extension;
+    }
     string Basis(string id) { return configuredCase == null ? (id=="P05"?"XZ":"XY") : (string)configuredOptions["basis"]; }
     void First(Dictionary<string,object> recipe)
     {

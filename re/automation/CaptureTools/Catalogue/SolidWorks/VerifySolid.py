@@ -13,13 +13,36 @@ from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.CheckSolidReads import CheckSolidReads
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+from CaptureTools.Catalogue.SolidWorks.PrepareBatch import KExtensions
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+
+
+def VerifyPrerequisites(CaseValue, BatchPath):
+    for Entry in CaseValue.get("prerequisites", []):
+        if not isinstance(Entry, dict):
+            raise ValueError("recipe input refused: invalid pinned prerequisite")
+        FileName = Entry.get("file")
+        Kind = Entry.get("kind")
+        if not isinstance(FileName, str) or Kind not in ("part", "assembly"):
+            raise ValueError("recipe input refused: invalid pinned prerequisite")
+        Relative = Path(FileName)
+        if Relative.is_absolute() or ".." in Relative.parts or "\\" in FileName or Relative.suffix != KExtensions[Kind]:
+            raise ValueError("recipe input refused: prerequisite path or extension is invalid")
+        PathValue = BatchPath / Relative
+        try:
+            Resolved = PathValue.resolve(strict=True)
+            if (not Resolved.is_relative_to(BatchPath) or PathValue.is_symlink()
+                or not Resolved.is_file() or sha256(Resolved.read_bytes()).hexdigest() != Entry.get("sha256")):
+                raise ValueError("recipe input refused: prerequisite file or sha256 mismatch")
+        except OSError as Error:
+            raise ValueError(f"recipe input refused: prerequisite file is unavailable: {FileName}") from Error
 
 
 # native measurements need immutable archive and independent process witnesses before admission
 def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
     CaseValue = ValidateSolid(CaseValue)
     OutputPath = Path(OutputDirectory).resolve(strict=True)
+    VerifyPrerequisites(CaseValue, OutputPath.parent)
     RecipeKey = CaseValue["recipe"]
     RecipePath = OutputPath / RecipeKey
     CasePin = sha256((OutputPath / "ConfiguredCase.json").read_bytes()).hexdigest()
@@ -120,7 +143,7 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
         FileName = NativeFile["file"]
         if Path(FileName).name != FileName or not FileName.startswith(
             RecipeKey + "-solidworks-"
-        ):
+        ) or Path(FileName).suffix != KExtensions.get(CaseValue.get("document_kind", "part")):
             raise ValueError("SOLIDWORKS receipt archive name is outside the recipe")
         NativePath = RecipePath / FileName
         if (
