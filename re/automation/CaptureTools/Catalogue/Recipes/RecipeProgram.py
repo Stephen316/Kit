@@ -11,6 +11,9 @@
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "body_operation":
+        from CaptureTools.Catalogue.Recipes.BodyOpsProgram import BodyOpsProgram
+        return BodyOpsProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "combine":
         from CaptureTools.Catalogue.Recipes.CombineProgram import CombineProgram
         return CombineProgram(CaseValue, Descriptor)

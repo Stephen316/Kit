@@ -30,7 +30,7 @@ public sealed partial class SolidWorksCapture
         Rebuild(Document);
     }
 
-    void CombineBuild(IModelDoc2 Document,Dictionary<string,object> Program)
+    IBody2[] TwoBlockSeed(IModelDoc2 Document)
     {
         CombineSeed(Document,0,"A"); CombineSeed(Document,.020,"B");
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
@@ -45,6 +45,12 @@ public sealed partial class SolidWorksCapture
             else Check(false,"Unexpected combine seed bounds");
         }
         Check(A!=null && B!=null,"Combine seed bodies are incomplete"); A.Name="BodyA"; B.Name="BodyB";
+        return new[]{A,B};
+    }
+
+    void CombineBuild(IModelDoc2 Document,Dictionary<string,object> Program)
+    {
+        var Sources=TwoBlockSeed(Document); var A=Sources[0]; var B=Sources[1];
         string Method=TextValue(MapValue(Program["operation"]),"method");
         int Code=Method=="add"?15903:Method=="subtract"?15902:15901;
         var Feature=Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(A):null,

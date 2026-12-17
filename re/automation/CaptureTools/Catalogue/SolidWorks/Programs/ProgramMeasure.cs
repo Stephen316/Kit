@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(IsBodyOpsProgram(Program)) return BodyOpsMeasure(Document,Label,Program);
         if(IsCombineProgram(Program)) return CombineMeasure(Document,Label,Program);
         if(IsReferenceProgram(Program)) return ReferenceProgramRead(Document,Label,Program);
         if(IsRelationProgram(Program)) return RelationMeasure(Document,Label);

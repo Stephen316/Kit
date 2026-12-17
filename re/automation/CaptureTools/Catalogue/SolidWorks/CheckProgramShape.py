@@ -16,6 +16,9 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 # written recipes require measured native semantics beyond coincident solid geometry
 def CheckProgramShape(CaseValue, Observed):
+    if CaseValue["options"]["program"]["operation"]["kind"] == "body_operation":
+        from CaptureTools.Catalogue.SolidWorks.CheckBodyOps import CheckBodyOps
+        return CheckBodyOps(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "combine":
         from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckCombine
         return CheckCombine(CaseValue, Observed)

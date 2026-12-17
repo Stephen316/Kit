@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "body_operation":
+        from CaptureTools.Catalogue.Recipes.ExpectedBodyOps import ExpectedBodyOps
+        return ExpectedBodyOps(Normal)
     if Operation["kind"] == "combine":
         from CaptureTools.Catalogue.Recipes.ExpectedCombine import ExpectedCombine
         return ExpectedCombine(Normal)
