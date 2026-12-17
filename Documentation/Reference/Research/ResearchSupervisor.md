@@ -413,3 +413,7 @@ and ledger when investigating a refusal.
 Inspect [assembly dependency coverage](../../Changes/Research/Supervisor/Catalogue/Integration/AssemblyCoverage.md)
 alongside component checks. The latter compare published part links only.
 Dependencies.json includes missing references and held assemblies.
+
+[Held assembly component recovery](../../Changes/Research/Supervisor/Catalogue/Integration/HeldComponents.md)
+records paired standalone documents and owner-local placements separately
+from fully linked assembly outputs.

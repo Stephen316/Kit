@@ -1,0 +1,29 @@
+{
+  "reader": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "supervisor": "d44bffff3a233d6e6ea083ec31ba6d2812cccf06",
+  "config": "4549cf7baa9a3ae2fc1dc85e4302f7f292916c445cd8fa14dedb13d02db3ab5b",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "counts": {
+    "available_unpublished": 49,
+    "definitions": 154,
+    "held": 1,
+    "matched": 97,
+    "missing": 8,
+    "paired_local_occurrences": 339,
+    "paired_standalone_definitions": 49
+  },
+  "report_sha256": "06d768d8552f413ceaaa0bd96f12f9cfb08e10e408ae3ab29282ca4a8dd583ee",
+  "local_occurrences": 367,
+  "owners": {
+    "2": {
+      "paired": 326,
+      "unpaired": 7
+    },
+    "334": {
+      "paired": 13,
+      "unpaired": 21
+    }
+  },
+  "published": false,
+  "native_acceptance": "not_established"
+}
