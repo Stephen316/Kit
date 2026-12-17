@@ -1,0 +1,3653 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+  "source_hashes": {
+    "/family:viewderived:projected-view/saved_observations/1": "6b99d5b81f64eb355984ef8e7fe6b657d7e07210b2f79c31fde7deb3eb70e0c8",
+    "/family:viewderived:projected-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:projected-view/driving_edit/2": "36b5463c80390b36d9604b6b6b064386ec310004e572c61166e36d21396b2319",
+    "/family:viewderived:projected-view/recompute/1": "58ae901bc27825b566816ed04c1706fbb986addf81dffd5315f16f2188240bf3",
+    "/family:viewderived:projected-view/restore/0": "963873738fadfddf14d509bc7f4bb7f5dd4f332bb489c721684c6b0683b435d4",
+    "/family:viewderived:projected-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:projected-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:projected-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:projected-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:projected-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:projected-view/saved_observations/2": "128b9117a9a56594e466d56cabecce02e76996c833ed8bdc5d01f4fbef2c8c58",
+    "/family:viewderived:projected-view/reopened_observations/1": "6b99d5b81f64eb355984ef8e7fe6b657d7e07210b2f79c31fde7deb3eb70e0c8",
+    "/family:viewderived:projected-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:projected-view/driving_edit/1": "128b9117a9a56594e466d56cabecce02e76996c833ed8bdc5d01f4fbef2c8c58",
+    "/family:viewderived:projected-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:projected-view/recompute/2": "7f311e77a0acefe6a46c8dfd1152c3341320efe6234e12c8c958757f2f301af9",
+    "/family:viewderived:projected-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:auxiliary-view/saved_observations/1": "3751b89247a3b8ddfb78ba4ea0fa458de243bb56ea79bbff330558d930a3ca04",
+    "/family:viewderived:auxiliary-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:auxiliary-view/driving_edit/2": "de7a8829ca610378fe1ba652c79e6938382f67aff5f2fd9abab7a782c2df607f",
+    "/family:viewderived:auxiliary-view/recompute/1": "a57ada927e0899f0580c56ff3d0da32e6d45ec9519f862f923cc1efc23ee7b0e",
+    "/family:viewderived:auxiliary-view/restore/0": "5cafbf9f1d8464f27dbafaa089cb58be86bba1243846691dc2b0956088c318a9",
+    "/family:viewderived:auxiliary-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:auxiliary-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:auxiliary-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:auxiliary-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:auxiliary-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:auxiliary-view/reopened_observations/1": "3751b89247a3b8ddfb78ba4ea0fa458de243bb56ea79bbff330558d930a3ca04",
+    "/family:viewderived:auxiliary-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:auxiliary-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:auxiliary-view/recompute/2": "79c9efd5d2540b0530f5db117e32465b720a7d1769accf746c470b019a840a50",
+    "/family:viewderived:auxiliary-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:detail-view/saved_observations/1": "b4b9affc7225a702bdda3bff1279494572c1ba29a9d48afebfb61380d6695b7a",
+    "/family:viewderived:detail-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:detail-view/driving_edit/2": "8f93a304c6fd43d4388579e1a514f9bde73c4ad026ffd4fa94809879549917a8",
+    "/family:viewderived:detail-view/recompute/1": "c9b7751814e5fa22c208c90741325668d68729b1d005054e397c10793324c5d3",
+    "/family:viewderived:detail-view/restore/0": "f92b7ed496bb5d8418ed3cf9f80f051dacaa204b769b97bd16654c5f158905b3",
+    "/family:viewderived:detail-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:detail-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:detail-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:detail-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:detail-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:detail-view/reopened_observations/1": "b4b9affc7225a702bdda3bff1279494572c1ba29a9d48afebfb61380d6695b7a",
+    "/family:viewderived:detail-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:detail-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:detail-view/recompute/2": "067b1c177544c6d5ac99316c6adb53a9a8124410e664d99e407536f964c6a04c",
+    "/family:viewderived:detail-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:crop-view/saved_observations/1": "13e86dfdca7cd2f5bcdfeb24e4ddac7dbf1c681362580202f9653ea9b6475f0a",
+    "/family:viewderived:crop-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:crop-view/driving_edit/2": "b81850e29f177d6dcfea31e2227b93898185921168f5ffda93b15cb7eb26f01e",
+    "/family:viewderived:crop-view/recompute/1": "21b01b11f074570aadbf4ec30c6d9b089c70b63bdacc66588c69820357d442d5",
+    "/family:viewderived:crop-view/restore/0": "9b8044b6801fd6c4daec9db446fcd71c85973a08422f5426f5e987992a9c7e3a",
+    "/family:viewderived:crop-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:crop-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:crop-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:crop-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:crop-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:crop-view/reopened_observations/1": "13e86dfdca7cd2f5bcdfeb24e4ddac7dbf1c681362580202f9653ea9b6475f0a",
+    "/family:viewderived:crop-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:crop-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:crop-view/recompute/2": "e34adc6f330da3c071634130fb588c93d754b9baca27684a9f4ce174bdcd9874",
+    "/family:viewderived:crop-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:section-view/saved_observations/1": "aa53388f5e50def989b60ca21d57e6a157bc7ca09581cf2229812d264029a0c0",
+    "/family:viewderived:section-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:section-view/driving_edit/2": "1bf4861c5c9f5d405170d611920647800ce8cb203b590e9871ffafeca1d4f0bd",
+    "/family:viewderived:section-view/recompute/1": "f96741b4322e29e21920be22681e387056575b4e8d4e09fa488729401282bdfd",
+    "/family:viewderived:section-view/restore/0": "6db815cb4f36388f0385cc744ea9c90896781f6b06c961febb7e978088f3b930",
+    "/family:viewderived:section-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:section-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:section-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:section-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:section-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:section-view/reopened_observations/1": "aa53388f5e50def989b60ca21d57e6a157bc7ca09581cf2229812d264029a0c0",
+    "/family:viewderived:section-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:section-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:section-view/recompute/2": "444337a83b8fa112a0846b45fc0f9a22e6c4fa14c8db5e921c3975424027c49d",
+    "/family:viewderived:section-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:aligned-section-view/saved_observations/1": "dd2607cf141dc29c36a7ab41ea3c0201970dd4be564f162b90ed1c50deac569f",
+    "/family:viewderived:aligned-section-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:aligned-section-view/driving_edit/2": "e1b1ccfc1d6a8d81af0f387e04f2e1b482a032e269c331f8edaafe72e775274a",
+    "/family:viewderived:aligned-section-view/recompute/1": "e73b5d6d8bfdbd7cae63abd6a2b88bf0e202a7838fc81419a5eda7d822118bfe",
+    "/family:viewderived:aligned-section-view/restore/0": "33ee10b07d93daad6d18253d3a00ed7a6553fcfdb4b9a30898079453bc9dd17e",
+    "/family:viewderived:aligned-section-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:aligned-section-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:aligned-section-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:aligned-section-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:aligned-section-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:aligned-section-view/reopened_observations/1": "dd2607cf141dc29c36a7ab41ea3c0201970dd4be564f162b90ed1c50deac569f",
+    "/family:viewderived:aligned-section-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:aligned-section-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:aligned-section-view/recompute/2": "67f7e996cedb100c6a4b3e6cb32c1309649b2cec7b11410746cb9308d26c11bd",
+    "/family:viewderived:aligned-section-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:broken-out-section/saved_observations/1": "45b297b1550031b4ff5edb23bb91d46934769bb483e8ac9d16e70b402bf3a83a",
+    "/family:viewderived:broken-out-section/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:broken-out-section/driving_edit/2": "21022231049e35cab8a09a53e32c1a6b0ceab6eac27266dd9ffc7b4a16fc68c3",
+    "/family:viewderived:broken-out-section/recompute/1": "fea9c55866d18e5e84951b73264c1eaf3dc0af14fc62ea0b647d49d2217f0a22",
+    "/family:viewderived:broken-out-section/restore/0": "12be621e3e28cb787061be10db0d6b9f2093d496756dfad912c7133d53c950c9",
+    "/family:viewderived:broken-out-section/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:broken-out-section/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:broken-out-section/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:broken-out-section/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:broken-out-section/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:broken-out-section/reopened_observations/1": "45b297b1550031b4ff5edb23bb91d46934769bb483e8ac9d16e70b402bf3a83a",
+    "/family:viewderived:broken-out-section/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:broken-out-section/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:broken-out-section/recompute/2": "cb53aaaac4c3e8dbefba6a9fe0bde8bc31d67e6bb71ba3d55d447f4e7780613a",
+    "/family:viewderived:broken-out-section/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:break-view/saved_observations/1": "210d69e137f461197b3e992b145cab5841a6c30139597d3ad3c5b2151f1046c2",
+    "/family:viewderived:break-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:break-view/driving_edit/2": "d878dcc2a5f4fb6ecdc737e2b290033c19159f437dd4e6b08d8ffe447f65b951",
+    "/family:viewderived:break-view/recompute/1": "4c724820f845c3991b466bec4e404d840f88007eb8a956a44957497ce11c1c6c",
+    "/family:viewderived:break-view/restore/0": "c878c07855cb05331513351080ef29751fc63feacbeb09f6c684b45a98f7bd44",
+    "/family:viewderived:break-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:break-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:break-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:break-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:break-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:break-view/reopened_observations/1": "210d69e137f461197b3e992b145cab5841a6c30139597d3ad3c5b2151f1046c2",
+    "/family:viewderived:break-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:break-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:break-view/recompute/2": "15aebf57e9d894c7157fff65c2acf9f65666e64dd46a8c5a1305a09f4bfa5827",
+    "/family:viewderived:break-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede",
+    "/family:viewderived:alternate-position-view/saved_observations/1": "23e14217aec303efff2226d7d6cdc9ce6fe36ab359f205bf1cacdd1f2c876747",
+    "/family:viewderived:alternate-position-view/reopened_observations/0": "5f646bd32cebca07e97752976d698653fcc3e1def281ad8adf44b6008204b381",
+    "/family:viewderived:alternate-position-view/driving_edit/2": "f658acd35e826b3cb0b9fb9ee9479af2ae0847256e11e46769322d52fe7c4e86",
+    "/family:viewderived:alternate-position-view/recompute/1": "c67e4e3bb684c9791c870b679047ceabf47e0f1daecf81a5a6992437f9a554ef",
+    "/family:viewderived:alternate-position-view/restore/0": "16617c518899382ad18c5e39d8c529ab95d96200f3616b1093c5c1379e167be7",
+    "/family:viewderived:alternate-position-view/saved_observations/3": "e9a37b95a1a6ac11356a9f031eca5afa1e5345fb43f6f36b022f3695b4dea007",
+    "/family:viewderived:alternate-position-view/recompute/3": "8c8efea5926269ab40cebdb32b2e77122a1aa8aff5ecce15e07c3a2a1cfe2280",
+    "/family:viewderived:alternate-position-view/restore/2": "3125430c84697e13d527283e7c8c85d4c251457802e1f78ab7df8cbc379496e1",
+    "/family:viewderived:alternate-position-view/driving_edit/0": "9014dadd93e1ff481825f11007c1ef7a35dd9107c90aa6bfd6bb0b558b19f826",
+    "/family:viewderived:alternate-position-view/saved_observations/0": "3e59f0b817599b511359d66e990e28108cafba5a0136a57db819b10b5e27a279",
+    "/family:viewderived:alternate-position-view/reopened_observations/1": "23e14217aec303efff2226d7d6cdc9ce6fe36ab359f205bf1cacdd1f2c876747",
+    "/family:viewderived:alternate-position-view/reopened_observations/2": "4bb12d1212e50069ac4f81c7f4e941a3e5cccee2175560349d7d0a3219f5787c",
+    "/family:viewderived:alternate-position-view/recompute/0": "d4a7a0dbf627fcd95dc15e16177449fd72bfd9752364c560ac07c6d49c49f766",
+    "/family:viewderived:alternate-position-view/recompute/2": "b15d855ca913b4f70c8dd4c087f7cc8c5d19abeed64edacaac5a90a26b72beb5",
+    "/family:viewderived:alternate-position-view/restore/1": "eac7102eaaf3159ceb6db122345335f71dba227221142db29bce1c1084d9aede"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 130
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 130
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 120
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-recomputed-example2_alignment_error",
+      "phase": "recomputed",
+      "quantity": "example2_alignment_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-restored-example2_alignment_error",
+      "phase": "restored",
+      "quantity": "example2_alignment_error",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-recomputed-example2_silhouette",
+      "phase": "recomputed",
+      "quantity": "example2_silhouette",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          24,
+          50
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-restored-example2_silhouette",
+      "phase": "restored",
+      "quantity": "example2_silhouette",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          20,
+          50
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-recomputed-example2_plate_thickness",
+      "phase": "recomputed",
+      "quantity": "example2_plate_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "observation_id": "normalised-restored-example2_plate_thickness",
+      "phase": "restored",
+      "quantity": "example2_plate_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "edge_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "edge_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 19
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-recomputed-example2_source_edge_length",
+      "phase": "recomputed",
+      "quantity": "example2_source_edge_length",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-restored-example2_source_edge_length",
+      "phase": "restored",
+      "quantity": "example2_source_edge_length",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-recomputed-example2_sheet_edge_length",
+      "phase": "recomputed",
+      "quantity": "example2_sheet_edge_length",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "observation_id": "normalised-restored-example2_sheet_edge_length",
+      "phase": "restored",
+      "quantity": "example2_sheet_edge_length",
+      "unit": "mm",
+      "expected": {
+        "value": 30
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-recomputed-example2_model_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-restored-example2_model_hole_diameter",
+      "phase": "restored",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-recomputed-example2_sheet_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_sheet_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "observation_id": "normalised-restored-example2_sheet_hole_diameter",
+      "phase": "restored",
+      "quantity": "example2_sheet_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "radius"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-recomputed-example2_model_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-restored-example2_model_hole_diameter",
+      "phase": "restored",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-recomputed-example2_sheet_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_sheet_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-restored-example2_sheet_hole_diameter",
+      "phase": "restored",
+      "quantity": "example2_sheet_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-recomputed-example2_outside_crop_count",
+      "phase": "recomputed",
+      "quantity": "example2_outside_crop_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "observation_id": "normalised-restored-example2_outside_crop_count",
+      "phase": "restored",
+      "quantity": "example2_outside_crop_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "cut_x"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "cut_x"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 21
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 21
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 23
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-recomputed-example2_section_envelope",
+      "phase": "recomputed",
+      "quantity": "example2_section_envelope",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          50,
+          20
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-restored-example2_section_envelope",
+      "phase": "restored",
+      "quantity": "example2_section_envelope",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          50,
+          20
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-recomputed-example2_model_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-restored-example2_model_hole_diameter",
+      "phase": "restored",
+      "quantity": "example2_model_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-recomputed-example2_section_chord",
+      "phase": "recomputed",
+      "quantity": "example2_section_chord",
+      "unit": "mm",
+      "expected": {
+        "value": 11.832159566199232
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "observation_id": "normalised-restored-example2_section_chord",
+      "phase": "restored",
+      "quantity": "example2_section_chord",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "bend_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "bend_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 19
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-recomputed-example2_section_envelope",
+      "phase": "recomputed",
+      "quantity": "example2_section_envelope",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          100,
+          20
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-restored-example2_section_envelope",
+      "phase": "restored",
+      "quantity": "example2_section_envelope",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          100,
+          20
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-recomputed-example2_section_chord",
+      "phase": "recomputed",
+      "quantity": "example2_section_chord",
+      "unit": "mm",
+      "expected": {
+        "value": 4.882118999672468
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "observation_id": "normalised-restored-example2_section_chord",
+      "phase": "restored",
+      "quantity": "example2_section_chord",
+      "unit": "mm",
+      "expected": {
+        "value": 5.936205334544086
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-recomputed-example2_boundary_radius",
+      "phase": "recomputed",
+      "quantity": "example2_boundary_radius",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-restored-example2_boundary_radius",
+      "phase": "restored",
+      "quantity": "example2_boundary_radius",
+      "unit": "mm",
+      "expected": {
+        "value": 12
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-recomputed-example2_cavity_count",
+      "phase": "recomputed",
+      "quantity": "example2_cavity_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-restored-example2_cavity_count",
+      "phase": "restored",
+      "quantity": "example2_cavity_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-recomputed-example2_cavity_diameter",
+      "phase": "recomputed",
+      "quantity": "example2_cavity_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 6
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "observation_id": "normalised-restored-example2_cavity_diameter",
+      "phase": "restored",
+      "quantity": "example2_cavity_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "removed_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "expression": "removed_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 19
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 19
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "mm",
+      "expected": {
+        "value": 13
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-example2_model_length",
+      "phase": "recomputed",
+      "quantity": "example2_model_length",
+      "unit": "mm",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-example2_model_length",
+      "phase": "restored",
+      "quantity": "example2_model_length",
+      "unit": "mm",
+      "expected": {
+        "value": 80
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-example2_break_gap",
+      "phase": "recomputed",
+      "quantity": "example2_break_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-example2_break_gap",
+      "phase": "restored",
+      "quantity": "example2_break_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-example2_sheet_width",
+      "phase": "recomputed",
+      "quantity": "example2_sheet_width",
+      "unit": "mm",
+      "expected": {
+        "value": 73
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-example2_sheet_width",
+      "phase": "restored",
+      "quantity": "example2_sheet_width",
+      "unit": "mm",
+      "expected": {
+        "value": 69
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-recomputed-example2_break_mark_count",
+      "phase": "recomputed",
+      "quantity": "example2_break_mark_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "observation_id": "normalised-restored-example2_break_mark_count",
+      "phase": "restored",
+      "quantity": "example2_break_mark_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-saved-scope_driver",
+      "phase": "saved",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-reopened-scope_driver",
+      "phase": "reopened",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-edited-scope_driver",
+      "phase": "edited",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-recomputed-scope_driver",
+      "phase": "recomputed",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 24
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-restored-scope_driver",
+      "phase": "restored",
+      "quantity": "scope_driver",
+      "unit": "degree",
+      "expected": {
+        "value": 19
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-saved-reference_mismatch_count",
+      "phase": "saved",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-reopened-reference_mismatch_count",
+      "phase": "reopened",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-recomputed-reference_mismatch_count",
+      "phase": "recomputed",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-restored-reference_mismatch_count",
+      "phase": "restored",
+      "quantity": "reference_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-recomputed-example2_primary_tip",
+      "phase": "recomputed",
+      "quantity": "example2_primary_tip",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          60,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-restored-example2_primary_tip",
+      "phase": "restored",
+      "quantity": "example2_primary_tip",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          60,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-recomputed-example2_alternate_tip",
+      "phase": "recomputed",
+      "quantity": "example2_alternate_tip",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          54.812727458556054,
+          24.404198584548013
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-restored-example2_alternate_tip",
+      "phase": "restored",
+      "quantity": "example2_alternate_tip",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          56.73111453595901,
+          19.5340892674294
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-recomputed-example2_configuration_reference_count",
+      "phase": "recomputed",
+      "quantity": "example2_configuration_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "observation_id": "normalised-restored-example2_configuration_reference_count",
+      "phase": "restored",
+      "quantity": "example2_configuration_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/driving_edit/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:projected-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:projected-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:auxiliary-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:auxiliary-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:detail-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:detail-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:crop-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:crop-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:section-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:aligned-section-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:aligned-section-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/driving_edit/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:broken-out-section",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:broken-out-section/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:break-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:break-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/driving_edit/0"
+      },
+      "reasons": [
+        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/saved_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/saved_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/saved_observations/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/reopened_observations/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/reopened_observations/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/reopened_observations/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/driving_edit/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/0"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/recompute/3"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/1"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    },
+    {
+      "scope_id": "family:viewderived:alternate-position-view",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
+        "pointer": "/family:viewderived:alternate-position-view/restore/2"
+      },
+      "reasons": [
+        "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
+      ]
+    }
+  ]
+}
