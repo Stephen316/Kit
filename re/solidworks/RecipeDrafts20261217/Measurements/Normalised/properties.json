@@ -3645,6 +3645,120 @@
         "pointer": "/family:properties:body-material/driving_edit/1"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "observation_id": "integrated-edited-edited_width",
+      "phase": "edited",
+      "quantity": "edited_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "(width_mm + 7 if width_mm <= 93 else width_mm - 7)"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "observation_id": "integrated-edited-evaluated_property",
+      "phase": "edited",
+      "quantity": "evaluated_property",
+      "unit": "mm",
+      "expected": {
+        "expression": "(width_mm + 7 if width_mm <= 93 else width_mm - 7)"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "observation_id": "integrated-edited-edited_volume",
+      "phase": "edited",
+      "quantity": "edited_volume",
+      "unit": "mm?",
+      "expected": {
+        "expression": "300 * (width_mm + 7 if width_mm <= 93 else width_mm - 7)"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.001,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:density",
+      "observation_id": "integrated-edited-edited_density",
+      "phase": "edited",
+      "quantity": "edited_density",
+      "unit": "kg/m?",
+      "expected": {
+        "expression": "(density_kg_m3 + 100 if density_kg_m3 <= 19900 else density_kg_m3 - 100)"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:density/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:density",
+      "observation_id": "integrated-edited-edited_mass",
+      "phase": "edited",
+      "quantity": "edited_mass",
+      "unit": "kg",
+      "expected": {
+        "expression": "(density_kg_m3 + 100 if density_kg_m3 <= 19900 else density_kg_m3 - 100) * 0.000012"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-09,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:density/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:properties:custom-property",
+      "observation_id": "integrated-edited-edited_volume",
+      "phase": "edited",
+      "quantity": "edited_volume",
+      "unit": "mm?",
+      "expected": {
+        "expression": "15000"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.001,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:custom-property/driving_edit/3"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
