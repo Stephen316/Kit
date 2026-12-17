@@ -1,0 +1,355 @@
+{
+  "_meta": {
+    "family": "family:assemblyrefs",
+    "source_revision": "ddce20e475d8ab5e8ac26a227211acb5f09fd1c5",
+    "author": "Hoplite"
+  },
+  "family:assemblyrefs:in-context-feature": {
+    "controls": {
+      "source_edge_width": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "source_edge_width": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "owner_block_mm": [
+        60,
+        20,
+        4
+      ],
+      "boss_other_side_mm": 6,
+      "boss_height_mm": 3
+    },
+    "variation_controls": [
+      "source_edge_width",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:external-reference": {
+    "controls": {
+      "source_edge_width": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "source_edge_width": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "owner_block_mm": [
+        60,
+        20,
+        4
+      ],
+      "boss_other_side_mm": 6,
+      "boss_height_mm": 3
+    },
+    "variation_controls": [
+      "source_edge_width",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:assembly-layout": {
+    "controls": {
+      "anchor_spacing": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "anchor_spacing": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "anchor_count": 2,
+      "components_mm": [
+        10,
+        10,
+        5
+      ]
+    },
+    "variation_controls": [
+      "anchor_spacing",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:layout-sketch": {
+    "controls": {
+      "rectangle_width": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "rectangle_width": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "rectangle_height_mm": 8,
+      "lower_left": "layout origin"
+    },
+    "variation_controls": [
+      "rectangle_width",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:smart-component": {
+    "controls": {
+      "hole_center_offset": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "hole_center_offset": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "receiver_mm": [
+        60,
+        20,
+        4
+      ],
+      "hole_diameter_mm": 5,
+      "hole_long_edge_offset_mm": 10
+    },
+    "variation_controls": [
+      "hole_center_offset",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:mate-reference": {
+    "controls": {
+      "receiver_plane_offset": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "receiver_plane_offset": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "component_mm": [
+        10,
+        10,
+        5
+      ],
+      "reference": "named primary planar reference on bottom face"
+    },
+    "variation_controls": [
+      "receiver_plane_offset",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  },
+  "family:assemblyrefs:derived-assembly": {
+    "controls": {
+      "source_block_depth": {
+        "type": "real",
+        "min": 5,
+        "max": 50,
+        "unit": "mm"
+      },
+      "owner_context": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "storage_mode": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      },
+      "reference_lock": {
+        "type": "integer",
+        "min": 0,
+        "max": 1,
+        "unit": "enum code"
+      }
+    },
+    "base": {
+      "source_block_depth": 17,
+      "owner_context": 0,
+      "storage_mode": 0,
+      "reference_lock": 0
+    },
+    "constraints": [],
+    "fixed": {
+      "source_block_other_dimensions_mm": [
+        20,
+        10
+      ],
+      "relationship": "live assembly-to-part reference; catalogue interpretation unconfirmed"
+    },
+    "variation_controls": [
+      "source_block_depth",
+      "owner_context",
+      "storage_mode",
+      "reference_lock"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. The numeric scenario codes are integers as in the draft: 0/1 mean root/nested, external/virtual and unlocked/locked. Applicability and offered combinations are unverified and cannot be decided from numeric constraints."
+  }
+}
