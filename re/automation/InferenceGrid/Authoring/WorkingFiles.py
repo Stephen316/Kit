@@ -240,6 +240,12 @@ def Run(inputs, run, reader, learning=None):
                 if timeline and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"] and Hash(
                         output/doc["directory"]/"document.json")==doc["document"]:
                     doc["measured_timeline"]=timeline
+                    labels=batch.get("timeline_learning",{}).get("results",{}).get(doc["sha256"])
+                    if labels:
+                        doc["timeline_candidates"]=labels
+                    lengths=batch.get("sketch_lengths",{}).get(doc["sha256"])
+                    if lengths:
+                        doc["sketch_lengths"]=lengths
                     Save(output/doc["directory"]/"receipt.json",doc)
                 cut=batch["experiments"].get("P04",{})
                 if doc.get("cut_read") and cut.get("contract")=="conditional-cut":

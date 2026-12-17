@@ -70,7 +70,20 @@ def Compile(spec, requests, db):
         except (ValueError,KeyError,TypeError,OSError,SyntaxError) as exc:
             mass["reason"]=str(exc)[:240]
     from MeasuredTimeline import Align
-    timelines=Align(requests.pop("working_timeline",{}),spec,db)
+    inputs=requests.pop("working_timeline",{})
+    timelines=Align(inputs,spec,db)
+    from TimelineLearning import Learn
+    try:
+        labels=Learn(inputs,spec,record,groups,exposed,timelines)
+    except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+        labels=dict(status="held",reason=str(exc)[:240])
+    sketch_paths={pin:inputs[pin]["path"] for pin,result in timelines.items()
+                  if result.get("status")=="measured_subset" and
+                  any(item["measured_type"]=="ProfileFeature" for item in result["matches"].values())}
+    sketches={}
+    if sketch_paths:
+        from MeasuredSketchLengths import ProjectBatch as MeasureSketch
+        sketches=MeasureSketch(sketch_paths,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])["results"]
     measured_targets=requests.pop("measured_boss",{})
     measured_boss={}
     if measured_targets:
@@ -284,7 +297,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,measured_boss=measured_boss,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])

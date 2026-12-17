@@ -66,6 +66,14 @@ for source, item in data["documents"].items():
         rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
+    if "timeline_candidates" in item:
+        labels=item["timeline_candidates"]
+        rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "sketch_lengths" in item:
+        lengths=item["sketch_lengths"]
+        rows.append("  sketch lengths " + lengths["status"] + " " + lengths.get("reason",""))
+        for owner in lengths.get("owners",[]):
+            rows.append("    " + owner["owner"] + " " + json.dumps({f["name"]:f["value"] for f in owner["fields"]}) + " m")
     if "measured_timeline" in item:
         timeline=item["measured_timeline"]
         rows.append("  native feature types " + timeline["status"] + " " +
