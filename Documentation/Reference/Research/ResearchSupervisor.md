@@ -355,3 +355,7 @@ These limits are intentional for A08a:
 Use [qualified field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldReads.md)
 with the frozen evidence ledger. A held or withdrawn slot cannot publish
 fields through this entry point.
+
+For a standalone read without a known recipe, use
+[automatic rule selection](../../Changes/Research/Supervisor/Catalogue/Integration/SelectQualifiedRule.md).
+The native build and exposure store remain required.
