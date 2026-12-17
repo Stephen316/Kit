@@ -567,3 +567,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
 
 [Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
+
+[Working extrusion reservations](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingExtrusionReservations.md) explains inactive ownership, restart and sealed evidence intake.
