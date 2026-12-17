@@ -215,6 +215,7 @@ def Compile(spec, requests, db):
                 targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
+        blind_evidence=digest(blind)
         shapes=[v["shape"] for items in targets.values() for v in items
                 if v.get("shape")==[320,0,0,["D1"]]]
         if shapes:
@@ -240,7 +241,7 @@ def Compile(spec, requests, db):
         directory.mkdir(parents=True,exist_ok=True)
         intents=extrusions["intents"]={}
         pins=dict(registry_exposure=TokenDigest(registry_tokens),reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
-                  training=digest(training), blind=digest(blind), inputs=digest(sorted(paths)),guard=snapshot,
+                  training=digest(training), blind=blind_evidence, inputs=digest(sorted(paths)),guard=snapshot,
                   reader_revision=digest(spec["working_reader"]))
         scope=dict(pins=pins,baseline=baseline,plans=spec["plans_sha256"],
                    build=spec["build"],exclusions=TokenDigest(exclusions))
