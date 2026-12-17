@@ -30,3 +30,16 @@ request lacking disjoint evidence and a changed source digest. The second
 run used the existing cohort result in prepare mode with no live admission.
 Receipt SHA-256 was
 `bc7ba9f094e9d9de64b0615caf7012f3add17ff8d9bd8819d4182a40a861a518`.
+
+At 386a7fe2c24b00a6b0900c186733b5171c943692 the completed follow-up
+from #666 supplied validation digest
+`2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5`.
+All five projected values matched the reopened controls after unit conversion.
+The hole diameter was 7.8 mm, X displacement 7 mm, scale factor 2.6
+and revolve angles 90 and 45 degrees. A fifth request with a changed
+source digest stayed held. Eight frozen rules lacked independent evidence.
+
+- move-body receipt `15fbd4074e32bc431e88c132f932e91c871d1868ff395bf19c4566b630631321`
+- revolve-two-direction receipt `32e59f967e8dbe5d30ebc1740f27b85d970ace7d74eb99ea44afcec3687184f6`
+- hole-simple receipt `7ff1e105104ca0141bbc9f9224aae44de514303a1f3103565a53931a6b017112`
+- scale-body receipt `4fe1eb18074abb13dfbfd5d29cc350c84a496b6294516c4badac4e5f808269d8`
