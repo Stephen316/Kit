@@ -108,12 +108,12 @@ def visual_owners(model,archive,constraints,root_name):
     return dict(stream=key,sha256=sha256(data).hexdigest(),records=len(rows),exact_names=exact,
         ambiguous_ids=sorted(k for k,v in by_id.items() if len(v)>1),links=links)
 
-def mate_placements(model,archive,constraints):
+def mate_placements(model,archive,constraints,visual=None):
     import re,struct,math
     poses=[(x,tuple(v for i,v in enumerate(x.transform) if i%4!=3)) for x in model.occurrences]
     entities={e["id"]:e for e in constraints["mate_entities"]}
     cache={}
-    result=dict(checked=0,conflicts=[],unnamed={})
+    result=dict(checked=0,visual_checked=0,conflicts=[],unnamed={})
     marker=rb"\xff{16}\x00{9}..\x01\x00{7}"
     for rule in constraints["mates"]:
         keys=rule["entity_ids"]["$tuple"]
@@ -124,13 +124,13 @@ def mate_placements(model,archive,constraints):
         start=span["offset"]
         raw=archive.require(span["stream"])[start:start+span["length"]]
         slots=[m.end() for m in re.finditer(marker,raw,re.S)]
-        if not keys and len(slots)!=2:continue
+        if (slots or not keys) and len(slots)!=2:continue
         blocks=[m.start() for m in re.finditer(b"\x00\x01\x00\x01",raw) if raw[m.start():m.start()+108]==raw[m.start()+108:m.start()+216]]
         if len(blocks)!=2:continue
         owners=[]
         for pos,end in zip(blocks,blocks[1:]+[len(raw)]):
             i=pos+4
-            if not keys and not slots[len(owners)]<pos<(slots+[len(raw)])[len(owners)+1]:break
+            if slots and not slots[len(owners)]<pos<(slots+[len(raw)])[len(owners)+1]:break
             if i+212>end or raw[i-4:i+104]!=raw[i+104:i+212]:break
             if raw[i+96:i+104]!=struct.pack("<d",1.0):break
             values=struct.unpack_from("<12d",raw,i)
@@ -153,9 +153,15 @@ def mate_placements(model,archive,constraints):
             result["unnamed"][rule["id"]]=owners
             continue
         paths=[entities[key]["instance_path"]["$tuple"] for key in keys]
+        historical=False
+        for index,key in enumerate(keys):
+            link=(visual or {}).get("links",{}).get(key)
+            if link and not paths[index]:
+                paths[index]=["sldasm:instance:"+str(link["occurrence"])]
+                historical=True
         if not all(len(p)==1 for p in paths):continue
         if paths==[["sldasm:instance:"+str(x["occurrence"])] for x in owners]:
-            result["checked"]+=1
+            result["visual_checked" if historical else "checked"]+=1
         else:result["conflicts"].append(rule["id"])
     if result["conflicts"] or not result["checked"]:result["unnamed"]={}
     return result
@@ -190,8 +196,8 @@ def scan():
                             configuration=d.configuration_name,name=PureWindowsPath(d.source_path).name,
                             source=logical))
                 entry=dict(root=model.root_definition_id,definitions=definitions,root_constraints=constraints(model,archive))
-                entry["mate_placements"]=mate_placements(model,archive,entry["root_constraints"])
                 entry["visual_owners"]=visual_owners(model,archive,entry["root_constraints"],Path(path).stem)
+                entry["mate_placements"]=mate_placements(model,archive,entry["root_constraints"],entry["visual_owners"])
                 if path in spec.get("recover",[]):
                     entry["occurrences"]=placements(model)
                     entry["sdk"]=sha256(json.dumps(before[0],sort_keys=True,separators=(",",":")).encode()).hexdigest()
