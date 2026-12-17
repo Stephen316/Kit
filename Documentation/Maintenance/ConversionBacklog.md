@@ -36,6 +36,37 @@ native cases. The `SW-AUTO-PIPELINE` project remains In Progress. Missing
 disjoint evidence and all broader production qualification remain open.
 Both retained verifier runs held all 12 rules; 12 exposed native projection
 smoke checks matched. The owning register retains exact revision evidence.
+`A08-RotAttachDiagnostics` is In Progress under the [automation register](../Reference/Research/AutomationSteps.md#a08-rotattachdiagnostics).
+The research diagnostic agent owns passive attach observations and Run11 evidence in [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577.
+Five process checks passed without CAD. Native root cause, deployment, current-head CI and configured approval remain open.
+This diagnostic work does not change the production support snapshot or qualify higher worker counts.
+
+## B13-CAPTURE-AUTOGATE-20261210
+
+Stephen316 / delegated Codex owns the capture acceptance gate in [PR #572](https://github.com/TryUniCAD/Kit/pull/572) on `t3/guard-auto-gate`, stacked on PR #570.
+The [owning register](../Reference/Research/AutomationSteps.md#b13-capture-autogate-20261210)
+records scope, dependencies, project item and process evidence. PR #571's repair stays separate.
+The candidate requires a future handshake-compatible source pin and natural draining of older
+immutable cohorts. No runtime deployment or native canary acceptance is claimed.
+Current-head CI, configured approval and operational verification remain open; the production snapshot is unchanged.
+
+## B13-REVOLVE-TRANSPORT-20261210
+
+Codex owns the research thin-wall and exact edit-transport repair on `codex/revolve-thin-roundtrip`.
+The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-transport-20261210) records dependencies, live In Progress status and exit conditions.
+Delivery is [PR #571](https://github.com/TryUniCAD/Kit/pull/571), stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+Native acceptance remains pending an allocated oracle boundary. The live cohort and deployment remain unchanged.
+The [change entry](../Changes/Research/Capture/RevolveThinTransport.md) records the bounded behavior and remaining verification.
+No production milestone or supported conversion boundary changes.
+
+## B13-REVOLVE-AXIS-20261210
+
+Stephen316 / Codex owns this active incident repair in [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-axis-20261210) records dependencies, operational evidence and unfinished exits.
+Scope covers explicit typed revolution axis selection, the five-to-three host fallback and a non-cut successor cohort.
+Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
+The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
+Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
@@ -90,6 +121,8 @@ Record a child claim there before starting overlapping work.
 Existing separate PRs retain their own delivery boundaries.
 
 ## Status and ownership rules
+
+Task `A08-ReaderClaimRecovery` is a bounded active research infrastructure repair owned by the Codex implementation worker on `t3/reader-claim-recovery`, delivered in [PR #575](https://github.com/TryUniCAD/Kit/pull/575). The [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership) records dependencies, project synchronization and exit conditions. Local process gates passed at implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7`; current-head configured review remains pending. It repairs queued claim isolation only; no conversion milestone or native acceptance boundary changes.
 
 | Status    | Meaning                                                                                      |
 | --------- | -------------------------------------------------------------------------------------------- |
@@ -1083,3 +1116,20 @@ Task `A08-SimpleHoleDecoder`, owned by Stephen316/Codex, groups the preserved re
 [A08d reader-writer correction](../Reference/Research/AutomationSteps.md#reader-and-writer-correction-dispatch), owned by Codex in PR #532 with controller PR #533, now has bounded live failure-to-candidate-to-next-passing-batch evidence for the saved-carrier reader defect. The [live proof](../../re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Proof.json) does not close catalogue coverage, arbitrary writer repair, full format conversion, current PR gates or the still-running overnight duration.
 
 Saved-edit readback repair is active under [A04-SavedEditTypedIntent](../Reference/Research/AutomationSteps.md#a04-savededittypedintent-shared-carrier-dispatch), owned by Codex on `codex/saved-edit-typed-intent`. Its eight-case offline replay does not establish fresh native acceptance or broaden the supported production conversion boundary.
+### A08-KnownSignatureRecovery and A08-CombinedCandidate
+
+The implementation worker owns the separate startup-recovery PR and local combined candidate.
+Project 1 items `PVTI_lADOFJcHKs4BtfoKzhQZjP8` and `PVTI_lADOFJcHKs4BtfoKzhQZjRo` are verified In Progress.
+See the [owning register](../Reference/Research/AutomationSteps.md#a08-knownsignaturerecovery) for dependencies and exit conditions.
+The copied fallback reclassification preserves the original Run13 and Run11 history.
+The [scoped installer follow-up](../Reference/Research/AutomationSteps.md#a08-knownrecoverydefault) composes recovery with the installed discovery default.
+Its process replay records the highest memory-admitted fresh rung.
+No deployment, native repair acceptance or production support change is claimed.
+
+The separate [A08-StartupRetryProfile](../Reference/Research/AutomationSteps.md#a08-startupretryprofile) task prepares both operator-requested startup routes on #597. Its subsequent startup and discovery changes are included in [#603](https://github.com/TryUniCAD/Kit/pull/603), with native and deployment conditions still open.
+It loosens future retry classification and adds capture-account Marketplace configuration with recorded restoration.
+Shared-suite process and private upgrade evidence passed; dedicated-account application and native crash prevention remain unverified.
+The current shared interactive profile blocks application until account migration and reviewed drained deployment.
+The production support boundary is unchanged.
+
+Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.

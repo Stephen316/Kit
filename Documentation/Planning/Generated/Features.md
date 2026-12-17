@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay, Replay20261204, A08-Retry, A08-OwnedAttachRecovery |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |

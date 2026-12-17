@@ -99,6 +99,21 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
             ("registration", "success", "success"),
             ["first", "first", "second"],
         ),
+        "LegacyRegistration": (
+            ("legacy_registration", "success", "success"),
+            ["first", "first", "second"],
+        ),
+        "AttachmentExit": (
+            ("attachment_exit", "success", "success"),
+            ["first", "first", "second"],
+        ),
+        "RegistrationExhausted": (
+            ("registration_exhausted",) * 3,
+            ["first", "first", "first"],
+        ),
+        "UnconfirmedRegistration": (("unconfirmed_registration",), ["first"]),
+        "AttachedTimeout": (("attached_timeout",), ["first"]),
+        "Identity": (("identity",), ["first"]),
         "Unchanged": (("success", "crash", "success"), ["first", "second", "second"]),
         "Changed": (
             ("success", "changed", "success", "success"),
@@ -109,7 +124,15 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
         "Validation": (("validation",), ["first"]),
     }[Recipe]
     Session = Peers.CrashSession(RootPath, Outcomes)
-    if Recipe in {"Exhaustion", "Unconfirmed", "Validation"}:
+    if Recipe in {
+        "Exhaustion",
+        "RegistrationExhausted",
+        "Unconfirmed",
+        "UnconfirmedRegistration",
+        "Validation",
+        "AttachedTimeout",
+        "Identity",
+    }:
         InspectRefusal(Session.AsSession(), Group, Recipe)
     else:
         Recovery.RunDesktopGroup(Session.AsSession(), Group, RetainedCount)
@@ -122,16 +145,16 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
 def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
     Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
     Error: type[Exception] = Recovery.DesktopGroupFailure
-    if Recipe == "Unconfirmed":
+    if Recipe in {"Unconfirmed", "UnconfirmedRegistration"}:
         Error = ValueError
-    elif Recipe == "Validation":
+    elif Recipe in {"Validation", "AttachedTimeout", "Identity"}:
         Error = RuntimeError
     Message = (
         "confirmed owned process exit"
-        if Recipe == "Unconfirmed"
+        if Recipe in {"Unconfirmed", "UnconfirmedRegistration"}
         else (
             "nonretryable owned worker failure"
-            if Recipe == "Validation"
+            if Recipe in {"Validation", "AttachedTimeout", "Identity"}
             else "exhausted three owned attempts"
         )
     )
@@ -149,6 +172,12 @@ def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
         "Exhaustion",
         "Unconfirmed",
         "Registration",
+        "LegacyRegistration",
+        "AttachmentExit",
+        "RegistrationExhausted",
+        "UnconfirmedRegistration",
+        "AttachedTimeout",
+        "Identity",
         "Validation",
     ),
 )
@@ -245,6 +274,12 @@ if __name__ == "__main__":
             "Exhaustion",
             "Unconfirmed",
             "Registration",
+            "LegacyRegistration",
+            "AttachmentExit",
+            "RegistrationExhausted",
+            "UnconfirmedRegistration",
+            "AttachedTimeout",
+            "Identity",
             "Validation",
         )
     }[Arguments[1]]

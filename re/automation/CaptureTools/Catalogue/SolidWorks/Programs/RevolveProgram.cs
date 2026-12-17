@@ -42,18 +42,25 @@ public sealed partial class SolidWorksCapture
         var End=MapValue(Operation["end"]);
         string Ending=TextValue(End,"kind");
         var Thin=Operation["thin"]==null?null:MapValue(Operation["thin"]);
-        Document.ClearSelection2(true);
-        Check(Profile.Select2(false,0),"Select typed revolution profile");
         bool Cut=TextValue(Operation,"effect")=="cut";
-        Check(!Cut || (Thin==null && Ending=="blind" && NumberValue(Operation,"angle2_deg").Equals(0.0)),
-            "Typed revolution cut requires a solid one-direction sweep");
-        var Feature=Cut?CutRevolveProgram(Document,Profile,Operation,Reverse):
-            Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
-            false,Reverse,false,Ending=="midplane"?6:0,0,
+        Func<bool,Feature> Revolve=AsCut=>Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
+            AsCut,Reverse,false,Ending=="midplane"?6:0,0,
             Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
             Thin!=null && TextValue(Thin,"side")=="midplane"?2:0,
             Thin==null?0:Millimetres(Thin,"thickness_mm"),0,TextValue(Operation,"effect")=="join",true,true);
-        Check(Feature!=null,Cut?"Create typed revolution cut with FeatureRevolveCut2":"Create typed revolution");
+        Document.ClearSelection2(true);
+        Check(Profile.Select2(false,0),"Select typed revolution profile");
+        Check(!Cut || (Thin==null && Ending=="blind" && NumberValue(Operation,"angle2_deg").Equals(0.0)),
+            "Typed revolution cut requires a solid one-direction sweep");
+        var Selection=RevolutionSelection(Document);
+        var Feature=Cut?CutRevolveProgram(Document,Profile,Operation,Reverse):Revolve(false);
+        if(Feature==null) {
+            var Failure=new InvalidOperationException(Cut?"Create typed revolution cut with FeatureRevolveCut2":"Create typed revolution");
+            string Probe=Json.Serialize(RevolutionProbe(Document,Profile,Selection,Cut?Revolve:null));
+            Failure.Data["revolution_probe"]=Probe;
+            Console.WriteLine("Revolution probe "+Probe);
+            throw Failure;
+        }
         Feature.Name=TextValue(Operation,"feature_name");
     }
 }

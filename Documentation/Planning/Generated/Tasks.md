@@ -142,6 +142,8 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A08-InvestigatorLoader | Authenticated investigator loader query integration | checking | Codex /root | A08-ResearchInvestigator, A08-LocalLoaderEvidence; See source | Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08-RetainedOwnerOperator | Read only retained investigator owner evidence | checking | Codex implementation agent | A08-InvestigatorLoader; See source | Authenticated process evidence and unchanged original attempt plus current head CI and configured approval ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08-InvestigatorLifecycle | Durable investigator progress and checked objective admission | checking | Codex implementation child | A08-RetainedOwnerOperator; See source | Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
+| A08-OwnedAttachRecovery | Owned attachment recovery | checking | Codex implementation worker | A08; See source | Process recovery, refusal, CI and review ([source](../../../Documentation/Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md)) |
+| A08-StartupRetryProfile | Startup retry policy and profile | checking | Stephen316 | A08; See source | Process evidence, review and scheduled native acceptance ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 
 ## Detailed research rows
 

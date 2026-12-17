@@ -34,5 +34,5 @@ Add-Type -Path $interop
 $programs = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '../Catalogue/SolidWorks/Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot 'SolidWorksCapture.cs'),
     (Join-Path $PSScriptRoot '../Catalogue/SolidWorks/ConfiguredCapture.cs'),
-    (Join-Path $PSScriptRoot '../Catalogue/SolidWorks/SolidOwner.cs')) + $programs) -ReferencedAssemblies @($interop, 'System.Core.dll', $webExtensions)
+    (Join-Path $PSScriptRoot '../Catalogue/SolidWorks/SolidOwner.cs')) + $programs) -ReferencedAssemblies @($interop, 'System.Core.dll','System.Numerics.dll', $webExtensions)
 [SolidWorksCapture]::Run($repository, $output, $Recipe, $Phase)

@@ -28,6 +28,9 @@ See [native report recovery](../Changes/Research/Readers/Catalogue/NativeReportR
 
 When capture-priority runs share `--repair-state`, the background queue waits for its existing owner without holding native capture.
 See [shared repair ownership](../Changes/Research/Supervisor/Catalogue/Scheduling/SharedRepairLockWaiting.md) for waiting status, pause/resume and source-pin checks.
+For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/Operations/RevolveAxisSelection.md).
+The correction requires native acceptance before an incident can be reported as repaired.
+For capture guard host records, see [the five-to-three fallback policy](../Changes/Research/Operations/CaptureHostFallbackLadder.md).
 
 ## Purpose
 
@@ -53,6 +56,9 @@ For bounded standalone SOLIDWORKS sketches, use the
 [sketch capture builders](../Changes/Research/Builders/SolidWorksSketchCapture.md)
 through the existing feature catalogue planner in qualification mode.
 These builders require native authoring and reopen measurements before qualification.
+SOLIDWORKS written-edit captures require a source pin containing the [lossless numeric JSON correction](../Changes/Research/Capture/WrittenEditRoundTrip.md).
+The correction applies only to future cohorts on that new pin.
+Preserve existing capture configurations, checkpoints and receipts; offline numeric replay does not qualify their native geometry.
 
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
@@ -151,6 +157,7 @@ The SOLIDWORKS reader supports a resident offline session. The feature inventory
 `kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
 Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
 Pause closes the reader, and resume starts a new invocation at the same required source revision.
+An explicit supervisor pool pause or lost active worker stops that claim's reader. The same mailbox owner replaces it before executing another live claim; the lifetime report retains cancelled process identities. See [claim cancellation recovery](../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md).
 See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs
@@ -868,6 +875,8 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 ## Wait for an occupied desktop oracle
 
 For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
+
+For `fresh_process` verification with `desktop_workers`, set `desktop_standby` to an integer from zero to four. Zero is the default and starts every process on demand. A positive value requests that many unused processes within the existing worker, startup, memory and commit limits. With one worker, the pool can refill after the phase process exits. Review standby events in `PhaseScheduling.jsonl` and the assignment fields in each phase's `Lifetime.json`. The verifier opens unique copies in the phase session directory and preserves the original archive hashes in its receipts. [Standby behavior and evidence](../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md)
 
 ### Inspect catalogue native retries
 

@@ -78,7 +78,7 @@ foreach ($CompiledPath in $CompiledSources) {
         throw ('Native compile source is absent or ambiguous in receipt: ' + $Relative)
     }
 }
-Add-Type -Path $CompiledSources -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
+Add-Type -Path $CompiledSources -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 [SolidWorksCapture]::CheckReferenceManifest($CaseFile)
 Test-ReferenceSource
 if ($CompileOnly) { Write-Output 'Compiled trusted reference collector without starting a CAD application'; return }

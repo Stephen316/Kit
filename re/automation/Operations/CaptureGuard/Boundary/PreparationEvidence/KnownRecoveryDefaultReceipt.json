@@ -1,0 +1,196 @@
+{
+  "observed_utc": "2026-12-14T14:35:08.113423+00:00",
+  "candidate_guard_sha256": "27036106a41f68f10b9690e89b4b435b754bf86155572f9033b5fdaa33540c33",
+  "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
+  "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
+  "stage_evidence_files": 53,
+  "activation": "verified twice",
+  "interrupted_activation": "resumed from published payload",
+  "research_default_verify": "installed on the reviewed composed guard",
+  "zero_memory_activation": "refused without publication",
+  "restore": "verified twice with byte-identical predecessors",
+  "restore_refusals": {
+    "GuardCombined.py": "refused before replacement",
+    "ParallelHostFallback.json": "refused before replacement",
+    "KnownStartupRecovery/Modules/KnownWer.py": "restored despite damaged recovery payload",
+    "KnownStartupRecovery/State/ParallelHostFallback.json": "restored despite damaged recovery payload",
+    "KnownStartupRecovery/State/ParallelHostFallbackJournal/e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af.json": "restored despite damaged recovery payload"
+  },
+  "historical_classifications": {
+    "Run13": "known_signature_retry",
+    "Run11": "non_exit_startup_observation"
+  },
+  "history": "exact Run13 fallback archive with unchanged Run11 history",
+  "selected_ceiling": "HostParallel7.json",
+  "installed_upgrades": {
+    "6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d": {
+      "upgrade": "verified twice",
+      "interrupted_upgrade": "resumed after module publication",
+      "damaged_module": "refused before guard publication",
+      "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+    },
+    "6dfca68ade2d652c41fd2492701d98586b985097ce5047aad1a91084ce076b5a": {
+      "upgrade": "verified twice",
+      "interrupted_upgrade": "resumed after module publication",
+      "damaged_module": "refused before guard publication",
+      "restore": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985"
+    }
+  },
+  "live_wer_matches": {
+    "Run18": {
+      "wer": "b4a62bc5-f3d1-408c-ad9d-70d71b67c7a9"
+    },
+    "Run20": {
+      "wer": "e0689a1b-98aa-4442-9ff5-1e24f6805b91"
+    },
+    "Run21": {
+      "cxpa": 1797253036,
+      "report": "20261214125712_34.4.1.1011.zip"
+    },
+    "Run18Code1": null
+  },
+  "live_state_upgrade": {
+    "previous_pointer": {
+      "kind": "qualifying_exit",
+      "cohort": "Run21",
+      "selected": "HostFresh.json"
+    },
+    "reclassified": [
+      [
+        "Run21",
+        "known_cxpa_retry"
+      ],
+      [
+        "Run20",
+        "known_signature_retry"
+      ],
+      [
+        "Run18",
+        "known_signature_retry"
+      ]
+    ],
+    "reclassified_ceiling": "HostParallel7.json",
+    "observation_floor": 1797041799.287442,
+    "first_guard_observation": {
+      "pointer": "D:\\Cg27A\\HostFresh.json",
+      "kind": "qualifying_exit",
+      "cohort": "Run21",
+      "selected": "D:\\Cg27A\\HostFresh.json"
+    },
+    "replayed_transitions": [
+      [
+        "2026-12-14T14:34:15.632342+00:00",
+        "known_signature_retry",
+        "Run18",
+        "HostParallel7.json"
+      ],
+      [
+        "2026-12-14T14:34:19.003934+00:00",
+        "qualifying_exit",
+        "Run18",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:21.347345+00:00",
+        "known_signature_retry",
+        "Run20",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:23.076030+00:00",
+        "known_signature_retry",
+        "Run20",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:25.668919+00:00",
+        "known_signature_retry",
+        "Run20",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:27.869787+00:00",
+        "known_signature_retry",
+        "Run20",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:29.711192+00:00",
+        "known_signature_retry",
+        "Run21",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:31.408455+00:00",
+        "known_signature_retry",
+        "Run21",
+        "HostParallel5.json"
+      ],
+      [
+        "2026-12-14T14:34:32.742430+00:00",
+        "qualifying_exit",
+        "Run21",
+        "HostFresh.json"
+      ]
+    ]
+  },
+  "measured_memory": {
+    "free_bytes": 14536417280,
+    "workers": 7,
+    "per_worker_bytes": 1096264704,
+    "reserve_bytes": 6442450944,
+    "required_bytes": 14116303872,
+    "projected_free_bytes": 6862564352,
+    "admitted": true,
+    "selected": {
+      "path": "D:/Cg27A/HostParallel7.json",
+      "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
+    },
+    "candidates": [
+      {
+        "free_bytes": 14536417280,
+        "workers": 7,
+        "per_worker_bytes": 1096264704,
+        "reserve_bytes": 6442450944,
+        "required_bytes": 14116303872,
+        "projected_free_bytes": 6862564352,
+        "admitted": true,
+        "host": {
+          "path": "D:/Cg27A/HostParallel7.json",
+          "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
+        }
+      }
+    ],
+    "failure_ceiling": {
+      "path": "D:/Cg27A/HostParallel7.json",
+      "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
+    },
+    "reason": "highest affordable rung within recorded startup failure ceiling"
+  },
+  "plans": {
+    "discovery": {
+      "mode": "document_reopen",
+      "owner": "batch",
+      "workers": null,
+      "host_sha256": "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91",
+      "plan_sha256": "20fb97890af22806a2e9c240eaaeca854aa460eb62a5e12514a7d084a1b9201d"
+    },
+    "qualification": {
+      "mode": "fresh_process",
+      "owner": null,
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
+      "plan_sha256": "34f218ac686ee60d9645864ab0e666ca3f2b50ae7949b0e818ac7c4391802bb7"
+    },
+    "holdout": {
+      "mode": "fresh_process",
+      "owner": null,
+      "workers": 7,
+      "host_sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1",
+      "plan_sha256": "9866c9ddb44db9ff908a17e0dfddc6dc556442f2e66935ae1ac23e4ba67e45e1"
+    }
+  },
+  "routine_excluded_from_fresh_probation": true,
+  "live_activation": false,
+  "native_dispatch": false
+}

@@ -31,7 +31,7 @@ def verify_case(case, output):
 
 
 class CatalogueCheckpoints:
-    def __init__(self, run, execution, host, sources):
+    def __init__(self, run, execution, host, sources, *, read_only=False):
         self.run = run.resolve(strict=True)
         self.binding = {
             "execution": execution,
@@ -44,10 +44,12 @@ class CatalogueCheckpoints:
         }
         self.stock = Path(__file__).resolve().parents[5] / "re/solidworks/examples/.SLDPRT/example.SLDPRT"
         parent = self.run / "NativeCheckpoints"
-        parent.mkdir(exist_ok=True)
+        if not read_only:
+            parent.mkdir(exist_ok=True)
         owned_path(self.run, parent.name)
         directory = parent / digest(self.binding)
-        directory.mkdir(exist_ok=True)
+        if not read_only:
+            directory.mkdir(exist_ok=True)
         self.directory = owned_path(self.run, directory.relative_to(self.run))
         self.reports = {}
         self.reused = set()
@@ -111,6 +113,9 @@ class CatalogueCheckpoints:
                                for key in ("healthy_control_before", "healthy_control_after"))):
                         raise ValueError("catalogue checkpoint stock control hash differs")
                     paths.extend(owned_path(capture, path.relative_to(capture)) for path in roster)
+                    for row in observed.get("reopen_copies", []):
+                        for key in ("source_path", "copy_path"):
+                            paths.append(owned_path(capture, Path(row[key]).relative_to(capture)))
                 recipe = owned_path(output, case["recipe"])
                 paths.extend(
                     owned_path(recipe, name)

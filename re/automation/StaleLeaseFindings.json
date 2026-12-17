@@ -1,0 +1,60 @@
+{
+  "classification": "historical blocking cause unproven; passive diagnostics only",
+  "renewal_owner": "run_sessions main thread -> Session.tend -> renew -> A03Adapter.RenewLease -> synchronous Controller heartbeat -> Ledger.heartbeat",
+  "lease_seconds": 60,
+  "renewal_interval_seconds": 20,
+  "incidents": [
+    {
+      "id": "A",
+      "job_prefix": "catalogue-decode:44ce18db",
+      "claimed_utc": "2026-12-10T13:49:33.399162Z",
+      "started_log_utc": "2026-12-10T13:49:35.384741Z",
+      "next_admission_log_utc": "2026-12-10T13:51:06.532491Z",
+      "expired_utc": "2026-12-10T13:51:12.165648Z",
+      "stale_session_ended_utc": "2026-12-10T13:51:57.714217Z",
+      "timeout_seconds": 300,
+      "resources": []
+    },
+    {
+      "id": "B",
+      "job_prefix": "catalogue-capture-batch:37ff968c",
+      "claimed_utc": "2026-12-10T18:01:37.937791Z",
+      "started_log_utc": "2026-12-10T18:01:38.497068Z",
+      "stale_session_ended_utc": "2026-12-10T18:03:26.717814Z",
+      "expired_utc": "2026-12-10T18:03:28.390059Z",
+      "retry_claimed_utc": "2026-12-10T18:12:24.011131Z",
+      "timeout_seconds": 14400,
+      "resources": ["application:solidworks:catalogue"],
+      "resource_recovery_required_utc": "2026-12-10T18:03:28.389837Z"
+    }
+  ],
+  "incident_b_delays": {
+    "decoder_ended_utc": "2026-12-10T18:02:01.508959Z",
+    "decoder_finished_report_utc": "2026-12-10T18:02:36.058446Z",
+    "next_admission_utc": "2026-12-10T18:02:36.063341Z",
+    "next_claimed_utc": "2026-12-10T18:02:42.214697Z",
+    "next_process_started_utc": "2026-12-10T18:03:16.745907Z",
+    "next_started_report_utc": "2026-12-10T18:03:25.434193Z",
+    "interpretation": "elapsed intervals span synchronous settlement and claim setup but do not isolate the blocking operation"
+  },
+  "preceding_batch": {
+    "job_prefix": "catalogue-capture-batch:7e082558",
+    "attempt_1": "runner exit status 1; stop_reason null; stale false; not lease expiry",
+    "attempt_2": "completed"
+  },
+  "unproven": [
+    "external reader lock contention",
+    "controller transaction or artifact work",
+    "host scheduling or suspension",
+    "GIL blocking",
+    "last successful heartbeat and persisted lease_until at each expiry"
+  ],
+  "evidence_limits": [
+    "successful heartbeats and passes were not logged",
+    "both incident session directories were absent",
+    "current claim files describe later attempts",
+    "no historical process stack or Windows sleep trace available"
+  ],
+  "monitoring": "mode=ro; timeout 3 seconds; bounded query; fetchall; explicitly close before output sleep or other I/O; retry lock failures later",
+  "live_mutations": false
+}

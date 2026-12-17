@@ -1,0 +1,54 @@
+{
+  "Routine": {
+    "command": [
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "C:\\Users\\jdhar\\t3code\\.t3\\desktop-app\\worktrees\\Kit-main\\t3-e2ca9ec0-1235c5c38ecab765\\re\\automation\\InferenceGrid\\RunFeatureCatalogue.py",
+      "--batch-format",
+      "solidworks",
+      "--catalogue",
+      "C:\\Users\\jdhar\\t3code\\.t3\\desktop-app\\worktrees\\Kit-main\\t3-e2ca9ec0-1235c5c38ecab765\\re\\solidworks\\PlannerCatalog\\Sources\\FeaturePlan.json",
+      "--author-samples",
+      "--capture-mode",
+      "discovery",
+      "--prepare-only",
+      "--directory",
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Routine",
+      "--solidworks-host",
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\RoutineHosts\\11f1e6c7eef56f17383037c9ad654ded70ee207242b06518d056f127f3390a2e.json"
+    ],
+    "exit_code": 0,
+    "host": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\RoutineHosts\\11f1e6c7eef56f17383037c9ad654ded70ee207242b06518d056f127f3390a2e.json",
+    "host_sha256": "11f1e6c7eef56f17383037c9ad654ded70ee207242b06518d056f127f3390a2e",
+    "stdout": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Routine.log",
+    "stdout_sha256": "144f6b50cde29a31cf2eeb42b9345518ed51be1d138b601c5c316b06c6440b9e",
+    "plan": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Routine\\AuthoringPlan.json",
+    "plan_sha256": "b867d8dc3e5668440f4934614acfe5e6de022bc6c6e98c7ddfb6d6ff1903d878"
+  },
+  "Fresh": {
+    "command": [
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe",
+      "-B",
+      "C:\\Users\\jdhar\\t3code\\.t3\\desktop-app\\worktrees\\Kit-main\\t3-e2ca9ec0-1235c5c38ecab765\\re\\automation\\InferenceGrid\\RunFeatureCatalogue.py",
+      "--batch-format",
+      "solidworks",
+      "--catalogue",
+      "C:\\Users\\jdhar\\t3code\\.t3\\desktop-app\\worktrees\\Kit-main\\t3-e2ca9ec0-1235c5c38ecab765\\re\\solidworks\\PlannerCatalog\\Sources\\FeaturePlan.json",
+      "--author-samples",
+      "--capture-mode",
+      "discovery",
+      "--prepare-only",
+      "--directory",
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Fresh",
+      "--solidworks-host",
+      "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Fresh.json"
+    ],
+    "exit_code": 0,
+    "host": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Fresh.json",
+    "host_sha256": "9c88458b392a3345ad1fc887ebfcdbd1cc1d11efccd1ef251eca03de3fdbd121",
+    "stdout": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Fresh.log",
+    "stdout_sha256": "b20f210629817354260ea63003fe2ab6f629f13bccdfda041722c5ec0ce7920a",
+    "plan": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\RoutinePlanRetention14f25b842Retry\\Fresh\\AuthoringPlan.json",
+    "plan_sha256": "f10c32374019cc46ad3a55da8a1cb5ba973e145b5065de88820373038e0a351a"
+  }
+}

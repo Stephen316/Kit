@@ -25,7 +25,7 @@ def RunSolid(CaseValue, OutputDirectory, HostConfig):
         not isinstance(HostConfig, dict)
         or not {"interop_assembly", "executable"} <= HostConfig.keys()
         or HostConfig.keys()
-        - {"interop_assembly", "executable", "phase_seconds", "native_environment"}
+        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "capture_startup_profile"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
     if "native_environment" in HostConfig:

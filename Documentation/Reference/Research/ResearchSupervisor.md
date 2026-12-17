@@ -18,6 +18,8 @@ The supervisor does not decode CAD files, launch CAD applications or call models
 Registered runner programs do that work.
 Production conversion must not import this research code.
 
+Lease renewal timing appears in the supervisor event output. Retain `STATE/lease-watch.jsonl` for passive samples of delayed passes. See [passive lease timing](../../Changes/Research/Supervisor/Runtime/PassiveLeaseTiming.md) for record fields, retention and diagnostic limits.
+
 ## Before you start
 
 You need Python 3.11 or later on Linux or macOS.
@@ -231,6 +233,33 @@ Receipts retain `sampled_group_peak_memory_bytes` and `memory_limit_bytes`.
 This sampled threshold is not an operating-system allocation limit.
 A missing required measurement stops active sessions and exits after cleanup.
 See [resource headroom](../../Changes/Research/Supervisor/ResearchResourceHeadroom.md) for bounds and remaining limits.
+
+## Capture guard host admission
+
+The optional capture guard host policy selects seven, five, or three workers from measured native group memory.
+Seven workers require an `expanded` host record and a verified memory budget.
+Startup failures follow the recorded 7-to-5-to-3-to-incident-one ladder.
+Memory selection cannot promote a recorded failure ceiling.
+
+The budget uses the largest measured concurrent group peak per instance with a 25 percent margin.
+Admission requires the projected free memory to remain at least 6 GiB.
+The guard selects a host before sealing a new cohort and checks live memory again before launch.
+Sealed cohorts retain their host bytes.
+A memory wait exceeding ten minutes becomes a recorded repair incident.
+Operator capture pauses prevent successor preparation and launch.
+
+The existing desktop scheduler retains its own physical-memory, commit, CPU, and startup checks.
+Its 2 GiB reserve does not establish the guard's 6 GiB target.
+Native commit settings and existing hard-stop controls remain unchanged.
+See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md) for configuration, verification, and limits.
+
+New successor cohorts can use the separate
+[passing-selection patch](../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md).
+It requires three distinct accepted cases and zero rejections on the generation source pin.
+Thin and cut revolve remain held for separate fix-canary promotion.
+The patch preserves sealed cohorts and the global startup-failure ceiling.
+It does not provide active-cohort supersession or an automatic deployment service.
+See the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) for measured limits.
 
 ## Versioned memory learning
 
@@ -487,3 +516,25 @@ Pass local paths for [working-file intake](../../Changes/Research/Workers/SolidW
 Configure [working field learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingFieldLearning.md) for controlled part inference.
 See [independent working save replay](../../Changes/Research/Workers/SolidWorks/Documents/IndependentWorkingReplay.md) for validation-only archive handling.
 See [working angle inference and offline experiment routing](../../Changes/Research/Workers/SolidWorks/Documents/WorkingAngleInference.md).
+## Capture guard startup recovery
+
+For the December discovery guard, use the [scoped activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
+
+The proposed future-observation policy can classify a single successful startup retry without lowering its ceiling.
+It records native identities and lifetime hashes, and retains fallback for unsuccessful retries and repeated exits within 600 seconds.
+Historical signature-based reclassification remains separate.
+The [capture profile procedure](../../../re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md) prepares reversible Marketplace startup changes for a dedicated account.
+The current shared interactive account requires migration before that profile change can apply.
+Historical reclassification preserves original bytes and recomputes the highest memory-admitted effective rung.
+Every rung can recover through twelve clean batches and measured memory admission up to seven.
+Serial probation records an incident-clearance receipt before a rise. Memory refusals are re-evaluated at each boundary.
+See [the operator procedure](../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md) and [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
+
+## Catalogue attachment recovery
+
+Desktop catalogue capture recovers confirmed registration timeouts and late owned native exits within each group's three-attempt limit.
+Inspect the failed worker's `Lifetime.json` and its group's `.Recovery.json` before interpreting a partial or rejected batch.
+Unconfirmed exit still blocks launches, and successful sibling evidence remains intact.
+See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.
+
+The consolidated startup recovery policy and its evidence boundary are described in [Startup Capture Consolidation](../../Changes/Research/Operations/StartupCaptureConsolidation.md) and [Startup Exit Evidence and Recovery](../../Gotchas/Research/Supervisor/Runtime/StartupExitEvidenceBoundary.md). Interrupted or unconfirmed startup failures do not qualify clean recovery batches; the native and deployment conditions remain separate.

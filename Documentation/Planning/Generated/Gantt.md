@@ -265,6 +265,10 @@ flowchart LR
   A08-InvestigatorLoader --> A08-RetainedOwnerOperator
   A08-InvestigatorLifecycle["A08-InvestigatorLifecycle: Durable investigator progress and checked objective admission"]
   A08-RetainedOwnerOperator --> A08-InvestigatorLifecycle
+  A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Owned attachment recovery"]
+  A08 --> A08-OwnedAttachRecovery
+  A08-StartupRetryProfile["A08-StartupRetryProfile: Startup retry policy and profile"]
+  A08 --> A08-StartupRetryProfile
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -16,7 +16,7 @@ from CaptureTools.Catalogue.SolidWorks.PrepareBatch import PrepareBatch
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifyPrerequisites, VerifySolid
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 from InferenceGrid.Authoring.NativeEnvironment import ValidateNative
-from Records import digest
+from Records import digest, read_record
 
 
 # startup sharing remains bounded while every case retains independent artifacts and acceptance
@@ -27,7 +27,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
         not isinstance(HostConfig, dict)
         or not {"interop_assembly", "executable"} <= HostConfig.keys()
         or HostConfig.keys()
-        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds"}
+        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "capture_startup_profile", "verification_mode", "routine_queue", "routine_owner", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds", "desktop_standby"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
     if "native_environment" in HostConfig:
@@ -61,7 +61,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
 
         for CaseValue in Normal:
             VerifyPrerequisites(CaseValue, OutputPath)
-        RequestRoutine(ManifestPath, HostConfig, Revision)
+        owner = RequestRoutine(ManifestPath, HostConfig, Revision)
     if Desktop is not None:
         if Checkpoints is not None:
             Checkpoints.load(Normal)
@@ -95,11 +95,16 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
             try:
                 Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
             except ValueError as Error:
-                Reports.append({"case": InputCase, "native_rejection": str(Error)})
+                Reports.append({"case": InputCase, "native_rejection": str(Error), "verification_mode": HostConfig.get("verification_mode", "fresh_process")})
                 continue
         if "native_rejection" in Report:
             Reports.append({**Report, "case": InputCase})
             continue
+        if Routine:
+            receipt = read_record(CaseOutput / "Routine.json")
+            if (receipt["revision"], receipt["pid"], receipt["created"]) != (Revision, owner["pid"], owner["created"]):
+                raise ValueError("routine capture evidence differs from the dispatched owner")
+            Report["routine_receipt"] = receipt
         Reports.append({
             **Report,
             "case": InputCase,

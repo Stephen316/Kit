@@ -36,9 +36,22 @@ KValidateSolid = CastValue(
 )
 
 
+# the retained measurement proves the outward wall direction survives native rebuild
+def ReadThinRevolve() -> None:
+    EvidencePath = KSourceRoot / "re/solidworks/authoring/ThinRevolveDirection.json"
+    Evidence = loads(EvidencePath.read_bytes())
+    CaseValue = KValidateSolid(Evidence["case"])
+    for StageName in ("baseline", "unchanged_rebuild"):
+        KCheckSolidShape(CaseValue, Evidence["observations"][StageName])
+
+
 # retained native controls exercise the real measurement reader without repeating licensed authoring
 def ReadSaved() -> None:
     RecipeKey = argv[1]
+    if RecipeKey == "revolve-thin":
+        ReadThinRevolve()
+        print(RecipeKey + " retained native geometry matched")
+        return
     Paths = list(
         (KSourceRoot / "re/automation/PairedCaptures" / RecipeKey).glob(
             "solidworks-*/measurements.json"

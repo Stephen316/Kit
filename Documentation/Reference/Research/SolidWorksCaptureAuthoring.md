@@ -94,3 +94,5 @@ For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
 covers the already exposed controls only.
+For on-demand fresh-process checks of retained document-reopen captures, see
+[verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/Verification/DeferredCaptureEdit.md).

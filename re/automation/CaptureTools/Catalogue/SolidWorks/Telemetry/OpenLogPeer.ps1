@@ -22,7 +22,7 @@ if ($Mode -eq 'Compile') {
  $Programs=@(Get-ChildItem (Join-Path $Catalogue Programs) -Recurse -Filter '*.cs' -File|Sort-Object FullName|ForEach-Object FullName)
  $Web=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
  Add-Type -Path $Interop
- Add-Type -Path (@($Author,(Join-Path $Catalogue ConfiguredCapture.cs),(Join-Path $Catalogue SolidOwner.cs))+$Programs) -ReferencedAssemblies @($Interop,'System.Core.dll',$Web) -OutputAssembly $Assembly
+ Add-Type -Path (@($Author,(Join-Path $Catalogue ConfiguredCapture.cs),(Join-Path $Catalogue SolidOwner.cs))+$Programs) -ReferencedAssemblies @($Interop,'System.Core.dll','System.Numerics.dll',$Web) -OutputAssembly $Assembly
  exit 0
 }
 if ($Mode -eq 'Hold') {

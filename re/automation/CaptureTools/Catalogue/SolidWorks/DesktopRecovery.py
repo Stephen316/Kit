@@ -8,6 +8,9 @@ from Records import read_record
 from Sessions import write_private
 
 
+BLOCKED_RETRIES=6
+
+
 class DesktopPhaseFailure(SolidRecovery):
     def __init__(self, folder, life):
         self.folder=folder
@@ -25,6 +28,7 @@ class DesktopGroup:
         self.path,self.rows=group
         self.retained_count=retained_count
         self.attempts={"first":0,"second":0}
+        self.blocked={"first":[],"second":[]}
         self.sources={self.path:sha256(self.path.read_bytes()).hexdigest()}
         self.directories=[]
         root=session.root.resolve(strict=True)
@@ -98,7 +102,8 @@ class DesktopGroup:
                 path.rename(destination)
                 moved.append({'from':str(path),'to':str(destination)})
         write_private(archive/'Recovery.json',{'manifest':str(self.path),'phase':phase,'attempts':self.attempts,
-            'sources':{str(path):pin for path,pin in self.sources.items()},'moved':moved,'failures':self.failures})
+            'sources':{str(path):pin for path,pin in self.sources.items()},'moved':moved,'failures':self.failures,
+            'blocked_by_hung_owned':self.blocked})
 
     def run(self,phase):
         while True:
@@ -114,6 +119,13 @@ class DesktopGroup:
             except DesktopPhaseFailure as error:
                 if error.life.get('exit_observed') is not True:
                     raise ValueError('catalogue retry requires confirmed owned process exit') from error
+                if error.life.get('retry_kind')=='blocked_by_hung_owned' and len(self.blocked[phase])<BLOCKED_RETRIES:
+                    self.attempts[phase]-=1
+                    self.blocked[phase].append({'folder':str(error.folder),'blockers':error.life['blocked_by_hung_owned'],
+                        'lifetime_sha256':sha256((error.folder/'Lifetime.json').read_bytes()).hexdigest()})
+                    self.check_sources()
+                    self.archive('first' if phase=='first' else 'second')
+                    continue
                 self.failures.append({'phase':phase,'attempt':self.attempts[phase],'folder':str(error.folder),
                     'lifetime_sha256':sha256((error.folder/'Lifetime.json').read_bytes()).hexdigest()})
                 self.check_sources()
@@ -121,7 +133,7 @@ class DesktopGroup:
                     or sha256(path.read_bytes()).hexdigest()!=pin for path,pin in self.baselines.items())
                 if self.attempts[phase]>=3:
                     write_private(self.path.with_suffix('.Recovery.json'),{'status':'exhausted','phase':phase,
-                        'attempts':self.attempts,'failures':self.failures})
+                        'attempts':self.attempts,'failures':self.failures,'blocked_by_hung_owned':self.blocked})
                     raise DesktopGroupFailure(f'catalogue group {phase} exhausted three owned attempts; inspect {error.folder}') from error
                 self.archive('first' if phase=='first' or changed else 'second')
                 if changed:
@@ -140,7 +152,7 @@ class DesktopGroup:
                      for path,pin in self.baselines.items()):
                 raise ValueError('catalogue successful verifier changed its first-phase evidence')
             write_private(self.path.with_suffix('.Recovery.json'),{'status':phase+'-completed','attempts':self.attempts,
-                'failures':self.failures,'source_sha256':{str(path):pin for path,pin in self.sources.items()},
+                'failures':self.failures,'blocked_by_hung_owned':self.blocked,'source_sha256':{str(path):pin for path,pin in self.sources.items()},
                 'baseline_sha256':{str(path):pin for path,pin in self.baselines.items()}})
             return folder
 

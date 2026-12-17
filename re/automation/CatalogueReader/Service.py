@@ -26,6 +26,8 @@ class CatalogueReader:
         self.reserved_memory = 0
         self.cancelled = None
         self.parallel = parallel
+        self.cancellations = []
+        self.identity = None
 
     def __enter__(self):
         if not uses_solidworks(self.directory):
@@ -53,6 +55,7 @@ class CatalogueReader:
             self.client.on_close = self.budget.close
             self.client.__enter__()
             self.budget.check()
+            self.identity = dict(self.client.ready)
             write_private(self.endpoint / "Endpoint.json", self.client.ready)
             self.thread = Thread(target=self.serve, name="catalogue-reader", daemon=True)
             self.thread.start()
@@ -90,14 +93,15 @@ class CatalogueReader:
                     self.failures.append(str(error)[:2048])
                     value = {"status": "error", "error": str(error)[:2048]}
                 try:
-                    write_private(response, {**value, "pid": self.client.ready["pid"], "sdk_revision": self.client.ready["sdk_revision"]})
+                    write_private(response, {**value, "pid": self.identity["pid"], "sdk_revision": self.identity["sdk_revision"]})
                 finally:
                     request.unlink(missing_ok=True)
             self.stop.wait(0.05)
 
     def run_claim(self, session, kind, claim):
         if self.cancelled is not None:
-            raise ClaimCancelled("resident reader stopped after an active claim was cancelled")
+            self.restart_reader()
+            claim.check()
         target = session / "result.json"
         if target.exists() or target.is_symlink():
             raise ValueError("resident inference session already has a result")
@@ -114,7 +118,10 @@ class CatalogueReader:
                     claim.check()
                 except (OSError, ValueError, TypeError, KeyError) as error:
                     cancellation.append(error)
-                    self.client.kill(process)
+                    try:
+                        self.budget.close()
+                    finally:
+                        self.client.kill(process)
                     return
 
         monitor = Thread(target=watch, name="catalogue-reader-claim", daemon=True)
@@ -131,12 +138,37 @@ class CatalogueReader:
                     error = cancellation[0]
                     if isinstance(error, ClaimCancelled):
                         self.cancelled = str(error)
+                        self.cancellations.append({"pid": self.client.reader_pid, "reason": str(error)})
                         raise error
                     raise RuntimeError("resident runner claim could not be verified") from error
         except BaseException:
             target.unlink(missing_ok=True)
             raise
         return result
+
+    def restart_reader(self):
+        if self.stop.is_set():
+            raise ClaimCancelled("resident reader owner stopped")
+        self.budget.check()
+        requests, peak, limits = self.client.requests, self.budget.peak, self.budget.limits
+        self.client.close()
+        client = SolidworksReadClient(self.root, inference_root=self.scope)
+        client.requests = requests
+        budget = ReaderBudget(client, limits)
+        budget.peak = peak
+        client.on_process = budget.start
+        client.on_close = budget.close
+        try:
+            client.__enter__()
+            budget.check()
+            if any(client.ready[key] != self.identity[key] for key in ("sdk_revision", "reader_state_sha256")):
+                raise ValueError("replacement reader source differs from its owned endpoint")
+        except BaseException:
+            client.kill()
+            client.close()
+            raise
+        self.client, self.budget = client, budget
+        self.cancelled = None
 
     def __exit__(self, kind, value, trace):
         if self.client is None:
@@ -154,7 +186,7 @@ class CatalogueReader:
                     raise RuntimeError("resident reader owner could not stop its request thread")
         self.budget.close()
         self.client.close()
-        report = {**self.client.ready, "requests": self.client.requests, "returncode": self.client.returncode, "failures": self.failures, "directory": str(self.endpoint), "reader_peak_memory_bytes": self.budget.peak, "memory_limits_mib": self.budget.limits, "memory_failure": self.budget.failure, "resident_reserved_memory_mib": self.reserved_memory, "cancelled": self.cancelled}
+        report = {**self.client.ready, "requests": self.client.requests, "returncode": self.client.returncode, "failures": self.failures, "directory": str(self.endpoint), "reader_peak_memory_bytes": self.budget.peak, "memory_limits_mib": self.budget.limits, "memory_failure": self.budget.failure, "resident_reserved_memory_mib": self.reserved_memory, "cancelled": self.cancelled, "cancellations": self.cancellations, "endpoint_identity": self.identity}
         write_private(self.endpoint / "Stopped.json", report)
         write_private(self.directory / "SolidworksReaderSession.json", report)
         if kind is None and ((self.client.returncode != 0 and self.cancelled is None) or self.failures or self.budget.failure):

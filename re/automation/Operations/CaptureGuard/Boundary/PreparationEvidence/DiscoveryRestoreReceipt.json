@@ -1,0 +1,37 @@
+{
+  "restore": {
+    "corrupt_host": "restored and idempotent",
+    "missing_host": "restored and idempotent",
+    "guard_drift": "refused before replacement",
+    "backup_drift": "refused before replacement"
+  },
+  "plans": {
+    "discovery": {
+      "mode": "document_reopen",
+      "plan_sha256": "20fb97890af22806a2e9c240eaaeca854aa460eb62a5e12514a7d084a1b9201d"
+    },
+    "qualification": {
+      "mode": "fresh_process",
+      "plan_sha256": "34f218ac686ee60d9645864ab0e666ca3f2b50ae7949b0e818ac7c4391802bb7"
+    },
+    "holdout": {
+      "mode": "fresh_process",
+      "plan_sha256": "9866c9ddb44db9ff908a17e0dfddc6dc556442f2e66935ae1ac23e4ba67e45e1"
+    }
+  },
+  "checkpoint_cohorts": 12,
+  "next_case_counter": 1603,
+  "retry": "idempotent",
+  "host_drift": "rejected",
+  "sealed_control": "unchanged",
+  "live": {
+    "installed": false,
+    "guard_sha256": "f86b76044eace02da72f0ab2f968d264c07d6e19a22b311ae15edcc9e21fc78c",
+    "expected_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
+    "routine_host_sha256": "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91",
+    "source_pin": "c545150cf6c8a7cf98080f2e6f8b39481c708893",
+    "mode": "discovery",
+    "host": "D:\\Cg27A\\RuntimeGuard\\43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91.json"
+  },
+  "native_dispatch": false
+}

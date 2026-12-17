@@ -79,6 +79,7 @@ def run_session(root, manifest, config, snapshot, load_reader, decode_assets, *,
 
     respond(
         status="ready", protocol=1, sdk_revision=revision, sdk_sources_sha256=digest,
+        reader_state_sha256=hashlib.sha256(json.dumps(session.state, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
         init_seconds=session.init_seconds,
     )
     while True:

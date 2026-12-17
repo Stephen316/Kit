@@ -18,6 +18,7 @@ from SolidworksCatalogueChunk import claim_jobs
 from SharedQueue.Ranking import rank_order
 from SharedQueue.Dispatch import dispatch_query, install_dispatch
 from SharedQueue.State import installed as shared_installed
+from Operations.CaptureGuard.ClaimVariantHolds import ClaimVariantHolds
 
 
 # Version checks keep old controller stores on their original claim path.
@@ -63,6 +64,16 @@ def runnable_jobs(ledger, pool, *, grouped=False):
         f" AND NOT {predicate('grid')} " for predicate in reservations
     )
     params = {"now": time.time(), "pool": pool, "scope": pool or ""}
+    variant_holds=ClaimVariantHolds(ledger)
+    if variant_holds is not None:
+        if variant_holds['blocked']:
+            where += " AND j.kind<>'capture.catalogue.solidworks.batch' "
+            grid_reservation += " AND grid.kind<>'capture.catalogue.solidworks.batch' "
+        else:
+            import json
+            params['variant_held_jobs']=json.dumps(variant_holds['held'])
+            where += " AND (j.kind<>'capture.catalogue.solidworks.batch' OR j.id NOT IN (SELECT value FROM json_each(:variant_held_jobs))) "
+            grid_reservation += " AND (grid.kind<>'capture.catalogue.solidworks.batch' OR grid.id NOT IN (SELECT value FROM json_each(:variant_held_jobs))) "
     allowed = claim_jobs(ledger.objects.root)
     if allowed is not None:
         where += " AND j.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "

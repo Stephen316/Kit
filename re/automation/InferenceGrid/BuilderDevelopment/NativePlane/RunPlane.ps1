@@ -51,7 +51,7 @@ if ($Candidate.PSIsContainer -or ($Candidate.Attributes -band [IO.FileAttributes
     throw 'Candidate source differs from the frozen generated source.'
 }
 Add-Type -Path (@((Join-Path $Repository 're/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $Catalogue 'ConfiguredCapture.cs'), (Join-Path $Catalogue 'SolidOwner.cs')) + $Programs + $Collectors + @($Candidate.FullName)) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
+    (Join-Path $Catalogue 'ConfiguredCapture.cs'), (Join-Path $Catalogue 'SolidOwner.cs')) + $Programs + $Collectors + @($Candidate.FullName)) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 if ((Get-FileHash -LiteralPath $Candidate.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $CandidateSha256) {
     throw 'Candidate source changed while being compiled.'
 }

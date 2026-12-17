@@ -1,0 +1,53 @@
+{
+  "platform": "native Windows",
+  "python": "3.14.6",
+  "source_sha256": {
+    "re/automation/CatalogueReader/Service.py": "17b7681e8e66e12bf7f9cbcc62e35872afce0ce908b032e857d43fa8701f2cf9",
+    "re/automation/SolidworksReadSession.py": "b5f143f45c48351ce05a99d2100062132ae84a37db20e484c279ce73bec4d70b",
+    "re/automation/ReaderSessionFixtures/ClaimScenario.py": "864f0bf54f203172d9239e7d516c89c3fa59cf6226d692ad104e495be9584369"
+  },
+  "failure_before": "healthy queued worker failed with resident reader stopped after an active claim was cancelled",
+  "process_gates": {
+    "ClaimScenario": {
+      "exit": 0,
+      "pause_cancellation": true,
+      "lost_runner_cancellation": true,
+      "queued_healthy_claims": true,
+      "abandoned_queued_claim_refused": true,
+      "source_drift_replacement_refused": true,
+      "clean_shutdown": true
+    },
+    "BudgetScenario": {
+      "exit": 0,
+      "peak_bytes": 79679488,
+      "combined_reserve_mib": 785,
+      "startup_refusal_exit": 1,
+      "overflow_refused": true,
+      "saved_files_unchanged": true
+    },
+    "ClientScenario": {
+      "exit": 0,
+      "requests": 3,
+      "reader_initializations": 1,
+      "parent_cleanup": true
+    },
+    "ClientScenarioInterrupted": {
+      "exit": 0,
+      "requests": 0,
+      "parent_cleanup": true
+    },
+    "StalledClientScenario": {
+      "exit": 0,
+      "elapsed_seconds": 0.5192464000137988,
+      "reader_exit": 1,
+      "parent_cleanup": true
+    }
+  },
+  "limitations": [
+    "local direct process entry points executed; rtk pytest wrapper invocation interrupted without results",
+    "research files are exempt from the steering checker; it selected zero files",
+    "no live campaign or vendor runtime executed",
+    "controller stale lease underlying scheduling delay remains unproven",
+    "remote CI and configured review remain separate pending gates"
+  ]
+}

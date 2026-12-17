@@ -1,0 +1,32 @@
+{
+    "schema":  1,
+    "baseline":  "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "baseline_failed":  true,
+    "baseline_comparisons":  2240,
+    "baseline_bit_discrepancies":  56,
+    "corrected":  {
+                      "legacy":  false,
+                      "values_per_culture":  20562,
+                      "cultures":  2,
+                      "literal_forms":  2,
+                      "recorded_regressions":  28,
+                      "previously_matching":  532,
+                      "full_capture_sources":  true,
+                      "archive_replay":  {
+                                             "accepted_unchanged":  71,
+                                             "rejected_unchanged":  57,
+                                             "records_bit_exact":  128
+                                         },
+                      "failures":  [
+
+                                   ],
+                      "passed":  true
+                  },
+    "integration_gate":  "1 passed",
+    "steering":  "passed",
+    "launcher_syntax_checks":  6,
+    "cad_activation":  false,
+    "native_acceptance":  "not performed",
+    "effect":  "future cohorts on a new source pin only",
+    "cases_sha256":  "c2154472c61c486685ce3e6137cfbaee0ca4002a5d3a8c330c1d5fbe9a4f1ff5"
+}

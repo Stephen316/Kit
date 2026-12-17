@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4792" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4860" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4792" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="4860" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -280,4 +280,8 @@
 <text x="610" y="4728" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="4762">A08-InvestigatorLifecycle · Durable investigator progress and checked objective</text>
 <text x="610" y="4762" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4796">A08-OwnedAttachRecovery · Owned attachment recovery</text>
+<text x="610" y="4796" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4830">A08-StartupRetryProfile · Startup retry policy and profile</text>
+<text x="610" y="4830" fill="#615c54">checking · no date asserted</text>
 </g></svg>

@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
@@ -80,15 +81,23 @@ def RunBatchJob(SessionPath, HostPath):
     )
     WaitCheck = OracleSession(SessionPath, HostPath, PacketValue, HostValue) if HostValue.get("desktop_oracle_wait_seconds", 0) else None
     try:
-        Reports = RunSolidBatch(
-            [Sample["case"] for Sample in Samples],
-            OutputPath,
-            HostValue,
-            Revision=JobValue["tool_version"],
-            WaitCheck=WaitCheck,
-            Checkpoints=Checkpoints,
-            PrerequisiteFiles=Sources,
-        )
+        life = nullcontext()
+        if HostValue.get("routine_owner") == "batch":
+            from InferenceGrid.Authoring.SolidRoutine import OwnSolidRoutine
+
+            OracleSession(SessionPath, HostPath, PacketValue, HostValue)()
+            life = OwnSolidRoutine(HostPath.parent, Path(__file__).resolve().parents[4],
+                                   HostPath, JobValue["tool_version"])
+        with life:
+            Reports = RunSolidBatch(
+                [Sample["case"] for Sample in Samples],
+                OutputPath,
+                HostValue,
+                Revision=JobValue["tool_version"],
+                WaitCheck=WaitCheck,
+                Checkpoints=Checkpoints,
+                PrerequisiteFiles=Sources,
+            )
     except OracleWaitEnd as Fault:
         write_private(SessionPath / "result.json", {
             "outcome": "waiting_application", "reason": str(Fault),

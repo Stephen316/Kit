@@ -1,4 +1,5 @@
 import math
+import random
 from pathlib import Path
 import sys
 
@@ -108,7 +109,7 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
             raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
-        if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+        if (retain_document or request["role"] == "capture_sample") and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
             raise ValueError("owned batch opened a different document")
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
@@ -118,17 +119,29 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
         result["rebuilt"] = MeasurePart(document, app)
         if any(item["health"] for item in result["rebuilt"]["features"]):
             raise ValueError("SOLIDWORKS feature tree contains a rebuild error or warning")
-        if request["role"] == "candidate":
+        if request["role"] in ("candidate", "capture_sample"):
             export_data = VARIANT(pythoncom.VT_DISPATCH, None)
             parameters = {item["name"]: item for item in result["rebuilt"]["parameters"]}
             driving = {item["name"] for item in result["rebuilt"]["semantics"]["parameters"] if item["role"] == "driving"}
             independent = [item for item in parameters.values() if item["driving"] and item["name"] in driving]
+            factor = 1.1
+            if request["role"] == "capture_sample":
+                if any(gap.startswith("equations:") for gap in result["rebuilt"]["semantics"]["gaps"]):
+                    raise ValueError("unresolved equations prevent safe driving-dimension selection")
+                eligible = sorted((item for item in independent if item["unit"] == "m" and item["dimension_type"] == 2 and item["value"] > 1e-9), key=lambda item: item["name"])
+                if not eligible:
+                    raise ValueError("no supported positive linear driving dimension")
+                rng = random.Random(request["sample_seed"])
+                independent = [rng.choice(eligible)]
+                factor = rng.choice((0.95, 0.98, 1.02, 1.05))
+                result["selection"] = {"seed": request["sample_seed"], "eligible": [item["name"] for item in eligible], "factor": factor, "parameter": independent[0]["name"]}
+                WriteJson(work / "selection.json", result["selection"])
             if not independent or len(independent) > 16:
                 raise ValueError("candidate needs between one and sixteen independent driving parameters for this verification batch")
             for index, parameter in enumerate(independent):
                 handle = document.Parameter(parameter["name"])
                 original = float(handle.SystemValue)
-                value = original * 1.1 if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
+                value = original * factor if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
                 edit_failure = None
                 try:
                     handle.SystemValue = value
@@ -195,6 +208,12 @@ def MainMeasure():
             if Member(app, "GetDocumentCount"):
                 app = None
                 raise ValueError("new SOLIDWORKS process unexpectedly contains documents")
+            if request["role"] == "capture_sample":
+                from WindowsIdentity import process_start
+
+                result.update(pid=pid, process_start=process_start(pid), documents_before=0)
+                if not result["process_start"]:
+                    raise ValueError("verification process identity unavailable")
             app.UserControlBackground = True
             app.Visible = False
             result.update(MeasureSource(app, work, request), pid=pid)

@@ -7,7 +7,7 @@ The worker's memory receipt also measures its proxy process group, not resident 
 Bind each resident request to the actual live worker identity, controller claim, generation, attempt and fingerprint.
 Reject abandoned queued claims, watch active claims and pool pauses, stop the owned reader on active cancellation, and gate staged result publication on current claim and deadline checks.
 The normal catalogue pause deliberately drains active claims; the explicit supervisor pool pause aborts them.
-A later invocation creates a new reader rather than falling back within the cancelled lifetime.
+A later live claim replaces a reader stopped by claim cancellation within the same mailbox owner. Fatal reader failures retain their refusal behavior. See [claim cancellation recovery](ClaimCancellationPoisonsQueue.md).
 
 Measure the reader from process creation through shutdown and retain its separate peak.
 Reserve the resident cap in the private supervisor configuration in addition to the effective user reserve, including explicit command-line overrides.

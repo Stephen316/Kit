@@ -27,7 +27,8 @@ public sealed partial class SolidWorksCapture
         Write(Path.Combine(output,phase+"-timings.json"),Row("phase",phase,"completed",completed,
             "pid",StageProcessId,"stages",StageTimings,"failed_stage",failedStage,
             "failure",failure==null?null:failure.ToString(),
-            "document_cleanup_failures",failure==null?null:failure.Data["document_cleanup_failures"]));
+            "document_cleanup_failures",failure==null?null:failure.Data["document_cleanup_failures"],
+            "revolution_probe",failure==null?null:failure.Data["revolution_probe"]));
     }
 
     void FinishConfiguredStages(string phase,bool completed,Exception failure,Action restore)

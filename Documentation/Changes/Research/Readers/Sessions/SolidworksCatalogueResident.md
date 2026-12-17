@@ -18,7 +18,7 @@ Each accepted worker result records its reader identity and request ID.
 Individual invocation records remain under `ReaderSessions/`.
 Pause and exit close the owned reader.
 Resume creates a new reader against the same required source revision.
-The normal catalogue pause drains active claims; an explicit supervisor pool pause cancels its live claim and stops the owned reader.
+The normal catalogue pause drains active claims; an explicit supervisor pool pause cancels its live claim and stops the owned reader. The owner [replaces that stopped reader before the next live claim](ResidentClaimRecovery.md).
 Queued requests require a live matching worker and controller claim.
 Results remain staged until source, deadline and claim checks pass.
 Acknowledged requests leave the active mailbox, so completed work is not rescanned on every poll.
@@ -35,7 +35,7 @@ The derived supervisor config reserves the resident cap in addition to the effec
 The [capacity fixture repair](CatalogueCapacityFixture.md) preserves the existing progress contract while accounting for that shared reservation.
 Worker adaptive memory history continues to describe proxy processes; the separate reservation is deliberately conservative.
 SDK, format-data, reader-tool, research-source or checkout revision drift stops the reader.
-There is no automatic process restart or fallback after a fatal failure.
+There is no automatic process restart or fallback after a fatal failure. Claim cancellation has a separate bounded replacement path; it does not relax source or memory checks.
 Saved supervisor configuration remains unchanged; each invocation uses a derived private registry.
 
 Catalogue entries without executable recipes remain visible as blocked work.

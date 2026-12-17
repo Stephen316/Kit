@@ -18,7 +18,7 @@ from Sessions import read_bounded, write_private
 
 def decode_member(session, packet, execution, *, result_path):
     (session / "Started").touch()
-    if session.name == "slow":
+    if session.name.startswith("slow"):
         sleep(30)
     if session.name == "hold":
         wait_path(session / "Release")
@@ -43,7 +43,9 @@ def serve_fixture(root, scope):
 
     reader = FixtureReader()
     identity = {"pid": os.getpid(), "reader_initializations": 1}
-    print(json.dumps({**identity, "status": "ready", "protocol": 1, "sdk_revision": reader.state[2]}), flush=True)
+    source = Path(root) / "SourceIdentity"
+    source_digest = source.read_text() if source.exists() else "claim-fixture"
+    print(json.dumps({**identity, "status": "ready", "protocol": 1, "sdk_revision": reader.state[2], "reader_state_sha256": source_digest}), flush=True)
     for line in sys.stdin:
         frame = json.loads(line)
         try:
@@ -147,16 +149,31 @@ def scenario(directory):
         wait_path(slow / "Started")
         queued, waiting = launch_worker(state, reader, "queued", "spare")
         wait_request(reader, 2)
-        waiting.kill()
-        waiting.communicate(timeout=5)
+        original_pid = reader.client.reader_pid
         write_private(state / "pauses.json", {"pools": {"decode": {"reason": "integration fixture"}}})
         wait_worker(running, False)
-        if (slow / "result.json").exists() or (queued / "Started").exists():
+        wait_worker(waiting, True)
+        if (slow / "result.json").exists() or not (queued / "result.json").exists():
             raise ValueError("cancelled work escaped the active claim gate")
+        if reader.client.reader_pid == original_pid:
+            raise ValueError("a cancelled claim did not replace its stopped reader")
+        (state / "pauses.json").unlink()
+        current, worker = launch_worker(state, reader, "after-cancel", "decode")
+        wait_worker(worker, True)
+        lost, active = launch_worker(state, reader, "slow-lost-owner", "decode")
+        wait_path(lost / "Started")
+        healthy, pending = launch_worker(state, reader, "healthy-owner", "spare")
+        wait_request(reader, 2)
+        active.kill()
+        active.communicate(timeout=5)
+        wait_worker(pending, True)
+        if (lost / "result.json").exists() or not (healthy / "result.json").exists():
+            raise ValueError("runner cancellation poisoned a healthy queued request")
     cancelled = read_bounded(directory / "SolidworksReaderSession.json")
-    if cancelled["cancelled"] != "resident inference pool is paused" or cancelled["requests"] != 1:
+    if cancelled["cancellations"][0]["reason"] != "resident inference pool is paused" or cancelled["requests"] != 5:
         raise ValueError("pool cancellation did not stop the owned active reader")
-    (state / "pauses.json").unlink()
+    if cancelled["cancellations"][1]["reason"] != "resident runner session has ended":
+        raise ValueError("runner cancellation evidence was not retained")
     with CatalogueReader(directory, root, config, 0) as reader:
         held, holding = launch_worker(state, reader, "hold", "decode")
         wait_path(held / "Started")
@@ -179,6 +196,26 @@ def scenario(directory):
     resumed = read_bounded(directory / "SolidworksReaderSession.json")
     if resumed["requests"] != 2 or list((Path(resumed["directory"]) / "Requests").iterdir()):
         raise ValueError("mailbox retained settled requests")
+    try:
+        with CatalogueReader(directory, root, config, 0) as reader:
+            drift, active = launch_worker(state, reader, "slow-drift", "decode")
+            wait_path(drift / "Started")
+            (root / "SourceIdentity").write_text("changed-source")
+            current, pending = launch_worker(state, reader, "drift-queued", "spare")
+            wait_request(reader, 2)
+            active.kill()
+            active.communicate(timeout=5)
+            wait_worker(pending, False)
+            if (current / "Started").exists() or (current / "result.json").exists():
+                raise ValueError("replacement reader executed against changed source")
+    except RuntimeError as error:
+        if "resident reader lifetime failed" not in str(error):
+            raise
+    else:
+        raise ValueError("replacement source drift did not fail the owner lifetime")
+    failed = read_bounded(directory / "SolidworksReaderSession.json")
+    if not any("replacement reader source differs" in error for error in failed["failures"]):
+        raise ValueError("replacement source drift was not retained")
     print(json.dumps({"cancelled": cancelled["pid"], "resumed": resumed["pid"], "shutdown": resumed["returncode"]}))
 
 

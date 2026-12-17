@@ -521,6 +521,7 @@ jobs:
         ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Windows/
         ^tests/Research/Controller/ControllerContentionTests\.py::
+        ^tests/Research/Supervisor/SupervisorLeaseWatchTests\.py::
         ^tests/Research/Outputs/
         ^tests/Research/Applications/ApplicationParkTests\.py::
         ^tests/Research/Applications/Acceptance/AcceptanceSupervisorTests\.py::

@@ -69,11 +69,29 @@ public static class SolidOwner
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds)
     {
+        return AttachOwned(process,executable,timeoutSeconds,null);
+    }
+
+    static void Observe(Action<string,int,int,double> observer,string state,int missing,int rejected,double elapsed)
+    {
+        if(observer==null) return;
+        try { observer(state,missing,rejected,elapsed); }
+        catch(Exception error) { Console.Error.WriteLine("Attachment observer failed: "+error.GetType().Name); }
+    }
+
+    public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds,
+        Action<string,int,int,double> observer)
+    {
         long created=process.StartTime.ToUniversalTime().ToFileTimeUtc();
         int session;
         using(var caller=Process.GetCurrentProcess()) session=caller.SessionId;
         int missingOwned=0,rejected=0;
         var elapsed=Stopwatch.StartNew();
+        double nextSample=0;
+        bool registrationObserved=false;
+        string outcome="failed";
+        Observe(observer,"start",0,0,0);
+        try {
         while(elapsed.Elapsed.TotalSeconds<timeoutSeconds) {
             Verify(process,executable,created,session);
             object found=null;
@@ -84,10 +102,15 @@ public static class SolidOwner
                     missingOwned++;
                 }
                 if(found!=null) {
+                    if(!registrationObserved) {
+                        registrationObserved=true;
+                        Observe(observer,"registered",missingOwned,rejected,elapsed.Elapsed.TotalSeconds);
+                    }
                     var application=found as ISldWorks;
                     if(application==null || application.GetProcessID()!=process.Id)
                         throw new InvalidOperationException("Passive COM returned another SOLIDWORKS process");
                     Verify(process,executable,created,session);
+                    outcome="attached";
                     found=null;
                     return application;
                 }
@@ -97,10 +120,15 @@ public static class SolidOwner
             } finally {
                 if(found!=null) Marshal.ReleaseComObject(found);
             }
+            if(elapsed.Elapsed.TotalSeconds>=nextSample) {
+                Observe(observer,"missing",missingOwned,rejected,elapsed.Elapsed.TotalSeconds);
+                nextSample=elapsed.Elapsed.TotalSeconds+5;
+            }
             Thread.Sleep(200);
         }
         throw new InvalidOperationException("Owned SOLIDWORKS automation unavailable owned_rot="+missingOwned+
             " rejected_calls="+rejected+" process_exited="+process.HasExited);
+        } finally { Observe(observer,outcome,missingOwned,rejected,elapsed.Elapsed.TotalSeconds); }
     }
 
     public static void RunOwned(Process process, string executable, string repository,

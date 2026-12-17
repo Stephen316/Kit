@@ -1,4 +1,6 @@
+import hashlib as HashTools
 import json as JsonTools
+import subprocess as ProcessTools
 from pathlib import Path
 from typing import cast as CastValue
 
@@ -54,6 +56,7 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
     VerifyCount(Context)
+    AssertReceipts(TmpPath, BeforeSha, HeadValue, EnvState, Context["files"])
 
 
 # both generated records must survive the complete bounded reconstruction
@@ -61,3 +64,35 @@ def VerifyCount(Context: dict[str, object]) -> None:
     Files = CastValue(list[dict[str, object]], Context["files"])
     assert not any("omitted" in Source for Source in Files)
     assert len([Source for Source in Files if "verified_generated" in Source]) == 2
+
+
+# exact board receipts remain required when the budget also reconstructs other generated views
+def AssertReceipts(
+    WorkPath: Path,
+    BeforeSha: str,
+    HeadValue: str,
+    EnvState: dict[str, str],
+    Files: list[dict[str, object]],
+) -> None:
+    Verified = {
+        str(Source["path"]): CastValue(dict[str, object], Source["verified_generated"])
+        for Source in Files
+        if "verified_generated" in Source
+    }
+    assert {
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+    } <= Verified.keys()
+    for FileName, Receipts in Verified.items():
+        for PhaseName, Revision in (("before", BeforeSha), ("after", HeadValue)):
+            Content = ProcessTools.run(
+                ["git", "show", f"{Revision}:{FileName}"],
+                cwd=WorkPath,
+                env=EnvState,
+                capture_output=True,
+                check=True,
+            ).stdout
+            assert Receipts[PhaseName] == {
+                "bytes": len(Content),
+                "sha256": HashTools.sha256(Content).hexdigest(),
+            }

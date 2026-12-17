@@ -212,7 +212,7 @@ def FinishAuthor(
             Directory / "SolidWorksHost.json",
             PlanValue["source_revision"],
         )
-        if SolidCaptures
+        if SolidCaptures and read_record(Directory / "SolidWorksHost.json").get("routine_owner") != "batch"
         else nullcontext()
     )
     with SolidLife as SolidOwner, Lifecycle as GuardValue:

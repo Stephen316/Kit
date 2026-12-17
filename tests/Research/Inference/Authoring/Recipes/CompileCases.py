@@ -45,6 +45,12 @@ KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
     ("revolve-midplane", {"angle_deg": 120}),
     ("revolve-thin", {"radius_mm": 13, "thickness_mm": 3}),
     ("revolve-cut", {"inner_radius_mm": 7, "height_mm": 3}),
+    ("revolve-cut", {"height_mm": 2.7535}),
+    ("revolve-cut", {"height_mm": 2.0959}),
+    ("revolve-cut", {"height_mm": 2.4795}),
+    ("revolve-cut", {"height_mm": 2.9727}),
+    ("revolve-cut", {"height_mm": 0.0001}),
+    ("revolve-cut", {"height_mm": 9.9999}),
 )
 
 # malformed inputs must fail at compilation rather than becoming native application requests
