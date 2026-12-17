@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "family": "family:sketchpattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchpattern:linear-sketch-pattern",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/PatternPairs.py",
+          "function/class": "PatternPairs",
+          "verified_by_reading": true,
+          "scope": "Pairs native count declarations and handles only; not complete pattern decoding."
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/ProjectCounts.py",
+          "function/class": "ProjectCounts",
+          "verified_by_reading": true,
+          "scope": "Projects paired counts; unresolved values remain unbound."
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "BuildNativeList",
+          "verified_by_reading": true,
+          "scope": "Calls pairing and projection; KSketchCountOffsets is empty at the pinned revision."
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 714,
+          "title": "Document SOLIDWORKS saved-file structures and missing fields",
+          "url": "https://github.com/TryUniCAD/Kit/pull/714",
+          "file": "Documentation/Reference/Research/SolidworksMissingFieldInventory.md",
+          "section": "R18: declared pattern-count native byte location (open PR patch)",
+          "claim": "The proposed inventory lists linear sketch pattern as a representative scope only; the precise affected pattern family is unspecified."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:linear-sketch-pattern",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:circular-sketch-pattern",
+      "src_readers": [
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/PatternPairs.py",
+          "function/class": "PatternPairs",
+          "verified_by_reading": true,
+          "scope": "Pairs native count declarations and handles only; not complete pattern decoding."
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Dimensions/ProjectCounts.py",
+          "function/class": "ProjectCounts",
+          "verified_by_reading": true,
+          "scope": "Projects paired counts; unresolved values remain unbound."
+        },
+        {
+          "module": "src/convert/adapters/solidworks/Core/Native.py",
+          "function/class": "BuildNativeList",
+          "verified_by_reading": true,
+          "scope": "Calls pairing and projection; KSketchCountOffsets is empty at the pinned revision."
+        }
+      ],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:circular-sketch-pattern",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:mirror-entities",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:mirror-entities",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:dynamic-mirror",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:dynamic-mirror",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-block-definition",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Config/Scene.py",
+          "section": "ReadSketchBlock",
+          "claim": "Reads an empty manager and tables, not populated definitions or instances."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
+          "section": "CheckBlockOwner",
+          "claim": "Populated block maps are unqualified and refused."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-block-instance",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "src/convert/adapters/solidworks/Config/Scene.py",
+          "section": "ReadSketchBlock",
+          "claim": "Reads an empty manager and tables, not populated definitions or instances."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
+          "section": "CheckBlockOwner",
+          "claim": "Populated block maps are unqualified and refused."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-text",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:sketch-text",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-picture",
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older SOLIDWORKS row claims part/assembly interpretation with opaque native definitions outside portable semantics and a bounded straight-loop/blind-boss write profile; it does not qualify this subfeature."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "section": "family:sketchpattern / family:sketchpattern:sketch-picture",
+          "claim": "The catalogue marks decoding, writing and verification unverified; a complete feature-specific reader and acceptance evidence were not established by this audit."
+        }
+      ]
+    }
+  ]
+}

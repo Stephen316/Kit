@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "family": "family:sketchpattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "records": [
+    {
+      "item": "Sketch pattern integer parameter storage width",
+      "file": "Documentation/Changes/Research/Inference/SketchPatternReaderPromotion.md",
+      "section": "Promote a learned SOLIDWORKS sketch pattern count",
+      "kind": "unknown field",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:linear-sketch-pattern",
+        "family:sketchpattern:circular-sketch-pattern"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Declared sketch pattern count native binary location when only the declaration is known",
+      "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+      "section": "SOLIDWORKS dimension provenance",
+      "kind": "unresolved field",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:linear-sketch-pattern",
+        "family:sketchpattern:circular-sketch-pattern"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Pattern placements and constraints cannot be reconstructed from counts alone",
+      "file": "Documentation/Changes/Research/Inference/SketchPatternReaderPromotion.md",
+      "section": "Promote a learned SOLIDWORKS sketch pattern count",
+      "kind": "incomplete reconstruction",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:linear-sketch-pattern",
+        "family:sketchpattern:circular-sketch-pattern"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "linear_patterns / linear_patt_cons alternate item bodies",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sk.sgSketch.FUN_4c5a0f00 linear_patterns / linear_patt_cons",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:linear-sketch-pattern"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "circular_patterns / circular_patt_cons alternate item bodies",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sk.sgSketch.FUN_4c5a0f00 circular_patterns / circular_patt_cons",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:circular-sketch-pattern"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "sgSketch blocks and sgBlockManager blocks/map alternate item bodies",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch blocks and sk.sgBlockManager.FUN_4c90b810",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:sketch-block-definition",
+        "family:sketchpattern:sketch-block-instance"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Populated sketch block map rows",
+      "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
+      "section": "CheckBlockOwner",
+      "kind": "unqualified record",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:sketch-block-definition",
+        "family:sketchpattern:sketch-block-instance"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Sketch-block scene node flags bit 0",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/SketchBlockSceneStateBelongsToTheNode.md",
+      "section": "Sketch-block scene state belongs to the node",
+      "kind": "unclassified field",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:sketch-block-definition",
+        "family:sketchpattern:sketch-block-instance"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Complete authored Config-0 acceptance of the empty manager",
+      "file": "Documentation/Changes/Research/Writers/SolidWorksSketchBlockManager.md",
+      "section": "SOLIDWORKS sketch block manager",
+      "kind": "pending verification",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:sketch-block-definition",
+        "family:sketchpattern:sketch-block-instance"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "sgSketch texts alternate item bodies",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch texts",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchpattern:sketch-text"
+      ],
+      "stage": "decode"
+    }
+  ]
+}
