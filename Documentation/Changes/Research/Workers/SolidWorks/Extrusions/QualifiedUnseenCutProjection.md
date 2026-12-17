@@ -34,3 +34,18 @@ It held the working cut when the receipt was missing, belonged to
 another source, or supplied a changed report digest. No fresh cut
 pair or unseen cut with a matching build receipt was available.
 No native calls or exposure updates occurred.
+
+## Runner handoff
+
+The cut runner adds `validation.targets` entries by source SHA-256 after
+the pair qualifies. Set `profile.working_evidence` to a source-keyed map.
+Each entry supplies `receipt`, `receipt_sha256`, `document`, and the
+list of pinned descriptors in `owner_evidence`. The receipt must match
+the working finding's source, path, document, reader and owner.
+
+At integration revision `b3e78c63bb4979a79df7aebdc321888764b7b191`,
+the live proposal with zero allowance returned no projections or attempts.
+A downstream branch smoke supplied a held validation receipt with a
+simulated qualified status. The actual projection gate held the
+source for missing build evidence. It also refused a changed receipt
+digest. The smoke did not establish fresh qualification.
