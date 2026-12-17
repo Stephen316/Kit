@@ -142,5 +142,3 @@ def Project(path, source_sha256, owner_id):
         return dict(result, status="provisional_reference", fields=fields)
     except (ValueError, KeyError, TypeError, OSError, StructError) as exc:
         return dict(result, reason=str(exc)[:240])
-
-
