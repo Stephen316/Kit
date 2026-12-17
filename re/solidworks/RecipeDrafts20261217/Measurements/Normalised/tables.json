@@ -1064,6 +1064,125 @@
         "pointer": "/family:tables:punch-table/reopened_observations/2"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-edited-first_component_width",
+      "phase": "edited",
+      "quantity": "first_component_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "component_width_mm + 12"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-edited-first_hole_y",
+      "phase": "edited",
+      "quantity": "first_hole_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "normalised-edited-first_member_length",
+      "phase": "edited",
+      "quantity": "first_member_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm + 13"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "normalised-edited-first_flange_inside_angle",
+      "phase": "edited",
+      "quantity": "first_flange_inside_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 75
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-edited-first_punch_y",
+      "phase": "edited",
+      "quantity": "first_punch_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "observation_id": "normalised-edited-first_weld_span",
+      "phase": "edited",
+      "quantity": "first_weld_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_length_mm + 7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "normalised-edited-c01_depth",
+      "phase": "edited",
+      "quantity": "c01_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "base_width_mm + 8"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/driving_edit/0"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [

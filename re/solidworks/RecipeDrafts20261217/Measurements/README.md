@@ -2,7 +2,7 @@
 
 These are offline research proposals, not measurements, CAD output, vendor qualification or acceptance. Definitions and their tolerances are **unverified**. The extractor reads revised drafts, not historical versions. It recognizes explicit point, sheet-space difference, body count and diagnostic patterns, including the phase-bound structured custom-feature body count. It merges manually interpreted checks and gaps from the family files in `Normalised/`. Each normalised definition points to a draft observation; its file also hashes draft passages used to bind values, phases and tolerances. Extraction fails if a hashed passage changes. Reopened appearance values refer to the saved baseline; recomputed and restored checks use saved tolerances. The edited appearance check is the requested new driver value, before claiming a successful rebuild.
 
-Coverage remains incomplete: 325 scopes contain 5,821 checks, but 38 scopes have at least one phase without a definition. Each missing phase has at least one gap; gaps also identify partially extracted passages, family metadata and reviewer requirements. Reviewer Markdown reports are not parsed. No gap proves the draft lacks a measurement. Do not treat a passing subset as a complete recipe comparison.
+Coverage remains incomplete: 325 scopes contain 5,863 checks, but 30 scopes have at least one phase without a definition. Each missing phase has at least one gap; gaps also identify partially extracted passages, family metadata and reviewer requirements. Reviewer Markdown reports are not parsed. No gap proves the draft lacks a measurement. Do not treat a passing subset as a complete recipe comparison.
 
 ## Survey of draft shapes
 

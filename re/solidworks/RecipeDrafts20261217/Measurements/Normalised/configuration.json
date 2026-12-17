@@ -1248,6 +1248,143 @@
         "pointer": "/family:configuration:configuration-specific-suppression/restore/0"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:configuration",
+      "observation_id": "normalised-edited-variant_width",
+      "phase": "edited",
+      "quantity": "variant_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "variant_width + 5"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:configuration/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:design-table",
+      "observation_id": "normalised-edited-variant_width",
+      "phase": "edited",
+      "quantity": "variant_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "variant_width + 5"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:design-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:configuration-table",
+      "observation_id": "normalised-edited-variant_width",
+      "phase": "edited",
+      "quantity": "variant_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "variant_width + 5"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:configuration-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:configuration-specific-parameter",
+      "observation_id": "normalised-edited-variant_width",
+      "phase": "edited",
+      "quantity": "variant_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "variant_width + 5"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:configuration-specific-parameter/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:configuration-specific-suppression",
+      "observation_id": "normalised-edited-base_width",
+      "phase": "edited",
+      "quantity": "base_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:configuration-specific-suppression/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:configuration-specific-suppression",
+      "observation_id": "normalised-edited-variant_width",
+      "phase": "edited",
+      "quantity": "variant_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 1e-06,
+        "relative": 1e-08
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:configuration-specific-suppression/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:configuration:design-study",
+      "observation_id": "normalised-edited-lower_width",
+      "phase": "edited",
+      "quantity": "lower_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "lower_width + 2"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+        "pointer": "/family:configuration:design-study/driving_edit/0"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
