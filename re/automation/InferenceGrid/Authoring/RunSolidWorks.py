@@ -52,6 +52,8 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("assembly_placement"):
+        rows.append("  assembly placement " + json.dumps(item["assembly_placement"]))
     if item.get("library"):
         library=item["library"]
         rows.append("  library " + library["status"] + " " + library.get("reason",""))

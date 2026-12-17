@@ -221,6 +221,13 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                if path.suffix.lower()==".sldasm":
+                    from WorkingAssemblyPlacement import Annotate
+                    Annotate(entry,folder,reader)
+                    placement=entry["assembly_placement"]
+                    if placement["status"]=="held":
+                        entry["findings"].append(dict(code="assembly_placement_held",message=placement["reason"],severity="warning"))
+                        entry["diagnostics"]=len(entry["findings"])
                 Enqueue(entry,search or folder,files,queue,expected,Hash)
                 if strict and entry.get("components"):
                     from WorkingLibraries import Inspect
