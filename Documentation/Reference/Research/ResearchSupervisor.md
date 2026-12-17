@@ -487,3 +487,4 @@ Pass local paths for [working-file intake](../../Changes/Research/Workers/SolidW
 Configure [working field learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingFieldLearning.md) for controlled part inference.
 See [independent working save replay](../../Changes/Research/Workers/SolidWorks/Documents/IndependentWorkingReplay.md) for validation-only archive handling.
 See [working angle inference and offline experiment routing](../../Changes/Research/Workers/SolidWorks/Documents/WorkingAngleInference.md).
+The learner also [replays pinned native experiments](../../Changes/Research/Workers/SolidWorks/Documents/WorkingExperimentReplay.md) before returning a projection.
