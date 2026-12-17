@@ -85,22 +85,34 @@ def NextGrid(Catalogue, Revision, Entries, Reserved, Excluded, Prepared=()):
             {"solidworks": Catalogue}, Revision, ModeValue=mode, GridValue="three-values"
         )
         groups = defaultdict(list)
-        selected_features = set(features).union(Prepared)
+        prior_features = set(features).union(Prepared)
+        selected_features = set(prior_features)
+        routes = defaultdict(list)
+        for feature, route in sorted(plan["features"]["solidworks"].items()):
+            if route["status"] == "planned":
+                for sample_id in route["samples"]:
+                    routes[sample_id].append(feature)
         for identity, sample in plan["samples"].items():
             case = sample["case"]
-            if sample["feature"] in selected_features or identity in seen or case["recipe"] in blocked:
+            primary = sample["feature"]
+            if primary in prior_features or identity in seen or case["recipe"] in blocked:
                 continue
+            feature = primary
+            if primary in selected_features:
+                feature = next((f for f in routes[identity] if f not in selected_features), None)
+                if feature is None:
+                    continue
             override = {
                 "application": "solidworks",
-                "feature": sample["feature"],
+                "feature": feature,
                 "parameters": case["parameters"],
                 "options": {k: v for k, v in case["options"].items() if k != "program"},
             }
-            rebuilt = MakeCase("solidworks", sample["feature"], override, mode, Required=True)
-            if rebuilt != sample:
+            rebuilt = MakeCase("solidworks", feature, override, mode, Required=True)
+            if rebuilt != dict(sample, feature=feature):
                 raise ValueError("refill case did not round-trip through the authoring validator")
             groups[case["recipe"]].append((identity, override))
-            selected_features.add(sample["feature"])
+            selected_features.add(feature)
         if groups:
             selected = []
             for index in range(max(map(len, groups.values()))):
