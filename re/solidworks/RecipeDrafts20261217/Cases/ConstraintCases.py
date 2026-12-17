@@ -181,6 +181,18 @@ def load(directory, entries):
                         raise ValueError(f'expr {expr!r}: {error}') from error
                     if not rule['source'].startswith('/'):
                         raise ValueError(f'expr {expr!r}: invalid source pointer')
+                    parts = rule['source'][1:].split('/')
+                    if any(re.search(r'~(?![01])', part) for part in parts):
+                        raise ValueError(f'expr {expr!r}: invalid source pointer escape')
+                    parts = [part.replace('~1', '/').replace('~0', '~') for part in parts]
+                    if parts[0] != scope:
+                        raise ValueError(f'expr {expr!r}: source pointer references another scope')
+                    source = entries[scope][0]
+                    try:
+                        for part in parts[1:]:
+                            source = source[int(part)] if isinstance(source, list) and part.isdigit() else source[part]
+                    except (KeyError, IndexError, TypeError):
+                        raise ValueError(f'expr {expr!r}: source pointer does not resolve') from None
                 if not all(evaluate(tree, base) for tree in trees):
                     raise ValueError('base violates constraint')
                 result[scope] = (spec, trees)
@@ -205,16 +217,196 @@ def domain(control, rng):
     return [lo, hi] + [round(lo + (hi - lo) * rng.randrange(1, 1000000) / 1000000, 10) for _ in range(300)]
 
 
+def excluded_values(values):
+    seen = {Fraction(str(value)) for value in values if type(value) in (int, float)}
+    return seen | {(a + b) / 2 for a in seen for b in seen if a != b} | {2 * a - b for a in seen for b in seen if a != b}
+
+
+def integer_block(spec, examples, trees):
+    controls = spec['controls']
+    for name, control in controls.items():
+        if control['type'] != 'integer':
+            continue
+        seen = [spec['base'][name]] + [case.get('values', {}).get(name) for case in examples]
+        excluded = excluded_values(seen)
+        lo, hi = control['min'], control['max']
+        excluded_in_domain = sorted(int(value) for value in excluded if value.denominator == 1 and lo <= value <= hi)
+        eligible = hi - lo + 1 - len(excluded_in_domain)
+        required = 2 if len(controls) == 1 else 1
+        if eligible < required:
+            return {'kind': 'integer-example-exclusion', 'control': name, 'minimum': lo, 'maximum': hi,
+                    'seen': [value for value in seen if type(value) in (int, float)],
+                    'excluded_in_domain': excluded_in_domain, 'eligible_count': eligible,
+                    'required_count': required}
+    return None
+
+
+def feasible_discrete(spec, trees, names, domains):
+    if not names or math.prod(map(len, domains)) > 4096:
+        return []
+    def discrete_only(tree):
+        if tree[0] == 'numeric':
+            return False
+        if tree[0] == 'test':
+            return True
+        return discrete_only(tree[1]) and discrete_only(tree[2])
+    relevant = [tree for tree in trees if discrete_only(tree)]
+    return [combo for combo in itertools.product(*domains) if all(evaluate(tree, {**spec['base'], **dict(zip(names, combo))}) for tree in relevant)]
+
+
+def discrete_block(spec, trees):
+    controls, varied = spec['controls'], spec['variation_controls']
+    if not varied:
+        return {'kind': 'no-varied-controls'}
+    if any(control['type'] in ('integer', 'real') for control in controls.values()):
+        return None
+    if len(varied) == 1 and controls[varied[0]]['type'] in ('enum', 'boolean'):
+        name = varied[0]
+        values = controls[name].get('values', [False, True])
+        return {'kind': 'single-discrete-coverage', 'control': name, 'values': values}
+    names = [name for name in varied if controls[name]['type'] in ('enum', 'boolean')]
+    domains = [controls[name].get('values', [False, True]) for name in names]
+    combos = feasible_discrete(spec, trees, names, domains)
+    if combos and all(any(not any(other[i] == combo[i] for other in combos if other != combo) for i in range(len(names))) for combo in combos):
+        return {'kind': 'forced-discrete-coverage', 'controls': names, 'feasible_combinations': [list(combo) for combo in combos]}
+    return None
+
+
+def equivalent_rule(index, trees):
+    tree = trees[index]
+    if tree[0] != 'numeric':
+        return None
+    def normalized(item):
+        terms = {}
+        for sign, side in ((1, item[1]), (-1, item[3])):
+            for coefficient, name in side:
+                terms[name] = terms.get(name, Fraction()) + sign * coefficient
+        return {name: value for name, value in terms.items() if value}
+    for other_index, other in enumerate(trees):
+        if other_index != index and other[0] == 'numeric' and tree[2] == other[2]:
+            left, right = normalized(tree), normalized(other)
+            if left == right or (tree[2] in ('==', '!=') and left == {name: -value for name, value in right.items()}):
+                return {'kind': 'equivalent-rule', 'rule_index': other_index}
+    return None
+
+
+def stronger_rule(index, trees):
+    def normalized(tree):
+        if tree[0] != 'numeric' or tree[2] not in ('<', '<=', '>', '>='):
+            return None
+        sign = -1 if tree[2] in ('>', '>=') else 1
+        terms = {}
+        for multiplier, side in ((sign, tree[1]), (-sign, tree[3])):
+            for coefficient, name in side:
+                terms[name] = terms.get(name, Fraction()) + multiplier * coefficient
+        constant = terms.pop(None, Fraction())
+        return {name: value for name, value in terms.items() if value}, constant, tree[2] in ('<', '>')
+    target = normalized(trees[index])
+    if target is None:
+        return None
+    for other_index, other in enumerate(trees):
+        stronger = normalized(other)
+        if other_index != index and stronger and target[0] == stronger[0] and (stronger[1] > target[1] or (stronger[1] == target[1] and (not target[2] or stronger[2]))):
+            return {'kind': 'entailed-by-rule', 'rule_index': other_index}
+    return None
+
+
+def domain_entailment(tree, controls):
+    if tree[0] != 'numeric':
+        return None
+    coefficients = {}
+    constant = Fraction()
+    for sign, terms in ((1, tree[1]), (-1, tree[3])):
+        for coefficient, name in terms:
+            if name is None:
+                constant += sign * coefficient
+            else:
+                coefficients[name] = coefficients.get(name, Fraction()) + sign * coefficient
+    low = high = constant
+    for name, coefficient in coefficients.items():
+        control = controls[name]
+        ends = [coefficient * Fraction(str(control['min'])), coefficient * Fraction(str(control['max']))]
+        low += min(ends)
+        high += max(ends)
+    op = tree[2]
+    proven = {'<': high < 0, '<=': high <= 0, '>': low > 0, '>=': low >= 0,
+              '==': low == high == 0, '!=': high < 0 or low > 0}[op]
+    return {'kind': 'domain-entailment', 'difference_min': str(low), 'difference_max': str(high)} if proven else None
+
+
+def small_integer_split(spec, examples):
+    controls = spec['controls']
+    if len(controls) != 1 or spec['constraints']:
+        return None
+    name, control = next(iter(controls.items()))
+    if control['type'] != 'integer' or spec['variation_controls'] != [name]:
+        return None
+    lo, hi = control['min'], control['max']
+    if hi - lo > 60:
+        return None
+    base = spec['base'][name]
+    values = list(range(lo, hi + 1))
+    example_values = [case.get('values', {}).get(name) for case in examples]
+    if hi - lo > 19:
+        variation = [base]
+        for value in values:
+            if value != base and len(variation) < 8:
+                excluded = excluded_values(variation + [value] + example_values)
+                if sum(candidate not in excluded for candidate in values) >= 2:
+                    variation.append(value)
+        excluded = excluded_values(variation + example_values)
+        held = [value for value in values if value not in excluded]
+        return (variation, held[:2]) if len(held) >= 2 else None
+    for count in range(min(8, len(values) - 2), 0, -1):
+        for rest in itertools.combinations((value for value in values if value != base), count - 1):
+            variation = [base, *rest]
+            excluded = excluded_values(variation + example_values)
+            held = [value for value in values if value not in excluded]
+            if len(held) >= 2:
+                return variation, held[:2]
+    return None
+
+
 def generate(scope, spec, trees, examples, seed):
     controls, base, varied = spec['controls'], spec['base'], spec['variation_controls']
+    split = small_integer_split(spec, examples)
+    if split is not None:
+        name, control = next(iter(controls.items()))
+        points, held = split
+        invalid = [{'rule': f'{name} {side}', 'values': {name: value}} for side, value in
+                   (('below_minimum', control['min'] - 1), ('above_maximum', control['max'] + 1))]
+        return [{name: value} for value in points], [{name: value} for value in held], invalid, {name: len(points)}, False
     rng = random.Random(int.from_bytes(hashlib.sha256(f'{seed}:{scope}'.encode()).digest(), 'big'))
     domains = {name: domain(controls[name], rng) for name in varied}
+    all_domains = {name: list(values) for name, values in domains.items()}
     numeric = [name for name in varied if controls[name]['type'] in ('integer', 'real')]
     discrete = [name for name in varied if controls[name]['type'] in ('enum', 'boolean')]
     if any(control['type'] in ('integer', 'real') and name not in numeric for name, control in controls.items()):
         raise ValueError('a fixed numeric coordinate cannot be independent of the base')
     valid = lambda point: all(evaluate(tree, point) for tree in trees)
     examples = [case.get('values', {}) for case in examples]
+    corners = []
+    if len(numeric) > 1:
+        for values in itertools.product(*([controls[name]['min'], controls[name]['max']] for name in numeric)):
+            point = {**base, **dict(zip(numeric, values))}
+            if valid(point):
+                corners.append(point)
+    for name in numeric:
+        control = controls[name]
+        if control['type'] != 'integer' or control['max'] - control['min'] > 14:
+            continue
+        values = list(range(control['min'], control['max'] + 1))
+        possible = [value for value in values if value != base[name] and valid({**base, name: value})]
+        seen = [base[name]] + [point[name] for point in examples if name in point]
+        for count in range(min(7, len(possible)), -1, -1):
+            for extra in itertools.combinations(possible, count):
+                excluded = excluded_values(seen + list(extra))
+                if any(value not in excluded for value in values):
+                    domains[name] = [base[name], *extra]
+                    break
+            else:
+                continue
+            break
     variations = [dict(base)]
     counts = {}
     for name in varied:
@@ -243,14 +435,16 @@ def generate(scope, spec, trees, examples, seed):
                     break
             else:
                 raise ValueError(f'cannot cover value {value!r} for {name}')
-    corners = [[controls[name]['min'], controls[name]['max']] for name in numeric]
-    for values in itertools.product(*corners) if len(numeric) > 1 else ():
-        point = {**base, **dict(zip(numeric, values))}
-        if point not in variations and valid(point):
+    for point in corners:
+        if point in variations:
+            continue
+        candidate_points = variations + examples + [point]
+        excluded = {name: excluded_values([p[name] for p in candidate_points if name in p]) for name in numeric}
+        if all(any(Fraction(str(value)) not in excluded[name] for value in all_domains[name]) for name in numeric):
             variations.append(point)
     for name in varied:
         counts[name] = len({p[name] for p in variations if all(p[other] == base[other] for other in controls if other != name)})
-    combos = list(itertools.product(*(domains[name] for name in discrete))) if discrete and math.prod(len(domains[name]) for name in discrete) <= 4096 else []
+    combos = feasible_discrete(spec, trees, discrete, [domains[name] for name in discrete])
     seen_combos = {tuple(p[name] for name in discrete) for p in variations + examples if all(name in p for name in discrete)}
     unseen = [combo for combo in combos if combo not in seen_combos]
     enum_limited = bool(discrete and combos and not unseen)
@@ -258,11 +452,12 @@ def generate(scope, spec, trees, examples, seed):
     for name in numeric:
         seen = {Fraction(str(p[name])) for p in variations + examples if name in p and type(p[name]) in (int, float)}
         excluded[name] = seen | {(a + b) / 2 for a in seen for b in seen if a != b} | {2 * a - b for a in seen for b in seen if a != b}
+    eligible_domains = {name: [value for value in all_domains[name] if Fraction(str(value)) not in excluded[name]] for name in numeric}
     held = []
-    for _ in range(0 if enum_limited and not numeric else 10000):
+    for _ in range(0 if (enum_limited and not numeric) or any(not values for values in eligible_domains.values()) else 10000):
         point = dict(base)
         for name in numeric:
-            point[name] = rng.choice(domains[name])
+            point[name] = rng.choice(eligible_domains[name])
         if discrete:
             combo = rng.choice(unseen or combos) if combos else tuple(rng.choice(domains[name]) for name in discrete)
             if not combos and combo in seen_combos:
@@ -274,10 +469,16 @@ def generate(scope, spec, trees, examples, seed):
             held.append(point)
             if len(held) == 2:
                 break
-    if len(held) < 2 and not (enum_limited and not numeric):
+    if len(held) < 2:
         raise ValueError('bounded search found fewer than two independent held-out points')
     invalid = []
     for name, control in controls.items():
+        if control['type'] in ('enum', 'boolean', 'text'):
+            value = None if control['type'] == 'text' else '__invalid_domain__'
+            while valid_value(control, value):
+                value += '_'
+            invalid.append({'rule': f'{name} outside_domain', 'values': {**base, name: value}})
+            continue
         if control['type'] not in ('real', 'integer'):
             continue
         lo, hi = control['min'], control['max']
@@ -291,10 +492,30 @@ def generate(scope, spec, trees, examples, seed):
                 if not math.isfinite(value):
                     raise ValueError(f'outside-bound precision exhausted for {name}')
             invalid.append({'rule': f'{name} {side}', 'values': {**base, name: value}})
-    invalid_domains = {name: domains[name] if name in domains else domain(control, rng) for name, control in controls.items() if control['type'] != 'text'}
+    invalid_domains = {name: all_domains[name] if name in all_domains else domain(control, rng) for name, control in controls.items() if control['type'] != 'text'}
     for index, tree in enumerate(trees):
+        proof = domain_entailment(tree, controls) or equivalent_rule(index, trees) or stronger_rule(index, trees)
+        if proof:
+            invalid.append({'rule': spec['constraints'][index]['expr'], 'source': spec['constraints'][index]['source'], 'proof': proof})
+            continue
         found = None
+        if tree[0] == 'numeric':
+            for name in numeric:
+                p0, p1 = {**base, name: 0}, {**base, name: 1}
+                def difference(point):
+                    return sum(coefficient * (Fraction(str(point[key])) if key else 1) for coefficient, key in tree[1]) - sum(coefficient * (Fraction(str(point[key])) if key else 1) for coefficient, key in tree[3])
+                start = difference(p0)
+                slope = difference(p1) - start
+                if slope:
+                    value = -start / slope
+                    candidate = int(value) if value.denominator == 1 else float(value)
+                    point = {**base, name: candidate}
+                    if valid_value(controls[name], candidate) and not evaluate(tree, point) and all(evaluate(other, point) for j, other in enumerate(trees) if j != index):
+                        found = point
+                        break
         for name in invalid_domains:
+            if found is not None:
+                break
             for value in invalid_domains[name]:
                 point = {**base, name: value}
                 if not evaluate(tree, point) and all(evaluate(other, point) for j, other in enumerate(trees) if j != index):
@@ -302,6 +523,16 @@ def generate(scope, spec, trees, examples, seed):
                     break
             if found is not None:
                 break
+        if found is None:
+            candidates = {name: ([control['min'], control['max'], base[name]] if control['type'] == 'real' else list(range(control['min'], control['max'] + 1)) if control['type'] == 'integer' and control['max'] - control['min'] <= 30 else invalid_domains[name]) for name, control in controls.items() if name in invalid_domains}
+            for first, second in itertools.combinations(candidates, 2):
+                for a, b in itertools.product(candidates[first], candidates[second]):
+                    point = {**base, first: a, second: b}
+                    if not evaluate(tree, point) and all(evaluate(other, point) for j, other in enumerate(trees) if j != index):
+                        found = point
+                        break
+                if found is not None:
+                    break
         if found is None:
             for _ in range(10000):
                 point = {**base, **{name: rng.choice(values) for name, values in invalid_domains.items()}}
