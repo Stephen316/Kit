@@ -87,7 +87,7 @@ def ProjectWorking(entry):
             results.append(dict(status="held",reason=str(exc)[:240]))
             continue
         for step in steps:
-            result=dict(owner=step.id,rule=trial["rule"],status="held",build=None,native_acceptance="not_established")
+            result=dict(owner=step.id,name=step.name,rule=trial["rule"],status="held",build=None,native_acceptance="not_established")
             results.append(result)
             try:
                 row=OwnerInputs(raw,document,step,True)
