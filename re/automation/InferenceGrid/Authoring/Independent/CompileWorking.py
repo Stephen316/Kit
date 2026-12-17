@@ -69,6 +69,10 @@ def Compile(spec, requests, db):
                 candidate["capture_plan_digest"]=pin
             entry["cases"]=cases
             Guard(supervisor,snapshot,row[2]["feature"],recipe)
+            if recipe == "fillet-constant":
+                from WorkingRadius import RadiusTrial
+                sys.path.insert(0,str(Path(record["reader"])/"src"))
+                entry["inference"] = RadiusTrial(groups,findings,spec["build"])
             entry.update(status="prepared",reason="native owner admission required")
         except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
             entry["reason"]=str(error)[:300]
