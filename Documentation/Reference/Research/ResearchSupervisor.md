@@ -596,3 +596,5 @@ For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes
 For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.
 
 For strict working parts, [working property scopes](../../Changes/Research/Inference/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
+
+For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
