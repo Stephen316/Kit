@@ -576,3 +576,5 @@ For parked P04 cases, follow [measured cut recovery](../../Changes/Research/Work
 For source build attribution see [working build receipts](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingBuildReceipts.md).
 
 For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
+
+See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredTimelineOwners.md) for per-source feature type comparisons and [cut admission](../../Changes/Research/Workers/SolidWorks/Extrusions/DisjointCutAdmission.md) for validation holds.
