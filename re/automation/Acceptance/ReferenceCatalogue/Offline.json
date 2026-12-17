@@ -10,7 +10,7 @@
   ],
   "source_revision": "fcee1cbcda06532c1e9e7c0b8ea10e44d9b0c332",
   "base_revision": "86073ce86a36dc50adfc8b1dd278d0114c0eb061",
-  "delivery_pr": null,
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/660",
   "python_version": "3.14.6",
   "interop_build": "34.4.1.1011",
   "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
@@ -26,7 +26,16 @@
     "skipped": 0,
     "seconds": 109.86
   },
-  "source_pin_checks": "running after exact LF normalization",
+  "source_pin_checks": {
+    "status": "passed",
+    "tests": 5,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 213.58,
+    "report": "SourceReport.xml",
+    "working_bytes": "exact committed LF bytes",
+    "checked_code_revision": "fcee1cbcda06532c1e9e7c0b8ea10e44d9b0c332"
+  },
   "initial_source_pin_failure": {
     "tests": 5,
     "reason": "task written CRLF bytes differed from committed LF bytes",
@@ -138,5 +147,6 @@
     "positive offset domain only",
     "other written variations remain unsupported"
   ],
-  "exit_condition": "offline compiler process and source integrity evidence plus published scoped PR; native acceptance and parent programme remain open"
+  "exit_condition": "offline compiler process and source integrity evidence plus published scoped PR; native acceptance and parent programme remain open",
+  "total_final_checks": 38
 }
