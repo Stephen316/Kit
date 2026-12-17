@@ -65,6 +65,36 @@ def RunPairs(spec,batch,registry):
                                 check_owner=ledger.check_owner)
                 for index,case in enumerate(evidence):
                     ledger.admit(pin,index,set(case["tokens"]))
-                receipt["validation"]=QualifyCases(path,pin,evidence,ledger.check_owner)
+                qualification=QualifyCases(path,pin,evidence,ledger.check_owner)
+                qualification["plan_replay"]=replay
+                receipt["validation"]=qualification
+                PublishAndApply(spec,batch,recipe,ledger,path,pin,receipt)
         except (ValueError,TypeError,KeyError,RuntimeError,OSError,sqlite3.Error,subprocess.SubprocessError) as exc:
             receipt["validation"]=dict(status="held",reason=str(exc)[:240])
+
+
+def PublishAndApply(spec,batch,recipe,ledger,path,pin,receipt):
+    from PublishExtrusion import Publish,Consume
+    from ProjectExtrusion import Project
+    reader=spec["working_reader"]
+    profile=spec["extrusion_owner"]
+    args=(ledger,reader,profile["config"],profile["sha256"])
+    publication=Publish(path,pin,receipt["validation"],*args,path.parent/(pin+".qualified.json"))
+    receipt["publication"]=publication
+    bound=(publication["path"],publication["sha256"],path,pin,*args)
+    measured={s for r in receipt["validation"]["evidence"] for s in r["matches"]}
+    sources={f["source"]:f["working_path"] for f in batch["experiments"][recipe]["findings"]}
+    for source,source_path in sources.items():
+        targets=batch["extrusions"]["targets"].get(source,[])
+        for target in targets:
+            if target.get("candidate")!=recipe:
+                continue
+            try:
+                if sha256(Path(source_path).read_bytes()).hexdigest()!=source:
+                    raise ValueError("working source changed")
+                if source in measured:
+                    target["measured"]=Consume(*bound,source_path,batch["extrusions"]["build"])
+                else:
+                    target["projection"]=Project(*bound,source_path,source,target["owner"])
+            except (ValueError,KeyError,TypeError,OSError) as exc:
+                target["projection_hold"]=str(exc)[:200]

@@ -287,8 +287,17 @@ if __name__=="__main__":
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
         batch=Compile(spec,requests,db)
     if spec.get("extrusion_owner") and batch["extrusions"].get("intents"):
-        from WorkingExtrusionCapture import RunPairs
-        RunPairs(spec,batch,path)
+        try:
+            subset={k:spec[k] for k in ("working_reader","extrusion_owner","extrusion_intents")}
+            task={k:batch[k] for k in ("extrusions","capture_root","experiments")}
+            task["experiments"]={k:{"findings":v["findings"]} for k,v in batch["experiments"].items()
+                                 if v.get("mode")=="competing_controls"}
+            result=subprocess.run([sys.executable,"-I","-B",here/"RunExtrusionPairs.py"],
+                  input=json.dumps([subset,task,str(path)]).encode(),capture_output=True,timeout=420)
+            Require(result.returncode==0,result.stderr.decode(errors="replace")[-400:])
+            batch["extrusions"]=json.loads(result.stdout)
+        except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+            batch["extrusions"]["validation_hold"]=str(exc)[:400]
     sweep=batch["experiments"].get("revolve-midplane",{})
     if "midplane_owner" in spec and "inference" in sweep:
         from QualifyRadius import Qualify

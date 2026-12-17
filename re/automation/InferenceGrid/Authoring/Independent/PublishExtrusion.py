@@ -34,8 +34,12 @@ def Revalidate(intent_path, intent_sha256, qualification, reservations, working_
     import convert
     if not Path(convert.__file__).resolve(strict=True).is_relative_to(src):
         raise ValueError('loaded reader differs from frozen reader')
-    cases = Ingest(intent_path, intent_sha256, config_path, config_sha256)
+    replay=qualification.get("plan_replay")
+    cases = Ingest(intent_path, intent_sha256, config_path, config_sha256,
+                   replay=replay,check_owner=reservations.check_owner)
     actual = QualifyCases(intent_path, intent_sha256, cases, reservations.check_owner)
+    if replay:
+        actual["plan_replay"]=replay
     if actual != qualification or actual['status'] != 'qualified_field':
         raise ValueError('qualification does not match live independent evidence')
     Worktree(reader, reader_revision)
@@ -65,6 +69,10 @@ def Publish(intent_path, intent_sha256, qualification, reservations, working_rea
     if path.parent.resolve(strict=True) != path.parent or path.is_symlink():
         raise ValueError('publication destination redirected')
     raw = (json.dumps(publication, sort_keys=True, indent=2, allow_nan=False)+'\n').encode()
+    if path.exists():
+        if not path.is_file() or path.read_bytes()!=raw:
+            raise ValueError("conflicting extrusion publication")
+        return dict(path=str(path),sha256=sha256(raw).hexdigest(),status="revalidated_measured_fields")
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, 'O_BINARY', 0), 0o600)
     with os.fdopen(fd, 'wb') as stream:
         stream.write(raw)
