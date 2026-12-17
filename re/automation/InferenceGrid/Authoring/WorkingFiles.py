@@ -35,6 +35,11 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
+    holes=[]
+    if strict and source.suffix.lower()==".sldprt":
+        from interchange.history import HoleFeature
+        holes=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Cut" and not s.suppressed
+               and (isinstance(s.definition,HoleFeature) or getattr(s.definition,"object_data",{}).get("native_class")=="moSketchHole")]
     properties=None
     if strict and source.suffix.lower()==".sldprt" and doc.metadata.get("solidworks.part_text_properties",{}).get("status")=="unsupported":
         sys.path.append(str(Path(__file__).parent))
@@ -113,7 +118,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes}))
 
 
 def Save(path, value):
@@ -266,7 +271,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 if learning and strict and path.suffix.lower() == ".sldprt":
                     try:
                         requests.setdefault("working_timeline",{})[pin]=dict(path=key,document=str(target),
-                            document_sha256=entry["document"],revision=revision,revolve_owners=entry["revolve_owners"])
+                            document_sha256=entry["document"],revision=revision,revolve_owners=entry["revolve_owners"],hole_owners=entry["hole_owners"])
                         entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
                         print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
@@ -365,6 +370,10 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             current_challenge=Hash(run / "Challenges.json")
             for doc in documents.values():
                 from WorkingRectangles import Bind as BindRectangles, BindRadial
+                if doc["strict"] and doc.get("hole_owners"):
+                    from WorkingRectangles import BindHole
+                    doc["hole_profile"]=BindHole(doc,output/doc["directory"],batch.get("hole_profiles",{}))
+                    Save(output/doc["directory"]/"receipt.json",doc)
                 if doc["strict"] and doc.get("revolve_owners"):
                     doc["revolve_rectangle"]=BindRadial(doc,output/doc["directory"],batch.get("revolve_rectangles",{}))
                     Save(output/doc["directory"]/"receipt.json",doc)

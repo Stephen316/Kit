@@ -59,16 +59,7 @@ def BindRadial(entry,folder,transfer):
     if not result or result.get("status")!="provisional":
         return dict(status="held",reason=(result or transfer).get("reason","missing revolve profile evidence"))
     try:
-        raw=(folder/"document.json").read_bytes()
-        doc=json.loads(raw)
-        Check(entry["strict"] and sha256(raw).hexdigest()==entry["document"] and
-              doc["source"]["sha256"]==result["source"]==pin and
-              sha256(Path(entry["source"]).read_bytes()).hexdigest()==pin,"revolve profile inputs changed")
-        Check(result["publication"] is False and result["native_acceptance"]=="not_established" and
-              result["build_basis"]=="source_attestation" and result["build_evidence"] and
-              all(e["source"]==pin and e["build"]==result["build"] and e["checkpoint"] and e["native"]
-                  for e in result["build_evidence"]) and
-              result["program_sha256"]==transfer["program"]["sha256"],"unbound revolve evidence")
+        doc=BoundDocument(entry,folder,transfer,result)
         fields=result["fields"]
         step,=[s for s in doc["feature_timeline"]["$tuple"] if s["attributes"].get("native_type")=="Revolve"]
         sketch,=[s for s in doc["sketches"]["$tuple"] if s["id"]==fields["owner"]]
@@ -89,6 +80,48 @@ def BindRadial(entry,folder,transfer):
             param,=[p for p in doc["parameters"]["$tuple"] if p["id"]==field["parameter"]]
             Check(param["name"]==field["name"] and field["driving"] is True and
                   param["role"]["value"]=="driving","revolve driving dimension changed")
+        return dict(result,document=entry["document"])
+    except (TypeError,KeyError,ValueError,OSError) as exc:
+        return dict(status="held",reason=str(exc)[:240])
+
+
+def BoundDocument(entry,folder,transfer,result):
+    pin=entry["sha256"]
+    raw=(folder/"document.json").read_bytes()
+    doc=json.loads(raw)
+    Check(entry["strict"] and sha256(raw).hexdigest()==entry["document"] and
+          doc["source"]["sha256"]==result["source"]==pin and
+          sha256(Path(entry["source"]).read_bytes()).hexdigest()==pin,"sketch inputs changed")
+    Check(result["publication"] is False and result["native_acceptance"]=="not_established" and
+          result["build_basis"]=="source_attestation" and result["build_evidence"] and
+          all(e["source"]==pin and e["build"]==result["build"] and e["checkpoint"] and e["native"]
+              for e in result["build_evidence"]) and
+          result["program_sha256"]==transfer["program"]["sha256"],"unbound sketch evidence")
+    return doc
+
+
+def BindHole(entry,folder,transfer):
+    result=transfer.get("targets",{}).get(entry["sha256"])
+    if not result or result.get("status")!="provisional":
+        return dict(status="held",reason=(result or transfer).get("reason","missing local hole evidence"))
+    try:
+        doc=BoundDocument(entry,folder,transfer,result)
+        fields=result["fields"]
+        step,=[s for s in doc["feature_timeline"]["$tuple"] if s["id"]==fields["feature"]]
+        Check(entry["hole_owners"]==[step["id"]] and step["sketch_id"]==fields["owner"] and
+              step["attributes"]["native_type"]=="Cut" and not step["suppressed"],"hole owner changed")
+        sketch,=[s for s in doc["sketches"]["$tuple"] if s["id"]==step["sketch_id"]]
+        circle,=[e for e in sketch["entities"]["$tuple"] if e["kind"]["value"]=="circle"]
+        geo=circle["geometry"]
+        Check(circle["id"]==fields["circle"] and geo["radius"]==fields["radius_mm"] and
+              2*geo["radius"]==fields["diameter_mm"] and
+              [geo["center"]["x"],geo["center"]["y"]]==fields["center_local_mm"],"local circle differs")
+        definition=step["definition"]
+        if definition["$type"]=="HoleFeature":
+            diameter=definition["diameter"]
+            Check(diameter["unit"]=="mm" and diameter["value"]==fields["diameter_mm"],"hole diameter differs")
+        else:
+            Check(definition["object_data"]["native_class"]=="moSketchHole","unexpected hole class")
         return dict(result,document=entry["document"])
     except (TypeError,KeyError,ValueError,OSError) as exc:
         return dict(status="held",reason=str(exc)[:240])

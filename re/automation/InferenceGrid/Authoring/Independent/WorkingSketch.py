@@ -45,7 +45,9 @@ def SketchTargets(inputs,timelines,spec,snapshot):
 
 
 def Transfer(kind,spec,targets,held):
-    if kind=="revolve_rectangle":
+    if kind=="hole_profile":
+        from SketchHoleProfile import Learn,FreezeCandidate
+    elif kind=="revolve_rectangle":
         from SketchRevolveConstruction import Learn,FreezeCandidate
     elif kind=="feature_rectangles":
         from SketchFeatureRectangles import Learn,FreezeCandidate

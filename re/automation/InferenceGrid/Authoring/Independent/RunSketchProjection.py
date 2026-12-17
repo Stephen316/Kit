@@ -7,7 +7,9 @@ import sys
 
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here),str(here.parent),str(here.parents[2])]
-if sys.argv[1:]==["revolve_rectangle"]:
+if sys.argv[1:]==["hole_profile"]:
+    from SketchHoleProfile import Project
+elif sys.argv[1:]==["revolve_rectangle"]:
     from SketchRevolveConstruction import Project
 elif sys.argv[1:]==["feature_rectangles"]:
     from SketchFeatureRectangles import Project

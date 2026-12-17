@@ -94,6 +94,12 @@ for source, item in data["documents"].items():
     if "timeline_candidates" in item:
         labels=item["timeline_candidates"]
         rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "hole_profile" in item:
+        hole=item["hole_profile"]
+        rows.append("  local hole profile " + hole["status"] + " " + hole.get("reason",""))
+        if hole.get("fields"):
+            h=hole["fields"]
+            rows.append(f"    {h['owner']} center {h['center_local_mm']} mm, diameter {h['diameter_mm']} mm, world position {h['world_position_status']}")
     if "revolve_rectangle" in item:
         radial=item["revolve_rectangle"]
         rows.append("  revolve profile " + radial["status"] + " " + radial.get("reason",""))

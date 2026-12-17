@@ -97,14 +97,17 @@ def Compile(spec, requests, db):
     circles={}
     feature_rectangles={}
     radial={}
+    holes={}
     if inputs:
         from WorkingSketch import SketchTargets,Transfer,Rectangles
         verified,unverified=SketchTargets(inputs,timelines,spec,snapshot)
-        revolve={pin for pin,item in inputs.items() if item.get("revolve_owners")}
-        if revolve:
-            valid={pin:v for pin,v in verified.items() if pin in revolve}
-            held={pin:v for pin,v in unverified.items() if pin in revolve}
-            radial=Transfer("revolve_rectangle",spec,valid,held) if valid else dict(targets=held)
+        def SelectedTransfer(kind,selector):
+            pins={pin for pin,item in inputs.items() if item.get(selector)}
+            valid={pin:v for pin,v in verified.items() if pin in pins}
+            held={pin:v for pin,v in unverified.items() if pin in pins}
+            return Transfer(kind,spec,valid,held) if valid else dict(targets=held)
+        holes=SelectedTransfer("hole_profile","hole_owners")
+        radial=SelectedTransfer("revolve_rectangle","revolve_owners")
         sketch_transfer=Transfer("length",spec,verified,unverified)
         Rectangles(spec,verified,sketch_transfer)
         feature_rectangles=Transfer("feature_rectangles",spec,verified,unverified)
@@ -332,7 +335,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,mirrors=mirrors,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,feature_rectangles=feature_rectangles,revolve_rectangles=radial,measured_boss=measured_boss,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,mirrors=mirrors,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,feature_rectangles=feature_rectangles,revolve_rectangles=radial,hole_profiles=holes,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])
