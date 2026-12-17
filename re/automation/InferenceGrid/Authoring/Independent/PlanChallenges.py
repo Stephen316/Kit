@@ -11,17 +11,22 @@ from ProgressCapture import Guard,PreviouslyPlanned,CaseKey,Worktree
 
 def observed(case,slots,record):
     values={}
+    missing=[]
     for slot in slots:
         for name in record["fields"][slot]:
             field,_,owner=name.partition("@")
             if field in ("depth_mm","cut_depth_mm"):field="depth_m"
             readings=set()
             for s in case["samples"]:
-                feature,=[f for f in s["native"]["feature_tree"] if f["name"]==(owner or "RecipeFeature")]
+                matches=[f for f in s["native"]["feature_tree"] if f["name"]==(owner or "RecipeFeature")]
+                if len(matches)!=1 or matches[0]["suppressed"] or field not in (matches[0].get("operation") or {}):
+                    missing.append(dict(field=name,source=s["source"],reason="missing active native owner"))
+                    continue
+                feature=matches[0]
                 readings.add(feature["operation"][field])
             Require(len(readings)>=2,"control lacks required variation: "+name)
             values[name]=sorted(readings)
-    return values
+    return values,missing
 
 def choose(row,used):
     from InferenceGrid.Authoring.ReadCases import MakeCase
@@ -95,8 +100,8 @@ def run(args,db):
     for recipe,targets in recipes.items():
         row=next(r for group in groups.values() for r in group if r[2]["case"]["recipe"]==recipe)
         control=CaseEvidence(row)
-        values=observed(control,targets,record)
-        cases=choose(row,used)
+        values,missing=observed(control,targets,record)
+        cases=[] if missing else choose(row,used)
         feature=row[2]["feature"]
         try:
             Guard(supervisor,snapshot,feature,recipe)
@@ -107,7 +112,7 @@ def run(args,db):
             case=candidate["selection"]["case"]
             PreviouslyPlanned(state,case)
             Require(all(CaseKey(case)!=CaseKey(c) for c in claimed),"claimed case")
-        proposals[recipe]=dict(slots=targets,feature=feature,control=control["source"],observed=values,
+        proposals[recipe]=dict(slots=targets,feature=feature,control=control["source"],observed=values,missing=missing,
             cases=cases,reason=reason,stop="one explicit case only, re-evaluate after return or refusal")
         print(recipe,len(cases),reason,flush=True)
     cases=[c for p in proposals.values() for c in p["cases"]]
