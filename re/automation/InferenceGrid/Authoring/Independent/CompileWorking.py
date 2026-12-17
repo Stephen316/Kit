@@ -69,6 +69,12 @@ def Compile(spec, requests, db):
                         **RunMass(groups,targets,spec,revision,snapshot))
         except (ValueError,KeyError,TypeError,OSError,SyntaxError) as exc:
             mass["reason"]=str(exc)[:240]
+    measured_targets=requests.pop("measured_boss",{})
+    measured_boss={}
+    if measured_targets:
+        from AutomaticMeasuredBoss import ProjectBatch
+        sys.path.insert(0,str(Path(record["reader"])/"src"))
+        measured_boss=ProjectBatch(measured_targets,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])
     cuts=requests.pop("working_cuts",[])
     if cuts:
         from WorkingCut import PlanWorkingCut
@@ -276,7 +282,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])

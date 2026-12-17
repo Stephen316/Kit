@@ -175,6 +175,8 @@ def Run(inputs, run, reader, learning=None):
                         if strict:
                             from Independent.WorkingCut import CutFindings, IsCut
                             cuts=CutFindings(target.read_bytes(),entry)
+                            if entry.get("cut_read"):
+                                requests.setdefault("measured_boss",{})[pin]=key
                             if cuts:
                                 requests.setdefault("working_cuts",[]).extend(cuts)
                             for proposal in work["proposals"]:
@@ -229,6 +231,13 @@ def Run(inputs, run, reader, learning=None):
                     from Independent.WorkingCut import BindCut
                     doc["cut_projection"]=BindCut(doc,cut)
                     Save(output / doc["directory"] / "receipt.json",doc)
+                measured=batch.get("measured_boss",{}).get("results",{}).get(doc["sha256"])
+                if measured:
+                    if Hash(Path(doc["source"])) != doc["sha256"]:
+                        errors[doc["source"]]="source changed during boss comparison"
+                    else:
+                        doc["measured_boss"]=measured
+                        Save(output / doc["directory"] / "receipt.json",doc)
                 projected=batch.get("extrusions",{}).get("targets",{}).get(doc["sha256"])
                 if projected and Hash(Path(doc["source"]))==doc["sha256"]:
                     doc["extrusion_candidates"]=projected

@@ -66,6 +66,12 @@ for source, item in data["documents"].items():
         rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
+    if "measured_boss" in item:
+        boss=item["measured_boss"]
+        if boss["status"]=="native_field_match":
+            rows.append("  measured boss depth " + json.dumps(dict(owner=boss["owner"],value_m=boss["native_depth_m"],build=boss["build"],status=boss["status"])))
+        else:
+            rows.append("  boss comparison " + boss["status"] + " " + boss.get("reason",""))
     if "cut_projection" in item:
         rows.append("  cut " + json.dumps(item["cut_projection"]))
     if "projection" in item:
