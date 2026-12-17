@@ -1,0 +1,5 @@
+﻿# Working assembly placement receipt
+
+`WorkingAssemblyPlacement.Annotate(entry, folder, reader)` runs the source placement audit in a fresh pinned-reader process for a strict working assembly receipt. It verifies the working document, source digest, reader revision and source binding, saves `AssemblyPlacement.json` in the output folder, and adds a digest and coverage counts to `entry["assembly_placement"]`. Rejected evidence records a held status. The hook does not alter existing findings, claims, acceptance state or capture permissions. See the [source placement audit](AssemblySourcePlacementAudit.md) for interpretation and limitations.
+
+A scratch execution using the retained outside assembly receipt and document recorded two placements, three mates and six entities. Incorrect source and document pins, and a non-strict receipt, were held. The artifact and test were confined to scratch; no native capture ran. This is serialized reader consistency, not mate resolution or native acceptance.
