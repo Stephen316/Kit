@@ -64,7 +64,7 @@ def ReadProposal(learning, challenge, run):
                 "working tangent owner does not have a pinned opposite-setting control")
         owner = row["source"], row["document"], row["owner"]
         Require(owners.setdefault(owner, observed) is observed, "contradictory working tangent owner observations")
-    return plan["snapshot"], len(owners)
+    return plan["snapshot"], len(owners), plan["reader"]
 
 
 def Prepare(run):
@@ -91,7 +91,7 @@ def Attach(learning, tangent_challenge, run, *, dispatch=False):
         if tangent_challenge["status"] == "held":
             return dict(result, reason=tangent_challenge.get("reason", "working tangent controls remain held"))
         run = Canonical(run)
-        snapshot, owners = ReadProposal(learning, tangent_challenge, run)
+        snapshot, owners, reader = ReadProposal(learning, tangent_challenge, run)
         radius_profile = learning["radius_owner"]
         guard_config = Canonical(radius_profile["config"])
         settings = Read(guard_config, radius_profile["sha256"])
@@ -111,6 +111,12 @@ def Attach(learning, tangent_challenge, run, *, dispatch=False):
                 "working tangent fixture guard has no fixed capture allowance")
         capture = Dispatch(profile, request, request_pin, snapshot,
                            live=dispatch and profile.get("automatic") is True)
-        return dict(result, status=capture["status"], reason=capture.get("reason"), capture=capture)
+        result["capture"] = capture
+        if capture.get("report_sha256"):
+            from TangentFixtureComparison import Attach as Compare
+            comparison = Compare(run, profile, snapshot, request_pin, capture, reader, learning["build"],
+                                 tangent_challenge["sha256"])
+            return dict(result, status=comparison["status"], reason=comparison["reason"], comparison=comparison)
+        return dict(result, status=capture["status"], reason=capture.get("reason"))
     except ERRORS as error:
         return dict(result, reason=str(error)[:300])

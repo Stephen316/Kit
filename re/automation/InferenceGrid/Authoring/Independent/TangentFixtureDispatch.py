@@ -267,7 +267,12 @@ def Existing(claims, output, profile, snapshot, request_sha256):
         Require(report_pin is not None, "tangent fixture allowance already charged without sealed completion")
         result = Read(output / REPORT, report_pin)
         author = AuthorSeal(output, request_sha256)
-        Require(result["author"] == author and result["reopen"] == ReopenSeal(output, request_sha256, author),
+        reopen = ReopenSeal(output, request_sha256, author)
+        expected = {(phase, "complete", sha256(Record(receipt)).hexdigest())
+                    for phase, receipt in zip(PHASES, (author, reopen), strict=True)}
+        Require(result["author"] == author and result["reopen"] == reopen
+                and result["status"] == reopen["status"] and result["reason"] == reopen["reason"]
+                and set(db.execute("SELECT phase,status,receipt FROM phases")) == expected,
                 "sealed tangent fixture completion changed")
     return dict(result, report_sha256=report_pin, replayed=True)
 
