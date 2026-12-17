@@ -163,9 +163,11 @@ def Run(inputs, run, reader, learning=None):
                         if strict:
                             for proposal in work["proposals"]:
                                 recipes = sorted({plan["recipe"] for plan in proposal["planner_candidates"]})
-                                if len(recipes) != 1:
+                                if len(recipes) != 1 and proposal["feature"].get("native_type") != "Extrusion":
                                     continue
                                 for recipe in recipes:
+                                    if len(recipes) > 1 and not recipe.startswith("extrude-"):
+                                        continue
                                     if recipe == entry.get("projection", {}).get("slot"):
                                         continue
                                     finding = dict(source=pin, document=entry["document"],

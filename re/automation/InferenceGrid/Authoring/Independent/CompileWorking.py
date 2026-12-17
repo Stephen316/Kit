@@ -62,6 +62,10 @@ def Compile(spec, requests, db):
     for recipe, findings in sorted(requests.items()):
         Require(recipe in allowed, "unplanned recipe")
         entry = output[recipe] = dict(findings=findings, cases=[], status="held")
+        competing = all(len(f.get("alternatives", [])) > 1 for f in findings)
+        if competing:
+            Require(recipe.startswith("extrude-"), "unsupported comparison family")
+            entry.update(capture_authorized=False, mode="competing_controls")
         row = next((r for g in groups.values() for r in g if r[2]["case"]["recipe"]==recipe),None)
         if row is None:
             entry["reason"]="no verified control"
@@ -109,7 +113,10 @@ def Compile(spec, requests, db):
             Guard(supervisor,snapshot,row[2]["feature"],recipe)
             if recipe == "fillet-constant" or (recipe=="revolve-midplane" and "midplane_owner" in spec):
                 entry["inference"]=trial
-            entry.update(status="prepared",reason="native owner admission required")
+            if competing:
+                entry.update(status="comparison_only",reason="ambiguous extrusion requires distinguishing evidence")
+            else:
+                entry.update(status="prepared",reason="native owner admission required")
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
             entry["reason"]=str(error)[:300]
     CheckFrozen(record)
