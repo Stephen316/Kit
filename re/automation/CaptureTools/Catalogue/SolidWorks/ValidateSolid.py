@@ -65,6 +65,7 @@ def ValidateSolid(CaseValue):
         "basis",
         "direction",
         "termination",
+        "native_depth_name",
     }:
         raise ValueError("unknown SOLIDWORKS authoring option")
     Options = {
@@ -73,6 +74,8 @@ def ValidateSolid(CaseValue):
         "termination": "blind",
         **Options,
     }
+    if "native_depth_name" in Options and (RecipeKey != "P03" or Options["native_depth_name"] is not True):
+        raise ValueError("native depth naming requires P03 and true")
     if Options["basis"] not in ("XY", "YZ", "XZ"):
         raise ValueError("SOLIDWORKS basis must be XY YZ or XZ")
     if type(Options["direction"]) is not int or Options["direction"] not in (-1, 1):

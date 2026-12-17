@@ -183,7 +183,7 @@ public sealed partial class SolidWorksCapture
                 && Math.Abs(Transform(V(line.IGetEndPoint2()),inverse)[axis]-value) < 1e-8;
         });
     }
-    static IFeature Extrusion(IModelDoc2 doc, IFeature sketch, string name, bool reverse, double depth, bool cut, bool through)
+    static IFeature Extrusion(IModelDoc2 doc, IFeature sketch, string name, bool reverse, double depth, bool cut, bool through, bool nativeDepthName=false)
     {
         doc.ClearSelection2(true);
         Check(sketch.Select2(false,0), "Select " + sketch.Name);
@@ -193,7 +193,11 @@ public sealed partial class SolidWorksCapture
             : manager.FeatureExtrusion2(true,false,reverse,0,0,depth,0,false,false,false,false,0,0,false,false,false,false,false,true,true,0,0,false);
         Check(feature != null, "Create " + name);
         feature.Name = name;
-        if (!through) FeatureDimension(feature,cut?"cut_depth_mm":"depth_mm",depth);
+        if (!through && !nativeDepthName) FeatureDimension(feature,cut?"cut_depth_mm":"depth_mm",depth);
+        if (!through && nativeDepthName) {
+            var dimension=Dimensions(feature).Single();
+            Check(Math.Abs(dimension.SystemValue-depth)<1e-8, "Native depth dimension differs");
+        }
         return feature;
     }
 
@@ -265,7 +269,8 @@ public sealed partial class SolidWorksCapture
                 var profile = EndSketch(doc,sketch,"RectangleSketch");
                 if (id != "P01")
                 {
-                    Extrusion(doc,profile,"BlindBoss",reverse,depth,false,false);
+                    Extrusion(doc,profile,"BlindBoss",reverse,depth,false,false,
+                        id=="P03" && configuredOptions != null && configuredOptions.ContainsKey("native_depth_name"));
                     if (id == "P04")
                     {
                         Check(doc.ForceRebuild3(false),"Rebuild parent boss");
@@ -654,6 +659,16 @@ public sealed partial class SolidWorksCapture
         Check(status==0 && Math.Abs(d.SystemValue-value)<1e-8,"Set " + name + ": " + status+" value "+d.SystemValue);
         Rebuild(doc);
     }
+    void SetConfigured(IModelDoc2 doc, string recipe, string name, double value)
+    {
+        if (recipe != "P03" || name != "depth_mm" || configuredOptions == null
+            || !configuredOptions.ContainsKey("native_depth_name")) { Set(doc,name,value); return; }
+        var owner=Features(doc).Single(feature=>feature.Name=="BlindBoss");
+        var dimension=Dimensions(owner).Single();
+        int status=dimension.SetSystemValue3(value,1,null);
+        Check(status==0 && Math.Abs(dimension.SystemValue-value)<1e-8,"Set native boss depth: " + status);
+        Rebuild(doc);
+    }
     Dictionary<string,object> Reopen(string path, string pin)
     {
         object status;
@@ -732,10 +747,10 @@ public sealed partial class SolidWorksCapture
                 string name=(string)edit["parameter"];
                 double multiplier=name=="angle_deg"?Math.PI/180:.001;
                 var suffix="edit-"+name+"-"+edit["value"];
-                Set(doc,name,Convert.ToDouble(edit["value"])*multiplier);
+                SetConfigured(doc,id,name,Convert.ToDouble(edit["value"])*multiplier);
                 var changed=Measure(doc,suffix,true);
                 saves.Add(Save(doc,path(suffix),true));
-                Set(doc,name,Convert.ToDouble(initial[name])*multiplier);
+                SetConfigured(doc,id,name,Convert.ToDouble(initial[name])*multiplier);
                 edits.Add(Row("parameter",name,"edited",changed,"restored",Measure(doc,"restored "+name,true),"saved_file",Filename(id,suffix)));
             }
             Units(doc,3);

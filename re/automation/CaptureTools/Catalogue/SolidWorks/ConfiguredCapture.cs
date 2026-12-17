@@ -131,7 +131,7 @@ public sealed partial class SolidWorksCapture
             Check(!double.IsNaN(number) && !double.IsInfinity(number) && number>0,
                 "Driving parameters must be finite and positive");
         }
-        Check(options != null && options.Count==3 && options.ContainsKey("basis")
+        Check(options != null && (options.Count==3 || (options.Count==4 && recipe=="P03" && options.ContainsKey("native_depth_name") && options["native_depth_name"] is bool && (bool)options["native_depth_name"])) && options.ContainsKey("basis")
             && options.ContainsKey("direction") && options.ContainsKey("termination"), "Invalid configured options");
         string basis=options["basis"] as string, termination=options["termination"] as string;
         Check(basis=="XY" || basis=="YZ" || basis=="XZ", "Unsupported configured support basis");

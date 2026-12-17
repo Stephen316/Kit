@@ -60,7 +60,7 @@ def CheckSolidReads(CaseValue, Observed):
         )
     Variants = {"units-inch": Options}
     if RecipeKey != "P05":
-        Variants["plane-yz"] = {"basis": "YZ", "direction": 1, "termination": "blind"}
+        Variants["plane-yz"] = {**Options, "basis": "YZ", "direction": 1, "termination": "blind"}
     if RecipeKey == "P03":
         Variants["direction-negative"] = {**Options, "direction": -1}
     if RecipeKey == "P04":

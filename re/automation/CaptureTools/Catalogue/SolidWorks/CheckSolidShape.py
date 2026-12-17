@@ -50,7 +50,13 @@ def CheckSolidShape(CaseValue, Observed):
         Expected = (
             radians(ParamValue) if ParamName == "angle_deg" else ParamValue / 1000
         )
-        Values = Dimensions.get(ParamName, [])
+        if RecipeKey == "P03" and ParamName == "depth_mm" and Options.get("native_depth_name"):
+            Owners = [Feature for Feature in Observed["feature_tree"] if Feature["name"] == "BlindBoss" and Feature["type"] == "Extrusion"]
+            if len(Owners) != 1 or len(Owners[0]["dimensions"]) != 1:
+                raise ValueError("SOLIDWORKS native boss depth owner is ambiguous")
+            Values = [Owners[0]["dimensions"][0]["system_value"]]
+        else:
+            Values = Dimensions.get(ParamName, [])
         if not Values or any(
             not isclose(Value, Expected, rel_tol=1e-9, abs_tol=1e-9) for Value in Values
         ):
