@@ -92,7 +92,7 @@ def LinkedDocument(content, files, components):
         labels, names = {}, set()
         for pin in sorted(expected):
             path = files[pin]
-            if (path.is_symlink() or path.name.casefold() in names
+            if (not path.is_file() or path.is_symlink() or path.name.casefold() in names
                     or path.resolve(strict=True) != path or path.suffix.casefold() != ".sldprt"):
                 raise ValueError("ambiguous component location")
             names.add(path.name.casefold())
