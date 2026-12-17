@@ -306,6 +306,69 @@ def Qualification(config, settings, output, children, attempts):
     return dict(state="starting", summary="checking independent native evidence")
 
 
+def FieldRead(name, spec, settings, output, children, attempts, finished):
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="rechecking independent field evidence")
+    source = Path(spec["source"]).resolve(strict=True)
+    root = Path(spec["root"]).resolve(strict=True)
+    Clean(root, spec["revision"])
+    raw = ReadBytes(source, 256*1024*1024)
+    Require(sha256(raw).hexdigest() == spec["source_sha256"], "changed part source")
+    if "validation" in spec:
+        validation = Path(spec["validation"]).resolve(strict=True)
+        binding = spec["validation_sha256"]
+    else:
+        policy = settings["independent_cohort"]
+        validation = Path(policy["output"]) / "Validation.json"
+        binding = sha256(ReadBytes(validation)).hexdigest()
+    proof = ReadBytes(validation)
+    Require(sha256(proof).hexdigest()==binding,"validation changed")
+    report = json.loads(proof)
+    slot = spec["slot"]
+    Require(report["baseline"] == spec["baseline"] and slot in report["qualified"]
+            and slot not in report["held"], "no independent qualification for " + slot)
+    token = digest(dict(spec=spec, proof=binding, supervisor=digest(settings)))
+    if name in finished:
+        prior = finished[name]
+        Require(prior["token"] == token and sha256(ReadBytes(Path(prior["detail"]))).hexdigest()==prior["sha256"],
+                "completed field receipt changed")
+        return prior
+    destination = output / ("Field-" + token + ".json")
+    temporary = output / ("Checking-" + token + ".json")
+    if child is None:
+        if any(k.startswith('qualified_read_') and v.poll() is None for k,v in children.items()):
+            return dict(state='running',summary='waiting for previous independent read')
+        if attempts.get(name) == token or temporary.exists():
+            return dict(state="held", summary="unchanged failed or interrupted field read")
+        attempts[name] = token
+        Publish(output / "Attempts.json", attempts)
+        script = root/"re/automation/InferenceGrid/Authoring/Independent/QualifiedRead.py"
+        with (output / ("Field-" + token + ".log")).open("ab") as log:
+            children[name] = subprocess.Popen([sys.executable, "-B", script, "--store", spec["store"],
+                "--validation", validation, "--baseline", spec["baseline"], "--slot", slot,
+                "--build", spec["build"], "--source", source, "--output", temporary], cwd=root,
+                stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        return dict(state="starting", summary="verifying " + slot)
+    Require(child.returncode==0 and attempts.get(name)==token, "field verification failed or evidence changed")
+    value = Load(temporary)
+    Require(value["revision"]==spec["revision"] and value["slot"]==slot and value["source"]==spec["source_sha256"]
+            and value["baseline"]==spec["baseline"] and value["build"]==spec["build"]
+            and value["validation_sha256"]==binding and value["rule"]==report["qualified"][slot]["rule"]
+            and value["portable_complete"] is False and value["native_acceptance"]=="not_established"
+            and value["fields"] and value["independent_cases"]>=2, "invalid field projection")
+    if destination.exists():
+        Require(ReadBytes(destination)==ReadBytes(temporary),"changed repeated projection")
+        temporary.unlink()
+    else:
+        temporary.rename(destination)
+    attempts.pop(name)
+    Publish(output/"Attempts.json",attempts)
+    finished[name] = dict(state="research",summary=f"{slot}: {len(value['fields'])} independently checked fields",
+                          token=token,detail=str(destination),sha256=sha256(ReadBytes(destination)).hexdigest())
+    return finished[name]
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -327,6 +390,7 @@ def Supervise(config):
         saved = output / "Attempts.json"
         attempts = Load(saved) if saved.exists() else {}
         children = {}
+        finished = {}
         observed = set()
         prior_run = output / "Supervisor.json"
         if prior_run.exists():
@@ -388,6 +452,15 @@ def Supervise(config):
                         workers["independent_cohort"] = Qualification(config, settings, output, children, attempts)
                     except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
                         workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
+            for number, request in enumerate(settings.get("field_reads", [])):
+                label = "qualified_read_" + str(number)
+                if "validation" not in request and state["workers"].get("independent_cohort",{}).get("state") in (
+                        "running","starting","waiting for native owner"):
+                    continue
+                try:
+                    state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    state["workers"][label] = dict(state="held",summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
