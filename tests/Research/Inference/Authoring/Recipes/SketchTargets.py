@@ -17,6 +17,8 @@ KSketchTargets = {
     "ellipse": "family:sketchconics:ellipse",
     "partial-ellipse": "family:sketchconics:partial-ellipse",
     "parabola": "family:sketchconics:parabola",
+    "dim-angular": "family:sketchdimensions:angular-dimension",
+    "dim-radius": "family:sketchdimensions:radius-dimension",
     "line": "family:sketchlines:line",
     "midpoint-line": "family:sketchlines:midpoint-line",
     "sketch-point": "family:sketchlines:point",
