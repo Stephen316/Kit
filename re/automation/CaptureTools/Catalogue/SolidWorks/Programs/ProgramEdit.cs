@@ -45,12 +45,34 @@ public sealed partial class SolidWorksCapture
         return Dimension.SystemValue*(FieldName.EndsWith("_deg")?180/Math.PI:1000);
     }
 
+    static IDimension SketchDriver(IFeature Owner,Dictionary<string,object> Program,string Parameter)
+    {
+        if(TextValue(MapValue(Program["profile"]),"recipe")!="dim-linked" || Parameter!="len_mm")
+            return Dimensions(Owner).Single(Found=>Found.Name==Parameter);
+        var Candidates=new List<IDimension>();
+        for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
+            var Display=(IDisplayDimension)Item;
+            if(!Display.IsLinked || Display.GetLinkedText()!="SharedSketchLength") continue;
+            var Annotation=Display.GetAnnotation() as IAnnotation;
+            if(Annotation==null) continue;
+            var Segments=Array(Annotation.GetAttachedEntities3()).Select(Value=>Value as ISketchSegment).Where(Value=>Value!=null).ToArray();
+            if(Segments.Length!=1) continue;
+            var Line=Segments[0] as ISketchLine;
+            if(Line==null) continue;
+            var Start=Line.IGetStartPoint2(); var End=Line.IGetEndPoint2();
+            if((Math.Abs(Start.X)<1e-8 && Math.Abs(Start.Y)<1e-8) || (Math.Abs(End.X)<1e-8 && Math.Abs(End.Y)<1e-8))
+                Candidates.Add((IDimension)Display.GetDimension2(0));
+        }
+        Check(Candidates.Count==1,"Linked driver must own the origin line");
+        return Candidates[0];
+    }
+
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         if(IsReferenceProgram(Program)) { ReferenceProgramEdit(Document,Program,Parameter,Value); return; }
         if(IsSketchProgram(Program)) {
             var Owner=Features(Document).Single(Found=>Found.Name=="RecipeProfile");
-            var Driver=Dimensions(Owner).Single(Found=>Found.Name==Parameter);
+            var Driver=SketchDriver(Owner,Program,Parameter);
             Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,"Set owned sketch driving dimension");
             Rebuild(Document);
             return;

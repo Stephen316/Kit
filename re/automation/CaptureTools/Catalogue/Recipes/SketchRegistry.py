@@ -7,6 +7,30 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "dim-driven": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"width_mm": 30, "height_mm": 20}, "units": {"width_mm": "mm", "height_mm": "mm"},
+        "domains": {"width_mm": (1.0, 1000.0), "height_mm": (1.0, 1000.0)},
+        "native_fields": {"width_mm": ("RecipeProfile", "profile.width_mm"), "height_mm": ("RecipeProfile", "profile.height_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("width_mm", 40), "written_recipe_sha256": "aea679f71fa4383fd0a6a082e22754a6e1e485827726bca5ebb00ddd00b011da",
+    },
+    "dim-linked": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"len_mm": 25}, "units": {"len_mm": "mm"}, "domains": {"len_mm": (1.0, 1000.0)},
+        "native_fields": {"len_mm": ("RecipeProfile", "profile.len_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("len_mm", 35), "written_recipe_sha256": "d5a07ed8c0367e4a0171f8053adefdab55800c3a8726d9464e8b36393e3b6d0f",
+    },
+    "dim-tolerance": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": ("bilateral", "limit"),
+        "written_edit": None, "written_recipe_sha256": "4b0db04791540c838b8e51f338b1ecc9671a11734fae0e3ae1d55a39b0407c06",
+    },
     "dim-angular": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

@@ -146,7 +146,7 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     if (
         not CaseValue["parameters"]
-        and CaseValue["recipe"] != "tangent-arc"
+        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance")
         and Types.count(17) != len(Expected["entities"])
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
@@ -170,7 +170,7 @@ def CheckSketch(CaseValue, Observed):
     for Name, Value in CaseValue["parameters"].items():
         Binding = Bindings[Name]
         Drivers = [
-            Dimension for Dimension in Owner["dimensions"] if Dimension["name"] == Name
+            Dimension for Dimension in Owner["dimensions"] if Dimension["full_name"] == Binding["full_name"]
         ]
         if (
             Binding["owner"] != "RecipeProfile"
@@ -183,6 +183,42 @@ def CheckSketch(CaseValue, Observed):
             or Drivers[0]["full_name"] != Binding["full_name"]
         ):
             raise ValueError("standalone sketch lost an owned driving dimension")
+    if CaseValue["recipe"] == "dim-driven":
+        Diagonals = [D for D in Owner["dimensions"] if D["name"] == "diagonal_mm"]
+        if len(Diagonals) != 1:
+            raise ValueError("driven diagonal dimension is absent or ambiguous")
+        D = Diagonals[0]
+        ExpectedDiagonal = (CaseValue["parameters"]["width_mm"]**2 + CaseValue["parameters"]["height_mm"]**2)**0.5
+        if D["driven_state"] != 1 or D["dimension_type"] != 2 or not Near(D["system_value"]*1000, ExpectedDiagonal):
+            raise ValueError("driven diagonal state, type or value differs")
+        Points = []
+        for Entity in Sketch["entities"]:
+            for Side in ("start", "end"):
+                if any(VectorNear(Entity[Side+"_mm"], Point) for Point in ([0,0,0], [CaseValue["parameters"]["width_mm"], CaseValue["parameters"]["height_mm"],0])):
+                    Points.append(dumps(Entity[Side+"_id"], sort_keys=True))
+        Actual = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E]
+        if len(set(Points)) != 2 or sorted(Actual) != sorted(set(Points)):
+            raise ValueError("driven diagonal attachments differ")
+    if CaseValue["recipe"] == "dim-linked":
+        Linked = [D for D in Owner["dimensions"] if D["is_linked"] and D["linked_text"] == "SharedSketchLength"]
+        if len(Linked) != 2 or len({D["full_name"] for D in Linked}) != 2 or any(D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, CaseValue["parameters"]["len_mm"]) for D in Linked):
+            raise ValueError("linked dimensions differ")
+        Attached = [dumps(E["id"], sort_keys=True) for D in Linked for E in D["attachments"] if "segment_type" in E]
+        Segments = [dumps(E["id"], sort_keys=True) for E in Sketch["entities"]]
+        if len(Attached) != 2 or sorted(Attached) != sorted(Segments):
+            raise ValueError("linked dimensions do not own both separate lines")
+    if CaseValue["recipe"] == "dim-tolerance":
+        Matches = [D for D in Owner["dimensions"] if D["name"] == "tolerance_length_mm"]
+        if len(Matches) != 1:
+            raise ValueError("toleranced dimension is absent or ambiguous")
+        D = Matches[0]; T = D.get("tolerance", {})
+        if (D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, 30)
+                or T.get("type") != 4 or T.get("minimum_status") != 0 or T.get("maximum_status") != 0
+                or not Near(T.get("minimum_m", float("nan"))*1000, -.1) or not Near(T.get("maximum_m", float("nan"))*1000, .1)):
+            raise ValueError("symmetric tolerance state, type or bounds differ")
+        Attached = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "segment_type" in E]
+        if len(Attached) != 1 or Attached[0] != dumps(Sketch["entities"][0]["id"], sort_keys=True):
+            raise ValueError("toleranced dimension owns a different line")
     DimensionRequirements = {"dim-angular": ("angle_deg", 3, "line"), "dim-radius": ("radius_mm", 5, "arc")}
     if CaseValue["recipe"] in DimensionRequirements:
         Name, Type, Kind = DimensionRequirements[CaseValue["recipe"]]

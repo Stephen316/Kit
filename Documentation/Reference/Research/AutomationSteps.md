@@ -3073,3 +3073,5 @@ The four [standalone sketch slot catalogue builders](../../Changes/Research/Infe
 The [ellipse and parabola sketch builders](../../Changes/Research/Inference/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.
 
 The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.
+
+The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.

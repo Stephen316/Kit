@@ -42,7 +42,17 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "dim-angular":
+    if Recipe == "dim-driven":
+        Width, Height = Params["width_mm"], Params["height_mm"]
+        Chain([(0,0),(Width,0),(Width,Height),(0,Height)],True)
+        Area, Regions = Width*Height, 1
+    elif Recipe == "dim-linked":
+        Length = Params["len_mm"]
+        Line((0,0),(Length,0))
+        Line((0,10),(Length,10))
+    elif Recipe == "dim-tolerance":
+        Line((0,0),(30,0))
+    elif Recipe == "dim-angular":
         Angle = Params["angle_deg"] * pi / 180
         Line((0,0), (20,0))
         Line((0,0), (20*cos(Angle), 20*sin(Angle)))

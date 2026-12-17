@@ -35,9 +35,18 @@ public sealed partial class SolidWorksCapture
             Check(Annotation!=null && !Annotation.IsDangling(),"Sketch dimension annotation missing or dangling");
             var Attached=Array(Annotation.GetAttachedEntities3());
             Check(Annotation.GetAttachedEntityCount3()==Attached.Length,"Sketch dimension attachment count differs");
-            Rows.Add(Row("name",Dimension.Name,"full_name",Dimension.FullName,"driven_state",Dimension.DrivenState,
+            var Data=Row("name",Dimension.Name,"full_name",Dimension.FullName,"driven_state",Dimension.DrivenState,
                 "system_value",Dimension.SystemValue,"dimension_type",Display.Type2,
-                "attachments",Attached.Select(DescribeEntity).ToArray()));
+                "attachments",Attached.Select(DescribeEntity).ToArray(),"is_linked",Display.IsLinked,
+                "linked_text",Display.IsLinked?Display.GetLinkedText():null);
+            var Tolerance=Dimension.Tolerance;
+            if(Tolerance!=null && Tolerance.Type==4) {
+                double Minimum,Maximum;
+                int MinStatus=Tolerance.GetMinValue2(out Minimum), MaxStatus=Tolerance.GetMaxValue2(out Maximum);
+                Data["tolerance"]=Row("type",Tolerance.Type,"minimum_m",Minimum,"maximum_m",Maximum,
+                                      "minimum_status",MinStatus,"maximum_status",MaxStatus);
+            }
+            Rows.Add(Data);
         }
         return Rows.ToArray();
     }
@@ -64,6 +73,7 @@ public sealed partial class SolidWorksCapture
                 if(Line!=null) {
                     Entity["start_mm"]=Scale(Transform(V(Line.IGetStartPoint2()),Inverse),1000);
                     Entity["end_mm"]=Scale(Transform(V(Line.IGetEndPoint2()),Inverse),1000);
+                    Entity["start_id"]=Line.IGetStartPoint2().GetID(); Entity["end_id"]=Line.IGetEndPoint2().GetID();
                 } else if(Ellipse!=null) {
                     Entity["center_mm"]=Scale(Transform(V(Ellipse.IGetCenterPoint2()),Inverse),1000);
                     Entity["major_mm"]=Scale(Transform(V(Ellipse.IGetMajorPoint2()),Inverse),1000);
@@ -112,7 +122,7 @@ public sealed partial class SolidWorksCapture
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeProfile");
         var Bindings=new Dictionary<string,object>();
         foreach(var Binding in MapValue(Program["bindings"])) {
-            var Driver=Dimensions(Owner).Single(Dimension=>Dimension.Name==Binding.Key);
+            var Driver=SketchDriver(Owner,Program,Binding.Key);
             Bindings[Binding.Key]=Row("owner",Owner.Name,"field",TextValue(MapValue(Binding.Value),"field"),
                 "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*(Binding.Key.EndsWith("_deg")?180/Math.PI:1000));
         }

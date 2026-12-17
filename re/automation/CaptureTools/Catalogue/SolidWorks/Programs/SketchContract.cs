@@ -13,6 +13,9 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"dim-driven",new[]{"width_mm","height_mm"}},
+        {"dim-linked",new[]{"len_mm"}},
+        {"dim-tolerance",new string[0]},
         {"dim-angular",new[]{"angle_deg"}},
         {"dim-radius",new[]{"radius_mm"}},
         {"ellipse",new[]{"major_mm","minor_mm"}},
@@ -41,6 +44,9 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"dim-driven","aea679f71fa4383fd0a6a082e22754a6e1e485827726bca5ebb00ddd00b011da"},
+        {"dim-linked","d5a07ed8c0367e4a0171f8053adefdab55800c3a8726d9464e8b36393e3b6d0f"},
+        {"dim-tolerance","4b0db04791540c838b8e51f338b1ecc9671a11734fae0e3ae1d55a39b0407c06"},
         {"dim-angular","95261e4d699eb2d376140b1f38d4b6e07627d94879898164f531c9e328e5baa5"},
         {"dim-radius","785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872"},
         {"ellipse","0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8"},

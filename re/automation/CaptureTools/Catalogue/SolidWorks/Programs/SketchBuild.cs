@@ -66,7 +66,39 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="dim-angular") {
+            if(Recipe=="dim-driven") {
+                double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
+                Manager.AddToDB=false;
+                var Edges=Rectangle(Document,Sketch,"XY",0,0,Width,Height,0);
+                var First=Corner(Sketch,"XY",0,0,0); var Opposite=Corner(Sketch,"XY",Width,Height,0);
+                SketchAnchor(Document,First);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",1,0),"width_mm",Width);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",0,0),"height_mm",Height);
+                Document.ClearSelection2(true); Select(First); Select(Opposite,true);
+                var Diagonal=SetName(Document.IAddDimension2(Width,Height,0),"diagonal_mm",Math.Sqrt(Width*Width+Height*Height));
+                Diagonal.DrivenState=1;
+                Check(Diagonal.DrivenState==1,"Rectangle diagonal must be driven");
+            } else if(Recipe=="dim-linked") {
+                double Length=Millimetres(Params,"len_mm");
+                var First=SketchLine(Document,0,0,Length*1000,0);
+                var Second=SketchLine(Document,0,10,Length*1000,10);
+                SketchRelation(Document,"sgHORIZONTAL",First); SketchRelation(Document,"sgHORIZONTAL",Second);
+                SketchAnchor(Document,SketchInterface<ISketchLine>(First).IGetStartPoint2());
+                SketchRelation(Document,"sgFIXED",SketchInterface<ISketchLine>(Second).IGetStartPoint2());
+                Document.ClearSelection2(true); Select(First); var A=Document.IAddDimension2(.02,-.01,0); SetName(A,"len_mm",Length);
+                Document.ClearSelection2(true); Select(Second); var B=Document.IAddDimension2(.02,.02,0); SetName(B,"peer_len_mm",Length);
+                Check(A.SetLinkedText("SharedSketchLength")==1 && B.SetLinkedText("SharedSketchLength")==1,"Link both sketch dimensions");
+                Check(A.IsLinked && B.IsLinked && A.GetLinkedText()=="SharedSketchLength" && B.GetLinkedText()=="SharedSketchLength","Read back shared dimension identity");
+            } else if(Recipe=="dim-tolerance") {
+                var Segment=SketchLine(Document,0,0,30,0);
+                SketchRelation(Document,"sgHORIZONTAL",Segment);
+                SketchAnchor(Document,SketchInterface<ISketchLine>(Segment).IGetStartPoint2());
+                var Dimension=EdgeDimension(Document,Segment,"tolerance_length_mm",.030);
+                var Tolerance=Dimension.Tolerance;
+                Check(Tolerance!=null,"Sketch dimension tolerance unavailable");
+                Tolerance.Type=4;
+                Check(Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null),"Set symmetric tolerance");
+            } else if(Recipe=="dim-angular") {
                 double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
                 var Guide=SketchLine(Document,0,0,20,0);
                 var Target=SketchLine(Document,0,0,20*Math.Cos(Angle),20*Math.Sin(Angle));
