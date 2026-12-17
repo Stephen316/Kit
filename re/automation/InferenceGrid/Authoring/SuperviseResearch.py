@@ -221,7 +221,17 @@ def Replay(config, settings, output, children, attempts):
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="comparing retained archives")
     from DecodeRegistry import Prepare, Restore
-    identity, plans, _, bound, _, _ = Prepare(config)
+    typed = None
+    options = []
+    if "typed_offset" in settings:
+        spec = settings["typed_offset"]
+        Require(isinstance(spec, dict) and set(spec) == {"reader", "revision"}
+                and isinstance(spec["reader"], str) and Path(spec["reader"]).is_absolute()
+                and isinstance(spec["revision"], str) and len(spec["revision"]) == 40,
+                "typed offset requires an absolute reader and a full revision")
+        typed = Path(spec["reader"]).resolve(strict=True), spec["revision"]
+        options = ["--typed-offset-reader", str(typed[0]), "--typed-offset-revision", typed[1]]
+    identity, plans, _, bound, _, _ = Prepare(config, typed)
     Require(bound == settings and identity["revision"] == settings["revision"], "replay configuration changed")
     token = digest(identity)
     target = output / ("Replay-" + token)
@@ -249,7 +259,7 @@ def Replay(config, settings, output, children, attempts):
     Publish(output / "Attempts.json", attempts)
     with (output / "RetainedReplay.log").open("ab") as log:
         children["retained_replay"] = subprocess.Popen(
-            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target, *(["--resume"] if completed else [])],
+            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target, *options, *(["--resume"] if completed else [])],
             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return dict(state="starting", summary="comparing retained archives")
