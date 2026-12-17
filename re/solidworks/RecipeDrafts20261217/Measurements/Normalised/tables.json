@@ -1183,6 +1183,244 @@
         "pointer": "/family:tables:design-table-display/driving_edit/0"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "integrated-saved-ordered-text",
+      "phase": "saved",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "integrated-reopened-ordered-text",
+      "phase": "reopened",
+      "quantity": "ordered table text",
+      "unit": "text",
+      "expected": {
+        "reference": "source_ordered_text"
+      },
+      "comparison": "ordered",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/reopened_observations/2"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [

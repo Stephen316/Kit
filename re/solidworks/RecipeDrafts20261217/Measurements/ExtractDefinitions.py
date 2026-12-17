@@ -168,11 +168,25 @@ def main():
             observations = draft[scope][field]
             if not observations:
                 raise ValueError(f'{scope} {phase}: no draft evidence for missing phase')
-            pointer = '/' + scope.replace('~', '~0').replace('/', '~1') + '/' + field + '/0'
+            family = scope.split(':')[1]
+            index = 1 if (scope == 'family:document:document-properties' and phase == 'edited') or scope == 'family:tables:weld-table' else 0
+            if family == 'document' and phase == 'recomputed':
+                reason = 'The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound.'
+            elif family == 'properties':
+                reason = 'The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established.'
+            elif family == 'state':
+                reason = 'The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established.'
+            elif family == 'interchange':
+                reason = 'Restoration depends on the target retaining the original driving width; the captured passage requires checking that retained driver and baseline.'
+            elif family == 'tables':
+                reason = 'The passage makes linked weld expectations conditional on an established association; unsupported linkage remains unresolved.'
+            else:
+                reason = 'The passage requires property, configuration and linked-note expectations that have not yet been bound to this case.'
+            pointer = '/' + scope.replace('~', '~0').replace('/', '~1') + '/' + field + '/' + str(index)
             dispositions.append({'scope_id': scope, 'phase': phase,
                                  'source': {'path': draft_path.relative_to(ROOT).as_posix(), 'pointer': pointer},
-                                 'source_sha256': hashlib.sha256(observations[0].encode('utf-8')).hexdigest(),
-                                 'reason': 'No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references.'})
+                                 'source_sha256': hashlib.sha256(observations[index].encode('utf-8')).hexdigest(),
+                                 'reason': reason})
     write(HERE / 'PhaseDispositions.json', {'schema_version': 1, 'missing_phases': dispositions})
     write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes})
     rows = [json.dumps(gap, ensure_ascii=False, allow_nan=False) for gap in gaps]
