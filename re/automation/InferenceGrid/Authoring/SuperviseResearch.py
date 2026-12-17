@@ -220,32 +220,36 @@ def Replay(config, settings, output, children, attempts):
     child = children.get("retained_replay")
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="comparing retained archives")
-    from DecodeRegistry import Prepare
+    from DecodeRegistry import Prepare, Restore
     identity, plans, _, bound, _, _ = Prepare(config)
     Require(bound == settings and identity["revision"] == settings["revision"], "replay configuration changed")
     token = digest(identity)
     target = output / ("Replay-" + token)
     progress = target / "Progress.json"
+    if Busy(target / "Owner.sqlite3"):
+        return dict(state="running", summary="retained replay already owned")
+    completed = 0
     if progress.exists():
         report = Load(progress)
-        Require(report["status"] == "drained" and all(report[k] == v for k,v in identity.items()),
-                "incomplete or stale retained replay")
-        receipts = {p.name: sha256(ReadBytes(p)).hexdigest() for p in target.glob("*.json") if p != progress}
-        total = sum(len(rows) for _, _, _, rows in plans)
-        counts = report["counts"]
-        compared = counts.get("compared", 0)
-        Require(total and total == len(receipts) == compared + counts.get("held", 0)
-                and digest(receipts) == report["receipts"], "retained replay evidence changed")
-        complete = compared == total and not report["unsupported"] and not report["missing"]
-        return dict(state="drained" if complete else "held", detail=str(progress),
-                    summary=f"{compared}/{total} retained comparisons, {len(report['unsupported'])} unsupported")
-    if target.exists() or attempts.get("retained_replay") == token:
+        _, receipts, counts, _ = Restore(target, identity, plans)
+        completed = len(receipts)
+        if report["status"] == "drained":
+            total = sum(len(rows) for _, _, _, rows in plans)
+            compared = counts["compared"]
+            Require(total == completed and report["missing"] == [k for k,_,_,rows in plans if not rows]
+                    and set(receipts) == {p.name for p in target.glob("*.json") if p != progress},
+                    "incomplete retained replay")
+            complete = compared == total and not report["unsupported"] and not report["missing"]
+            return dict(state="drained" if complete else "held", detail=str(progress),
+                        summary=f"{compared}/{total} retained comparisons, {len(report['unsupported'])} unsupported")
+    marker = dict(token=token, completed=completed)
+    if attempts.get("retained_replay") == marker or (target.exists() and not completed):
         return dict(state="held", summary="no progress after retained replay")
-    attempts["retained_replay"] = token
+    attempts["retained_replay"] = marker
     Publish(output / "Attempts.json", attempts)
     with (output / "RetainedReplay.log").open("ab") as log:
         children["retained_replay"] = subprocess.Popen(
-            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target],
+            [sys.executable, "-B", Path(__file__).with_name("DecodeRegistry.py"), config, target, *(["--resume"] if completed else [])],
             cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return dict(state="starting", summary="comparing retained archives")

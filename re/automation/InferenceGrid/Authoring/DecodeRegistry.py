@@ -8,6 +8,8 @@
 
 import sys
 import json
+import sqlite3
+from contextlib import closing
 from concurrent.futures import ProcessPoolExecutor
 from itertools import batched
 import DimensionPass
@@ -185,46 +187,90 @@ def Prepare(config):
     return identity, plans, reader, settings, registry, operations
 
 
-def Run(config, output):
+def Tasks(plans):
+    for i in range(max(len(rows) for _, _, _, rows in plans)):
+        for key, worker, rule, rows in plans:
+            if i < len(rows):
+                yield key, worker, rule, rows[i]
+
+
+def Account(record, counts, coverage):
+    results = record.get("results", [])
+    Require(record["status"] in ("held", "compared") and
+            bool(results) == (record["status"] == "compared"), "invalid replay result")
+    for bucket in (counts, coverage[record["key"]]):
+        bucket["projections"] += len(results)
+        bucket["fields"] += sum(len(r["fields"]) for r in results)
+        bucket[record["status"]] += 1
+
+
+def Restore(output, identity, plans):
+    progress = output / "Progress.json"
+    receipts, counts, coverage = {}, Counter(), defaultdict(Counter)
+    tasks = iter(Tasks(plans))
+    if progress.exists():
+        saved = Load(progress)
+        Require(saved["status"] in ("drained", "running") and all(saved[k] == v for k,v in identity.items()),
+                "stale retained replay")
+        size = saved["completed"]
+        Require(type(size) is int and 0 < size <= sum(len(rows) for _,_,_,rows in plans), "invalid replay prefix")
+        for _ in range(size):
+            key, _, rule, row = next(tasks)
+            expected = dict(key=key, source=list(SourceKey(row)), rule=digest(rule))
+            path = output / (digest(expected) + ".json")
+            raw = ReadBytes(path)
+            record = json.loads(raw)
+            Require(path.name not in receipts and all(record[k] == v for k,v in expected.items()), "wrong comparison")
+            receipts[path.name] = sha256(raw).hexdigest()
+            Account(record, counts, coverage)
+        Require(digest(receipts) == saved["receipts"] and dict(counts) == saved["counts"]
+                and coverage == saved["coverage"], "retained replay evidence changed")
+    return tasks, receipts, counts, coverage
+
+
+def Run(config, output, resume=False):
+    output.mkdir(exist_ok=resume)
+    Require(output.resolve() == output.absolute(), "redirected replay directory")
+    with closing(sqlite3.connect(output / "Owner.sqlite3", timeout=0)) as owner:
+        owner.execute("BEGIN EXCLUSIVE")
+        return Execute(config, output)
+
+
+def Execute(config, output):
     identity, plans, reader, settings, registry, operations = Prepare(config)
     guard = config.parent
     index = Path(settings["output"]) / "Rules.json"
     revision, sdk, pins, unsupported = (identity[k] for k in ("revision","reader","sources","unsupported"))
-    output.mkdir(exist_ok=False)
-    receipts = {}
-    counts = Counter()
-    coverage = defaultdict(Counter)
-    summary = dict(**identity,
-                   native_acceptance="not_established", coverage=coverage, counts=counts, status="running")
-    tasks = ((key, worker, rule, rows[i]) for i in range(max(len(rows) for _, _, _, rows in plans))
-             for key, worker, rule, rows in plans if i < len(rows))
+    tasks, receipts, counts, coverage = Restore(output, identity, plans)
+    summary = dict(**identity, native_acceptance="not_established", coverage=coverage,
+                   counts=counts, status="running")
     with ProcessPoolExecutor(max_workers=4, initializer=Start, initargs=(reader,)) as pool:
         for batch in batched(tasks, 16):
             Require(not (guard / "Stop.json").exists() and Load(config) == settings
                     and Load(index) == registry == Index(settings, guard), "guard or registry changed")
             for token, record in pool.map(Compare, batch):
-                results = record.get("results", [])
-                counts["projections"] += len(results)
-                counts["fields"] += sum(len(r["fields"]) for r in results)
-                counts[record["status"]] += 1
-                scope = coverage[record["key"]]
-                scope[record["status"]] += 1
-                scope["projections"] += len(results)
-                scope["fields"] += sum(len(r["fields"]) for r in results)
+                Account(record, counts, coverage)
                 path = output / (token + ".json")
-                Require(not path.exists(), "duplicate rule and source")
+                Require(path.name not in receipts, "duplicate rule and source")
+                if path.exists():
+                    Require(Load(path) == json.loads(json.dumps(record)), "conflicting unfinished record")
                 Publish(path, record)
                 receipts[path.name] = sha256(ReadBytes(path)).hexdigest()
+            summary.update(completed=len(receipts), receipts=digest(receipts))
             Publish(output / "Progress.json", summary)
     Clean(ROOT, revision)
     Clean(reader, sdk)
     Require(Load(config) == settings and Load(index) == registry == Index(settings, guard)
             and Operations(settings, guard, pins, sdk) == operations
             and Candidates(Load(guard / "Status.json"), None)[2] == pins, "evidence changed")
-    summary.update(status="drained", receipts=digest(receipts), missing=[key for key, _, _, rows in plans if not rows])
+    Require(receipts and not (guard / "Stop.json").exists()
+            and {p.name for p in output.glob("*.json") if p.name != "Progress.json"} == set(receipts),
+            "unexpected replay contents or stop")
+    summary.update(status="drained", completed=len(receipts), receipts=digest(receipts), missing=[key for key, _, _, rows in plans if not rows])
     Publish(output / "Progress.json", summary)
     return 3 if unsupported or counts["held"] or summary["missing"] else 0
 
 
 if __name__ == "__main__":
-    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2])))
+    Require(len(sys.argv) == 3 or sys.argv[3:] == ["--resume"], "invalid replay arguments")
+    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]), len(sys.argv) == 4))
