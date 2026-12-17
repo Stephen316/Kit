@@ -77,7 +77,7 @@
       "stage": "decode"
     },
     {
-      "item": "Populated sketch block map rows are unqualified in the default CheckBlockOwner guard; generic graph reading checks ownership without requiring emptiness",
+      "item": "Populated sketch block map rows are unqualified in the default CheckBlockOwner guard",
       "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
       "section": "CheckBlockOwner",
       "kind": "unqualified record",
