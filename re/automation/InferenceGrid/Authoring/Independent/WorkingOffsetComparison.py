@@ -36,6 +36,16 @@ def Sha(value):
     return isinstance(value, str) and len(value) == 64 and not set(value) - set("0123456789abcdef")
 
 
+def BitCandidates(alternatives):
+    Require(alternatives and len(alternatives) == len({digest(s) for s in alternatives}),
+            "duplicate or missing frozen switch bit candidates")
+    for step in alternatives:
+        Require(step.keys() == {"offset", "mask", "flip"} and type(step["offset"]) is int
+                and -1024 * 1024 <= step["offset"] < 1024 * 1024 and type(step["mask"]) is int
+                and step["mask"] in (1, 2, 4, 8, 16, 32, 64, 128) and type(step["flip"]) is bool,
+                "unrecognized frozen switch bit candidate")
+
+
 def FrozenCandidates(record, build):
     gap = record["gaps"][FIELD]
     alternatives = gap["alternatives"]
@@ -43,13 +53,9 @@ def FrozenCandidates(record, build):
     Require(rule["build"] == build and FIELD not in rule["rules"] and gap["scope"] == SCOPE
             and gap["owner"] == OWNER and gap["field"] == "offset_reverse"
             and gap["reason"] == "ambiguous" and gap["discovery_exhausted"] is True
-            and 1 < gap["candidates"] == len(alternatives) == len({digest(s) for s in alternatives}),
+            and 1 < gap["candidates"] == len(alternatives),
             "crossed offset comparison requires the frozen ambiguous candidate roster")
-    for step in alternatives:
-        Require(step.keys() == {"offset", "mask", "flip"} and type(step["offset"]) is int
-                and -1024 * 1024 <= step["offset"] < 1024 * 1024 and type(step["mask"]) is int
-                and step["mask"] in (1, 2, 4, 8, 16, 32, 64, 128) and type(step["flip"]) is bool,
-                "unrecognized frozen offset bit candidate")
+    BitCandidates(alternatives)
     discovery = {tuple(row["source"]): row for row in record["discovery_proof"]}
     reserved = {tuple(row) for row in record["reserved_sources"]}
     receipts = {tuple(row["source"]): row for row in record["proof"]}
@@ -87,7 +93,7 @@ def FreezeRequest(proposal, proposal_pin, candidate_pin, config_pin, switch_read
                                            switch_reader=switch_reader, working_reader=proposal["reader"]["revision"]))
 
 
-def LoadReport(ctx, request, normalized, pins):
+def LoadReport(ctx, request, normalized, pins, *, label="crossed offset"):
     claim_id = sha256(json.dumps(CaseKey(normalized), sort_keys=True).encode()).hexdigest()
     claim_path = ctx.guard / "ProgressCapture" / (claim_id + ".json")
     if not claim_path.exists() and not claim_path.is_symlink():
@@ -99,21 +105,21 @@ def LoadReport(ctx, request, normalized, pins):
     Require(claim == dict(expected, folder=str(folder))
             and ReadTracked(folder / "ProgressCaptureRequest.json", pins) == request
             and ReadTracked(folder / "Admission.json", pins) == expected,
-            "crossed offset capture did not retain the exact pre-capture candidate freeze")
+            f"{label} capture did not retain the exact pre-capture candidate freeze")
     path = folder / "Report.json"
     if not path.exists() and not path.is_symlink():
         return claim_path, None, None
     report = ValidReport(ReadTracked(path, pins), folder, normalized)
     native = folder / "Native"
     batch = report["native_batch"]
-    Require(batch["case_count"] == 1 and Path(batch["directory"]) == native, "crossed offset report is not a single owned case")
+    Require(batch["case_count"] == 1 and Path(batch["directory"]) == native, f"{label} report is not a single owned case")
     config_pin = report["configuration_sha256"]
-    Require(Sha(config_pin), "invalid native offset case pin")
+    Require(Sha(config_pin), f"invalid {label} native case pin")
     base = native / ("Case" + config_pin[:16])
     manifest = ReadTracked(native / "BatchManifest.json", pins, batch["manifest_sha256"])
     Require(manifest == {"schema": 1, "cases": [{"configuration": str(base / "ConfiguredCase.json"), "output": str(base)}]}
             and ReadTracked(base / "ConfiguredCase.json", pins, config_pin) == normalized,
-            "crossed offset native manifest changed")
+            f"{label} native manifest changed")
     for phase in ("first", "second"):
         ReadTracked(base / (phase + "-owner.json"), pins)
         ReadTracked(base / (phase + "-native.json"), pins)
@@ -127,7 +133,7 @@ def LoadReport(ctx, request, normalized, pins):
     capture = Path(ctx.config["capture_root"]).resolve(strict=True)
     verified = json.loads(subprocess.check_output([sys.executable, "-I", "-B", "-c", code,
         str(capture / "re/automation"), str(base)], cwd=capture, input=json.dumps(normalized).encode(), timeout=120))
-    Require(dict(verified, native_batch=batch) == report, "crossed offset report differs from independently replayed custody")
+    Require(dict(verified, native_batch=batch) == report, f"{label} report differs from independently replayed custody")
     return claim_path, path, report
 
 
