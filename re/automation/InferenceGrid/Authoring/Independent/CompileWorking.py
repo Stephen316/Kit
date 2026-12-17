@@ -33,6 +33,7 @@ def Compile(spec, requests, db):
     Worktree(capture,state["source_pin"])
     groups, _, _ = Candidates(state,None)
     used = {r[0] for r in db.execute("select distinct token from exposure")}
+    exposed = frozenset(used)
     def Claims():
         return {p.name:ReadBytes(p) for p in (guard/"ProgressCapture").glob("*.json")}
     prior = Claims()
@@ -70,6 +71,13 @@ def Compile(spec, requests, db):
         if row is None:
             entry["reason"]="no verified control"
             continue
+        if competing:
+            try:
+                sys.path.insert(0,str(Path(record["reader"])/"src"))
+                from CompareExtrusions import Compare
+                entry["comparison"]=Compare(row,findings,spec["build"],exposed)
+            except (ValueError, KeyError, TypeError, OSError, ImportError, RuntimeError) as exc:
+                entry["comparison"]=dict(status="held",reason=str(exc)[:240])
         try:
             if recipe=="revolve-midplane" and "midplane_owner" in spec:
                 from WorkingMidplane import MidplaneTrial
