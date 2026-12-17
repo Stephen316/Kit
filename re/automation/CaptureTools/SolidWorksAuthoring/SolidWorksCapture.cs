@@ -357,6 +357,7 @@ public sealed partial class SolidWorksCapture
     }
     IModelDoc2 Open(string path, out object status, bool readOnly = false)
     {
+        int documentType=DocumentType(path);
         string pin=Hash(path);
         int initialDocuments=app.GetDocumentCount();
         var elapsed=System.Diagnostics.Stopwatch.StartNew();
@@ -368,7 +369,7 @@ public sealed partial class SolidWorksCapture
             var clock=System.Diagnostics.Stopwatch.StartNew();
             Exception operationFailure=null;
             try {
-                doc=app.OpenDoc6(path,DocumentType(path),readOnly ? 3 : 1,"",ref errors,ref warnings);
+                doc=app.OpenDoc6(path,documentType,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
                     "Open "+path+": errors "+errors+", warnings "+warnings);
                 Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
