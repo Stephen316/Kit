@@ -77,12 +77,17 @@ def main():
             if kind not in ("assembly", "drawing") or kind in kinds:
                 raise ValueError("demonstrators must cover assembly and drawing once each")
             compiled = CompileRecipe(fixture["case"])
+            compiled_bytes = canonical(compiled).encode("utf-8")
+            repeated_bytes = canonical(CompileRecipe(fixture["case"])).encode("utf-8")
+            if compiled_bytes != repeated_bytes:
+                raise ValueError(f"{kind} demonstrator compilation is not deterministic")
             program = compiled["options"]["program"]
             actual = compiled.get("document_kind", program.get("document_kind", "part"))
             if actual != kind:
                 raise ValueError(f"{kind} demonstrator compiled as {actual}")
             kinds.add(kind)
-            print(f"compiled {kind} demonstrator {compiled['recipe']}")
+            digest = hashlib.sha256(compiled_bytes).hexdigest()
+            print(f"compiled {kind} demonstrator {compiled['recipe']} twice identically; sha256 {digest}")
 
 
 if __name__ == "__main__":
