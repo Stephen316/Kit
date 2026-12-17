@@ -491,3 +491,5 @@ The learner also [replays pinned native experiments](../../Changes/Research/Work
 See [working challenge generation](../../Changes/Research/Workers/SolidWorks/Documents/WorkingChallenges.md) for executable controls and guard status.
 
 See [working fillet radius learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingRadiusInference.md) for the optional two-case native capture owner.
+
+[Structural fillet replay](../../Changes/Research/Workers/SolidWorks/Documents/StructuralFilletReplay.md) records unverified readings for additional owners.
