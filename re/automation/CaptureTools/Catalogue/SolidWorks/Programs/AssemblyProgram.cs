@@ -45,6 +45,8 @@ public sealed partial class SolidWorksCapture
             AddAssemblyComponent(Document,ConfigurationPath,Second,NumberValue(Parameters,"offset_mm"));
             Rebuild(Document);
             if(Parameters.ContainsKey("fixed")) {
+                SetAssemblyFixed(Document,First,false);
+                MoveAssemblyComponent(Document,ConfigurationPath,First,0);
                 SetAssemblyFixed(Document,First,true);
                 SetAssemblyFixed(Document,Second,false);
                 AssemblyOffset(Document,ConfigurationPath,Parameters,NumberValue(Parameters,"offset_mm"));
@@ -138,7 +140,12 @@ public sealed partial class SolidWorksCapture
 
     void AssemblyOffset(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters,double Offset)
     {
-        var Component=AssemblyComponent(Document,AssemblyDependency(ConfigurationPath,Parameters,"second_component"));
+        MoveAssemblyComponent(Document,ConfigurationPath,AssemblyDependency(ConfigurationPath,Parameters,"second_component"),Offset);
+    }
+
+    void MoveAssemblyComponent(IModelDoc2 Document,string ConfigurationPath,string PathValue,double Offset)
+    {
+        var Component=AssemblyComponent(Document,PathValue);
         var Transform=Component.Transform2;
         Check(Transform!=null,"Missing assembly component transform");
         double[] Data=Array(Transform.ArrayData).Select(Convert.ToDouble).ToArray();

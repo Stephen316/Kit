@@ -177,6 +177,9 @@ def check(root,reject=None):
             elif "assembly.report" in claim["snapshot"]["inputs"]:
                 from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
                 session,data,_,_=packet(root,db,claim)
+                different=deepcopy(data)
+                different["inputs"]["native.report"]["binding"]["artifact"]="bundle.0"
+                refuse(lambda:AssemblyInputs(session,different))
                 swapped=deepcopy(data)
                 swapped["inputs"]["part.0"]=swapped["inputs"]["part.1"]
                 refuse(lambda: AssemblyInputs(session,swapped))

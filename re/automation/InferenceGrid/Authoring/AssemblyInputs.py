@@ -31,7 +31,12 @@ def AssemblyInputs(session, packet):
             or execution["tool_version"] != packet["job"]["tool_version"]
             or records["application"] != "solidworks" or records.get("fixture_only")):
         raise ValueError("assembly capture was not accepted at this revision")
-    parents = {k:v for k,v in inputs.items() if k not in (*selected, "assembly.report")}
+    if "native.report" in inputs:
+        alias=inputs["native.report"]
+        if (alias["binding"]!=report["binding"] or alias["sha256"]!=report["sha256"]
+                or read_input(session,alias,64*1024*1024)!=read_input(session,report,64*1024*1024)):
+            raise ValueError("assembly report and native report differ")
+    parents = {k:v for k,v in inputs.items() if k not in (*selected, "assembly.report","native.report")}
     dependencies = {k:v for k,v in packet["dependencies"].items() if k != capture}
     if execution["input_sha256"] != {k:v["sha256"] for k,v in parents.items()}:
         raise ValueError("decoder inputs differ from the captured dependencies")

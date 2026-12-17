@@ -66,8 +66,7 @@ def RunDecode(SessionPath, ResultPath=None):
             from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
             if JobValue["options"]["application"] != "solidworks":
                 raise ValueError("assembly dependencies require SOLIDWORKS")
-            assembly_packet = dict(PacketValue, inputs={k: v for k, v in PacketValue["inputs"].items() if k != "native.report"})
-            Sources, parts, reopened = AssemblyInputs(SessionPath, assembly_packet)
+            Sources, parts, reopened = AssemblyInputs(SessionPath, PacketValue)
         else:
             Sources = ReadNative(SessionPath, PacketValue)
         from InferenceGrid.Authoring.EditDifferentials import CollectRecords, CompareRecords, BoundCase
@@ -124,6 +123,10 @@ def RunDecode(SessionPath, ResultPath=None):
                     "sha256": sha256(RawValue).hexdigest(),
                     "size_bytes": len(RawValue),
                 }
+        state=None
+        if parts is not None:
+            from InferenceGrid.Authoring.AssemblyStateDiscovery import StateEvidence
+            state=StateEvidence(Sources,reopened,NativeEvidence)
         differentials = []
         if pool:
             from InferenceGrid.Authoring.ProjectEdits import ProjectDraft
@@ -143,6 +146,7 @@ def RunDecode(SessionPath, ResultPath=None):
                         else "decode_unresolved"
                     ),
                     "samples": RecordsValue,
+                    **({"assembly_state":state} if state else {}),
                     **({"edit_differentials": differentials} if pool else {}),
                     "execution": Execution,
                     "portable_complete": False,

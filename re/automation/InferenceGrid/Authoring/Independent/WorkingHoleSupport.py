@@ -6,6 +6,7 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
+sys.path[:0]=[str(Path(__file__).resolve().parents[1]),str(Path(__file__).resolve().parents[3])]
 from OperationFields import Require,ReadBytes
 from ProgressCapture import Read,Worktree
 from Records import digest

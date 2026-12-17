@@ -549,6 +549,19 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
+    if learning and current_challenge and report.get("hole_support_challenge",{}).get("status")=="prepared":
+        try:
+            from Independent.WorkingHoleSupport import Attach as AttachSupport
+            raw=(run/"Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("hole support plan changed")
+            challenge=json.loads(raw)["hole_profiles"]["support_challenge"]
+            proof=AttachSupport(learning,challenge,run,Save,Hash)
+            report["hole_support_cycle"]=proof
+            if proof["status"]=="held":
+                errors["hole support cycle"]=proof["reason"]
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            errors["hole support cycle"]=str(exc)[:280]
     if learning and learning.get("cut_owner") and current_challenge:
         try:
             raw=(run / "Challenges.json").read_bytes()

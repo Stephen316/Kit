@@ -16,6 +16,8 @@ from InferenceGrid.Authoring.NativeProofs import ReadNativeProof
 # native capture completion and unresolved decoding must remain separate observable outcomes
 def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
     from InferenceGrid.Authoring.EditContrasts import DiscoveryRows, PlanContrasts
+    from InferenceGrid.Authoring.AssemblyStateDiscovery import Cross
+    states=[]
     comparisons = []
     Samples = {}
     with Ledger(Directory / "Store") as StateValue:
@@ -34,6 +36,11 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
                 ResultValue = loads(raw)
                 comparisons.extend(DiscoveryRows(PlanValue, NativeVerified, Submission, JobsValue,
                                                  ResultValue["result"]["records"]))
+                state=ResultValue["result"]["records"].get("assembly_state")
+                if state and len(Submission["samples"])==1:
+                    identity=Submission["samples"][0]
+                    if identity in NativeVerified and PlanValue["samples"][identity]["case"]["recipe"]=="assembly-component-state":
+                        states.append(state)
                 StatusValue = ResultValue["result"]["records"]["status"]
             elif StatesValue & {"failed", "rejected"}:
                 StatusValue = "failed"
@@ -93,6 +100,7 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
         "features": CountsValue,
         **({"edit_contrasts": list(PlanContrasts(comparisons))} if comparisons else {}),
         "samples": Samples,
+        **({"assembly_state":Cross(states)} if states else {}),
         "supervisor_failures": Failures,
         "native_verified_samples": len(NativeVerified),
         "portable_complete": False,

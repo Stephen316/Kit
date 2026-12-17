@@ -13,6 +13,9 @@ from pathlib import Path as FilePath
 from pytest import mark as CaseMark
 
 from tests.Research.SupervisorClient import KRepoRoot
+from tests.Research.Inference.Authoring.Recipes.FaceEdit.FaceEditTargets import (
+    KFaceEditTargets,
+)
 from tests.Research.Inference.Authoring.Recipes.CompileCases import KFixedOperations
 from tests.Research.Inference.Authoring.Recipes.LegacyCases import KLegacyCases
 from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
@@ -36,7 +39,14 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         | set(KSketchTargets)
         | set(KRefTargets)
         | set(KRelationTargets)
-        | {"pattern-mirror", "split-body", "pattern-linear", "pattern-circular", "hole-support-qualification"}
+        | {
+            "pattern-mirror",
+            "split-body",
+            "pattern-linear",
+            "pattern-circular",
+            "hole-support-qualification",
+            *KFaceEditTargets,
+        }
         | set(KFixedOperations)
     )
     Written = DecodeJson(
@@ -66,6 +76,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 *KSketchTargets,
                 *KRefTargets,
                 *KRelationTargets,
+                *KFaceEditTargets,
                 "pattern-mirror",
                 "split-body",
                 "pattern-linear",

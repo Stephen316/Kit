@@ -59,6 +59,8 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 if data.get("assembly_challenge"):
     rows.append("  assembly component state controls " + json.dumps(data["assembly_challenge"]))
+if data.get("hole_support_cycle"):
+    rows.append("  hole support validation " + json.dumps(data["hole_support_cycle"]))
 if data.get("hole_support_challenge"):
     rows.append("  hole support challenge " + json.dumps(data["hole_support_challenge"]))
 if data.get("offset_comparison"):

@@ -123,8 +123,8 @@ def LoadReport(ctx, request, normalized, pins, *, label="crossed offset"):
     for phase in ("first", "second"):
         ReadTracked(base / (phase + "-owner.json"), pins)
         ReadTracked(base / (phase + "-native.json"), pins)
-    ReadTracked(base / RECIPE / "measurements.json", pins)
-    ReadTracked(base / RECIPE / "receipt.json", pins)
+    ReadTracked(base / normalized["recipe"] / "measurements.json", pins)
+    ReadTracked(base / normalized["recipe"] / "receipt.json", pins)
     code = (
         "import json,sys;sys.path.insert(0,sys.argv[1]);"
         "from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid;"

@@ -612,3 +612,5 @@ To [resume a working read](../../Changes/Research/Inference/StrictWorkingResume.
 Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
 
 [Working feature controls](../../Changes/Research/Inference/WorkingFeatureControls.md) describes typed operation checks and independent support planning.
+
+[Assembly fixation discovery](../../Changes/Research/Inference/AssemblyStateLearning.md) covers automatic case generation, controller handoff and comparison of reciprocal fixed and floating edits.
