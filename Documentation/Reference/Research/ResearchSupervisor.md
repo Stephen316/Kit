@@ -565,6 +565,8 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 
 [Up-to-plane references](../../Changes/Research/Workers/SolidWorks/Extrusions/UpToPlaneReference.md) describes the provisional local datum recovery and the outstanding native retarget controls.
 
+[Boss Merge Result](../../Changes/Research/Workers/SolidWorks/Extrusions/BossMergeResult.md) identifies the authored native flag and its byte span on supported boss layouts.
+
 [Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
 
 [Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
