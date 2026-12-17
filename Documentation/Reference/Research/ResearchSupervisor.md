@@ -488,3 +488,4 @@ Configure [working field learning](../../Changes/Research/Workers/SolidWorks/Doc
 See [independent working save replay](../../Changes/Research/Workers/SolidWorks/Documents/IndependentWorkingReplay.md) for validation-only archive handling.
 See [working angle inference and offline experiment routing](../../Changes/Research/Workers/SolidWorks/Documents/WorkingAngleInference.md).
 The learner also [replays pinned native experiments](../../Changes/Research/Workers/SolidWorks/Documents/WorkingExperimentReplay.md) before returning a projection.
+See [working challenge generation](../../Changes/Research/Workers/SolidWorks/Documents/WorkingChallenges.md) for executable controls and guard status.
