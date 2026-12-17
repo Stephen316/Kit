@@ -1,0 +1,5 @@
+﻿# Read-only refill handoff
+
+`RefillHandoff.Handoff` accepts paths and SHA-256 pins for a supervisor status snapshot, its queue selection and catalogue. It checks the source revision, recomputes pending holds, preserves recorded retained holds, and invokes the existing `NextGrid` policy with held features excluded. It returns a proposed handoff with capture and launch authorization false. The supervisor must recompute from current inputs and enforce all existing pause, owner, budget and admission checks before acting. The proposal does not resolve a held feature; additional evidence and an explicit policy-supported reconciliation are needed for that.
+
+A fresh Python process used the 2026-12-17 runtime guard inputs. Run37 remained held on eight repeated features; the existing policy proposed 46 qualification cases for other features. No supervisor state was changed and no native capture ran. Cohort result files can change while this advisory calculation runs, so the proposal is not an immutable evidence receipt.
