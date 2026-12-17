@@ -1,4 +1,4 @@
-ï»¿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """Plan source-bound recovery of an existing parked catalogue cohort."""
 import json
 import sqlite3
