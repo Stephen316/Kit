@@ -64,8 +64,9 @@ def streams(words,data,display):
         require(len(copies)==6 and copies[0].offset==offset and copies[-1].offset+8<=feature.native_end
             and unpack_from("<d",data,copies[-1].offset)[0]==depth,
             "inconsistent blind scalar")
-        start=unpack_from("<d",data,offset+32)[0]
-        finish=unpack_from("<d",data,offset+56)[0]
+        points=unpack_from("<6d",data,offset+32)
+        require(all(isfinite(x) for x in points),"invalid depth coordinates")
+        (start,finish),=[(a,b) for a,b in zip(points[:3],points[3:]) if a!=b]
         require(isfinite(start) and start>depth and finish==start-depth and
             unpack_from("<d",data,copies[-2].offset)[0]==start-finish,"wrong cut endpoints")
     return dict(owner=cut.object_id,profile=cut.profile_id,end_condition=end.termination_code,
