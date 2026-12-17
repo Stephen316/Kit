@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [string]$InteropAssembly,
     [Parameter(Mandatory)] [string]$ExecutablePath,
-    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen')] [string]$Phase,
+    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen', 'sketch-identity')] [string]$Phase,
     [switch]$CompileOnly,
     [switch]$Batch,
     [string]$QueueDirectory,
@@ -52,7 +52,11 @@ $Annular = $Phase -in @('annular-restore', 'annular-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'
 }
-if ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
+if ($Phase -eq 'sketch-identity') {
+    if ($Batch -or $QueueDirectory) { throw 'Sketch identity requires its own fresh process.' }
+    [SolidWorksCapture]::CheckSketchIdentity($CaseFile)
+}
+elseif ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
 elseif ($QueueDirectory) {
     if ($SourceRevision -cnotmatch '^[0-9a-f]{40}$' -or
         (Resolve-Path -LiteralPath $QueueDirectory).Path -cne $Destination) { throw 'Invalid routine queue identity.' }
@@ -68,6 +72,7 @@ $Mutex = [Threading.Mutex]::new($false, 'Local\KitResearchControllerOracle')
 $Acquired = $false
 $Native = $null
 $ExitObserved = $false
+$NativeExitCode = $null
 $ForcedCleanup = $false
 $Failure = $null
 $RpcLost = $false
@@ -141,10 +146,11 @@ try {
             Where-Object { $_.Id -ne $ProcessId } | Sort-Object Id |
             ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
         $UnrelatedUnchanged = ($ExistingProcesses -join ',') -ceq ($RemainingProcesses -join ',')
+        if ($Native.HasExited) { $NativeExitCode = $Native.ExitCode }
         $Native.Dispose()
         if (-not (Test-Path -LiteralPath $Destination)) { [IO.Directory]::CreateDirectory($Destination) | Out-Null }
         $OwnerPath = Join-Path $Destination ($Phase + '-owner.json')
-        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup }
+        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup; native_exit_code = $NativeExitCode }
         $Owner.existing_processes_before = $ExistingProcesses
         $Owner.existing_processes_after = $RemainingProcesses
         $Owner.unrelated_processes_preserved = $UnrelatedUnchanged
@@ -174,4 +180,8 @@ if (-not $ExitObserved) {
         exit 72
     }
     throw 'The owned SOLIDWORKS process did not exit normally.'
+}
+
+if ($Phase -eq 'sketch-identity' -and ($null -eq $NativeExitCode -or $NativeExitCode -ne 0)) {
+    throw 'Sketch identity requires an observed zero native exit code.'
 }

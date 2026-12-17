@@ -1,0 +1,34 @@
+{
+  "schema": "kit-research-experiment/1",
+  "id": "SketchIdentity",
+  "stage": "retained-discovery-inventory",
+  "inventory_contract": "kit-sketch-identity/2; direct owner_scope metadata; legacy version1 verification without scope claims",
+  "rule_version": "SketchIdentity@1",
+  "job_kind": "capture.sketch-identity.solidworks",
+  "runner": "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py",
+  "phase": "sketch-identity",
+  "oracle_owner": "parent worker",
+  "operator_admission": "parent authenticates discovery selection before binding into the existing controller",
+  "dependencies": {
+    "sketch_diagnostic": "40b3b537d80a57d2f27f4e6d461ce172d082b450",
+    "investigator": "b44ace1dea2fde577e0c48030ca620ad14020544",
+    "previous_native_executor": "418054187812fcd21d275d172081b2cc7ef10eaa"
+  },
+  "source_policy": "tool_version must identify a committed revision containing this registration and collector; ReadSolidPins verifies the full native source set before and after execution",
+  "recipe_vocabulary": ["P01", "P03", "P04"],
+  "supported": ["read-only retained discovery parts", "native point and segment ID pairs scoped by sketch and entity domain", "line endpoint membership", "relation operand API membership", "contour segment membership", "region edge references", "extrusion selected contour or region references", "feature parent references", "parameter native names and roles"],
+  "deferred": {
+    "creation_order_permutations": "CreationOrder/Registration.json registers an unqualified independent API authoring pair; parent-only source admission and dispatch pending",
+    "shared_endpoints": "inventory records actual memberships; authoring control not admitted",
+    "distinct_coincident_entities": "no coordinate-based identity; authoring control not admitted",
+    "origin": "no archive-origin correspondence established",
+    "extended_handles": "no API-to-extended archive handle mapping established",
+    "region_to_archive": "persistent reference availability is measured, not assumed",
+    "parameter_operands": "relation display dimension identity observed where available; archive parameter correspondence and non-displayed parameters remain unqualified",
+    "cross_save_stability": "requires independent repeat and native persistent-reference comparison",
+    "heldout": "excluded from this stage"
+  },
+  "bounds": {"samples": 2, "native_processes": 1, "phase_seconds": 600, "job_seconds": 900, "max_attempts": 1},
+  "exit": "owned read-only inventory, unchanged input hashes, healthy quantitative controls and normal exit receipts; no identity bijection or CAD acceptance",
+  "qualified": false
+}

@@ -322,6 +322,90 @@ process-boundary evidence, current-head CI and configured review; live native
 failure evidence remains pending. The project card lookup was retried but the
 GitHub API rate limit prevented inventory and status verification. This work does not claim a
 startup repair or CAD acceptance. See [startup observability](../../Changes/Research/Supervisor/Catalogue/SolidWorksStartupObservability.md).
+The sketch source PRs [#546](https://github.com/TryUniCAD/Kit/pull/546),
+[#547](https://github.com/TryUniCAD/Kit/pull/547),
+[#549](https://github.com/TryUniCAD/Kit/pull/549),
+[#550](https://github.com/TryUniCAD/Kit/pull/550), and
+[#551](https://github.com/TryUniCAD/Kit/pull/551) are closed unmerged as
+superseded by [PR #599](https://github.com/TryUniCAD/Kit/pull/599). Their exact
+source tips are ancestors of replacement `d2987f21f5581c799734202f70e5018ddb5624ec`,
+and each source PR records its tip and replacement. The source branches and
+original evidence remain intact. Closure does not complete the task exits below,
+qualify native identity or establish CAD acceptance. The native parent project
+item has not been identified; no project status change is claimed.
+
+Task `A08c-NativeSketchOwnerScope` is checking, owned by the Codex implementation worker
+on `codex/native-sketch-owner-scope`. Scope is direct native sketch owner-feature
+metadata and offline protocol validation. Dependency is PR #549 at
+`bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6`; its experiment and strict refusals remain intact.
+Delivery is the separate normal [PR #551](https://github.com/TryUniCAD/Kit/pull/551) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit requires exact installed
+interop compilation, shared-suite process coverage, final source pins and requested
+configured review. Parent alone owns native dispatch and project synchronization.
+No capture, model, analyzer or campaign ledger action is authorized for this child.
+Archive binding, decoder semantics, CAD acceptance, hosted CI and actual approval
+remain unqualified. See [the owner scope guide](../../../re/automation/Acceptance/SketchIdentity/OwnerScope.md).
+
+Task `A08c-SketchCreationOrder` is active and natively unqualified.
+The Codex implementation worker owns `codex/sketch-creation-order-controls`.
+Parent retains the native oracle and project In Progress state.
+Scope is a separately registered pair of independently API-authored P03 line-loop parts.
+Their intended geometry, dimensions and explicit relations match while line creation order changes.
+Optional reversal is a declared additional factor.
+Dependency is PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
+Delivery is the separate normal [PR #549](https://github.com/TryUniCAD/Kit/pull/549) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)).
+Exit requires source pins, compile/process evidence, P1/P2 inspection and current-head CI and configured approval.
+Parent-only native dispatch, archive binding and all broader identity controls remain separate.
+See the [registration](../../../re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json),
+[operator guide](../../../re/automation/Acceptance/SketchIdentity/CreationOrder/README.md) and
+[change entry](../../Changes/Research/Readers/Sketch/SketchCreationOrderControls.md).
+No original campaign, ledger charge or exhausted OwnerTrace attempt changes.
+Remote project synchronization remains parent-owned and is not claimed by this implementation worker.
+
+Task `A08c-SketchIdentityCorrelation` is active and unqualified, owned by the Codex
+research worker on `codex/sketch-identity-correlation`. Scope: offline verification
+and sanitized comparison of parent-authenticated retained P03 identity inventories
+and typed archive nodes. Dependency: PR #547 at
+`fe1ac390845b1b192a026cd4dcf6b73e62f410e2`, which includes PR #546's findings;
+decoder `418054187812fcd21d275d172081b2cc7ef10eaa` remains separately pinned.
+Delivery: normal [PR #550](https://github.com/TryUniCAD/Kit/pull/550) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit: source-bound measured
+findings, process-boundary correlation checks through the existing suite, exact next
+falsifiable probe, current-head CI and configured review. See the
+[findings](../../../re/automation/Acceptance/SketchCorrelation/Findings.md) and
+[change entry](../../Changes/Research/Readers/Sketch/SketchIdentityCorrelation.md).
+Parent owns native execution and the project child; synchronization of this
+bounded sub-scope is requested, not claimed complete. Creation-order authoring is
+separately owned. No production support, ledger or OwnerTrace state changes.
+
+Task `A08c-SketchIdentityInventory` is active and unqualified, owned by the Codex
+implementation worker on `codex/sketch-identity-executable`; parent owns the native
+oracle. Scope: retained discovery native identity inventory through the existing
+controller/capture protocol, without production decoder changes. Dependencies are
+PR #546 at `40b3b537d80a57d2f27f4e6d461ce172d082b450`, PR #545 at
+`b44ace1dea2fde577e0c48030ca620ad14020544`, authenticated retained discovery
+selection and parent admission of a new source-pinned native executor. Delivery
+is [PR #547](https://github.com/TryUniCAD/Kit/pull/547) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)). Exit requires compile/process evidence, independent P1/P2
+inspection, current-head CI and configured approval. Parent independently measured
+the retained inventory, a fresh-process repeat and a saved parameter-edit pair at
+the source above. The full identity bijection remains unqualified. See the
+[registration](../../../re/automation/Acceptance/SketchIdentity/Registration.json)
+and [change entry](../../Changes/Research/Readers/Sketch/SketchIdentityExperiment.md).
+The parent native project child remains In Progress; no separate remote project
+state change or native conversion acceptance is claimed here.
+
+Task `A08c-SketchPromotion` is active and unqualified, owned by Codex on
+`codex/sketch-state-contract`. Its scope is offline diagnostic automation and
+the complete constrained-line-ring semantic contract. Delivery is a separate
+normal [PR #546](https://github.com/TryUniCAD/Kit/pull/546) (included in [replacement PR #599](https://github.com/TryUniCAD/Kit/pull/599)), with scope recorded in the [research findings](../../../re/automation/Acceptance/SketchPromotion/Findings.md).
+Dependencies are decoder `418054187812fcd21d275d172081b2cc7ef10eaa`, bounded
+SketchG2Decode evidence, retained discovery inputs and the parent-owned native oracle.
+The [experiment register](../../../re/automation/Acceptance/SketchPromotion/Experiments.json)
+names exact missing semantic and identity evidence. Exit requires complete
+loader authority, independent retained and sealed checks, and atomic preservation
+of dimensions, relations and regions. Four fresh offline processes reproduced
+the guarded refusal on two discovery inputs without changing their document hashes.
+No production grammar, native acceptance, original166 charge or exhausted24-action
+OwnerTrace state changed. Hosted checks, configured approval and queue acceptance
+remain unavailable or unexecuted. See the [change entry](../../Changes/Research/Readers/Sketch/SketchPromotionDiagnostics.md).
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
 

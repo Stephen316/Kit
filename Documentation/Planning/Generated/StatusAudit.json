@@ -1278,6 +1278,42 @@
           "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-NativeSketchOwnerScope",
+      "Boundary": "Direct owner-feature collection only; native qualification and archive binding remain open",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/551",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchCreationOrder",
+      "Boundary": "Independent API creation-order authoring pair only; native qualification and archive bijection pending",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/549",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchIdentityInventory",
+      "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/547",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

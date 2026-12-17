@@ -1,0 +1,113 @@
+{
+  "actions": {
+    "analyzer_queries": 0,
+    "deletions": 0,
+    "heldout_inputs": 0,
+    "investigator_model_calls": 0,
+    "merges": 0,
+    "native_launches": 0,
+    "original_ledger_mutations": 0,
+    "owner_trace_resets": 0
+  },
+  "compile_only": {
+    "authority": "installed exact-build type metadata and complete Add-Type compilation",
+    "complete_native_collector": "passed",
+    "native_api_invocations": 0,
+    "registered_executable_and_interop_file_version": "34.4.1.1011"
+  },
+  "configured_approval": "not_established",
+  "current_model_charge_total": "not_observed; parent verified live ledger is sole authority",
+  "documentation_review": {
+    "formal_conformance": "unverified",
+    "rendered_or_user_evaluation": "not_performed",
+    "technical_source_inspection": "performed"
+  },
+  "formatting": {
+    "maintained_docs_prettier": "passed",
+    "scoped_test_black": "passed"
+  },
+  "hosted_ci": "not_established",
+  "merge_queue_acceptance": "not_executed",
+  "native_acceptance": "not_established",
+  "native_to_archive_bijection": false,
+  "parent_review_repairs": {
+    "completeness": "passed",
+    "fixed": [
+      "P1 single process startup bound without retry after failure",
+      "P2 native exit code retained before handle disposal and required zero"
+    ],
+    "lifecycle_cases": {
+      "model_calls": 0,
+      "real_native_launches": 0,
+      "startup_process_cases": 1,
+      "status": "passed",
+      "verifier_cases": 8
+    },
+    "lifecycle_protocol_proof_sha256": "3d1fe14201136651a636b2c9e33cc4860ac94649ab8085994bc4d6075aabcd36",
+    "native_executed": false,
+    "original_source_proofs": "retained separately; no relabelling",
+    "planner": "tools.TestShards.PlanShards",
+    "process_tests_passed": 3,
+    "reports_sha256": {
+      "Collected.txt": "2b95355aae2a533fa0a69bdfce7fec17e0f3c4d839ad5d31521a13c29df65ae3",
+      "Durations.json": "a7744abe3f136b52b2b9acd493ad1154b0fe7d307d01993b385879480b4aeada",
+      "Plan.json": "a164d9c8d0d8ea4d8772cdac30e3b196c2862b9886dbd0d05d64ecab652ba6d4",
+      "Reports/Shard1.jsonl": "1395c82d8e6e68bcd440fd0f3fb114a067f46fceca00547a50aecef6856f00da"
+    },
+    "reviewed_head": "3b5eb705de708603bcabda03ed67a38bd4c6bf2b",
+    "seconds": 28.04,
+    "source_sha256": {
+      "re/automation/Acceptance/SketchIdentity/LifecycleProcessSmoke.py": "908cea2a76627c75927f1f8ad15fd87b733f3bdfc4587560fd187ee104ba16a0",
+      "re/automation/Acceptance/SketchIdentity/Verify.py": "e486a5fa3a25cd71a6821513b9e49b755e5d3b5fb6c9777ec69e4f28021d6ce3",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1": "8859e989a1ed452819dd167f6096da75e8c30aafd25b13ad714b19a3796cb815",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/StartOwnedSolid.ps1": "3873212b00f183f1f00100b40ca84a16c2b15e450d304b01e7f50a8c0499e147",
+      "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py": "6ac1c4c1495d8e911f5cfee256ffdd26afe7a9f975f1a716a6252dce20b2c720"
+    },
+    "tested_revision": "6dccd0181f52e5538e337e9094403e62da19f541"
+  },
+  "planning": {
+    "check": "passed",
+    "regeneration": "passed"
+  },
+  "process_checks": {
+    "boundaries": [
+      "operator CLI to committed source and retained input hashes",
+      "existing authoring config to runner registry and single native pool",
+      "controller init/bind/submit in a temporary isolated store",
+      "heldout declaration refused before input access",
+      "output reuse refused",
+      "independent verifier CLI refuses forced cleanup receipts"
+    ],
+    "completeness_exit": 0,
+    "host_fixture": "configuration-only paths; no native launcher or host health claim",
+    "passed": 2,
+    "planner": "tools.TestShards.PlanShards",
+    "python": "3.14.6",
+    "report": "tools.TestShards.MergeReports",
+    "reused": 0,
+    "seconds": 26.87
+  },
+  "source_inspection": {
+    "P1": "no production source changes or binder/projection calls; read-only input hashes checked; native inventory never qualifies portable semantics",
+    "P2": "point and segment pairs retain separate sketch/type domains; direct endpoints and operands; direct relation-display-parameter join when available; missing correspondence explicit; no coordinate/position/token-byte identity inference",
+    "method": "implementation worker separate source pass; parent independent runtime/source qualification remains pending"
+  },
+  "source_sha256": {
+    "re/automation/Acceptance/SketchIdentity/Configure.py": "b3cee8247d0d5f77fbccf1a330b24a3b2e7f2ffa931511a91cfae7970a7bcc10",
+    "re/automation/Acceptance/SketchIdentity/Contract.py": "8329bff59b35614e4963ab676a0a1893f2287103c3194e636ee2e4f67f8d3cb2",
+    "re/automation/Acceptance/SketchIdentity/Prepare.py": "b4912f8c47e002300f8ea49e4ca1ba8965bda0f508d0120305f075b4dd53bee7",
+    "re/automation/Acceptance/SketchIdentity/Registration.json": "4d2831a88cb93d2e36adc60de869ca156a7229293fbddd8304e83be49c011a11",
+    "re/automation/Acceptance/SketchIdentity/Verify.py": "6f244b276b63c390fcd89cea2c1d426608fbc874fd4c3491d5c6f1dba686db03",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "8c196e0de8de5338be2887fdc4cad42cfda23ab508ece557d84a081e31eab18f",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchIdentity.cs": "09f92c0097a3fd7ec1ee765699790d33010d9b9703e271fb039f373e96a552e1",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchIdentityPhase.cs": "9ddb21aea62a1ef66851a17510ddf33188deb8f3f397b4d2b8755e8a30d02e92",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1": "455200232a3ab280d948f197e1bee46ce14db7c7a4071aab74216cc62a40a94a",
+    "re/automation/InferenceGrid/Authoring/AddSolidRunners.py": "9a73646a625e481aab9745534b22f6474c6de5df32a96d4094ff4061d8ae3e85",
+    "re/automation/InferenceGrid/Authoring/NativeSources.py": "12967cc2460f101710e9730875cdcc58c25aaa8ea358a45ac624df5c433a6f94",
+    "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py": "e2cd03499aa087dc8eb472c7920fb245556952c50c10205c8c880ba4b0f174a2",
+    "tests/Research/SketchPromotion/IdentityAdmissionTests.py": "4607976793588adffa37f6914c7fb2c28d7a55ffe0fe90e8712a23e5a375f7e9",
+    "tests/Research/SketchPromotion/IdentityReceiptTests.py": "0c0c10417f00b3b6ce6880bb8e4152bd35d3a23d146d49d875d4b9296d49f4dd"
+  },
+  "task": "A08c-SketchIdentityInventory",
+  "tested_revision": "c0c14b2d47ac785491e5058c08ece91737170b2b"
+}

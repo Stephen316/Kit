@@ -1,0 +1,17 @@
+{
+  "schema": "kit-research-next-probe/1",
+  "id": "SketchIdentityOwnerScope",
+  "task": "A08c-SketchIdentityCorrelation",
+  "status": "planned_not_dispatched",
+  "parent_experiment": "../SketchPromotion/Experiments.json#SketchIdentity",
+  "native_owner": "parent worker",
+  "inputs": "same parent-authenticated retained P03 discovery baseline and width-labelled save; no heldout or newly authored controls",
+  "dependencies": ["separate reviewed collector/verifier extension and parent admission", "exact-build GetID getter to loader member evidence", "existing P04 current versus definition operand finding"],
+  "observe": ["GetEntities and GetDefinitionEntities separately with operand order", "each operand GetSketch and its feature owner through direct interfaces", "direct native object identity comparison or independently typed owner key; never token-byte equality", "line endpoint owner scope", "display-backed dimension Name FullName and DrivenState as distinct fields", "explicit extrusion selection, including its empty result"],
+  "prediction": "scoped owner observations distinguish same numeric pairs from different sketches and permit a falsifiable proxy-versus-definition association",
+  "falsifier": "missing or ambiguous owner correspondence, conflicting current/definition associations or an unaccounted operand",
+  "qualification": "no ID alias until exact-build loader/getter authority and independent observations agree; refuse unsupported domains",
+  "deferred": ["creation-order authoring owned by separate task", "parameter scalar expression tolerance suppression and flag domains", "region identity order orientation holes and downstream ownership", "authored versus derived classification", "frozen heldout evaluation", "CAD acceptance"],
+  "dispatch": "none; existing controller and native pool admission remain required; no ledger mutation or action-budget reset",
+  "qualified": false
+}

@@ -1,0 +1,70 @@
+{
+    "schema":  "kit-research-process-proof/1",
+    "task":  "A08c-NativeSketchOwnerScope",
+    "dependency":  "bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6",
+    "initial_process":  {
+                            "revision":  "561c56de85d5513b55aa15429af89c7d63eb8adf",
+                            "passed":  5,
+                            "seconds":  74.13,
+                            "completeness":  "passed",
+                            "reused":  0
+                        },
+    "final_owner_process":  {
+                                "revision":  "56a8194e34e928d9372cb012a611f10e378d7a71",
+                                "passed":  1,
+                                "seconds":  3.26,
+                                "protocol_checks":  22,
+                                "completeness":  "passed",
+                                "reused":  0
+                            },
+    "planner":  "tools.TestShards.PlanShards",
+    "report":  "tools.TestShards.MergeReports",
+    "python":  "3.14.6",
+    "compile_only":  {
+                         "complete_native_source":  "passed",
+                         "registered_interop":  "34.4.1.1011",
+                         "native_executed":  false,
+                         "authority":  "exact installed interface metadata and canonical launcher CompileOnly"
+                     },
+    "source_inspection":  {
+                              "ownership":  "direct GetSketch and QueryInterface only; no ISketch.GetFeature exists in exact registered interop",
+                              "phases":  "initial API returns validated separately from renamed reopened feature inventory",
+                              "refusal_guards":  "CreationOrder source and VerifyPair unchanged from dependent base",
+                              "privacy":  "no exception messages paths or opaque tokens in published proof",
+                              "P1":  "scope versioning typed gaps inventory consistency lifecycle and source admission inspected",
+                              "P2":  "same IDs across owners outside roster operands pre rename names and fabricated scope refusals inspected"
+                          },
+    "actions":  {
+                    "native_launches":  0,
+                    "native_api_invocations":  0,
+                    "analyzer_queries":  0,
+                    "model_calls":  0,
+                    "campaign_ledger_mutations":  0,
+                    "owner_trace_resets":  0,
+                    "heldout_inputs":  0,
+                    "merges":  0
+                },
+    "native_to_archive_bijection":  false,
+    "native_acceptance":  "not_established",
+    "hosted_ci":  "not_established",
+    "configured_approval":  "not_established",
+    "queue_acceptance":  "not_executed",
+    "source_sha256":  {
+                          "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchOwner.cs":  "6fa4315adae407dbdeb6872bd80f36d332f80c3ef3356552fef29095aafad459",
+                          "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchIdentity.cs":  "e59bececd7a81a48bb35a01ec920cf941c98502c1df50c4b90df8baaf0ab99de",
+                          "re/automation/Acceptance/SketchIdentity/OwnerScope.py":  "5efae5a6d6617f1b256b99d111dba90016b48596a537a8a6598a9e7cb9d407ec",
+                          "re/automation/Acceptance/SketchIdentity/Verify.py":  "53b87002e104132fae2eefc472f4b667eb7ed2ad7b4b0a9b3494aa5e58e05d2c",
+                          "re/automation/Acceptance/SketchIdentity/OwnerProcessSmoke.py":  "cdc6ea786840e494e791b8e9a4f3e9b2d0d25d64d00ddaef21dd551de68536fa",
+                          "tests/Research/SketchPromotion/OwnerScopeTests.py":  "71ffda15466787dfb6a7e925a074d696146cb6534d64dea932b05abaa2090955"
+                      },
+    "report_sha256":  {
+                          "561/Collected.txt":  "73cdd3f1a34dac9f7e18becc57f0b8099f669b0aa7b5e1164fd4a04e1cef5f38",
+                          "561/Plan.json":  "63818419b0867ca792bfbc85ec24a4614865a76ca15d44c4871d3c138e22e9c5",
+                          "561/Durations.json":  "4da574551b77b38ff85e0eed52add7a32042845073cc8e8d4f15b5fb538a8cd6",
+                          "561/Reports/Shard.jsonl":  "4344b51bafd37dacaae28e2a80d43801bc09b2d7c186f81af4972e8ff88c8c8d",
+                          "56a/Collected.txt":  "314002aaf8acb7dea195ee764967a5c73e251ecb37b496943bccf3c57ccab78b",
+                          "56a/Plan.json":  "518556e1fa3baf723b6ac49259dc206dba626f47b6c1c6960d89b9d47cabac9d",
+                          "56a/Durations.json":  "ba98872228018e99b036914898a87878fcbf6affc912666d65e02845da056224",
+                          "56a/Reports/Shard.jsonl":  "7b12d86a8503094272dbaa052699b236729f05924cd52d9b32ebf7ca07564849"
+                      }
+}

@@ -12,6 +12,7 @@ from Corpus import git
 
 # native claims must include nested builders and their shared recipe compiler rather than only entry scripts
 KSourceFolders = (
+    "re/automation/Acceptance/SketchIdentity",
     "re/automation/InferenceGrid/Authoring",
     "re/automation/EncoderRoundTrip",
     "re/automation/NativeAcceptance",

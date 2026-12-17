@@ -1119,6 +1119,42 @@
           "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-NativeSketchOwnerScope",
+      "Boundary": "Direct owner-feature collection only; native qualification and archive binding remain open",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/551",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchCreationOrder",
+      "Boundary": "Independent API creation-order authoring pair only; native qualification and archive bijection pending",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/549",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchIdentityInventory",
+      "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/547",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3309,6 +3345,77 @@
       "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate",
       "Blocker": "GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository; current-head CI and configured approval unavailable. Broader B13 pilot, Run08 completion and future refill execution remain open",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"
+    },
+    {
+      "Id": "A08c-SketchIdentityCorrelation",
+      "Name": "Offline sketch correlation",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex research",
+      "Runner": "T3 Code",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchIdentityInventory"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Source-bound diagnostic and review",
+      "Blocker": "Owner scope not found"
+    },
+    {
+      "Id": "A08c-NativeSketchOwnerScope",
+      "Name": "Direct native sketch owner-feature metadata",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchCreationOrder"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/native-sketch-owner-scope",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/551",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned",
+      "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"
+    },
+    {
+      "Id": "A08c-SketchCreationOrder",
+      "Name": "Independent sketch creation-order authoring controls",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchIdentityInventory"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sketch-creation-order-controls",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/549",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate",
+      "Blocker": "Parent independent source admission and native dispatch pending; project synchronization remains parent owned"
+    },
+    {
+      "Id": "A08c-SketchIdentityInventory",
+      "Name": "Retained discovery native sketch identity inventory",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sketch-identity-executable",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/547",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate",
+      "Blocker": "Parent source admission and native qualification pending; remote native project synchronization remains parent-owned"
     }
   ],
   "Dependencies": {

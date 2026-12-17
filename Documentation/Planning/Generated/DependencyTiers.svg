@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5315" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5459" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="5315" fill="#faf9f6"/>
+<rect width="1200" height="5459" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V5315" stroke="#dedbd5"/>
+<path d="M610.0 80V5459" stroke="#dedbd5"/>
 <text x="672.2" y="70">Tier 1</text>
-<path d="M672.2 80V5315" stroke="#dedbd5"/>
+<path d="M672.2 80V5459" stroke="#dedbd5"/>
 <text x="734.4" y="70">Tier 2</text>
-<path d="M734.4 80V5315" stroke="#dedbd5"/>
+<path d="M734.4 80V5459" stroke="#dedbd5"/>
 <text x="796.7" y="70">Tier 3</text>
-<path d="M796.7 80V5315" stroke="#dedbd5"/>
+<path d="M796.7 80V5459" stroke="#dedbd5"/>
 <text x="858.9" y="70">Tier 4</text>
-<path d="M858.9 80V5315" stroke="#dedbd5"/>
+<path d="M858.9 80V5459" stroke="#dedbd5"/>
 <text x="921.1" y="70">Tier 5</text>
-<path d="M921.1 80V5315" stroke="#dedbd5"/>
+<path d="M921.1 80V5459" stroke="#dedbd5"/>
 <text x="983.3" y="70">Tier 6</text>
-<path d="M983.3 80V5315" stroke="#dedbd5"/>
+<path d="M983.3 80V5459" stroke="#dedbd5"/>
 <text x="1045.6" y="70">Tier 7</text>
-<path d="M1045.6 80V5315" stroke="#dedbd5"/>
+<path d="M1045.6 80V5459" stroke="#dedbd5"/>
 <text x="1107.8" y="70">Tier 8</text>
-<path d="M1107.8 80V5315" stroke="#dedbd5"/>
+<path d="M1107.8 80V5459" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="54.2" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -458,4 +458,16 @@
 <text x="16" y="5284">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live …</text>
 <text x="16" y="5298" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="921.1" y="5273" width="54.2" height="22" rx="2" fill="#9b773f"><title>B13-SW-GUARD-RESTORE-20261210: Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate</title></rect>
+<text x="16" y="5320">A08c-SketchIdentityCorrelation · Offline sketch correlation</text>
+<text x="16" y="5334" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="734.4" y="5309" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityCorrelation: Source-bound diagnostic and review</title></rect>
+<text x="16" y="5356">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
+<text x="16" y="5370" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="796.7" y="5345" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-NativeSketchOwnerScope: Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned</title></rect>
+<text x="16" y="5392">A08c-SketchCreationOrder · Independent sketch creation-order authoring cont…</text>
+<text x="16" y="5406" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="734.4" y="5381" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchCreationOrder: Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate</title></rect>
+<text x="16" y="5428">A08c-SketchIdentityInventory · Retained discovery native sketch identity in…</text>
+<text x="16" y="5442" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="672.2" y="5417" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityInventory: Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate</title></rect>
 </g></svg>

@@ -98,7 +98,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:normal-relation | Normal relation | Unmapped — check current claims |
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:equal-curvature-relation | Equal curvature relation | Unmapped — check current claims |
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:along-axis-relation | Along axis relation | Unmapped — check current claims |
-| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:linear-dimension | Linear dimension | PR380 |
+| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:linear-dimension | Linear dimension | PR380, A08c-NativeSketchOwnerScope, A08c-SketchCreationOrder, A08c-SketchIdentityInventory |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:angular-dimension | Angular dimension | Unmapped — check current claims |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:diameter-dimension | Diameter dimension | CadCampaign20261204 |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:radius-dimension | Radius dimension | Unmapped — check current claims |

@@ -1,0 +1,114 @@
+{
+  "task": "A08c-SketchPromotion",
+  "status": "diagnostic_reproduced_semantics_unqualified",
+  "decoder_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+  "decoder_source_sha256": "23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56",
+  "tool_sha256": {
+    "Inventory.py": "43060c5efd11527fff8636df1ac1f950a7fbd5ceb771e42ad554bef9803070ba",
+    "Run.py": "0b4101e96b931e1ef2e66e696bc01bc8dc4c7e912f78bf637065acfd323a47be",
+    "Source.py": "77b88ebec319fe5b859b11ed18841fac24e2401d134d35294507f71e277b058b",
+    "Worker.py": "c948511dcb67add8284a5cbb68d77055f1da7980ae1e8b0268130b37df15261a"
+  },
+  "local_report_sha256": "0fe963ac0fadc17f4ebfd19960ff1fbe00e955151c6db66fc20de27d32a8813b",
+  "discovery_inputs": 2,
+  "fresh_processes": 4,
+  "repeats_identical": true,
+  "previous_neutral_hashes_preserved": true,
+  "results": [
+    {
+      "raw_sha256": "3b43e7f926d640714b1a2fe83cb824f45a1f60753ec2b6bfef1524025eacecc7",
+      "neutral_sha256": "524d7cfcf2671c02cfa52509f5d3a7f40b55b520fa9d54e6be01539398ac7911",
+      "extrusion_features": 1,
+      "false_scope_predicates": [
+        "dims",
+        "f5d8"
+      ],
+      "returns": [
+        {
+          "event": "return",
+          "function": "ReadDepthOwner",
+          "original_model": null,
+          "type": "DepthOwner"
+        },
+        {
+          "event": "return",
+          "function": "ReadExtrude",
+          "original_model": null,
+          "type": "ExtrudeOwner"
+        },
+        {
+          "event": "return",
+          "function": "BindLineLoop",
+          "original_model": null,
+          "type": "NoneType"
+        },
+        {
+          "event": "return",
+          "function": "WithTypedNative",
+          "original_model": true,
+          "type": "NativeModel"
+        }
+      ]
+    },
+    {
+      "raw_sha256": "f313fef242a567fd167dfa16950eb421be3be471c62c756a3a03de3dbfe002fd",
+      "neutral_sha256": "453d3588a552a1c87ac3ac121f7c3f9fec3bfc8e5342cac3e7be6509dc46e33b",
+      "extrusion_features": 1,
+      "false_scope_predicates": [
+        "dims",
+        "f5d8"
+      ],
+      "returns": [
+        {
+          "event": "return",
+          "function": "ReadDepthOwner",
+          "original_model": null,
+          "type": "DepthOwner"
+        },
+        {
+          "event": "return",
+          "function": "ReadExtrude",
+          "original_model": null,
+          "type": "ExtrudeOwner"
+        },
+        {
+          "event": "return",
+          "function": "BindLineLoop",
+          "original_model": null,
+          "type": "NoneType"
+        },
+        {
+          "event": "return",
+          "function": "WithTypedNative",
+          "original_model": true,
+          "type": "NativeModel"
+        }
+      ]
+    }
+  ],
+  "local_shared_suite": {
+    "collected": 2,
+    "passed": 2,
+    "planner": "tools.TestShards.PlanShards",
+    "completeness": "tools.TestShards.MergeReports",
+    "completeness_exit_code": 0,
+    "reused": 0
+  },
+  "test_source_sha256": {
+    "PromotionFlowTests.py": "4759fbf7a4026441fc3de57f1a5efc242fb992980249a06618f2b6265a8662b3",
+    "PromotionRefusalTests.py": "51f08439ac86e260e038350e1e4ec6b30b47fc9586164c02cac3e5415b91f555"
+  },
+  "actions": {
+    "production_source_edits": 0,
+    "native_launches": 0,
+    "analyzer_queries": 0,
+    "live_model_calls": 0,
+    "controller_mutations": 0,
+    "heldout_inference_inputs": 0
+  },
+  "portable_complete": false,
+  "native_acceptance": "not_established",
+  "hosted_checks": "not_executed",
+  "configured_review": "not_established",
+  "merge_queue_acceptance": "not_executed"
+}

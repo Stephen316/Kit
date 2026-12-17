@@ -93,6 +93,32 @@ It remains separate from PR #541 and the parent-owned native oracle.
 Original delivery is [PR #542](https://github.com/TryUniCAD/Kit/pull/542); consolidated delivery is [PR #608](https://github.com/TryUniCAD/Kit/pull/608), with current-head review and remote acceptance pending.
 The [source-bound proof](../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records real loader queries and ten process scenarios.
 This changes research tooling only. Production support and B02–B05 acceptance remain unchanged.
+[PR #599](https://github.com/TryUniCAD/Kit/pull/599) consolidates the sketch promotion, identity inventory, creation-order, correlation and owner-scope deliveries below. Their historical source links and qualification boundaries remain in the owning register.
+
+`A08c-NativeSketchOwnerScope` adds direct owner-feature metadata under the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+It depends on PR #549 and preserves its strict experiment refusals.
+Parent-only native qualification and the production support boundary remain unchanged.
+
+`A08c-SketchIdentityCorrelation` compares newly measured retained discovery
+inventories with pinned typed archive observations in the
+[owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The [source-bound findings](../../re/automation/Acceptance/SketchCorrelation/Findings.md)
+record the native origin/profile split, unresolved operand ownership and region
+selection gap. Native observation consistency does not qualify archive identity.
+Full sketch promotion, B04 and the production support boundary remain unchanged.
+
+`A08c-SketchIdentityInventory` implements the first retained-discovery native
+inventory stage in the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The [procedure](../../re/automation/Acceptance/SketchIdentity/README.md) defines
+parent-only admission and the one-process initial plan. Native dispatch, identity
+bijection and full sketch promotion remain unqualified; the production snapshot
+and B04 boundary do not change.
+
+`A08c-SketchPromotion` tracks the constrained-line-ring qualification boundary in
+the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+Its separate diagnostic delivery preserves existing decoder refusals and registers
+missing dimension, relation and region identity experiments. It changes no supported
+production boundary. B04 and complete conversion acceptance remain unfinished.
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
@@ -821,6 +847,14 @@ Dependencies are the pinned Run04 evidence and an exclusive native replay window
 Local Windows checks are the requested implementation gate because GitHub Actions is reported unavailable.
 Fresh native acceptance remains pending; B02, B03, B05 and the production snapshot remain unchanged.
 See [circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md).
+`A08c-SketchCreationOrder` is active under the
+[owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The Codex implementation worker owns [PR #549](https://github.com/TryUniCAD/Kit/pull/549) from `codex/sketch-creation-order-controls`.
+It depends on PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
+Scope is independent creation-order authoring controls only.
+Parent owns native dispatch and the existing In Progress project child.
+Compile/process evidence and configured approval gate delivery.
+Native qualification, archive bijection and B02–B05 remain unfinished.
 
 `A06g-BulkDecodedComparison` delivered the standalone command in [PR #273](https://github.com/TryUniCAD/Kit/pull/273), merged as `12b98c78`.
 It depends on the existing semantic comparator and codec and reads decoded JSON without running either decoder.

@@ -2,10 +2,11 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 function Start-OwnedSolid {
     param($Executable, [string]$Destination, [string]$Phase)
+    $MaxAttempts = if ($Phase -eq 'sketch-identity') { 1 } else { 3 }
     $Attempts = [Collections.Generic.List[object]]::new()
     $Total = [Diagnostics.Stopwatch]::StartNew()
     try {
-        for ($Attempt = 1; $Attempt -le 3; $Attempt++) {
+        for ($Attempt = 1; $Attempt -le $MaxAttempts; $Attempt++) {
             $Native = $null
             $Created = $null
             $Record = [ordered]@{ attempt = $Attempt; ready = $false }
@@ -39,7 +40,7 @@ function Start-OwnedSolid {
                         if (-not $Record.owned_process_exit_observed) { throw 'Failed startup process did not exit.' }
                     } finally { $Native.Dispose() }
                 }
-                if ($Attempt -eq 3) { throw }
+                if ($Attempt -eq $MaxAttempts) { throw }
                 Write-Host "SOLIDWORKS startup attempt $Attempt failed; retrying"
                 Start-Sleep -Milliseconds 1000
             } finally {
@@ -49,7 +50,7 @@ function Start-OwnedSolid {
         }
     } finally {
         [IO.Directory]::CreateDirectory($Destination) | Out-Null
-        $Report = [ordered]@{ max_attempts = 3; seconds = $Total.Elapsed.TotalSeconds; attempts = @($Attempts.ToArray()) }
+        $Report = [ordered]@{ max_attempts = $MaxAttempts; seconds = $Total.Elapsed.TotalSeconds; attempts = @($Attempts.ToArray()) }
         $Bytes = [Text.UTF8Encoding]::new($false).GetBytes(($Report | ConvertTo-Json -Depth 8 -Compress) + [Environment]::NewLine)
         $Stream = [IO.File]::Open((Join-Path $Destination ($Phase + '-startup.json')), [IO.FileMode]::CreateNew, [IO.FileAccess]::Write)
         try { $Stream.Write($Bytes, 0, $Bytes.Length); $Stream.Flush($true) } finally { $Stream.Dispose() }

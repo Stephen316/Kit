@@ -177,6 +177,10 @@ public sealed partial class SolidWorksCapture
 
     public static void RunConfigured(object application, string repo, string output, string configuration, string phase)
     {
+        if(phase=="sketch-identity") {
+            RunSketchIdentity(application,repo,output,configuration);
+            return;
+        }
         if(phase=="annular-restore" || phase=="annular-reopen") {
             RunAnnularConfigured(application as ISldWorks,repo,output,configuration,phase);
             return;

@@ -1,0 +1,114 @@
+{
+  "schema": "kit-research-process-proof/1",
+  "task": "A08c-SketchCreationOrder",
+  "dependency": "fe1ac390845b1b192a026cd4dcf6b73e62f410e2",
+  "tested_revision": "05b4a045131bde28af87a192e0c05da4bbe94944",
+  "process_checks": {
+    "python": "3.14.6",
+    "passed": 4,
+    "seconds": 70.76,
+    "planner": "tools.TestShards.PlanShards",
+    "report": "tools.TestShards.MergeReports",
+    "completeness": "passed",
+    "reused": 0,
+    "boundaries": [
+      "preparation and exact committed native source pins",
+      "default and explicit reversal call plans",
+      "existing authoring config and single native pool registration",
+      "real isolated controller bind and submit",
+      "existing retained inventory admission regression",
+      "independent verifier CLI positive fixture and geometry order relation refusals",
+      "existing one startup and zero exit lifecycle receipts"
+    ],
+    "fixture_scope": "configuration and explicitly non CAD process protocol only; no native host qualification",
+    "initial_sandbox_run": {
+      "passed": 1,
+      "failed": 2,
+      "errors": 1,
+      "cause": "sanitized git rejected sandbox account ownership; pytest default temp ACL refused",
+      "repair": "run unchanged cases as repository owner with unused explicit basetemp; no ownership check weakened"
+    },
+    "report_sha256": {
+      "Collected.txt": "e0adaf6e7568a5b31721078d056893f16f20119ca4cb5deeba02dedd0255f66c",
+      "Plan.json": "5758b073260f52b993879bd32f0b58a28f7bfa1db9de9442fbcc571e851aa2a5",
+      "Reports/Shard.jsonl": "24375019be9da6d38c4d29c1acee16e25a95dfb6a56c0973ebf8ee227ffaa3df",
+      "Durations.json": "afc732442c961c12c3f3409897f7e9a1eedd174b9cb79b0f07563e017bcef8bf"
+    }
+  },
+  "compile_only": {
+    "complete_native_source": "passed",
+    "registered_interop_version": "34.4.1.1011",
+    "native_executed": false,
+    "authority": "installed exact build interface metadata plus compile only through canonical launcher"
+  },
+  "source_inspection": {
+    "P1": "separate pass checked new output containment and fixed pair roster shared resource request kind separation source pins one startup zero exit and absence of production or ledger mutation",
+    "P2": "separate pass checked typed API returns versus planned positions optional reversal as two factors explicit relation counts driving dimensions expected mass and missing origin shared extended handle qualification",
+    "changes_after_test": "worker writes local per part corpus sidecars after existing independent verification; metadata publication path source inspected only; no native path execution claimed"
+  },
+  "actions": {
+    "native_launches": 0,
+    "native_api_invocations": 0,
+    "analyzer_queries": 0,
+    "model_calls": 0,
+    "original_ledger_mutations": 0,
+    "owner_trace_resets": 0,
+    "heldout_inputs": 0,
+    "dataset_deletions": 0,
+    "merges": 0
+  },
+  "current_model_charge_total": "not observed; parent live ledger authoritative; historical174+ and exhausted24 retained",
+  "native_to_archive_bijection": false,
+  "native_acceptance": "not_established",
+  "hosted_ci": "not_established",
+  "configured_approval": "not_established",
+  "queue_acceptance": "not_executed",
+  "documentation_review": {
+    "technical_source_inspection": "performed",
+    "rendered_user_evaluation": "not performed",
+    "formal_conformance": "unverified"
+  },
+  "source_sha256": {
+    "re/automation/Acceptance/SketchIdentity/CreationOrder/Contract.py": "c6b3339975bd239711a4b9042de0d3d860390d8e040b4b7ef344904a84d9734f",
+    "re/automation/Acceptance/SketchIdentity/CreationOrder/Prepare.py": "13a4db42922eaa4d8217f61c22d87b8a15583a64c4fce61192b23a427059b853",
+    "re/automation/Acceptance/SketchIdentity/CreationOrder/VerifyPair.py": "3fae3c7f653a0fe43d0b343e14c0a36f3f4d2168685c664538de9118f8066897",
+    "re/automation/Acceptance/SketchIdentity/CreationOrder/ProcessSmoke.py": "cf4a322faefd832e633df90b68492a905e72748b7a3fad84a1f81be095f759e9",
+    "re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json": "cf47076243e434fabf6cec0e2477212249f6d19ed1173ef31e529c3555a0c81d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchCreationOrder.cs": "1ceaea7c8ce496205e15f7daa1cef614d6c6144371939299623beacb38671ddd",
+    "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py": "73382a7c4c19fb81c9cc0b10a3c9510e4ed0d3b0fbe0d71b5686747083a33a82"
+  },
+  "dispatch_preparation": {
+    "initial_refusal": "new task proof JSON had working CRLF versus committed LF; strict source pin check refused before output creation",
+    "correction": "canonical LF serialization of this task owned proof only; original receipts unchanged",
+    "existing_gotcha": "Documentation/Gotchas/Research/Workers/Verification/GitTextNormalizationChangesReceiptHashes.md",
+    "native_executed": false
+  },
+  "parent_review_delta": {
+    "reviewed_head": "3f1b55dec00d30159ca0593b5ab0a2324882f3b5",
+    "finding": "P2 one-sketch/list-position assumption rejected built-in OriginProfileFeature",
+    "fixed": "unique authored owner/ProfileFeature selection, separate complete origin validation, both inventory entries retained",
+    "tested_revision": "e74fbfff55a0dc9092c31fdc55c808dc5c68b582",
+    "process_checks_passed": 4,
+    "pytest_seconds": 72.79,
+    "completeness": "passed",
+    "planner": "tools.TestShards.PlanShards",
+    "report": "tools.TestShards.MergeReports",
+    "fixture_cases": [
+      "origin first",
+      "origin last",
+      "invalid origin point roster refused",
+      "wrong authored owner refused"
+    ],
+    "source_sha256": {
+      "VerifyPair.py": "ea6fcdf533cabbd664d16bdcb33aebb2ea85a4cb2f31ff4dae347f93866bb310",
+      "ProcessSmoke.py": "98a5b7878c918764387e134485d94228507d3cc73569e31e0f5b29d1ba78084d"
+    },
+    "report_sha256": {
+      "Collected.txt": "e0adaf6e7568a5b31721078d056893f16f20119ca4cb5deeba02dedd0255f66c",
+      "Plan.json": "5758b073260f52b993879bd32f0b58a28f7bfa1db9de9442fbcc571e851aa2a5",
+      "Durations.json": "4f3c91b54090433f6514da10cbc8a9b4bbb405ed7b26df273c004418f5d7c746",
+      "Reports/Shard1.jsonl": "6a7d1a7dbad5834740c089b6126511ba7f9bdc8f58c9e8c247a2812cfc8eda03"
+    },
+    "authority": "separate actual parent native547 inventories observed OriginProfileFeature plus authored ProfileFeature; no new native run in this delta"
+  }
+}

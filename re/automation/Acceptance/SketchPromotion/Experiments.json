@@ -1,0 +1,21 @@
+{
+  "task": "A08c-SketchPromotion",
+  "owner": "Codex implementation worker",
+  "native_oracle_owner": "parent worker",
+  "status": "planned_not_dispatched",
+  "existing_authority_first": ["P04SketchGeometry current-build axis and type-9 suppression/deletion evidence", "SketchHandles historical field names and extended index grammar", "Core/RectDistances and Core/RectRelations bounded neutral projection"],
+  "decoder_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+  "depends_on": ["bounded SketchG2Decode loader evidence", "retained discovery split", "parent-owned native oracle", "whole-sketch semantic identity verifier"],
+  "budget_policy": "preserve original charge ledger and exhausted24-action OwnerTrace attempt; current charges belong to the parent verified live investigator; future dispatch needs existing pipeline admission",
+  "experiments": [
+    {"id": "SketchIdentity", "authority": "recorded exact-build loader evidence plus independent native inventory", "probe": "point and line creation-order permutations; separate coincident entities; shared endpoints; origin and extended handles", "exit": "unique native-to-neutral identity mapping for each handle domain with unsupported aliases refused", "executable_stage": "../SketchIdentity/Registration.json", "creation_order_stage": "../SketchIdentity/CreationOrder/Registration.json", "stage_exit": "retained discovery inventory and separately registered creation-order recipe only; bijection and native authoring qualification remain unqualified"},
+    {"id": "DimensionRoles", "authority": "exact-build loader/API getter correspondence plus retained one-factor controls", "probe": "change one value/name/unit/expression and driving or reference role at a time; suppress and restore", "exit": "all dimension flags and parameter owners agree with independent observations; raw fixups retained separately"},
+    {"id": "LogicalRelations", "authority": "loader enum domains and source relation inventory", "probe": "independent axis, coincidence and origin controls; operand reversal; redundancy and suppression", "exit": "every logical row projects exactly once with correct ordered operands and semantic flags"},
+    {"id": "RegionSelection", "authority": "loader region selection and independent feature profile identity", "probe": "reverse creation order and winding; multiple disjoint rings; hole; construction line; distinct selected region", "exit": "same region identities and ordered boundaries reach the extrusion without geometric guessing"},
+    {"id": "DisplayOwnership", "authority": "loader use/recompute evidence and paired source saves", "probe": "move dimension display without changing value; rename parameter; save and reopen", "exit": "authored presentation and derived state classified with exact G2 handle ownership"},
+    {"id": "FrozenContract", "authority": "existing deterministic corpus pipeline and independent sealed evaluator", "probe": "freeze all rules; run retained controls and separately sealed cases; inject dangling/wrong-class handles and unknown flags in research copies", "exit": "complete semantic inventories and identities agree; all unsupported controls refuse; no heldout values/layout disclosed"},
+    {"id": "NativeAcceptance", "authority": "parent-owned fresh native processes", "probe": "healthy control, generated output load/rebuild, driving edit, independent measurement, healthy control", "exit": "all CAD success criteria pass with body count, volume, centre of mass and node-by-node feature history"}
+  ],
+  "implementation_exit": "complete loader-authorized semantic contract, independent retained and sealed checks, atomic projection preserving every authored record",
+  "current_qualification": false
+}

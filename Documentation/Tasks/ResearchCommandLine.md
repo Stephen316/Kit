@@ -36,6 +36,11 @@ Its receipts keep the active cohort on its original revision and select the comb
 
 ## Purpose
 
+For retained sketch qualification diagnostics, use the
+[offline sketch procedure](../../re/automation/Acceptance/SketchPromotion/README.md).
+It executes a trusted pinned decoder on declared discovery inputs and records
+repeatable refusal facts. It does not qualify portable semantics or native acceptance.
+
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.
 The CLI delegates to existing implementations and preserves their evidence contracts.
 Users do not write Python imports or scripts.

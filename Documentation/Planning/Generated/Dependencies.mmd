@@ -271,3 +271,11 @@ flowchart LR
   A08 --> CaptureQueue20261209
   B13-SW-GUARD-RESTORE-20261210["B13-SW-GUARD-RESTORE-20261210: Restore combined capture guard around live Run07"]
   B13 --> B13-SW-GUARD-RESTORE-20261210
+  A08c-SketchIdentityCorrelation["A08c-SketchIdentityCorrelation: Offline sketch correlation"]
+  A08c-SketchIdentityInventory --> A08c-SketchIdentityCorrelation
+  A08c-NativeSketchOwnerScope["A08c-NativeSketchOwnerScope: Direct native sketch owner-feature metadata"]
+  A08c-SketchCreationOrder --> A08c-NativeSketchOwnerScope
+  A08c-SketchCreationOrder["A08c-SketchCreationOrder: Independent sketch creation-order authoring controls"]
+  A08c-SketchIdentityInventory --> A08c-SketchCreationOrder
+  A08c-SketchIdentityInventory["A08c-SketchIdentityInventory: Retained discovery native sketch identity inventory"]
+  A08 --> A08c-SketchIdentityInventory

@@ -24,7 +24,26 @@ def ReadSolidPins(Revision, SourceRoot=None):
         else Path(SourceRoot).resolve(strict=True)
     )
     Manifest = []
-    for Relative in SolidSourceSet(SourceRoot, Revision):
+    Sources = SolidSourceSet(SourceRoot, Revision)
+    if any("\n" in Relative or "\r" in Relative for Relative in Sources):
+        raise ValueError("SOLIDWORKS source path contains a line break")
+    Requests = b"".join((Revision + ":" + Relative + "\n").encode("utf-8") for Relative in Sources)
+    Objects = git(SourceRoot, "cat-file", "--batch", input_data=Requests)
+    Offset = 0
+    for Relative in Sources:
+        End = Objects.find(b"\n", Offset)
+        if End < 0:
+            raise ValueError("incomplete SOLIDWORKS source batch")
+        Header = Objects[Offset:End].split(b" ")
+        if len(Header) != 3 or fullmatch(b"[0-9a-f]{40}", Header[0]) is None or Header[1] != b"blob" or not Header[2].isdigit():
+            raise ValueError("missing or invalid SOLIDWORKS source object")
+        Size = int(Header[2])
+        Offset = End + 1
+        End = Offset + Size
+        if End >= len(Objects) or Objects[End:End + 1] != b"\n":
+            raise ValueError("truncated SOLIDWORKS source object")
+        Pinned = Objects[Offset:End]
+        Offset = End + 1
         SourcePath = SourceRoot / Relative
         if (
             not SourcePath.is_file()
@@ -40,7 +59,7 @@ def ReadSolidPins(Revision, SourceRoot=None):
                 "SOLIDWORKS authoring source is missing or escapes its checkout"
             )
         Content = SourcePath.read_bytes()
-        if Content != git(SourceRoot, "show", Revision + ":" + Relative):
+        if Content != Pinned:
             raise ValueError(
                 "SOLIDWORKS authoring source differs from its scheduled revision"
             )
@@ -51,6 +70,8 @@ def ReadSolidPins(Revision, SourceRoot=None):
                 "size_bytes": len(Content),
             }
         )
+    if Offset != len(Objects):
+        raise ValueError("unexpected SOLIDWORKS source batch output")
     return Manifest
 
 
