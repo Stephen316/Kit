@@ -67,3 +67,10 @@ For assembly and drawing prerequisites, use a [verified baseline save](../../Cha
 Use [document stage selection](../../Changes/Research/Workers/SolidWorks/Documents/DocumentStages.md) to plan shared prerequisites and resume dependent cases from the same verified capture history.
 
 For the two discovery demonstrators, see [controller submission and resume](../../Changes/Research/Workers/SolidWorks/Documents/DocumentCaptureJobs.md). Schema version 2 schedules shared parts and restores pinned document dependencies without using archived host paths.
+
+## Assembly replay
+
+Discovery requests containing the assembly demonstrator automatically forward
+part evidence to the decoder. Inspect component_sha256 and translation_matches
+per save alongside unresolved findings. The [two-component replay](../../Changes/Research/Workers/SolidWorks/Documents/CapturedAssemblyLinks.md)
+requires accepted fresh reopen measurements and preserves unqualified status.
