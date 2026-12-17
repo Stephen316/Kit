@@ -78,6 +78,7 @@ def Coverage(settings,workers,output,reader=None):
             "assembly changed during reconciliation")
         entry.update(published=True,matched=count,receipt=proof["receipt"])
         counts["matched"]+=count
+    counts["available_unpublished"]=counts["definitions"]-counts["matched"]-counts["missing"]
     Require(Inputs(spec)==inputs,"changed dependency inputs")
     return dict(config=digest(settings),revision=spec["revision"],manifest=spec["manifest_sha256"],
         counts=counts,assemblies=entries,portable_complete=False,native_acceptance="not_established")
@@ -86,7 +87,7 @@ def Summary(report,path):
     c=report["counts"]
     complete=c["matched"]==c["definitions"] and not c["held"] and not c["missing"]
     return dict(state="research" if complete else "held",detail=str(path),sha256=Hash(path),
-        summary=f"{c['matched']}/{c['definitions']} definition links, {c['missing']} missing sources, {c['held']} held assemblies")
+        summary=f"{c['matched']}/{c['definitions']} definition links, {c['missing']} missing sources, {c['available_unpublished']} available but unpublished, held assemblies {c['held']}")
 
 def Run(settings,workers,output):
     path=output/"Dependencies.json"
