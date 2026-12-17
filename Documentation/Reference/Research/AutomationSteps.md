@@ -2635,3 +2635,11 @@ Depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and
 [matching native regions and distance operands](../../Changes/Research/Offline/Readback/RectangleDrivingPairs.md),
 a swapped-owner refusal, CI and configured review. Retained partition
 semantics and complete native qualification remain open.
+## A08c-BossDirectionReadback
+
+Status is active. Stephen316 / Codex owns `codex/boss-direction-readback`.
+Project item `PVTI_lADOFJcHKs4BtfoKzhSDa7o` was verified In Progress. Delivery [PR #621](https://github.com/TryUniCAD/Kit/pull/621).
+The task depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and sealed Run31 P03 checkpoints.
+Exit requires exact archive and decoded output identities with a bound feature,
+profile, measured depth, reversal and frame on original, edited and variant
+archives. Full operation and document acceptance remain separate obligations.
