@@ -6,4 +6,4 @@ and require variation through native edits. Thin owners may use a typed archive
 object span instead of a feature record span. A lone D1 provides no evidence
 for selecting the subtype even when several families agree on its value.
 
-See the [retained challenges](../../../../Changes/Research/Workers/SolidWorks/ExtrusionDimensionLearning.md).
+See the [retained challenges](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionDimensionLearning.md).

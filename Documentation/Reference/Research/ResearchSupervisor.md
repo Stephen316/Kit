@@ -562,8 +562,8 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 
 [Assembly working queue](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyWorkingQueue.md) describes automatic component intake and child holds.
 
-[Competing extrusion controls](../../Changes/Research/Workers/SolidWorks/ExtrusionControlComparison.md) retain offline comparisons even when native capture is held.
+[Competing extrusion controls](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionControlComparison.md) retain offline comparisons even when native capture is held.
 
-[Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
+[Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
 
-[Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
+[Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.

@@ -9,4 +9,4 @@ Hash the sorted token digests incrementally instead. The planner records
 one digest for the eligible token set and one for the exclusions. Keep the
 per-case token list in the selection trace for evidence review.
 
-See the [retained replay](../../../../Changes/Research/Workers/SolidWorks/ExtrusionCounterexampleSelection.md).
+See the [retained replay](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md).

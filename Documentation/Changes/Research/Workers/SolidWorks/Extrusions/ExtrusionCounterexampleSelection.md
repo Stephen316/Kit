@@ -37,4 +37,4 @@ The original challenge batch hash was
 No additional native captures ran.
 
 See the [earlier dimension learning](ExtrusionDimensionLearning.md) and
-the [exposure metadata limit](../../../../Gotchas/Research/Workers/SolidWorks/ExposureDigestLimit.md).
+the [exposure metadata limit](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/ExposureDigestLimit.md).
