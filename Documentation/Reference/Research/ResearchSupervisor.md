@@ -349,3 +349,9 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## Independently checked field reads
+
+Use [qualified field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldReads.md)
+with the frozen evidence ledger. A held or withdrawn slot cannot publish
+fields through this entry point.

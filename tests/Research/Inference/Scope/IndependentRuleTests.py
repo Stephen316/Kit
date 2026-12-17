@@ -96,3 +96,40 @@ def CheckRefill(TmpPath: FilePath) -> None:
     )
     assert "unused output directory" in ErrorText
     assert EvidencePath.read_text(encoding="utf-8") == "retained evidence\n"
+
+
+# a held native validation must never publish a projection even when the slot also appears in qualified
+def CheckHeldRead(TmpPath: FilePath) -> None:
+    Evidence = TmpPath / "Validation.json"
+    Target = TmpPath / "Projection.json"
+    _ = Evidence.write_text(
+        EncodeJson(
+            {
+                "baseline": "frozen",
+                "held": {"move-body": {}},
+                "qualified": {"move-body": {}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    OpenDatabase(TmpPath / "Exposure.sqlite3").close()
+    ErrorText = RunAutomation(
+        "InferenceGrid/Authoring/Independent/QualifiedRead.py",
+        "--store",
+        TmpPath,
+        "--validation",
+        Evidence,
+        "--source",
+        TmpPath / "Unavailable.SLDPRT",
+        "--slot",
+        "move-body",
+        "--baseline",
+        "frozen",
+        "--build",
+        "34.4.1",
+        "--output",
+        Target,
+        Expected=1,
+    )
+    assert "rule is not independently qualified" in ErrorText
+    assert not Target.exists()
