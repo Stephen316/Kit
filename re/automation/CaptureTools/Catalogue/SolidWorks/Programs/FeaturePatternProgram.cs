@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    IFeature FeaturePatternAxis(IModelDoc2 Document,bool Linear)
+    {
+        var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
+        var First=Features(Document).Single(Feature=>Feature.Name=="Top Plane");
+        var Second=Features(Document).Single(Feature=>Feature.Name==(Linear?"Front Plane":"Right Plane"));
+        Document.ClearSelection2(true); Check(First.Select2(false,0) && Second.Select2(true,0),"Select exact pattern axis planes");
+        Check(Document.InsertAxis2(true),"Create native reference axis");
+        var Axes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="RefAxis").ToArray();
+        Check(Axes.Length==1 && Axes[0].GetSpecificFeature2() is IRefAxis,"Pattern axis must be unique");
+        Axes[0].Name="PatternAxis"; Document.ClearSelection2(true); return Axes[0];
+    }
+
+    void FeaturePatternBuild(IModelDoc2 Document,Dictionary<string,object> Program)
+    {
+        var Operation=MapValue(Program["operation"]); bool Linear=TextValue(Operation,"method")=="linear";
+        int Count=Convert.ToInt32(NumberValue(Operation,"count"));
+        var Seed=Linear?Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10)
+                       :Row("kind","cylinder","diameter_mm",20,"height_mm",10);
+        ProgramSeed(Document,Seed,"XY");
+        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        Check(Bodies.Length==1,"Pattern requires one original seed body"); Bodies[0].Name="SeedBody";
+        var Profile=Row("kind","circle","support","seed_top_face","origin_mm",Linear?new[]{5.0,10.0,10.0}:new[]{6.0,0.0,10.0},"diameter_mm",Linear?6.0:4.0);
+        var Sketch=ProgramProfile(Document,Profile,"XY","PatternProfile",false);
+        bool Reverse=IsFrameFlip((ISketch)Sketch.GetSpecificFeature2(),"XY");
+        Extrusion(Document,Sketch,"PatternSeedFeature",Reverse,Linear?.005:0,!Linear,!Linear);
+        Rebuild(Document);
+        var Source=Features(Document).Single(Feature=>Feature.Name=="PatternSeedFeature");
+        var Axis=FeaturePatternAxis(Document,Linear);
+        var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
+        Check(Endpoints!=null && Endpoints.Length==6,"Pattern axis has no native endpoints");
+        Document.ClearSelection2(true); Check(Source.Select2(false,4) && Axis.Select2(true,1),"Select native pattern seed and axis");
+        IFeature Pattern;
+        if(Linear) {
+            var Data=Document.FeatureManager.CreateDefinition(6) as ILinearPatternFeatureData;
+            Check(Data!=null,"Create linear pattern definition");
+            Data.D1Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.D1TotalInstances=Count; Data.D1Spacing=.015; Data.D1ReverseDirection=Endpoints[3]<Endpoints[0];
+            Data.D2TotalInstances=1; Data.GeometryPattern=false; Data.VarySketch=false;
+            Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
+            Check(Pattern!=null && Pattern.GetTypeName2()=="LPattern" && Pattern.GetDefinition() is ILinearPatternFeatureData,"Create typed linear feature pattern");
+        } else {
+            var Data=Document.FeatureManager.CreateDefinition(5) as ICircularPatternFeatureData;
+            Check(Data!=null,"Create circular pattern definition");
+            Data.Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.TotalInstances=Count; Data.Spacing=2*Math.PI; Data.EqualSpacing=true; Data.Direction2=false;
+            Data.GeometryPattern=false; Data.VarySketch=false;
+            Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
+            Check(Pattern!=null && Pattern.GetTypeName2()=="CirPattern" && Pattern.GetDefinition() is ICircularPatternFeatureData,"Create typed circular feature pattern");
+        }
+        Pattern.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+    }
+
+    void FeaturePatternEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
+    {
+        Check(Parameter=="count" && Value==Math.Floor(Value),"Only discrete pattern counts are editable");
+        string Method=TextValue(MapValue(Program["operation"]),"method");
+        Check(Method=="linear"?(Value==2 || Value==3):(Value==3 || Value==4),"Pattern count edit is outside the pinned cohort");
+        var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
+        if(Method=="linear") {
+            var Data=Owner.GetDefinition() as ILinearPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern for count edit");
+            bool Access=true;
+            try { Data.D1TotalInstances=(int)Value; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Apply linear instance count edit"); }
+            finally { if(Access) Data.ReleaseSelectionAccess(); }
+        } else {
+            var Data=Owner.GetDefinition() as ICircularPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern for count edit");
+            bool Access=true;
+            try { Data.TotalInstances=(int)Value; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Apply circular instance count edit"); }
+            finally { if(Access) Data.ReleaseSelectionAccess(); }
+        }
+        Rebuild(Document);
+    }
+
+    Dictionary<string,object> FeaturePatternMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
+    {
+        var Reading=Measure(Document,Label,false);
+        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        Check(Bodies.Length==1 && Array(((IPartDoc)Document).GetBodies2(1,false)).Length==0,"Pattern must yield one solid");
+        Reading["result_body"]=MirrorBodyWitness(Bodies[0],MirrorMass(Bodies[0])); Reading["surface_body_count"]=0;
+        var Cylinders=new List<object>();
+        foreach(var Face in Array(Bodies[0].GetFaces()).Cast<IFace2>()) {
+            var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
+            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete native cylindrical surface");
+            Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000));
+        }
+        Reading["cylinders"]=Cylinders.ToArray();
+        var Tree=Features(Document);
+        Reading["feature_tree"]=Tree.Select(Feature=>{
+            bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
+            return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),
+                "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
+        }).ToArray();
+        var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="PatternSeedFeature");
+        var Axis=Tree.Single(Feature=>Feature.Name=="PatternAxis"); var AxisObject=Axis.GetSpecificFeature2() as IRefAxis;
+        Check(AxisObject!=null,"Pattern axis is not a native reference axis");
+        string Method=TextValue(MapValue(Program["operation"]),"method");
+        if(Method=="linear") {
+            var Data=Owner.GetDefinition() as ILinearPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern references");
+            try {
+                var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
+                Reading["pattern"]=Row("kind","linear","count",Data.D1TotalInstances,"spacing_m",Data.D1Spacing,
+                    "reverse",Data.D1ReverseDirection,"second_count",Data.D2TotalInstances,"geometry_pattern",Data.GeometryPattern,
+                    "body_pattern",Data.BodyPattern,"vary_sketch",Data.VarySketch,"skipped_count",Data.GetSkippedItemCount(),
+                    "source_names",Sources.Select(Feature=>Feature.Name).ToArray(),"source_equalities",Sources.Select(Feature=>app.IsSame(Feature,Seed)).ToArray(),
+                    "axis_equality",app.IsSame(Data.D1Axis,AxisObject),"axis_endpoints_m",AxisObject.GetRefAxisParams());
+            } finally { Data.ReleaseSelectionAccess(); }
+        } else {
+            var Data=Owner.GetDefinition() as ICircularPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern references");
+            try {
+                var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
+                Reading["pattern"]=Row("kind","circular","count",Data.TotalInstances,"equal_spacing",Data.EqualSpacing,
+                    "spacing_rad",Data.Spacing,"direction2",Data.Direction2,"geometry_pattern",Data.GeometryPattern,
+                    "body_pattern",Data.BodyPattern,"vary_sketch",Data.VarySketch,"skipped_count",Data.GetSkippedItemCount(),
+                    "source_names",Sources.Select(Feature=>Feature.Name).ToArray(),"source_equalities",Sources.Select(Feature=>app.IsSame(Feature,Seed)).ToArray(),
+                    "axis_equality",app.IsSame(Data.Axis,AxisObject),"axis_endpoints_m",AxisObject.GetRefAxisParams());
+            } finally { Data.ReleaseSelectionAccess(); }
+        }
+        return Reading;
+    }
+}

@@ -3087,3 +3087,5 @@ The [delete and copy body catalogue](../../Changes/Research/Inference/DeleteCopy
 The [fixed solid chamfer catalogue](../../Changes/Research/Inference/FixedSolidChamferCatalogue.md) covers four written chamfer definitions with source topology and result checks; native capture remains pending.
 
 The [fixed solid fillet catalogue](../../Changes/Research/Inference/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
+
+The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.

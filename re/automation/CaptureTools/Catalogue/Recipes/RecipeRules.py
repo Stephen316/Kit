@@ -55,6 +55,8 @@ def RecipeRules(CaseValue):
                 f"recipe parameter {ParamName} is outside its finite numeric domain"
             )
         Parameters[ParamName] = float(ParamValue)
+    if RecipeKey in ("pattern-linear", "pattern-circular") and Parameters["count"] not in ((2,3) if RecipeKey=="pattern-linear" else (3,4)):
+        raise ValueError("pattern count must be an admitted integer")
     Basis = Options.get("basis", "XZ" if Descriptor["operation"] == "revolve" else "XY")
     Direction = Options.get("direction", 1)
     Variant = Options.get("variant", "baseline")

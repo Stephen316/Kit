@@ -69,6 +69,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsFeaturePatternProgram(Program)) { FeaturePatternEdit(Document,Program,Parameter,Value); return; }
         if(IsReferenceProgram(Program)) { ReferenceProgramEdit(Document,Program,Parameter,Value); return; }
         if(IsSketchProgram(Program)) {
             var Owner=Features(Document).Single(Found=>Found.Name=="RecipeProfile");

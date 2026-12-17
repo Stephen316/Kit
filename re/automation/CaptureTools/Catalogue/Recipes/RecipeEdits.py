@@ -15,6 +15,9 @@ from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 # dynamic edits stay legal for overridden radii angles and signed offsets rather than copying baseline values
 def EditValue(ParamName, Parameters, Descriptor):
     Current = Parameters[ParamName]
+    if ParamName=="count" and Descriptor["operation"]=="feature_pattern":
+        Lower,Upper=Descriptor["domains"][ParamName]
+        return float(Lower if Current==Upper else Upper)
     Lower, Upper = Descriptor["domains"][ParamName]
     if ParamName == "minor_mm":
         Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))

@@ -11,6 +11,9 @@
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "feature_pattern":
+        from CaptureTools.Catalogue.Recipes.PatternProgram import PatternProgram
+        return PatternProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "fixed_fillet":
         from CaptureTools.Catalogue.Recipes.FixedFilletProgram import FixedFilletProgram
         return FixedFilletProgram(CaseValue, Descriptor)

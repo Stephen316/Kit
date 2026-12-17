@@ -12,6 +12,7 @@ from CaptureTools.Catalogue.Recipes.CombineRegistry import KCombineBuilders
 from CaptureTools.Catalogue.Recipes.BodyOpsRegistry import KBodyOpsBuilders
 from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KFixedChamferBuilders
 from CaptureTools.Catalogue.Recipes.FixedFilletRegistry import KFixedFilletBuilders
+from CaptureTools.Catalogue.Recipes.PatternRegistry import KPatternBuilders
 
 from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
 from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
@@ -24,6 +25,7 @@ KRecipeBuilders = {
     **KBodyOpsBuilders,
     **KFixedChamferBuilders,
     **KFixedFilletBuilders,
+    **KPatternBuilders,
     "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('merge-result', 'feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
 
     "draft-neutral": {'applications': ('solidworks',),
