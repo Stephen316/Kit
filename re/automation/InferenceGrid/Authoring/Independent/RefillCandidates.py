@@ -3,7 +3,7 @@ from copy import deepcopy
 from decimal import Decimal
 from math import frexp, isfinite, ldexp
 
-from CaseEvidence import CaseToken
+from CaseEvidence import CaseToken, ControlTokens
 from InferenceGrid.Authoring.ReadCases import MakeCase
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
 from CaptureTools.Catalogue.Recipes.RecipeEdits import RecipeEdits
@@ -45,7 +45,7 @@ def RefillCandidates(entry, mode, baseline):
             controls = [*case["parameters"].values(), *(e["value"] for e in edits)]
             if not all(RoundtripControl(value) for value in controls):
                 continue
-            tokens = {CaseToken(case)}
+            tokens = ControlTokens(case)
             for edit in edits:
                 changed = dict(recipe=recipe, parameters=edit["parameters"], options=options)
                 tokens.add(CaseToken(changed))

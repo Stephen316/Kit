@@ -13,7 +13,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from CaseEvidence import CaseEvidence, CaseToken, CompareNative
+from CaseEvidence import CaseEvidence, CaseToken, ControlTokens, CompareNative
 from CycleContext import Load
 from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes, SourceKey
@@ -24,6 +24,7 @@ from Records import digest
 
 # qualification expires when its frozen worker or any source evidence changes
 def CheckFrozen(record):
+    Require(record.get("control_exposure_version") == 2, "baseline lacks edit exposure, freeze again before validation")
     for path, expected in (record["pins"] | record["gate"]).items():
         Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "frozen exposure input changed")
     supervisor = Path(record["supervisor"])
@@ -98,7 +99,7 @@ def VerifyRules(store, baseline, snapshot, workspace):
             if row[2]["case"]["recipe"] != recipe:
                 continue
             owner = digest(dict(baseline=baseline, slot=slot, source=list(SourceKey(row))))
-            initial = [CaseToken(row[2]["case"]), "source:" + digest(list(SourceKey(row)))]
+            initial = [*sorted(ControlTokens(row[2]["case"])), "source:" + digest(list(SourceKey(row)))]
             if store.Reserve(worker, initial, owner):
                 overlaps += 1
                 continue

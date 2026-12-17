@@ -8,7 +8,7 @@
 
 from hashlib import sha256
 
-from CaseEvidence import CaseToken
+from CaseEvidence import ControlTokens
 from OperationFields import Require
 from ReplayRetained import Object, ReadBundle, Result, SourceKey
 from Records import digest
@@ -31,7 +31,7 @@ def TrainingTokens(row, checkpoints):
     Require(len(raw) == descriptor["size_bytes"] and proof["archives"] == records["bundles"][role],
             "training bundle changed")
     sources = ReadBundle(raw, proof["archives"])
-    tokens = {CaseToken(sample["case"]), "source:" + digest(list(SourceKey(row))),
+    tokens = {*ControlTokens(sample["case"]), "source:" + digest(list(SourceKey(row))),
               *("checkpoint:" + p for p in checkpoints.get(key, []))}
     for source in sources.values():
         tokens.add("archive:" + sha256(source).hexdigest())

@@ -23,6 +23,19 @@ def CaseToken(case):
                                       allow_nan=False))
 
 
+def ControlTokens(case):
+    tokens = {CaseToken(case)}
+    source = {k:v for k,v in case.items() if k != "id"}
+    options = {k:v for k,v in source.get("options", {}).items() if k != "program"}
+    stored = source.get("options", {}).get("program", {})
+    compiled = ValidateSolid(dict(source, options=options))["options"].get("program", {})
+    for program in (stored, compiled):
+        for state in [*program.get("edits", []), *program.get("variants", [])]:
+            tokens.add(CaseToken(dict(recipe=case["recipe"], parameters=state["parameters"],
+                                      options=state.get("options", options))))
+    return tokens
+
+
 # repeated cohort plans share inputs but must still use the same validated normalization
 @lru_cache(maxsize=16384)
 def NormalizedToken(serialized):
@@ -54,7 +67,7 @@ def CaseEvidence(row):
     checkpoints = {s["checkpoint"] for s in samples}
     Require(len(checkpoints) == 1 and len({s["source"] for s in samples}) == len(samples),
             "duplicate or mixed native evidence")
-    tokens = {CaseToken(row[2]["case"]), "source:" + digest(list(SourceKey(row))),
+    tokens = {*ControlTokens(row[2]["case"]), "source:" + digest(list(SourceKey(row))),
               *("checkpoint:" + p for p in checkpoints)}
     for sample in samples:
         tokens.add("archive:" + sample["source"])

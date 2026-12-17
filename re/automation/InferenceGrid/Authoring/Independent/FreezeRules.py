@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import sys
 
-from CaseEvidence import CaseToken
+from CaseEvidence import ControlTokens
 from CycleContext import Load
 from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes
@@ -46,7 +46,7 @@ def WorkerExposure(config, worker, settings, pins, cache):
         Require(pins[str(path.resolve())] == cohort["hashes"]["AuthoringPlan.json"], "changed authoring plan")
         for sample in plan["samples"].values():
             if sample["application"] == "solidworks":
-                tokens.add(CaseToken(sample["case"]))
+                tokens.update(ControlTokens(sample["case"]))
     groups, _, sources = Candidates(snapshot, None)
     for cohort in snapshot["cohorts"]:
         path = Path(cohort["run"]) / "CatalogueResult.json"
@@ -86,7 +86,7 @@ def ReportExposure(roots, pins):
         for path in paths:
             report = Pinned(path, pins)
             Require("case" in report, "unclassified worker report exposure")
-            tokens.add(CaseToken(report["case"]))
+            tokens.update(ControlTokens(report["case"]))
             for archive in report.get("archives", []):
                 source = Path(archive["path"]).resolve(strict=True)
                 raw = ReadBytes(source)
@@ -153,7 +153,7 @@ def FreezeRules(config, store):
             print(f"frozen {worker}: {len(tokens)} identities", file=sys.stderr, flush=True)
         except (OSError, ValueError, KeyError, TypeError) as error:
             held[worker] = "incomplete worker exposure: " + str(error)
-    record = dict(registry=registry, fields=fields, gate=gate,
+    record = dict(control_exposure_version=2, registry=registry, fields=fields, gate=gate,
                   supervisor=str(supervisor), runner=str(runner),
                   reader=str(reader), reader_revision=worker_config["pins"]["reader"],
                   manifests=manifests, pins=pins, held=held,

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 from QualifiedRead import Candidates,CaseEvidence,CheckFrozen,Clean,LoadProof,ReadBytes,Require,ROOT,digest
-from CaseEvidence import CaseToken
+from CaseEvidence import CaseToken, ControlTokens
 from ProgressCapture import Guard,PreviouslyPlanned,CaseKey,Worktree
 
 def observed(case,slots,record):
@@ -38,6 +38,20 @@ def choose(row,used,cut=False):
     options={k:v for k,v in base["options"].items() if k!="program"}
     mode=json.loads(ReadBytes(row[0]/"AuthoringPlan.json"))["mode"]
     cases=[]
+    if not any(k in base["parameters"] for k in ("width_mm","length_mm","diameter_mm")):
+        if cut or not base["parameters"] or recipe not in KRecipeBuilders:
+            return []
+        from RefillCandidates import RefillCandidates
+        entry = dict(selection=item, feature=item["feature"])
+        for candidate in RefillCandidates(entry, mode, digest(base)):
+            tokens = candidate["tokens"]
+            if candidate["selection"]["case"]["recipe"] != recipe or not used.isdisjoint(tokens):
+                continue
+            used.update(tokens)
+            cases.append(dict(mode=mode, **{k:candidate[k] for k in ("identity","override","selection","tokens")}))
+            if len(cases)==2:
+                break
+        return cases
     for i in range(1,33):
         params={k:round(v*4)/4 for k,v in base["parameters"].items()}
         key=next(k for k in ("width_mm","length_mm","diameter_mm") if k in params)
@@ -49,7 +63,7 @@ def choose(row,used,cut=False):
             selection=MakeCase("solidworks",item["feature"],override,mode,Required=True)
             case=selection["case"]
             Require(case["recipe"]==recipe,"recipe alias")
-            tokens={CaseToken(case)}
+            tokens=ControlTokens(case)
             if cut:
                 alternative=dict(recipe=recipe,parameters=params,options=dict(options,termination="through_all"))
                 tokens.add(CaseToken(alternative))
@@ -90,11 +104,11 @@ def run(args,db):
         return {p.name:ReadBytes(p) for p in claims.glob("*.json")}
     prior=reserved()
     claimed=[json.loads(b)["normalized"] for b in prior.values()]
-    used.update(CaseToken(c) for c in claimed)
+    used.update(token for c in claimed for token in ControlTokens(c))
     for entry in state["cohorts"]:
         plan=ReadBytes(Path(entry["run"])/"AuthoringPlan.json")
         Require(sha256(plan).hexdigest()==entry["hashes"]["AuthoringPlan.json"],"changed cohort")
-        used.update(CaseToken(s["case"]) for s in json.loads(plan)["samples"].values() if s["application"]=="solidworks")
+        used.update(token for s in json.loads(plan)["samples"].values() if s["application"]=="solidworks" for token in ControlTokens(s["case"]))
     recipes={}
     for slot in slots:
         gap=report["held"][slot]
@@ -118,6 +132,8 @@ def run(args,db):
             reason="explicit owner decision required"
         except ValueError as exc:
             reason=str(exc)
+        if not cases and not missing:
+            reason="no disjoint executable control available"
         for candidate in cases:
             case=candidate["selection"]["case"]
             PreviouslyPlanned(state,case)
