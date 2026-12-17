@@ -58,8 +58,10 @@ def Roster(ctx, profile, reservations):
     claims = tuple(sorted((ctx.guard / "ProgressCapture").glob("*.json")))
     fields = Path(ctx.fields["output"])
     crossed = tuple(sorted({*fields.glob("Crossed*/Admission.json"), *fields.glob("Crossed*/Request.json")}))
-    allowance = Path(profile["directory"]).absolute() / "Allowance.sqlite3"
-    ledgers = tuple(sorted(p for p in set(reservations) | {allowance} if p.exists() or p.is_symlink()))
+    paths = set(reservations)
+    if profile.get("directory"):
+        paths.add(Path(profile["directory"]).absolute() / "Allowance.sqlite3")
+    ledgers = tuple(sorted(p for p in paths if p.exists() or p.is_symlink()))
     return claims, crossed, ledgers
 
 
@@ -197,6 +199,8 @@ def ReadTargets(reader, targets, pins):
 
 
 def Plan(learning, reader, targets, reservations):
+    from ExtrusionCounterexamples import TokenDigest
+
     pins = {}
     owners = ReadTargets(reader, targets, pins)
     Require(owners, "working offset challenge lacks typed offset observations")
@@ -233,7 +237,7 @@ def Plan(learning, reader, targets, reservations):
     Worktree(capture, settings["capture_revision"])
     return dict(proposal, recipe=RECIPE, feature=FEATURE, baseline=baseline, snapshot=snapshot,
                 capture_revision=settings["capture_revision"], reader=reader, owners=owners,
-                prior_crossed=prior, exclusions_sha256=digest(sorted(tokens)), capture_authorized=False,
+                prior_crossed=prior, exclusions_sha256=TokenDigest(tokens), capture_authorized=False,
                 registry_admission=False, native_acceptance="not_established")
 
 
@@ -251,8 +255,12 @@ def Attach(learning, reader, documents, run, save, digest_file):
         return None
     try:
         profile = learning["extrusion_owner"]
-        reservations = [str(base / "Rules/ExtrusionIntents/Reservations.sqlite3")
-                        for base in (run.parent.parent, Path(profile["directory"]))]
+        roots = {run.parent.parent / "Rules/ExtrusionIntents"}
+        if learning.get("extrusion_intents"):
+            roots.add(Path(learning["extrusion_intents"]))
+        if profile.get("directory"):
+            roots.add(Path(profile["directory"]) / "Rules/ExtrusionIntents")
+        reservations = [str(root / "Reservations.sqlite3") for root in sorted(roots)]
         child = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve())],
                                input=json.dumps([learning, reader, targets, reservations], allow_nan=False).encode(),
                                capture_output=True, timeout=180)
