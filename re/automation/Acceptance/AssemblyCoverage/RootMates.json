@@ -1,0 +1,50 @@
+{
+  "challenges": [
+    "duplicate occurrence rejected",
+    "foreign mate stream owner rejected",
+    "occurrence 371 reparented from 334 to 2 increases missing paths from 59 to 62"
+  ],
+  "config": "4549cf7baa9a3ae2fc1dc85e4302f7f292916c445cd8fa14dedb13d02db3ab5b",
+  "exit": 3,
+  "held_v8": {
+    "entity_states": {
+      "no_occurrence_path": 59,
+      "paired_path": 935,
+      "unpaired_path": 8
+    },
+    "mates": 489,
+    "paired_path_mates": 425
+  },
+  "implementation": "c5e84dfcff009ca8e21833b62f76b1044ce37759",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "native_acceptance": "not_established",
+  "paired_root_comparisons": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Cylinder Head Assy 1.SLDASM": {
+      "mate_entities": 480,
+      "mate_groups": 0,
+      "mates": 240
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM": {
+      "mate_entities": 6,
+      "mate_groups": 0,
+      "mates": 3
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLE 3_IZQUIERDO.SLDASM": {
+      "mate_entities": 282,
+      "mate_groups": 0,
+      "mates": 121
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Engine Assy KF EDIT 2.SLDASM": {
+      "mate_entities": 686,
+      "mate_groups": 0,
+      "mates": 343
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Assy KF.SLDASM": {
+      "mate_entities": 130,
+      "mate_groups": 0,
+      "mates": 65
+    }
+  },
+  "reader": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "report_sha256": "29ce2603a8aaad3963bd3cd0b36af7eaee47f7e3a58036c9180a76c12ad88236"
+}

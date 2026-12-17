@@ -417,3 +417,7 @@ Dependencies.json includes missing references and held assemblies.
 [Held assembly component recovery](../../Changes/Research/Supervisor/Catalogue/Integration/HeldComponents.md)
 records paired standalone documents and owner-local placements separately
 from fully linked assembly outputs.
+
+[Root mate recovery](../../Changes/Research/Supervisor/Catalogue/Integration/RootMates.md)
+compares published constraints and exposes held local mates with per-entity
+occurrence evidence in Dependencies.json.
