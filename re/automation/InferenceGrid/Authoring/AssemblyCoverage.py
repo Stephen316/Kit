@@ -72,7 +72,7 @@ def Coverage(settings,workers,output,reader=None):
         if w["state"]=="held":
             counts["held"]+=1
             entry["reason"]=w["summary"]
-            if source in recover:
+            if source in recover and workers.get("part_reads",{}).get("state") in ("research","held") and (output/"Parts.json").is_file():
                 request=dict(output=str(output),config=digest(settings),spec=spec,sdk=entry["sdk"],
                     definitions=definitions,corpus=inputs[1],assets={d["source"]:assets[d["source"]]
                     for d in definitions if d["source"]})
@@ -99,6 +99,9 @@ def Coverage(settings,workers,output,reader=None):
             "assembly changed during reconciliation")
         entry.update(published=True,matched=count,receipt=proof["receipt"])
         counts["matched"]+=count
+    counts["paired_standalone_definitions"]=sum(b["state"]=="paired" for entry in entries.values()
+        for b in entry.get("standalone_parts",{}).values())
+    counts["paired_local_occurrences"]=sum(entry.get("paired_occurrences",0) for entry in entries.values())
     counts["available_unpublished"]=counts["definitions"]-counts["matched"]-counts["missing"]
     Require(Inputs(spec)==inputs,"changed dependency inputs")
     return dict(config=digest(settings),revision=spec["revision"],manifest=spec["manifest_sha256"],
@@ -108,7 +111,8 @@ def Summary(report,path):
     c=report["counts"]
     complete=c["matched"]==c["definitions"] and not c["held"] and not c["missing"]
     return dict(state="research" if complete else "held",detail=str(path),sha256=Hash(path),
-        summary=f"{c['matched']}/{c['definitions']} definition links, {c['missing']} missing sources, {c['available_unpublished']} available but unpublished, held assemblies {c['held']}")
+        summary=f"{c['matched']}/{c['definitions']} definition links, {c['missing']} missing sources, {c['available_unpublished']} available but unpublished, held assemblies {c['held']}, "
+            f"{c['paired_local_occurrences']} local occurrences paired")
 
 def Run(settings,workers,output):
     path=output/"Dependencies.json"
