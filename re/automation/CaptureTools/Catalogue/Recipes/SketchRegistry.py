@@ -7,6 +7,22 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "dim-angular": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"angle_deg": 35}, "units": {"angle_deg": "deg"},
+        "domains": {"angle_deg": (1.0, 179.0)}, "native_fields": {"angle_deg": ("RecipeProfile", "profile.angle_deg")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("angle_deg", 50), "written_recipe_sha256": "95261e4d699eb2d376140b1f38d4b6e07627d94879898164f531c9e328e5baa5",
+    },
+    "dim-radius": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"radius_mm": 12}, "units": {"radius_mm": "mm"},
+        "domains": {"radius_mm": (1.0, 1000.0)}, "native_fields": {"radius_mm": ("RecipeProfile", "profile.radius_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("radius_mm", 18), "written_recipe_sha256": "785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872",
+    },
     "ellipse": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

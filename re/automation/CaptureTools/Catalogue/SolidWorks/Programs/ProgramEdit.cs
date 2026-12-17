@@ -51,7 +51,7 @@ public sealed partial class SolidWorksCapture
         if(IsSketchProgram(Program)) {
             var Owner=Features(Document).Single(Found=>Found.Name=="RecipeProfile");
             var Driver=Dimensions(Owner).Single(Found=>Found.Name==Parameter);
-            Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*.001,1,null)==0,"Set owned sketch driving dimension");
+            Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,"Set owned sketch driving dimension");
             Rebuild(Document);
             return;
         }

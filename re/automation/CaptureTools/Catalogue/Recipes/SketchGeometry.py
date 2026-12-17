@@ -42,7 +42,16 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe in ("ellipse", "partial-ellipse"):
+    if Recipe == "dim-angular":
+        Angle = Params["angle_deg"] * pi / 180
+        Line((0,0), (20,0))
+        Line((0,0), (20*cos(Angle), 20*sin(Angle)))
+    elif Recipe == "dim-radius":
+        Radius = Params["radius_mm"]
+        Arc((0,0),(Radius,0),(Radius*cos(2*pi/3),Radius*sin(2*pi/3)),Radius,2*pi/3)
+        Entities[-1]["midpoint_mm"] = [Radius/2, Radius*sin(pi/3), 0]
+        Line((0,0),(-5,10*sin(2*pi/3)), True)
+    elif Recipe in ("ellipse", "partial-ellipse"):
         Major = Params.get("major_mm", 20)
         Minor = Params.get("minor_mm", 10)
         Count = 2048

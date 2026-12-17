@@ -25,6 +25,23 @@ public sealed partial class SolidWorksCapture
         return Value as T;
     }
 
+    static object[] SketchDimensionReports(IFeature Feature)
+    {
+        var Rows=new List<object>();
+        for(object Item=Feature.GetFirstDisplayDimension();Item!=null;Item=Feature.GetNextDisplayDimension(Item)) {
+            var Display=(IDisplayDimension)Item; var Dimension=Display.GetDimension2(0) as IDimension;
+            if(Dimension==null || Dimension.FullName.Split('@').Skip(1).FirstOrDefault()!=Feature.Name) continue;
+            var Annotation=Display.GetAnnotation() as IAnnotation;
+            Check(Annotation!=null && !Annotation.IsDangling(),"Sketch dimension annotation missing or dangling");
+            var Attached=Array(Annotation.GetAttachedEntities3());
+            Check(Annotation.GetAttachedEntityCount3()==Attached.Length,"Sketch dimension attachment count differs");
+            Rows.Add(Row("name",Dimension.Name,"full_name",Dimension.FullName,"driven_state",Dimension.DrivenState,
+                "system_value",Dimension.SystemValue,"dimension_type",Display.Type2,
+                "attachments",Attached.Select(DescribeEntity).ToArray()));
+        }
+        return Rows.ToArray();
+    }
+
     Dictionary<string,object> SketchMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         var Reading=Measure(Document,Label,false);
@@ -34,8 +51,7 @@ public sealed partial class SolidWorksCapture
             bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             Tree.Add(Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray(),
-                "dimensions",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
-                "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray()));
+                "dimensions",SketchDimensionReports(Feature)));
             if(Feature.GetTypeName2()!="ProfileFeature") continue;
             var Sketch=SketchInterface<ISketch>(Feature.GetSpecificFeature2()); var Inverse=Sketch.ModelToSketchTransform.IInverse();
             var Entities=new List<object>();
@@ -98,7 +114,7 @@ public sealed partial class SolidWorksCapture
         foreach(var Binding in MapValue(Program["bindings"])) {
             var Driver=Dimensions(Owner).Single(Dimension=>Dimension.Name==Binding.Key);
             Bindings[Binding.Key]=Row("owner",Owner.Name,"field",TextValue(MapValue(Binding.Value),"field"),
-                "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*1000);
+                "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*(Binding.Key.EndsWith("_deg")?180/Math.PI:1000));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

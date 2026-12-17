@@ -13,6 +13,8 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"dim-angular",new[]{"angle_deg"}},
+        {"dim-radius",new[]{"radius_mm"}},
         {"ellipse",new[]{"major_mm","minor_mm"}},
         {"partial-ellipse",new string[0]},
         {"parabola",new string[0]},
@@ -39,6 +41,8 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"dim-angular","95261e4d699eb2d376140b1f38d4b6e07627d94879898164f531c9e328e5baa5"},
+        {"dim-radius","785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872"},
         {"ellipse","0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8"},
         {"partial-ellipse","300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808"},
         {"parabola","76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48"},
@@ -86,6 +90,7 @@ public sealed partial class SolidWorksCapture
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
             Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
         }
+        if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");
         Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");
         Check(Array(Program["variants"]).Length<=1,"Sketch program has unexpected variants");

@@ -6,7 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import isclose, isfinite
+from math import isclose, isfinite, pi
+from json import dumps
 
 from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
 
@@ -178,10 +179,21 @@ def CheckSketch(CaseValue, Observed):
             or not Near(Binding["value"], Value)
             or len(Drivers) != 1
             or Drivers[0]["driven_state"] != 2
-            or not Near(Drivers[0]["system_value"] * 1000, Value)
+            or not Near(Drivers[0]["system_value"] * (180 / pi if Name.endswith("_deg") else 1000), Value)
             or Drivers[0]["full_name"] != Binding["full_name"]
         ):
             raise ValueError("standalone sketch lost an owned driving dimension")
+    DimensionRequirements = {"dim-angular": ("angle_deg", 3, "line"), "dim-radius": ("radius_mm", 5, "arc")}
+    if CaseValue["recipe"] in DimensionRequirements:
+        Name, Type, Kind = DimensionRequirements[CaseValue["recipe"]]
+        Dimension, = [D for D in Owner["dimensions"] if D["name"] == Name]
+        if Dimension["dimension_type"] != Type:
+            raise ValueError("native dimension type differs")
+        Actual = Dimension["attachments"]
+        Segments = [Entity for Entity in Sketch["entities"] if Entity["kind"] == Kind and not Entity["construction"]]
+        Ids = lambda Rows: sorted(dumps(Row["id"], sort_keys=True) for Row in Rows if "segment_type" in Row)
+        if len(Actual) != len(Segments) or Ids(Actual) != Ids([dict(Entity,segment_type=Entity["type"]) for Entity in Segments]):
+            raise ValueError("native dimension attachment identities differ")
     if Observed["units_code"] != (
         3 if CaseValue["options"]["variant"] == "units-inch" else 5
     ):

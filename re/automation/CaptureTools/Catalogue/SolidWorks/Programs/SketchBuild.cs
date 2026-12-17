@@ -66,7 +66,28 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola") {
+            if(Recipe=="dim-angular") {
+                double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
+                var Guide=SketchLine(Document,0,0,20,0);
+                var Target=SketchLine(Document,0,0,20*Math.Cos(Angle),20*Math.Sin(Angle));
+                SketchRelation(Document,"sgFIXED",Guide);
+                SketchAnchor(Document,SketchInterface<ISketchLine>(Target).IGetStartPoint2());
+                EdgeDimension(Document,Target,"line_length_mm",.020);
+                Document.ClearSelection2(true); Select(Guide); Select(Target,true);
+                SetName(Document.IAddDimension2(.025,.010,0),"angle_deg",Angle);
+            } else if(Recipe=="dim-radius") {
+                double Radius=Millimetres(Params,"radius_mm"), Angle=2*Math.PI/3;
+                var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Angle),Radius*Math.Sin(Angle),0,1);
+                Check(Segment!=null,"Create radius-dimension arc");
+                var Arc=SketchInterface<ISketchArc>(Segment);
+                var Guide=SketchLine(Document,0,0,-5,10*Math.Sin(Angle),true);
+                SketchRelation(Document,"sgFIXED",Guide);
+                SketchAnchor(Document,Arc.IGetCenterPoint2());
+                SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",Arc.IGetEndPoint2(),Guide);
+                Document.ClearSelection2(true); Select(Segment);
+                SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Radius);
+            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola") {
                 ISketchSegment Segment;
                 if(Recipe=="parabola") {
                     Segment=Manager.CreateParabola(0,.005,0,0,0,0,-.010,.005,0,.010,.005,0);
