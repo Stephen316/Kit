@@ -31,3 +31,5 @@ saves. The current unsealed pair held for its missing owner claim.
 No live capture or shared ledger write ran.
 
 See the [sealed conditional qualifier](SealedConditionalCutValidation.md).
+
+Use the [disjoint case evaluator](DisjointCutAdmission.md) to prepare and inspect a pair before freezing its ownership.
