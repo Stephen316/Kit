@@ -549,3 +549,5 @@ See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attach
 The consolidated startup recovery policy and its evidence boundary are described in [Startup Capture Consolidation](../../Changes/Research/Operations/StartupCaptureConsolidation.md) and [Startup Exit Evidence and Recovery](../../Gotchas/Research/Supervisor/Runtime/StartupExitEvidenceBoundary.md). Interrupted or unconfirmed startup failures do not qualify clean recovery batches; the native and deployment conditions remain separate.
 
 Omit the comparison report to enable [automatic radius evidence selection](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusEvidence.md).
+
+[Automatic radius reservation](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusReservation.md) removes the need to enter a learned digest in advance.
