@@ -17,6 +17,10 @@ The fixture owner uses the proposal's pinned guard configuration. Capture and
 receipt replay remain under the owned dispatcher. The working bridge grants
 no rule qualification or publication authority.
 
+Once the owner seals both phases, the bridge runs the
+[typed switch and geometry comparison](TangentFixtureComparison.md) and
+links its digest in the working summary.
+
 At `962fb8593e444f26279f9dad2be55c616e1a8f5e`, the working tangent planner
 replayed a real `Fillet.SLDPRT` receipt and reproduced the three original
 controls and the disabled counterexample for owner 36. The original proposal
