@@ -8,7 +8,7 @@ This union includes retained capture, decoding, investigation, catalogue authori
 
 ## Source inventory
 
-The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `1c0117658ed09233e6e26ffb218900c96dcc84e8`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.
+The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `b21b170923c4e61ec4bb23e0e72e8906468a31ad`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.
 
 | Source PR | Observed source head | State at inventory |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ The following heads were observed through the GitHub REST API on 2026-12-17 and 
 | [#743](https://github.com/TryUniCAD/Kit/pull/743) | `d28c8fc6c3e8bee8033051fe7464e61e6ca7e7ba` | Open at inventory |
 | [#744](https://github.com/TryUniCAD/Kit/pull/744) | `611d2d4a3e3333b7f29134cbccf1a9b918cd3bf2` | Open at inventory |
 | [#745](https://github.com/TryUniCAD/Kit/pull/745) | `023db176484c84883fb4c38ddc2a2d78012031a4` | Open at inventory |
-| [#746](https://github.com/TryUniCAD/Kit/pull/746) | `d9762fc42a08000487dbd69509f74463ce7863c3` | Open at inventory |
+| [#746](https://github.com/TryUniCAD/Kit/pull/746) | `2ec2674ca4b10f9bf8a12857348a022c796d6fc3` | Open at inventory |
 | [#747](https://github.com/TryUniCAD/Kit/pull/747) | `48d6103c9a446318538f8aaad1e44c8feb18ee6d` | Merged to source base |
 | [#748](https://github.com/TryUniCAD/Kit/pull/748) | `4f7fa2518e93ce41b1c2aab7862938be45042f63` | Merged to source base |
 
