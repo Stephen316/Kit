@@ -161,7 +161,13 @@ def Run(inputs, run, reader, learning=None):
                         work["plans_sha256"] = learning["plans_sha256"]
                         Save(folder / "Experiments.json",work)
                         if strict:
+                            from Independent.WorkingCut import CutFindings, IsCut
+                            cuts=CutFindings(target.read_bytes(),entry)
+                            if cuts:
+                                requests.setdefault("working_cuts",[]).extend(cuts)
                             for proposal in work["proposals"]:
+                                if IsCut(proposal["feature"]):
+                                    continue
                                 recipes = sorted({plan["recipe"] for plan in proposal["planner_candidates"]})
                                 if len(recipes) != 1 and proposal["feature"].get("native_type") != "Extrusion":
                                     continue

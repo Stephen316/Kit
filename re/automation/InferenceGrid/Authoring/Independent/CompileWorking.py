@@ -69,6 +69,17 @@ def Compile(spec, requests, db):
                         **RunMass(groups,targets,spec,revision,snapshot))
         except (ValueError,KeyError,TypeError,OSError,SyntaxError) as exc:
             mass["reason"]=str(exc)[:240]
+    cuts=requests.pop("working_cuts",[])
+    if cuts:
+        from WorkingCut import PlanWorkingCut
+        from P04CaptureRequest import BuildP04Request
+        try:
+            proposal=PlanWorkingCut(spec,cuts,db,revision=revision,state=state,groups=groups,
+                                    used=used,claimed=claimed)
+            proposal["requests"]=[BuildP04Request(c,snapshot) for c in proposal["cases"]]
+            output["P04"]=proposal
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            output["P04"]=dict(status="held",reason=str(exc)[:300],cases=[],findings=cuts)
     for recipe, findings in sorted(requests.items()):
         Require(recipe in allowed, "unplanned recipe")
         entry = output[recipe] = dict(findings=findings, cases=[], status="held")
