@@ -38,7 +38,7 @@ def ReadOne(source, search, target, strict, expected):
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
     properties=None
-    if strict and doc.metadata.get("solidworks.part_text_properties",{}).get("native_manager")=="empty_key_zero_file_and_cut_list":
+    if strict and source.suffix.lower()==".sldprt" and doc.metadata.get("solidworks.part_text_properties",{}).get("status")=="unsupported":
         sys.path.append(str(Path(__file__).parent))
         from Independent.WorkingProperties import Properties
         try:

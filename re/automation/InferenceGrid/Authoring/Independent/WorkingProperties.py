@@ -51,6 +51,30 @@ def Information(archive):
     return result
 
 
+def FileOnlyManager(archive):
+    from functools import partial
+    from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
+        ArchiveMaps,BinaryReader,BodyContext,GraphReader,KManagerFields,KManagerSchemas,
+        KPropManager,KPropertyLayoutVersion,ReadNodeMut,ReadPropNodeMut)
+    from convert.adapters.solidworks.Archive.Properties.CheckEmptyProps import RequireOwner
+    data=archive.require("Contents/CusProps")
+    context=BodyContext(KPropertyLayoutVersion,KManagerFields,{},KManagerSchemas)
+    reader=GraphReader(BinaryReader(data),ArchiveMaps(1),partial(ReadPropNodeMut,context))
+    root=ReadNodeMut(reader)
+    Check(root is not None and root.ClassValue==KPropManager and not reader.Cursor.GetRemaining(),
+          "unresolved property manager framing")
+    fields=root.FieldsValue
+    Check(tuple(fields[k] for k in ("f0c","f08","n20","f54"))==(-1,1,1,0),"unverified property graph")
+    row,=fields["f20"]
+    container=RequireOwner(row["o"],"moCusPropContainer_c")
+    owner=RequireOwner(container["f08"],"moFilePropContainer_c")
+    Check(row["key"]==0 and owner["f08"] is None and owner["f10"] is None and
+          container["f10"] is None and container["f18"] is None and container["f20"]==0,
+          "not a file-only empty property manager")
+    return dict(manager="empty_key_zero_file_only",cut_list_owner="absent",
+                property_stream_sha256=sha256(data).hexdigest())
+
+
 def Properties(doc,source,pin):
     from convert.adapters.solidworks import SldprtArchive
     from convert.adapters.solidworks.Container.Archive import ContainerMo
@@ -61,8 +85,13 @@ def Properties(doc,source,pin):
     Check(sha256(data).hexdigest()==pin,"changed property input")
     archive=SldprtArchive.from_bytes(data)
     Check(ContainerMo(archive.streams)==19000,"unsupported property version")
-    manager=doc.metadata["solidworks.part_text_properties"]["native_manager"]
-    Check(manager=="empty_key_zero_file_and_cut_list","unverified property graph")
+    manager=doc.metadata["solidworks.part_text_properties"].get("native_manager")
+    proof={}
+    if manager is None:
+        proof=FileOnlyManager(archive)
+        manager=proof["manager"]
+    else:
+        Check(manager=="empty_key_zero_file_and_cut_list","unverified property graph")
     owner=ReadConfigEmpty(doc,archive)
     Check(owner and owner["native_configuration_id"]==0 and
           not ReadCoreProps(archive.require("docProps/core.xml")) and
@@ -71,4 +100,7 @@ def Properties(doc,source,pin):
                 source=pin,status="decoded_empty_scopes",native_acceptance="not_established")
     info=Information(archive)
     Check(info["configuration"]==owner["name"],"configuration names disagree")
+    if proof:
+        Check("mass_record" not in info,"unexpected mass cache on file-only property scope")
+        result.update(proof,status="decoded_file_and_configuration_only")
     return dict(result,**info)
