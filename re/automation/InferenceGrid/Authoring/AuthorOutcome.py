@@ -14,6 +14,8 @@ from InferenceGrid.Authoring.NativeProofs import ReadNativeProof
 
 # native capture completion and unresolved decoding must remain separate observable outcomes
 def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
+    from InferenceGrid.Authoring.EditContrasts import DiscoveryRows, PlanContrasts
+    comparisons = []
     Samples = {}
     with Ledger(Directory / "Store") as StateValue:
         NativeVerified, NativeRejected = ReadNativeProof(StateValue, PlanValue, Submissions)
@@ -27,6 +29,8 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
                 ResultValue = loads(
                     StateValue.objects.path(JobsValue[-1]["result"]).read_bytes()
                 )
+                comparisons.extend(DiscoveryRows(PlanValue, NativeVerified, Submission, JobsValue,
+                                                 ResultValue["result"]["records"]))
                 StatusValue = ResultValue["result"]["records"]["status"]
             elif StatesValue & {"failed", "rejected"}:
                 StatusValue = "failed"
@@ -84,6 +88,7 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
         ),
         "plan_sha256": PlanValue["inputs_sha256"],
         "features": CountsValue,
+        **({"edit_contrasts": list(PlanContrasts(comparisons))} if comparisons else {}),
         "samples": Samples,
         "supervisor_failures": Failures,
         "native_verified_samples": len(NativeVerified),

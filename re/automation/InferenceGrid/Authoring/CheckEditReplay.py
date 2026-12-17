@@ -10,14 +10,17 @@ from hashlib import sha256
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Records import digest
+from InferenceGrid.Authoring.EditContrasts import RULE, PlanContrasts
 
 
-def replay(root, job, snapshot, revision):
+def replay(root, job, snapshot, revision, discover):
     with tempfile.TemporaryDirectory() as directory:
         session = Path(directory).resolve()
         (session/"inputs").mkdir()
         (session/"work").mkdir()
         job["tool_version"] = revision
+        if discover:
+            job["rule_version"] = RULE
         snapshot["definition_hash"] = digest(job)
         fingerprint = digest(snapshot)
         inputs = {}
@@ -40,6 +43,10 @@ def replay(root, job, snapshot, revision):
         if (records["portable_complete"] is not False or records["status"] != "decode_unresolved"
                 or output["artifacts"] or records["execution"]["fingerprint"] != fingerprint):
             raise ValueError("unqualified replay crossed a publication boundary")
+        if not discover:
+            if "edit_differentials" in records:
+                raise ValueError("unmarked replay entered discovery")
+            return
         row, = records["edit_differentials"]
         if row["status"] != "needs_independent_counterexample" or row["recipe"] != "draft-neutral":
             raise ValueError("expected an unresolved draft experiment")
@@ -47,7 +54,7 @@ def replay(root, job, snapshot, revision):
                    if x["parameter"] == "angle_deg" and x["transform"] == "radians"]
         if len(set(matches)) < 2:
             raise ValueError("draft ambiguity was lost")
-        return dict(result=digest(output), matches=matches, candidates=len(row["candidates"]),
+        return row, dict(result=digest(output), matches=matches, candidates=len(row["candidates"]),
                     sources=row["sources"])
 
 
@@ -60,7 +67,11 @@ def main(root):
     revision = git("rev-parse","HEAD")
     plan = json.loads((root/"AuthoringPlan.json").read_bytes())
     summary = json.loads((root/"CatalogueResult.json").read_bytes())
+    exposed = json.loads((repo/"re/automation/Acceptance/EditDifferentials/Discovery.json").read_bytes())["discovery"]
+    if plan["mode"] == "holdout":
+        raise ValueError("holdout replay forbidden")
     evidence = {}
+    rows = []
     seen = set()
     uri = (root/"Store"/"ledger.sqlite3").as_uri()+"?mode=ro"
     with sqlite3.connect(uri,uri=True) as db:
@@ -76,7 +87,14 @@ def main(root):
                 (link["id"],link["result"])).fetchone()
             if digest(json.loads(snapshot)) != original:
                 raise ValueError("changed source snapshot")
-            result = replay(root,json.loads(definition),json.loads(snapshot),revision)
+            if key not in exposed or original != exposed[key]["original"]:
+                raise ValueError("outside already exposed draft snapshots")
+            if not rows:
+                replay(root,json.loads(definition),json.loads(snapshot),revision,False)
+            row,result = replay(root,json.loads(definition),json.loads(snapshot),revision,True)
+            if result["sources"] != exposed[key]["sources"]:
+                raise ValueError("outside exposed source roster")
+            rows.append((key,result["result"],row))
             pins = set(result["sources"].values())
             if seen & pins:
                 raise ValueError("repeated draft source")
@@ -84,7 +102,11 @@ def main(root):
             evidence[key] = dict(result, original=original)
     if len(evidence) < 3 or len({tuple(x["matches"]) for x in evidence.values()}) != 1:
         raise ValueError("insufficient agreement across draft controls")
-    print(json.dumps(dict(revision=revision, saves=len(seen), discovery=evidence),sort_keys=True))
+    contrasts = list(PlanContrasts(rows))
+    if (len(contrasts) != 1 or len(contrasts[0]["remaining"]) != 2 or contrasts[0]["steps"]
+            or contrasts != list(PlanContrasts(reversed(rows))) or contrasts[0]["qualified"]):
+        raise ValueError("unresolved draft hypotheses were lost")
+    print(json.dumps(dict(contrasts=contrasts,revision=revision, saves=len(seen), discovery=evidence),sort_keys=True))
 
 
 if __name__ == "__main__":

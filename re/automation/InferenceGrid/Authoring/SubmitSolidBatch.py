@@ -14,6 +14,7 @@ from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import (
 )
 from InferenceGrid.Resume import BindGrid
 from Ledger import Ledger
+from InferenceGrid.Authoring.EditContrasts import RULE
 from Records import digest, read_record
 from InferenceGrid.Authoring.DocumentJobs import BindParents, Partition, Identity
 
@@ -94,6 +95,7 @@ def SubmitBatch(Directory, PlanValue, Resource):
                     {
                         **Common,
                         "id": DecodeJob,
+                        **({"rule_version": RULE} if PlanValue.get("mode") == "discovery" and Sample["case"].get("document_kind", "part") == "part" else {}),
                         "kind": "catalogue.decode",
                         "depends_on": [CaptureJob, *sorted({edge["dependency"] for edge in edges.values()})] if assembly else [CaptureJob],
                         "inputs": {

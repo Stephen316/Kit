@@ -41,6 +41,7 @@ def RunDecode(SessionPath, ResultPath=None):
     else:
         Sources = ReadNative(SessionPath, PacketValue)
     from InferenceGrid.Authoring.EditDifferentials import CollectRecords, CompareRecords, BoundCase
+    from InferenceGrid.Authoring.EditContrasts import RULE
     pool = {}
     RecordsValue, Artifacts = [], {}
     for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
@@ -49,7 +50,7 @@ def RunDecode(SessionPath, ResultPath=None):
             parts=parts, components=reopened[NameValue]["components"] if parts is not None else None
         )
         RecordsValue.append(ReportValue)
-        if JobValue["options"]["application"] == "solidworks":
+        if JobValue["options"]["application"] == "solidworks" and JobValue["rule_version"] == RULE:
             CollectRecords(pool, ReportValue, Neutral)
         if (
             Neutral is not None

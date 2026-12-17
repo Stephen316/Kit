@@ -108,6 +108,8 @@ def CompareRecords(pool, case):
         ordered = controls + edits
         series = list(NumericSeries(case if case and case.get("recipe") == family else None, edits))
         result["numeric_matches"] = []
+        result["layouts"] = {}
+        result["probes"] = [[name, "float64le", label] for name,label,*_ in series]
         indices = sorted(set().union(*(rows.keys() for _,rows in saves.values())))
         for index in indices:
             records = [saves[k][1].get(index) for k in ordered]
@@ -116,6 +118,9 @@ def CompareRecords(pool, case):
                 result["skipped"] += 1
                 continue
             raw = [r[2] for r in records]
+            if series:
+                from Records import digest
+                result["layouts"][str(index)] = digest([records[0][:2],len(raw[0])])
             for match in NumericMatches(raw, ordered, series, index):
                 if len(result["numeric_matches"]) >= 128:
                     result["reason"] = "numeric match budget exceeded"
