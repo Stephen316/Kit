@@ -1,0 +1,2163 @@
+{
+  "_meta": {
+    "task": "missing-field classification",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Opened source context for all 104 candidates and 22 reviewed seeds, reconciled bounded later evidence, consulted supplied evidence index and research playbooks, and checked scope IDs against pinned catalogue.",
+    "limitations": "Offline source audit only: no live CAD, fresh captures, independent loader sessions, replay or native acceptance. Kinds, priorities, stages and scope impacts are reasoned triage unless a cited source explicitly establishes them. Scope IDs are affected or illustrative, not complete coverage. Seed aggregates overlap and are not unique fields. C32 and C33 concern Fusion and have no applicable SOLIDWORKS catalogue ID. Historical bounded findings must not be generalized to every later branch. Proposed cheapest evidence is future work.",
+    "correction": "C66 was originally classified as an unknown opaque tag. The cited scanner uses that historical name, but records/PrincipalSupportCandidates.md identifies the word as a feature-reference su_CTime for the studied build; class-map qualification remains separately open as R14. C13 is narrowed: later P05 evidence resolves a selected line in a bounded linked graph while aggregate ownership and integration remain open."
+  },
+  "counts": {
+    "reviewed_seeds": 22,
+    "candidates": 104,
+    "confirmed_candidates": 37,
+    "dropped_candidates": 67,
+    "classification_rows": 41
+  },
+  "priority_legend": {
+    "P0": "core semantic, reference, container or faithful generation debt",
+    "P1": "bounded source or semantic qualification gap",
+    "P2": "presentation, bookkeeping or narrower uncertainty"
+  },
+  "stage_legend": {
+    "decode": "read interpretation or owner identification",
+    "write": "generation or existing write refusal",
+    "verify": "independent semantic, held-out or native qualification"
+  },
+  "classifications": [
+    {
+      "id": "R1",
+      "field": "moSkDimHandleValG2_c dimension selector",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:equation",
+          "family:configuration:dimension-link",
+          "family:document:persistent-identity"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Writing requires a valid selector; read impact is inferred."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Trace existing handle loader, compare dimension-target-only captures, hold out another target.",
+      "source": {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "4. What this does and does not license a writer to do"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R2",
+      "field": "Contents/Config-0 relation insertions and subsequent map indices",
+      "kind": "ownership-container",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:equation",
+          "family:configuration:global-variable"
+        ],
+        "stages": [
+          "write",
+          "verify"
+        ],
+        "qualification": "Archive-map debt, not one physical field."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Trace existing zero/one-relation configuration map; hold out multiple relations.",
+      "source": {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "4. What this does and does not license a writer to do"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R3",
+      "field": "Scattered duplicate equation strings and manager-list ownership",
+      "kind": "ownership-container",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:equation",
+          "family:configuration:global-variable"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Snapshot explanation is a hypothesis."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Trace the affected manager and snapshot/list boundaries on existing inputs.",
+      "source": {
+        "file": "re/solidworks/records/Equations.md",
+        "section": "5. Unresolved: the scattered duplicates in `Camshaft`"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R4",
+      "field": "Feature-timeline definition and object_data/record_data",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document",
+          "family:state:feature-order",
+          "family:state:parent-child-dependencies"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Grouped cohort debt, not proof every feature family is undecoded."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Group existing receipts by actual owner; trace one loader per group against measurements.",
+      "source": {
+        "file": "re/solidworks/UnresolvedDecodes.md",
+        "section": "G1. Feature-definition records (2,886 + 2,775 entries)"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R5",
+      "field": "Operation/direction/frame triple",
+      "kind": "parametric input",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:extrude:boss-base-extrude",
+          "family:extrude:cut-extrude"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Cohort-specific independent qualification gap."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Join existing operation, reversal and plane controls to owner records, then hold out another plane.",
+      "source": {
+        "file": "re/solidworks/UnresolvedDecodes.md",
+        "section": "G1. Feature-definition records (2,886 + 2,775 entries)"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R6",
+      "field": "Native byte accounting and undiscovered native records",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document",
+          "family:strictdata:unknown-record-retention"
+        ],
+        "stages": [
+          "verify"
+        ],
+        "qualification": "Coverage gap, not an identified field."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare archive-walker coverage with stream directory and receipt paths.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Evidence contract"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R7",
+      "field": "P04 sketch dimension ownership in configuration stream",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketchdimensions:linear-dimension",
+          "family:sketchdimensions:driving-dimension",
+          "family:document:document-units"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Excluded from bounded inch check, not all dimension reads."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Trace the six P04 dimension owners through the configuration map and existing inch/metric controls.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Discovery census"
+      },
+      "candidate_ids": [
+        "C40"
+      ]
+    },
+    {
+      "id": "R8",
+      "field": "Nonempty configuration-object list and non-null configured-relation pointer",
+      "kind": "ownership-container",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:configuration",
+          "family:configuration:dimension-link"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Only empty generation-19000 branch is documented."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Inspect stream loader and compare empty/one-item and null/non-null controls independently.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/ConfigurationObjectFraming.md",
+        "section": "Empty SOLIDWORKS configuration object streams contain a pointer"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R9",
+      "field": "ISolidWorksInformation.xml mass value and producer formatting",
+      "kind": "derived cache",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:configuration",
+          "family:strictdata:native-metadata"
+        ],
+        "stages": [
+          "write",
+          "verify"
+        ],
+        "qualification": "Mass override is not established."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Compare existing geometry-only edits with measured mass; inspect producer formatting and hold out another mass.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksConfigurationProperties.md",
+        "section": "Remaining SOLIDWORKS information metadata"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R10",
+      "field": "Config material uoModelData_c body",
+      "kind": "ownership-container",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:properties:part-material",
+          "family:properties:density"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Equal-density bounded replay does not prove all materials."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Trace the model-data loader; compare density-only and assignment-only controls.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/ConfigMaterial.md",
+        "section": "Replay"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R11",
+      "field": "Linked/evaluated and typed property values",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:document-properties",
+          "family:properties:custom-property",
+          "family:properties:configuration-property",
+          "family:properties:linked-property"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Aggregate mixes reference ownership and values."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare one changed link, value, type or scope per pair; hold out unequal same-name scopes.",
+      "source": {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Then: document state, assemblies and drawings"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R12",
+      "field": "Drawing sheet/view model and associativity",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:drawing-document",
+          "family:drawing:drawing-sheet"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Missing route/model, not an identified wire field."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Inventory existing drawing evidence, then vary one view attribute in a linked drawing if needed.",
+      "source": {
+        "file": "re/solidworks/LaterPhaseCoverage.md",
+        "section": "Inventory and coverage"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R13",
+      "field": "Native multi-configuration selection",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:configuration"
+        ],
+        "stages": [
+          "verify"
+        ],
+        "qualification": "Verification gap, not a particular missing wire field."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Switch between independently authored native configurations with distinct values, save and reopen; hold out another hierarchy.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/ActiveConfigurationControl.md",
+        "section": "Selecting an already active configuration does not verify switching"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R14",
+      "field": "principal plane candidate class-reference ownership",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:sketch-support",
+          "family:document:origin-and-primary-planes"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Scanner candidates lack class-map ownership."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Walk inherited archive class maps for existing candidate spans; correlate a measured support change.",
+      "source": {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Implementation and unresolved proof"
+      },
+      "candidate_ids": [
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "id": "R15",
+      "field": "selected representation and visual-state attribute scalar policy",
+      "kind": "display-only",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:appearance:appearance",
+          "family:appearance:display-mode"
+        ],
+        "stages": [
+          "write",
+          "verify"
+        ],
+        "qualification": "Presentation intent inferred; scalar policy and allocation chronology unknown."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Inspect existing visual-state allocator; vary selected representation alone and hold out another appearance.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/VisualStateWire.md",
+        "section": "Component owner and reference fields"
+      },
+      "candidate_ids": [
+        "C10"
+      ]
+    },
+    {
+      "id": "R16",
+      "field": "company or user slot outside measured owner table",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:strictdata:save-history",
+          "family:strictdata:native-metadata"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Out-of-roster case only; no actual unmatched actor asserted."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Walk the typed roster on a multi-user save; compare a separate actor edit and reopen.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/RevisionUsersCanAccumulate.md",
+        "section": "Native saves can add a revision user"
+      },
+      "candidate_ids": [
+        "C43"
+      ]
+    },
+    {
+      "id": "R17",
+      "field": "manager, empty property-owner, visual-state, history and Definition fields",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document",
+          "family:document:document-properties",
+          "family:appearance:appearance",
+          "family:strictdata:save-history"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Composite source-preservation gap for three archives; overlaps other rows."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Use source residual inventory to isolate one owner at a time; reuse the cited native measurements.",
+      "source": {
+        "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeCompositionVerification.md",
+        "section": "Verify combined SOLIDWORKS sketch and presentation"
+      },
+      "candidate_ids": [
+        "C90"
+      ]
+    },
+    {
+      "id": "R18",
+      "field": "declared pattern-count native byte location",
+      "kind": "parametric input",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:pattern:linear-pattern",
+          "family:sketchpattern:linear-sketch-pattern"
+        ],
+        "stages": [
+          "decode",
+          "verify"
+        ],
+        "qualification": "Representative scope IDs only; exact pattern family unspecified."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare existing count-only pattern saves against typed declarations; hold out another count.",
+      "source": {
+        "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+        "section": "SOLIDWORKS dimension provenance"
+      },
+      "candidate_ids": [
+        "C65"
+      ]
+    },
+    {
+      "id": "R19",
+      "field": "missing or ambiguous equation references and targets",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:configuration:equation",
+          "family:configuration:dimension-link",
+          "family:sketchdimensions:linked-dimension"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Public writes/conversions refuse affected unresolved inputs, not all equations."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Inspect affected equation and parameter-owner graph; compare target-only changes and hold out duplicate names.",
+      "source": {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations"
+      },
+      "candidate_ids": [
+        "C39",
+        "C41",
+        "C61",
+        "C67",
+        "C68",
+        "C69",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "id": "R20",
+      "field": "native-only feature-timeline definitions: document/folder, sketch references, datums, lights, origins, user operations and sheet-metal contexts",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document",
+          "family:state:feature-order",
+          "family:state:parent-child-dependencies"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "2,449 observations are not 2,449 feature families; overlaps R4."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Group existing ledger pointers by owner and trace representative loaders against controls.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "SOLIDWORKS priorities"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R21",
+      "field": "four ambiguously bound inch dimensions; native-name and legacy-property-layout diagnostics",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:document-units",
+          "family:document:document-properties",
+          "family:sketchdimensions:linear-dimension"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Composite item contains distinct classes."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Reconcile inch owners and roles; inspect legacy-property and native-name diagnostics separately.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "SOLIDWORKS priorities"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "R22",
+      "field": "retained-byte semantic observations",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document",
+          "family:strictdata:unknown-record-retention"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "12,010 overlapping observations are not unique bytes or fields; overlaps R4 and R20."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Cluster receipt pointers by owner and use loader paths and controls to distinguish input, cache and bookkeeping.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "SOLIDWORKS priorities"
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "C2",
+      "field": "Independent varying diameter copy",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketchconics:circle",
+          "family:sketchdimensions:diameter-dimension"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Not either identified returned cache; purpose is unknown."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Inspect display loader and existing diameter-only sweep; hold out a diameter and unrelated geometry change.",
+      "source": {
+        "file": "re/solidworks/SketchDimensionByteMap.md",
+        "section": "P02: CircleSketch, Contents/Config-0-ResolvedFeatures",
+        "line": 119
+      },
+      "candidate_ids": [
+        "C2"
+      ]
+    },
+    {
+      "id": "C4",
+      "field": "Annular Boss five end-property words",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:extrude:boss-base-extrude",
+          "family:extrude:surface-extrude"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Names known, source values and generation policy unresolved; not all proven inputs."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Compare unchanged rebuild/save, depth-only and one cap/surface setting with typed reader and topology evidence.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/AnnularBoss/BossBase.md",
+        "section": "Signed end properties",
+        "line": 67
+      },
+      "candidate_ids": [
+        "C4",
+        "C5",
+        "C6",
+        "C8"
+      ]
+    },
+    {
+      "id": "C7",
+      "field": "Empty display view-tag archive-condition selection",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketchdimensions:linear-dimension",
+          "family:strictdata:annotation-layout"
+        ],
+        "stages": [
+          "write",
+          "verify"
+        ],
+        "qualification": "Identical null outputs do not distinguish branches; drawing impact is hypothetical."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Inspect display-handle condition; compare populated versus absent view references.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/DisplayHandle.md",
+        "section": "Reference fields and dimension ownership",
+        "line": 38
+      },
+      "candidate_ids": [
+        "C7"
+      ]
+    },
+    {
+      "id": "C13",
+      "field": "Revolve axis intra-sketch entity reference",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:revolve:boss-base-revolve",
+          "family:sketchlines:centerline"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "P05 selected line resolves in a bounded linked graph; aggregate owner and production integration remain open."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare independently authored axis-only retargets with a decoy line, freeze the rule and hold out P05 as proposed in the source.",
+      "source": {
+        "file": "re/solidworks/records/P05TypedRevolveAxisBoundary.md",
+        "section": "P05 typed revolve axis and direction boundary"
+      },
+      "candidate_ids": [
+        "C13",
+        "C20"
+      ]
+    },
+    {
+      "id": "C19",
+      "field": "Origin ProfileState semantic role",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:origin-and-primary-planes",
+          "family:strictdata:native-metadata"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Location and width known, effect unclassified."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Trace Origin loader; compare repeated no-op saves and one profile-state edit.",
+      "source": {
+        "file": "re/solidworks/records/P03DatumRecordOwnership.md",
+        "section": "P03 datum and Origin record differences",
+        "line": 45
+      },
+      "candidate_ids": [
+        "C19"
+      ]
+    },
+    {
+      "id": "C29",
+      "field": "Legacy versus modern property-manager layout and owner",
+      "kind": "version-envelope",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:document-properties",
+          "family:properties:custom-property"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Do not remove unknown property state or infer all modern property handling fails."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare existing legacy and generation-19000 property graphs and directory owners; add literal-property-only contrast if needed.",
+      "source": {
+        "file": "re/solidworks/records/VendorBlindBossSourceAdmission.md",
+        "section": "Base reader and independent controls",
+        "line": 25
+      },
+      "candidate_ids": [
+        "C29"
+      ]
+    },
+    {
+      "id": "C32",
+      "field": "Fusion saved material aliases, textures and mappings",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Outside SOLIDWORKS catalogue; Fusion implementation not independently checked."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Inspect Fusion saved-material loader; vary one alias, texture or mapping per pair and hold out another material.",
+      "source": {
+        "file": "Documentation/Reference/Research/AutomationSteps.md",
+        "section": "A05 integration and semantic qualification",
+        "line": 863
+      },
+      "candidate_ids": [
+        "C32"
+      ]
+    },
+    {
+      "id": "C33",
+      "field": "Fusion signed-depth driving-copy ownership",
+      "kind": "parametric input",
+      "blocking_impact": {
+        "catalogue_scope_ids": [],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Outside SOLIDWORKS catalogue; two matching locations do not establish rebuild driver."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Trace Fusion depth loader on paired saves; change depth only and reopen/rebuild with another signed value as holdout.",
+      "source": {
+        "file": "Documentation/Reference/Research/AutomationSteps.md",
+        "section": "Reconciled remote evidence and current limits",
+        "line": 1336
+      },
+      "candidate_ids": [
+        "C33"
+      ]
+    },
+    {
+      "id": "C52",
+      "field": "Historical neutral control Sketch1 selection target",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:sketch-support",
+          "family:document:persistent-identity"
+        ],
+        "stages": [
+          "decode",
+          "verify"
+        ],
+        "qualification": "Specific dangling-reference example, not proof of general native-format defect."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Inspect source-bound selection resolution, compare a separately retargeted sketch.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+        "section": "Actual behavior",
+        "line": 10
+      },
+      "candidate_ids": [
+        "C52",
+        "C53"
+      ]
+    },
+    {
+      "id": "C62",
+      "field": "N_Axis selection on renumbered rectangle sketch",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:planar-sketch",
+          "family:document:persistent-identity"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Readback reports differences; names do not prove a renumbering rule."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Compare exact-reader identity maps and trace selector; hold out a separately renumbered sketch.",
+      "source": {
+        "file": "Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md",
+        "section": "Verification",
+        "line": 26
+      },
+      "candidate_ids": [
+        "C62"
+      ]
+    },
+    {
+      "id": "C75",
+      "field": "Unresolved sketch geometry",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:planar-sketch"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Aggregate refusal class, not one field; affected inputs only."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Inspect a retained geometry record and control, trace its loader, hold out another shape.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Native field write refusal",
+        "line": 3
+      },
+      "candidate_ids": [
+        "C75"
+      ]
+    },
+    {
+      "id": "C75b",
+      "field": "Unresolved constraint operand bindings",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:planar-sketch",
+          "family:sketchrelations:coincident-relation"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Illustrative scope; source describes a general refusal class."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Trace ordered operand owners in existing empty-reference cases; hold out another relation.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Native field write refusal",
+        "line": 3
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "C75c",
+      "field": "Unresolved extrusion termination values",
+      "kind": "parametric input",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:extrude:boss-base-extrude",
+          "family:extrude:cut-extrude"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Do not infer numeric mapping; affected inputs only."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Separate native None from numeric termination codes in existing receipts; inspect loader and compare one end condition.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Native field write refusal",
+        "line": 3
+      },
+      "candidate_ids": [
+        "C77"
+      ]
+    },
+    {
+      "id": "C78",
+      "field": "Offset-plane support-parameter owner link",
+      "kind": "identity-reference",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:planes:offset-plane",
+          "family:sketch:sketch-support"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Identified wrapper/display members do not complete the graph."
+      },
+      "priority": "P0",
+      "cheapest_resolving_evidence": "Continue existing partial source graph and correlate 15-to-18-to-15 offset edit; hold out another plane.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksOffsetPlaneOwnershipInspection.md",
+        "section": "SOLIDWORKS offset-plane source ownership inspection",
+        "line": 5
+      },
+      "candidate_ids": [
+        "C78"
+      ]
+    },
+    {
+      "id": "C96",
+      "field": "Blind-depth enclosing display unresolved fields",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:extrude:boss-base-extrude",
+          "family:strictdata:annotation-layout"
+        ],
+        "stages": [
+          "write",
+          "verify"
+        ],
+        "qualification": "Fields not individually identified; overlaps C7."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Use display loader and depth-only controls to enumerate members before a single-field sweep.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/SolidWorksWriterResearch.md",
+        "section": "SOLIDWORKS writer research for a rectangular blind boss",
+        "line": 24
+      },
+      "candidate_ids": [
+        "C96"
+      ]
+    },
+    {
+      "id": "C100",
+      "field": "Thin-extrusion ancillary field meanings",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:extrude:thin-extrude"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Mode 3, cap ends and bends are unsupported domains, not proven individual missing fields."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Inspect thin-intent packet and ancillary loader; vary one option or D6 edit and hold out another profile.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+        "section": "Inspect source-owned SOLIDWORKS thin extrusion intent",
+        "line": 13
+      },
+      "candidate_ids": [
+        "C100"
+      ]
+    },
+    {
+      "id": "C103",
+      "field": "Standalone rectangle partition delta byte",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:sketch:planar-sketch",
+          "family:strictdata:unknown-record-retention"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Delta uninterpreted; bounded zero-body projection does not qualify partition state."
+      },
+      "priority": "P2",
+      "cheapest_resolving_evidence": "Compare repeated-save and dimension-edit cases and trace partition loader; use a no-op save if needed.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksStandaloneRectangleRoster.md",
+        "section": "Standalone SOLIDWORKS rectangle body roster",
+        "line": 5
+      },
+      "candidate_ids": [
+        "C103",
+        "C104"
+      ]
+    },
+    {
+      "id": "C62b",
+      "field": "Unsupported simple-surface identity representation schema",
+      "kind": "unknown",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "Both readbacks report an unsupported schema; exact semantics and wider applicability remain unverified."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Inspect the typed representation class registry and loader for the existing affected source and candidate; compare an independent surface-owner control.",
+      "source": {
+        "file": "Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md",
+        "section": "Verification",
+        "line": 26
+      },
+      "candidate_ids": []
+    },
+    {
+      "id": "C65b",
+      "field": "Unbound angular dimension native value and unit",
+      "kind": "parametric input",
+      "blocking_impact": {
+        "catalogue_scope_ids": [
+          "family:document:part-document"
+        ],
+        "stages": [
+          "decode",
+          "write",
+          "verify"
+        ],
+        "qualification": "An unbound angle retains display degrees without a native value/unit; the exact angle family is not identified."
+      },
+      "priority": "P1",
+      "cheapest_resolving_evidence": "Trace the angular display and driving-parameter owners in an existing affected input; compare an angle-only edit and hold out another angle.",
+      "source": {
+        "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+        "section": "SOLIDWORKS dimension provenance",
+        "line": 3
+      },
+      "candidate_ids": []
+    }
+  ],
+  "candidate_reviews": [
+    {
+      "id": "C1",
+      "decision": "drop",
+      "reason": "Broad feature-family grammar, not a field.",
+      "source": {
+        "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+        "section": "Production support and decoded families",
+        "line": 37
+      }
+    },
+    {
+      "id": "C2",
+      "decision": "confirmed",
+      "classification_id": "C2",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/SketchDimensionByteMap.md",
+        "section": "P02: CircleSketch, Contents/Config-0-ResolvedFeatures",
+        "line": 119
+      }
+    },
+    {
+      "id": "C3",
+      "decision": "drop",
+      "reason": "Cohort-wide receipt pattern, aggregate R4/R20.",
+      "source": {
+        "file": "re/solidworks/UnresolvedDecodes.md",
+        "section": "Groups by feature family",
+        "line": 172
+      }
+    },
+    {
+      "id": "C4",
+      "decision": "confirmed",
+      "classification_id": "C4",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/AnnularBoss/BossBase.md",
+        "section": "Signed end properties",
+        "line": 67
+      }
+    },
+    {
+      "id": "C5",
+      "decision": "confirmed",
+      "classification_id": "C4",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/AnnularBoss/TerminalSequence.md",
+        "section": "Annular Boss partition bridge and terminal sequence",
+        "line": 9
+      }
+    },
+    {
+      "id": "C6",
+      "decision": "confirmed",
+      "classification_id": "C4",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/AnnularBoss/TerminalSequence.md",
+        "section": "Continuous spans and separate end properties",
+        "line": 65
+      }
+    },
+    {
+      "id": "C7",
+      "decision": "confirmed",
+      "classification_id": "C7",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/DisplayHandle.md",
+        "section": "Reference fields and dimension ownership",
+        "line": 38
+      }
+    },
+    {
+      "id": "C8",
+      "decision": "confirmed",
+      "classification_id": "C4",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/Resolved/EndMap.md",
+        "section": "Archive controls",
+        "line": 32
+      }
+    },
+    {
+      "id": "C9",
+      "decision": "drop",
+      "reason": "Generic refusal controls, no identified unknown field.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/SavedLineBoss/SavedLineResolved.md",
+        "section": "Saved Front straight-line Boss resolved feature writing",
+        "line": 35
+      }
+    },
+    {
+      "id": "C10",
+      "decision": "confirmed",
+      "classification_id": "R15",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/WriterResearch/VisualStateWire.md",
+        "section": "Component owner and reference fields",
+        "line": 39
+      }
+    },
+    {
+      "id": "C11",
+      "decision": "drop",
+      "reason": "Confidence vocabulary, not a field.",
+      "source": {
+        "file": "re/solidworks/archive/Grammar.md",
+        "section": "`Contents/Config-0-ResolvedFeatures` — serialization grammar",
+        "line": 13
+      }
+    },
+    {
+      "id": "C12",
+      "decision": "drop",
+      "reason": "Product coverage limits, no named field.",
+      "source": {
+        "file": "re/solidworks/container/OpenSourceCodec.md",
+        "section": "Candidates and limits",
+        "line": 45
+      }
+    },
+    {
+      "id": "C13",
+      "decision": "confirmed",
+      "classification_id": "C13",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/features/Revolve.md",
+        "section": "9. Limits of this work",
+        "line": 432
+      }
+    },
+    {
+      "id": "C14",
+      "decision": "drop",
+      "reason": "Superseded historical byte accounting.",
+      "source": {
+        "file": "re/solidworks/records/ConfigZero.md",
+        "section": "7. Historical byte accounting, before and after (superseded)",
+        "line": 540
+      }
+    },
+    {
+      "id": "C15",
+      "decision": "drop",
+      "reason": "Guard against unknown owners, not a demonstrated unknown in empty controls.",
+      "source": {
+        "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+        "section": "Source to JSON to generated substreams",
+        "line": 25
+      }
+    },
+    {
+      "id": "C16",
+      "decision": "drop",
+      "reason": "Bounded trace says no opaque spans.",
+      "source": {
+        "file": "re/solidworks/records/FeatureCorpus.md",
+        "section": "Top plane stepped pin revolution",
+        "line": 13
+      }
+    },
+    {
+      "id": "C17",
+      "decision": "drop",
+      "reason": "Generic refusal of unspecified polymorphic index.",
+      "source": {
+        "file": "re/solidworks/records/LayoutSchema.md",
+        "section": "A concrete slot name binds an external class by identity",
+        "line": 119
+      }
+    },
+    {
+      "id": "C18",
+      "decision": "drop",
+      "reason": "Payload/support refusals without individual field.",
+      "source": {
+        "file": "re/solidworks/records/LiteralPartTextReaderSlice2026.md",
+        "section": "Reproduction",
+        "line": 50
+      }
+    },
+    {
+      "id": "C19",
+      "decision": "confirmed",
+      "classification_id": "C19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/records/P03DatumRecordOwnership.md",
+        "section": "P03 datum and Origin record differences",
+        "line": 45
+      }
+    },
+    {
+      "id": "C20",
+      "decision": "confirmed",
+      "classification_id": "C13",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/records/P05TypedRevolveAxisBoundary.md",
+        "section": "Verified selected owner",
+        "line": 68
+      }
+    },
+    {
+      "id": "C21",
+      "decision": "drop",
+      "reason": "Explicitly resolved ownership boundary.",
+      "source": {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Layout observations",
+        "line": 25
+      }
+    },
+    {
+      "id": "C22",
+      "decision": "confirmed",
+      "classification_id": "R14",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Implementation and unresolved proof",
+        "line": 68
+      }
+    },
+    {
+      "id": "C23",
+      "decision": "confirmed",
+      "classification_id": "R14",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Implementation and unresolved proof",
+        "line": 70
+      }
+    },
+    {
+      "id": "C24",
+      "decision": "drop",
+      "reason": "Says invariant census is not opaque payload.",
+      "source": {
+        "file": "re/solidworks/records/Resolvedfeatures.md",
+        "section": "`Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt",
+        "line": 7
+      }
+    },
+    {
+      "id": "C25",
+      "decision": "drop",
+      "reason": "Traced rectangle has no unknown block.",
+      "source": {
+        "file": "re/solidworks/records/Resolvedfeatures.md",
+        "section": "`Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt",
+        "line": 12
+      }
+    },
+    {
+      "id": "C26",
+      "decision": "drop",
+      "reason": "Historical opaque classification explained by ownership evidence.",
+      "source": {
+        "file": "re/solidworks/records/Resolvedfeatures.md",
+        "section": "2. `moCompRefPlane_c` run 1 — a conditional basis block, not an opaque run",
+        "line": 76
+      }
+    },
+    {
+      "id": "C27",
+      "decision": "drop",
+      "reason": "Invariant statistic is not opaque run; unnamed scalars not identified.",
+      "source": {
+        "file": "re/solidworks/records/Resolvedfeatures.md",
+        "section": "6.2 What the invariant statistic means",
+        "line": 307
+      }
+    },
+    {
+      "id": "C28",
+      "decision": "drop",
+      "reason": "Defines unresolved status, not field.",
+      "source": {
+        "file": "re/solidworks/records/Serialize.md",
+        "section": "Per-class field layouts of `Contents/Config-0-ResolvedFeatures`, recovered from the code",
+        "line": 13
+      }
+    },
+    {
+      "id": "C29",
+      "decision": "confirmed",
+      "classification_id": "C29",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "re/solidworks/records/VendorBlindBossSourceAdmission.md",
+        "section": "Base reader and independent controls",
+        "line": 25
+      }
+    },
+    {
+      "id": "C30",
+      "decision": "drop",
+      "reason": "Aggregate comparison without field identity.",
+      "source": {
+        "file": "re/solidworks/records/VendorBlindBossSourceAdmission.md",
+        "section": "Base reader and independent controls",
+        "line": 27
+      }
+    },
+    {
+      "id": "C31",
+      "decision": "drop",
+      "reason": "Fusion ledger reference only.",
+      "source": {
+        "file": "Documentation/Reference/Research/AutomationPlan.md",
+        "section": "Existing assets and revision boundaries",
+        "line": 59
+      }
+    },
+    {
+      "id": "C32",
+      "decision": "confirmed",
+      "classification_id": "C32",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Reference/Research/AutomationSteps.md",
+        "section": "A05 integration and semantic qualification",
+        "line": 863
+      }
+    },
+    {
+      "id": "C33",
+      "decision": "confirmed",
+      "classification_id": "C33",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Reference/Research/AutomationSteps.md",
+        "section": "Reconciled remote evidence and current limits",
+        "line": 1336
+      }
+    },
+    {
+      "id": "C34",
+      "decision": "drop",
+      "reason": "Receipt requirements, not native field.",
+      "source": {
+        "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+        "section": "Artifact design",
+        "line": 29
+      }
+    },
+    {
+      "id": "C35",
+      "decision": "drop",
+      "reason": "Ledger pointer without specific field.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "Scope and evidence",
+        "line": 10
+      }
+    },
+    {
+      "id": "C36",
+      "decision": "drop",
+      "reason": "Evidence limitation, not field.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "Scope and evidence",
+        "line": 12
+      }
+    },
+    {
+      "id": "C37",
+      "decision": "drop",
+      "reason": "Replay outcome, not field.",
+      "source": {
+        "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "section": "Scope and evidence",
+        "line": 15
+      }
+    },
+    {
+      "id": "C38",
+      "decision": "drop",
+      "reason": "Generic instruction to retain entries.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Procedure",
+        "line": 34
+      }
+    },
+    {
+      "id": "C39",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Evidence contract",
+        "line": 82
+      }
+    },
+    {
+      "id": "C40",
+      "decision": "confirmed",
+      "classification_id": "R7",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Discovery census",
+        "line": 137
+      }
+    },
+    {
+      "id": "C41",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+        "section": "Related information",
+        "line": 170
+      }
+    },
+    {
+      "id": "C42",
+      "decision": "drop",
+      "reason": "Inherited-slot error is misuse, not missing field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/UnitTablesInheritClassSlots.md",
+        "section": "Configuration unit tables inherit class slots",
+        "line": 7
+      }
+    },
+    {
+      "id": "C43",
+      "decision": "confirmed",
+      "classification_id": "R16",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/RevisionUsersCanAccumulate.md",
+        "section": "Native saves can add a revision user",
+        "line": 13
+      }
+    },
+    {
+      "id": "C44",
+      "decision": "drop",
+      "reason": "CLI qualification policy, no named field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/ColdReadCliGuardDelegation.md",
+        "section": "Cold part qualification differs from generic portable qualification",
+        "line": 7
+      }
+    },
+    {
+      "id": "C45",
+      "decision": "drop",
+      "reason": "Generic fallback for unrecognized origin.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+        "section": "Expectation",
+        "line": 5
+      }
+    },
+    {
+      "id": "C46",
+      "decision": "drop",
+      "reason": "Historical parser exception, not field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+        "section": "Actual behavior",
+        "line": 10
+      }
+    },
+    {
+      "id": "C47",
+      "decision": "drop",
+      "reason": "Pose-mismatch fallback, not specific field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+        "section": "Required handling",
+        "line": 16
+      }
+    },
+    {
+      "id": "C48",
+      "decision": "drop",
+      "reason": "Test expectation, not actual missing field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/PrincipalSupportRefusalOrder.md",
+        "section": "Expectation",
+        "line": 5
+      }
+    },
+    {
+      "id": "C49",
+      "decision": "drop",
+      "reason": "Projection preconditions and generic guard.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+        "section": "Workaround",
+        "line": 15
+      }
+    },
+    {
+      "id": "C50",
+      "decision": "drop",
+      "reason": "Generic preservation guidance, no particular field.",
+      "source": {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+        "section": "Workaround",
+        "line": 17
+      }
+    },
+    {
+      "id": "C51",
+      "decision": "drop",
+      "reason": "Comparison-status warning.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+        "section": "Expectation",
+        "line": 5
+      }
+    },
+    {
+      "id": "C52",
+      "decision": "confirmed",
+      "classification_id": "C52",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+        "section": "Actual behavior",
+        "line": 10
+      }
+    },
+    {
+      "id": "C53",
+      "decision": "confirmed",
+      "classification_id": "C52",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+        "section": "Actual behavior",
+        "line": 11
+      }
+    },
+    {
+      "id": "C54",
+      "decision": "drop",
+      "reason": "Comparison guidance; C52 captures example.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+        "section": "Workaround",
+        "line": 18
+      }
+    },
+    {
+      "id": "C55",
+      "decision": "drop",
+      "reason": "Mixed-version comparator workaround, not native field.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Readers/ConstrainedBoss/PinnedReaderJsonSchema.md",
+        "section": "Reader JSON belongs to its SDK revision",
+        "line": 5
+      }
+    },
+    {
+      "id": "C56",
+      "decision": "drop",
+      "reason": "Automation setter failure before saving.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Draft/DraftFaceArraySetterFault.md",
+        "section": "Redundant draft face-array setter faults before saving",
+        "line": 3
+      }
+    },
+    {
+      "id": "C57",
+      "decision": "drop",
+      "reason": "Worker environment hypothesis, not native field.",
+      "source": {
+        "file": "Documentation/Gotchas/Research/Workers/SolidWorks/OwnedNativeAttachment.md",
+        "section": "Native profile inside a supervised worker",
+        "line": 45
+      }
+    },
+    {
+      "id": "C58",
+      "decision": "drop",
+      "reason": "Scoreboard summary description.",
+      "source": {
+        "file": "Documentation/Changes/Research/Automation/ReadScoreboard.md",
+        "section": "Behaviour",
+        "line": 20
+      }
+    },
+    {
+      "id": "C59",
+      "decision": "drop",
+      "reason": "Unresolved decode outcomes without field location.",
+      "source": {
+        "file": "Documentation/Changes/Research/Builders/ScaleRollbackSourceIdentity.md",
+        "section": "Independent scale rollback source identity",
+        "line": 19
+      }
+    },
+    {
+      "id": "C60",
+      "decision": "drop",
+      "reason": "Replay inventory outcome, no named field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Decoding/MergedDecoderReplay.md",
+        "section": "Progress and verification",
+        "line": 28
+      }
+    },
+    {
+      "id": "C61",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/DirectAdapterWriteSafeguards.md",
+        "section": "Direct adapter write safeguards",
+        "line": 4
+      }
+    },
+    {
+      "id": "C62",
+      "decision": "confirmed",
+      "classification_id": "C62",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md",
+        "section": "Verification",
+        "line": 26
+      },
+      "related_classification_ids": [
+        "C62b"
+      ]
+    },
+    {
+      "id": "C63",
+      "decision": "drop",
+      "reason": "Input-identification hypothesis, not specific field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Inference/IdentifyResearchInput.md",
+        "section": "Identify a research input by content",
+        "line": 5
+      }
+    },
+    {
+      "id": "C64",
+      "decision": "drop",
+      "reason": "Generic paired-change methodology warning.",
+      "source": {
+        "file": "Documentation/Changes/Research/Inference/PairedScalarChanges.md",
+        "section": "Comparing scalar records across a controlled edit",
+        "line": 5
+      }
+    },
+    {
+      "id": "C65",
+      "decision": "confirmed",
+      "classification_id": "R18",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+        "section": "SOLIDWORKS dimension provenance",
+        "line": 3
+      },
+      "related_classification_ids": [
+        "C65b"
+      ]
+    },
+    {
+      "id": "C66",
+      "decision": "drop",
+      "reason": "Later build-specific loader evidence identifies the scanner tag as the feature-reference su_CTime; scanner class-map qualification remains separately open as R14.",
+      "source": {
+        "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+        "section": "Feature reference timestamp"
+      }
+    },
+    {
+      "id": "C67",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+        "section": "Retained semantic markers survive source relabeling",
+        "line": 3
+      }
+    },
+    {
+      "id": "C68",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+        "section": "Verification and limits",
+        "line": 9
+      }
+    },
+    {
+      "id": "C69",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+        "section": "Verification and limits",
+        "line": 11
+      }
+    },
+    {
+      "id": "C70",
+      "decision": "drop",
+      "reason": "Comparison error precedence.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/Comparison/BulkDecodedComparison.md",
+        "section": "Verification",
+        "line": 36
+      }
+    },
+    {
+      "id": "C71",
+      "decision": "drop",
+      "reason": "Aggregate outcome; specific N_Axis is C62.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/Comparison/ConstrainedBossDirectionOwner.md",
+        "section": "Verification",
+        "line": 21
+      }
+    },
+    {
+      "id": "C72",
+      "decision": "drop",
+      "reason": "Generic retained definitions, aggregate R4.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/Comparison/FusionSourceBossProbe.md",
+        "section": "Source-derived positive XY Fusion Boss candidates",
+        "line": 13
+      }
+    },
+    {
+      "id": "C73",
+      "decision": "drop",
+      "reason": "Artifact qualification boundary, not field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/Comparison/NeutralReaderWorker.md",
+        "section": "Retained artifacts and qualification",
+        "line": 58
+      }
+    },
+    {
+      "id": "C74",
+      "decision": "drop",
+      "reason": "Aggregate comparison outcome.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/Comparison/Ownership/FirstBodyResearchCompatibility.md",
+        "section": "First-body research compatibility",
+        "line": 9
+      }
+    },
+    {
+      "id": "C75",
+      "decision": "confirmed",
+      "classification_id": "C75",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Native field write refusal",
+        "line": 3
+      }
+    },
+    {
+      "id": "C76",
+      "decision": "drop",
+      "reason": "Guard policy, not named field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Native field write refusal",
+        "line": 21
+      }
+    },
+    {
+      "id": "C77",
+      "decision": "confirmed",
+      "classification_id": "C75c",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+        "section": "Verification",
+        "line": 35
+      }
+    },
+    {
+      "id": "C78",
+      "decision": "confirmed",
+      "classification_id": "C78",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksOffsetPlaneOwnershipInspection.md",
+        "section": "SOLIDWORKS offset-plane source ownership inspection",
+        "line": 5
+      }
+    },
+    {
+      "id": "C79",
+      "decision": "drop",
+      "reason": "Broad corpus retains records without naming a field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksSymmetricAndOffsetIntent.md",
+        "section": "Verification",
+        "line": 11
+      }
+    },
+    {
+      "id": "C80",
+      "decision": "drop",
+      "reason": "Unknown combinations outside proof, not a demonstrated missing field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksTwoDirectionExtentOwners.md",
+        "section": "SOLIDWORKS two-direction extrusion owners",
+        "line": 5
+      }
+    },
+    {
+      "id": "C81",
+      "decision": "drop",
+      "reason": "Radial owner/slot resolved later in Circular profile return for same cohort; remaining graph nonspecific.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+        "section": "SOLIDWORKS radial boss discovery readback",
+        "line": 20
+      }
+    },
+    {
+      "id": "C82",
+      "decision": "drop",
+      "reason": "Remaining boss graph is broad qualification boundary.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+        "section": "Circular profile return",
+        "line": 34
+      }
+    },
+    {
+      "id": "C83",
+      "decision": "drop",
+      "reason": "Fallback guard for inconsistent joins.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+        "section": "Packaged circular boss readback",
+        "line": 52
+      }
+    },
+    {
+      "id": "C84",
+      "decision": "drop",
+      "reason": "Conditional diagnostic on failed join.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksScopedNeutral.md",
+        "section": "Read both bodies and the saved Cut policy in SOLIDWORKS",
+        "line": 3
+      }
+    },
+    {
+      "id": "C85",
+      "decision": "drop",
+      "reason": "Says fields preserved without naming them.",
+      "source": {
+        "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidworksAnnularDesignCandidate.md",
+        "section": "SOLIDWORKS annular design candidate",
+        "line": 6
+      }
+    },
+    {
+      "id": "C86",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations",
+        "line": 3
+      }
+    },
+    {
+      "id": "C87",
+      "decision": "confirmed",
+      "classification_id": "R19",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+        "section": "SOLIDWORKS dimension references in equations",
+        "line": 9
+      }
+    },
+    {
+      "id": "C88",
+      "decision": "drop",
+      "reason": "Receipt count only.",
+      "source": {
+        "file": "Documentation/Changes/Research/Solidworks/BlindBossDecodeAudit.md",
+        "section": "Source and execution",
+        "line": 18
+      }
+    },
+    {
+      "id": "C89",
+      "decision": "drop",
+      "reason": "Aggregate geometry/properties/body ownership without field identity.",
+      "source": {
+        "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeBossComparison.md",
+        "section": "Verification and limits",
+        "line": 42
+      }
+    },
+    {
+      "id": "C90",
+      "decision": "confirmed",
+      "classification_id": "R17",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeCompositionVerification.md",
+        "section": "Verify combined SOLIDWORKS sketch and presentation",
+        "line": 7
+      }
+    },
+    {
+      "id": "C91",
+      "decision": "drop",
+      "reason": "Hypothesis lacks holdout, not field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Supervisor/TwoPadCentroidPilot.md",
+        "section": "Observe a live pilot inference on two-pad mass data",
+        "line": 33
+      }
+    },
+    {
+      "id": "C92",
+      "decision": "drop",
+      "reason": "Full comparison open without particular field.",
+      "source": {
+        "file": "Documentation/Changes/Research/Verification/NativeReferenceContracts.md",
+        "section": "Collect native origin and empty direction references",
+        "line": 9
+      }
+    },
+    {
+      "id": "C93",
+      "decision": "drop",
+      "reason": "Formerly unknown counters are identified.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/Partition/SolidWorksGhostWorldRows.md",
+        "section": "SOLIDWORKS ghost World and attribute rows",
+        "line": 3
+      }
+    },
+    {
+      "id": "C94",
+      "decision": "drop",
+      "reason": "Support guard, not a specific unknown beyond R14.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/SolidWorks/Boss/SolidWorksPortableBossSupport.md",
+        "section": "SOLIDWORKS portable boss support qualification",
+        "line": 3
+      }
+    },
+    {
+      "id": "C95",
+      "decision": "drop",
+      "reason": "Negative guard controls.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/SolidWorks/Boss/SolidWorksPortableBossSupport.md",
+        "section": "SOLIDWORKS portable boss support qualification",
+        "line": 5
+      }
+    },
+    {
+      "id": "C96",
+      "decision": "confirmed",
+      "classification_id": "C96",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Research/Writers/SolidWorksWriterResearch.md",
+        "section": "SOLIDWORKS writer research for a rectangular blind boss",
+        "line": 24
+      }
+    },
+    {
+      "id": "C97",
+      "decision": "drop",
+      "reason": "Generic unknown-class refusal.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md",
+        "section": "SOLIDWORKS populated ghost configuration reads",
+        "line": 7
+      }
+    },
+    {
+      "id": "C98",
+      "decision": "drop",
+      "reason": "Controls include unknown ownership, not an actual missing field.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md",
+        "section": "SOLIDWORKS populated ghost configuration reads",
+        "line": 16
+      }
+    },
+    {
+      "id": "C99",
+      "decision": "drop",
+      "reason": "Class-slot validation and bounded admission, not demonstrated missing field.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Archive/SolidworksConfigUnitTables.md",
+        "section": "SOLIDWORKS configuration unit tables",
+        "line": 11
+      }
+    },
+    {
+      "id": "C100",
+      "decision": "confirmed",
+      "classification_id": "C100",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+        "section": "Inspect source-owned SOLIDWORKS thin extrusion intent",
+        "line": 13
+      }
+    },
+    {
+      "id": "C101",
+      "decision": "drop",
+      "reason": "Comparison differences without field identity.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md",
+        "section": "SOLIDWORKS Origin support owner",
+        "line": 19
+      }
+    },
+    {
+      "id": "C102",
+      "decision": "drop",
+      "reason": "Contradictory mutation rejection order.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+        "section": "Verification",
+        "line": 63
+      }
+    },
+    {
+      "id": "C103",
+      "decision": "confirmed",
+      "classification_id": "C103",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksStandaloneRectangleRoster.md",
+        "section": "Standalone SOLIDWORKS rectangle body roster",
+        "line": 5
+      }
+    },
+    {
+      "id": "C104",
+      "decision": "confirmed",
+      "classification_id": "C103",
+      "reason": "The source identifies an unresolved field or the same bounded issue; see linked classification.",
+      "source": {
+        "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksStandaloneRectangleRoster.md",
+        "section": "Standalone SOLIDWORKS rectangle body roster",
+        "line": 7
+      }
+    }
+  ]
+}
