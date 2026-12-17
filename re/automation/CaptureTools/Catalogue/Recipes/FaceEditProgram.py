@@ -22,7 +22,7 @@ def FaceEditProgram(case, descriptor):
         raise ValueError("written block seed changed")
     if descriptor["operation"]=="face_delete":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
-                "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_delete","mode":"delete" if case["recipe"]=="delete-face" else "fill","effect":descriptor["effect"],"feature_name":"RecipeFeature"},"bindings":{}}
+                "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_delete","mode":{"delete-face":"delete","delete-fill-face":"fill","delete-patch-face":"patch"}[case["recipe"]],"effect":descriptor["effect"],"feature_name":"RecipeFeature"},"bindings":{}}
     name=next(iter(case["parameters"])); value=case["parameters"][name]
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
             "profile":{"kind":"face_seed","recipe":case["recipe"]},

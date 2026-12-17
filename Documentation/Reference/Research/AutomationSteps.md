@@ -3107,3 +3107,5 @@ The qualification-only feature-mirror builder is described in [Feature mirror pa
 Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/MoveAndOffsetFaceCatalogue.md).
 
 Qualification-only delete and fill face builders are described in [Delete and fill face qualification](../../Changes/Research/Inference/DeleteAndFillFaceCatalogue.md).
+
+The qualification-only delete and patch face builder is described in [Delete and patch face qualification](../../Changes/Research/Inference/DeletePatchFaceCatalogue.md).

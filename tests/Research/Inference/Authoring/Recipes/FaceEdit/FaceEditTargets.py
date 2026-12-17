@@ -7,5 +7,5 @@
 # to you under it immediately and permanently.
 
 
-# the shared suite enumerates native translation, offset, delete and fill face-edit routes
-KFaceEditTargets: tuple[str, ...] = ("move-face", "offset-face", "delete-face", "delete-fill-face")
+# the shared suite enumerates native translation, offset, delete, fill and patch face-edit routes
+KFaceEditTargets: tuple[str, ...] = ("move-face", "offset-face", "delete-face", "delete-fill-face", "delete-patch-face")
