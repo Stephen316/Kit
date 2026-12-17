@@ -6,7 +6,8 @@ Task `SW-AUTO-PIPELINE-SketchCapture` belongs to the existing In Progress progra
 Codex owns `codex/sw-auto-sketch-builders`, based on PR #653 at `9b85cab40aee21cc0565127e44352662ab29ae31`.
 Dependencies are the written recipes, typed compiler, installed interop metadata and existing capture lifecycle.
 No native resource is claimed. Supervisor configuration and external ledgers remain unchanged.
-The delivery PR is stacked on #653. Its exit requires planner and host compilation evidence, CI and configured review.
+Delivery is [PR #657](https://github.com/TryUniCAD/Kit/pull/657), stacked on #653.
+Its exit requires planner and host compilation evidence, CI and configured review.
 Controlled native authoring, held-out edits and reopen measurements remain a separate required qualification stage.
 
 ## Available recipes
@@ -43,9 +44,11 @@ These records do not promote decoder fields or bypass source-pinned acceptance.
 
 ## Offline verification
 
-Python 3.14.6 passed five new process checks: three planner mode checks and two installed-interop host compilation batches.
+Python 3.14.6 passed all 24 selected process checks on code revision `c9b6124b7157eac2cede556d7738435ebfef2854`.
+These include three new planner mode checks and two installed-interop host compilation batches.
 The host batches accepted all 15 configured recipes through the real compile-only launcher without starting SOLIDWORKS.
-The existing registry and planner checks passed in the initial run; its four new-test failures were corrected and rerun.
+The final combined run includes the existing registry and planner compatibility checks.
+The [offline receipt](../../../../re/automation/Acceptance/SketchCapture/Offline.json) records the source revision, recipe scope and report hash.
 The first compiler failure and correction are described in the [perimeter-circle API gotcha](../../../Gotchas/Research/Authoring/PerimeterCircleApi.md).
 Native authoring and reopened observations were not executed in this offline batch.
 No vendor-loadable, application-usable, decoder qualification or merge-queue acceptance claim is made.
