@@ -24,7 +24,9 @@ public sealed partial class SolidWorksCapture
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);
-        Check(Convert.ToInt32(Program["schema"])==1 && TextValue(Program,"document_kind")==Kind && Program.ContainsKey("edits") && Program.ContainsKey("variants") && Array(Program["variants"]).Length==0,"Invalid document program");
+        object Variants;
+        Check(Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"document_kind")==Kind &&
+            Program.TryGetValue("variants",out Variants) && Array(Variants).Length==0,"Invalid document program");
         var Seen=new HashSet<string>(StringComparer.Ordinal);
         foreach(var Edit in Array(Program["edits"]).Cast<Dictionary<string,object>>()) {
             Check(Edit.Count==5 && new[]{"parameter","value","parameters","prerequisites","program"}.All(Edit.ContainsKey),"Invalid document edit");
@@ -43,7 +45,21 @@ public sealed partial class SolidWorksCapture
         var Identity=MapValue(MapValue(Parameters[TextValue(Program,"model_parameter")])["value"]);
         var Pins=Array(configuredCase["prerequisites"]).Cast<Dictionary<string,object>>().Where(P=>new[]{"recipe","case","role","kind"}.All(K=>TextValue(P,K)==TextValue(Identity,K))).ToArray();
         Check(Pins.Length==1 && TextValue(Identity,"role")=="model" && new[]{"part","assembly"}.Contains(TextValue(Identity,"kind")),"Drawing model does not resolve uniquely");
-        return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(documentConfigurationPath)),TextValue(Pins[0],"file").Replace('/',Path.DirectorySeparatorChar)));
+        return PinnedInputPath(documentConfigurationPath,TextValue(Pins[0],"file"));
+    }
+
+    static string DocumentChild(string Parent,string Leaf)
+    {
+        Check(!String.IsNullOrEmpty(Leaf) && Leaf!="." && Leaf!=".." &&
+            Leaf.IndexOfAny(Path.GetInvalidFileNameChars())<0 && !Path.IsPathRooted(Leaf) &&
+            Leaf==Path.GetFileName(Leaf) && Leaf==Leaf.TrimEnd(' ','.'),"Invalid document child name");
+        string Root=Path.GetFullPath(Parent).TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
+        string Child=Path.GetFullPath(Root+Path.DirectorySeparatorChar+Leaf);
+        Check(String.Equals(Path.GetDirectoryName(Child),Root,StringComparison.OrdinalIgnoreCase),
+            "Document child escapes its directory");
+        if(File.Exists(Child) || Directory.Exists(Child))
+            Check((File.GetAttributes(Child)&FileAttributes.ReparsePoint)==0,"Document child is a reparse point");
+        return Child;
     }
 
     IModelDoc2 BuildDocument(Dictionary<string,object> Program, Dictionary<string,object> Parameters)
@@ -51,9 +67,9 @@ public sealed partial class SolidWorksCapture
         if(TextValue(configuredCase,"document_kind")=="assembly") return BuildAssembly(documentConfigurationPath,Parameters);
         string ModelPath=DrawingDependency(Program,Parameters), Template=app.GetDocumentTemplate(3,"",0,0,0);
         Check(!String.IsNullOrEmpty(Template),"Missing drawing template");
-        var Document=app.INewDocument2(Template,0,0,0) as IModelDoc2;
+        var Document=NativeAs<IModelDoc2>(app.INewDocument2(Template,0,0,0));
         Check(Document!=null && Document.GetType()==3,"Create drawing document");
-        try { BuildDrawingDocument((ModelDoc2)Document,Program,ModelPath); return Document; }
+        try { BuildDrawingDocument(Document,Program,ModelPath); return Document; }
         catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
     }
 
@@ -63,7 +79,7 @@ public sealed partial class SolidWorksCapture
             CheckDrawingSources(Document,DrawingDependency(ProgramData(),Parameters),null,null);
         var Reading=TextValue(configuredCase,"document_kind")=="assembly"
             ? AssemblyMeasure(Document,documentConfigurationPath,Parameters,Label)
-            : MeasureDrawingDocument((ModelDoc2)Document);
+            : MeasureDrawingDocument(Document);
         Reading.Remove("label");
         return Reading;
     }
@@ -73,7 +89,7 @@ public sealed partial class SolidWorksCapture
         if(TextValue(configuredCase,"document_kind")=="drawing") {
             if(Parameter=="model")
                 ReplaceDrawingSource(Document,DrawingDependency(Program,Before),DrawingDependency(Program,After));
-            ApplyDrawingDocument((ModelDoc2)Document,Program);
+            ApplyDrawingDocument(Document,Program);
             return;
         }
         if(Parameter=="offset_mm") AssemblyOffset(Document,documentConfigurationPath,Before,NumberValue(After,"offset_mm"));
@@ -83,39 +99,39 @@ public sealed partial class SolidWorksCapture
 
     void DocumentFirst()
     {
-        string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=Path.Combine(output,Recipe);
+        string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=DocumentChild(output,Recipe);
         Directory.CreateDirectory(DirectoryName);
         MarkStage("healthy_control_before"); var Observed=Row("healthy_control_before",Control("before"));
         MarkStage("baseline_authoring"); var Program=ProgramData(); var Document=BuildDocument(Program,configuredParams);
         try {
             Observed["baseline"]=MeasureDocument(Document,configuredParams,"as built");
-            var Saved=Save(Document,Path.Combine(DirectoryName,Filename(Recipe,"baseline-a")),false);
-            Write(Path.Combine(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
+            var Saved=Save(Document,DocumentChild(DirectoryName,Filename(Recipe,"baseline-a")),false);
+            Write(DocumentChild(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
         } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
         Close(Document); Check(app.GetDocumentCount()==0,"Document first phase retained a document");
     }
 
     void DocumentSecond()
     {
-        string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=Path.Combine(output,Recipe);
-        var First=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(DirectoryName,"first.json")));
+        string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=DocumentChild(output,Recipe);
+        var First=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(DocumentChild(DirectoryName,"first.json")));
         Check(Convert.ToInt32(First["authoring_process_id"])!=app.GetProcessID(),"Document reopen requires a fresh process");
         var Observed=MapValue(First["observations"]); var Saves=new List<Dictionary<string,object>> {MapValue(First["first_save"])};
         var Program=ProgramData(); var Cases=new Dictionary<string,Dictionary<string,object>>();
         string A=Filename(Recipe,"baseline-a"), B=Filename(Recipe,"baseline-b"); Cases[A]=configuredParams; Cases[B]=configuredParams;
-        Check(Hash(Path.Combine(DirectoryName,A))==TextValue(Saves[0],"sha256"),"Document baseline bytes changed");
-        object Status; MarkStage("baseline_reopen"); var Document=Open(Path.Combine(DirectoryName,A),out Status);
+        Check(Hash(DocumentChild(DirectoryName,A))==TextValue(Saves[0],"sha256"),"Document baseline bytes changed");
+        object Status; MarkStage("baseline_reopen"); var Document=Open(DocumentChild(DirectoryName,A),out Status);
         try {
             Observed["fresh_reopen"]=Row("open_status",Status,"measurements",MeasureDocument(Document,configuredParams,"as opened"));
             Rebuild(Document); Observed["unchanged_rebuild"]=MeasureDocument(Document,configuredParams,"unchanged rebuild");
-            Saves.Add(Save(Document,Path.Combine(DirectoryName,B),true));
+            Saves.Add(Save(Document,DocumentChild(DirectoryName,B),true));
             var Edits=new List<object>(); MarkStage("edit_generation");
             foreach(var Edit in Array(Program["edits"]).Cast<Dictionary<string,object>>()) {
                 string Parameter=TextValue(Edit,"parameter"), FileName=Filename(Recipe,"edit-"+Parameter+"-changed");
                 var Changed=MapValue(Edit["parameters"]); var EditedProgram=MapValue(Edit["program"]);
                 EditDocument(Document,configuredParams,Changed,EditedProgram,Parameter);
                 var Reading=MeasureDocument(Document,Changed,"edited "+Parameter);
-                Saves.Add(Save(Document,Path.Combine(DirectoryName,FileName),true)); Cases[FileName]=Changed;
+                Saves.Add(Save(Document,DocumentChild(DirectoryName,FileName),true)); Cases[FileName]=Changed;
                 EditDocument(Document,Changed,configuredParams,Program,Parameter);
                 Edits.Add(Row("parameter",Parameter,"value",Edit["value"],"edited",Reading,"restored",MeasureDocument(Document,configuredParams,"restored "+Parameter),"saved_file",FileName));
             }
@@ -123,7 +139,7 @@ public sealed partial class SolidWorksCapture
         } finally { Close(Document); }
         MarkStage("saved_file_verification"); var Reopened=new Dictionary<string,object>();
         foreach(var Saved in Saves) {
-            string Name=TextValue(Saved,"file"), PathValue=Path.Combine(DirectoryName,Name);
+            string Name=TextValue(Saved,"file"), PathValue=DocumentChild(DirectoryName,Name);
             Check(Hash(PathValue)==TextValue(Saved,"sha256"),"Document bytes changed before reopen");
             Document=Open(PathValue,out Status);
             try { Rebuild(Document); var Reading=MeasureDocument(Document,Cases[Name],"reopened and rebuilt"); Reading["open_status"]=Status; Reopened[Name]=Reading; }
@@ -131,10 +147,10 @@ public sealed partial class SolidWorksCapture
             Check(Hash(PathValue)==TextValue(Saved,"sha256"),"Document bytes changed on reopen");
         }
         Observed["reopened_files"]=Reopened; MarkStage("healthy_control_after"); Observed["healthy_control_after"]=Control("after");
-        MarkStage("receipt_publication"); string Measurements=Path.Combine(DirectoryName,"measurements.json");
+        MarkStage("receipt_publication"); string Measurements=DocumentChild(DirectoryName,"measurements.json");
         var Binary=System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion;
-        Write(Measurements,Row("recipe_id",Recipe,"document_kind",TextValue(configuredCase,"document_kind"),"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",Binary,"specifications_sha256",Hash(Path.Combine(repo,"re","automation","FeatureRecipeSpecs.json")),"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"observations",Observed,"saves",Saves,"errors",new object[0]));
-        Write(Path.Combine(DirectoryName,"receipt.json"),Row("recipe_id",Recipe,"measurements","measurements.json","measurement_receipt_sha256",Hash(Measurements),"native_files",Saves,"errors",0));
+        Write(Measurements,Row("recipe_id",Recipe,"document_kind",TextValue(configuredCase,"document_kind"),"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",Binary,"specifications_sha256",Hash(DocumentChild(DocumentChild(DocumentChild(repo,"re"),"automation"),"FeatureRecipeSpecs.json")),"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"observations",Observed,"saves",Saves,"errors",new object[0]));
+        Write(DocumentChild(DirectoryName,"receipt.json"),Row("recipe_id",Recipe,"measurements","measurements.json","measurement_receipt_sha256",Hash(Measurements),"native_files",Saves,"errors",0));
         Check(app.GetDocumentCount()==0,"Document second phase retained a document");
     }
 }
