@@ -327,6 +327,7 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
     raw = ReadBytes(source, 256*1024*1024)
     Require(sha256(raw).hexdigest() == spec["source_sha256"], "changed part source")
     slot = spec.get("slot","auto")
+    build = spec.get("build","auto")
     if "validation" in spec:
         validation = Path(spec["validation"]).resolve(strict=True)
         binding = spec["validation_sha256"]
@@ -362,7 +363,7 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
         with (output / ("Field-" + token + ".log")).open("ab") as log:
             children[name] = subprocess.Popen([sys.executable, "-B", script, "--store", spec["store"],
                 "--validation", validation, "--baseline", spec["baseline"], "--slot", slot,
-                "--build", spec["build"], "--source", source, "--output", temporary], cwd=root,
+                "--build", build, "--source", source, "--output", temporary], cwd=root,
                 stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         return dict(state="starting", summary="verifying " + slot)
     Require(child.returncode==0 and attempts.get(name)==token, "field verification failed or evidence changed")
@@ -376,9 +377,20 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
                 and all(len(row["cases"])==len(set(row["cases"]))==2 for row in profiles.values()),
                 "incomplete or ambiguous training selection")
         slot = value["slot"]
+    if build=="auto":
+        measured = value["measured_source"]
+        build = measured["build"]
+        Require(isinstance(build,str) and build and build!="auto"
+                and measured["archive"]==spec["source_sha256"]
+                and measured["exposure"]=="training"
+                and measured["fields"]==sorted(value["fields"])
+                and len(measured["source"])==3 and measured["source"][0].startswith("solidworks:")
+                and all(isinstance(h,str) and len(h)==64 and all(c in "0123456789abcdef" for c in h)
+                        for h in (measured["checkpoint"],measured["native"],*measured["source"][1:])),
+                "invalid retained build evidence")
     Require(value["scope"]=="registered_fields_only","unexpected projection scope")
     Require(value["revision"]==spec["revision"] and value["slot"]==slot and value["source"]==spec["source_sha256"]
-            and value["baseline"]==spec["baseline"] and value["build"]==spec["build"]
+            and value["baseline"]==spec["baseline"] and value["build"]==build
             and value["validation_sha256"]==binding and value["rule"]==report["qualified"][slot]["rule"]
             and value["portable_complete"] is False and value["native_acceptance"]=="not_established"
             and value["fields"] and value["independent_cases"]>=2, "invalid field projection")
