@@ -11,11 +11,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(ROOT/'re/automation'),str(HERE.parent),str(HERE)]
 
-from ClassifyCompletedOverlap import Classify
 from EvidenceRefill import PendingHolds
 from HeldCaptureFence import CheckBacking, Installed
 from ProgressCapture import Read, Worktree
-from PrepareHeldTransition import Prepare
+from BindMeasuredHeldCases import BindTransition
 
 
 def Eligible(entry, state, deployment, guard, dispatch_pid=None):
@@ -54,10 +53,10 @@ def Eligible(entry, state, deployment, guard, dispatch_pid=None):
         raise ValueError('working reader was not isolated')
     overlap = Read(Path(settings['overlap_path']).resolve(strict=True),settings['overlap_sha256'])
     transition = Read(Path(settings['transition_path']).resolve(strict=True),settings['transition_sha256'])
-    if (overlap != Classify(frozen_path,settings['status_sha256'],entry['name'])
-            or transition != Prepare(frozen_path,settings['status_sha256'],settings['overlap_path'],
-                                     settings['overlap_sha256'],settings['evidence_path'],
-                                     settings['evidence_sha256'],entry['name'])
+    if (transition != BindTransition(frozen_path,settings['status_sha256'],settings['challenge_path'],
+                                            settings['challenge_sha256'],settings['overlap_path'],
+                                            settings['overlap_sha256'],settings['evidence_path'],
+                                            settings['evidence_sha256'],reader,entry['name'])
             or transition['snapshot_sha256'] != settings['status_sha256']
             or transition['overlap_sha256'] != settings['overlap_sha256']):
         raise ValueError('held evidence changed')
