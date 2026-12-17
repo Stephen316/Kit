@@ -559,3 +559,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Working property inspection](../../Changes/Research/Workers/SolidWorks/Documents/WorkingMassProperties.md) decodes empty text scopes and compares saved mass values with native checkpoints.
 
 [Mass rule reload](../../Changes/Research/Workers/SolidWorks/Documents/MassRuleReload.md) covers publication reuse and automatic native measurement lookup.
+
+[Assembly working queue](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyWorkingQueue.md) describes automatic component intake and child holds.
