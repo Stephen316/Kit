@@ -10,7 +10,7 @@ from convert.adapters.solidworks.Config.Detail import (
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 
 
-# each counted frame ends with two typed tolerance pointers before any indicators
+# frame boundaries require the absent datum and indicator collections to be validated
 def ReadTolFrame(Cursor: ArchiveCursor, ReadNull: Callable[[], object]) -> None:
     _ = Cursor.ReadText()
     for _ in range(2):
@@ -25,7 +25,7 @@ def ReadTolFrame(Cursor: ArchiveCursor, ReadNull: Callable[[], object]) -> None:
     RequireArch(Cursor.ReadCount(), 0, "empty tolerance indicator list")
 
 
-# the helper is inline but delegates its nullable tolerance children to the map reader
+# tolerance presentation must advance the same shared cursor as its nullable children
 def ReadTolData(Cursor: ArchiveCursor, ReadNull: Callable[[], object]) -> None:
     for _ in range(Cursor.ReadCount()):
         ReadTolFrame(Cursor, ReadNull)

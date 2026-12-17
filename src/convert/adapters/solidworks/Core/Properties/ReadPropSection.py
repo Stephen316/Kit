@@ -14,11 +14,13 @@ from convert.adapters.solidworks.Core.Properties.CheckPropBag import (
 
 # section admission verifies reserved ownership and dictionary bijection before returning any authored values
 def ReadPropSection(
-    SectionValue: Element, IsConfig: bool, IsUser: bool
+    SectionValue: Element,
+    IsConfig: bool,
+    IsUser: bool,
 ) -> dict[str, str]:
     ReservedValues: dict[int, tuple[str, str]] = {}
-    ResultValue: dict[str, str] = {}
-    NamesValue = {"": 0}
+    AuthoredValues: dict[str, str] = {}
+    ExpectedNames = {"": 0}
     SeenNames: set[str] = set()
     SeenIds: set[int] = set()
     for ItemValue in SectionValue:
@@ -33,14 +35,15 @@ def ReadPropSection(
         if ItemValue.get("name") == "":
             ReservedValues[IdentValue] = ReadReserved(ItemValue)[1]
         else:
-            if not IsUser or IdentValue < 3 or len(ResultValue) >= 4096:
+            if not IsUser or IdentValue < 3 or len(AuthoredValues) >= 4096:
                 raise ValueError("part property has an unsupported named owner")
             NameValue, TextValue = ReadLiteralProp(ItemValue, IsConfig)
-            if NameValue.casefold() in SeenNames:
+            FoldedName = NameValue.casefold()
+            if FoldedName in SeenNames:
                 raise ValueError("part property section repeats a value name")
-            SeenNames.add(NameValue.casefold())
-            ResultValue[NameValue], NamesValue[NameValue] = TextValue, IdentValue
-    CheckPropBag(
-        ReservedValues, ReadPropNames(SectionValue), NamesValue, IsConfig, IsUser
-    )
-    return dict(ReadPropRows(ResultValue))
+            SeenNames.add(FoldedName)
+            AuthoredValues[NameValue] = TextValue
+            ExpectedNames[NameValue] = IdentValue
+    Dictionary = ReadPropNames(SectionValue)
+    CheckPropBag(ReservedValues, Dictionary, ExpectedNames, IsConfig, IsUser)
+    return dict(ReadPropRows(AuthoredValues))

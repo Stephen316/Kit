@@ -8,24 +8,21 @@ from convert.adapters.solidworks.Core.Properties.ReadPropVariant import ReadProp
 
 # named values qualify only when their literal and evaluated representations agree without links or equations
 def ReadLiteralProp(ItemValue: Element, IsConfig: bool) -> tuple[str, str]:
-    NamesValue = {"name", "pid", "IsEquation", "TypeID"}
+    AttributeNames = {"name", "pid", "IsEquation", "TypeID"}
     if (
-        set(ItemValue.attrib) != NamesValue
+        set(ItemValue.attrib) != AttributeNames
         or ItemValue.get("IsEquation") != "False"
         or ItemValue.get("TypeID") != "0"
     ):
         raise ValueError("part property requires ordinary literal unlinked text")
-    ChildrenValue = list(ItemValue)
-    if len(ChildrenValue) not in ((1, 2) if IsConfig else (2,)):
+    VariantValues = list(ItemValue)
+    if len(VariantValues) not in ((1, 2) if IsConfig else (2,)):
         raise ValueError("part property has an unqualified evaluated value layout")
-    TextValue = ReadPropVariant(ChildrenValue[0], "lpstr")
-    if len(ChildrenValue) == 2:
-        EvaluatedValue = ChildrenValue[1]
-        if (
-            EvaluatedValue.tag != "FPVals"
-            or EvaluatedValue.attrib
-            or len(EvaluatedValue) != 1
-        ):
+    TextValue = ReadPropVariant(VariantValues[0], "lpstr")
+    if len(VariantValues) == 2:
+        EvaluatedValue = VariantValues[1]
+        HasBadOwner = EvaluatedValue.tag != "FPVals" or bool(EvaluatedValue.attrib)
+        if HasBadOwner or len(EvaluatedValue) != 1:
             raise ValueError("part property has an unsupported evaluated owner")
         if ReadPropVariant(EvaluatedValue[0], "lpstr") != TextValue:
             raise ValueError("part property evaluated value differs from its literal")

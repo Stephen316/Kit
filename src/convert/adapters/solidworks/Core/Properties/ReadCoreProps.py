@@ -11,16 +11,12 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.Properties.Proper
 # authored summary fields must remain distinct from native save author and timestamp provenance
 def ReadCoreProps(BufferValue: bytes) -> dict[str, str]:
     RootValue = ReadPropRoot(BufferValue)
-    if (
-        RootValue.tag != "{" + KSummaryNamespaces["xmlns:cp"] + "}coreProperties"
-        or RootValue.attrib
-    ):
+    CoreTag = "{" + KSummaryNamespaces["xmlns:cp"] + "}coreProperties"
+    if RootValue.tag != CoreTag or RootValue.attrib:
         raise ValueError("part summary has an unsupported root or attributes")
-    TagsValue = {
-        "{" + KSummaryNamespaces["xmlns:dc"] + "}" + Value: FieldName
-        for FieldName, Value in KSummaryTags.items()
-    }
-    NativeTags = {
+    Prefix = "{" + KSummaryNamespaces["xmlns:dc"] + "}"
+    AuthoredTags = {Prefix + Value: Field for Field, Value in KSummaryTags.items()}
+    SaveTags = {
         "{" + KSummaryNamespaces["xmlns:dc"] + "}lastModifiedBy",
         "{" + KSummaryNamespaces["xmlns:dcterms"] + "}created",
         "{" + KSummaryNamespaces["xmlns:dcterms"] + "}modified",
@@ -31,8 +27,9 @@ def ReadCoreProps(BufferValue: bytes) -> dict[str, str]:
         if ItemValue.tag in SeenTags or len(ItemValue) or ItemValue.attrib:
             raise ValueError("part summary contains duplicate or structured values")
         SeenTags.add(ItemValue.tag)
-        if ItemValue.tag in TagsValue:
-            ResultValue[TagsValue[ItemValue.tag]] = CheckPropText(ItemValue.text or "")
-        elif ItemValue.tag not in NativeTags:
+        if ItemValue.tag in AuthoredTags:
+            TextValue = CheckPropText(ItemValue.text or "")
+            ResultValue[AuthoredTags[ItemValue.tag]] = TextValue
+        elif ItemValue.tag not in SaveTags:
             raise ValueError("part summary contains an unqualified field")
     return ResultValue

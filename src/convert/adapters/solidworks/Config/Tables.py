@@ -3,7 +3,7 @@ from convert.adapters.solidworks.Config.Detail import ReadCharFormat, ReadLineWi
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 
 
-# each table inherits the two line widths and character format of its general base
+# presentation defaults share a base so their common formatting fields stay aligned
 def ReadTableBase(Cursor: ArchiveCursor) -> None:
     _ = Cursor.ReadValue("<2iI")
     RequireArch(Cursor.ReadValue("<h"), (-1,), "table settings without a layer")
@@ -13,7 +13,7 @@ def ReadTableBase(Cursor: ArchiveCursor) -> None:
     ReadCharFormat(Cursor)
 
 
-# the modern member order places the common font after the hole table
+# saved table presentation defaults must be consumed without claiming table row support
 def ReadTableDefs(Cursor: ArchiveCursor) -> None:
     _ = Cursor.ReadValue("<i")
     ReadTableBase(Cursor)
@@ -30,7 +30,7 @@ def ReadTableDefs(Cursor: ArchiveCursor) -> None:
     _ = Cursor.ReadValue("<2i2d10i")
     ReadCharFormat(Cursor)
     ReadTableBase(Cursor)
-    for Format in ("<i", "<4i", "<2i2d6i", "<I"):
+    for FormatValue in ("<i", "<4i", "<2i2d6i", "<I"):
         ReadTableBase(Cursor)
-        _ = Cursor.ReadValue(Format)
+        _ = Cursor.ReadValue(FormatValue)
     _ = Cursor.ReadPoint(2)

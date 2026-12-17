@@ -1,16 +1,22 @@
 # SOLIDWORKS property reader cleanup
 
-The property name dictionary reader now reuses the case folded name for its
-duplicate check and insertion. The property identifier reader's rationale now
-describes its canonical decimal and signed range checks rather than claiming it
-detects reserved name collisions. Public interfaces, accepted values, errors,
-and decoded output are unchanged.
+The property dictionary and section readers reuse each case folded name for
+their duplicate check and insertion. The section still validates the same
+values and records the same names and identifiers in the same order. Local
+names in the summary, literal and XML readers distinguish authored fields,
+save provenance, variants and encoding matches without changing their checks.
+The display reader binds its already validated XML child once; its unit and
+precision rules are unchanged. Table and tolerance presentation rationale now
+describes the bounded walk, and the property identifier rationale no longer
+claims to detect reserved name collisions. Public interfaces, accepted values,
+errors, cursor reads and decoded output are unchanged.
 
 These changes do not add support for additional property owners, configuration
-tables, or design tables. The presentation table walker consumes formatting
-defaults and does not return table rows or configuration associations.
+tables, or design tables. The [table presentation gotcha](../../../../Gotchas/Conversion/Solidworks/SolidworksTablePresentationDefaults.md)
+explains why consuming formatting defaults does not establish table row or
+configuration association support. Drawing content is still rejected.
 
-Ruff check and format check passed on the changed Python files. Pyright reported
-zero errors and warnings, while noting three unrecognized repository settings.
-Source review confirmed the table walker and its caller only consume defaults.
-No tests or CAD application validation were run.
+Verification is limited to static source review, Ruff, Black and Pyright on the
+changed Python files. Pyright reported no errors or warnings and noted three
+unrecognized repository settings. No tests or CAD application validation were
+run.

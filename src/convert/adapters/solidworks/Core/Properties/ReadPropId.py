@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: MIT
-
 from re import fullmatch as MatchName
 
 

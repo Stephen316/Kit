@@ -10,10 +10,7 @@ KInformationStream = "docProps/ISolidWorksInformation.xml"
 KIntegerTag = "{http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes}i4"
 
 # source display metadata must come from the expected property document
-KInformationTag = (
-    "{http://schemas.openxmlformats.org/officeDocument/2006/"
-    "SolidworksInformation-properties}Properties"
-)
+KInformationTag = "{http://schemas.openxmlformats.org/officeDocument/2006/SolidworksInformation-properties}Properties"
 
 # confirmed source display codes give lengths a reliable unit context
 KLinearUnits = {"0": "mm", "3": "in"}
@@ -36,17 +33,16 @@ def ParseDisplay(Content: bytes) -> LinearDisplay | None:
     Values: dict[str, str] = {}
     for NameValue in ("Linear", "LinearDecimalDisplay", "LinearDecimalPlaces"):
         Items = Section.findall(f"property[@name='SW_Units{NameValue}']")
-        if len(Items) == 1 and len(Items[0]) == 1 and Items[0][0].tag == KIntegerTag:
-            Values[NameValue] = (Items[0][0].text or "").strip()
+        if len(Items) == 1 and len(Items[0]) == 1:
+            VariantValue = Items[0][0]
+            if VariantValue.tag == KIntegerTag:
+                Values[NameValue] = (VariantValue.text or "").strip()
     UnitName = KLinearUnits.get(Values.get("Linear", ""))
     if UnitName is None:
         return None
     Places = Values.get("LinearDecimalPlaces", "")
-    Decimals = (
-        int(Places)
-        if Values.get("LinearDecimalDisplay") == "1"
-        and len(Places) == 1
-        and Places in "0123456789"
-        else None
-    )
+    IsDecimal = Values.get("LinearDecimalDisplay") == "1"
+    Decimals: int | None = None
+    if IsDecimal and len(Places) == 1 and Places in "0123456789":
+        Decimals = int(Places)
     return LinearDisplay(UnitName, Decimals)
