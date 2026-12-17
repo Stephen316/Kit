@@ -19,3 +19,7 @@ A [working-reader construction candidate](../../../Changes/Research/SketchRevolv
 now compares the typed line with retained native sketch segment receipts using
 separately pinned SDKs. Those receipts do not identify the feature's selected
 axis, so the construction-to-revolve-axis link is still held.
+
+Future catalogue captures can record the selected sketch segment through the
+[native revolve axis identity receipt](../../../Changes/Research/RevolveSelectedAxisReceipt.md).
+Existing receipts remain missing this source-specific evidence.

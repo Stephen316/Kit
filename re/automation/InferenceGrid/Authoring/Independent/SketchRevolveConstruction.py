@@ -39,6 +39,29 @@ def Worker(reader,inputs):
     return output
 
 
+def AxisReceipt(sample):
+    native=sample["native"];sketches=native["sketches"]
+    Require(len(sketches)==1,"native axis sketch ambiguous")
+    features=[f for f in native["feature_tree"] if f.get("type")=="Revolution"]
+    Require(len(features)==1 and not any(features[0].get(k) for k in ("suppressed","error_code","warning")),"native revolve owner ambiguous")
+    operation=features[0].get("operation")
+    Require(isinstance(operation,dict) and operation.get("kind")=="revolve","native revolve operation unavailable")
+    receipt=operation.get("selected_axis")
+    if receipt is None:return dict(status="not_established")
+    Require(isinstance(receipt,dict) and receipt.get("status") in ("measured","held"),"native axis receipt malformed")
+    if receipt["status"]=="held":return dict(status="not_established")
+    segment_id=receipt.get("segment_id")
+    Require(isinstance(segment_id,list) and len(segment_id)==2 and all(type(i) is int for i in segment_id)
+            and receipt.get("segment_type")==0 and receipt.get("construction") is True
+            and receipt.get("sketch_name")==sketches[0].get("name") and type(receipt.get("selection_type")) is int
+            and receipt["selection_type"]==operation.get("axis_type"),"native selected axis receipt contradicts sketch")
+    segments=[e for e in sketches[0]["entities"] if e.get("id")==segment_id]
+    Require(len(segments)==1 and segments[0].get("type")==0 and segments[0].get("construction") is True,
+            "native selected axis does not identify a unique construction segment")
+    return dict(status="matched_source_receipt",segment_id=segment_id,sketch_name=receipt["sketch_name"],
+                selection_type=receipt["selection_type"],feature=features[0]["name"])
+
+
 def ReadRole(cases,rows,db,allowed,cache,build,reader):
     expected=[]
     with tempfile.TemporaryDirectory(prefix="kit-sketch-revolve-") as temp:
@@ -54,7 +77,7 @@ def ReadRole(cases,rows,db,allowed,cache,build,reader):
                 Require(len(native)==1,"ambiguous native construction line")
                 path=Path(temp)/(sample["source"]+".SLDPRT");path.write_bytes(sample["raw"])
                 expected.append(dict(path=str(path),source=sample["source"],checkpoint=sample["checkpoint"],
-                                     start=native[0]["start_world_mm"],end=native[0]["end_world_mm"]))
+                                     start=native[0]["start_world_mm"],end=native[0]["end_world_mm"],axis=AxisReceipt(sample)))
         Require(len({e["source"] for e in expected})==len(expected),"overlapping construction archives")
         process=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"worker"],
                                input=json.dumps(dict(reader=reader,inputs=expected)).encode(),capture_output=True,timeout=120)
@@ -64,7 +87,7 @@ def ReadRole(cases,rows,db,allowed,cache,build,reader):
         for e in expected:
             line=output[e["source"]];a=line["start_world_mm"];b=line["end_world_mm"]
             Require((Close(a,e["start"]) and Close(b,e["end"])) or (Close(a,e["end"]) and Close(b,e["start"])),"native construction line contradicts working reader")
-            observations.append(dict(source=e["source"],checkpoint=e["checkpoint"],line=line))
+            observations.append(dict(source=e["source"],checkpoint=e["checkpoint"],line=line,axis=e["axis"]))
         return observations
 
 

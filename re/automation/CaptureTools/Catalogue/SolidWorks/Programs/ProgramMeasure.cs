@@ -63,10 +63,12 @@ public sealed partial class SolidWorksCapture
             else if(Definition is IExtrudeFeatureData2) Operation=ExtrudeReading(Document,(IExtrudeFeatureData2)Definition);
             if(Definition is IRevolveFeatureData2) {
                 var Revolve=(IRevolveFeatureData2)Definition;
-                Operation=Row("kind","revolve","type",Revolve.Type,"angle1_rad",Revolve.GetRevolutionAngle(true),
+                var RevolutionReading=Row("kind","revolve","type",Revolve.Type,"angle1_rad",Revolve.GetRevolutionAngle(true),
                     "angle2_rad",Revolve.GetRevolutionAngle(false),"reverse_direction",Revolve.ReverseDirection,
                     "axis_type",Revolve.GetAxisType(),"thin",Revolve.IsThinFeature(),"thin_type",Revolve.ThinWallType,
                     "thickness1_m",Revolve.GetWallThickness(true),"thickness2_m",Revolve.GetWallThickness(false),"merge",Revolve.Merge);
+                RevolutionReading["selected_axis"]=RevolveAxisIdentity(Document,Revolve);
+                Operation=RevolutionReading;
             }
             var DimensionsRead=Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
                 "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray();
