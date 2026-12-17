@@ -21,3 +21,7 @@ a fresh process. Contradictory native measurements block the fit rather than
 being skipped. The P04 output retained two driving and two equation-linked
 reference dimensions. These controls are not independent validation. No native
 capture was started.
+
+The working compiler exposes this candidate through its `feature_rectangles`
+batch field; see [automatic feature rectangle projection](AutomaticFeatureRectangleProjection.md)
+for source attestation and downstream limitations.
