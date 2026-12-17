@@ -90,4 +90,12 @@ if __name__=="__main__":
     path=Path(spec["store"]).resolve(strict=True)/"Exposure.sqlite3"
     Require(path.resolve(strict=True)==path,"redirected evidence store")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
-        print(json.dumps(Compile(spec,requests,db)))
+        batch=Compile(spec,requests,db)
+    entry=batch["experiments"].get("fillet-constant",{})
+    if "radius_owner" in spec and "inference" in entry:
+        from QualifyRadius import Qualify
+        try:
+            Qualify(spec["radius_owner"],batch,entry)
+        except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+            entry.update(status="held",reason=str(exc)[-500:])
+    print(json.dumps(batch))

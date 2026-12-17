@@ -51,5 +51,6 @@ def RadiusTrial(groups, findings, build):
                 matches[sample["source"]] = dict(fields=fields,checkpoint=sample["checkpoint"],
                     native=digest(sample["native"]), exposure="retained_replay")
     return dict(candidate=candidate, rule=digest(candidate), controls=[c["source"] for c in controls],
+                exposure=sorted(excluded), sources=sorted({s["source"] for c in controls+reserved for s in c["samples"]}),
                 training_saves=len(examples), retries=matches, status="needs_independent_validation",
                 portable_complete=False,native_acceptance="not_established")
