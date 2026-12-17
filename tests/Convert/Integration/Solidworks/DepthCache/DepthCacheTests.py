@@ -45,4 +45,14 @@ def TestDepthCache() -> None:
     ),
 )
 def TestCacheRefuse(Offset: int, Value: float) -> None:
-    assert ReadDepthPart(Offset, Value).Boss is None
+    assert ReadDepthPart(((Offset, Value),)).Boss is None
+
+
+# matching nonfinite words must not turn cache equality into an accepted native depth
+def TestInfiniteDepth() -> None:
+    assert (
+        ReadDepthPart(
+            tuple((Offset, Infinity) for Offset in (14240, 14800, 14824))
+        ).Boss
+        is None
+    )
