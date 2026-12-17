@@ -94,6 +94,8 @@ describe the limits. No selection promotes a decoder rule.
 
 [Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
 
+The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 For tied draft angles the discovery worker consults the retained operation

@@ -37,5 +37,8 @@ locates them from the typed list and neighboring serializer sequence.
 
 The guard admitted three fresh inactive request plans with the existing
 constant-radius seed. The source-only parser does not require the
-older candidate receipt or a recorded part name. A native study that
-compares the rebuilt tangent-chain geometry remains outstanding.
+older candidate receipt or a recorded part name. The adjacent-tangent
+fixture and its owned author and fresh reopen dispatch are available in
+`TangentFixtureDispatch.py`. The deployed guard has no fixture allowance.
+Fresh measurements that distinguish rebuilt tangent-chain geometry remain
+outstanding.
