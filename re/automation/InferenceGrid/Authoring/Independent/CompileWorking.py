@@ -137,10 +137,15 @@ def Compile(spec, requests, db):
     if comparisons:
         from ExtrusionDimensions import Fit, Challenge, Project, Shared
         training={k:v.get("comparison",{}).get("observations",[]) for k,v in comparisons.items()}
+        from BlindExtrusionControls import Discover
+        findings=[f for entry in comparisons.values() for f in entry["findings"]]
+        blind_rows=[r for g in groups.values() for r in g if r[2]["case"]["recipe"]=="P03"]
+        blind=Discover({"blind":blind_rows[:3]},findings,spec["build"],exposed)
         models=Fit(training)
         tests={}
         paths={}
         used_tokens={t for v in comparisons.values() for t in v.get("comparison",{}).get("tokens",[])}
+        used_tokens.update(t for m in blind["matches"] for t in m["tokens"])
         for recipe,entry in comparisons.items():
             tests[recipe]=[]
             for f in entry["findings"]:
@@ -166,7 +171,7 @@ def Compile(spec, requests, db):
                 targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
-        extrusions=dict(shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
+        extrusions=dict(blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
     Clean(ROOT,revision)
@@ -181,7 +186,7 @@ def Compile(spec, requests, db):
         directory.mkdir(parents=True,exist_ok=True)
         intents=extrusions["intents"]={}
         pins=dict(reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
-                  training=digest(training), inputs=digest(sorted(paths)),guard=snapshot,
+                  training=digest(training), blind=digest(blind), inputs=digest(sorted(paths)),guard=snapshot,
                   reader_revision=digest(spec["working_reader"]))
         scope=digest(dict(revision=revision,pins=pins,baseline=baseline,plans=spec["plans_sha256"],
                           build=spec["build"],exclusions=digest(sorted(exclusions))))
