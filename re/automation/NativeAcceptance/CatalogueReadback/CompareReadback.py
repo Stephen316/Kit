@@ -9,6 +9,8 @@
 from math import pi
 
 from NativeAcceptance.CatalogueReadback.CircleConstraints import DecodedRelations, NativeRelations
+from NativeAcceptance.CatalogueReadback.RectangleProof import RectangleProof
+from NativeAcceptance.CatalogueReadback.ExtrusionReadback import EXTRUSION_RECIPES, CompareExtrusion
 from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
 from NativeAcceptance.NeutralSemantics import ParameterNames, Scalar, Vector, World
 from NativeAcceptance.SolidWorksProjection import ExtrudeDirection, FeatureRows, NativeRows
@@ -60,6 +62,9 @@ def CompareReadback(document, observed, recipe):
     compare("configuration", [c.name for c in document.configurations if c.active],
             [observed["configuration"]])
     compare("body_count", len(document.bodies), observed["body_count"])
+    if recipe in EXTRUSION_RECIPES:
+        CompareExtrusion(compare, document, observed, features, recipe)
+        return checks
     names = ParameterNames(document, "solidworks")
     measured = {}
     for feature in features:
@@ -93,6 +98,8 @@ def CompareReadback(document, observed, recipe):
     compare("axes", [Vector(a) for a in (frame.x_axis, frame.y_axis, frame.z_axis)] if frame else None, axes)
     compare("world_curves_mm", DecodedCurves(sketch, frame) if frame else None, NativeCurves(native),
             lambda left, right: UnorderedEqual(left, right, unique=True))
+    if recipe == "P01":
+        RectangleProof(compare, sketch, native, frame, names, measured)
     if recipe == "P02":
         circles = [e for e in sketch.entities if e.kind.value == "circle"] if sketch else []
         circle = circles[0] if len(circles) == 1 else None

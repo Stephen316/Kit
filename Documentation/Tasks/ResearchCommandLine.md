@@ -110,8 +110,9 @@ with differences or unavailable fields. Invalid evidence refuses comparison.
 Keep the original absolute run layout, controller objects and native attempts
 together. The command only reads saved measurements and does not launch CAD.
 [Supported fields](../Changes/Research/Offline/Readback/CatalogueNativeReadback.md)
-cover P02 circles and P03 blind bosses. Unresolved evidence stays visible.
-The [circle timeline inventory](../Changes/Research/Offline/Readback/CircleTimelineInventory.md)
+cover P02 circles, P03 blind bosses, [P01 rectangles](../Changes/Research/Offline/Readback/RectangleDrivingPairs.md)
+and [midplane, offset-start and two-direction extrusions](../Changes/Research/Offline/Readback/CatalogueExtrusionReadback.md).
+Unresolved evidence stays visible. The [circle timeline inventory](../Changes/Research/Offline/Readback/CircleTimelineInventory.md)
 reports folder and display rows in addition to the modeling features.
 Add `--require-inventory` to require the complete ordered tree for circles and
 blind bosses. Read [measured feature progress](../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md)

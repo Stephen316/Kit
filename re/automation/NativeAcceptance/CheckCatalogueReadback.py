@@ -110,7 +110,7 @@ def Main():
                   control="fresh open before each process group, retained read-only recheck after",
                   compared_files=sum(len(case["files"]) for case in cases),
                   author_revision=plan["source_revision"], cases=cases, measured_fields_match=matched,
-                  scope="P02/P03 reopened geometry and driving values",
+                  scope="P01/P02/P03 reopened geometry, driving values or catalogue extrusion operation",
                   portable_complete=False, native_acceptance="not_established")
     timeline = SummarizeTimelines(cases)
     if timeline is not None:

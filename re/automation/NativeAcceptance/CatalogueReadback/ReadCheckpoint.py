@@ -11,6 +11,7 @@ from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import owned_path
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid
+from NativeAcceptance.CatalogueReadback.ExtrusionReadback import EXTRUSION_RECIPES
 from NativeAcceptance.Records import ReadBytes, ReadJson
 from Records import digest
 
@@ -49,7 +50,7 @@ def ReadCheckpoint(run, key, stock_pin):
     config = checked(output.relative_to(capture) / "ConfiguredCase.json")
     case = ReadJson(config)
     recipe = case["recipe"]
-    if (Path(rows[0]["configuration"]) != config or recipe not in {"P02", "P03"}
+    if (Path(rows[0]["configuration"]) != config or recipe not in {"P01", "P02", "P03", *EXTRUSION_RECIPES}
             or checkpoint["outcomes"] != {digest(case): None}):
         raise ValueError("unsupported or rejected capture")
     stock_paths = set()

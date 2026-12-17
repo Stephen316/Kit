@@ -2625,3 +2625,13 @@ is In Progress. Delivery [#632](https://github.com/TryUniCAD/Kit/pull/632) depen
 Exit requires independently checking the complete circle and blind boss
 timelines and rejecting measured-only matches with extra rows. See
 [measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
+## A08c-RectangleReadback
+
+Status is checking. Stephen316 / Codex owns P01 native distance and
+region comparison on `codex/rectangle-native-readback`, project item
+`PVTI_lADOFJcHKs4BtfoKzhSD3a8` verified In Progress. Delivery [PR #628](https://github.com/TryUniCAD/Kit/pull/628).
+Depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and
+[PR #618](https://github.com/TryUniCAD/Kit/pull/618). Exit requires
+[matching native regions and distance operands](../../Changes/Research/Offline/Readback/RectangleDrivingPairs.md),
+a swapped-owner refusal, CI and configured review. Retained partition
+semantics and complete native qualification remain open.
