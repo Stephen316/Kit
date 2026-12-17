@@ -38,7 +38,7 @@ def verify(request):
             result[d["id"]]=dict(state="held",reason="no unique matching active configuration")
             continue
         result[d["id"]]=dict(state="paired",source=source,configuration=d["configuration"],
-            document=str((folder/"First"/"document.json").relative_to(output)),**proof)
+            relative_path=str((folder/"First"/"document.json").relative_to(output)),**proof)
     Require(Hash(path)==sha256(raw).hexdigest(),"part roster changed")
     return result
 
