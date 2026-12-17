@@ -479,7 +479,8 @@ def Supervise(config):
                 try:
                     AssemblyReads(settings, state["workers"], output, children, attempts, finished)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-                    state["workers"]["assembly_inputs"] = dict(state="held", summary=str(exc)[:160])
+                    pending = any(k.startswith("assembly_read_") and c.poll() is None for k,c in children.items())
+                    state["workers"]["assembly_inputs"] = dict(state="running" if pending else "held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():

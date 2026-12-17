@@ -71,10 +71,20 @@ def Advance(label, spec, source, inputs, output, children, attempts, finished):
     token = digest(dict(root=str(root), revision=spec['revision'], manifest=spec['manifest_sha256'], source=source))
     target = output / ("Assembly-" + token)
     marker = output / ("Verified-" + token + ".json")
+    first_stage = output / ("CheckingAssembly-" + token + "-1")
+    if target.exists() and not marker.exists():
+        Require(attempts.get(label) == token + "-2", "unowned assembly publication")
+        prior = Inspect(first_stage, spec, source, inputs)
+        Require(prior == Inspect(target, spec, source, inputs), "interrupted assembly reads disagree")
+        Publish(marker, dict(token=token, result=prior))
     if marker.exists():
         proof = json.loads(ReadBytes(marker))
         Require(proof["token"] == token and proof["result"] == Inspect(target, spec, source, inputs),
                 "completed assembly evidence changed")
+        Require(Inspect(first_stage, spec, source, inputs) == proof["result"], "assembly first read changed")
+        if attempts.get(label) == token + "-2":
+            attempts.pop(label)
+            Publish(output/"Attempts.json", attempts)
         counts = proof["result"]["counts"]
         return dict(state="research", source=source, detail=str(target/"document.json"),
                     summary=f"{counts['documents']} linked documents, {counts['mates']} mates, unqualified")
@@ -114,6 +124,9 @@ def Advance(label, spec, source, inputs, output, children, attempts, finished):
 
 def AssemblyReads(settings, workers, output, children, attempts, finished):
     spec = settings["assembly_reads"]
+    for key in list(workers):
+        if key.startswith("assembly_read_") or key == "assembly_inputs":
+            del workers[key]
     inputs = Inputs(spec)
     for source in inputs[-1]:
         label = "assembly_read_" + sha256(source.encode()).hexdigest()
