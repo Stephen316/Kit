@@ -59,7 +59,7 @@
         "pointer": "/family:advancedmate:profile-center-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -69,7 +69,7 @@
         "pointer": "/family:advancedmate:symmetric-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -79,7 +79,7 @@
         "pointer": "/family:advancedmate:width-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -89,7 +89,7 @@
         "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -99,7 +99,7 @@
         "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -109,7 +109,7 @@
         "pointer": "/family:advancedmate:path-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     },
     {
@@ -119,7 +119,7 @@
         "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/2"
       },
       "reasons": [
-        "Paired volume uses a maximum absolute/relative tolerance not expressible in one comparison; component identities and diagnostic equality require additional paired observations."
+        "The volume check compares one matched component or aligned component arrays; correspondence and coverage of every component, identity and diagnostics still require independent verification."
       ]
     }
   ],
@@ -2310,6 +2310,286 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
         "pointer": "/family:advancedmate:linear-coupler-mate/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:profile-center-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:profile-center-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:profile-center-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:profile-center-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:symmetric-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:symmetric-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:symmetric-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:symmetric-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:width-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:width-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:width-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:width-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:limit-distance-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:limit-distance-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:limit-angle-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:limit-angle-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:path-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:path-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:path-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:path-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:linear-coupler-mate",
+      "observation_id": "normalised-saved-paired-volume",
+      "phase": "saved",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:advancedmate:linear-coupler-mate",
+      "observation_id": "normalised-reopened-paired-volume",
+      "phase": "reopened",
+      "quantity": "paired_component_solid_body_volume",
+      "unit": "mm^3",
+      "expected": {
+        "reference": "native_component_solid_body_volume"
+      },
+      "comparison": "max",
+      "tolerance": {
+        "absolute": 0.01,
+        "relative": 1e-06
+      },
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+        "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/2"
       },
       "status": "unverified"
     }

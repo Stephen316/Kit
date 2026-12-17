@@ -189,7 +189,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -206,7 +209,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -223,7 +229,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -274,7 +283,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -291,7 +303,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -308,7 +323,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -325,7 +343,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -345,7 +366,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -365,7 +389,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -382,7 +409,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:projected-view",
@@ -399,7 +429,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:projected-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "projected-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -450,7 +483,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -467,7 +503,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -484,7 +523,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -535,7 +577,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -552,7 +597,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -569,7 +617,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -586,7 +637,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -603,7 +657,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:auxiliary-view",
@@ -620,7 +677,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "auxiliary-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -671,7 +731,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -688,7 +751,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -705,7 +771,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -756,7 +825,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -773,7 +845,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -790,7 +865,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -807,7 +885,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -824,7 +905,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:detail-view",
@@ -841,7 +925,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "detail-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -892,7 +979,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -909,7 +999,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -926,7 +1019,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -977,7 +1073,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -994,7 +1093,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1011,7 +1113,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1028,7 +1133,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1045,7 +1153,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1062,7 +1173,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1079,7 +1193,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:crop-view",
@@ -1096,7 +1213,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:crop-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "crop-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1147,7 +1267,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1164,7 +1287,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1181,7 +1307,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1232,7 +1361,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1249,7 +1381,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1269,7 +1404,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1289,7 +1427,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1306,7 +1447,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1323,7 +1467,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1340,7 +1487,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:section-view",
@@ -1357,7 +1507,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1408,7 +1561,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1425,7 +1581,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1442,7 +1601,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1493,7 +1655,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1510,7 +1675,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1530,7 +1698,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1550,7 +1721,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1567,7 +1741,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:aligned-section-view",
@@ -1584,7 +1761,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:aligned-section-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "aligned-section-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1635,7 +1815,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1652,7 +1835,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1669,7 +1855,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1720,7 +1909,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1737,7 +1929,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1754,7 +1949,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1771,7 +1969,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1788,7 +1989,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1805,7 +2009,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1822,7 +2029,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:broken-out-section",
@@ -1839,7 +2049,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "broken-out-section-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -1890,7 +2103,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -1907,7 +2123,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -1924,7 +2143,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -1975,7 +2197,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -1992,7 +2217,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2009,7 +2237,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2026,7 +2257,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2043,7 +2277,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2060,7 +2297,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2077,7 +2317,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2094,7 +2337,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2111,7 +2357,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:break-view",
@@ -2128,7 +2377,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "break-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2179,7 +2431,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/driving_edit/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2196,7 +2451,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2213,7 +2471,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2264,7 +2525,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/recompute/3"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2281,7 +2545,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/restore/2"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2301,7 +2568,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2321,7 +2591,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2341,7 +2614,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2361,7 +2637,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2378,7 +2657,10 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/recompute/1"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     },
     {
       "scope_id": "family:viewderived:alternate-position-view",
@@ -2395,20 +2677,13 @@
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:alternate-position-view/restore/0"
       },
-      "status": "unverified"
+      "status": "unverified",
+      "cases": [
+        "alternate-position-view-example-2"
+      ]
     }
   ],
   "gaps": [
-    {
-      "scope_id": "family:viewderived:projected-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:projected-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
     {
       "scope_id": "family:viewderived:projected-view",
       "source": {
@@ -2573,16 +2848,6 @@
       "scope_id": "family:viewderived:auxiliary-view",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:auxiliary-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:auxiliary-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:auxiliary-view/saved_observations/0"
       },
       "reasons": [
@@ -2723,16 +2988,6 @@
       "scope_id": "family:viewderived:detail-view",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:detail-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:detail-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:detail-view/saved_observations/0"
       },
       "reasons": [
@@ -2847,16 +3102,6 @@
       },
       "reasons": [
         "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:crop-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:crop-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
       ]
     },
     {
@@ -2983,16 +3228,6 @@
       "scope_id": "family:viewderived:section-view",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:section-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:section-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:section-view/saved_observations/0"
       },
       "reasons": [
@@ -3107,16 +3342,6 @@
       },
       "reasons": [
         "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:aligned-section-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:aligned-section-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
       ]
     },
     {
@@ -3253,16 +3478,6 @@
       "scope_id": "family:viewderived:broken-out-section",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:broken-out-section/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:broken-out-section",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:broken-out-section/saved_observations/0"
       },
       "reasons": [
@@ -3393,16 +3608,6 @@
       "scope_id": "family:viewderived:break-view",
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:break-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:break-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
         "pointer": "/family:viewderived:break-view/saved_observations/0"
       },
       "reasons": [
@@ -3517,16 +3722,6 @@
       },
       "reasons": [
         "Passage includes control-dependent, conditional, transient, diagnostic or identity observations not fully captured by this subset; reconcile them separately against the specified control."
-      ]
-    },
-    {
-      "scope_id": "family:viewderived:alternate-position-view",
-      "source": {
-        "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
-        "pointer": "/family:viewderived:alternate-position-view/driving_edit/0"
-      },
-      "reasons": [
-        "Edit and restore checks apply only to example 2; the comparator has no case selector and must not apply them to other cases."
       ]
     },
     {

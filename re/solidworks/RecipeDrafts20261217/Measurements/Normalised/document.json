@@ -3069,7 +3069,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3094,7 +3094,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3107,7 +3107,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3131,7 +3131,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3168,7 +3168,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3181,7 +3181,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3194,7 +3194,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3218,7 +3218,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3243,7 +3243,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3255,7 +3255,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3268,7 +3268,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3281,7 +3281,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3294,7 +3294,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3307,7 +3307,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3319,7 +3319,7 @@
         "pointer": "/family:document:part-document/restore/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3331,7 +3331,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3367,7 +3367,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3380,7 +3380,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3404,7 +3404,7 @@
         "pointer": "/family:document:assembly-document/saved_observations/5"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3416,7 +3416,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3429,7 +3429,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3441,7 +3441,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3454,7 +3454,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3467,7 +3467,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3491,7 +3491,7 @@
         "pointer": "/family:document:assembly-document/reopened_observations/5"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3502,7 +3502,7 @@
         "pointer": "/family:document:assembly-document/reopened_observations/6"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3515,7 +3515,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3527,7 +3527,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3539,7 +3539,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3552,7 +3552,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3564,7 +3564,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3577,7 +3577,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3589,7 +3589,7 @@
         "pointer": "/family:document:assembly-document/restore/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3601,7 +3601,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3614,7 +3614,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3650,7 +3650,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3663,7 +3663,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3675,7 +3675,7 @@
         "pointer": "/family:document:drawing-document/saved_observations/4"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3700,7 +3700,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3712,7 +3712,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3725,7 +3725,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3738,7 +3738,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3750,7 +3750,7 @@
         "pointer": "/family:document:drawing-document/reopened_observations/4"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3775,7 +3775,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3787,7 +3787,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3800,7 +3800,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3813,7 +3813,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3826,7 +3826,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3839,7 +3839,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3851,7 +3851,7 @@
         "pointer": "/family:document:drawing-document/restore/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3863,7 +3863,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3899,7 +3899,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3912,7 +3912,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3935,7 +3935,7 @@
         "pointer": "/family:document:document-units/saved_observations/5"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3971,7 +3971,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3984,7 +3984,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3997,7 +3997,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4020,7 +4020,7 @@
         "pointer": "/family:document:document-units/reopened_observations/5"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4045,7 +4045,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4056,7 +4056,7 @@
         "pointer": "/family:document:document-units/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4069,7 +4069,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4081,7 +4081,7 @@
         "pointer": "/family:document:document-units/driving_edit/3"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4094,7 +4094,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4107,7 +4107,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4119,7 +4119,7 @@
         "pointer": "/family:document:document-units/restore/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4131,7 +4131,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4143,7 +4143,7 @@
         "pointer": "/family:document:origin-and-primary-planes/saved_observations/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4168,7 +4168,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4181,7 +4181,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4206,7 +4206,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4231,7 +4231,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4244,7 +4244,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4257,7 +4257,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4282,7 +4282,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4295,7 +4295,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4306,7 +4306,7 @@
         "pointer": "/family:document:origin-and-primary-planes/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4319,7 +4319,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4332,7 +4332,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4344,7 +4344,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4357,7 +4357,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4370,7 +4370,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4383,7 +4383,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4419,7 +4419,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4432,7 +4432,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4492,7 +4492,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4505,7 +4505,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4518,7 +4518,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4554,7 +4554,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4567,7 +4567,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4578,7 +4578,7 @@
         "pointer": "/family:document:document-tolerances/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4590,7 +4590,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4603,7 +4603,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4616,7 +4616,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4629,7 +4629,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4642,7 +4642,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4654,7 +4654,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4690,7 +4690,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4703,7 +4703,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4715,7 +4715,7 @@
         "pointer": "/family:document:persistent-identity/saved_observations/4"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4764,7 +4764,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4777,7 +4777,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4790,7 +4790,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4802,7 +4802,7 @@
         "pointer": "/family:document:persistent-identity/reopened_observations/4"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4839,7 +4839,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4851,7 +4851,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4864,7 +4864,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4877,7 +4877,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4889,7 +4889,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4902,7 +4902,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4915,7 +4915,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -4927,7 +4927,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4963,7 +4963,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -4976,7 +4976,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5001,7 +5001,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5026,7 +5026,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -5038,7 +5038,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5051,7 +5051,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5064,7 +5064,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5089,7 +5089,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5114,7 +5114,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -5126,7 +5126,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5139,7 +5139,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5152,7 +5152,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5165,7 +5165,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5178,7 +5178,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -5191,7 +5191,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -5203,7 +5203,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     }

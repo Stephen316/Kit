@@ -2438,6 +2438,125 @@
         "pointer": "/family:assemblyrepresentation:alternate-position/recompute/1"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
@@ -2458,7 +2577,7 @@
         "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2488,7 +2607,7 @@
         "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2518,7 +2637,7 @@
         "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2548,7 +2667,7 @@
         "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2578,7 +2697,7 @@
         "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2608,7 +2727,7 @@
         "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {
@@ -2638,7 +2757,7 @@
         "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
       },
       "reasons": [
-        "The direction of the four-millimetre edit is conditional on travel; the magnitude check alone cannot verify its sign."
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
       ]
     },
     {

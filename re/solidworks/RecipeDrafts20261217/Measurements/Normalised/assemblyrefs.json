@@ -1115,6 +1115,125 @@
         "pointer": "/family:assemblyrefs:derived-assembly/recompute/0"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "anchor_spacing + 5 if anchor_spacing <= 45 else anchor_spacing - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "rectangle_width + 5 if rectangle_width <= 45 else rectangle_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_center_offset + 5 if hole_center_offset <= 45 else hole_center_offset - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "receiver_plane_offset + 5 if receiver_plane_offset <= 45 else receiver_plane_offset - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_block_depth + 5 if source_block_depth <= 45 else source_block_depth - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
@@ -1125,7 +1244,7 @@
         "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1145,7 +1264,7 @@
         "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1165,7 +1284,7 @@
         "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1185,7 +1304,7 @@
         "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1205,7 +1324,7 @@
         "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1225,7 +1344,7 @@
         "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {
@@ -1245,7 +1364,7 @@
         "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
       },
       "reasons": [
-        "Signed edit is conditional on the baseline control; expressions support no conditionals. A magnitude check alone does not establish the correct direction."
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
       ]
     },
     {

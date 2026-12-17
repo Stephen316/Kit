@@ -1064,6 +1064,125 @@
         "pointer": "/family:tables:punch-table/reopened_observations/2"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-edited-first_component_width",
+      "phase": "edited",
+      "quantity": "first_component_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "component_width_mm + 12"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-edited-first_hole_y",
+      "phase": "edited",
+      "quantity": "first_hole_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "normalised-edited-first_member_length",
+      "phase": "edited",
+      "quantity": "first_member_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm + 13"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "normalised-edited-first_flange_inside_angle",
+      "phase": "edited",
+      "quantity": "first_flange_inside_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 75
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-edited-first_punch_y",
+      "phase": "edited",
+      "quantity": "first_punch_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "observation_id": "normalised-edited-first_weld_span",
+      "phase": "edited",
+      "quantity": "first_weld_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_length_mm + 7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "normalised-edited-c01_depth",
+      "phase": "edited",
+      "quantity": "c01_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "base_width_mm + 8"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/driving_edit/0"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
@@ -1088,8 +1207,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1102,8 +1221,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1116,8 +1235,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1130,8 +1249,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1144,8 +1263,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1158,8 +1277,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -1170,7 +1289,7 @@
         "pointer": "/family:tables:bill-of-materials/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1181,8 +1300,8 @@
         "pointer": "/family:tables:bill-of-materials/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1194,7 +1313,7 @@
         "pointer": "/family:tables:bill-of-materials/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1206,7 +1325,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1218,7 +1337,7 @@
         "pointer": "/family:tables:bill-of-materials/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1231,8 +1350,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1245,8 +1364,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1259,7 +1378,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1272,8 +1391,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1298,8 +1417,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1312,8 +1431,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1326,8 +1445,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1340,8 +1459,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1354,8 +1473,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1368,8 +1487,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -1380,7 +1499,7 @@
         "pointer": "/family:tables:hole-table/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1392,7 +1511,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1404,7 +1523,7 @@
         "pointer": "/family:tables:hole-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1416,7 +1535,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1428,7 +1547,7 @@
         "pointer": "/family:tables:hole-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1441,8 +1560,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1455,7 +1574,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1468,7 +1587,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1481,8 +1600,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1507,8 +1626,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1521,8 +1640,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1535,8 +1654,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1549,8 +1668,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1563,8 +1682,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1577,8 +1696,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -1589,7 +1708,7 @@
         "pointer": "/family:tables:revision-table/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1611,7 +1730,7 @@
         "pointer": "/family:tables:revision-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1623,8 +1742,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1636,7 +1755,7 @@
         "pointer": "/family:tables:revision-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1649,8 +1768,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1663,8 +1782,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1677,7 +1796,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1690,8 +1809,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1716,8 +1835,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1730,8 +1849,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1744,8 +1863,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1758,8 +1877,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1772,8 +1891,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1786,8 +1905,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -1799,7 +1918,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1811,7 +1930,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1823,7 +1942,7 @@
         "pointer": "/family:tables:general-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -1835,8 +1954,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1848,7 +1967,7 @@
         "pointer": "/family:tables:general-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1861,8 +1980,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1875,8 +1994,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1889,7 +2008,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1902,8 +2021,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1928,8 +2047,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1942,8 +2061,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1956,8 +2075,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1970,8 +2089,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1984,8 +2103,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -1998,8 +2117,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -2011,7 +2130,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2022,7 +2141,7 @@
         "pointer": "/family:tables:weldment-cut-list-table/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2034,7 +2153,7 @@
         "pointer": "/family:tables:weldment-cut-list-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2045,8 +2164,8 @@
         "pointer": "/family:tables:weldment-cut-list-table/recompute/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2058,7 +2177,7 @@
         "pointer": "/family:tables:weldment-cut-list-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2071,8 +2190,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2085,7 +2204,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2098,7 +2217,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2111,8 +2230,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2137,8 +2256,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2151,8 +2270,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2165,8 +2284,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2179,8 +2298,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2193,8 +2312,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2207,8 +2326,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -2220,7 +2339,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2232,7 +2351,7 @@
         "pointer": "/family:tables:bend-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2244,7 +2363,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2256,7 +2375,7 @@
         "pointer": "/family:tables:bend-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2269,8 +2388,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2283,7 +2402,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2296,7 +2415,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2309,8 +2428,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2335,8 +2454,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2349,8 +2468,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2363,8 +2482,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2377,8 +2496,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2391,8 +2510,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2405,8 +2524,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -2417,7 +2536,7 @@
         "pointer": "/family:tables:punch-table/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2429,7 +2548,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2441,7 +2560,7 @@
         "pointer": "/family:tables:punch-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2453,7 +2572,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2465,7 +2584,7 @@
         "pointer": "/family:tables:punch-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2478,8 +2597,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2492,7 +2611,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2505,7 +2624,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2518,8 +2637,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2544,8 +2663,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2558,8 +2677,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2572,8 +2691,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2586,8 +2705,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2600,8 +2719,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2614,8 +2733,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -2627,8 +2746,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2640,7 +2759,7 @@
         "pointer": "/family:tables:weld-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2652,7 +2771,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2664,7 +2783,7 @@
         "pointer": "/family:tables:weld-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2677,8 +2796,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2691,7 +2810,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2704,7 +2823,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2717,8 +2836,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2743,8 +2862,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2757,8 +2876,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2771,8 +2890,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2785,8 +2904,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2799,8 +2918,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2813,8 +2932,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -2825,7 +2944,7 @@
         "pointer": "/family:tables:title-block-table/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2837,7 +2956,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2849,7 +2968,7 @@
         "pointer": "/family:tables:title-block-table/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -2861,8 +2980,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2874,7 +2993,7 @@
         "pointer": "/family:tables:title-block-table/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2887,8 +3006,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2901,8 +3020,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2915,7 +3034,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2928,8 +3047,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2954,8 +3073,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2968,8 +3087,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2982,8 +3101,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -2996,8 +3115,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3010,8 +3129,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3024,8 +3143,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed."
       ]
     },
     {
@@ -3036,7 +3155,7 @@
         "pointer": "/family:tables:design-table-display/driving_edit/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3048,8 +3167,8 @@
         "pointer": "/family:tables:design-table-display/driving_edit/1"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3061,7 +3180,7 @@
         "pointer": "/family:tables:design-table-display/recompute/0"
       },
       "reasons": [
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
       ]
     },
     {
@@ -3073,8 +3192,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3086,7 +3205,7 @@
         "pointer": "/family:tables:design-table-display/recompute/2"
       },
       "reasons": [
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3099,8 +3218,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3113,8 +3232,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3127,7 +3246,7 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     },
@@ -3140,8 +3259,8 @@
       },
       "reasons": [
         "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
-        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
-        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "The source-specific combined tolerance or case-dependent comparison remains to be bound and reviewed.",
         "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
       ]
     }

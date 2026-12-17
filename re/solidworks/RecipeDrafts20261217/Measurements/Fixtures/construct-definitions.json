@@ -1,0 +1,134 @@
+{
+  "scopes": {
+    "synthetic:constructs": [
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "conditional",
+        "quantity": "width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width + 3 if width <= 57 else width - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "trigonometric",
+        "quantity": "projection",
+        "unit": "mm",
+        "expected": {
+          "expression": "2 * sin(radians(angle))"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "combined",
+        "quantity": "distance",
+        "unit": "mm",
+        "expected": {
+          "value": 10
+        },
+        "comparison": "combined",
+        "tolerance": {
+          "absolute": 0.1,
+          "relative": 0.01
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "max",
+        "quantity": "volume",
+        "unit": "mm3",
+        "expected": {
+          "value": 10
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.2,
+          "relative": 0.01
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/3"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "paired",
+        "quantity": "matched control",
+        "unit": "mm",
+        "expected": {
+          "reference": "control"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/4"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "sequential",
+        "quantity": "prior state",
+        "unit": "mm",
+        "expected": {
+          "reference": "prior"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/5"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "synthetic:constructs",
+        "phase": "edited",
+        "observation_id": "case-two",
+        "quantity": "case two",
+        "unit": "count",
+        "expected": {
+          "value": 2
+        },
+        "comparison": "exact",
+        "tolerance": 0,
+        "cases": [
+          "example-2"
+        ],
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Measurements/Fixtures/construct-definitions.json",
+          "pointer": "/scopes/synthetic:constructs/6"
+        },
+        "status": "unverified"
+      }
+    ]
+  }
+}

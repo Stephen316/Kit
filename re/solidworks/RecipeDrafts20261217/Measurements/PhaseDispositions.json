@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "missing_phases": [
+    {
+      "scope_id": "family:document:assembly-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:assembly-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:document-properties",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-properties/driving_edit/0"
+      },
+      "source_sha256": "87bcfee7d027f6955a03f551400c3db55df7066705da0b4a0afdfd6dc0093a38",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:document-properties",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-properties/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:document-tolerances",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-tolerances/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:document-units",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-units/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:drawing-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:drawing-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:origin-and-primary-planes",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:origin-and-primary-planes/driving_edit/0"
+      },
+      "source_sha256": "87bcfee7d027f6955a03f551400c3db55df7066705da0b4a0afdfd6dc0093a38",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:origin-and-primary-planes",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:origin-and-primary-planes/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:part-document",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:part-document/driving_edit/0"
+      },
+      "source_sha256": "87bcfee7d027f6955a03f551400c3db55df7066705da0b4a0afdfd6dc0093a38",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:part-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:part-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:document:persistent-identity",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:persistent-identity/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/restore/0"
+      },
+      "source_sha256": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:attribute",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:attribute/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:body-material",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:body-material/recompute/0"
+      },
+      "source_sha256": "1cfada7b24b2406f5d4648e33ab6f802d7ed0c9b55893be2d57542bce29c2b91",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:configuration-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:configuration-property/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:custom-property",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:custom-property/driving_edit/0"
+      },
+      "source_sha256": "be96490d234ef73ae3f3019f3a14ed6380e56b8a9439d07be23b01ed9cc334fb",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:custom-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:custom-property/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:density",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:density/driving_edit/0"
+      },
+      "source_sha256": "be96490d234ef73ae3f3019f3a14ed6380e56b8a9439d07be23b01ed9cc334fb",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:density",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:density/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/driving_edit/0"
+      },
+      "source_sha256": "be96490d234ef73ae3f3019f3a14ed6380e56b8a9439d07be23b01ed9cc334fb",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/recompute/0"
+      },
+      "source_sha256": "ce2550c398375203027a986967b669465fe9ebddc988bf3b5502d262474fc138",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:mass-override",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:mass-override/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:part-material",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:part-material/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:properties:sensor",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:sensor/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/saved_observations/0"
+      },
+      "source_sha256": "9f3b22329d11a52c2c046e36908f5a4810b670ed8fbd4ab47d3945ba82f34c24",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/reopened_observations/0"
+      },
+      "source_sha256": "2272b090ffaa7b4f9c9b2ffac37fb6eee8ef7dc8ed23591c980b3008ea1ea022",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/restore/0"
+      },
+      "source_sha256": "a8dd57d2f45b60115594566ed37ebd8355b36b8ca4a5300844de9f99f0e2a17e",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/driving_edit/0"
+      },
+      "source_sha256": "1b9d7d063d3eb5f9ceb401b4528595ae749367adcb4f23478ceb84b0e3701e94",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/saved_observations/0"
+      },
+      "source_sha256": "ad12aded02bc3fb085935a087d755ff7ee397483af2449393409ceb4120c24e2",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/reopened_observations/0"
+      },
+      "source_sha256": "31d317ecc411c1bbb38ad053fd563d3c0afb76f70f0b4646618da33fc1b7a7d3",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/restore/0"
+      },
+      "source_sha256": "3dc19d59a57662a5ef355b4184d5035a9337272a132318153b3a5d6da6b478ef",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/saved_observations/0"
+      },
+      "source_sha256": "e934f9dafaba46574976b2758c463c2a1e71b7ae5eb7acaa77e2f62b68b0ddba",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/reopened_observations/0"
+      },
+      "source_sha256": "6a11ccc86f163131cbe98ad7c5615d99c788d805ef9778873dc8a0730e07f835",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/recompute/0"
+      },
+      "source_sha256": "ef69f521885b81e7f27c82ba04dd59d349d3582cb32295aa108035f10c265de4",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/restore/0"
+      },
+      "source_sha256": "29ff19b65b51a3566604c6116f0252dc800b51feda3b8985bf6d0aeb9ac5e7a3",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/0"
+      },
+      "source_sha256": "ef49a5d769a1d15cc61ca322122ee237949d473ae6fbb8b63ef0b6d017e8548a",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/0"
+      },
+      "source_sha256": "882ef3101e07d982c1c4e027146bd42fa8c980b3dd83e768ee46a52210357afd",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/0"
+      },
+      "source_sha256": "acfe8336692bed6a9e49119192204e7981a1cfb39c335d4d8d3ae7c126705768",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/0"
+      },
+      "source_sha256": "e214d80a3da2719fa672bcd0088d171072ea08ae419a61980c938ebfe4e6081d",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/0"
+      },
+      "source_sha256": "105c070f54034841b5414cb555ec769d43fa350b323a09b7ea42efcfb378e57e",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/0"
+      },
+      "source_sha256": "17cf9952baecb9b2340f44e2bdfc18add0467ae4183a5d926cd4b1d88fae5d39",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/0"
+      },
+      "source_sha256": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/0"
+      },
+      "source_sha256": "486ad83a7c69907af7bd2f6f4afaa6e1ee26091d3266cf539edf86eab49ea250",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/reopened_observations/0"
+      },
+      "source_sha256": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+      "reason": "No executable check has been established for this phase; reconcile the cited narrative and remaining gap records with case-specific expectations and independent references."
+    }
+  ]
+}

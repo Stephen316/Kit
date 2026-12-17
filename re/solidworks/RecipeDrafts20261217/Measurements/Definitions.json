@@ -289,6 +289,46 @@
           "pointer": "/family:advancedmate:limit-angle-mate/driving_edit/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:limit-angle-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:limit-angle-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/2"
+        },
+        "status": "unverified"
       }
     ],
     "family:advancedmate:limit-distance-mate": [
@@ -579,6 +619,46 @@
           "pointer": "/family:advancedmate:limit-distance-mate/driving_edit/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:limit-distance-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:limit-distance-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/2"
+        },
+        "status": "unverified"
       }
     ],
     "family:advancedmate:linear-coupler-mate": [
@@ -867,6 +947,46 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
           "pointer": "/family:advancedmate:linear-coupler-mate/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:linear-coupler-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:linear-coupler-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/2"
         },
         "status": "unverified"
       }
@@ -1191,6 +1311,46 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
           "pointer": "/family:advancedmate:path-mate/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:path-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:path-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:path-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:path-mate/saved_observations/2"
         },
         "status": "unverified"
       }
@@ -1583,6 +1743,46 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
           "pointer": "/family:advancedmate:profile-center-mate/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:profile-center-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:profile-center-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:profile-center-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:profile-center-mate/saved_observations/2"
         },
         "status": "unverified"
       }
@@ -2031,6 +2231,46 @@
           "pointer": "/family:advancedmate:symmetric-mate/driving_edit/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:symmetric-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:symmetric-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:symmetric-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:symmetric-mate/saved_observations/2"
+        },
+        "status": "unverified"
       }
     ],
     "family:advancedmate:width-mate": [
@@ -2387,6 +2627,46 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
           "pointer": "/family:advancedmate:width-mate/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:width-mate",
+        "observation_id": "normalised-saved-paired-volume",
+        "phase": "saved",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:width-mate/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:width-mate",
+        "observation_id": "normalised-reopened-paired-volume",
+        "phase": "reopened",
+        "quantity": "paired_component_solid_body_volume",
+        "unit": "mm^3",
+        "expected": {
+          "reference": "native_component_solid_body_volume"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 0.01,
+          "relative": 1e-06
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:width-mate/saved_observations/2"
         },
         "status": "unverified"
       }
@@ -15850,6 +16130,23 @@
           "pointer": "/family:assemblyrefs:assembly-layout/recompute/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:assembly-layout",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "anchor_spacing + 5 if anchor_spacing <= 45 else anchor_spacing - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrefs:derived-assembly": [
@@ -15986,6 +16283,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
           "pointer": "/family:assemblyrefs:derived-assembly/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:derived-assembly",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "source_block_depth + 5 if source_block_depth <= 45 else source_block_depth - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
         },
         "status": "unverified"
       }
@@ -16126,6 +16440,23 @@
           "pointer": "/family:assemblyrefs:external-reference/recompute/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:external-reference",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrefs:in-context-feature": [
@@ -16262,6 +16593,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
           "pointer": "/family:assemblyrefs:in-context-feature/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:in-context-feature",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
         },
         "status": "unverified"
       }
@@ -16470,6 +16818,23 @@
           "pointer": "/family:assemblyrefs:layout-sketch/recompute/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:layout-sketch",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "rectangle_width + 5 if rectangle_width <= 45 else rectangle_width - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrefs:mate-reference": [
@@ -16623,6 +16988,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
           "pointer": "/family:assemblyrefs:mate-reference/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:mate-reference",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "receiver_plane_offset + 5 if receiver_plane_offset <= 45 else receiver_plane_offset - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
         },
         "status": "unverified"
       }
@@ -16846,6 +17228,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
           "pointer": "/family:assemblyrefs:smart-component/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrefs:smart-component",
+        "observation_id": "normalised-edited-signed-width",
+        "phase": "edited",
+        "quantity": "edited_driver_value",
+        "unit": "mm",
+        "expected": {
+          "expression": "hole_center_offset + 5 if hole_center_offset <= 45 else hole_center_offset - 5"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+          "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
         },
         "status": "unverified"
       }
@@ -17190,6 +17589,23 @@
           "pointer": "/family:assemblyrepresentation:alternate-position/recompute/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:alternate-position",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrepresentation:display-state": [
@@ -17530,6 +17946,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
           "pointer": "/family:assemblyrepresentation:display-state/recompute/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:display-state",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -17874,6 +18307,23 @@
           "pointer": "/family:assemblyrepresentation:large-design-review/recompute/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:large-design-review",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrepresentation:lightweight-component": [
@@ -18214,6 +18664,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
           "pointer": "/family:assemblyrepresentation:lightweight-component/recompute/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:lightweight-component",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -18558,6 +19025,23 @@
           "pointer": "/family:assemblyrepresentation:resolved-component/recompute/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:resolved-component",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrepresentation:simplified-configuration": [
@@ -18900,6 +19384,23 @@
           "pointer": "/family:assemblyrepresentation:simplified-configuration/recompute/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:simplified-configuration",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:assemblyrepresentation:speedpak": [
@@ -19240,6 +19741,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
           "pointer": "/family:assemblyrepresentation:speedpak/recompute/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:assemblyrepresentation:speedpak",
+        "observation_id": "normalised-edited-signed-travel",
+        "phase": "edited",
+        "quantity": "c1_distance_after_edit",
+        "unit": "mm",
+        "expected": {
+          "expression": "travel + 4 if travel <= 57 else travel - 4"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+          "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -21383,6 +21901,26 @@
           "pointer": "/family:configuration:configuration/restore/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:configuration",
+        "observation_id": "normalised-edited-variant_width",
+        "phase": "edited",
+        "quantity": "variant_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "variant_width + 5"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:configuration/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:configuration:configuration-specific-parameter": [
@@ -21451,6 +21989,26 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
           "pointer": "/family:configuration:configuration-specific-parameter/restore/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:configuration-specific-parameter",
+        "observation_id": "normalised-edited-variant_width",
+        "phase": "edited",
+        "quantity": "variant_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "variant_width + 5"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:configuration-specific-parameter/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -21591,6 +22149,46 @@
           "pointer": "/family:configuration:configuration-specific-suppression/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:configuration-specific-suppression",
+        "observation_id": "normalised-edited-base_width",
+        "phase": "edited",
+        "quantity": "base_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:configuration-specific-suppression/driving_edit/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:configuration-specific-suppression",
+        "observation_id": "normalised-edited-variant_width",
+        "phase": "edited",
+        "quantity": "variant_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:configuration-specific-suppression/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:configuration:configuration-table": [
@@ -21659,6 +22257,26 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
           "pointer": "/family:configuration:configuration-table/restore/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:configuration-table",
+        "observation_id": "normalised-edited-variant_width",
+        "phase": "edited",
+        "quantity": "variant_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "variant_width + 5"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:configuration-table/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -21869,6 +22487,23 @@
           "pointer": "/family:configuration:design-study/restore/1"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:design-study",
+        "observation_id": "normalised-edited-lower_width",
+        "phase": "edited",
+        "quantity": "lower_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "lower_width + 2"
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:design-study/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:configuration:design-table": [
@@ -21937,6 +22572,26 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
           "pointer": "/family:configuration:design-table/restore/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:configuration:design-table",
+        "observation_id": "normalised-edited-variant_width",
+        "phase": "edited",
+        "quantity": "variant_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "variant_width + 5"
+        },
+        "comparison": "max",
+        "tolerance": {
+          "absolute": 1e-06,
+          "relative": 1e-08
+        },
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/configuration.draft.json",
+          "pointer": "/family:configuration:design-table/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -42614,6 +43269,40 @@
           "pointer": "/family:interchange:acis-import-export/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:acis-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:acis-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:acis-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:acis-import-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:dxf-dwg-import-export": [
@@ -42786,6 +43475,40 @@
           "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:dxf-dwg-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:dxf-dwg-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:dxf-dwg-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:edrawings-publication": [
@@ -42913,6 +43636,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:edrawings-publication/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:edrawings-publication",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:edrawings-publication/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:edrawings-publication",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:edrawings-publication/recompute/0"
         },
         "status": "unverified"
       }
@@ -43112,6 +43869,40 @@
           "pointer": "/family:interchange:external-import-link/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:external-import-link",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:external-import-link/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:external-import-link",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:external-import-link/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:foreign-cad-import": [
@@ -43309,6 +44100,40 @@
           "pointer": "/family:interchange:foreign-cad-import/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:foreign-cad-import",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:foreign-cad-import/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:foreign-cad-import",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:foreign-cad-import/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:ifc-export": [
@@ -43436,6 +44261,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:ifc-export/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:ifc-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:ifc-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:ifc-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:ifc-export/recompute/0"
         },
         "status": "unverified"
       }
@@ -43635,6 +44494,40 @@
           "pointer": "/family:interchange:iges-import-export/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:iges-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:iges-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:iges-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:iges-import-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:imported-feature": [
@@ -43832,6 +44725,40 @@
           "pointer": "/family:interchange:imported-feature/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:imported-feature",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:imported-feature/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:imported-feature",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:imported-feature/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:obj-import": [
@@ -43993,6 +44920,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:obj-import/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:obj-import",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:obj-import/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:obj-import",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:obj-import/recompute/0"
         },
         "status": "unverified"
       }
@@ -44192,6 +45153,40 @@
           "pointer": "/family:interchange:parasolid-import-export/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:parasolid-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:parasolid-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:parasolid-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:parasolid-import-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:pdf-export": [
@@ -44387,6 +45382,40 @@
           "pointer": "/family:interchange:pdf-export/recompute/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:pdf-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:pdf-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:pdf-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:pdf-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:ply-import-export": [
@@ -44548,6 +45577,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:ply-import-export/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:ply-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:ply-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:ply-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:ply-import-export/recompute/0"
         },
         "status": "unverified"
       }
@@ -44747,6 +45810,40 @@
           "pointer": "/family:interchange:step-import-export/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:step-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:step-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:step-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:step-import-export/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:stl-import-export": [
@@ -44908,6 +46005,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:stl-import-export/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:stl-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:stl-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:stl-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:stl-import-export/recompute/0"
         },
         "status": "unverified"
       }
@@ -45107,6 +46238,40 @@
           "pointer": "/family:interchange:three-dimensional-interconnect/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:three-dimensional-interconnect",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:three-dimensional-interconnect/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:three-dimensional-interconnect",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:three-dimensional-interconnect/recompute/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:interchange:three-mf-import-export": [
@@ -45268,6 +46433,40 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
           "pointer": "/family:interchange:three-mf-import-export/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:three-mf-import-export",
+        "observation_id": "normalised-edited-conditional-width",
+        "phase": "edited",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:three-mf-import-export/driving_edit/1"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:interchange:three-mf-import-export",
+        "observation_id": "normalised-recomputed-conditional-width",
+        "phase": "recomputed",
+        "quantity": "retained_driver_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.001,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+          "pointer": "/family:interchange:three-mf-import-export/recompute/0"
         },
         "status": "unverified"
       }
@@ -94957,6 +96156,23 @@
           "pointer": "/family:tables:bend-table/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:bend-table",
+        "observation_id": "normalised-edited-first_flange_inside_angle",
+        "phase": "edited",
+        "quantity": "first_flange_inside_angle",
+        "unit": "degree",
+        "expected": {
+          "value": 75
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:bend-table/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:tables:bill-of-materials": [
@@ -95027,6 +96243,23 @@
           "pointer": "/family:tables:bill-of-materials/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:bill-of-materials",
+        "observation_id": "normalised-edited-first_component_width",
+        "phase": "edited",
+        "quantity": "first_component_width",
+        "unit": "mm",
+        "expected": {
+          "expression": "component_width_mm + 12"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:bill-of-materials/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:tables:design-table-display": [
@@ -95061,6 +96294,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
           "pointer": "/family:tables:design-table-display/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:design-table-display",
+        "observation_id": "normalised-edited-c01_depth",
+        "phase": "edited",
+        "quantity": "c01_depth",
+        "unit": "mm",
+        "expected": {
+          "expression": "base_width_mm + 8"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:design-table-display/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -95339,6 +96589,23 @@
           "pointer": "/family:tables:hole-table/reopened_observations/2"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:hole-table",
+        "observation_id": "normalised-edited-first_hole_y",
+        "phase": "edited",
+        "quantity": "first_hole_y",
+        "unit": "mm",
+        "expected": {
+          "value": 27
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:hole-table/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:tables:punch-table": [
@@ -95475,6 +96742,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
           "pointer": "/family:tables:punch-table/reopened_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:punch-table",
+        "observation_id": "normalised-edited-first_punch_y",
+        "phase": "edited",
+        "quantity": "first_punch_y",
+        "unit": "mm",
+        "expected": {
+          "value": 27
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:punch-table/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -95806,6 +97090,23 @@
           "pointer": "/family:tables:weld-table/restore/0"
         },
         "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:weld-table",
+        "observation_id": "normalised-edited-first_weld_span",
+        "phase": "edited",
+        "quantity": "first_weld_span",
+        "unit": "mm",
+        "expected": {
+          "expression": "weld_length_mm + 7"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:weld-table/driving_edit/0"
+        },
+        "status": "unverified"
       }
     ],
     "family:tables:weldment-cut-list-table": [
@@ -95840,6 +97141,23 @@
         "source": {
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
           "pointer": "/family:tables:weldment-cut-list-table/restore/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:tables:weldment-cut-list-table",
+        "observation_id": "normalised-edited-first_member_length",
+        "phase": "edited",
+        "quantity": "first_member_length",
+        "unit": "mm",
+        "expected": {
+          "expression": "member_length_mm + 13"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+          "pointer": "/family:tables:weldment-cut-list-table/driving_edit/0"
         },
         "status": "unverified"
       }
@@ -95894,7 +97212,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -95911,7 +97232,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -95928,7 +97252,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -95979,7 +97306,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -95996,7 +97326,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -96016,7 +97349,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -96036,7 +97372,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -96053,7 +97392,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:aligned-section-view",
@@ -96070,7 +97412,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:aligned-section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "aligned-section-view-example-2"
+        ]
       }
     ],
     "family:viewderived:alternate-position-view": [
@@ -96123,7 +97468,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96140,7 +97488,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96157,7 +97508,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96208,7 +97562,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96225,7 +97582,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96245,7 +97605,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96265,7 +97628,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96285,7 +97651,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96305,7 +97674,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96322,7 +97694,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:alternate-position-view",
@@ -96339,7 +97714,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:alternate-position-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "alternate-position-view-example-2"
+        ]
       }
     ],
     "family:viewderived:auxiliary-view": [
@@ -96392,7 +97770,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96409,7 +97790,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96426,7 +97810,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96477,7 +97864,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96494,7 +97884,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96511,7 +97904,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96528,7 +97924,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96545,7 +97944,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:auxiliary-view",
@@ -96562,7 +97964,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:auxiliary-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "auxiliary-view-example-2"
+        ]
       }
     ],
     "family:viewderived:break-view": [
@@ -96615,7 +98020,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96632,7 +98040,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96649,7 +98060,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96700,7 +98114,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96717,7 +98134,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96734,7 +98154,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96751,7 +98174,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96768,7 +98194,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96785,7 +98214,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96802,7 +98234,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96819,7 +98254,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96836,7 +98274,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:break-view",
@@ -96853,7 +98294,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:break-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "break-view-example-2"
+        ]
       }
     ],
     "family:viewderived:broken-out-section": [
@@ -96906,7 +98350,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -96923,7 +98370,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -96940,7 +98390,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -96991,7 +98444,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97008,7 +98464,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97025,7 +98484,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97042,7 +98504,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97059,7 +98524,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97076,7 +98544,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97093,7 +98564,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:broken-out-section",
@@ -97110,7 +98584,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:broken-out-section/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "broken-out-section-example-2"
+        ]
       }
     ],
     "family:viewderived:crop-view": [
@@ -97163,7 +98640,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97180,7 +98660,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97197,7 +98680,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97248,7 +98734,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97265,7 +98754,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97282,7 +98774,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97299,7 +98794,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97316,7 +98814,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97333,7 +98834,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97350,7 +98854,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:crop-view",
@@ -97367,7 +98874,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:crop-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "crop-view-example-2"
+        ]
       }
     ],
     "family:viewderived:detail-view": [
@@ -97420,7 +98930,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97437,7 +98950,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97454,7 +98970,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97505,7 +99024,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97522,7 +99044,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97539,7 +99064,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97556,7 +99084,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97573,7 +99104,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:detail-view",
@@ -97590,7 +99124,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:detail-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "detail-view-example-2"
+        ]
       }
     ],
     "family:viewderived:projected-view": [
@@ -97643,7 +99180,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97660,7 +99200,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97677,7 +99220,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97728,7 +99274,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97745,7 +99294,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97762,7 +99314,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97779,7 +99334,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97799,7 +99357,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97819,7 +99380,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97836,7 +99400,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:projected-view",
@@ -97853,7 +99420,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:projected-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "projected-view-example-2"
+        ]
       }
     ],
     "family:viewderived:section-view": [
@@ -97906,7 +99476,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/driving_edit/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -97923,7 +99496,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -97940,7 +99516,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -97991,7 +99570,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/recompute/3"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98008,7 +99590,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/restore/2"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98028,7 +99613,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98048,7 +99636,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98065,7 +99656,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98082,7 +99676,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98099,7 +99696,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/recompute/1"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       },
       {
         "scope_id": "family:viewderived:section-view",
@@ -98116,7 +99716,10 @@
           "path": "re/solidworks/RecipeDrafts20261217/Drafts/viewderived.draft.json",
           "pointer": "/family:viewderived:section-view/restore/0"
         },
-        "status": "unverified"
+        "status": "unverified",
+        "cases": [
+          "section-view-example-2"
+        ]
       }
     ],
     "family:viewdisplay:hidden-lines-removed-view": [
