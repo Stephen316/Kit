@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "fixed_chamfer":
+        from CaptureTools.Catalogue.Recipes.ExpectedFixedChamfer import ExpectedFixedChamfer
+        return ExpectedFixedChamfer(Normal)
     if Operation["kind"] == "body_operation":
         from CaptureTools.Catalogue.Recipes.ExpectedBodyOps import ExpectedBodyOps
         return ExpectedBodyOps(Normal)
