@@ -1,1 +1,44 @@
-{"synthetic": true, "scope_id": "family:advancedmate:path-mate", "phase": "recomputed", "observations": [{"observation_id": "recompute-0-0", "unit": "mm", "value": [23, 0, 0]}]}
+{
+  "synthetic": true,
+  "scope_id": "family:advancedmate:path-mate",
+  "phase": "recomputed",
+  "observations": [
+    {
+      "observation_id": "recompute-0-0",
+      "unit": "mm",
+      "value": [
+        23,
+        0,
+        0
+      ]
+    },
+    {
+      "observation_id": "normalised-recomputed-path_point",
+      "unit": "mm",
+      "value": [
+        22,
+        0,
+        0
+      ]
+    },
+    {
+      "observation_id": "normalised-recomputed-driver_readback",
+      "unit": "mm",
+      "value": 22
+    },
+    {
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "unit": "mm",
+      "value": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,1 +1,32 @@
-{"synthetic": true, "scope_id": "family:annotation:center-mark", "phase": "saved", "observations": [{"observation_id": "saved_observations-2-0", "unit": "mm", "value": 0.005}]}
+{
+  "synthetic": true,
+  "scope_id": "family:annotation:center-mark",
+  "phase": "saved",
+  "observations": [
+    {
+      "observation_id": "saved_observations-2-0",
+      "unit": "mm",
+      "value": 0.005
+    },
+    {
+      "observation_id": "normalised-saved-model_driver",
+      "unit": "mm",
+      "value": 17
+    },
+    {
+      "observation_id": "normalised-saved-reference_text_owner_visibility_mismatch_count",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "observation_id": "normalised-saved-orientation_control_difference",
+      "unit": "degree",
+      "value": 0
+    },
+    {
+      "observation_id": "normalised-saved-geometric_association_distance",
+      "unit": "mm",
+      "value": 0
+    }
+  ]
+}

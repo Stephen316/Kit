@@ -138,6 +138,11 @@ def main():
                 gaps.append({'scope_id': scope, 'source': {'path': path.relative_to(ROOT).as_posix(),
                              'pointer': '/' + scope + '/measurement_definitions/' + str(index)}, 'reasons': reasons})
     merge_normalised(scopes)
+    represented = {(d['source']['path'], d['source']['pointer'])
+                   for definitions in scopes.values() for d in definitions}
+    for gap in gaps:
+        if (gap['source']['path'], gap['source']['pointer']) in represented:
+            gap['reasons'] = ['source has executable checks; remaining narrative requirements need manual review']
     write(HERE / 'Definitions.json', {'schema_version': 1, 'scopes': scopes})
     rows = [json.dumps(gap, ensure_ascii=False, allow_nan=False) for gap in gaps]
     (HERE / 'Gaps.json').write_text('{\n  "schema_version": 1,\n  "gaps": [\n    ' +

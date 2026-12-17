@@ -3,12 +3,52 @@
   "scope_id": "family:appearance:appearance",
   "phase": "saved",
   "observations": [
-    {"observation_id": "normalised-saved-body_count", "unit": "count", "value": 2},
-    {"observation_id": "normalised-saved-seed_depth", "unit": "mm", "value": 10},
-    {"observation_id": "normalised-saved-total_volume", "unit": "mm^3", "value": 14000},
-    {"observation_id": "normalised-saved-surface_area", "unit": "mm^2", "value": 5000},
-    {"observation_id": "normalised-saved-center_of_mass", "unit": "mm", "value": [43.571428571, 10, 5]},
-    {"observation_id": "normalised-saved-bounding_box_min", "unit": "mm", "value": [0, 0, 0]},
-    {"observation_id": "normalised-saved-bounding_box_max", "unit": "mm", "value": [90, 20, 10]}
+    {
+      "observation_id": "normalised-saved-body_count",
+      "unit": "count",
+      "value": 2
+    },
+    {
+      "observation_id": "normalised-saved-seed_depth",
+      "unit": "mm",
+      "value": 10
+    },
+    {
+      "observation_id": "normalised-saved-total_volume",
+      "unit": "mm^3",
+      "value": 14000
+    },
+    {
+      "observation_id": "normalised-saved-surface_area",
+      "unit": "mm^2",
+      "value": 5000
+    },
+    {
+      "observation_id": "normalised-saved-center_of_mass",
+      "unit": "mm",
+      "value": [
+        43.571428571,
+        10,
+        5
+      ]
+    },
+    {
+      "observation_id": "normalised-saved-bounding_box_min",
+      "unit": "mm",
+      "value": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "observation_id": "normalised-saved-bounding_box_max",
+      "unit": "mm",
+      "value": [
+        90,
+        20,
+        10
+      ]
+    }
   ]
 }
