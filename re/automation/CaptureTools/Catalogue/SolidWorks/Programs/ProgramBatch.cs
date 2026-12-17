@@ -23,15 +23,15 @@ public sealed partial class SolidWorksCapture
         string Prefix=Root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar;
         if(String.IsNullOrEmpty(Relative) || Path.IsPathRooted(Relative) || Relative.Contains('\\'))
             throw new ArgumentException("Invalid prerequisite path");
-        string Current=Root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar);
+        var Current=new System.Text.StringBuilder(Root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar));
         Check((File.GetAttributes(Root)&FileAttributes.ReparsePoint)==0,"Batch root is a reparse point");
         foreach(string Part in Relative.Split('/')) {
             if(Part=="" || Part=="." || Part==".." || Part.EndsWith(".") || Part.EndsWith(" ") || Part.IndexOfAny(Path.GetInvalidFileNameChars())>=0)
                 throw new ArgumentException("Invalid prerequisite path component");
-            Current=Current+Path.DirectorySeparatorChar+Part;
-            Check((File.GetAttributes(Current)&FileAttributes.ReparsePoint)==0,"Prerequisite traverses a reparse point");
+            Current.Append(Path.DirectorySeparatorChar).Append(Part);
+            Check((File.GetAttributes(Current.ToString())&FileAttributes.ReparsePoint)==0,"Prerequisite traverses a reparse point");
         }
-        string Full=Path.GetFullPath(Current);
+        string Full=Path.GetFullPath(Current.ToString());
         if(!Full.StartsWith(Prefix,StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Prerequisite escapes batch root");
         return Full;
