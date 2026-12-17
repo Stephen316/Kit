@@ -42,12 +42,17 @@ def RunAuthorBatch(
     Workers=4,
     NativeReady=False,
     PrepareOnly=False,
+    StageAssembly=False,
     LifecyclePath=None,
 ):
     Directory = Path(Directory).resolve()
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    if StageAssembly and (NativeReady or PrepareOnly or Native is not None or HostPath is None
+            or not PlanValue.get("document_demonstrators") or PlanValue["solidworks_capture_attempts"]!=1
+            or len(PlanValue["samples"])!=4 or Workers!=1):
+        raise ValueError("assembly staging requires the fixed offline control plan")
     if PlanValue.get("document_demonstrators") and HostPath is not None:
         host = read_record(HostPath)
         if "desktop_workers" in host or host.get("verification_mode") != "fresh_process":
@@ -133,7 +138,16 @@ def RunAuthorBatch(
             "max_seconds": MaxSeconds,
             "reserve": Reserve,
         }
+        if StageAssembly:
+            RunValue["assembly_stage"]=True
         WriteRecord(Directory / "AuthoringRun.json", RunValue)
+        if StageAssembly:
+            resource=Resources["solidworks"]
+            with Ledger(Directory/"Store") as state:
+                state.resource(resource,available=False,capacity=1)
+            submissions=SubmitSolid(Directory,PlanValue,resource)
+            write_private(Directory/"AuthoringSubmissions.json",{"submissions":submissions})
+            return dict(status="staged",capture_authorized=False)
         return FinishAuthor(
             Directory,
             SourceRoot,
@@ -165,6 +179,12 @@ def ResumeAuthor(Directory, SourceRoot, FormatValue, MaxSeconds, NativeReady):
 def FinishAuthor(
     Directory, SourceRoot, PlanValue, RunValue, MaxSeconds, NativeReady, *, Resume
 ):
+    if RunValue.get("assembly_stage"):
+        from HeldCaptureFence import Installed,CheckBacking
+        with Ledger(Directory/"Store") as state:
+            if not Installed(state):
+                raise ValueError("assembly controller awaits a precharged owner allowance")
+            CheckBacking(state)
     Submissions = []
     if "solidworks" in RunValue["resources"]:
         Submissions.extend(

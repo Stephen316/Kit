@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: MIT
+"""Stage reciprocal assembly controls on the existing single-resource controller."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+from contextlib import closing
+
+from InferenceGrid.Authoring.RunAuthorBatch import RunAuthorBatch,ReadAuthorRun
+from InferenceGrid.CatalogueRuntime import HoldCatalogue
+from Records import digest,read_record
+
+
+def Inspect(folder,root,expected,host):
+    with HoldCatalogue(folder):
+        plan,run=ReadAuthorRun(folder,root,"solidworks")
+        if plan!=expected or run.get("assembly_stage") is not True:
+            raise ValueError("assembly authoring plan changed")
+        settings=read_record(folder/"SolidWorksHost.json")
+        if any(settings.get(k)!=v for k,v in host.items()) or settings["verification_mode"]!="fresh_process":
+            raise ValueError("staged assembly host changed")
+        submissions=read_record(folder/"AuthoringSubmissions.json")["submissions"]
+        captures={job for row in submissions for job in row["capture"]}
+        decodes={row["decode"] for row in submissions}
+        samples=[identity for row in submissions for identity in row["samples"]]
+        if sorted(samples)!=sorted(plan["samples"]) or len(captures)!=3 or len(decodes)!=4:
+            raise ValueError("assembly controller roster differs")
+        ledger=folder/"Store/ledger.sqlite3"
+        if ledger.resolve(strict=True)!=ledger:
+            raise ValueError("assembly controller redirected")
+        with closing(sqlite3.connect(ledger.as_uri()+"?mode=ro",uri=True)) as db:
+            db.execute("BEGIN")
+            jobs=db.execute("SELECT id,definition,state FROM jobs ORDER BY id").fetchall()
+            resource=db.execute("SELECT available,capacity FROM resources WHERE name=?",(run["resources"]["solidworks"],)).fetchone()
+            attempts=db.execute("SELECT count(*) FROM attempts").fetchone()[0]
+        if {k for k,_,_ in jobs}!=captures|decodes or not resource or resource[1]!=1:
+            raise ValueError("assembly job or resource roster differs")
+        definitions={k:json.loads(d) for k,d,_ in jobs}
+        for row in submissions:
+            capture,=row["capture"]
+            identity,=row["samples"]
+            expected_doc=plan["samples"][identity]["case"].get("document_kind")=="assembly"
+            job=definitions[capture]
+            if (job["kind"]!="capture.catalogue.solidworks.batch" or job["max_attempts"]!=1
+                    or job["resources"]!=[run["resources"]["solidworks"]]
+                    or job["tool_version"]!=plan["source_revision"]
+                    or definitions[row["decode"]]["kind"]!="catalogue.decode"
+                    or capture not in definitions[row["decode"]]["depends_on"]
+                    or bool(job.get("depends_on"))!=expected_doc):
+                raise ValueError("assembly capture or decoder binding changed")
+        return dict(status="staged" if not resource[0] and not attempts else "owner_managed",
+                    directory=str(folder),definitions_sha256=digest(definitions),
+                    samples=len(samples),capture_jobs=len(captures),decode_jobs=len(decodes),
+                    attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False)
+
+
+def Stage(root,plan,request,catalogue,profile):
+    path=Path(profile["path"]).absolute()
+    if path.resolve(strict=True)!=path or sha256(path.read_bytes()).hexdigest()!=profile["sha256"]:
+        raise ValueError("assembly host pin differs")
+    host=read_record(path)
+    if host.get("verification_mode")!="fresh_process" or "desktop_workers" in host:
+        raise ValueError("assembly staging requires a serial fresh process host")
+    key=digest([plan,profile["sha256"]])
+    base=request.parent.parent.parent/"Rules"/"AssemblyControls"
+    if base.resolve()!=base or base.is_relative_to(root):
+        raise ValueError("assembly controller location is not external")
+    folder=base/key
+    base.mkdir(parents=True,exist_ok=True)
+    if folder.resolve()!=folder:
+        raise ValueError("assembly staging path redirected")
+    if not folder.exists():
+        RunAuthorBatch(folder,root,plan["source_revision"],{"solidworks":catalogue},1200,None,
+                       CasePath=request,HostPath=path,Workers=1,StageAssembly=True)
+    return Inspect(folder,root,plan,host)

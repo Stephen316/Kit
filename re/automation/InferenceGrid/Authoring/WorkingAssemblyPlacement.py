@@ -62,7 +62,7 @@ def _run(entry, document_path, reader):
     return dict(audit=audit, comparison=comparison)
 
 
-def PlanStates(documents,run,revision,save,hash_file):
+def PlanStates(documents,run,revision,save,hash_file,host=None):
     owners={}
     for doc in documents.values():
         placement=doc.get("assembly_placement",{})
@@ -80,15 +80,15 @@ def PlanStates(documents,run,revision,save,hash_file):
     save(request,dict(schema_version=2,document_demonstrators=["assembly-component-state"]))
     pin=hash_file(request)
     child=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"states",str(request),revision],
-                         capture_output=True,timeout=120)
+                         input=json.dumps(host).encode(),capture_output=True,timeout=120)
     if child.returncode:
         raise ValueError(child.stderr.decode(errors="replace")[-260:])
-    plan=json.loads(child.stdout)
+    plan,controller=json.loads(child.stdout)
     if hash_file(request)!=pin or plan["source_revision"]!=revision or plan["document_demonstrators"] is not True:
         raise ValueError("assembly control request changed")
     target=run/"AssemblyStatePlan.json"
     save(target,plan)
-    return dict(status="prepared",sources=owners,request=request.name,request_sha256=pin,
+    return dict(status="prepared",controller=controller,sources=owners,request=request.name,request_sha256=pin,
                 artifact=target.name,sha256=hash_file(target),samples=len(plan["samples"]),
                 capture_authorized=False,registry_admission=False)
 
@@ -103,7 +103,16 @@ def StatePlan(request,revision):
     catalogue=ReadCatalogue(root/"re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",None)
     plan=BuildAuthorPlan({"solidworks":catalogue},revision,Path(request))
     Worktree(root,revision)
-    return plan
+    host=json.load(sys.stdin)
+    controller=None
+    if host:
+        try:
+            from InferenceGrid.Authoring.AssemblyController import Stage
+            controller=Stage(root,plan,Path(request),catalogue,host)
+        except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            controller=dict(status="held",reason=str(exc)[:280],capture_authorized=False)
+    Worktree(root,revision)
+    return plan,controller
 
 
 if __name__ == '__main__':

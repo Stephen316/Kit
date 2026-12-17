@@ -343,7 +343,10 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     if learning and any(d.get("assembly_placement",{}).get("status")=="source_consistent" for d in documents.values()):
         from WorkingAssemblyPlacement import PlanStates
         try:
-            report["assembly_challenge"]=PlanStates(documents,run,runner_revision,Save,Hash)
+            report["assembly_challenge"]=PlanStates(documents,run,runner_revision,Save,Hash,learning.get("assembly_staging_host"))
+            controller=report["assembly_challenge"].get("controller")
+            if controller and controller["status"]=="held":
+                errors["assembly controller"]=controller["reason"]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
             errors["assembly challenge"]=str(exc)[:280]
         Save(index,report)
@@ -368,8 +371,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         if challenge:
             report["tangent_challenge"]=challenge
             if learning.get("tangent_candidates") and challenge.get("artifact"):
-                from Independent.WorkingTangentComparison import Attach as CompareTangent
-                comparison=CompareTangent(learning,challenge,run,Save,Hash)
+                from Independent.WorkingTangentDispatch import Attach as CompareTangent
+                comparison=CompareTangent(learning,challenge,run,Save,Hash,dispatch=(learning.get("tangent_switch_owner") or {}).get("automatic") is True)
                 if comparison:
                     report["tangent_comparison"]=comparison
                     if comparison["status"]=="held":

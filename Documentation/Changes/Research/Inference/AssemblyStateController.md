@@ -1,0 +1,3 @@
+# Assembly controller staging
+
+Provide a pinned serial fresh-process host as learning.assembly_staging_host with path and sha256. On a strict assembly placement, the working runner can stage two shared components and two reciprocal state cases. The controller directory is keyed by the plan and host digest under Rules/AssemblyControls. The resource starts unavailable and each capture job has one attempt. Reuse requires the matching source, run configuration, controller jobs and host. Native resume requires the existing precharged owner fence. A staged controller is not native evidence.
