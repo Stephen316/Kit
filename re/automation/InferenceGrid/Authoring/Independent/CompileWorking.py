@@ -112,6 +112,9 @@ if __name__=="__main__":
             if "comparison" in spec["radius_owner"]:
                 from CompareWorkingRadius import CompareWorking
                 CompareWorking(entry,spec["radius_owner"]["comparison"])
+            else:
+                from SelectComparisons import SelectComparisons
+                SelectComparisons(spec["radius_owner"],batch,entry)
         except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
             entry.update(status="held",reason=str(exc)[-500:])
     print(json.dumps(batch))
