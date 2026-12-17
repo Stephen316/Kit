@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Learn structural archive-class labels on exposed saves and challenge by recipe."""
+"""Learn structural archive-class labels on exposed saves and challenge on disjoint cases."""
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
@@ -44,9 +44,10 @@ def Fit(groups,training,build):
     used=set()
     samples=[]
     held={}
-    for index,recipe in enumerate(sorted(rows)):
+    for recipe in sorted(rows):
+        counts=Counter()
         count=0
-        for key,row in sorted(rows[recipe],key=lambda pair:pair[0])[:7]:
+        for key,row in sorted(rows[recipe],key=lambda pair:pair[0])[:8]:
             try:
                 case=CaseEvidence(row)
                 tokens=set(case["tokens"])
@@ -55,13 +56,16 @@ def Fit(groups,training,build):
                 Require(baseline["build"]==build,"control build changed")
                 observations=ObserveClasses(baseline)
                 Require(observations,"no aligned archive classes")
-                samples.append(dict(recipe=recipe,role="challenge" if count>=2 else "fit",
+                for item in observations:
+                    item["role"]="challenge" if counts[item["archive_class"]]>=2 else "fit"
+                counts.update({item["archive_class"] for item in observations})
+                samples.append(dict(recipe=recipe,
                     source=baseline["source"],checkpoint=baseline["checkpoint"],native=digest(baseline["native"]),
                     evidence=key,observations=observations))
                 used.update(tokens)
                 held.pop(recipe,None)
                 count+=1
-                if count==4:
+                if min(counts.values())>=4:
                     break
             except (ValueError,TypeError,KeyError,OSError,RuntimeError) as exc:
                 if not count:
@@ -71,7 +75,7 @@ def Fit(groups,training,build):
     for sample in samples:
         for item in sample["observations"]:
             cls=item["archive_class"]
-            if sample["role"]=="fit":
+            if item["role"]=="fit":
                 labels[cls][item["measured_type"]].add(sample["source"])
             else:
                 tests[cls].append((sample["source"],item["measured_type"]))
