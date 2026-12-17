@@ -45,7 +45,9 @@ def SketchTargets(inputs,timelines,spec,snapshot):
 
 
 def Transfer(kind,spec,targets,held):
-    if kind=="circle_geometry":
+    if kind=="rectangle_geometry":
+        from SketchRectangleGeometry import Learn,FreezeCandidate
+    elif kind=="circle_geometry":
         from SketchCircleGeometry import Learn,FreezeCandidate
     elif kind=="circle":
         from SketchCircleDiameter import Learn
@@ -78,3 +80,20 @@ def Transfer(kind,spec,targets,held):
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error,subprocess.SubprocessError) as exc:
         result.update(status="held",reason=str(exc)[:240],publication=False)
     return result
+
+def Rectangles(spec,verified,transfer):
+    targets={pin:verified[pin] for pin,r in transfer.get("targets",{}).items()
+             if r.get("status")=="provisional" and len(r["fields"])==2}
+    if not targets:
+        return
+    geometry=Transfer("rectangle_geometry",spec,targets,{})
+    transfer["geometry"]=geometry
+    for pin,result in geometry.get("targets",{}).items():
+        if result.get("status")!="provisional":
+            continue
+        scalars=transfer["targets"][pin]["fields"]
+        shape=result["fields"]
+        expected={(f["owner"],f["parameter"],f["value"],f["stream"],f["offset"]) for f in scalars}
+        actual={(shape["owner"],f["parameter"],f["value_m"],f["stream"],f["offset"]) for f in shape["fields"]}
+        if len(expected)!=2 or expected!=actual:
+            geometry["targets"][pin]=dict(status="held",reason="rectangle owner or dimension mismatch")

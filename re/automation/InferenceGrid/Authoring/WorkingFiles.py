@@ -328,6 +328,9 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                     sketch=batch.get("sketch_transfer",{}).get("targets",{}).get(doc["sha256"])
                     if sketch:
                         doc["sketch_candidates"]=sketch
+                        rectangle=batch["sketch_transfer"].get("geometry",{}).get("targets",{}).get(doc["sha256"])
+                        if rectangle:
+                            doc["rectangle_geometry"]=rectangle
                     circle=batch.get("circle_transfer",{}).get("targets",{}).get(doc["sha256"])
                     if circle:
                         doc["circle_candidate"]=circle

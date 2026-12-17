@@ -96,9 +96,10 @@ def Compile(spec, requests, db):
     sketch_transfer={}
     circles={}
     if inputs:
-        from WorkingSketch import SketchTargets,Transfer
+        from WorkingSketch import SketchTargets,Transfer,Rectangles
         verified,unverified=SketchTargets(inputs,timelines,spec,snapshot)
         sketch_transfer=Transfer("length",spec,verified,unverified)
+        Rectangles(spec,verified,sketch_transfer)
         circles=Transfer("circle",spec,verified,unverified)
         targets={pin:verified[pin] for pin,r in circles.get("targets",{}).items() if r.get("status")=="provisional"}
         if targets:
