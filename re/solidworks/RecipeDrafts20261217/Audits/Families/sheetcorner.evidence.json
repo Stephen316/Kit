@@ -1,0 +1,108 @@
+{
+  "_meta": {
+    "family": "family:sheetcorner",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline source audit: read required repository guidance, the sheetcorner catalogue and recipe specs, CorpusCoverage, the relevant gotcha and Q2 record, SupportMatrix, and native feature reader/classifier code. No tests, CAD runtime, or vendor binaries used; no PR query performed.",
+    "limitations": [
+      "Revision caveat resolved: checked-out HEAD aeccd708818bce5b566d24926e7d8e5df073d6c1 is the audit branch. Parent verified that git diff origin/upstream-main HEAD contains only recipe-draft files and one recipe change document; a local diff check returned clean for src/, PlannerCatalog, re/solidworks/records and re/automation/FeatureRecipeSpecs.json against origin/upstream-main at pinned revision 218701b09e38ac8832d59273a0183dc17b3a5c55. The catalogue SHA-256 also matches the pinned value.",
+      "Parent queried the live open upstream PR list. #225 (bounded Sheet-Metal Master research) and #200 (configuration master bridge) concern master/base/flat-pattern, not corner semantics; no relevant corner PRs were found."
+    ]
+  },
+  "subfeatures": {
+    "family:sheetcorner:closed-corner": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-closed-corner",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a base flange with two edge flanges and an overlapping closure with a 0.1 gap; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:welded-corner": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-welded-corner",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a welded two-flange corner with fillet radius 1; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:break-corner": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-break-corner",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a 5 mm chamfer across four corner edges and lists a radius-5 fillet variation; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:corner-trim": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-corner-trim",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a two-flange corner, unfold, and circular corner trim with diameter 3; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:corner-relief": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-corner-relief",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a two-bend circular relief with diameter 3; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:bend-notch": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-bend-notch",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a 2-wide notch across the bend at x = 20; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:sheet-metal-gusset": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-gusset",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a rounded gusset with profile depth 5 and width 3; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:forming-tool": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-forming-tool",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a dimple tool with diameter 6 and height 2 at (20, 10), with a tool-reference check; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:tab-and-slot": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-tab-slot",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes two tabs of length 5 and clearance 0.1 along a bend edge; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ],
+    "family:sheetcorner:normal-cut": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-normal-cut",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes an angled diameter-4 hole through a flange followed by a normal cut; expected checks are plans only and no captured CAD result is recorded."
+      },
+      {
+        "file": "re/solidworks/records/Answers.md",
+        "section": "Q2 — Merge result",
+        "kind": "decoder field",
+        "claim": "The research record identifies moEndSpec_c.getNormalCut at +0x12c as zero throughout its corpus and reports clamping values above 1 to 0; nonzero semantics and a feature-level normal-cut relation are not established."
+      }
+    ],
+    "family:sheetcorner:stamp": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes / sm-stamp",
+        "kind": "hypothesis",
+        "claim": "The research recipe proposes a louver stamp of length 10, width 3, and height 1.5; expected checks are plans only and no captured CAD result is recorded."
+      }
+    ]
+  }
+}

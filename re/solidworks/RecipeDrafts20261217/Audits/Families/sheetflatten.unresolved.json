@@ -1,0 +1,348 @@
+{
+  "_meta": {
+    "family": "family:sheetflatten",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline inspection of pinned catalogue, coverage, research records, support matrix and production classifier; live upstream open PR metadata and changed-file list.",
+    "limitations": "No tests, CAD, native acceptance, or binary inspection performed. Empty evidence and reader arrays indicate no direct evidence found in the inspected scope, not proof of absence. Classification of native names does not decode fold semantics. Research writers and open PRs do not establish production or write support. Support matrix is dated to an older revision."
+  },
+  "records": [
+    {
+      "item": "fixed face research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "fixed face research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "fixed face research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "bend selections research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "bend selections research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "bend selections research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "bend order research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "bend order research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "bend order research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "flatten options research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "flatten options research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "flatten options research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "cut direction research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "cut direction research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "cut direction research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "configuration research axis; legal domain and decode status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "configuration research axis; legal domain and write status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "configuration research axis; legal domain and verify status unverified",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetflatten].subfeatures: options, status and option_domain_status",
+      "kind": "unverified planning axis (not a proven native field)",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Folded versus flattened state, suppression and fold correspondence",
+      "file": "re/solidworks/CaptureBacklog.md",
+      "section": "Next: manufacturing and other tree families",
+      "kind": "capture pending",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:fold",
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Sheet-metal operation grammar beyond type classification",
+      "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+      "section": "Production support and decoded families",
+      "kind": "not decoded completely",
+      "blocking_subfeature_ids": [
+        "family:sheetflatten:unfold",
+        "family:sheetflatten:fold",
+        "family:sheetflatten:flat-pattern",
+        "family:sheetflatten:flatten",
+        "family:sheetflatten:no-bends",
+        "family:sheetflatten:bend-lines",
+        "family:sheetflatten:bend-notes",
+        "family:sheetflatten:flat-pattern-configuration"
+      ],
+      "stage": "decode"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "task": "evidence indexing for SOLIDWORKS sheet-metal foundation subfeatures",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Static inspection of the pinned catalogue, recipe specifications, source reader/classifier, support/corpus records, gotchas and linked structural evidence, supplemented with parent-supplied live metadata for open PRs #225 and #200. No tests, conversions, CAD process, or native output.",
+    "limitations": [
+      "FeatureRecipeSpecs entries are proposed fixtures, not recorded captures or acceptance results.",
+      "CorpusCoverage and GroundTruth are historical inventories; their read labels do not establish current native acceptance.",
+      "The live upstream open-PR list was checked; #225 and #200 are related proposals, not pinned implementation.",
+      "The verified `git diff origin/upstream-main HEAD` comparison contains recipe-draft deliverables and one recipe-drafts change document; there are no changed paths under `src/`, `re/solidworks/PlannerCatalog/`, `re/solidworks/records/`, or `re/automation/FeatureRecipeSpecs.json`. These inspected source/catalogue/record/spec paths therefore match the pinned source scope; the earlier revision-mismatch caveat is withdrawn.",
+      "Parent-supplied live metadata identifies open PRs #225 and #200 as proposals, not pinned implementation. PR #225 covers a bounded empty master with provisional populated research; native edit/rebuild and populated production admission remain open."
+    ],
+    "family": "family:sheetbase"
+  },
+  "subfeatures": {
+    "family:sheetbase:base-flange": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:base-flange]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Base flange, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-base-flange]",
+        "kind": "hypothesis",
+        "claim": "Planned rectangle base flange with nominal thickness, bend radius and K-factor and an edit/volume expectation; not a measured control."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Next: manufacturing and other tree families > capture table",
+        "kind": "hypothesis",
+        "claim": "Thickness and bend-radius rows request fresh paired captures and holdouts; they are capture targets, not existing support."
+      }
+    ],
+    "family:sheetbase:tab": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:tab]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Tab, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-tab]",
+        "kind": "hypothesis",
+        "claim": "Planned top-face sketch and tab; not a measured control."
+      }
+    ],
+    "family:sheetbase:convert-to-sheet-metal": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:convert-to-sheet-metal]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Convert to sheet metal, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-convert]",
+        "kind": "hypothesis",
+        "claim": "Planned conversion of an extruded plate with bottom face fixed; not a measured control."
+      }
+    ],
+    "family:sheetbase:insert-bends": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:insert-bends]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Insert bends, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-insert-bends]",
+        "kind": "hypothesis",
+        "claim": "Planned shell followed by inserted bends and ripped edges; not a measured control."
+      }
+    ],
+    "family:sheetbase:rip": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:rip]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Rip, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-rip]",
+        "kind": "hypothesis",
+        "claim": "Planned edge rip with a gap value; not a measured control."
+      }
+    ],
+    "family:sheetbase:sheet-metal-parameters": [
+      {
+        "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:sheet-metal-parameters]",
+        "kind": "hypothesis",
+        "claim": "Catalogue names Sheet metal parameters, repeats axes thickness, bend radius, bend allowance, K factor, bend table, relief, fixed face, has no API anchors and marks authoring/decoding/writing/verification unverified; option domain is explicitly not a legal value domain."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-parameters]",
+        "kind": "hypothesis",
+        "claim": "Planned thickness, bend-radius and K-factor edits; not a measured control."
+      },
+      {
+        "file": "re/solidworks/CaptureBacklog.md",
+        "section": "Next: manufacturing and other tree families > capture table",
+        "kind": "hypothesis",
+        "claim": "The backlog says sheet-metal master placeholders lack resolved payloads and calls for thickness/radius captures."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Core/TypedResolved/BindEmptyMaster.py",
+        "section": "BindEmptyMaster",
+        "kind": "decoder field",
+        "claim": "Binds only an exact empty moSheetMetalMaster_c owner to an unmatched placeholder; populated master bodies are not decoded here."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/PartFeatureRules.py",
+        "section": "KPartFeatureRules[moSheetMetalMaster_c]",
+        "kind": "decoder field",
+        "claim": "The direct master rule accepts an empty body list and explicitly fails the nonempty branch."
+      },
+      {
+        "file": "src/convert/adapters/solidworks/Config/Regions.py",
+        "section": "ReadPartReturn",
+        "kind": "decoder field",
+        "claim": "The ordinary part return reader requires the sheet-metal extension array count to be zero."
+      },
+      {
+        "file": "Documentation/Gotchas/Conversion/Solidworks/SavedResolvedLayoutDiffersFromManagerSuffix.md",
+        "section": "Saved resolved layout and manager suffix can differ",
+        "kind": "gotcha",
+        "claim": "A saved control may expose an empty Sheet-Metal Master row backed by a direct owner with zero bodies; do not confuse it with resolved sheet-metal features."
+      },
+      {
+        "file": "re/solidworks/measurements/2026/OrdinaryPartConfigGraphReview01.json",
+        "section": "authored and refusals",
+        "kind": "decoder field",
+        "claim": "Structural replay records the direct empty master and refuses a populated master; it reports zero native processes, so this is not CAD application acceptance."
+      },
+      {
+        "file": "Documentation/Changes/Research/Readers/SolidWorksConfigPresentation.md",
+        "section": "Inline regions and the part return",
+        "kind": "change entry",
+        "claim": "Recorded P04 baseline-A return has an empty sheet-metal extension array in that scope; it does not establish a populated-array decoder."
+      },
+      {
+        "file": "https://github.com/TryUniCAD/Kit/pull/225",
+        "section": "Model the bounded SOLIDWORKS configuration sheet metal master; changed research records: re/solidworks/records/ConfigSheetMetalMaster2026.md, re/solidworks/records/SheetMetalCapture2026.md, re/solidworks/records/SheetMetalLegacyLinked2026.md, re/solidworks/records/SheetMetalManagerPair2026.md, re/solidworks/records/SheetMetalPerBodyStatic2026.md",
+        "kind": "hypothesis",
+        "claim": "Bounded empty master; populated-master material remains provisional research. Native edit/rebuild and populated production admission remain open. The proposal and its research files are not part of the pinned implementation."
+      },
+      {
+        "file": "https://github.com/TryUniCAD/Kit/pull/200",
+        "section": "Read bounded SOLIDWORKS configuration master bridge; src/convert/adapters/solidworks/Archive/Config/SheetMetal/ReadCfgMaster.py",
+        "kind": "hypothesis",
+        "claim": "Proposes a selected-configuration master bridge; does not establish populated production admission or native edit/rebuild acceptance. This proposed bridge is not part of the pinned implementation and is not a feature-level semantic decoder."
+      }
+    ]
+  }
+}

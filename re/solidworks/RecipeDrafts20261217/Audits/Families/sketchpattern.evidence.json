@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "family": "family:sketchpattern",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "subfeatures": [
+    {
+      "id": "family:sketchpattern:linear-sketch-pattern",
+      "evidence": [
+        {
+          "file": "Documentation/Changes/Research/Inference/SketchPatternReaderPromotion.md",
+          "section": "Promote a learned SOLIDWORKS sketch pattern count",
+          "kind": "change entry",
+          "claim": "Historical patch-dependent recognition of linear and circular counts is documented, but counts alone do not reconstruct placements or constraints."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Dimensions/PatternPairs.py",
+          "section": "PatternPairs",
+          "kind": "decoder field",
+          "claim": "The reader pairs linear or circular count handle and parameter candidates within a feature interval."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "KSketchCountOffsets and BuildNativeList",
+          "kind": "decoder field",
+          "claim": "The pinned sketch-count displacement map is empty and its call path bypasses count binding."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sk.sgSketch.FUN_4c5a0f00 linear_patterns / linear_patt_cons",
+          "kind": "decoder field",
+          "claim": "The resolved layout names these pattern and constraint arrays and refuses alternate item bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:circular-sketch-pattern",
+      "evidence": [
+        {
+          "file": "Documentation/Changes/Research/Inference/SketchPatternReaderPromotion.md",
+          "section": "Promote a learned SOLIDWORKS sketch pattern count",
+          "kind": "change entry",
+          "claim": "Historical patch-dependent recognition of linear and circular counts is documented, but counts alone do not reconstruct placements or constraints."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Dimensions/PatternPairs.py",
+          "section": "PatternPairs",
+          "kind": "decoder field",
+          "claim": "The reader pairs linear or circular count handle and parameter candidates within a feature interval."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Native.py",
+          "section": "KSketchCountOffsets and BuildNativeList",
+          "kind": "decoder field",
+          "claim": "The pinned sketch-count displacement map is empty and its call path bypasses count binding."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sk.sgSketch.FUN_4c5a0f00 circular_patterns / circular_patt_cons",
+          "kind": "decoder field",
+          "claim": "The resolved layout names these pattern and constraint arrays and refuses alternate item bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:mirror-entities",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchpattern:dynamic-mirror",
+      "evidence": []
+    },
+    {
+      "id": "family:sketchpattern:sketch-block-definition",
+      "evidence": [
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/SketchBlockMapUsesItsOwnSlot.md",
+          "section": "A sketch block map refers to its own manager",
+          "kind": "gotcha",
+          "claim": "The bounded empty block map must refer to its own allocated manager; this does not establish populated block decoding."
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigScene/SketchBlock.md",
+          "section": "Independent archive controls",
+          "kind": "measured capture",
+          "claim": "Research notes describe empty-manager controls and typed ownership, not populated definitions or instances."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch blocks and sk.sgBlockManager.FUN_4c90b810",
+          "kind": "decoder field",
+          "claim": "The resolved layout refuses alternate sketch block and block-manager block/map bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-block-instance",
+      "evidence": [
+        {
+          "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/SketchBlockMapUsesItsOwnSlot.md",
+          "section": "A sketch block map refers to its own manager",
+          "kind": "gotcha",
+          "claim": "The bounded empty block map must refer to its own allocated manager; this does not establish populated block decoding."
+        },
+        {
+          "file": "re/solidworks/WriterResearch/ConfigScene/SketchBlock.md",
+          "section": "Independent archive controls",
+          "kind": "measured capture",
+          "claim": "Research notes describe empty-manager controls and typed ownership, not populated definitions or instances."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch blocks and sk.sgBlockManager.FUN_4c90b810",
+          "kind": "decoder field",
+          "claim": "The resolved layout refuses alternate sketch block and block-manager block/map bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-text",
+      "evidence": [
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+          "section": "KSketchFields / sgSketch texts",
+          "kind": "decoder field",
+          "claim": "The resolved layout refuses alternate text item bodies."
+        }
+      ]
+    },
+    {
+      "id": "family:sketchpattern:sketch-picture",
+      "evidence": []
+    }
+  ]
+}

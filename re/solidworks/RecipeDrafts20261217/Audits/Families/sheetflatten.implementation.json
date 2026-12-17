@@ -1,0 +1,202 @@
+{
+  "_meta": {
+    "family": "family:sheetflatten",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline inspection of pinned catalogue, coverage, research records, support matrix and production classifier; live upstream open PR metadata and changed-file list.",
+    "limitations": "No tests, CAD, native acceptance, or binary inspection performed. Empty evidence and reader arrays indicate no direct evidence found in the inspected scope, not proof of absence. Classification of native names does not decode fold semantics. Research writers and open PRs do not establish production or write support. Support matrix is dated to an older revision. FeatureKindA only classifies the native type; no feature-level reader is counted."
+  },
+  "subfeatures": {
+    "family:sheetflatten:unfold": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Classifies the native name via KFeatureKindByNative as NATIVE; it does not decode the feature definition."
+        }
+      ]
+    },
+    "family:sheetflatten:fold": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Classifies the native name via KFeatureKindByNative as NATIVE; it does not decode the feature definition."
+        }
+      ]
+    },
+    "family:sheetflatten:flat-pattern": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [
+        {
+          "number": 225,
+          "title": "Model the bounded SOLIDWORKS configuration sheet metal master",
+          "url": "https://github.com/TryUniCAD/Kit/pull/225",
+          "source": "PR #225 body: Validation; PR head dcafdde16398 re/solidworks/records/SheetMetalLegacyLinked2026.md § Typed flat-pattern cache read and Exact individual-body transmit replay; Documentation/Gotchas/Conversion/Solidworks/Archive/InlineFlatPatternBodyOwnsFrame.md § The inline flat-pattern body uses a separate native archive frame",
+          "claim": "Open proposal reports bounded legacy flat-pattern packet replay and per-body research; its body states populated production admission, held-out evidence and native edit/rebuild remain open. This is not pinned src support."
+        }
+      ],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Core/Adapter.py",
+          "section": "FeatureKindA",
+          "claim": "Classifies the native name via KFeatureKindByNative as NATIVE; it does not decode the feature definition."
+        }
+      ]
+    },
+    "family:sheetflatten:flatten": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        }
+      ]
+    },
+    "family:sheetflatten:no-bends": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        }
+      ]
+    },
+    "family:sheetflatten:bend-lines": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        }
+      ]
+    },
+    "family:sheetflatten:bend-notes": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        }
+      ]
+    },
+    "family:sheetflatten:flat-pattern-configuration": {
+      "src_readers": [],
+      "support_matrix_claim": {
+        "file": "Documentation/Reference/Operations/SupportMatrix.md",
+        "section": "File types, versions and feature boundaries",
+        "claim": "The older matrix claims SOLIDWORKS part/assembly interpretation with opaque native definitions outside portable semantics, and a bounded straight-segment blind-boss part output; it makes no sheet-fold-state-specific support claim. Current task policy treats SOLIDWORKS as read-only."
+      },
+      "open_upstream_prs": [],
+      "gaps": [
+        {
+          "file": "re/solidworks/CaptureBacklog.md",
+          "section": "Next: manufacturing and other tree families",
+          "claim": "Fold-state capture and independently authored holdout remain backlog work; the inventory reports unresolved sheet-metal master placeholders."
+        },
+        {
+          "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+          "section": "Production support and decoded families",
+          "claim": "Sheet-metal operation dispatch is not completely decoded; no per-subfeature semantic reader was established in the inspected scope."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "family": "family:sheetflatten",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline inspection of pinned catalogue, coverage, research records, support matrix and production classifier; live upstream open PR metadata and changed-file list.",
+    "limitations": "No tests, CAD, native acceptance, or binary inspection performed. Empty evidence and reader arrays indicate no direct evidence found in the inspected scope, not proof of absence. Classification of native names does not decode fold semantics. Research writers and open PRs do not establish production or write support. Support matrix is dated to an older revision."
+  },
+  "subfeatures": {
+    "family:sheetflatten:unfold": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-unfold] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Make a base flange 40 × 20 × 1 with a 90 degree edge flange of 10 on y = 20. Unfold the bend with the base face fixed. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:fold": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-fold] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Unfold the edge flange case. Fold (refold) the same bend. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:flat-pattern": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigScene/ModelLists.md",
+        "section": "Ordinary saved model lists",
+        "kind": "decoder field",
+        "claim": "The ordinary P01/P03 model-list scope records a null flat-pattern color-table pointer, not populated flat-pattern semantics."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-flat-pattern] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Make the edge flange case and create its flat pattern. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:flatten": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-flatten] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Make the edge flange case and set it to the flattened state. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:no-bends": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-no-bends] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Make the edge flange case and roll back with No Bends. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:bend-lines": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-bend-lines] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Flatten the edge flange case with bend lines shown. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:bend-notes": [
+      {
+        "file": "re/solidworks/WriterResearch/ConfigAnnotations.md",
+        "section": "Native field owners",
+        "kind": "decoder field",
+        "claim": "The recorded Config-0 annotation defaults include bend-note balloon settings; this is not an instance-level bend-note decoder."
+      },
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-bend-notes] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Flatten the edge flange case and turn on bend notes. This is not a measured capture."
+      }
+    ],
+    "family:sheetflatten:flat-pattern-configuration": [
+      {
+        "file": "re/automation/FeatureRecipeSpecs.json",
+        "section": "recipes[id=sm-flat-config] / build",
+        "kind": "hypothesis",
+        "claim": "Planning recipe proposes: Make the edge flange case and add a derived configuration with the flat pattern unsuppressed. This is not a measured capture."
+      }
+    ]
+  }
+}
