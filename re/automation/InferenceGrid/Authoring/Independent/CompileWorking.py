@@ -78,6 +78,11 @@ def Compile(spec, requests, db):
                                     used=used,claimed=claimed)
             proposal["requests"]=[BuildP04Request(c,snapshot) for c in proposal["cases"]]
             output["P04"]=proposal
+            from BindHeldCuts import BindControls
+            try:
+                proposal["parked_discovery"]=BindControls(state,guard,proposal)
+            except (ValueError,TypeError,KeyError,OSError) as exc:
+                proposal["parked_hold"]=str(exc)[:240]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
             output["P04"]=dict(status="held",reason=str(exc)[:300],cases=[],findings=cuts)
     for recipe, findings in sorted(requests.items()):
