@@ -18,6 +18,12 @@ For discovery use P01, P03, and P04. Keep P02 reserved for circular-sketch quali
 
 The original capture record documents the independently authored fixtures and their measured results. The checked-in launcher received a static syntax check after its paths were made configurable. [SOLIDWORKS capture entry](../../Changes/Research/SolidWorksPairedCaptures.md)
 
+## Recipe compiler compatibility
+
+Before changing recipe compilation, capture the existing default-case outputs
+and compare them after the change. The [comparison guide](../../Changes/Research/Automation/CaptureRecipeCompilationComparison.md)
+describes the command, optional assembly and drawing demonstrators, and its limits.
+
 ## Queued circular readback
 
 Use the existing installation configuration and a dedicated licensed Windows desktop with SOLIDWORKS build `34.4.1.1011`.
