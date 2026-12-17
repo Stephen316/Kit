@@ -50,6 +50,8 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
+if data.get("tangent_challenge"):
+    rows.append("  tangent challenge " + json.dumps(data["tangent_challenge"]))
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
     if item.get("assembly_placement"):

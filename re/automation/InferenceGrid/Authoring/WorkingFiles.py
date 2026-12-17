@@ -312,6 +312,14 @@ def Run(inputs, run, reader, learning=None, libraries=()):
             errors[key] = str(exc)
         finally:
             Save(index, report)
+    if learning and learning.get("radius_owner"):
+        from WorkingTangent import Attach
+        challenge=Attach(learning,reader,documents,run,Save,Hash)
+        if challenge:
+            report["tangent_challenge"]=challenge
+            if challenge["status"]=="held":
+                errors["tangent challenge"]=challenge.get("reason","no complete disjoint tangent control set")
+            Save(index,report)
     if requests:
         try:
             script = Path(__file__).parent / "Independent/CompileWorking.py"
