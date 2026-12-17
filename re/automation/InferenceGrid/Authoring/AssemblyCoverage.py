@@ -45,8 +45,16 @@ def Coverage(settings,workers,output,reader=None):
     inputs=Inputs(spec)
     root,_,assets,selected=inputs
     scan=Path(__file__).with_name("NativeDependencies.py").resolve()
-    entries=json.loads(subprocess.check_output([sys.executable,"-I","-B",scan],cwd=root,
-        input=json.dumps(dict(spec,assets=selected)).encode(),timeout=600))
+    held=[s for s in selected if workers["assembly_read_"+sha256(s.encode()).hexdigest()]["state"]=="held"]
+    recover=held if "part_reads" in settings else []
+    def inspect_sources(paths):
+        return json.loads(subprocess.check_output([sys.executable,"-I","-B",scan],cwd=root,
+            input=json.dumps(dict(spec,assets=paths,recover=recover)).encode(),timeout=600))
+    entries=inspect_sources(selected)
+    if recover:
+        Require(all(settings["part_reads"][k]==original[k] for k in ("revision","manifest_sha256","root")),
+            "different held component source pins")
+        Require(inspect_sources(recover)=={k:entries[k] for k in recover},"unstable held assembly structure")
     Require(set(entries)==set(selected),"incomplete dependency scan")
     counts=dict(definitions=0,matched=0,missing=0,held=0)
     for source in selected:
@@ -64,6 +72,19 @@ def Coverage(settings,workers,output,reader=None):
         if w["state"]=="held":
             counts["held"]+=1
             entry["reason"]=w["summary"]
+            if source in recover:
+                request=dict(output=str(output),config=digest(settings),spec=spec,sdk=entry["sdk"],
+                    definitions=definitions,corpus=inputs[1],assets={d["source"]:assets[d["source"]]
+                    for d in definitions if d["source"]})
+                helper=Path(__file__).with_name("HeldComponents.py").resolve()
+                bindings=json.loads(subprocess.check_output([sys.executable,"-I","-B",helper],cwd=root,
+                    input=json.dumps(request).encode(),timeout=1800))
+                entry["standalone_parts"]=bindings
+                for item in entry["occurrences"]:
+                    binding=bindings.get(str(item["definition"]))
+                    item["paired"]=bool(binding and binding["state"]=="paired"
+                        and binding["configuration"]==item["configuration"])
+                entry["paired_occurrences"]=sum(x["paired"] for x in entry["occurrences"])
             continue
         token=digest(dict(root=str(Path(original["root"])),revision=spec["revision"],
             manifest=spec["manifest_sha256"],source=source))
