@@ -3,10 +3,10 @@
 import argparse,json,sqlite3,sys,subprocess
 from contextlib import closing
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from hashlib import sha256
 from QualifiedRead import Candidates,CaseEvidence,CheckFrozen,Clean,LoadProof,ReadBytes,Require,ROOT,digest
 from CaseEvidence import CaseToken, ControlTokens
+from ConditionalChallenge import CutTokens, conditional
 from ProgressCapture import Guard,PreviouslyPlanned,CaseKey,Worktree
 
 def observed(case,slots,record):
@@ -27,6 +27,10 @@ def observed(case,slots,record):
             Require(len(readings)>=2,"control lacks required variation: "+name)
             values[name]=sorted(readings)
     return values,missing
+
+def ChallengeTokens(case):
+    return CutTokens(case) if case["recipe"]=="P04" else ControlTokens(case)
+
 
 def choose(row,used,cut=False):
     from InferenceGrid.Authoring.ReadCases import MakeCase
@@ -63,10 +67,7 @@ def choose(row,used,cut=False):
             selection=MakeCase("solidworks",item["feature"],override,mode,Required=True)
             case=selection["case"]
             Require(case["recipe"]==recipe,"recipe alias")
-            tokens=ControlTokens(case)
-            if cut:
-                alternative=dict(recipe=recipe,parameters=params,options=dict(options,termination="through_all"))
-                tokens.add(CaseToken(alternative))
+            tokens=ChallengeTokens(case)
             if recipe in KRecipeBuilders:
                 edits=RecipeEdits({k:v for k,v in case.items() if k!="id"},KRecipeBuilders[recipe])
                 for edit in edits:
@@ -97,18 +98,18 @@ def run(args,db):
     Require(snapshot==record["registry"]["snapshot"],"changed guard")
     capture=Path(state["source_root"])
     Worktree(capture,state["source_pin"])
-    groups,_,_=Candidates(state,None)
+    groups,_,pins=Candidates(state,None)
     used={r[0] for r in db.execute("SELECT DISTINCT token FROM exposure")}
     claims=guard/"ProgressCapture"
     def reserved():
         return {p.name:ReadBytes(p) for p in claims.glob("*.json")}
     prior=reserved()
     claimed=[json.loads(b)["normalized"] for b in prior.values()]
-    used.update(token for c in claimed for token in ControlTokens(c))
+    used.update(token for c in claimed for token in ChallengeTokens(c))
     for entry in state["cohorts"]:
         plan=ReadBytes(Path(entry["run"])/"AuthoringPlan.json")
         Require(sha256(plan).hexdigest()==entry["hashes"]["AuthoringPlan.json"],"changed cohort")
-        used.update(token for s in json.loads(plan)["samples"].values() if s["application"]=="solidworks" for token in ControlTokens(s["case"]))
+        used.update(token for s in json.loads(plan)["samples"].values() if s["application"]=="solidworks" for token in ChallengeTokens(s["case"]))
     recipes={}
     for slot in slots:
         gap=report["held"][slot]
@@ -122,9 +123,14 @@ def run(args,db):
         control=CaseEvidence(row)
         values,missing=observed(control,targets,record)
         alternate=None
-        if args.conditional_cut and recipe=="P04" and targets==["P04"] and missing:
-            from ConditionalChallenge import conditional
-            alternate=conditional(args,baseline,control,missing)
+        conditional_hold = None
+        if recipe=="P04" and targets==["P04"] and missing:
+            try:
+                alternate=conditional(args,db,baseline,record,control,missing)
+            except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
+                if args.conditional_cut:
+                    raise
+                conditional_hold = str(error)[:240]
         cases=[] if missing and not alternate else choose(row,used,cut=bool(alternate))
         feature=row[2]["feature"]
         try:
@@ -132,8 +138,10 @@ def run(args,db):
             reason="explicit owner decision required"
         except ValueError as exc:
             reason=str(exc)
-        if not cases and not missing:
+        if not cases and (not missing or alternate):
             reason="no disjoint executable control available"
+        elif conditional_hold:
+            reason=conditional_hold
         for candidate in cases:
             case=candidate["selection"]["case"]
             PreviouslyPlanned(state,case)
@@ -154,11 +162,13 @@ def run(args,db):
     CheckFrozen(record)
     Clean(ROOT,args.revision)
     Require(prior==reserved() and raw==ReadBytes(args.validation) and frozen==ReadBytes(guard/"Status.json")
+        and pins==Candidates(state,None)[2]
         and db.execute("pragma data_version").fetchone()==args.version,"changed evidence")
     result=dict(baseline=baseline,validation=args.validation_sha256,revision=args.revision,capture_revision=state["source_pin"],
         snapshot=snapshot,proposals=proposals,capture_authorized=False,native_acceptance="not_established")
     if args.conditional_cut:
         Require("P04" in conditional_proposals,"no conditional cut gap")
+    if conditional_proposals:
         result["conditional_proposals"]=conditional_proposals
     with args.output.open("x",encoding="utf-8") as f:json.dump(result,f,indent=2,sort_keys=True)
     return 3
