@@ -2643,3 +2643,14 @@ The task depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and sea
 Exit requires exact archive and decoded output identities with a bound feature,
 profile, measured depth, reversal and frame on original, edited and variant
 archives. Full operation and document acceptance remain separate obligations.
+## Catalogue cut-revolve authoring
+
+Task `family:revolve:cut-revolve` is active, owned by Codex on
+`codex/catalogue-dedicated-revolve-cut`. The
+[cut capture change](../../Changes/Research/Capture/DedicatedCatalogueRevolveCut.md)
+depends on the sealed Run09 failure evidence and the measured selected-stock
+cut study. It changes the bounded catalogue capture method. The exit
+requires controlled native capture, a driving-angle edit, fresh reopen and
+revision-bound measurements. Compile-only checks passed for all four
+revolve recipes. The failed cohorts remain sealed and no new capture has run
+on this revision.
