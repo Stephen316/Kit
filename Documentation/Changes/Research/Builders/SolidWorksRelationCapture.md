@@ -9,6 +9,7 @@ Codex owns `t3/solidworks-sketch-relations`, based on PR #657 at `86073ce86a36dc
 Dependencies are the pinned written recipes, existing capture lifecycle and installed matching interop metadata.
 The parent owns live capture, project status and the owning register.
 This task does not claim the native application or change its guard, ledger, supervisor or shared planning.
+Delivery is [PR #662](https://github.com/TryUniCAD/Kit/pull/662), stacked on #657.
 The exit requires executable catalogue planning, actual interop compilation, process checks and current-head CI and configured review.
 Controlled native authoring, reopen measurements, held-out generalization and production CAD acceptance remain open.
 
@@ -53,6 +54,8 @@ The [closure gotcha](../../../Gotchas/Research/Authoring/RelationFixtureConstrai
 
 ## Verification and limits
 
+Python 3.14.6 passed all 226 selected process checks on code revision `ec8a3423cd11296ee67fb4bdd0b115c0df225471`.
+Two additional host batches passed against the exact committed LF bytes after Windows text normalization.
 Actual installed-interop compilation accepted all 16 configured recipes without starting SOLIDWORKS.
 Catalogue process checks preserved qualification-only selection and discovery and holdout refusal.
 The [offline package](../../../../re/automation/Acceptance/RelationCapture/README.md) records revision-bound process evidence and source hashes.
