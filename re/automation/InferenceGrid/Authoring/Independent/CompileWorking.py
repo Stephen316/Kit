@@ -130,7 +130,7 @@ def Compile(spec, requests, db):
     extrusions={}
     comparisons={k:v for k,v in output.items() if v.get("mode")=="competing_controls"}
     if comparisons:
-        from ExtrusionDimensions import Fit, Challenge, Project
+        from ExtrusionDimensions import Fit, Challenge, Project, Shared
         training={k:v.get("comparison",{}).get("observations",[]) for k,v in comparisons.items()}
         models=Fit(training)
         tests={}
@@ -154,13 +154,14 @@ def Compile(spec, requests, db):
             if tests[recipe]:
                 entry.pop("challenge_hold",None)
         Challenge(models,tests)
+        shared=Shared(models,training,tests)
         targets={}
         for pin,path in paths.items():
             try:
-                targets[pin]=Project(path,pin,models)
+                targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
-        extrusions=dict(models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
+        extrusions=dict(shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
     Clean(ROOT,revision)

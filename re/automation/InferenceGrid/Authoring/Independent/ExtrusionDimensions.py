@@ -69,7 +69,25 @@ def Challenge(models, tests):
             model["status"]="retained_candidate"
 
 
-def Project(path, pin, models):
+def Shared(models, training, tests):
+    shared=[]
+    for prefix in sorted({tuple(m["shape"][:3]) for m in models}):
+        rows=[r for group in (training,tests) for batch in group.values() for r in batch
+              if Shape(r["signature"],r["dimensions"])[:3]==list(prefix)]
+        peers=[m for m in models if m["shape"][:3]==list(prefix)]
+        if len(peers)<3 or any(m["status"]!="retained_candidate" for m in peers):
+            continue
+        common=set.intersection(*(set(m["fields"].items()) for m in peers))
+        fields={k:n for k,n in sorted(common) if all(
+            n in r["dimensions"] and r["dimensions"][n]["value"]==r["operation"].get(k)
+            for r in rows)}
+        if fields:
+            shared.append(dict(prefix=list(prefix),fields=fields,recipes=[m["recipe"] for m in peers],
+                               observations=len(rows),schemas=sorted({r["signature"]["schema_code"] for r in rows})))
+    return shared
+
+
+def Project(path, pin, models, shared):
     from convert import open_document
     raw=Path(path).read_bytes()
     if sha256(raw).hexdigest()!=pin:
@@ -88,6 +106,11 @@ def Project(path, pin, models):
             matches=[m for m in models if m["shape"]==shape and m["status"]=="retained_candidate"]
             if len(matches)!=1:
                 result["reason"]="no unique challenged dimension mapping"
+                for rule in shared:
+                    if (shape[:3]==rule["prefix"] and attrs.get("schema_code") in rule["schemas"]
+                            and all(n in dims for n in rule["fields"].values())):
+                        result.update(shared_candidates={k:dims[n] for k,n in rule["fields"].items()},
+                                      reason="unseen dimension set requires independent controls")
                 continue
             model,=matches
             result.update(candidate=model["recipe"],fields={key:dims[name] for key,name in model["fields"].items()},
