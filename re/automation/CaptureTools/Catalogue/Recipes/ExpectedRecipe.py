@@ -34,6 +34,11 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "face_delete":
+        Delete=Operation["mode"]=="delete"
+        return {"body_count":0 if Delete else 1,"surface_body_count":1 if Delete else 0,
+                "volume_mm3":None if Delete else 8000,"center_of_mass_mm":None if Delete else [20,10,5],
+                "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_delete","mode":Operation["mode"]}}
     if Operation["kind"] == "face_edit":
         from CaptureTools.Catalogue.Recipes.ExpectedFaceEdit import ExpectedFaceEdit
         return ExpectedFaceEdit(Normal)

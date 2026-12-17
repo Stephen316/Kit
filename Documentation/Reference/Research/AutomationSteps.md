@@ -3105,3 +3105,5 @@ The qualification-only editable split-body builder is described in [Editable spl
 The qualification-only feature-mirror builder is described in [Feature mirror pattern qualification](../../Changes/Research/Inference/FeatureMirrorPatternCatalogue.md).
 
 Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/MoveAndOffsetFaceCatalogue.md).
+
+Qualification-only delete and fill face builders are described in [Delete and fill face qualification](../../Changes/Research/Inference/DeleteAndFillFaceCatalogue.md).

@@ -16,3 +16,10 @@ KFaceEditBuilders={name:{"applications":("solidworks",),"modes":("qualification"
     "native_fields":{("dx_mm" if name=="move-face" else "distance_mm"):("RecipeFeature","face.distance")},
     "basis":("XY",),"direction":(1,),"supported_variants":(),"unsupported_variants":(),
     "written_edit":(("dx_mm",8) if name=="move-face" else ("distance_mm",3)),"written_recipe_sha256":pin} for name,pin in PINS.items()}
+
+KFaceEditBuilders.update({name:{"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
+    "operation":"face_delete","extent":"none","effect":"removes" if name=="delete-face" else "keeps","seed":"block",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,"written_recipe_sha256":pin}
+    for name,pin in {"delete-face":"5e7d6f279876b6804d0d0443a28eeb8fc4572e8a5f139a701989c76c6ba7d981",
+    "delete-fill-face":"21089425e9b1c5779c2924592d9517381d646ad85fab9d144cef0d46d0ab757a"}.items()})
