@@ -57,7 +57,20 @@ def ReadOne(source, search, target, strict, expected):
             cut=decode(raw)
         except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
             cut=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    planes=[]
+    if strict and source.suffix.lower()==".sldprt":
+        for step in doc.feature_timeline:
+            attrs=step.attributes
+            if (attrs.get("family_code"),attrs.get("operation_code"),attrs.get("termination_code"))!=(320,0,4):
+                continue
+            here=Path(__file__).resolve().parent
+            sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
+            try:
+                from UpToPlaneEnd import Project
+                planes.append(Project(source,expected,attrs["native_object_id"]))
+            except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+                planes.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+    print(json.dumps({"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -280,6 +293,9 @@ def Run(inputs, run, reader, learning=None):
                     sketch=batch.get("sketch_transfer",{}).get("targets",{}).get(doc["sha256"])
                     if sketch:
                         doc["sketch_candidates"]=sketch
+                    circle=batch.get("circle_transfer",{}).get("targets",{}).get(doc["sha256"])
+                    if circle:
+                        doc["circle_candidate"]=circle
                     lengths=batch.get("sketch_lengths",{}).get(doc["sha256"])
                     if lengths:
                         doc["sketch_lengths"]=lengths

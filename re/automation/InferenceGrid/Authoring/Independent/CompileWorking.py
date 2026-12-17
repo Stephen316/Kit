@@ -85,27 +85,12 @@ def Compile(spec, requests, db):
         from MeasuredSketchLengths import ProjectBatch as MeasureSketch
         sketches=MeasureSketch(sketch_paths,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])["results"]
     sketch_transfer={}
+    circles={}
     if inputs:
-        from SketchLengthTransfer import Learn as LearnSketch
-        try:
-            sketch_transfer=LearnSketch(Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])
-        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
-            sketch_transfer=dict(status="held",reason=str(exc)[:240])
-    if sketch_transfer.get("transfer"):
-        from SketchLengthProjection import FreezeCandidate
-        frozen=FreezeCandidate(sketch_transfer)
-        targets={pin:dict(path=inputs[pin]["path"],build=result["build"]) for pin,result in timelines.items()
-                 if result.get("status")=="measured_subset" and result.get("build")==spec["build"]}
-        sketch_transfer["program"]=frozen
-        if targets:
-            try:
-                result=subprocess.run([sys.executable,"-I","-B",here/"RunSketchProjection.py"],
-                    input=json.dumps([frozen,targets,spec["working_reader"]]).encode(),
-                    capture_output=True,timeout=120)
-                Require(result.returncode==0,result.stderr.decode(errors="replace")[-400:])
-                sketch_transfer["targets"]=json.loads(result.stdout)
-            except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
-                sketch_transfer["projection_hold"]=str(exc)[:240]
+        from WorkingSketch import SketchTargets,Transfer
+        verified,unverified=SketchTargets(inputs,timelines,spec,snapshot)
+        sketch_transfer=Transfer("length",spec,verified,unverified)
+        circles=Transfer("circle",spec,verified,unverified)
     measured_targets=requests.pop("measured_boss",{})
     measured_boss={}
     if measured_targets:
@@ -319,7 +304,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,measured_boss=measured_boss,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])

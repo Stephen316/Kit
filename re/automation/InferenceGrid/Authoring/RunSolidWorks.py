@@ -69,6 +69,8 @@ for source, item in data["documents"].items():
     if "timeline_candidates" in item:
         labels=item["timeline_candidates"]
         rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "circle_candidate" in item:
+        rows.append("  circle candidate " + json.dumps(item["circle_candidate"]))
     if "sketch_candidates" in item:
         rows.append("  sketch candidate " + json.dumps(item["sketch_candidates"]))
     if "sketch_lengths" in item:
@@ -86,6 +88,8 @@ for source, item in data["documents"].items():
             rows.append("  measured boss depth " + json.dumps(dict(owner=boss["owner"],value_m=boss["native_depth_m"],build=boss["build"],status=boss["status"])))
         else:
             rows.append("  boss comparison " + boss["status"] + " " + boss.get("reason",""))
+    for plane in item.get("end_planes",[]):
+        rows.append("  extrusion end plane " + json.dumps(plane))
     if "cut_validation" in item:
         rows.append("  cut validation " + json.dumps(item["cut_validation"]))
     if "cut_projection" in item:
