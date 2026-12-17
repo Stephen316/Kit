@@ -16,22 +16,58 @@ def MatchReports(profile, snapshot, sources):
         if path.resolve(strict=True)!=path:
             raise ValueError("redirected source claim")
         raw=path.read_bytes()
-        claim=json.loads(raw)
+        try:
+            claim=json.loads(raw)
+        except (ValueError,TypeError):
+            if any(pin.encode("ascii") in raw for pin in matches):
+                raise ValueError("malformed relevant owner claim")
+            continue
+        if not isinstance(claim,dict):
+            continue
         if set(claim)=={"baseline","folder","mode","normalized","revision"}:
             continue
-        if claim["request"]["snapshot"]!=snapshot:
+        request=claim.get("request")
+        if isinstance(request,dict) and request.get("snapshot") not in (None,snapshot):
             continue
-        folder=Path(claim["folder"]).absolute()
+        folder_value=claim.get("folder")
+        if not isinstance(folder_value,str):
+            if any(pin.encode("ascii") in raw for pin in matches):
+                raise ValueError("malformed relevant owner claim")
+            continue
+        folder=Path(folder_value).absolute()
         if folder.resolve()!=folder:
             raise ValueError("redirected owner folder")
         report=folder/"Report.json"
         if not report.exists():
             continue
-        data=report.read_bytes()
-        relevant=matches.keys() & {a["sha256"] for a in json.loads(data)["archives"]}
+        try:
+            data=report.read_bytes()
+        except OSError:
+            continue
+        try:
+            payload=json.loads(data)
+        except (ValueError,TypeError):
+            if any(pin.encode("ascii") in data for pin in matches):
+                raise ValueError("malformed relevant owner report")
+            continue
+        if not isinstance(payload,dict) or not isinstance(payload.get("archives"),list):
+            if any(pin.encode("ascii") in data for pin in matches):
+                raise ValueError("malformed relevant owner report")
+            continue
+        relevant=matches.keys() & {a.get("sha256") for a in payload["archives"] if isinstance(a,dict)}
         if not relevant:
             continue
-        admission=(folder/"Admission.json").read_bytes()
+        if not isinstance(request,dict) or request.get("snapshot")!=snapshot:
+            raise ValueError("malformed relevant owner claim")
+        if any(not isinstance(a,dict) or not isinstance(a.get("sha256"),str) for a in payload["archives"]):
+            raise ValueError("malformed relevant owner report")
+        admission_path=folder/"Admission.json"
+        if not admission_path.exists():
+            continue
+        try:
+            admission=admission_path.read_bytes()
+        except OSError:
+            continue
         for pin in relevant:
             matches[pin].append(dict(config=str(config),config_sha256=profile["sha256"],
                 snapshot=snapshot,claim=str(path),claim_sha256=sha256(raw).hexdigest(),
