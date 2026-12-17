@@ -31,7 +31,10 @@ def CheckRegistry(TmpPath: FilePath) -> None:
     assert Process.returncode == 0, Process.stderr
     Registry = DecodeJson(Process.stdout)
     assert set(Registry) == (
-        set(KRecipeTargets) | set(KSketchTargets) | set(KRefTargets) | set(KRelationTargets)
+        set(KRecipeTargets)
+        | set(KSketchTargets)
+        | set(KRefTargets)
+        | set(KRelationTargets)
     )
     Written = DecodeJson(
         (KRepoRoot / "re/automation/FeatureRecipeSpecs.json").read_bytes()
