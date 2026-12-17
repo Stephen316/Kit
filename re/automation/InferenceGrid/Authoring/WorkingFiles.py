@@ -30,7 +30,8 @@ def ReadOne(source, search, target, strict, expected):
             if item.id != doc.assembly.root_definition_id and not item.document_id:
                 findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
-    print(json.dumps({"diagnostics": len(findings), "findings": findings, "fillet_owners":owners}))
+    sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
+    print(json.dumps({"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -119,6 +120,9 @@ def Run(inputs, run, reader, learning=None):
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
                         entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
                         entry["diagnostics"] = len(entry["findings"])
+                if learning and learning.get("midplane_owner") and len(entry["revolve_owners"])==1:
+                    requests.setdefault("revolve-midplane",[]).append(dict(source=pin,document=entry["document"],
+                        feature=entry["revolve_owners"][0],path=str(path.resolve(strict=True)),reason="revolve sweep"))
                 if learning and learning.get("radius_owner") and entry["fillet_owners"]:
                     for owner in entry["fillet_owners"]:
                         requests.setdefault("fillet-constant",[]).append(dict(source=pin,document=entry["document"],
@@ -174,6 +178,13 @@ def Run(inputs, run, reader, learning=None):
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
+            sweep=batch["experiments"].get("revolve-midplane",{}).get("inference",{})
+            if sweep.get("status")=="qualified_field":
+                for doc in documents.values():
+                    retry=sweep["retries"].get(doc["sha256"])
+                    if retry and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"]:
+                        doc["sweep"]=dict(rule=sweep["rule"],proof=sweep["publication"],**retry)
+                        Save(output / doc["directory"] / "receipt.json",doc)
             radius=batch["experiments"].get("fillet-constant",{}).get("inference",{})
             if radius.get("status")=="qualified_field":
                 for doc in documents.values():

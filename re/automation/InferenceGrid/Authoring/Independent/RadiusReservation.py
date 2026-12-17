@@ -8,16 +8,18 @@ from ProgressCapture import CaseKey, Read, ValidReport
 from SelectComparisons import Resolve
 
 
-def RequestKey(rule):
+def RequestKey(rule,recipe="fillet-constant"):
+    if recipe=="revolve-midplane":
+        return "Verify frozen sweep binding across independent angle and profile edits " + rule
     return "Verify frozen fillet radius binding and copies across edits and variants " + rule
 
 
-def Reservations(config, pins):
+def Reservations(config, pins, recipe="fillet-constant"):
     found=set()
     for path in sorted((config.parent/"ProgressCapture").glob("*.json")):
         claim=Read(path)
         request=claim.get("request",{})
-        if request.get("discriminator")!=RequestKey(pins["rule"]) or request.get("snapshot")!=pins["snapshot"]:
+        if request.get("discriminator")!=RequestKey(pins["rule"],recipe) or request.get("snapshot")!=pins["snapshot"]:
             continue
         folder=Path(claim["folder"])
         Require(folder.name in ("0","1") and folder.is_absolute() and folder.resolve(strict=True)==folder,

@@ -57,6 +57,18 @@ def Compile(spec, requests, db):
             entry["reason"]="no verified control"
             continue
         try:
+            if recipe=="revolve-midplane" and "midplane_owner" in spec:
+                from WorkingMidplane import MidplaneTrial
+                from ProgressCapture import Read
+                sys.path.insert(0,str(Path(record["reader"])/"src"))
+                Guard(supervisor,snapshot,row[2]["feature"],recipe)
+                profile=spec["midplane_owner"]
+                folder=Path(profile["directory"])
+                proof=folder/"Qualified.json"
+                trial=MidplaneTrial(groups,findings,spec["build"],Read(proof) if proof.exists() else None)
+                if (folder/"Frozen.json").exists() or not profile.get("capture_budget"):
+                    entry.update(status="reserved",reason="checking sweep reservation",inference=trial)
+                    continue
             profile=spec.get("radius_owner") if recipe=="fillet-constant" else None
             if recipe=="fillet-constant":
                 from WorkingRadius import RadiusTrial
@@ -85,7 +97,7 @@ def Compile(spec, requests, db):
                 candidate["capture_plan_digest"]=pin
             entry["cases"]=cases
             Guard(supervisor,snapshot,row[2]["feature"],recipe)
-            if recipe == "fillet-constant":
+            if recipe == "fillet-constant" or (recipe=="revolve-midplane" and "midplane_owner" in spec):
                 entry["inference"]=trial
             entry.update(status="prepared",reason="native owner admission required")
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
@@ -105,6 +117,17 @@ if __name__=="__main__":
     Require(path.resolve(strict=True)==path,"redirected evidence store")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
         batch=Compile(spec,requests,db)
+    sweep=batch["experiments"].get("revolve-midplane",{})
+    if "midplane_owner" in spec and "inference" in sweep:
+        from QualifyRadius import Qualify
+        try:
+            profile=spec["midplane_owner"]
+            Require(profile.get("automatic") is True,"automatic sweep profile required")
+            if profile.get("capture_budget")==2:
+                batch["capture_authorized"]="reserved sweep pair only"
+            Qualify(profile,batch,sweep,"revolve-midplane")
+        except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+            sweep.update(status="held",reason=str(exc)[-500:])
     entry=batch["experiments"].get("fillet-constant",{})
     if "radius_owner" in spec and "inference" in entry:
         from QualifyRadius import Qualify

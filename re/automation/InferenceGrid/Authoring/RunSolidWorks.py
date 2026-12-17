@@ -54,6 +54,8 @@ for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    if "sweep" in item:
+        rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
     if "projection" in item:
