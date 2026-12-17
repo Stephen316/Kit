@@ -17,6 +17,7 @@ import sys
 
 
 SUPPORTED = {
+    "P03": ("family:extrude:boss-base-extrude", {"width_mm", "height_mm", "depth_mm"}),
     "revolve-two-direction": ("family:revolve:two-direction-revolve", {"angle1_deg", "angle2_deg"}),
     "revolve-midplane": ("family:revolve:midplane-revolve", {"angle_deg"}),
     "extrude-two-direction": ("family:extrude:two-direction-extrude", {"depth1_mm", "depth2_mm"}),
@@ -56,6 +57,13 @@ def ValidateRequest(request):
             or case.keys() - {"recipe", "parameters", "options"}):
         raise ValueError("capture accepts only an executable recipe, numeric parameters and reviewed options")
     recipe = case["recipe"]
+    if recipe == "P04":
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        try:
+            from P04CaptureRequest import ValidateP04Request
+            return ValidateP04Request(request)
+        finally:
+            sys.path.pop(0)
     if not isinstance(recipe, str) or recipe not in SUPPORTED:
         raise ValueError("capture recipe is outside the reviewed discriminators")
     feature, controls = SUPPORTED[recipe]
@@ -63,6 +71,10 @@ def ValidateRequest(request):
         raise ValueError("capture recipe and feature disagree")
     options = case.get("options", {})
     allowed = {"variant"} if recipe == "fillet-constant" else {"direction"} if recipe == "extrude-offset-start" else set()
+    if recipe == "P03":
+        allowed={"native_depth_name"}
+        if not isinstance(options,dict) or options.get("native_depth_name") is not True:
+            raise ValueError("blind controls require native depth naming")
     if not isinstance(options, dict) or options.keys() - allowed:
         raise ValueError("capture options are outside the reviewed discriminators")
     if "variant" in options and (not isinstance(options["variant"], str)
@@ -81,6 +93,9 @@ def ValidateRequest(request):
         if any(math.isclose(params["height_mm"], length, rel_tol=1e-8, abs_tol=1e-8)
                for length in (inner, outer, outer - inner)):
             raise ValueError("revolve profile height duplicates an existing radial dimension")
+    elif recipe == "P03":
+        if params.keys()!=controls or min(params.values())<=0:
+            raise ValueError("blind controls require positive width, height and depth")
     elif recipe == "extrude-thin":
         if params.keys() != controls or min(params.values()) <= 0:
             raise ValueError("thin extrusion requires positive length, depth and thickness only")
