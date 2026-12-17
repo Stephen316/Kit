@@ -598,3 +598,5 @@ For typed fillets, see [working tangent challenges](../../Changes/Research/Infer
 For strict working parts, [working property scopes](../../Changes/Research/Inference/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
 
 For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
+
+For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
