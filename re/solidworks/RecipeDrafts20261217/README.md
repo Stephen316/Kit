@@ -47,3 +47,7 @@ production code. Overlapping bounded claims (for example PR 200 configuration de
 material visuals, PR 236 assembly write, PR 644 recipe discovery) are cited in each affected entry's evidence and
 unresolved questions. Registration, implementation, licensed capture, decoder inference and qualification remain with
 the integration owner.
+
+## Measurements
+
+The [measurement tools](Measurements/README.md) provide a conservative, partial extraction and offline comparison of unverified draft observations. Most scope/phase requirements still need interpretation; a synthetic comparison pass is not native acceptance.

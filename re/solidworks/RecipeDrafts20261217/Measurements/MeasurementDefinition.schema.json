@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "MeasurementDefinition.schema.json",
+  "title": "Unverified measurement definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scope_id", "observation_id", "phase", "quantity", "unit", "expected", "comparison", "tolerance", "source", "status"],
+  "properties": {
+    "scope_id": {"type": "string", "minLength": 1},
+    "observation_id": {"type": "string", "minLength": 1},
+    "phase": {"enum": ["saved", "reopened", "edited", "recomputed", "restored"]},
+    "quantity": {"type": "string", "minLength": 1},
+    "unit": {"type": "string", "minLength": 1},
+    "expected": {
+      "oneOf": [
+        {"type": "object", "required": ["value"], "properties": {"value": {}}, "additionalProperties": false},
+        {"type": "object", "required": ["expression"], "properties": {"expression": {"type": "string", "minLength": 1}}, "additionalProperties": false}
+      ]
+    },
+    "comparison": {"enum": ["exact", "absolute", "relative", "set", "ordered"]},
+    "tolerance": {"type": "number", "minimum": 0},
+    "source": {"type": "object", "additionalProperties": false, "required": ["path", "pointer"], "properties": {"path": {"type": "string", "minLength": 1}, "pointer": {"type": "string", "pattern": "^/"}}},
+    "status": {"const": "unverified"}
+  }
+}

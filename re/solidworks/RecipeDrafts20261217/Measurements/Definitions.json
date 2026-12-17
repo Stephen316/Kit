@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "scopes": {
+    "family:advancedmate:limit-angle-mate": [
+      {
+        "scope_id": "family:advancedmate:limit-angle-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-angle-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:limit-distance-mate": [
+      {
+        "scope_id": "family:advancedmate:limit-distance-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:limit-distance-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:linear-coupler-mate": [
+      {
+        "scope_id": "family:advancedmate:linear-coupler-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:linear-coupler-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:path-mate": [
+      {
+        "scope_id": "family:advancedmate:path-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:path-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:path-mate",
+        "observation_id": "recompute-0-0",
+        "phase": "recomputed",
+        "quantity": "point",
+        "unit": "mm",
+        "expected": {
+          "expression": "[edited_position,0,0]"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:path-mate/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:path-mate",
+        "observation_id": "restore-0-0",
+        "phase": "restored",
+        "quantity": "point",
+        "unit": "mm",
+        "expected": {
+          "expression": "[position,0,0]"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:path-mate/restore/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:profile-center-mate": [
+      {
+        "scope_id": "family:advancedmate:profile-center-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:profile-center-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:profile-center-mate",
+        "observation_id": "recompute-0-0",
+        "phase": "recomputed",
+        "quantity": "moving face center",
+        "unit": "mm",
+        "expected": {
+          "expression": "[edited_center_x,0,0]"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:profile-center-mate/recompute/0"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:advancedmate:profile-center-mate",
+        "observation_id": "restore-0-0",
+        "phase": "restored",
+        "quantity": "moving face center",
+        "unit": "mm",
+        "expected": {
+          "expression": "[fixed_center_x,0,0]"
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:profile-center-mate/restore/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:symmetric-mate": [
+      {
+        "scope_id": "family:advancedmate:symmetric-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:symmetric-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:advancedmate:width-mate": [
+      {
+        "scope_id": "family:advancedmate:width-mate",
+        "observation_id": "saved_observations-0-0",
+        "phase": "saved",
+        "quantity": "missing_nodes_and_references",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/advancedmate.draft.json",
+          "pointer": "/family:advancedmate:width-mate/saved_observations/0"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:angular-drawing-dimension": [
+      {
+        "scope_id": "family:annotation:angular-drawing-dimension",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:angular-drawing-dimension/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:angular-drawing-dimension",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:angular-drawing-dimension/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:balloon": [
+      {
+        "scope_id": "family:annotation:balloon",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:balloon/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:balloon",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:balloon/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:center-mark": [
+      {
+        "scope_id": "family:annotation:center-mark",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:center-mark/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:center-mark",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:center-mark/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:centerline": [
+      {
+        "scope_id": "family:annotation:centerline",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:centerline/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:centerline",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:centerline/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:chamfer-dimension": [
+      {
+        "scope_id": "family:annotation:chamfer-dimension",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:chamfer-dimension/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:chamfer-dimension",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:chamfer-dimension/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:hole-callout": [
+      {
+        "scope_id": "family:annotation:hole-callout",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:hole-callout/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:hole-callout",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:hole-callout/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:linear-drawing-dimension": [
+      {
+        "scope_id": "family:annotation:linear-drawing-dimension",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:linear-drawing-dimension/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:linear-drawing-dimension",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:linear-drawing-dimension/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:model-items": [
+      {
+        "scope_id": "family:annotation:model-items",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:model-items/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:model-items",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:model-items/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:note": [
+      {
+        "scope_id": "family:annotation:note",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:note/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:note",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:note/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:ordinate-dimension": [
+      {
+        "scope_id": "family:annotation:ordinate-dimension",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:ordinate-dimension/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:ordinate-dimension",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:ordinate-dimension/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:stacked-balloon": [
+      {
+        "scope_id": "family:annotation:stacked-balloon",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:stacked-balloon/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:stacked-balloon",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:stacked-balloon/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:annotation:virtual-sharp": [
+      {
+        "scope_id": "family:annotation:virtual-sharp",
+        "observation_id": "saved_observations-2-0",
+        "phase": "saved",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:virtual-sharp/saved_observations/2"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:annotation:virtual-sharp",
+        "observation_id": "reopened_observations-2-0",
+        "phase": "reopened",
+        "quantity": "Sheet-space annotation anchor or relevant endpoint difference against paired native control",
+        "unit": "mm",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0.01,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/annotation.draft.json",
+          "pointer": "/family:annotation:virtual-sharp/reopened_observations/2"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:appearance:appearance": [],
+    "family:appearance:camera": [],
+    "family:appearance:color": [],
+    "family:appearance:decal": [],
+    "family:appearance:display-mode": [],
+    "family:appearance:light": [],
+    "family:appearance:named-view": [],
+    "family:appearance:scene": [],
+    "family:appearance:texture": [],
+    "family:appearance:transparency": [],
+    "family:assembly:component-instance": [],
+    "family:assembly:component-transform": [],
+    "family:assembly:envelope-component": [],
+    "family:assembly:fixed-component": [],
+    "family:assembly:flexible-subassembly": [],
+    "family:assembly:floating-component": [],
+    "family:assembly:referenced-configuration": [],
+    "family:assembly:subassembly": [],
+    "family:assembly:virtual-component": [],
+    "family:assemblyfeatures:assembly-chamfer": [],
+    "family:assemblyfeatures:assembly-cut": [],
+    "family:assemblyfeatures:assembly-fillet": [],
+    "family:assemblyfeatures:assembly-hole": [],
+    "family:assemblyfeatures:assembly-hole-series": [],
+    "family:assemblyfeatures:assembly-weld-bead": [],
+    "family:assemblyfeatures:clearance-verification": [],
+    "family:assemblyfeatures:explode-line-sketch": [],
+    "family:assemblyfeatures:exploded-view": [],
+    "family:assemblyfeatures:interference-detection": [],
+    "family:assemblypattern:chain-component-pattern": [],
+    "family:assemblypattern:circular-component-pattern": [],
+    "family:assemblypattern:curve-component-pattern": [],
+    "family:assemblypattern:linear-component-pattern": [],
+    "family:assemblypattern:mirror-components": [],
+    "family:assemblypattern:pattern-driven-component-pattern": [],
+    "family:assemblypattern:sketch-component-pattern": [],
+    "family:assemblyrefs:assembly-layout": [],
+    "family:assemblyrefs:derived-assembly": [],
+    "family:assemblyrefs:external-reference": [],
+    "family:assemblyrefs:in-context-feature": [],
+    "family:assemblyrefs:layout-sketch": [],
+    "family:assemblyrefs:mate-reference": [],
+    "family:assemblyrefs:smart-component": [],
+    "family:assemblyrepresentation:alternate-position": [],
+    "family:assemblyrepresentation:display-state": [],
+    "family:assemblyrepresentation:large-design-review": [],
+    "family:assemblyrepresentation:lightweight-component": [],
+    "family:assemblyrepresentation:resolved-component": [],
+    "family:assemblyrepresentation:simplified-configuration": [],
+    "family:assemblyrepresentation:speedpak": [],
+    "family:baseview:empty-view": [],
+    "family:baseview:flat-pattern-view": [],
+    "family:baseview:model-view": [],
+    "family:baseview:named-orientation-view": [],
+    "family:baseview:predefined-view": [],
+    "family:baseview:relative-view": [],
+    "family:baseview:standard-three-view": [],
+    "family:configuration:configuration": [],
+    "family:configuration:configuration-specific-parameter": [],
+    "family:configuration:configuration-specific-suppression": [],
+    "family:configuration:configuration-table": [],
+    "family:configuration:derived-configuration": [],
+    "family:configuration:design-study": [],
+    "family:configuration:design-table": [],
+    "family:configuration:dimension-link": [],
+    "family:configuration:equation": [],
+    "family:configuration:global-variable": [],
+    "family:custom:add-in-command": [
+      {
+        "scope_id": "family:custom:add-in-command",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:add-in-command/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:custom-attribute": [
+      {
+        "scope_id": "family:custom:custom-attribute",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:custom-attribute/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:custom-property-page": [
+      {
+        "scope_id": "family:custom:custom-property-page",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:custom-property-page/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:embedded-object": [
+      {
+        "scope_id": "family:custom:embedded-object",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:embedded-object/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:library-feature": [
+      {
+        "scope_id": "family:custom:library-feature",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:library-feature/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:macro-feature": [
+      {
+        "scope_id": "family:custom:macro-feature",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:macro-feature/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:third-party-feature": [
+      {
+        "scope_id": "family:custom:third-party-feature",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:third-party-feature/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:custom:third-party-storage": [
+      {
+        "scope_id": "family:custom:third-party-storage",
+        "observation_id": "saved_observations-4-0",
+        "phase": "saved",
+        "quantity": "body_count",
+        "unit": "count",
+        "expected": {
+          "value": 1
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+          "pointer": "/family:custom:third-party-storage/saved_observations/4"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:cutlist:as-machined-configuration": [],
+    "family:cutlist:as-welded-configuration": [],
+    "family:cutlist:bounding-box-properties": [],
+    "family:cutlist:cut-list-folder": [],
+    "family:cutlist:cut-list-item": [],
+    "family:cutlist:cut-list-sorting": [],
+    "family:document:assembly-document": [],
+    "family:document:document-properties": [],
+    "family:document:document-tolerances": [],
+    "family:document:document-units": [],
+    "family:document:drawing-document": [],
+    "family:document:origin-and-primary-planes": [],
+    "family:document:part-document": [],
+    "family:document:persistent-identity": [],
+    "family:drawing:detached-drawing": [],
+    "family:drawing:detailing-mode": [],
+    "family:drawing:drawing-blocks": [],
+    "family:drawing:drawing-sheet": [],
+    "family:drawing:layers": [],
+    "family:drawing:projection-convention": [],
+    "family:drawing:sheet-format": [],
+    "family:drawing:sheet-properties": [],
+    "family:drawing:sheet-scale": [],
+    "family:drawing:sheet-size": [],
+    "family:extended:circuitworks": [],
+    "family:extended:costing": [],
+    "family:extended:design-checker": [],
+    "family:extended:flow-simulation": [],
+    "family:extended:inspection": [],
+    "family:extended:pdm-integration": [],
+    "family:extended:plastics": [],
+    "family:extended:render-tooling": [],
+    "family:extended:sustainability": [],
+    "family:extended:toolbox": [],
+    "family:extended:utilities": [],
+    "family:interchange:acis-import-export": [],
+    "family:interchange:dxf-dwg-import-export": [],
+    "family:interchange:edrawings-publication": [],
+    "family:interchange:external-import-link": [],
+    "family:interchange:foreign-cad-import": [],
+    "family:interchange:ifc-export": [],
+    "family:interchange:iges-import-export": [],
+    "family:interchange:imported-feature": [],
+    "family:interchange:obj-import": [],
+    "family:interchange:parasolid-import-export": [],
+    "family:interchange:pdf-export": [],
+    "family:interchange:ply-import-export": [],
+    "family:interchange:step-import-export": [],
+    "family:interchange:stl-import-export": [],
+    "family:interchange:three-dimensional-interconnect": [],
+    "family:interchange:three-mf-import-export": [],
+    "family:mbd:annotation-view": [],
+    "family:mbd:datum-system": [],
+    "family:mbd:dimxpert-feature": [],
+    "family:mbd:dimxpert-location-dimension": [],
+    "family:mbd:dimxpert-size-dimension": [],
+    "family:mbd:geometric-tolerance": [],
+    "family:mbd:three-dimensional-pdf-publication": [],
+    "family:mbd:three-dimensional-view": [],
+    "family:mbd:tolanalyst": [],
+    "family:mbd:tolerance-pattern": [],
+    "family:mechanicalmate:belt-chain-feature": [],
+    "family:mechanicalmate:cam-mate": [],
+    "family:mechanicalmate:gear-mate": [],
+    "family:mechanicalmate:hinge-mate": [],
+    "family:mechanicalmate:rack-and-pinion-mate": [],
+    "family:mechanicalmate:screw-mate": [],
+    "family:mechanicalmate:slot-mate": [],
+    "family:mechanicalmate:universal-joint-mate": [],
+    "family:mesh:convert-mesh-to-standard-brep": [],
+    "family:mesh:convert-to-mesh-body": [],
+    "family:mesh:decimate-mesh": [],
+    "family:mesh:graphics-body": [],
+    "family:mesh:hybrid-body": [],
+    "family:mesh:imported-mesh-body": [],
+    "family:mesh:mesh-brep-body": [],
+    "family:mesh:segment-mesh": [],
+    "family:mesh:surface-from-mesh": [],
+    "family:mesh:three-dimensional-texture": [],
+    "family:mold:cavity": [],
+    "family:mold:core": [],
+    "family:mold:interlock-surface": [],
+    "family:mold:mold-folders": [],
+    "family:mold:parting-line": [],
+    "family:mold:parting-surface": [],
+    "family:mold:shut-off-surface": [],
+    "family:mold:tooling-split": [],
+    "family:motion:animation": [],
+    "family:motion:basic-motion": [],
+    "family:motion:contact": [],
+    "family:motion:damper": [],
+    "family:motion:force": [],
+    "family:motion:gravity": [],
+    "family:motion:mate-controller": [],
+    "family:motion:motion-analysis": [],
+    "family:motion:motion-plot": [],
+    "family:motion:motor": [],
+    "family:motion:spring": [],
+    "family:motion:torque": [],
+    "family:properties:attribute": [],
+    "family:properties:body-material": [],
+    "family:properties:configuration-property": [],
+    "family:properties:custom-property": [],
+    "family:properties:density": [],
+    "family:properties:linked-property": [],
+    "family:properties:mass-override": [],
+    "family:properties:part-material": [],
+    "family:properties:sensor": [],
+    "family:routing:cable-route": [],
+    "family:routing:cable-tray-route": [],
+    "family:routing:conduit-route": [],
+    "family:routing:connection-point": [],
+    "family:routing:ducting-route": [],
+    "family:routing:electrical-wire-route": [],
+    "family:routing:flex-cable-route": [],
+    "family:routing:flexible-tubing-route": [],
+    "family:routing:piping-route": [],
+    "family:routing:ribbon-cable-route": [],
+    "family:routing:route-fitting": [],
+    "family:routing:route-flattening": [],
+    "family:routing:route-point": [],
+    "family:routing:trunking-route": [],
+    "family:routing:user-defined-route": [],
+    "family:scantothree:featureworks-recognition": [],
+    "family:scantothree:recognition-diagnostics": [],
+    "family:scantothree:scanto3d-curve-generation": [],
+    "family:scantothree:scanto3d-mesh-preparation": [],
+    "family:scantothree:scanto3d-surface-generation": [],
+    "family:selection:body-identity": [],
+    "family:selection:edge-references": [],
+    "family:selection:face-references": [],
+    "family:selection:loop-and-coedge-orientation": [],
+    "family:selection:persistent-reference-rebinding": [],
+    "family:selection:selection-marks": [],
+    "family:selection:selection-sets": [],
+    "family:selection:vertex-references": [],
+    "family:simulation:buckling-study": [],
+    "family:simulation:connector": [],
+    "family:simulation:contact-set": [],
+    "family:simulation:design-study": [],
+    "family:simulation:drop-test-study": [],
+    "family:simulation:dynamic-study": [],
+    "family:simulation:fatigue-study": [],
+    "family:simulation:fixture": [],
+    "family:simulation:frequency-study": [],
+    "family:simulation:load": [],
+    "family:simulation:mesh-definition": [],
+    "family:simulation:nonlinear-study": [],
+    "family:simulation:result-plot": [],
+    "family:simulation:static-study": [],
+    "family:simulation:thermal-study": [],
+    "family:simulation:topology-study": [],
+    "family:standardmate:angle-mate": [],
+    "family:standardmate:coincident-mate": [],
+    "family:standardmate:concentric-mate": [],
+    "family:standardmate:distance-mate": [],
+    "family:standardmate:lock-mate": [],
+    "family:standardmate:parallel-mate": [],
+    "family:standardmate:perpendicular-mate": [],
+    "family:standardmate:tangent-mate": [],
+    "family:state:feature-errors-and-warnings": [],
+    "family:state:feature-folders": [],
+    "family:state:feature-order": [],
+    "family:state:frozen-features": [],
+    "family:state:parent-child-dependencies": [],
+    "family:state:rebuild-state": [],
+    "family:state:rollback": [],
+    "family:state:suppression": [],
+    "family:strictdata:alternate-configuration-cache": [],
+    "family:strictdata:annotation-layout": [],
+    "family:strictdata:display-tessellation": [],
+    "family:strictdata:external-embedded-data": [],
+    "family:strictdata:font-and-arrow-settings": [],
+    "family:strictdata:native-metadata": [],
+    "family:strictdata:precision-and-formatting": [],
+    "family:strictdata:save-history": [],
+    "family:strictdata:thumbnail": [],
+    "family:strictdata:unknown-record-retention": [],
+    "family:structure:connection-element": [
+      {
+        "scope_id": "family:structure:connection-element",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:connection-element/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:corner-management": [
+      {
+        "scope_id": "family:structure:corner-management",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:corner-management/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:member-pattern": [
+      {
+        "scope_id": "family:structure:member-pattern",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:member-pattern/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:member-split": [
+      {
+        "scope_id": "family:structure:member-split",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:member-split/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:primary-member": [
+      {
+        "scope_id": "family:structure:primary-member",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:primary-member/saved_observations/3"
+        },
+        "status": "unverified"
+      },
+      {
+        "scope_id": "family:structure:primary-member",
+        "observation_id": "recompute-1-0",
+        "phase": "recomputed",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:primary-member/recompute/1"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:secondary-member": [
+      {
+        "scope_id": "family:structure:secondary-member",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:secondary-member/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:structure:structure-system-folder": [
+      {
+        "scope_id": "family:structure:structure-system-folder",
+        "observation_id": "saved_observations-3-0",
+        "phase": "saved",
+        "quantity": "rebuild_error_count",
+        "unit": "count",
+        "expected": {
+          "value": 0
+        },
+        "comparison": "absolute",
+        "tolerance": 0,
+        "source": {
+          "path": "re/solidworks/RecipeDrafts20261217/Drafts/structure.draft.json",
+          "pointer": "/family:structure:structure-system-folder/saved_observations/3"
+        },
+        "status": "unverified"
+      }
+    ],
+    "family:symbols:area-hatch": [],
+    "family:symbols:datum-feature-symbol": [],
+    "family:symbols:datum-target": [],
+    "family:symbols:dowel-symbol": [],
+    "family:symbols:geometric-tolerance": [],
+    "family:symbols:location-label": [],
+    "family:symbols:revision-cloud": [],
+    "family:symbols:surface-finish": [],
+    "family:symbols:weld-symbol": [],
+    "family:tables:bend-table": [],
+    "family:tables:bill-of-materials": [],
+    "family:tables:design-table-display": [],
+    "family:tables:general-table": [],
+    "family:tables:hole-table": [],
+    "family:tables:punch-table": [],
+    "family:tables:revision-table": [],
+    "family:tables:title-block-table": [],
+    "family:tables:weld-table": [],
+    "family:tables:weldment-cut-list-table": [],
+    "family:viewderived:aligned-section-view": [],
+    "family:viewderived:alternate-position-view": [],
+    "family:viewderived:auxiliary-view": [],
+    "family:viewderived:break-view": [],
+    "family:viewderived:broken-out-section": [],
+    "family:viewderived:crop-view": [],
+    "family:viewderived:detail-view": [],
+    "family:viewderived:projected-view": [],
+    "family:viewderived:section-view": [],
+    "family:viewdisplay:hidden-lines-removed-view": [],
+    "family:viewdisplay:hidden-lines-visible-view": [],
+    "family:viewdisplay:model-break-view": [],
+    "family:viewdisplay:shaded-view": [],
+    "family:viewdisplay:tangent-edges": [],
+    "family:viewdisplay:view-alignment": [],
+    "family:viewdisplay:view-focus": [],
+    "family:viewdisplay:view-labels": [],
+    "family:viewdisplay:view-lock": [],
+    "family:weldment:end-cap": [],
+    "family:weldment:fillet-bead": [],
+    "family:weldment:groove-bead": [],
+    "family:weldment:gusset": [],
+    "family:weldment:structural-member": [],
+    "family:weldment:structural-member-group": [],
+    "family:weldment:trim-extend": [],
+    "family:weldment:weld-bead": [],
+    "family:weldment:weldment-feature": []
+  }
+}
