@@ -555,3 +555,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Midplane sweep learning](../../Changes/Research/Workers/SolidWorks/Documents/MidplaneSweepLearning.md) uses the guarded pair workflow for revolve angles.
 
 [Working sweep comparisons](../../Changes/Research/Workers/SolidWorks/Documents/WorkingSweepComparisons.md) identify native comparisons and validation replays in the same batch.
+
+[Working property inspection](../../Changes/Research/Workers/SolidWorks/Documents/WorkingMassProperties.md) decodes empty text scopes and compares saved mass values with native checkpoints.
