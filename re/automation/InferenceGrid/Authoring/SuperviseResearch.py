@@ -275,7 +275,8 @@ def Qualification(config, settings, output, children, attempts):
             "invalid independent evidence directory")
     result = path / "Validation.json"
     if result.exists():
-        verdict = Load(result)
+        raw = ReadBytes(result)
+        verdict = json.loads(raw)
         Require(verdict["baseline"] == policy["baseline"]
                 and verdict["snapshot_sha256"] == sha256(ReadBytes(path / "Snapshot.json")).hexdigest()
                 and Path(verdict["snapshot"]).resolve(strict=True) == path / "Snapshot.json",
@@ -284,7 +285,7 @@ def Qualification(config, settings, output, children, attempts):
         held = sorted(verdict["held"])
         Require(not set(passed).intersection(held) and (passed or held), "invalid qualification roster")
         return dict(state="held" if held else "research", summary=f"validation reports {len(passed)} qualified rules, {len(held)} held",
-                    qualified=passed, held=held, detail=str(result))
+                    qualified=passed, held=held, detail=str(result), validation_sha256=sha256(raw).hexdigest())
     snapshot = path / "Snapshot.json"
     if mode == "prepare" and snapshot.exists():
         prior = Load(snapshot)
@@ -306,7 +307,7 @@ def Qualification(config, settings, output, children, attempts):
     return dict(state="starting", summary="checking independent native evidence")
 
 
-def FieldRead(name, spec, settings, output, children, attempts, finished):
+def FieldRead(name, spec, settings, output, children, attempts, finished, cohort):
     child = children.get(name)
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="rechecking independent field evidence")
@@ -321,7 +322,9 @@ def FieldRead(name, spec, settings, output, children, attempts, finished):
     else:
         policy = settings["independent_cohort"]
         validation = Path(policy["output"]) / "Validation.json"
-        binding = sha256(ReadBytes(validation)).hexdigest()
+        Require(cohort.get("detail") == str(validation) and spec["slot"] in cohort.get("qualified", []),
+                "current supervisor has no verified cohort for this field")
+        binding = cohort["validation_sha256"]
     proof = ReadBytes(validation)
     Require(sha256(proof).hexdigest()==binding,"validation changed")
     report = json.loads(proof)
@@ -458,7 +461,7 @@ def Supervise(config):
                         "running","starting","waiting for native owner"):
                     continue
                 try:
-                    state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished)
+                    state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished, state["workers"].get("independent_cohort", {}))
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                     state["workers"][label] = dict(state="held",summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
