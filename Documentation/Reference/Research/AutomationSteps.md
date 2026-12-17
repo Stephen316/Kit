@@ -3061,3 +3061,5 @@ The offline [missing-component challenge](../../Changes/Research/Inference/Missi
 Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.
 
 The [assembly dependency metadata cross-check](../../Changes/Research/Inference/AssemblyDependencyMetadataCrossCheck.md) can reject candidates whose saved creation or configuration fields conflict. Matching fields do not prove native component revision identity.
+
+The [assembly source placement and mate audit](../../Changes/Research/Inference/AssemblySourcePlacementAudit.md) reports saved transform and selector coverage, with an optional comparison against a pinned serialized document. It does not qualify binary placement or mate topology.
