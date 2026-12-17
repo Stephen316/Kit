@@ -433,3 +433,7 @@ native component paths.
 [Run a pinned document job](../../Changes/Research/Supervisor/Catalogue/Integration/DecodeJob.md)
 to discover assembly dependencies, read the selected corpus in paired sessions
 and collect document and receipt paths with per-source holds in Documents.json.
+
+[Spatial sketch points](../../Changes/Research/Supervisor/Catalogue/Integration/SpatialPoints.md)
+adds paired part coordinates and matching native reference locations to the
+document index without qualifying the source sketches.

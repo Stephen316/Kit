@@ -1,0 +1,25 @@
+{
+  "implementation": "1201a47feb665a93e90b36bb11cd751eb0ae9c34",
+  "reader": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "supervised_job_sha256": "d72adacfaa556796debf99bfe9ebd91fafdee100791a43cf2b49fbe96b362065",
+  "supervised_exit": 3,
+  "paired_part_replays": [
+    "CanonicalCompact4yjj738i",
+    "JobFull01"
+  ],
+  "result_sha256": "679a6295cb305b184470372f9fc452f4a4fe0ccc2230b94495d5c5e50a4d98cc",
+  "parts": 58,
+  "with_points": 24,
+  "sketches": 42,
+  "points": 455,
+  "nonzero_z": 261,
+  "named_reference_matches": 150,
+  "challenges": [
+    "changed document digest",
+    "changed coordinate",
+    "changed tag",
+    "zero point count"
+  ],
+  "native_acceptance": "not_established"
+}
