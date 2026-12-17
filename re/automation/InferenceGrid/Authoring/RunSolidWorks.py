@@ -66,6 +66,10 @@ for source, item in data["documents"].items():
         rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
+    if "measured_timeline" in item:
+        timeline=item["measured_timeline"]
+        rows.append("  native feature types " + timeline["status"] + " " +
+                    str(len(timeline.get("matches",{}))) + " matched " + timeline.get("reason",""))
     if "measured_boss" in item:
         boss=item["measured_boss"]
         if boss["status"]=="native_field_match":

@@ -150,6 +150,8 @@ def Run(inputs, run, reader, learning=None):
                     requests.setdefault("mass_cache",{})[pin]=properties
                 if learning and strict and path.suffix.lower() == ".sldprt":
                     try:
+                        requests.setdefault("working_timeline",{})[pin]=dict(path=key,document=str(target),
+                            document_sha256=entry["document"],revision=revision)
                         entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
                         print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
@@ -234,6 +236,11 @@ def Run(inputs, run, reader, learning=None):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             for doc in documents.values():
+                timeline=batch.get("timelines",{}).get(doc["sha256"])
+                if timeline and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"] and Hash(
+                        output/doc["directory"]/"document.json")==doc["document"]:
+                    doc["measured_timeline"]=timeline
+                    Save(output/doc["directory"]/"receipt.json",doc)
                 cut=batch["experiments"].get("P04",{})
                 if doc.get("cut_read") and cut.get("contract")=="conditional-cut":
                     from Independent.WorkingCut import BindCut
