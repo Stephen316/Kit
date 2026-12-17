@@ -118,6 +118,18 @@ def CaptureReports(proposal, snapshot, settings, claims):
     return result, consumed
 
 
+def ReplayCapturePlans(proposal, state, roots):
+    replay = Path(__file__).with_name("ReplayChallenges.py")
+    request = json.dumps(dict(revision=state["source_pin"], cases=proposal["cases"])).encode()
+    expected_plans = [candidate["capture_plan_digest"] for candidate in proposal["cases"]]
+    for root, pin in sorted(roots):
+        Worktree(root, pin)
+        plans = json.loads(subprocess.check_output(
+            [sys.executable, "-I", "-B", replay], cwd=root, input=request, timeout=120,
+        ))
+        Require(plans == expected_plans, "cut plans differ across sealed capture checkouts")
+
+
 def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, db, *, build):
     """Verify a pinned cut proposal with its sealed native cases and current exclusions."""
     revision = Pin(ROOT)
@@ -151,15 +163,7 @@ def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, d
     guard_root = Path(state["source_root"]).resolve(strict=True)
     capture_root = Path(settings["capture_root"]).resolve(strict=True)
     roots = {(guard_root, state["source_pin"]), (capture_root, settings["capture_revision"])}
-    replay = Path(__file__).with_name("ReplayChallenges.py")
-    request = json.dumps(dict(revision=state["source_pin"], cases=proposal["cases"])).encode()
-    expected_plans = [candidate["capture_plan_digest"] for candidate in proposal["cases"]]
-    for root, pin in sorted(roots):
-        Worktree(root, pin)
-        plans = json.loads(subprocess.check_output(
-            [sys.executable, "-I", "-B", replay], cwd=root, input=request, timeout=120,
-        ))
-        Require(plans == expected_plans, "cut plans differ across sealed capture checkouts")
+    ReplayCapturePlans(proposal, state, roots)
     host = Path(settings["host"]).resolve(strict=True)
     host_record = Read(host, settings["host_sha256"])
     Require(host_record["verification_mode"] == "fresh_process" and host_record.get("desktop_workers"),
