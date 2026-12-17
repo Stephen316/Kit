@@ -326,21 +326,23 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
     Clean(root, spec["revision"])
     raw = ReadBytes(source, 256*1024*1024)
     Require(sha256(raw).hexdigest() == spec["source_sha256"], "changed part source")
+    slot = spec.get("slot","auto")
     if "validation" in spec:
         validation = Path(spec["validation"]).resolve(strict=True)
         binding = spec["validation_sha256"]
     else:
         policy = settings["independent_cohort"]
         validation = Path(policy["output"]) / "Validation.json"
-        Require(cohort.get("detail") == str(validation) and spec["slot"] in cohort.get("qualified", []),
+        Require(cohort.get("detail") == str(validation) and cohort.get("qualified")
+                and (slot=="auto" or slot in cohort["qualified"]),
                 "current supervisor has no verified cohort for this field")
         binding = cohort["validation_sha256"]
     proof = ReadBytes(validation)
     Require(sha256(proof).hexdigest()==binding,"validation changed")
     report = json.loads(proof)
-    slot = spec["slot"]
-    Require(report["baseline"] == spec["baseline"] and slot in report["qualified"]
-            and slot not in report["held"], "no independent qualification for " + slot)
+    eligible = set(report["qualified"]) - set(report["held"])
+    Require(report["baseline"] == spec["baseline"] and eligible and (slot=="auto" or slot in eligible),
+            "no independent qualification for " + slot)
     token = digest(dict(spec=spec, proof=binding, supervisor=digest(settings)))
     if name in finished:
         prior = finished[name]
@@ -365,6 +367,16 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
         return dict(state="starting", summary="verifying " + slot)
     Require(child.returncode==0 and attempts.get(name)==token, "field verification failed or evidence changed")
     value = Load(temporary)
+    if slot=="auto":
+        route = value["selection"]
+        profiles = route["training"]
+        matches = [key for key, proof in profiles.items() if route["shape"] in proof["shapes"]]
+        Require(route["source"]==spec["source_sha256"] and route["validation_sha256"]==binding
+                and set(profiles)==eligible and matches==[value["slot"]]
+                and all(len(row["cases"])==len(set(row["cases"]))==2 for row in profiles.values()),
+                "incomplete or ambiguous training selection")
+        slot = value["slot"]
+    Require(value["scope"]=="registered_fields_only","unexpected projection scope")
     Require(value["revision"]==spec["revision"] and value["slot"]==slot and value["source"]==spec["source_sha256"]
             and value["baseline"]==spec["baseline"] and value["build"]==spec["build"]
             and value["validation_sha256"]==binding and value["rule"]==report["qualified"][slot]["rule"]
