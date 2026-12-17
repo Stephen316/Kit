@@ -338,6 +338,14 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             errors[key] = str(exc)
         finally:
             Save(index, report)
+    if learning and learning.get("extrusion_owner") and any(d.get("offset_switches") for d in documents.values()):
+        from Independent.WorkingOffsetChallenge import Attach as AttachOffset
+        offset=AttachOffset(learning,reader,documents,run,Save,Hash)
+        if offset:
+            report["offset_challenge"]=offset
+            if offset["status"]=="held":
+                errors["offset challenge"]=offset["reason"]
+            Save(index,report)
     if learning and learning.get("radius_owner"):
         from WorkingTangent import Attach,Fixture
         challenge=Attach(learning,reader,documents,run,Save,Hash)

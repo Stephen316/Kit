@@ -608,3 +608,5 @@ For missing written scopes, [compile the fork draft cases](../../Changes/Researc
 [Working revolve profiles](../../Changes/Research/Inference/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
 
 To [resume a working read](../../Changes/Research/Inference/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.
+
+Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
