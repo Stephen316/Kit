@@ -1,0 +1,9 @@
+﻿# Precharged catalogue claim fence
+
+The research controller supports an opt-in `held-capture-fence` command for a supervisor-owned store. The command requires the active `--owner`, a digest-pinned held-cohort allowance policy, its bound allowance directory, and one or more already precharged original capture job identities. Installation checks the original job definitions, source checkout, host and owner artifacts, durable charges and absence of prior attempts. The installed fence persists in the controller store and cannot be replaced through this command.
+
+Single and grouped claim selection continue to apply their existing scheduling, dependency and resource gates. With the fence installed, only listed, precharged SOLIDWORKS catalogue captures with no prior attempt can be claimed. Other work remains eligible. If the allowance backing is lost or changed, capture claims hold while independent work can continue. A retry or expired attempt remains ineligible across restart. Installing the fence itself does not authorize capture or release a supervisor hold.
+
+The original Run37 controller revision predates this fence and will not enforce it. A reviewed source transition and supervisor integration are required before any use on that cohort; simply writing the fence to the old store is insufficient. The owner must preserve the bound allowance policy and ledger and coordinate changes across the two SQLite stores.
+
+Fresh-process scratch integration verified unfenced default single and grouped selection, fenced grouped selection, one capture claim, refusal of a second attempt after controller restart, exclusion of an unlisted capture, continued compute work and fail-closed capture behavior after the allowance marker changed. No native calls or shared-state changes occurred. This did not verify a live supervisor deployment.

@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 import time
+import sqlite3
 
 from FusionRestartPairs import excludes_claim, installed as fusion_reservations
 from FusionColdStartAdmission import (
@@ -14,6 +15,7 @@ from FusionColdStartAdmission import (
     installed as cold_reservations,
 )
 from SolidWorksBatchAdmission import ClaimExclusion, IsAdmissionInstalled
+from HeldCaptureFence import Installed as HeldCaptureFenceInstalled, CheckBacking as CheckHeldCaptureBacking
 from SolidworksCatalogueChunk import claim_jobs
 from SharedQueue.Ranking import rank_order
 from SharedQueue.Dispatch import dispatch_query, install_dispatch
@@ -74,6 +76,21 @@ def runnable_jobs(ledger, pool, *, grouped=False):
             params['variant_held_jobs']=json.dumps(variant_holds['held'])
             where += " AND (j.kind<>'capture.catalogue.solidworks.batch' OR j.id NOT IN (SELECT value FROM json_each(:variant_held_jobs))) "
             grid_reservation += " AND (grid.kind<>'capture.catalogue.solidworks.batch' OR grid.id NOT IN (SELECT value FROM json_each(:variant_held_jobs))) "
+    if HeldCaptureFenceInstalled(ledger):
+        try:
+            CheckHeldCaptureBacking(ledger)
+            valid_fence = True
+        except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+            valid_fence = False
+        for alias, target in (('j', 'where'), ('grid', 'grid')):
+            predicate = (f" AND ({alias}.kind<>'capture.catalogue.solidworks.batch' OR "
+                         f"({alias}.id IN (SELECT job_id FROM held_capture_jobs) AND NOT EXISTS "
+                         f"(SELECT 1 FROM attempts fence_attempt WHERE fence_attempt.job_id={alias}.id))) "
+                         if valid_fence else f" AND {alias}.kind<>'capture.catalogue.solidworks.batch' ")
+            if target == 'where':
+                where += predicate
+            else:
+                grid_reservation += predicate
     allowed = claim_jobs(ledger.objects.root)
     if allowed is not None:
         where += " AND j.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "

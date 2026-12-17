@@ -13,6 +13,7 @@ from FusionRestartPairs import accepted_hold
 from Artifacts import Artifacts
 from OutputIntake import OutputIntake
 from FailureRecovery.Store import InitializeRecovery
+from HeldCaptureFence import Verify as VerifyHeldCaptureFence
 from OutputManifest import InvalidOutput, output_manifest
 from PriorityBacklog import fill_backlog
 from PriorityClaims import record_turn, runnable_jobs
@@ -461,6 +462,7 @@ class Ledger:
             return self.issue_claim(row, spec, worker, pool)
 
     def issue_claim(self, row, spec, worker, pool):
+        VerifyHeldCaptureFence(self, row)
         now = time.time()
         token = secrets.token_hex(32)
         deadline = now + spec["timeout_seconds"]

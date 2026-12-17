@@ -8,6 +8,7 @@ from EventHistory import event_window
 from GroupClaims import claim_group, read_group, renew_group, write_group
 from GroupFinish import finish_group
 from Ledger import Ledger
+from HeldCaptureFence import Install as InstallHeldCaptureFence
 from FailureRecovery.Commands import AddCommands as AddFailureCommands, Dispatch as DispatchFailure
 from OutputManifest import InvalidOutput
 from PrioritySchedule import schedule
@@ -50,6 +51,11 @@ def main():
     pool = commands.add_parser("pool")
     pool.add_argument("name")
     pool.add_argument("--kind", action="append", required=True)
+    fence = commands.add_parser("held-capture-fence")
+    fence.add_argument("--policy", type=Path, required=True)
+    fence.add_argument("--policy-sha256", required=True)
+    fence.add_argument("--allowance-directory", type=Path, required=True)
+    fence.add_argument("--job", action="append", required=True)
     claim = commands.add_parser("claim")
     claim.add_argument("--worker", required=True)
     claim.add_argument("--pool")
@@ -115,6 +121,10 @@ def main():
                 response = ledger.resource(args.name, True if args.available else False if args.unavailable else None, args.capacity)
             elif args.command == "pool":
                 response = ledger.pool(args.name, args.kind)
+            elif args.command == "held-capture-fence":
+                if args.owner is None:
+                    raise ValueError("held capture fence requires the active supervisor owner")
+                response = InstallHeldCaptureFence(ledger, args.policy, args.policy_sha256, args.allowance_directory, args.job)
             elif args.command == "claim-group":
                 if args.claim_dir.exists() or args.claim_dir.is_symlink():
                     raise ValueError("group claim destination already exists")

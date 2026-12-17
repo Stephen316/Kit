@@ -574,3 +574,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 For parked P04 cases, follow [measured cut recovery](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredCutRecovery.md) before resuming the owner.
 
 For source build attribution see [working build receipts](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingBuildReceipts.md).
+
+For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
