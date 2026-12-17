@@ -105,8 +105,13 @@ if __name__=="__main__":
     if "radius_owner" in spec and "inference" in entry:
         from QualifyRadius import Qualify
         try:
-            batch["capture_authorized"]="reserved radius pair only"
+            profile=spec["radius_owner"]
+            if profile.get("capture_budget",0 if profile.get("automatic") is True else 2)==2:
+                batch["capture_authorized"]="reserved radius pair only"
             Qualify(spec["radius_owner"],batch,entry)
+            if entry["status"]!="qualified_field":
+                print(json.dumps(batch))
+                sys.exit(0)
             from WorkingRadius import ProjectWorking
             ProjectWorking(entry)
             if "comparison" in spec["radius_owner"]:

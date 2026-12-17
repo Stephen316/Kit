@@ -10,18 +10,41 @@ from Records import digest
 
 def Qualify(profile, batch, entry):
     trial = entry["inference"]
-    Require(profile["rule"] == trial["rule"] == digest(trial["candidate"]), "radius profile mismatch")
+    from RadiusReservation import RequestKey, Reservations, Reuse
+    automatic=profile.get("automatic") is True
+    budget=profile.get("capture_budget",0 if automatic else 2)
+    Require(type(budget) is int and budget in (0,2),"expected zero or two radius capture slots")
+    Require(trial["rule"]==digest(trial["candidate"]) and
+            (profile["rule"]==trial["rule"] if "rule" in profile else automatic),"radius profile mismatch")
+    Require(trial["candidate"]["plan"]["recipe"]=="fillet-constant" and
+            set(trial["candidate"]["plan"]["bindings"])=={"radius_m"},"outside radius policy")
     config = Path(profile["config"]).resolve(strict=True)
     settings = Read(config, profile["sha256"])
     root = Path(profile["directory"]).resolve(strict=True)
     freeze = root / "Frozen.json"
     pins = dict(snapshot=batch["snapshot"], baseline=batch["baseline"], rule=trial["rule"],
                 config=profile["sha256"], plans=batch["plans_sha256"])
+    if automatic and not freeze.exists():
+        previous=Reservations(config,pins)
+        if previous is not None:
+            Require(previous!=root,"missing local reservation")
+            original=Read(previous/"Frozen.json")
+            Write(freeze,dict(pins=pins,revision=batch["revision"],cases=original["cases"],
+                              reuse=str(previous),original=digest(original)))
+        elif not budget:
+            entry.update(status="held",reason="new radius pair requires two capture slots")
+            return
     if not freeze.exists():
         Require(len(entry["cases"]) == 2, "one independent pair required")
         Write(freeze, dict(pins=pins, revision=batch["revision"], cases=entry["cases"]))
     frozen = Read(freeze)
     Require(frozen["pins"] == pins and len(frozen["cases"]) == 2, "changed radius reservation")
+    owner=root
+    if "reuse" in frozen:
+        owner=Path(frozen["reuse"])
+        original=Read(owner/"Frozen.json")
+        Require(automatic and Reservations(config,pins)==owner and digest(original)==frozen["original"]
+                and original["cases"]==frozen["cases"],"changed prior qualification reservation")
     tokens, checks = set(), []
     for item in frozen["cases"]:
         case = dict(item["selection"]["case"])
@@ -41,12 +64,15 @@ def Qualify(profile, batch, entry):
     streams=set(trial["exposure"])
     receipts, seen = [], set(trial["sources"])
     for index,(raw,case) in enumerate(checks):
-        folder = root / str(index)
-        folder.mkdir(exist_ok=True)
-        Require(folder.resolve() == folder, "redirected radius owner")
+        folder = owner / str(index)
         Read(config, profile["sha256"])
-        report = Capture(config, folder, dict(snapshot=batch["snapshot"], case=raw,
-            discriminator="Verify frozen fillet radius binding and copies across edits and variants " + trial["rule"]))
+        request=dict(snapshot=batch["snapshot"],case=raw,discriminator=RequestKey(trial["rule"]))
+        if owner!=root or not budget:
+            report=Reuse(config,profile,settings,folder,request,case)
+        else:
+            folder.mkdir(exist_ok=True)
+            Require(folder.resolve() == folder, "redirected radius owner")
+            report=Capture(config,folder,request)
         Require(report["case"] == case, "different native challenge")
         sources = {a["file"]:Path(a["path"]).read_bytes() for a in report["archives"]}
         current = {"resolved:"+sha256(SldprtArchive.from_bytes(data).streams["Contents/Config-0-ResolvedFeatures"]).hexdigest()
@@ -69,5 +95,6 @@ def Qualify(profile, batch, entry):
     if not path.exists():
         Write(path, proof)
     Require(Read(path)==proof, "changed radius proof")
+    trial["reservation"]=dict(owner=str(owner),reused=owner!=root,budget=budget)
     trial.update(status="qualified_field", validation=receipts, publication=digest(proof))
     entry.update(status="qualified_field",reason="independent radius comparisons passed",cases=frozen["cases"])
