@@ -80,6 +80,40 @@ def LearnFields(spec, source, pin, home, folder):
     return result
 
 
+def BindHeld(run, learning, reader):
+    challenge = run / "Challenges.json"
+    pin = Hash(challenge)
+    script = Path(__file__).parent / "Independent/RunHeldBindings.py"
+    request = dict(challenge=str(challenge.resolve(strict=True)), challenge_sha256=pin,
+                   cut_owner=learning["cut_owner"], reader=reader)
+    result = subprocess.run([sys.executable,"-I","-B",script],input=json.dumps(request).encode(),
+                            capture_output=True,timeout=600)
+    if result.returncode:
+        lines = result.stderr.decode(errors="replace").strip().splitlines()
+        raise ValueError(lines[-1] if lines else "held binding process failed")
+    bound = json.loads(result.stdout)
+    if Hash(challenge) != pin or bound.get("capture_authorized") is not False:
+        raise ValueError("held challenge or binding changed")
+    transition_files = {}
+    for cohort, transition in sorted(bound.get("cohorts",{}).items()):
+        name = hashlib.sha256(cohort.encode("utf-8")).hexdigest()
+        path = run / ("HeldTransition-"+name+".json")
+        if path.is_symlink():
+            raise ValueError("held transition destination redirected")
+        if path.exists():
+            if json.loads(path.read_bytes()) != transition:
+                raise ValueError("existing held transition changed")
+        else:
+            with path.open("x",encoding="utf-8") as stream:
+                json.dump(transition,stream,sort_keys=True,allow_nan=False)
+                stream.write("\n")
+        transition_files[cohort] = dict(path=str(path),sha256=Hash(path))
+    bound["transition_files"] = transition_files
+    Save(run / "HeldBindings.json",bound)
+    return dict(path=str(run / "HeldBindings.json"),sha256=Hash(run / "HeldBindings.json"),
+                transitions=transition_files,status=bound["status"],capture_authorized=False)
+
+
 def Run(inputs, run, reader, learning=None):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
@@ -344,6 +378,13 @@ def Run(inputs, run, reader, learning=None):
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             errors["challenge planning"] = str(exc)
     Reconcile(documents,errors,output,Hash,Save)
+    if learning and learning.get("cut_owner") and (run / "Challenges.json").exists():
+        try:
+            batch = json.loads((run / "Challenges.json").read_bytes())
+            if batch.get("experiments",{}).get("P04",{}).get("held_transitions"):
+                report["held_case_bindings"] = BindHeld(run,learning,reader)
+        except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as exc:
+            errors["held case bindings"] = str(exc)
     report["state"] = "held" if errors else "research"
     Save(index, report)
     Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
