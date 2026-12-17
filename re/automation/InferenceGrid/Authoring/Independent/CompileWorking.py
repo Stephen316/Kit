@@ -219,11 +219,18 @@ def Compile(spec, requests, db):
         shapes=[v["shape"] for items in targets.values() for v in items
                 if v.get("shape")==[320,0,0,["D1"]]]
         if shapes:
-            from BlindControlPair import SelectPair
+            from BlindControlFreeze import FreezePair
             try:
                 base=next(r for r in blind_rows if json.loads(ReadBytes(r[0]/"AuthoringPlan.json"))["mode"]=="discovery")
-                blind["next_pair"]=SelectPair(base,shapes[0],used,claimed+planned_blind,revision)
-                blind["next_pair"]["revision"]=revision
+                folder=Path(spec["extrusion_intents"])/"Blind"
+                Require(folder.resolve()==folder,"redirected blind reservation")
+                folder.mkdir(exist_ok=True)
+                name=digest([revision,snapshot,spec["build"],shapes[0],TokenDigest(used),digest(base[2])])
+                frozen_path=folder/(name+".json")
+                record_pair=FreezePair(base,shapes[0],used,claimed+planned_blind,revision,spec["build"],frozen_path)
+                blind["next_pair"]=dict(cases=record_pair["roles"]["training"],revision=revision,
+                    validation=record_pair["roles"]["validation"],status="prepared",capture_authorized=False,
+                    path=str(frozen_path),sha256=sha256(ReadBytes(frozen_path)).hexdigest())
             except (StopIteration,ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
                 blind["next_pair"]=dict(status="held",reason=str(exc)[:240] or "no discovery row")
         extrusions=dict(counterexamples=report,blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
@@ -232,7 +239,7 @@ def Compile(spec, requests, db):
     Clean(ROOT,revision)
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
-    batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],
+    batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
                 plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
@@ -265,20 +272,6 @@ def Compile(spec, requests, db):
                     Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
                     claim=ledger.reserve(path,receipt["sha256"])
                     receipt["frozen_revision"]=frozen_revision
-                    profile=spec.get("extrusion_owner")
-                    if profile:
-                        from IngestExtrusion import Ingest
-                        from QualifyExtrusion import QualifyCases
-                        try:
-                            pin=receipt["sha256"]
-                            from WorkingExtrusionCapture import CheckPlans
-                            CheckPlans(profile,path,pin,capture,ledger,receipt)
-                            evidence=Ingest(path,pin,profile["config"],profile["sha256"])
-                            for index,case in enumerate(evidence):
-                                ledger.admit(pin,index,set(case["tokens"]))
-                            receipt["validation"]=QualifyCases(path,pin,evidence,ledger.check_owner)
-                        except (ValueError,KeyError,TypeError,RuntimeError,OSError,sqlite3.Error,subprocess.SubprocessError) as exc:
-                            receipt["validation"]=dict(status="held",reason=str(exc)[:240])
                 intents[recipe]=dict(receipt,**claim)
             except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
                 intents[recipe]=dict(status="held",reason=str(exc)[:240])
@@ -293,6 +286,9 @@ if __name__=="__main__":
     Require(path.resolve(strict=True)==path,"redirected evidence store")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
         batch=Compile(spec,requests,db)
+    if spec.get("extrusion_owner") and batch["extrusions"].get("intents"):
+        from WorkingExtrusionCapture import RunPairs
+        RunPairs(spec,batch,path)
     sweep=batch["experiments"].get("revolve-midplane",{})
     if "midplane_owner" in spec and "inference" in sweep:
         from QualifyRadius import Qualify

@@ -43,7 +43,7 @@ def Dispatch(profile, intent_path, intent_sha256, proof_path, proof_sha256, chec
         if used > budget:
             raise ValueError('capture allowance exceeded')
         prepared = Prepare(intent_path, intent_sha256, proof_path, proof_sha256,
-                           config, profile['sha256'], budget-used, check_owner)
+                           config, profile['sha256'], min(2,budget-used), check_owner)
         pair = root/intent_sha256
         if pair.exists() and (pair.is_symlink() or pair.resolve(strict=True) != pair):
             raise ValueError('capture pair directory redirected')

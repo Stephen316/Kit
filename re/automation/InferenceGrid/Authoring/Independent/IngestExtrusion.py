@@ -10,7 +10,7 @@ from ProgressCapture import CaseKey, Read, ValidateRequest, ValidReport
 from Records import digest
 
 
-def Ingest(intent_path, intent_sha256, config_path, config_sha256):
+def Ingest(intent_path, intent_sha256, config_path, config_sha256, *, replay=None, check_owner=None):
     from convert.adapters.solidworks import SldprtArchive
     raw = Path(intent_path).read_bytes()
     if sha256(raw).hexdigest() != intent_sha256:
@@ -19,7 +19,13 @@ def Ingest(intent_path, intent_sha256, config_path, config_sha256):
     config = Path(config_path).resolve(strict=True)
     settings = Read(config, config_sha256)
     if settings['capture_revision'] != intent['pins']['capture_revision']:
-        raise ValueError('capture revision differs from frozen intent')
+        if not replay or not callable(check_owner):
+            raise ValueError('capture revision differs from frozen intent')
+        from PrepareExtrusionCapture import Prepare
+        prepared=Prepare(intent_path,intent_sha256,replay["path"],replay["sha256"],
+                         config,config_sha256,0,check_owner)
+        if prepared["new_claims"]!=0:
+            raise ValueError("unsealed cross-revision request")
     result = []
     for item in intent['cases']:
         case = {k:v for k,v in item['selection']['case'].items() if k != 'id'}
