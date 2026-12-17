@@ -382,6 +382,37 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
     return finished[name]
 
 
+def Parts(config, settings, output, children, attempts):
+    key = "part_reads"
+    child = children.get(key)
+    index = output/"Parts.json"
+    token = digest(settings)
+    if child is None:
+        count = len(Load(index)["entries"]) if index.exists() else 0
+        marker = dict(config=token, count=count)
+        Require(attempts.get(key) != marker, "unchanged stalled part roster")
+        attempts[key] = marker
+        Publish(output/"Attempts.json",attempts)
+        with (output/"Parts.log").open("ab") as log:
+            children[key]=subprocess.Popen([sys.executable,"-B",Path(__file__).with_name("PartReads.py"),config,token],
+                cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        return dict(state="starting",summary="checking pinned part roster")
+    if child.poll() is None:
+        return dict(state="running",pid=child.pid,summary="comparing independent part sessions")
+    Require(child.returncode==0,"part session failed, inspect Parts.log")
+    report = Load(index)
+    rows=report["entries"]
+    count=sum(row["state"]=="research" for row in rows.values())
+    Require(report["status"]=="settled" and report["config"]==token and len(rows)==report["total"]
+            and count==report["verified"] and report["portable_complete"] is False
+            and report["native_acceptance"]=="not_established","invalid part receipt roster")
+    if key in attempts:
+        attempts.pop(key)
+        Publish(output/"Attempts.json",attempts)
+    return dict(state="research" if count==len(rows) else "held",detail=str(index),
+                summary=f"{count}/{len(rows)} paired part documents, unqualified")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -474,6 +505,11 @@ def Supervise(config):
                     state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished, state["workers"].get("independent_cohort", {}))
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                     state["workers"][label] = dict(state="held",summary=str(exc)[:160])
+            if "part_reads" in settings:
+                try:
+                    state["workers"]["part_reads"] = Parts(config,settings,output,children,attempts)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    state["workers"]["part_reads"] = dict(state="held",summary=str(exc)[:160])
             if "assembly_reads" in settings:
                 from AssemblyReads import AssemblyReads
                 try:
