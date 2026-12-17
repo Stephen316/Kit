@@ -1193,7 +1193,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:step-import-export/saved_observations/4"
@@ -1282,7 +1282,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:step-import-export/reopened_observations/2"
@@ -1388,7 +1388,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:iges-import-export/saved_observations/4"
@@ -1477,7 +1477,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
@@ -1583,7 +1583,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
@@ -1672,7 +1672,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
@@ -1778,7 +1778,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:acis-import-export/saved_observations/4"
@@ -1867,7 +1867,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
@@ -1973,7 +1973,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
@@ -2062,7 +2062,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
@@ -3395,7 +3395,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
@@ -3484,7 +3484,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
@@ -3590,7 +3590,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:imported-feature/saved_observations/4"
@@ -3679,7 +3679,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:imported-feature/reopened_observations/2"
@@ -3785,7 +3785,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:external-import-link/saved_observations/4"
@@ -3874,7 +3874,7 @@
         "expression": "143*width_mm"
       },
       "comparison": "relative",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:external-import-link/reopened_observations/2"
@@ -3895,6 +3895,40 @@
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
         "pointer": "/family:interchange:external-import-link/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-recomputed-rectangle_or_view_height",
+      "phase": "recomputed",
+      "quantity": "rectangle_or_view_height",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-recomputed-rectangle_or_view_height",
+      "phase": "recomputed",
+      "quantity": "rectangle_or_view_height",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/recompute/0"
       },
       "status": "unverified"
     }
