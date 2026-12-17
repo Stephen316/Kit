@@ -551,3 +551,5 @@ The consolidated startup recovery policy and its evidence boundary are described
 Omit the comparison report to enable [automatic radius evidence selection](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusEvidence.md).
 
 [Automatic radius reservation](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusReservation.md) removes the need to enter a learned digest in advance.
+
+[Midplane sweep learning](../../Changes/Research/Workers/SolidWorks/Documents/MidplaneSweepLearning.md) uses the guarded pair workflow for revolve angles.
