@@ -11,6 +11,12 @@ from ProgressCapture import CaseKey, Guard, Read, ValidateRequest, Worktree
 from Records import digest
 
 
+def ChallengeBytes(intent):
+    batch = dict(capture_revision=intent["pins"]["capture_revision"],
+                 experiments={intent["recipe"]: dict(cases=intent["cases"])})
+    return json.dumps(batch,sort_keys=True,allow_nan=False,separators=(",",":")).encode()
+
+
 def Prepare(intent_path, intent_sha256, proof_path, proof_sha256, config_path, config_sha256,
             remaining_slots, check_owner):
     intent = Read(Path(intent_path).resolve(strict=True), intent_sha256)
@@ -23,7 +29,7 @@ def Prepare(intent_path, intent_sha256, proof_path, proof_sha256, config_path, c
         raise ValueError('invalid reservation or remaining capture allowance')
     if (proof['status'] != 'plan_compatible' or proof['intent_sha256'] != intent_sha256
             or proof['config_sha256'] != config_sha256
-            or proof['challenge_sha256'] != intent['source_pins'].get('challenge')
+            or proof['challenge_sha256'] != intent['source_pins'].get('challenge', sha256(ChallengeBytes(intent)).hexdigest())
             or proof['guard_revision'] != intent['pins']['capture_revision']
             or proof['capture_revision'] != settings['capture_revision']
             or Path(proof['capture_root']).resolve(strict=True) != Path(settings['capture_root']).resolve(strict=True)

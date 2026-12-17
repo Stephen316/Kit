@@ -20,6 +20,7 @@ SUPPORTED = {
     "revolve-two-direction": ("family:revolve:two-direction-revolve", {"angle1_deg", "angle2_deg"}),
     "revolve-midplane": ("family:revolve:midplane-revolve", {"angle_deg"}),
     "extrude-two-direction": ("family:extrude:two-direction-extrude", {"depth1_mm", "depth2_mm"}),
+    "extrude-thin": ("family:extrude:thin-extrude", {"length_mm", "depth_mm", "thickness_mm"}),
     "extrude-midplane": ("family:extrude:midplane-extrude", {"depth_mm"}),
     "extrude-offset-start": ("family:extrude:offset-start-extrude", {"offset_mm", "depth_mm"}),
     "fillet-constant": ("family:fillet:constant-radius-fillet", {"radius_mm"}),
@@ -80,6 +81,9 @@ def ValidateRequest(request):
         if any(math.isclose(params["height_mm"], length, rel_tol=1e-8, abs_tol=1e-8)
                for length in (inner, outer, outer - inner)):
             raise ValueError("revolve profile height duplicates an existing radial dimension")
+    elif recipe == "extrude-thin":
+        if params.keys() != controls or min(params.values()) <= 0:
+            raise ValueError("thin extrusion requires positive length, depth and thickness only")
     elif recipe == "fillet-constant":
         if params.keys() != controls:
             raise ValueError("fillet capture requires an explicit radius only")

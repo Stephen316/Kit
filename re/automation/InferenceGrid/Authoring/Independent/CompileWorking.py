@@ -271,11 +271,13 @@ def Compile(spec, requests, db):
                         from QualifyExtrusion import QualifyCases
                         try:
                             pin=receipt["sha256"]
+                            from WorkingExtrusionCapture import CheckPlans
+                            CheckPlans(profile,path,pin,capture,ledger,receipt)
                             evidence=Ingest(path,pin,profile["config"],profile["sha256"])
                             for index,case in enumerate(evidence):
                                 ledger.admit(pin,index,set(case["tokens"]))
                             receipt["validation"]=QualifyCases(path,pin,evidence,ledger.check_owner)
-                        except (ValueError,KeyError,TypeError,RuntimeError,OSError,sqlite3.Error) as exc:
+                        except (ValueError,KeyError,TypeError,RuntimeError,OSError,sqlite3.Error,subprocess.SubprocessError) as exc:
                             receipt["validation"]=dict(status="held",reason=str(exc)[:240])
                 intents[recipe]=dict(receipt,**claim)
             except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
