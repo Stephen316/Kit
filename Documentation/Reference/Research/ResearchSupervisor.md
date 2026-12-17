@@ -356,3 +356,8 @@ For the completion supervisor, enable `registry` and `retained_replay`
 together. Follow the [checkpoint and restart procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
 to inspect interrupted runs. Keep independent qualification separate from
 the replay of previously observed samples.
+
+For bounded start-offset comparisons, pass the separate SDK pin described in
+[typed offset registry comparison](../../Changes/Research/Readers/TypedOffsetRegistryComparison.md).
+Use `--typed-offset-only` for that projection's verification. Its receipts explicitly record the restricted scope.
+The normal replay keeps existing projections on their original reader.
