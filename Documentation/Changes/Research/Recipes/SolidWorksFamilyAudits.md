@@ -13,7 +13,15 @@ the sketch editing families (`sketchedit`, `sketchpattern`): 60 subfeature IDs i
 
 ## Limitations
 
-- No CAD capture, conversion, test or native acceptance was performed.
+- No CAD capture, conversion or native acceptance was performed.
 - `SupportMatrix.md` describes an older production revision and is recorded as a historical claim only.
 - Open upstream pull requests are recorded as proposals, not support.
 - 56 catalogue families still have no per-family audit.
+
+## Verification
+
+Run `python re/solidworks/RecipeDrafts20261217/Audits/CheckFamilies.py` from
+the repository root. Two processes returned identical JSON for 21 audit
+files, 115 indexed scopes, 362 blocker links and 470 unaudited scopes.
+Removing a scope, adding a foreign blocker, changing a revision or changing
+the catalogue bytes each caused a nonzero exit.

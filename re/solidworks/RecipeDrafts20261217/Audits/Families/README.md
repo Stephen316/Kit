@@ -55,3 +55,14 @@ subfeature ID for the family appears in its evidence and implementation files.
   instead, or recorded the limit.
 - The searches were targeted keyword and source searches and cannot prove absence. An empty evidence or reader list
   means no direct match was found.
+
+## Check the combined coverage
+
+Run `python re/solidworks/RecipeDrafts20261217/Audits/CheckFamilies.py`.
+The command writes JSON to standard output. It validates the catalogue hash,
+revision metadata, exact family membership and blocker targets before indexing
+the six legacy families and six family-specific audits. In each indexed entry,
+a blocking record index is zero-based in the corresponding family unresolved
+file. The legacy inventory contains 22 free-text records without explicit
+scope IDs and is counted separately. Empty blocker lists do not establish
+completion. The tool does not interpret source citations or grant acceptance.
