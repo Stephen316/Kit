@@ -32,7 +32,8 @@ def Execute(command, root, path):
 
 
 def Run(config, output, live):
-    settings = Read(config)
+    config_hash = Hash(config)
+    settings = Read(config,config_hash)
     Worktree(ROOT, settings["revision"])
     supervisor = Path(settings["supervisor"])
     guard = supervisor.parent
@@ -70,10 +71,16 @@ def Run(config, output, live):
         Require(report["baseline"] == settings["baseline"] and report["snapshot_sha256"] == settings["snapshot"]
                 and report["source_revision"] == settings["selector_revision"]
                 and report["status"] == "ready_for_owner", "wrong selection")
+        sample_count = sum(len(v) for v in report["batches"].values())
+        Require(0 < sample_count <= settings["case_limit"] and
+                0 < len(report["batches"]) <= settings["batch_limit"] and
+                set(report["batches"]) <= {"qualification","holdout"}, "capture allowance exceeded")
         entries = list(state["cohorts"])
         last = state["last_refill_completed"]
         snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
         def Check(samples):
+            Read(config,config_hash)
+            Read(supervisor,report["supervisor_sha256"])
             Require(not HasCapturePause(entries) and not list(wmi.ExecQuery("SELECT ProcessId FROM Win32_Process WHERE Name='SLDWORKS.exe'")),
                     "operator pause or native owner present")
             Require(shutil.disk_usage(output).free >= 50*1024**3, "capture disk reserve")
@@ -110,6 +117,10 @@ def Run(config, output, live):
                     plan["samples"] == {k:v["selection"] for k,v in samples.items()}, "native plan changed")
             files = ("AuthoringPlan.json","AuthoringRun.json","Supervisor.json","Registry.json",
                      "SolidWorksHost.json","AuthoringSubmissions.json")
+            submissions = Read(folder/"AuthoringSubmissions.json")["submissions"]
+            Require(sorted(k for row in submissions for k in row["samples"]) == sorted(samples)
+                    and len({job for row in submissions for job in row["capture"]}) == 1,
+                    "expected one native batch per mode")
             entry = dict(run=str(folder),name=mode,mode=mode,source_pin=state["source_pin"],
                          hashes={name:Hash(folder/name) for name in files}, memory_admission=policy.last_admission,
                          before=completed,cases=len(samples),status="prepared")
@@ -118,6 +129,8 @@ def Run(config, output, live):
             if not live:
                 continue
             Check(samples)
+            Require(Completed(entry) == 0, "preparation executed jobs")
+            Worktree(ROOT, settings["revision"])
             Worktree(capture, state["source_pin"])
             Require(LaunchMemory(entry,{},Free(),deployment["memory_admission"],time.time()),"memory hold")
             Require(not HasCapturePause([entry]) and all(Hash(folder/name)==h for name,h in entry["hashes"].items()),
@@ -134,12 +147,43 @@ def Run(config, output, live):
             Publish(output/"Snapshot.json",snapshot)
             last = completed
             entries.append(entry)
-            Require(entry["completed"] > 0 and (folder/"CatalogueResult.json").is_file(), "native cohort stalled")
-        snapshot["status"]="returned" if live else "prepared"
+            if not entry["completed"] or not (folder/"CatalogueResult.json").is_file():
+                entry["status"]="held"
+                break
+            result = Read(folder/"CatalogueResult.json")
+            Require(result["plan_sha256"] == plan["inputs_sha256"] and set(result["samples"]) == set(samples),
+                    "native result roster changed")
+            entry["verified"] = sum(x["native_verified"] is True for x in result["samples"].values())
+            entry["result_sha256"] = Hash(folder/"CatalogueResult.json")
+        snapshot["status"]=("held" if any(e["status"]=="held" for e in entries[len(state["cohorts"]):]) else "returned") if live else "prepared"
         Publish(output/"Snapshot.json",snapshot)
+
+        if live:
+            return Verify(settings, output)
+
+
+def Verify(settings, output):
+    selector = Path(settings["selector"])
+    Worktree(selector, settings["selector_revision"])
+    evidence = Path(settings["store"])
+    Require(evidence.name=="Exposure.sqlite3" and evidence.resolve(strict=True)==evidence, "wrong exposure store")
+    snapshot = Read(output/"Snapshot.json")
+    Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("held","returned"),
+            "unexpected verification input")
+    for entry in snapshot["cohorts"]:
+        if entry.get("result_sha256"):
+            Require(Hash(Path(entry["run"])/"CatalogueResult.json")==entry["result_sha256"], "changed capture outcome")
+    gate = selector/"re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py"
+    args = [gate,evidence.parent,"--output",output/"Validation.json","verify",settings["baseline"],output/"Snapshot.json"]
+    code = Execute(args,selector,output/"Verify.log")
+    Require(code in (0,3), "independent verifier failed")
+    verdict = Read(output/"Validation.json")
+    Require(verdict["baseline"]==settings["baseline"] and verdict["snapshot_sha256"]==Hash(output/"Snapshot.json"),
+            "independent verification changed")
+    print(json.dumps(dict(status=verdict["status"],qualified=sorted(verdict["qualified"]),held=sorted(verdict["held"]))))
+    return code
 
 
 if __name__ == "__main__":
     Require(len(sys.argv)==4 and sys.argv[3] in ("--prepare","--capture"), "CONFIG OUTPUT --prepare or --capture")
-    Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]=="--capture")
-
+    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]=="--capture"))
