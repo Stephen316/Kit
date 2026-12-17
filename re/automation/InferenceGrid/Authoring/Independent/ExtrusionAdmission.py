@@ -251,15 +251,20 @@ def Evaluate(profile, intent_path, intent_sha256, reservations_path, registry_pa
                     other_claims.update(ControlTokens(other))
             captured = native.pop("evidence_tokens", set())
             all_tokens = tokens | captured
-            owners = [reservations.execute("SELECT intent,case_index FROM claims WHERE token=?", (token,)).fetchone()
-                      for token in sorted(all_tokens)]
-            owned = all(owner == (intent_sha256, slot) for owner in owners)
+            owners = {token: reservations.execute("SELECT intent,case_index FROM claims WHERE token=?", (token,)).fetchone()
+                      for token in sorted(all_tokens)}
+            expected_owner = (intent_sha256, slot)
+            planned_owned = all(owners[token] == expected_owner for token in tokens)
+            evidence_claimable = all(owners[token] in (None, expected_owner) for token in captured)
+            owned = all(owner == expected_owner for owner in owners.values())
             overlaps = sorted(all_tokens & (registered | frozen_exposure | planned | other_claims))
             pair_tokens.append(all_tokens)
             results.append(dict(slot=slot, identity=item["identity"], claim_identity=identity,
                                 plan_sha256=item["capture_plan_digest"], tokens_sha256=TokenDigest(all_tokens),
                                 sealed_evidence_count=len(captured), recipe=recipe, feature=feature,
-                                ownership_proven=owned, disjoint=not overlaps, overlap_tokens=overlaps, native=native))
+                                ownership_proven=owned, planned_ownership_proven=planned_owned,
+                                sealed_evidence_claimable=evidence_claimable,
+                                disjoint=not overlaps, overlap_tokens=overlaps, native=native))
             requests.append(request)
         between_slots = pair_tokens[0] & pair_tokens[1]
         if between_slots:
@@ -276,7 +281,8 @@ def Evaluate(profile, intent_path, intent_sha256, reservations_path, registry_pa
             blockers.append("active controller attempts remain")
         if not baseline_matches:
             blockers.append("frozen extrusion exposure snapshot changed")
-        if any(not entry["ownership_proven"] or not entry["disjoint"] for entry in results):
+        if any(not (entry["planned_ownership_proven"] and entry["sealed_evidence_claimable"] and entry["disjoint"])
+               for entry in results):
             blockers.append("frozen case ownership lost or overlaps current evidence")
         if any(entry["native"]["state"] not in ("sealed", "reserved_inactive") for entry in results):
             blockers.append("existing native extrusion attempt needs owner recovery")

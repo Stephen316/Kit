@@ -21,7 +21,7 @@ def EligiblePairs(spec, batch, registry):
         return eligible
     reservations = Path(spec["extrusion_intents"]) / "Reservations.sqlite3"
     for recipe, receipt in intents.items():
-        if not receipt.get("path") or not receipt.get("sha256"):
+        if receipt.get("status") != "reserved_inactive":
             continue
         try:
             admission = Evaluate(profile, receipt["path"], receipt["sha256"], reservations, registry,
@@ -32,7 +32,7 @@ def EligiblePairs(spec, batch, registry):
         if admission["status"] == "held":
             receipt["admission"] = admission
             receipt["validation"] = dict(status="held", reason="; ".join(admission["blockers"])[:300])
-        else:
+        elif admission["status"] in {"prepared_inactive", "sealed_evidence", "needs_plan_replay"}:
             eligible[recipe] = receipt
     return eligible
 
