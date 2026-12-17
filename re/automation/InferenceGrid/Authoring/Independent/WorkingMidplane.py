@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Learn the angle binding from independent profile and sweep edits."""
+import json
 from hashlib import sha256
+from ReplayRetained import ReadBytes
 from pathlib import Path
 from CaseEvidence import CaseEvidence, CompareNative
 from OperationFields import Inputs, OwnerInputs, Require, Fit, Verify
@@ -29,16 +31,38 @@ def MidplaneTrial(groups,findings,build,published):
         stream=SldprtArchive.from_bytes(raw).streams["Contents/Config-0-ResolvedFeatures"]
         exposure.update(["archive:"+f["source"],"resolved:"+sha256(stream).hexdigest()])
     Require(targets,"no unique single-angle revolve owner")
-    examples,controls,reserved,signatures=[],[],[],[]
+    roster={}
+    for group in groups.values():
+        for item in group:
+            if item[2]["case"]["recipe"]=="revolve-midplane":
+                roster.setdefault(item[0],{})[item[1]]=item
+    reserved=[]
+    assigned=set()
+    for run,items in roster.items():
+        for path in run.glob("NativeCheckpoints/*/*.json"):
+            checkpoint=json.loads(ReadBytes(path))
+            pins=targets.keys() & set(checkpoint["files"].values())
+            if not pins:
+                continue
+            Require(path.stem==digest(checkpoint) and checkpoint["exhausted"] is None
+                    and len(checkpoint["outcomes"])==1,"invalid sweep checkpoint")
+            key,outcome=next(iter(checkpoint["outcomes"].items()))
+            item=items.get("solidworks:"+key[:16])
+            if item is None:
+                continue
+            Require(outcome is None and assigned.isdisjoint(pins),"ambiguous sweep evidence")
+            case=CaseEvidence(item)
+            matches=[t for t in case["samples"] if t["source"] in pins and t["checkpoint"]==path.stem]
+            Require(len(matches)==len(pins),"unbound sweep archive")
+            assigned.update(pins)
+            reserved.extend(matches)
+            exposure.update(case["tokens"])
+    examples,controls,signatures=[],[],[]
     for group in groups.values():
         for item in group:
             if item[2]["case"]["recipe"]!="revolve-midplane":
                 continue
             case=CaseEvidence(item)
-            if any(s["source"] in targets for s in case["samples"]):
-                reserved.extend(case["samples"])
-                exposure.update(case["tokens"])
-                continue
             if not exposure.isdisjoint(case["tokens"]):
                 continue
             angles=set()
@@ -77,6 +101,6 @@ def MidplaneTrial(groups,findings,build,published):
             retries[pin]=dict(fields=fields,checkpoint=sample["checkpoint"],native=digest(sample["native"]),
                               exposure="retained_replay")
     return dict(candidate=candidate,rule=digest(candidate),controls=controls,training_saves=len(examples),
-                sources=[s[8:] for s in exposure if s.startswith("archive:") and s[8:] not in targets],
+                sources=sorted(s[8:] for s in exposure if s.startswith("archive:") and s[8:] not in targets),
                 exposure=sorted(exposure),retries=retries,reloaded=bool(published),status="needs_independent_validation",
                 portable_complete=False,native_acceptance="not_established")

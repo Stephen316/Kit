@@ -82,6 +82,12 @@ def Qualify(profile, batch, entry, recipe="fillet-constant"):
         Require(streams.isdisjoint(current), "field validation stream overlap")
         streams.update(current)
         rows = Examples(report["measurements"],sources,digest(report),repair=radius)
+        if not radius:
+            for reopened in report["measurements"]["observations"]["reopened_files"].values():
+                feature,=[f for f in reopened["feature_tree"] if f["name"]=="RecipeFeature"]
+                op=feature["operation"]
+                Require(op["kind"]=="revolve" and op["type"]==1 and op["angle2_rad"]==0,
+                        "native sweep is outside midplane scope")
         values = Verify(trial["candidate"]["plan"],rows)
         Require(len({r["observed"][field] for r in rows}) >= 2, "missing field edit")
         for value in values:
