@@ -2019,7 +2019,7 @@ Scope: select new disjoint executable authoring inputs for frozen learned rules,
 preserving exposure, failed validation slots, parked cohorts and existing allowances.
 Dependencies: #644, #650, the pinned native owner snapshot and its persistent exposure database.
 No vendor session or live guard is owned or changed by this child.
-Delivery: scoped normal PR pending publication.
+Delivery: [PR #656](https://github.com/TryUniCAD/Kit/pull/656), targeting PR #650.
 Exit: replayable case files, repeated process equivalence, finite reservation exhaustion,
 failed-slot refusal, unchanged live inputs, current-head CI and actual configured approval.
 The [change entry](../../Changes/Research/Recipes/IndependentEvidenceRefill.md)
