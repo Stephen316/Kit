@@ -174,5 +174,3 @@ def FreezeTraining(profile, prepared, exposed):
         Require(path.resolve(strict=True) == path and path.read_text(encoding="utf-8") == encoded,
                 "frozen training model changed")
     return dict(model_sha256=sha256(encoded.encode("utf-8")).hexdigest(), model=result)
-
-

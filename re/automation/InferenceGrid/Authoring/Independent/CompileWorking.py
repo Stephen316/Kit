@@ -239,19 +239,28 @@ def Compile(spec, requests, db):
                 name=digest([revision,snapshot,spec["build"],shapes[0],TokenDigest(used),digest(base[2])])
                 blind_profile=spec.get("blind_owner",{"capture_budget":0})
                 frozen_path=folder/(name+".json")
-                if blind_profile["capture_budget"]:
-                    owner_root=Path(blind_profile["directory"])
-                    Require(owner_root.is_absolute() and owner_root.resolve(strict=True)==owner_root,
-                            "redirected blind owner directory")
-                    frozen_path=owner_root/"Frozen.json"
-                record_pair=FreezePair(base,shapes[0],used,claimed+planned_blind,revision,spec["build"],frozen_path)
-                from BlindCaptureRequests import Prepare
-                requests_blind=Prepare(record_pair,record_pair["freeze_sha256"],snapshot,
-                                       spec.get("blind_owner",{}).get("capture_budget",0))
-                blind["next_pair"]=dict(owner_requests=requests_blind,cases=record_pair["roles"]["training"],revision=revision,
+                recovery={"status":"absent"}
+                if blind_profile["capture_budget"] or "directory" in blind_profile:
+                    from BlindRestart import Discover as DiscoverBlind
+                    recovery=DiscoverBlind(blind_profile,snapshot,base)
+                    Require(not recovery.get("interrupted"),"interrupted blind control requires owner recovery")
+                    if blind_profile["capture_budget"] or recovery["status"]!="absent":
+                        frozen_path=Path(blind_profile["directory"]).absolute()/"Frozen.json"
+                if recovery["status"]=="absent":
+                    record_pair=FreezePair(base,shapes[0],used,claimed+planned_blind,revision,spec["build"],frozen_path)
+                    from BlindCaptureRequests import Prepare
+                    requests_blind=Prepare(record_pair,record_pair["freeze_sha256"],snapshot,
+                                           blind_profile["capture_budget"])
+                else:
+                    record_pair=json.loads(ReadBytes(frozen_path))
+                    Require(record_pair["shape"]==shapes[0] and record_pair["build"]==spec["build"],
+                            "different frozen blind owner scope")
+                    requests_blind=recovery["prepared"]
+                    Require(requests_blind["freeze"]==record_pair["freeze_sha256"],"blind freeze changed")
+                blind["next_pair"]=dict(owner_requests=requests_blind,cases=record_pair["roles"]["training"],revision=record_pair["revision"],
                     validation=record_pair["roles"]["validation"],status="prepared",capture_authorized=False,
                     path=str(frozen_path),sha256=sha256(ReadBytes(frozen_path)).hexdigest())
-            except (StopIteration,ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+            except (StopIteration,ValueError,TypeError,KeyError,OSError,sqlite3.Error,subprocess.SubprocessError) as exc:
                 blind["next_pair"]=dict(status="held",reason=str(exc)[:240] or "no discovery row")
         extrusions=dict(counterexamples=report,blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)

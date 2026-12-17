@@ -89,4 +89,3 @@ def Consume(freeze_path, freeze_pin, source_row, directory, claims_directory, ex
     Require(result["models"], "no candidate matches the frozen working shape")
     Require(Read(freeze_path) == frozen, "freeze changed during read")
     return dict(freeze=freeze_pin, learning=result, publication=False)
-

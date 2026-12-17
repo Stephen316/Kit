@@ -55,6 +55,3 @@ def FreezePair(row, shape, exposed, claims, revision, build, destination):
         Require(not path.is_symlink() and path.is_file(), "invalid existing freeze")
         Require(path.read_text(encoding="utf-8") == encoded, "existing freeze conflicts with current inputs")
     return record
-
-
-
