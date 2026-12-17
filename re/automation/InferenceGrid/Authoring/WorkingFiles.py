@@ -344,6 +344,11 @@ def Run(inputs, run, reader, learning=None, libraries=()):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             for doc in documents.values():
+                from WorkingRectangles import Bind as BindRectangles
+                rectangles=BindRectangles(doc,output/doc["directory"],batch.get("feature_rectangles",{}))
+                if rectangles:
+                    doc["feature_rectangles"]=rectangles
+                    Save(output/doc["directory"]/"receipt.json",doc)
                 timeline=batch.get("timelines",{}).get(doc["sha256"])
                 if timeline and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"] and Hash(
                         output/doc["directory"]/"document.json")==doc["document"]:

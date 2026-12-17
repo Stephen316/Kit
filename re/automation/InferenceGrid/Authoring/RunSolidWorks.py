@@ -85,6 +85,13 @@ for source, item in data["documents"].items():
     if "timeline_candidates" in item:
         labels=item["timeline_candidates"]
         rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "feature_rectangles" in item:
+        rectangles=item["feature_rectangles"]
+        rows.append("  feature rectangles " + rectangles["status"] + " " + rectangles.get("reason",""))
+        for owner in rectangles.get("owners",[]):
+            rows.append(f"    {owner['owner']} {owner['area_mm2']} mm? on {owner['support']} with {len(owner['constraints'])} constraints")
+        for hold in rectangles.get("holds",[]):
+            rows.append("    held " + json.dumps(hold))
     if "rectangle_geometry" in item:
         rows.append("  rectangle geometry " + json.dumps(item["rectangle_geometry"]))
     if "circle_geometry" in item:
