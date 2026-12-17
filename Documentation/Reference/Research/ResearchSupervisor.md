@@ -368,3 +368,7 @@ Use the [field roster command](../../Changes/Research/Supervisor/Catalogue/Integ
 to select retained sources, supervise automatic rule and build selection, and
 reconcile each receipt with native measurements. Inspect both held requests
 and unqualified rules before interpreting the result.
+
+After the default supervised run, use [paired field replay](../../Changes/Research/Supervisor/Catalogue/Integration/PairedFieldBatch.md)
+to check every retained training save against the same independently validated
+rules. Preserve the original coverage hash and field receipts together.
