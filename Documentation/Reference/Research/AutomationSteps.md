@@ -2089,3 +2089,12 @@ In Progress under the pipeline owner on codex/sw-integrated-typed-replay.
 Combines #664 and #667 above #666. The [measured replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
 reproduced all 2,698 original and typed comparisons. Exit still requires
 independent qualification for the eight held rules and full catalogue coverage.
+
+## SW-AUTO-PIPELINE mixed source supervision
+
+In Progress under the pipeline owner on codex/sw-mixed-supervision above
+#668 with the isolated #665 CLI reader and #667 part path.
+[Measured mixed run](../../Changes/Research/Supervisor/Catalogue/Scheduling/MixedAssemblyReads.md)
+covers five assembly documents and four part projections. Exit requires
+the missing turbo source, complete semantics, independent evidence and
+full catalogue acceptance.

@@ -379,3 +379,9 @@ The normal replay keeps existing projections on their original reader.
 Use the [separate SDK configuration](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
 to compare the typed start offset alongside the retained registry.
 The supervisor requires both reader identity and revision.
+
+## Mixed assembly and part reads
+
+Use [mixed research supervision](../../Changes/Research/Supervisor/Catalogue/Scheduling/MixedAssemblyReads.md)
+for independent offline assembly reads alongside qualified part fields.
+A settled queue may include missing dependencies and unresolved data.
