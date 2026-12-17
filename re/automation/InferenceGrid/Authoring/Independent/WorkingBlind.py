@@ -13,6 +13,7 @@ from OperationFields import Require
 def ApplyAttested(spec,batch,registry,profile,prepared,row,targets):
     from BlindBuildAttestation import ReadAttested
     from BlindQualifiedReader import Qualify
+    from WorkingReports import MatchReports
     directory=Path(profile["directory"]).resolve(strict=True)
     model=directory/"TrainingModel.json"
     cycle=directory/"Qualification.json"
@@ -28,8 +29,12 @@ def ApplyAttested(spec,batch,registry,profile,prepared,row,targets):
     results={}
     for pin,path in sorted(targets.items()):
         try:
+            matched=MatchReports(profile,prepared["snapshot"],{pin:path})
+            Require(isinstance(matched,dict) and set(matched).issubset({pin})
+                    and isinstance(matched.get(pin,[]),list),"invalid working report matches")
+            evidence=list(spec.get("blind_source_evidence",[])) + matched.get(pin,[])
             output=ReadAttested(profile,prepared,row,registry,spec["baseline"],model_pin,cycle_pin,proof_pin,
-                                {pin:path},spec.get("blind_source_evidence",[]))
+                                {pin:path},evidence)
             owners=output["targets"].get(pin,[])
             results[pin]=dict(status="provisional" if owners else "held",proof_sha256=proof_pin,
                               reason="attested owner match" if owners else "no qualified owner match",
