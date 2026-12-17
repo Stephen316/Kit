@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: MIT
+"""Offline controller integration exercise. All inputs are synthetic and ephemeral."""
+from pathlib import Path
+import tempfile,sys,json
+from copy import deepcopy
+from hashlib import sha256
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from Ledger import Ledger
+from Records import digest
+from InferenceSession import read_session
+from InferenceInputs import read_json_input
+from InferenceGrid.Authoring.DocumentJobs import DocumentSamples, RestoreParents
+from InferenceGrid.Authoring.PackNative import PackNative
+from InferenceGrid.Authoring.SubmitSolid import SubmitSolid
+from CaptureTools.Catalogue.SolidWorks.PrepareBatch import PrepareBatch
+
+
+def refuse(action):
+    try:
+        action()
+    except ValueError:
+        return
+    raise AssertionError("invalid input admitted")
+
+
+def packet(root,db,claim):
+    session=root/claim["fingerprint"]
+    session.mkdir()
+    (session/"work").mkdir()
+    (session/"inputs").mkdir()
+    descriptors={}
+    for role, row in claim["snapshot"]["inputs"].items():
+        pin=row["sha256"]
+        path=f"inputs/{pin}"
+        (session/path).write_bytes(db.objects.path(pin).read_bytes())
+        descriptors[role]=dict(row,path=path)
+    payload=dict(session_version=1, job=claim["job"], inputs=descriptors,
+                 dependencies=claim["snapshot"]["dependencies"],fingerprint=claim["fingerprint"],
+                 result="result.json",work="work")
+    (session/"job.json").write_text(json.dumps(payload))
+    data,execution=read_session(session)
+    return session,data,execution,read_json_input(session,data["inputs"]["cases"])["samples"]
+
+
+def synthetic(root,db,claim,pins,reject):
+    session,data,execution,samples=packet(root,db,claim)
+    job=claim["job"]
+    work=session/"work"
+    records=dict(source_pins=pins,execution=execution,cases={},bundles={},application="solidworks")
+    reports=[]
+    artifacts={}
+    for index,sample in enumerate(samples):
+        case=sample["case"]
+        recipe=case["recipe"]
+        if recipe==reject:
+            reports.append(dict(case=case,native_rejection="synthetic hold"))
+            records["cases"][sample["sample"]]=dict(case=case,native_verified=False)
+            continue
+        name=recipe+"-solidworks-baseline-a.SLDPRT"
+        raw=("synthetic "+recipe).encode()
+        archive=work/name
+        archive.write_bytes(raw)
+        cfg=sha256((json.dumps(case,sort_keys=True)+"\n").encode()).hexdigest()
+        row=dict(file=name,size_bytes=len(raw),sha256=sha256(raw).hexdigest(),save_errors=0,save_warnings=0)
+        report=dict(application="solidworks",case=case,verification_mode="fresh_process",
+                    configuration_sha256=cfg,measurements={"configured_case":case},
+                    receipt=dict(recipe_id=recipe,errors=0,configuration_sha256=cfg,native_files=[row]),
+                    archives=[dict(row,path=str(archive))])
+        bundle,manifest=PackNative(work,report,f"Samples{index}.zip")
+        archive.unlink()
+        report["archives"][0]["path"]="unavailable-original-path"
+        reports.append(report)
+        role=f"bundle.{index}"
+        records["cases"][sample["sample"]]=dict(case=case,native_verified=True,
+            verification_mode="fresh_process",bundle_artifact=role,archives=manifest)
+        records["bundles"][role]=manifest
+        artifacts[role]=bundle
+    artifacts["report"]=work/"NativeReport.json"
+    artifacts["report"].write_text(json.dumps({"cases":reports}))
+    declared={k:dict(path=p.name,sha256=sha256(p.read_bytes()).hexdigest(),
+                     size_bytes=p.stat().st_size) for k,p in artifacts.items()}
+    result=dict(session_version=1,receipt=dict(job_id=job["id"],kind=job["kind"],exit_status=0,
+        orphan=False,signal=None,stop_reason=None),error=None,
+        result=dict(outcome="completed",reason="synthetic transport only",records=records,artifacts=declared))
+    db.finish(job["id"],claim["lease_token"],"completed",session/"result.json",
+              "synthetic transport only",output_root=work,result_record=result)
+
+
+def check(root,reject=None):
+    docs=[{"recipe":k+"-demonstrator"} for k in ("assembly","drawing")]
+    from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
+    request=root/"Request.json"
+    request.write_text(json.dumps(dict(schema_version=2,document_demonstrators=["assembly","drawing"])))
+    catalogues={"solidworks":{"features":{}, "catalogue_sha256":"a"*64}}
+    plan=BuildAuthorPlan(catalogues,"a"*40,request)
+    assert plan["samples"]==DocumentSamples(docs)
+    for mode in ("holdout","qualification"):
+        refuse(lambda: BuildAuthorPlan(catalogues,"a"*40,request,mode))
+    refuse(lambda: BuildAuthorPlan(catalogues,"a"*40,request,"discovery","three-values"))
+    plan["solidworks_batch_size"]=3
+    (root/"SolidWorksHost.json").write_text(json.dumps({"verification_mode":"fresh_process"}))
+    with Ledger(root/"Store",create=True) as db:
+        db.resource("solidworks",available=True,capacity=1)
+    subs=SubmitSolid(root,plan,"solidworks")
+    assert len(subs)==5 and SubmitSolid(root,plan,"solidworks")==subs
+    pins=[dict(path="offline",sha256="b"*64)]
+    with Ledger(root/"Store") as db:
+        first=db.claim("fixture")
+        assert not first["job"]["depends_on"]
+        synthetic(root,db,first,pins,reject)
+    assert SubmitSolid(root,plan,"solidworks")==subs
+    ready=[]
+    with Ledger(root/"Store") as db:
+        for i in range(10):
+            claim=db.claim("fixture")
+            job=claim["job"]
+            if job is None:break
+            if job["kind"]=="capture.catalogue.solidworks.batch":
+                session,data,execution,samples=packet(root,db,claim)
+                refuse(lambda: RestoreParents(session,data,samples,[]))
+                swapped=deepcopy(data)
+                swapped["inputs"]["part.0"]=swapped["inputs"]["part.1"]
+                refuse(lambda: RestoreParents(session,swapped,samples,pins))
+                for role in ("parent.0","report.0","part.0"):
+                    path=session/data["inputs"][role]["path"]
+                    original=path.read_bytes()
+                    path.write_bytes(original+b"!")
+                    refuse(lambda: RestoreParents(session,data,samples,pins))
+                    path.write_bytes(original)
+                sources=RestoreParents(session,data,samples,pins)
+                batch=PrepareBatch([s["case"] for s in samples],root/f"Prepared{i}",PrerequisiteFiles=sources)
+                ready.append(batch["cases"][0]["document_kind"])
+            db.finish(job["id"],claim["lease_token"],"rejected",root/"unused",
+                      "offline fixture stops before execution",result_record={"fixture_only":True})
+    assert sorted(ready)==(["drawing"] if reject else ["assembly","drawing"]),ready
+    print("prepared",ready)
+
+
+if __name__=="__main__":
+    for failure in (None,"extrude-thin"):
+        with tempfile.TemporaryDirectory() as folder:check(Path(folder).resolve(),failure)

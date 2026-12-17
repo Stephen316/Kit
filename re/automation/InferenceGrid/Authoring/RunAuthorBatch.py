@@ -48,6 +48,10 @@ def RunAuthorBatch(
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    if PlanValue.get("document_demonstrators") and HostPath is not None:
+        host = read_record(HostPath)
+        if "desktop_workers" in host or host.get("verification_mode") != "fresh_process":
+            raise ValueError("document demonstrators require explicit fresh_process verification")
     _, ChunkGate = read_gate(Directory / "Store")
     if ChunkGate is not None and "solidworks_batch_size" in PlanValue:
         PlanValue["solidworks_batch_size"] = min(

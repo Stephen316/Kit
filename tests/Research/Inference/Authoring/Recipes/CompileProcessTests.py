@@ -118,3 +118,19 @@ def CheckDocuments(TmpPath: FilePath) -> None:
     assert Result.returncode == 0, Result.stderr
     assert "assembly-demonstrator 4 archive checks and 8 refusals" in Result.stdout
     assert "drawing-demonstrator 7 archive checks and 8 refusals" in Result.stdout
+
+
+# controller replay must isolate a rejected prerequisite from the independent drawing
+def CheckDocumentJobs(TmpPath: FilePath) -> None:
+    Script = KRepoRoot / "re/automation/InferenceGrid/Authoring/CheckDocumentJobs.py"
+    Result = RunProcess(
+        [PythonExe, "-I", "-B", str(Script)],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert Result.returncode == 0, Result.stderr
+    assert "prepared ['drawing']" in Result.stdout
+    assert "assembly" in Result.stdout

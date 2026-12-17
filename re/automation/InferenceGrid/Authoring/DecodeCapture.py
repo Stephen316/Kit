@@ -19,6 +19,17 @@ def DecodeCapture(Content, Application, NameValue):
     FormatValue = {"fusion": "fusion.f3d", "solidworks": "solidworks.sldprt"}[
         Application
     ]
+    if Application == "solidworks":
+        suffix = NameValue.lower().rsplit(".", 1)[-1]
+        if suffix == "slddrw":
+            return {
+                "file": NameValue,
+                "source_sha256": sha256(Content).hexdigest(),
+                "status": "unsupported",
+                "reason": "SOLIDWORKS drawing semantics are unsupported by the public reader",
+            }, None
+        if suffix == "sldasm":
+            FormatValue = "solidworks.sldasm"
     try:
         Document = open_document(
             Content,
