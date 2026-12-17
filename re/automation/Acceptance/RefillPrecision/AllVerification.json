@@ -1,0 +1,200 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "failed_rule_held": "hole-simple",
+  "first_selection_sha256": "cbe31820cbb756a210bc8fb13558fc8e54c42758b3d2aa077a72122d9834d5d6",
+  "live_inputs_unchanged": true,
+  "native_acceptance": "not_established",
+  "native_calls": 0,
+  "numeric_boundary": true,
+  "refused_existing_output": true,
+  "refused_unknown_baseline": true,
+  "refused_unknown_slot": true,
+  "repeat_identical": true,
+  "requested_slots": [],
+  "reserved_selections": 1,
+  "rounds": [
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "hole-simple",
+        "move-body",
+        "revolve-two-direction",
+        "scale-body"
+      ],
+      "cases": 8,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [
+        "revolve-two-direction"
+      ],
+      "cases": 2,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "hole-simple": "fixed independent authoring pool exhausted",
+        "move-body": "fixed independent authoring pool exhausted",
+        "scale-body": "fixed independent authoring pool exhausted",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    },
+    {
+      "assigned": [],
+      "cases": 0,
+      "held": {
+        "P03": "recipe remains excluded, failed or parked",
+        "P04": "recipe remains excluded, failed or parked",
+        "extrude-offset-start": "recipe remains excluded, failed or parked",
+        "hole-simple": "fixed independent authoring pool exhausted",
+        "move-body": "fixed independent authoring pool exhausted",
+        "revolve-two-direction": "fixed independent authoring pool exhausted",
+        "scale-body": "fixed independent authoring pool exhausted",
+        "switch/P03": "recipe remains excluded, failed or parked",
+        "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+        "switch/extrude-thin": "recipe remains excluded, failed or parked",
+        "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+        "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+      }
+    }
+  ],
+  "selector_inputs": {
+    "CaseEvidence.py": "c8273e484653acd5f3046a46113e5750db857e6114580962d5c0156724b899aa",
+    "CheckRefill.py": "85d0a4caac757afb8cb17f62f722f8b5653fc13833b891c793bf767633473508",
+    "ExposureStore.py": "7c03925b73e8eb78020fe9c2a5cc20104acf91bfe175abb84f8b8b00f7857a86",
+    "FreezeRules.py": "94c22ceffe9623845466adb2c5fc6be4171f45c3d7f761e71edbd189a0b9c137",
+    "IndependentRules.py": "32677a8f77546be1a4d878671c4104d4df88fb8f9326b93b0a9d5c4107aaab99",
+    "RefillCandidates.py": "2f96cbe0848a71c6b26ce920afe5ac455cc496e97b7271269033629f9bf12807",
+    "RuleRoster.py": "12e5ba1e30389914e85c5da4ad561a68a5b334fe73af1407698086b6f3069ae2",
+    "RunRefill.py": "8acd6deeb75b278ed07702d50ccc4de7c5463a2cf87e508b25f4b257fa939de3",
+    "SelectRefill.py": "d1ac6080b1b6dc98a5123abe891cabd1d1985783136919b38be65220960d59b2",
+    "TrainingTokens.py": "9e5f4664ec08ae02099a7d133d106e8fd03086afee546855eee9a4adb1326847",
+    "VerifyRules.py": "6f154a3f54247625f47cd2b2970b672616d95efa22e37470bd077b3c2e01a569"
+  }
+}

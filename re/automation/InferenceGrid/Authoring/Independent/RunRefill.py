@@ -48,7 +48,7 @@ def RunRefill(args):
         refused = {row[0] for row in db.execute("SELECT DISTINCT slot FROM refused")}
         print("selecting independent authoring inputs", file=sys.stderr, flush=True)
         report = SelectRefill(catalogue, revision, json.loads(state_raw), record, args.baseline,
-                              exposure, refused, reserved)
+                              exposure, refused, reserved, args.slot)
         CheckFrozen(record)
     Require(args.supervisor.read_bytes() == raw and snapshot.read_bytes() == state_raw,
             "owner inputs changed during selection")
@@ -77,6 +77,8 @@ def Main():
     parser.add_argument("--store", type=Path, required=True)
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--reserved", type=Path, action="append", default=[])
+    parser.add_argument("--slot", action="append", default=[],
+                        help="select only this frozen rule slot; repeat for multiple slots")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:

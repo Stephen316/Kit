@@ -3,6 +3,11 @@
 For new disjoint authoring cases after retained evidence is exhausted, use
 [independent evidence refill](../../Changes/Research/Recipes/IndependentEvidenceRefill.md).
 It preserves frozen validation exposure, existing recipe exclusions and parked cohorts.
+For follow-up batches, repeat `--slot RULE` on `RunRefill.py` for each selected unqualified rule.
+Use the exact frozen registry slot, including `switch/` when present.
+Omitting `--slot` considers every frozen rule.
+Continue passing all earlier selections through `--reserved`.
+The [roundtrip control change](../../Changes/Research/Recipes/RefillRoundtripControls.md) explains numeric selection and offline verification.
 
 ## Scope and ownership
 

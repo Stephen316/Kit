@@ -9,7 +9,9 @@ from RefillCandidates import RefillCandidates
 
 
 # selection consumes frozen exposure without changing capture ownership or allowances
-def SelectRefill(catalogue, revision, state, record, baseline, exposure, refused, reserved=()):
+def SelectRefill(catalogue, revision, state, record, baseline, exposure, refused, reserved=(), slots=()):
+    requested = set(slots)
+    Require(not requested.difference(record["registry"]["rules"]), "unknown requested rule slot")
     Require(not record["held"], "incomplete frozen exposure inventory")
     Require(state["source_pin"] == state["refill_evidence"]["source_revision"], "refill source changed")
     seen, failures, _ = ReadHistory(state["cohorts"], state["source_pin"])
@@ -30,6 +32,8 @@ def SelectRefill(catalogue, revision, state, record, baseline, exposure, refused
         generated = GenerateRecipes(catalogue, revision, mode, GridValue="baseline", Excluded=excluded)
         inventories[mode] = generated["inventory"]
         for slot, rule in sorted(record["registry"]["rules"].items()):
+            if requested and slot not in requested:
+                continue
             if slot in assigned:
                 continue
             recipe = slot.removeprefix("switch/")
@@ -63,6 +67,7 @@ def SelectRefill(catalogue, revision, state, record, baseline, exposure, refused
             for candidate in selected:
                 batch[candidate["identity"]] = candidate
     return dict(schema_version=1, baseline=baseline, source_revision=revision,
+                requested_slots=sorted(requested),
                 snapshot_sha256=record["registry"]["snapshot"], excluded=sorted(excluded),
                 parked=parked, assigned=assigned, held=held, batches=batches,
                 inventories=inventories, exposure_sha256=sha256(json.dumps(
