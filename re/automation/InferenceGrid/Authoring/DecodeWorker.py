@@ -40,6 +40,8 @@ def RunDecode(SessionPath, ResultPath=None):
         Sources, parts, reopened = AssemblyInputs(SessionPath, PacketValue)
     else:
         Sources = ReadNative(SessionPath, PacketValue)
+    from InferenceGrid.Authoring.EditDifferentials import CollectRecords, CompareRecords, BoundCase
+    pool = {}
     RecordsValue, Artifacts = [], {}
     for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
         ReportValue, Neutral = DecodeCapture(
@@ -47,6 +49,8 @@ def RunDecode(SessionPath, ResultPath=None):
             parts=parts, components=reopened[NameValue]["components"] if parts is not None else None
         )
         RecordsValue.append(ReportValue)
+        if JobValue["options"]["application"] == "solidworks":
+            CollectRecords(pool, ReportValue, Neutral)
         if (
             Neutral is not None
             and ReportValue["status"] == "read"
@@ -72,6 +76,7 @@ def RunDecode(SessionPath, ResultPath=None):
                     else "decode_unresolved"
                 ),
                 "samples": RecordsValue,
+                **({"edit_differentials": list(CompareRecords(pool, BoundCase(SessionPath, PacketValue)))} if pool else {}),
                 "execution": Execution,
                 "portable_complete": False,
             },
