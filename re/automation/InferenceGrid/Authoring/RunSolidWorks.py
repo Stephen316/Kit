@@ -57,9 +57,9 @@ for source, item in data["documents"].items():
         rows.append("  library " + library["status"] + " " + library.get("reason",""))
         for candidate in library.get("components",[]):
             rows.append("    " + candidate["definition"] + " " + candidate["status"] + " " +
-                        candidate.get("path",candidate["native_reference"]))
+                        candidate.get("path",candidate["native_reference"]) + " " + candidate.get("identity_check",{}).get("status",""))
     for edge in item.get("components",[]):
-        rows.append("  component " + edge["status"] + " " + edge["path"])
+        rows.append("  component " + edge["status"] + " " + edge["path"] + " " + edge.get("identity_check",{}).get("status",""))
     if item.get("property_read"):
         rows.append("  property inspection " + item["property_read"]["status"])
     if "mass_cache" in item:

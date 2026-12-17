@@ -215,6 +215,9 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
                 Enqueue(entry,search or folder,files,queue,expected,Hash)
+                if strict and entry.get("components"):
+                    from WorkingLibraries import Inspect
+                    Inspect(entry,reader)
                 if libraries and strict and path.suffix.lower()==".sldasm" and any(
                         finding["code"]=="missing_component" for finding in entry["findings"]):
                     from WorkingLibraries import Queue
