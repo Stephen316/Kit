@@ -22,6 +22,16 @@ public sealed partial class SolidWorksCapture
         var Keys=new[]{"bindings","operation","profile","recipe_sha256","schema","seed"};
         if(Complete) Keys=Keys.Concat(new[]{"edits","variants"}).ToArray();
         Check(Program.Keys.OrderBy(Value=>Value).SequenceEqual(Keys.OrderBy(Value=>Value)),"Invalid feature-pattern program fields");
+        if(Recipe=="pattern-mirror") {
+            var MirrorSeed=MapValue(Program["seed"]); var MirrorProfile=MapValue(Program["profile"]); var MirrorOp=MapValue(Program["operation"]);
+            Check(Complete && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="7044d36a715367d94404e007463841b5799f5c07b4330d31c28aff4f268d5a13"
+                && MirrorSeed.Count==2 && TextValue(MirrorSeed,"kind")=="block" && TextValue(MirrorSeed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
+                && MirrorProfile.Count==2 && TextValue(MirrorProfile,"kind")=="pattern_seed" && TextValue(MirrorProfile,"recipe")==Recipe
+                && MirrorOp.Count==4 && TextValue(MirrorOp,"kind")=="feature_pattern" && TextValue(MirrorOp,"method")=="mirror" && TextValue(MirrorOp,"effect")=="adds"
+                && TextValue(MirrorOp,"feature_name")=="RecipeFeature" && MapValue(Program["bindings"]).Count==0
+                && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid mirror feature pattern");
+            return;
+        }
         bool Linear=Recipe=="pattern-linear"; Check(Linear || Recipe=="pattern-circular","Unsupported feature-pattern recipe");
         Check((Linear && (Count==2 || Count==3)) || (!Linear && (Count==3 || Count==4)),"Invalid discrete pattern count");
         var Seed=MapValue(Program["seed"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
@@ -44,8 +54,9 @@ public sealed partial class SolidWorksCapture
     static void CheckFeaturePatternCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Params=MapValue(Case["parameters"]);
-        Check(Params.Count==1 && Options.Count==4 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1
+        bool Mirror=TextValue(Case,"recipe")=="pattern-mirror";
+        Check(Params.Count==(Mirror?0:1) && Options.Count==4 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1
             && TextValue(Options,"variant")=="baseline","Invalid feature-pattern case scope");
-        CheckFeaturePatternProgram(Program,TextValue(Case,"recipe"),NumberValue(Params,"count"),true);
+        CheckFeaturePatternProgram(Program,TextValue(Case,"recipe"),(Mirror?0:NumberValue(Params,"count")),true);
     }
 }

@@ -10,8 +10,13 @@ from math import pi,cos,sin
 
 
 def ExpectedPattern(case):
-    op=case["options"]["program"]["operation"]; count=int(op["count"]); method=op["method"]
-    if method=="linear":
+    op=case["options"]["program"]["operation"]; method=op["method"]
+    count=2 if method=="mirror" else int(op["count"])
+    if method=="mirror":
+        centers=[[5,10],[35,10]]; v=45*pi; volume=8000+2*v
+        center=[20,10,(8000*5+2*v*12.5)/volume]
+        bounds=[[0,0,0],[40,20,15]]; radius=3
+    elif method=="linear":
         centers=[[5+15*i,10] for i in range(count)]; v=45*pi; volume=8000+count*v
         center=[(8000*20+v*sum(p[0] for p in centers))/volume,10,(8000*5+v*count*12.5)/volume]
         bounds=[[0,0,0],[40,20,15]]; radius=3

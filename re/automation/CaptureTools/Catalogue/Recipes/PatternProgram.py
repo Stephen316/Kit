@@ -27,6 +27,10 @@ def PatternProgram(case, descriptor):
     pin=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     if pin!=SEEDS[kind]:
         raise ValueError("written pattern seed changed")
+    if case["recipe"] == "pattern-mirror":
+        return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":kind,"source_sha256":pin},
+                "profile":{"kind":"pattern_seed","recipe":"pattern-mirror"},
+                "operation":{"kind":"feature_pattern","method":"mirror","effect":"adds","feature_name":"RecipeFeature"},"bindings":{}}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":kind,"source_sha256":pin},
             "profile":{"kind":"pattern_seed","recipe":case["recipe"]},
             "operation":{"kind":"feature_pattern","method":case["recipe"].removeprefix("pattern-"),

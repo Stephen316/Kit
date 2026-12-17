@@ -27,8 +27,9 @@ public sealed partial class SolidWorksCapture
 
     void FeaturePatternBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        var Operation=MapValue(Program["operation"]); bool Linear=TextValue(Operation,"method")=="linear";
-        int Count=Convert.ToInt32(NumberValue(Operation,"count"));
+        var Operation=MapValue(Program["operation"]); string Method=TextValue(Operation,"method");
+        bool Mirror=Method=="mirror", Linear=Method=="linear" || Mirror;
+        int Count=Mirror?2:Convert.ToInt32(NumberValue(Operation,"count"));
         var Seed=Linear?Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10)
                        :Row("kind","cylinder","diameter_mm",20,"height_mm",10);
         ProgramSeed(Document,Seed,"XY");
@@ -40,6 +41,17 @@ public sealed partial class SolidWorksCapture
         Extrusion(Document,Sketch,"PatternSeedFeature",Reverse,Linear?.005:0,!Linear,!Linear);
         Rebuild(Document);
         var Source=Features(Document).Single(Feature=>Feature.Name=="PatternSeedFeature");
+        if(Mirror) {
+            Document.ClearSelection2(true);
+            Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select mirror base plane");
+            var Plane=Document.FeatureManager.InsertRefPlane(8,.020,0,0,0,0) as IFeature;
+            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create mirror feature plane"); Plane.Name="PatternPlane";
+            Document.ClearSelection2(true);
+            Check(Plane.Select2(false,2) && Source.Select2(true,1),"Select exact mirror plane and source feature");
+            var MirrorFeature=Document.FeatureManager.InsertMirrorFeature2(false,false,false,false,0) as IFeature;
+            Check(MirrorFeature!=null && MirrorFeature.GetTypeName2()=="MirrorPattern" && MirrorFeature.GetDefinition() is IMirrorPatternFeatureData,"Create typed mirror feature pattern");
+            MirrorFeature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document); return;
+        }
         var Axis=FeaturePatternAxis(Document,Linear);
         var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
         Check(Endpoints!=null && Endpoints.Length==6,"Pattern axis has no native endpoints");
@@ -105,9 +117,23 @@ public sealed partial class SolidWorksCapture
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="PatternSeedFeature");
+        string Method=TextValue(MapValue(Program["operation"]),"method");
+        if(Method=="mirror") {
+            var Plane=Tree.Single(Feature=>Feature.Name=="PatternPlane");
+            var Data=Owner.GetDefinition() as IMirrorPatternFeatureData;
+            Check(Data!=null && Data.AccessSelections(Document,null),"Access mirror pattern references");
+            try {
+                var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
+                Reading["pattern"]=Row("kind","mirror","geometry_pattern",Data.GeometryPattern,
+                    "source_count",Data.GetPatternFeatureCount(),"source_names",Sources.Select(Feature=>Feature.Name).ToArray(),
+                    "source_equalities",Sources.Select(Feature=>app.IsSame(Feature,Seed)).ToArray(),"plane_type",Data.GetMirrorPlaneType(),
+                    "plane_equality",app.IsSame(Data.Plane,Plane)==1 || app.IsSame(Data.Plane,Plane.GetSpecificFeature2())==1,
+                    "face_count",Data.GetMirrorFaceCount());
+            } finally { Data.ReleaseSelectionAccess(); }
+            return Reading;
+        }
         var Axis=Tree.Single(Feature=>Feature.Name=="PatternAxis"); var AxisObject=Axis.GetSpecificFeature2() as IRefAxis;
         Check(AxisObject!=null,"Pattern axis is not a native reference axis");
-        string Method=TextValue(MapValue(Program["operation"]),"method");
         if(Method=="linear") {
             var Data=Owner.GetDefinition() as ILinearPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern references");
             try {

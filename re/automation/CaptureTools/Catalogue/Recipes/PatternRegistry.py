@@ -15,3 +15,8 @@ KPatternBuilders={name:{"applications":("solidworks",),"modes":("qualification",
     "native_fields":{"count":("RecipeFeature","count")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("two-directions","skip-instance"),
     "written_edit":("count",2 if name=="pattern-linear" else 3),"written_recipe_sha256":pin} for name,pin in PINS.items()}
+
+KPatternBuilders["pattern-mirror"]={"applications":("solidworks",),"modes":("qualification",),"profile":"pattern_seed",
+    "operation":"feature_pattern","extent":"none","effect":"adds","seed":"block","defaults":{},"units":{},"domains":{},
+    "native_fields":{},"basis":("XY",),"direction":(1,),"supported_variants":(),"unsupported_variants":(),
+    "written_edit":None,"written_recipe_sha256":"7044d36a715367d94404e007463841b5799f5c07b4330d31c28aff4f268d5a13"}

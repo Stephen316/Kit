@@ -1,0 +1,3 @@
+﻿# Feature and body mirror roles
+
+The native mirror call uses distinct modes and selection marks for features, faces and bodies. The [native API documentation](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertMirrorFeature2.html) specifies mark 1 for a feature, 2 for the mirror plane, 128 for a face and 256 for a body. The written feature-mirror qualification uses feature mode and checks `IMirrorPatternFeatureData` source and plane identities after reopening. Native behavior still requires controlled capture verification.
