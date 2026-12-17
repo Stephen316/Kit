@@ -173,6 +173,8 @@ def Run(inputs, run, reader, learning=None):
                                     finding = dict(source=pin, document=entry["document"],
                                                    feature=proposal["feature"], reason=proposal["reason"],
                                                    alternatives=recipes)
+                                    if len(recipes)>1:
+                                        finding['working_path']=key
                                     bucket = requests.setdefault(recipe, [])
                                     if finding not in bucket:
                                         bucket.append(finding)
@@ -203,6 +205,11 @@ def Run(inputs, run, reader, learning=None):
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
+            for doc in documents.values():
+                projected=batch.get("extrusions",{}).get("targets",{}).get(doc["sha256"])
+                if projected and Hash(Path(doc["source"]))==doc["sha256"]:
+                    doc["extrusion_candidates"]=projected
+                    Save(output / doc["directory"] / "receipt.json",doc)
             mass=batch["experiments"].get("mass_cache",{})
             if mass.get("status")=="retained_checks_passed":
                 rules=run.parent.parent/"Rules"/"Mass"

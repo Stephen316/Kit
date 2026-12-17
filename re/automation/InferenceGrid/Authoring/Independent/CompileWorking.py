@@ -127,13 +127,47 @@ def Compile(spec, requests, db):
                 entry.update(status="prepared",reason="native owner admission required")
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
             entry["reason"]=str(error)[:300]
+    extrusions={}
+    comparisons={k:v for k,v in output.items() if v.get("mode")=="competing_controls"}
+    if comparisons:
+        from ExtrusionDimensions import Fit, Challenge, Project
+        training={k:v.get("comparison",{}).get("observations",[]) for k,v in comparisons.items()}
+        models=Fit(training)
+        tests={}
+        paths={}
+        used_tokens={t for v in comparisons.values() for t in v.get("comparison",{}).get("tokens",[])}
+        for recipe,entry in comparisons.items():
+            tests[recipe]=[]
+            for f in entry["findings"]:
+                paths[f["source"]]=f["working_path"]
+            roster=[r for g in groups.values() for r in g if r[2]["case"]["recipe"]==recipe]
+            for other in roster[1:5]:
+                try:
+                    check=Compare(other,entry["findings"],spec["build"],exposed)
+                    if used_tokens.isdisjoint(check["tokens"]):
+                        used_tokens.update(check["tokens"])
+                        tests[recipe]=check["observations"]
+                        break
+                    entry["challenge_hold"]="overlapping evidence"
+                except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+                    entry["challenge_hold"]=str(exc)[:180]
+            if tests[recipe]:
+                entry.pop("challenge_hold",None)
+        Challenge(models,tests)
+        targets={}
+        for pin,path in paths.items():
+            try:
+                targets[pin]=Project(path,pin,models)
+            except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
+                targets[pin]=[dict(status="held",reason=str(exc)[:180])]
+        extrusions=dict(models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
     Clean(ROOT,revision)
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     return dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],
-                plans_sha256=spec["plans_sha256"],experiments=output,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,capture_authorized=False)
 
 
 if __name__=="__main__":
