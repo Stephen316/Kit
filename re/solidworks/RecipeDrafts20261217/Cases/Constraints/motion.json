@@ -1,0 +1,367 @@
+{
+  "_meta": {
+    "family": "family:motion",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:motion:animation": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "end_displacement": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "end_displacement": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "initial_time_s": 0,
+      "initial_distance_mm": 0,
+      "interpolation": "linear",
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Create an Animation study on a distance mate between a fixed support plane and parallel slider plane. Set initial distance 0 mm at 0 s; this driven mate is the only axial constraint, with no conflicting motor. Set an end keyframe at duration with distance equal to end_displacement, select linear interpolation and record readback."
+    },
+    "variation_controls": [
+      "duration",
+      "end_displacement"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:animation/controls; fixture description traces to /family:motion:animation/setup."
+  },
+  "family:motion:basic-motion": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "linear_speed": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "mm/s"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "linear_speed": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Create a Basic Motion study with a constant linear slider driver; disable other loads and contacts."
+    },
+    "variation_controls": [
+      "duration",
+      "linear_speed"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:basic-motion/controls; fixture description traces to /family:motion:basic-motion/setup."
+  },
+  "family:motion:motion-analysis": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "force_magnitude": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "force_magnitude": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Create a Motion Analysis study with constant axial force on the free slider and declared mass; disable gravity and friction."
+    },
+    "variation_controls": [
+      "duration",
+      "force_magnitude"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:motion-analysis/controls; fixture description traces to /family:motion:motion-analysis/setup."
+  },
+  "family:motion:mate-controller": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "target_distance": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "target_distance": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Add a controller for the slider distance mate, with position 1 at 0 mm and position 2 at target_distance. Require an experimentally confirmed supported association to a timed study, with position 1 at 0 s and position 2 at duration. If unavailable, mark this timed fixture unresolved; controller-only coverage needs a separate recipe."
+    },
+    "variation_controls": [
+      "duration",
+      "target_distance"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:mate-controller/controls; fixture description traces to /family:motion:mate-controller/setup."
+  },
+  "family:motion:motor": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "rotational_speed": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "rpm"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "rotational_speed": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Use a rotating shaft with concentric mechanical mate to a fixed support; add a constant rotary motor in a compatible study."
+    },
+    "variation_controls": [
+      "duration",
+      "rotational_speed"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:motor/controls; fixture description traces to /family:motion:motor/setup."
+  },
+  "family:motion:spring": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "stiffness": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "N/m"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "stiffness": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Connect a translational spring between support and slider attachment points in a compatible analysis study; set declared nonzero initial extension."
+    },
+    "variation_controls": [
+      "duration",
+      "stiffness"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:spring/controls; fixture description traces to /family:motion:spring/setup."
+  },
+  "family:motion:damper": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "damping_coefficient": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "N*s/m"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "damping_coefficient": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "initial_slider_velocity_mm_per_s": 100,
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Connect a linear damper between named support and slider points in a compatible analysis study. Set and read back initial slider velocity +100 mm/s at 0 s and a fixed initial position; disable other loads and prescribed drivers after release. If nonzero initial velocity cannot be configured and verified, mark the fixture unresolved rather than expect a changed response."
+    },
+    "variation_controls": [
+      "duration",
+      "damping_coefficient"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:damper/controls; fixture description traces to /family:motion:damper/setup."
+  },
+  "family:motion:force": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "force_magnitude": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "force_magnitude": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Apply a constant force to a named slider face along a named assembly axis in a compatible analysis study; declare mass and disable other loads."
+    },
+    "variation_controls": [
+      "duration",
+      "force_magnitude"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:force/controls; fixture description traces to /family:motion:force/setup."
+  },
+  "family:motion:torque": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "torque_magnitude": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "N*m"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "torque_magnitude": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Use a freely rotating shaft on a concentric mate; apply constant torque about its named axis in a compatible analysis study and declare mass properties."
+    },
+    "variation_controls": [
+      "duration",
+      "torque_magnitude"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:torque/controls; fixture description traces to /family:motion:torque/setup."
+  },
+  "family:motion:gravity": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "gravity_acceleration": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "m/s^2"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "gravity_acceleration": 11
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Orient the slider axis vertically and enable gravity along a named negative vertical axis in a compatible analysis study; declare mass."
+    },
+    "variation_controls": [
+      "duration",
+      "gravity_acceleration"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:gravity/controls; fixture description traces to /family:motion:gravity/setup."
+  },
+  "family:motion:contact": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.1,
+        "max": 10,
+        "unit": "s"
+      },
+      "friction_coefficient": {
+        "type": "real",
+        "min": 0,
+        "max": 1,
+        "unit": "dimensionless"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "friction_coefficient": 0.11
+    },
+    "constraints": [],
+    "fixed": {
+      "normal_load_N": 10,
+      "tangential_speed_mm_per_s": 10,
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Create separate slider and flat support with a named planar contact pair, a constant 10 N normal load and +10 mm/s tangential prescribed translation throughout the study. Record faces, directions, load readback, relative speed and contact state. Require measured sustained slip at 0.05 s and at the end in both controls; otherwise mark the experiment inconclusive. A changed prescribed displacement is not evidence of friction."
+    },
+    "variation_controls": [
+      "duration",
+      "friction_coefficient"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:contact/controls; fixture description traces to /family:motion:contact/setup."
+  },
+  "family:motion:motion-plot": {
+    "controls": {
+      "duration": {
+        "type": "real",
+        "min": 0.4,
+        "max": 10,
+        "unit": "s"
+      },
+      "linear_speed": {
+        "type": "real",
+        "min": 1,
+        "max": 50,
+        "unit": "mm/s"
+      }
+    },
+    "base": {
+      "duration": 2.3,
+      "linear_speed": 11
+    },
+    "constraints": [
+      {
+        "expr": "duration > 0.37",
+        "source": "/family:motion:motion-plot/controls/0/notes"
+      }
+    ],
+    "fixed": {
+      "plot_sample_time_s": 0.37,
+      "fixture_setup": "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions. Create a compatible study with a constant-speed driver on the named slider. Set and read back duration and speed before calculation, then create its displacement-versus-time plot and sample at 0.37 s."
+    },
+    "variation_controls": [
+      "duration",
+      "linear_speed"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Travel, collisions, contacts, solver and licence applicability require separate verification; no numeric travel limit is specified. Controls trace to /family:motion:motion-plot/controls; fixture description traces to /family:motion:motion-plot/setup."
+  }
+}
