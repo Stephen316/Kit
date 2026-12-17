@@ -146,10 +146,24 @@ def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, d
     snapshot = sha256(frozen).hexdigest()
     state = json.loads(frozen)
     Require(snapshot == proposal["snapshot"] == record["registry"]["snapshot"]
-            and state["source_pin"] == proposal["capture_revision"] == settings["capture_revision"]
-            and Path(state["source_root"]) == Path(settings["capture_root"]),
-            "cut seal snapshot or capture revision changed")
-    Worktree(Path(settings["capture_root"]), settings["capture_revision"])
+            and state["source_pin"] == proposal["capture_revision"],
+            "cut seal snapshot or guard revision changed")
+    guard_root = Path(state["source_root"]).resolve(strict=True)
+    capture_root = Path(settings["capture_root"]).resolve(strict=True)
+    roots = {(guard_root, state["source_pin"]), (capture_root, settings["capture_revision"])}
+    replay = Path(__file__).with_name("ReplayChallenges.py")
+    request = json.dumps(dict(revision=state["source_pin"], cases=proposal["cases"])).encode()
+    expected_plans = [candidate["capture_plan_digest"] for candidate in proposal["cases"]]
+    for root, pin in sorted(roots):
+        Worktree(root, pin)
+        plans = json.loads(subprocess.check_output(
+            [sys.executable, "-I", "-B", replay], cwd=root, input=request, timeout=120,
+        ))
+        Require(plans == expected_plans, "cut plans differ across sealed capture checkouts")
+    host = Path(settings["host"]).resolve(strict=True)
+    host_record = Read(host, settings["host_sha256"])
+    Require(host_record["verification_mode"] == "fresh_process" and host_record.get("desktop_workers"),
+            "cut host is not an independent desktop oracle")
     decoder = Path(__file__).with_name("CutTermination.py")
     verifier = decoder.with_name("VerifyCuts.py")
     for path in (decoder, verifier):
@@ -178,8 +192,10 @@ def QualifyCutPair(proposal_path, proposal_sha256, config_path, config_sha256, d
     result = CompareCutCases(cases, build=build, excluded_tokens=excluded)
     CheckFrozen(record)
     Clean(ROOT, revision)
-    Worktree(Path(settings["capture_root"]), settings["capture_revision"])
+    for root, pin in sorted(roots):
+        Worktree(root, pin)
     Require(Claims() == prior and Read(config, config_sha256) == settings and ReadBytes(status) == frozen
+            and Read(host, settings["host_sha256"]) == host_record
             and ReadBytes(proposal_path) == raw and db.execute("pragma data_version").fetchone() == version
             and all(sha256(ReadBytes(Path(case["path"]))).hexdigest() == case["report"] for case in cases),
             "cut evidence changed while qualifying the pair")
