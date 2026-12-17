@@ -126,6 +126,9 @@ if __name__=="__main__":
             if profile.get("capture_budget")==2:
                 batch["capture_authorized"]="reserved sweep pair only"
             Qualify(profile,batch,sweep,"revolve-midplane")
+            if sweep["status"]=="qualified_field":
+                from CompareSweeps import CompareSweeps
+                CompareSweeps(profile,batch,sweep)
         except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
             sweep.update(status="held",reason=str(exc)[-500:])
     entry=batch["experiments"].get("fillet-constant",{})

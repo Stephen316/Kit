@@ -182,8 +182,17 @@ def Run(inputs, run, reader, learning=None):
             if sweep.get("status")=="qualified_field":
                 for doc in documents.values():
                     retry=sweep["retries"].get(doc["sha256"])
-                    if retry and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"]:
-                        doc["sweep"]=dict(rule=sweep["rule"],proof=sweep["publication"],**retry)
+                    candidate=sweep["working"].get(doc["sha256"])
+                    if (retry or candidate) and doc["strict"]:
+                        if Hash(Path(doc["source"]))!=doc["sha256"]:
+                            errors[doc["source"]]="source changed during sweep learning"
+                            continue
+                        if retry:
+                            doc["sweep"]=dict(rule=sweep["rule"],proof=sweep["publication"],**retry)
+                        else:
+                            doc["sweep_candidate"]=dict(rule=sweep["rule"],fields=candidate["fields"],
+                                owner=candidate["row"]["owner"],reason=candidate["reason"])
+                            errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),candidate["reason"]]))
                         Save(output / doc["directory"] / "receipt.json",doc)
             radius=batch["experiments"].get("fillet-constant",{}).get("inference",{})
             if radius.get("status")=="qualified_field":

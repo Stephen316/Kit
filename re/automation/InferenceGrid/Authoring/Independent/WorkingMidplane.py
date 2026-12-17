@@ -13,6 +13,9 @@ def MidplaneTrial(groups,findings,build,published):
     from convert import open_document
     from convert.adapters.solidworks import SldprtArchive
     targets={}
+    names={}
+    validation={v["source"] for receipt in published["receipts"] for v in receipt["matches"]} if published else set()
+    excluded=set()
     exposure=set()
     for f in findings:
         if "path" not in f or f["source"] in targets:
@@ -28,8 +31,12 @@ def MidplaneTrial(groups,findings,build,published):
         if list(row["signature"]["parameters"].values())!=["rad"]:
             continue
         targets[f["source"]]=row
+        names[f["source"]]=owners[0].name
         stream=SldprtArchive.from_bytes(raw).streams["Contents/Config-0-ResolvedFeatures"]
-        exposure.update(["archive:"+f["source"],"resolved:"+sha256(stream).hexdigest()])
+        tokens={"archive:"+f["source"],"resolved:"+sha256(stream).hexdigest()}
+        excluded.update(tokens)
+        if f["source"] not in validation:
+            exposure.update(tokens)
     Require(targets,"no unique single-angle revolve owner")
     roster={}
     for group in groups.values():
@@ -63,7 +70,7 @@ def MidplaneTrial(groups,findings,build,published):
             if item[2]["case"]["recipe"]!="revolve-midplane":
                 continue
             case=CaseEvidence(item)
-            if not exposure.isdisjoint(case["tokens"]):
+            if not exposure.isdisjoint(case["tokens"]) or not excluded.isdisjoint(case["tokens"]):
                 continue
             angles=set()
             for sample in case["samples"]:
@@ -100,7 +107,10 @@ def MidplaneTrial(groups,findings,build,published):
             CompareNative("learning",fields,sample["native"])
             retries[pin]=dict(fields=fields,checkpoint=sample["checkpoint"],native=digest(sample["native"]),
                               exposure="retained_replay")
-    return dict(candidate=candidate,rule=digest(candidate),controls=controls,training_saves=len(examples),
+    working={pin:dict(row=row,name=names[pin],reason="source-bound native evidence required",
+                      fields={k:row["values"][v] for k,v in plan["bindings"].items()})
+             for pin,row in targets.items() if row["signature"] in plan["signatures"]}
+    return dict(working=working,candidate=candidate,rule=digest(candidate),controls=controls,training_saves=len(examples),
                 sources=sorted(s[8:] for s in exposure if s.startswith("archive:") and s[8:] not in targets),
                 exposure=sorted(exposure),retries=retries,reloaded=bool(published),status="needs_independent_validation",
                 portable_complete=False,native_acceptance="not_established")
