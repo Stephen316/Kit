@@ -3057,3 +3057,5 @@ Working-file research can retain [held case bindings](../../Changes/Research/Inf
 For working mirror-body sources, the [source-specific mirror comparison](../../Changes/Research/Inference/WorkingMirrorNativeComparison.md) can distinguish a raw decode from a match to that exact archive's retained training receipt. Neither result establishes independent qualification or native conversion acceptance.
 
 The offline [missing-component challenge](../../Changes/Research/Inference/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
+
+Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.

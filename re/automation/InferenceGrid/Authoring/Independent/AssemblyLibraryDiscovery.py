@@ -29,9 +29,15 @@ def Discover(receipt_path, receipt_sha256, document_path, document_sha256, libra
     receipt_path, receipt_raw = _pinned(receipt_path,receipt_sha256)
     document_path, document_raw = _pinned(document_path,document_sha256)
     receipt, document = json.loads(receipt_raw),json.loads(document_raw)
+    from ProgressCapture import Worktree
+    reader_root = Path(reader['root']).resolve(strict=True)
+    Worktree(reader_root,reader['revision'])
+    if sha256((reader_root/'re/automation/Corpus.json').read_bytes()).hexdigest() != reader['manifest_sha256']:
+        raise ValueError('reader manifest changed')
     if (receipt.get('strict') is not True or receipt.get('document') != document_sha256
             or receipt.get('revision') != reader['revision']
             or document['source']['sha256'] != receipt['sha256']
+            or document['source']['path'] != receipt['source']
             or document['source']['format_id'] != 'solidworks.sldasm'):
         raise ValueError('assembly receipt or reader binding changed')
     source, source_raw = _pinned(receipt['source'],receipt['sha256'])
@@ -112,6 +118,7 @@ def Discover(receipt_path, receipt_sha256, document_path, document_sha256, libra
             or source.read_bytes()!=source_raw
             or any(sha256(Path(p).read_bytes()).hexdigest()!=pin for p,pin in challenge_candidates.items())):
         raise ValueError('assembly dependency evidence changed during discovery')
+    Worktree(reader_root,reader['revision'])
     return dict(status='candidates' if challenge_candidates else 'held',source_sha256=receipt['sha256'],
                 document_sha256=document_sha256,reader_revision=reader['revision'],components=results,
                 challenge=experiment,linkage='not_established',capture_authorized=False,
