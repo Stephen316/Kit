@@ -100,6 +100,9 @@ for source, item in data["documents"].items():
         if hole.get("fields"):
             h=hole["fields"]
             rows.append(f"    {h['owner']} center {h['center_local_mm']} mm, diameter {h['diameter_mm']} mm, world position {h['world_position_status']}")
+            frame=hole.get("exact_frame",{})
+            if frame.get("status")=="measured_source":
+                rows.append(f"    retained native center {frame['frame']['center_world_mm']} mm, face owner unverified")
     if "revolve_rectangle" in item:
         radial=item["revolve_rectangle"]
         rows.append("  revolve profile " + radial["status"] + " " + radial.get("reason",""))

@@ -122,6 +122,11 @@ def BindHole(entry,folder,transfer):
             Check(diameter["unit"]=="mm" and diameter["value"]==fields["diameter_mm"],"hole diameter differs")
         else:
             Check(definition["object_data"]["native_class"]=="moSketchHole","unexpected hole class")
+        frame=result.get("exact_frame",{})
+        if frame.get("status")=="measured_source":
+            Check(frame["source"]==entry["sha256"] and frame["owner"]==fields["owner"] and
+                  frame["build"]==result["build"] and frame["checkpoint"] in
+                  {e["checkpoint"] for e in result["build_evidence"]},"hole frame evidence differs")
         return dict(result,document=entry["document"])
     except (TypeError,KeyError,ValueError,OSError) as exc:
         return dict(status="held",reason=str(exc)[:240])

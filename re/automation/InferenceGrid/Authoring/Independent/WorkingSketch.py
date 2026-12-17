@@ -86,6 +86,15 @@ def Transfer(kind,spec,targets,held):
                             for e in target["evidence"]),"missing matching native build evidence")
                     item["build_basis"]="source_attestation"
                     item["build_evidence"]=target["evidence"]
+            if kind=="hole_profile":
+                from SketchHoleFrame import ProjectExact
+                paths={pin:targets[pin]["path"] for pin,item in projected.items() if item["status"]=="provisional"}
+                try:
+                    frames=ProjectExact(Path(spec["store"])/"Exposure.sqlite3",spec["baseline"],spec["build"],spec["working_reader"],paths)
+                    for pin,frame in frames["targets"].items():
+                        projected[pin]["exact_frame"]=frame
+                except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error,subprocess.SubprocessError) as exc:
+                    result["frame_hold"]=str(exc)[:240]
             result["targets"].update(projected)
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error,subprocess.SubprocessError) as exc:
         result.update(status="held",reason=str(exc)[:240],publication=False)
