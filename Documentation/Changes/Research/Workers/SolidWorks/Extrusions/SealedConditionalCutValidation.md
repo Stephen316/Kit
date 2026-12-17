@@ -29,3 +29,5 @@ It held qualification because the frozen pair had no owner claim.
 No fresh native capture, exposure changes, or registry publication ran.
 
 See [working cut routing](WorkingConditionalCutRoute.md).
+
+Use the [frozen owner cycle](ConditionalCutOwnerCycle.md) to retain the case and attempt ownership before qualification.
