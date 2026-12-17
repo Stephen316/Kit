@@ -14,4 +14,4 @@ Component linkage, portable semantics and native acceptance remain unqualified.
 
 At `217fc7d189` two independent CLI runs produced byte-identical documents
 and receipts for five of six assemblies. Both refused the engine whose
-[nested mate source is missing](../../../Gotchas/Research/Offline/PinnedAssemblyMateSources.md).
+[nested mate source is missing](../../../../Gotchas/Research/Offline/PinnedAssemblyMateSources.md).

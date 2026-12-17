@@ -111,7 +111,7 @@ def CheckSwBatchPin(TmpPath: FilePath) -> None:
 
 
 # separate private staging roots must preserve assembly evidence across reader invocations
-def CheckPinnedAssembly(TmpPath: FilePath) -> None:
+def CheckAssembly(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
         "ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM"
@@ -123,8 +123,8 @@ def CheckPinnedAssembly(TmpPath: FilePath) -> None:
             TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
         )
         assert Result.returncode == 0, Result.stderr
-    for Name in ("document.json", "receipt.json"):
-        assert (First / Name).read_bytes() == (Second / Name).read_bytes()
+    for FileName in ("document.json", "receipt.json"):
+        assert (First / FileName).read_bytes() == (Second / FileName).read_bytes()
     Receipt = DecodeJson((First / "receipt.json").read_bytes())
     assert Receipt["component_resolution"] == "nested_mates_only"
     assert Receipt["assembly_counts"]["mates"] == 3
