@@ -181,6 +181,10 @@ def Inputs(source, repair=False):
     document = open_document(source, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
     step, = [f for f in document.feature_timeline if f.name == "RecipeFeature"]
+    return OwnerInputs(source, document, step, repair)
+
+
+def OwnerInputs(source, document, step, repair):
     attrs = step.attributes
     values = {}
     for p in document.parameters:
