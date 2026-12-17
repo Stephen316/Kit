@@ -31,7 +31,14 @@ reader = config["reader"]
 dest = run / "Output"
 if job.get("inputs"):
     from WorkingFiles import Run
-    data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]))
+    from WorkingResume import Runner,Ownership
+    from contextlib import ExitStack
+    stack=ExitStack()
+    stack.enter_context(Ownership(run))
+    Runner(root,config["revision"])
+    data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
+               runner_revision=config["revision"])
+    Runner(root,config["revision"])
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
@@ -149,5 +156,7 @@ for source, item in data["documents"].items():
 rows.extend(["", "Holds"])
 rows.extend(f"{k} -> {v}" for k,v in data["holds"].items())
 (run / "Results.txt").write_text("\n".join(rows), encoding="utf-8")
+if job.get("inputs"):
+    stack.close()
 print(rows[0], run / "Results.txt", sep="\n")
 sys.exit(code)

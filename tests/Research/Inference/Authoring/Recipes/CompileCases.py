@@ -8,6 +8,9 @@
 
 # fixed native operations must validate their seeds without introducing fictitious controls
 KFixedOperations = {
+    "fillet-face": "fixed_fillet",
+    "fillet-full-round": "fixed_fillet",
+    "fillet-asymmetric": "fixed_fillet",
     "combine-add": "combine",
     "combine-common": "combine",
     "combine-subtract": "combine",

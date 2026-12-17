@@ -136,9 +136,11 @@ def LearnFields(spec, source, pin, home, folder):
     return result
 
 
-def BindHeld(run, learning, reader):
+def BindHeld(run, learning, reader, expected):
     challenge = run / "Challenges.json"
     pin = Hash(challenge)
+    if pin != expected:
+        raise ValueError("held challenge no longer current")
     script = Path(__file__).parent / "Independent/RunHeldBindings.py"
     request = dict(challenge=str(challenge.resolve(strict=True)), challenge_sha256=pin,
                    cut_owner=learning["cut_owner"], reader=reader)
@@ -170,7 +172,7 @@ def BindHeld(run, learning, reader):
                 transitions=transition_files,status=bound["status"],capture_authorized=False)
 
 
-def Run(inputs, run, reader, learning=None, libraries=()):
+def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
@@ -212,27 +214,33 @@ def Run(inputs, run, reader, learning=None, libraries=()):
             folder.mkdir(exist_ok=True)
             receipt = folder / "receipt.json"
             target = folder / "document.json"
-            if not learning and receipt.exists() and target.exists() and path.suffix.lower() == ".sldprt":
-                prior = json.loads(receipt.read_bytes())
-                if (prior["source"] == key and prior["sha256"] == pin and prior["revision"] == revision
-                        and prior["document"] == Hash(target) and prior["strict"] and not prior.get("findings", True)):
-                    documents[key] = prior
-                    continue
+            binding=None
+            recovered=None
+            if runner_revision and path.suffix.lower()==".sldprt":
+                from WorkingResume import Recover,Seal
+                binding=dict(source=key,sha256=pin,reader=reader,runner=runner_revision,
+                             search=str(search) if search else None)
+                recovered=Recover(folder,binding,Hash)
             failures = []
             for strict in (True, False):
-                temp = folder / "reading.tmp"
-                try:
-                    result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search or folder,temp,
-                                             str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True, timeout=600)
-                except subprocess.TimeoutExpired:
-                    raise ValueError("reader timeout")
-                if result.returncode:
-                    failures.append(result.stderr.decode(errors="replace").strip()[-700:] or "reader failed")
-                    continue
-                metadata = json.loads(result.stdout)
-                temp.replace(target)
+                if recovered is not None:
+                    metadata=recovered
+                else:
+                    temp = folder / "reading.tmp"
+                    try:
+                        result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search or folder,temp,
+                                                 str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True, timeout=600)
+                    except subprocess.TimeoutExpired:
+                        raise ValueError("reader timeout")
+                    if result.returncode:
+                        failures.append(result.stderr.decode(errors="replace").strip()[-700:] or "reader failed")
+                        continue
+                    metadata = json.loads(result.stdout)
+                    temp.replace(target)
+                    if strict and binding:
+                        Seal(folder,binding,metadata,Save,Hash)
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
-                             directory=folder.name, strict=strict, errors=failures, portable_complete=False,
+                             directory=folder.name, strict=strict, read_reused=recovered is not None, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
                 if path.suffix.lower()==".sldasm":
                     from WorkingAssemblyPlacement import Annotate
@@ -336,6 +344,7 @@ def Run(inputs, run, reader, learning=None, libraries=()):
             if challenge["status"]=="held":
                 errors["tangent challenge"]=challenge.get("reason","no complete disjoint tangent control set")
             Save(index,report)
+    current_challenge=None
     if requests:
         try:
             script = Path(__file__).parent / "Independent/CompileWorking.py"
@@ -353,6 +362,7 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
+            current_challenge=Hash(run / "Challenges.json")
             for doc in documents.values():
                 from WorkingRectangles import Bind as BindRectangles, BindRadial
                 if doc["strict"] and doc.get("revolve_owners"):
@@ -493,11 +503,14 @@ def Run(inputs, run, reader, learning=None, libraries=()):
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
-    if learning and learning.get("cut_owner") and (run / "Challenges.json").exists():
+    if learning and learning.get("cut_owner") and current_challenge:
         try:
-            batch = json.loads((run / "Challenges.json").read_bytes())
+            raw=(run / "Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("challenge changed after planning")
+            batch = json.loads(raw)
             if batch.get("experiments",{}).get("P04",{}).get("held_transitions"):
-                report["held_case_bindings"] = BindHeld(run,learning,reader)
+                report["held_case_bindings"] = BindHeld(run,learning,reader,current_challenge)
         except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as exc:
             errors["held case bindings"] = str(exc)
     report["state"] = "held" if errors else "research"
