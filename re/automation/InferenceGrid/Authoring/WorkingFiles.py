@@ -238,7 +238,14 @@ def Run(inputs, run, reader, learning=None):
                 if doc.get("cut_read") and cut.get("contract")=="conditional-cut":
                     from Independent.WorkingCut import BindCut
                     doc["cut_projection"]=BindCut(doc,cut)
-                    qualified=cut.get("validation",{}).get("targets",{}).get(doc["sha256"])
+                    validation=cut.get("validation",{})
+                    admission=validation.get("admission",{})
+                    if validation.get("status")=="held" or "validation_hold" in cut:
+                        doc["cut_validation"]=dict(status="held",reason=cut.get("validation_hold",validation.get("reason")),
+                            blockers=admission.get("blockers",[]),attempts=validation.get("attempts"),
+                            disjoint_cases=sum(c["disjoint"] for c in admission.get("cases",[])),
+                            capture_authorized=False)
+                    qualified=validation.get("targets",{}).get(doc["sha256"])
                     if qualified:
                         if qualified.get("status")=="held":
                             doc["cut_validation"]=qualified

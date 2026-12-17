@@ -62,6 +62,16 @@ def RunPair(profile, proposal, path, build):
         receipt = Run(profile, proposal, Path(path), build=build, dispatch=profile["capture_budget"] > 0)
         if receipt["status"] != "progress":
             break
+    if receipt["status"]=="held" and receipt.get("attempts")==0 and receipt.get("freeze"):
+        from P04Admission import EvaluateAdmission
+        try:
+            registry=Path(path).resolve(strict=True)
+            with closing(sqlite3.connect(registry.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
+                admission=EvaluateAdmission(profile,proposal,db,build=build)
+            admission.pop("pending_request",None)
+            receipt["admission"]=admission
+        except (ValueError,TypeError,KeyError,OSError,sqlite3.Error,subprocess.SubprocessError) as error:
+            receipt["admission"]=dict(status="held",blockers=[str(error)[:300]],capture_authorized=False)
     receipt["targets"] = ProjectTargets(profile, proposal, path, build, receipt)
     return receipt
 
