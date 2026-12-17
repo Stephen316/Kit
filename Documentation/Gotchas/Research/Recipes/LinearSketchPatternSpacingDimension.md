@@ -1,0 +1,3 @@
+﻿# Sketch pattern spacing dimension
+
+The native linear sketch pattern call controls whether its x spacing dimension is displayed. The [API documentation](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISketchManager~CreateLinearSketchStepAndRepeat.html) identifies the x spacing display flag and states that displayed pattern dimensions can be modified. The qualification builder requests this dimension and requires exactly one matching driving dimension before binding it. Native enumeration and editing still require controlled capture; ambiguity is held rather than guessed.

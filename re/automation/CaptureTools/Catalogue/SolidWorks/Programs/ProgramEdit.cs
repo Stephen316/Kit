@@ -74,6 +74,8 @@ public sealed partial class SolidWorksCapture
         if(IsSketchProgram(Program)) {
             var Owner=Features(Document).Single(Found=>Found.Name=="RecipeProfile");
             var Driver=SketchDriver(Owner,Program,Parameter);
+            if(TextValue(MapValue(Program["profile"]),"recipe")=="sk-linear-pattern")
+                Check(Parameter=="spacing_mm" && Value>=5 && Value<=100,"Linear pattern spacing edit outside supported domain");
             Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,"Set owned sketch driving dimension");
             Rebuild(Document);
             return;

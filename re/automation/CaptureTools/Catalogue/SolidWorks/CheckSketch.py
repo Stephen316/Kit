@@ -150,12 +150,12 @@ def CheckSketch(CaseValue, Observed):
         and Types.count(17) != len(Expected["entities"])
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
-    if CaseValue["recipe"] == "sk-circular-pattern":
+    if CaseValue["recipe"] in ("sk-circular-pattern", "sk-linear-pattern"):
         Patterned = [R for R in Sketch["relations"] if R["type"] == 57]
         Ids = {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
         Related = {dumps(E["id"], sort_keys=True) for R in Patterned for E in R["entities"] if "segment_type" in E}
         if not Patterned or not Ids <= Related:
-            raise ValueError("circular pattern relation does not bind every circle")
+            raise ValueError("sketch pattern relation does not bind every circle")
     if CaseValue["recipe"] in ("sk-mirror", "sk-dynamic-mirror"):
         Axis = next(E for E in Sketch["entities"] if E["construction"])
         Points = {}

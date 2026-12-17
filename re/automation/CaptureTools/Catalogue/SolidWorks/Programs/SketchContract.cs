@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
         {"sk-mirror",new string[0]},
         {"sk-dynamic-mirror",new string[0]},
+        {"sk-linear-pattern",new[]{"spacing_mm"}},
         {"sketch-planar",new[]{"base_mm","height_mm"}},
         {"sk-segment",new string[0]},
         {"sk-circular-pattern",new string[0]},
@@ -63,6 +64,7 @@ public sealed partial class SolidWorksCapture
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
         {"sk-mirror","bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009"},
         {"sk-dynamic-mirror","9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d"},
+        {"sk-linear-pattern","ff576c169549e2948e9a2e91c4b1bd3191226e7fad86e99d5b151bc93dad6068"},
         {"sketch-planar","8f909cff9ec1b4d2922390a07fc0cf1e3563d9e2ae41fb3cab06c32b6383dbef"},
         {"sk-segment","4583b88e82c9015605a21b00694b619af247fa4d7b379ce8ef34a0bb98424a7d"},
         {"sk-circular-pattern","529ed9495504b57a23ce031615270a829a8c91967833bf46e85070617e4fb406"},
@@ -130,6 +132,7 @@ public sealed partial class SolidWorksCapture
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
             Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
         }
+        if(Recipe=="sk-linear-pattern") Check(NumberValue(Params,"spacing_mm")>=5 && NumberValue(Params,"spacing_mm")<=100,"Linear pattern spacing outside supported domain");
         if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
         if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");

@@ -7,6 +7,14 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sk-linear-pattern": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"spacing_mm":10}, "units": {"spacing_mm":"mm"}, "domains": {"spacing_mm":(5.0,100.0)},
+        "native_fields": {"spacing_mm":("RecipeProfile","profile.spacing_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("spacing_mm",12), "written_recipe_sha256": "ff576c169549e2948e9a2e91c4b1bd3191226e7fad86e99d5b151bc93dad6068",
+    },
     "sketch-planar": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

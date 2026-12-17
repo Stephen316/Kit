@@ -42,7 +42,12 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "sketch-planar":
+    if Recipe == "sk-linear-pattern":
+        for Index in range(4):
+            X=5+Index*Params["spacing_mm"]
+            Arc((X,5),(X+2,5),(X+2,5),2,2*pi,True)
+        Area,Regions=16*pi,4
+    elif Recipe == "sketch-planar":
         Base,Height=Params["base_mm"],Params["height_mm"]
         Chain([(0,0),(Base,0),(0,Height)],True)
         Area,Regions=Base*Height/2,1

@@ -66,7 +66,13 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="sketch-planar") {
+            if(Recipe=="sk-linear-pattern") {
+                var Source=Manager.CreateCircleByRadius(.005,.005,0,.002);
+                Check(Source!=null,"Create linear sketch pattern seed");
+                SketchRelation(Document,"sgFIXED",Source);
+                Manager.AddToDB=false; Document.ClearSelection2(true); Select(Source);
+                Check(Manager.CreateLinearSketchStepAndRepeat(4,1,Millimetres(Params,"spacing_mm"),0,0,0,"",true,false,false,false,false),"Create linear sketch pattern");
+            } else if(Recipe=="sketch-planar") {
                 double Base=Millimetres(Params,"base_mm"), Height=Millimetres(Params,"height_mm");
                 Manager.AddToDB=false;
                 var A=SketchLine(Document,0,0,Base*1000,0);
@@ -379,6 +385,12 @@ public sealed partial class SolidWorksCapture
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);
             }
         } finally { Manager.AddToDB=Previous; }
-        EndSketch(Document,Sketch,"RecipeProfile");
+        var Owner=EndSketch(Document,Sketch,"RecipeProfile");
+        if(Recipe=="sk-linear-pattern") {
+            var Candidates=Dimensions(Owner).Where(Dimension=>Dimension.DrivenState==2 && Math.Abs(Dimension.SystemValue-Millimetres(Params,"spacing_mm"))<1e-8).ToArray();
+            Check(Candidates.Length==1,"Linear pattern spacing must have exactly one native driving dimension");
+            Candidates[0].Name="spacing_mm";
+            Check(Candidates[0].Name=="spacing_mm","Name the native linear pattern spacing driver");
+        }
     }
 }
