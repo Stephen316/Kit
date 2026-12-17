@@ -11,8 +11,13 @@ def Observe(row, build):
     from convert import open_document
     Require(row[2]["case"]["recipe"] == "P03", "P03 control required")
     case = CaseEvidence(row)
+    return dict(tokens=case["tokens"], source=case["source"], observations=ObserveSamples(case["samples"], build))
+
+
+def ObserveSamples(samples, build):
+    from convert import open_document
     observations = []
-    for sample in case["samples"]:
+    for sample in samples:
         Require(sample["build"] == build, "different control build")
         features = [f for f in sample["native"]["feature_tree"]
                     if f["type"] == "Extrusion" and f.get("operation")]
@@ -43,24 +48,26 @@ def Observe(row, build):
                                  shape=signature + [[name]], depth_m=depth,
                                  scalar=scalar))
     Require(len({o["depth_m"] for o in observations}) >= 2, "control lacks edited depth")
-    return dict(tokens=case["tokens"], source=case["source"], observations=observations)
+    return observations
 
 
 def Learn(training_rows, validation_rows, build, exposed):
     Require(len(training_rows) >= 2 and len(validation_rows) >= 2, "two cases per cohort required")
+    cohorts = [[Observe(row, build) for row in rows] for rows in (training_rows, validation_rows)]
+    return LearnEvidence(cohorts[0], cohorts[1], build, exposed)
+
+
+def LearnEvidence(training, validation, build, exposed):
+    Require(len(training) >= 2 and len(validation) >= 2, "two cases per cohort required")
     seen = set()
-    cohorts = []
-    for rows, training in ((training_rows, True), (validation_rows, False)):
-        cohort = []
-        for row in rows:
-            evidence = Observe(row, build)
+    cohorts = [training, validation]
+    for cohort, is_training in zip(cohorts, (True, False), strict=True):
+        for evidence in cohort:
             tokens = set(evidence["tokens"])
             Require(seen.isdisjoint(tokens), "control evidence overlaps")
-            Require(tokens.issubset(exposed) if training else tokens.isdisjoint(exposed),
+            Require(tokens.issubset(exposed) if is_training else tokens.isdisjoint(exposed),
                     "training exposure or validation isolation failed")
             seen.update(tokens)
-            cohort.append(evidence)
-        cohorts.append(cohort)
     training, validation = cohorts
     shapes = []
     for case in training:
