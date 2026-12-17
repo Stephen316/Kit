@@ -46,8 +46,8 @@ public sealed partial class SolidWorksCapture
         Check(RelationPins.TryGetValue(Recipe,out Pin) && TextValue(Program,"recipe_sha256")==Pin,"Unbound relation recipe source");
         if(Recipe=="rel-normal") {
             var Seed=MapValue(Program["seed"]);
-            Check(Seed.Count==4 && TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-                && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Normal relation seed differs");
+            Check(Seed.Count==4 && TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+                && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Normal relation seed differs");
         } else Check(Program["seed"]==null,"Standalone relation cannot contain a seed");
         Check(Profile.Count==5 && TextValue(Profile,"kind")=="relation_geometry" && TextValue(Profile,"support")=="plane"
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0})
