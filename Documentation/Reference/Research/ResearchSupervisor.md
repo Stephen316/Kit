@@ -565,3 +565,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Competing extrusion controls](../../Changes/Research/Workers/SolidWorks/ExtrusionControlComparison.md) retain offline comparisons even when native capture is held.
 
 [Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
+
+[Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
