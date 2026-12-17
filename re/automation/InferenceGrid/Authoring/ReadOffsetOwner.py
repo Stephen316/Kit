@@ -36,4 +36,6 @@ def ReadOffsetOwner(raw, name, span):
                 from_object=boss["from_end_object"],
                 parameter_object=display["dimension"]["parameter_object"],
                 parameter_offset=display["dimension"]["value_offset"],
+                depth_metres=boss["depth_display"]["dimension"]["metres"],
+                depth_offset=boss["depth_display"]["dimension"]["value_offset"],
                 parameter_metres=display["dimension"]["metres"])
