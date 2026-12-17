@@ -561,3 +561,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Mass rule reload](../../Changes/Research/Workers/SolidWorks/Documents/MassRuleReload.md) covers publication reuse and automatic native measurement lookup.
 
 [Assembly working queue](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyWorkingQueue.md) describes automatic component intake and child holds.
+
+[Competing extrusion controls](../../Changes/Research/Workers/SolidWorks/ExtrusionControlComparison.md) retain offline comparisons even when native capture is held.
