@@ -96,3 +96,21 @@ candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Worke
 covers the already exposed controls only.
 For on-demand fresh-process checks of retained document-reopen captures, see
 [verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/Verification/DeferredCaptureEdit.md).
+## Restore the combined capture guard
+
+The combined operational guard can adopt an existing catalogue launcher through an identity-bound `adopt_process` receipt.
+Confirm guard exit before preparing a new deployment.
+Verify the launcher's PID, creation time, exact command, configuration hashes, and native descendant ancestry.
+Preserve the original launch baseline and refill counters.
+Remove stale adoption identities from completed cohorts.
+Register only sealed, unstarted successors through the stopped guard's deployment.
+
+Launch through hidden `Invoke-CimMethod Win32_Process Create` with detached startup information.
+Verify the guard interpreter separately from the virtual-environment launcher.
+Require advancing status timestamps, a live identity-matched adopted launcher, and the expected successor order.
+Retain the intervention receipt and original deployment before making changes.
+
+The 2026-12-10 [restoration entry](../../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md) records the exact incident and verification.
+Its incident script refuses changed identities and must not serve as a later general restart command.
+The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
+The [status-reader gotcha](../../Gotchas/Research/Supervisor/CaptureGuard/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.

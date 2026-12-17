@@ -66,6 +66,26 @@ The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-axis-
 Scope covers explicit typed revolution axis selection, the five-to-three host fallback and a non-cut successor cohort.
 Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
 The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
+PRs #566, #567 and #568 closed unmerged as superseded by #601; their exact tips, source branches, task links and unfinished conditions remain. This is not implementation acceptance. #569 also closed unmerged as superseded by #601; its original branch and unfinished acceptance remain.
+
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) preserves the source histories and task evidence for CaptureQueue20261209, B13-SW-COMBINED-PIN-20261210, B13-SW-GUARD-RESTORE-20261210, B13-SW-PARALLEL-CAPTURE and B13-SW-GUARD-RECOVERY-PARALLEL-20261210. Original delivery links and unfinished exits remain below. The #564 and #565 task cards link #601 and retain their In Progress statuses and owners; the #569 mapping remains unverified.
+
+## B13 generated capture concurrency follow-up
+
+Task `B13-SW-PARALLEL-CAPTURE` is owned by the parallel capture implementation agent.
+Branch `codex/parallel-capture-host` delivers future-cohort host selection and persistent startup-failure fallback.
+Original delivery [PR #568](https://github.com/TryUniCAD/Kit/pull/568) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the task remains blocked.
+Dependencies are the pinned desktop scheduler and separate guard restoration PR #567.
+Existing sealed cohorts, source pins, native ownership and accounting remain unchanged.
+The [change entry](../Changes/Research/Operations/ParallelCaptureHost.md) records the bounded scope.
+Local process smoke passed for selection, attachment failure, restart persistence and changed-host refusal.
+Patch compilation against the restored guard passed and preserved admission and progress-control expressions.
+Live deployment remains blocked because the guard is running without a verified live handover mechanism.
+Five-process native concurrency and memory acceptance remain unmeasured.
+Exit requires a custody-verified stopped-guard handover, preserved cohort hashes, retained operating evidence and current-head review.
+Project card `PVTI_lADOFJcHKs4BtfoKzhQKLTU` records this bounded scope separately from the broader B13 milestone.
+The task remains unfinished and does not change any conversion milestone.
+
 Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
 `A08-LocalLoaderEvidence` supplies a bounded local static-analysis capability under the
 [automation register](../Reference/Research/AutomationSteps.md#a08-localloaderevidence).
@@ -99,6 +119,9 @@ The active [A03 SQLite contention child](../Reference/Research/AutomationSteps.m
 repairs controller transaction recovery in a separate PR based on #554.
 Its disposable process evidence does not close B13's operating pilot or establish the historical crash's exact SQLite cause.
 Live project synchronization and current-head remote gates remain pending as recorded in the owning register. The consolidated delivery is [PR #600](https://github.com/TryUniCAD/Kit/pull/600).
+The bounded active investigation `A08-DecodeDeadlinePersistence` is tracked in the [automation register](../Reference/Research/AutomationSteps.md).
+Its [artifact reuse change](../Changes/Research/Controller/VerifiedArtifactReuse.md) addresses verified duplicate Windows persistence; historical deadline attribution and remote gates remain open.
+This child does not complete B03, B13 or a production CAD support milestone.
 
 `A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.
@@ -237,6 +260,21 @@ It depends on the exact PR 542 identity source and a verified current-target pro
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-ownertrace) records resource ownership, delivery and exit evidence.
 It leaves parent native ownership, retained controls, decoder qualification and the B03 product boundary open.
 The [change entry](../Changes/Research/Loader/SerializerOwnerTracing.md) describes the standalone operator contract.
+### B13-SW-CAPTURE-QUEUE-20261209
+
+The Sol implementation session owns the separate `fix/solidworks-routine-shutdown` delivery.
+Original delivery [PR #564](https://github.com/TryUniCAD/Kit/pull/564) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); this does not establish implementation acceptance.
+Its scope is owned routine shutdown, sealed forced-cleanup recovery and sustained native capture queue operation.
+It depends on the licensed serialized oracle and the pinned catalogue tools.
+Exit requires the Windows process regression, relevant existing local tests and a receipt for the deployed candidate pin.
+The tested implementation pin is `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`.
+Its idle native shutdown canary exited normally without forced cleanup.
+The first candidate capture and decoder jobs completed.
+The operator reports remote CI unavailable and authorizes deployment after those local checks.
+The 128-case queue and its six reserved property controls remain research work.
+An additional 128-case qualification cohort is prepared through the existing catalogue CLI.
+No feature-semantic, writer or native conversion acceptance milestone is complete.
+[Change entry](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md)
 
 ### B08-SW-ASSEMBLY-TESSELLATION
 
@@ -777,6 +815,13 @@ Keep remaining gaps, parked tasks and limitations visible.
 
 ## Immediate handoff
 
+Task `A08c-CircleDriving` repairs fractional SOLIDWORKS research circle authoring under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The circle repair implementation agent owns `fix/recipe-circle-driving-20261210`; original delivery [PR #565](https://github.com/TryUniCAD/Kit/pull/565) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601).
+Dependencies are the pinned Run04 evidence and an exclusive native replay window.
+Local Windows checks are the requested implementation gate because GitHub Actions is reported unavailable.
+Fresh native acceptance remains pending; B02, B03, B05 and the production snapshot remain unchanged.
+See [circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md).
+
 `A06g-BulkDecodedComparison` delivered the standalone command in [PR #273](https://github.com/TryUniCAD/Kit/pull/273), merged as `12b98c78`.
 It depends on the existing semantic comparator and codec and reads decoded JSON without running either decoder.
 The [owning register](../Reference/Research/AutomationSteps.md#a06g-bulkdecodedcomparison-standalone-bulk-command) links the final process evidence and queue acceptance.
@@ -1042,6 +1087,15 @@ The integration remains checking, with current-head C# source repairs and fresh 
 
 ## Native build failure diagnostics
 
+### B13-SW-COMBINED-PIN-20261210
+
+The combined-pin implementation sub-agent owns [draft PR #566](https://github.com/TryUniCAD/Kit/pull/566).
+This child of B13-SW-CAPTURE-QUEUE-20261209 and A08c-CircleDriving combines the implementations from PRs #564 and #565.
+Dependencies are local Windows regression evidence, preserved Run04 ownership and the serialized native oracle.
+The [combined capture entry](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md) records the immutable source and prepared successor cohorts.
+Exit requires a tested immutable pin, supported successor replacement, a clean first native settlement, strict circle measurement and the sealed deployment receipt.
+Native acceptance remains pending while Run04 owns the oracle; broader programme requirements remain open.
+
 Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
 Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.
 Scope is original build/units exceptions and separate document-cleanup diagnostics.
@@ -1148,3 +1202,17 @@ The current shared interactive profile blocks application until account migratio
 The production support boundary is unchanged.
 
 Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.
+## Capture guard restoration
+
+Task `B13-SW-GUARD-RESTORE-20261210` is a bounded operating child of B13.
+Owner: Stephen316 / guard restore implementation sub-agent, branch `codex/guard-restore-20261210`, runner OpenAI.
+Scope: diagnose guard 16300's exit, restore supervision around live Run07, and register sealed Run08 as its next successor.
+Dependencies: combined capture pin `3d6f8f40a9668cae963b901f21a0d6f6f3556509`, unchanged Run07 process custody, and the existing licensed serialized oracle.
+Delivery: [PR #567](https://github.com/TryUniCAD/Kit/pull/567); [PR #566](https://github.com/TryUniCAD/Kit/pull/566) retains combined capture implementation ownership.
+Status: checking; operational restoration passed. Delivery CI and configured current-head approval are unavailable because repository Actions is disabled.
+Exit: a fresh identity-bound adopted Run07, advancing live guard status after reader contention, and sealed Run08 registered next.
+Evidence: guard 17948 adopted launcher 24960; live status advanced after a seven-second protected reader; Run08 registration is queued.
+The [change entry](../Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md) records evidence and remaining limits.
+Run08 completion, future refill execution, the full B13 pilot, and production conversion acceptance remain open.
+
+Task B13-SW-GUARD-RECOVERY-PARALLEL-20261210, owner guard recovery implementation agent, repairs generated cohort counts before same-loop status publication on top of PR #568. Scope and exit evidence are in the [change entry](../Changes/Research/Operations/GuardGeneratedCountsRecovery.md). Run08 drained naturally before sealing; unchanged Run09 resumed at the idle boundary. Five-process concurrency/memory acceptance and current delivery review remain pending. Production milestones are unchanged.

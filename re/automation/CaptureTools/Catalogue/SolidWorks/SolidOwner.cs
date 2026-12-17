@@ -55,16 +55,25 @@ public static class SolidOwner
 
     static void Verify(Process process, string expected, long created, int session)
     {
-        if(process.HasExited || process.StartTime.ToUniversalTime().ToFileTimeUtc()!=created
-            || process.SessionId!=session)
-            throw new InvalidOperationException("The held SOLIDWORKS process identity changed during passive attachment");
+        if(process.HasExited)
+            throw new InvalidOperationException("The held SOLIDWORKS process exited during passive attachment pid="+process.Id+
+                " exit_code="+process.ExitCode);
+        long observedCreated=process.StartTime.ToUniversalTime().ToFileTimeUtc();
+        if(observedCreated!=created)
+            throw new InvalidOperationException("The held SOLIDWORKS process creation time changed during passive attachment pid="+process.Id+
+                " expected="+created+" observed="+observedCreated);
+        int observedSession=process.SessionId;
+        if(observedSession!=session)
+            throw new InvalidOperationException("The held SOLIDWORKS process session changed during passive attachment pid="+process.Id+
+                " expected="+session+" observed="+observedSession);
         var image=new StringBuilder(32768);
         int length=image.Capacity;
         if(!QueryFullProcessImageNameW(process.SafeHandle,0,image,ref length))
             throw new Win32Exception(Marshal.GetLastWin32Error(),"Could not read the held SOLIDWORKS process image");
         if(!String.Equals(Path.GetFullPath(image.ToString()),Path.GetFullPath(expected),
             StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("The held SOLIDWORKS process identity changed during passive attachment");
+            throw new InvalidOperationException("The held SOLIDWORKS process image changed during passive attachment pid="+process.Id+
+                " expected="+Path.GetFullPath(expected)+" observed="+Path.GetFullPath(image.ToString()));
     }
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds)
@@ -213,6 +222,39 @@ public static class SolidOwner
                 record["empty_session_exit_app_requested"]=true;
             }
         } catch(COMException error) { record["post_quit_transport_error"]=error.ErrorCode; }
+    }
+
+    internal static void StopRoutine(ISldWorks application, Process process, string repository, string output)
+    {
+        var record=new Dictionary<string,object> {
+            {"pid",process.Id},{"created",process.StartTime.ToUniversalTime().ToFileTimeUtc()},
+            {"normal_exit_requested",false},{"frame_handle",0L}
+        };
+        try {
+            if(application.GetProcessID()!=process.Id)
+                throw new InvalidOperationException("Routine shutdown lost its owned application");
+            int documents=application.GetDocumentCount();
+            record["documents_before_close"]=documents;
+            record["close_all_documents"]=documents==0 ? (object)null : application.CloseAllDocuments(true);
+            record["documents_after_close"]=application.GetDocumentCount();
+            if((documents!=0 && !(bool)record["close_all_documents"]) || (int)record["documents_after_close"]!=0)
+                throw new InvalidOperationException("Routine shutdown could not close its scratch documents");
+            CollectNativeReferences();
+            record["frame_handle"]=ReadFrameHandle(application);
+            CloseLastControl(application,process,repository,record);
+            record["normal_exit_method"]="last_background_document";
+            record["normal_exit_requested"]=true;
+        } catch(Exception error) {
+            record["failure"]=error.ToString();
+            throw;
+        } finally {
+            string path=Path.Combine(output,"routine-shutdown.json");
+            using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+                byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
+                stream.Write(bytes,0,bytes.Length);
+                stream.Flush(true);
+            }
+        }
     }
 
     static void RunOwnedCore(Process process, string executable, string repository,

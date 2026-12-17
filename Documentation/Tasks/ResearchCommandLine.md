@@ -31,6 +31,8 @@ See [shared repair ownership](../Changes/Research/Supervisor/Catalogue/Schedulin
 For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/Operations/RevolveAxisSelection.md).
 The correction requires native acceptance before an incident can be reported as repaired.
 For capture guard host records, see [the five-to-three fallback policy](../Changes/Research/Operations/CaptureHostFallbackLadder.md).
+For the scoped shutdown and circle-fix deployment, see the [combined capture pin](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md).
+Its receipts keep the active cohort on its original revision and select the combined revision only for fresh cohorts and refills.
 
 ## Purpose
 
@@ -398,6 +400,23 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Verify fractional circle authoring
+
+Use the [circle regression cases](../../re/automation/CaptureTools/Catalogue/SolidWorks/Regressions/CircleCases.json) with `--authoring-cases` and `--author-samples`.
+Select a fresh checkout pinned to the reviewed repair commit.
+Choose an unused directory outside the checkout.
+Pass the trusted SOLIDWORKS catalogue and host configuration.
+Add `--prepare-only` to write the plan without launching an application.
+The plan contains only the two selected cases and retains their edits, unit variant, principal-plane variants, and reopen checks.
+
+When SOLIDWORKS is free, run the same command without `--prepare-only` into another unused directory.
+An existing prepared-only directory cannot be resumed because it has no controller configuration.
+Keep one desktop batch per machine under `Local\KitResearchControllerOracle`.
+Preserve any existing SOLIDWORKS process and live capture directory.
+Inspect the requested and created diameter diagnostics, strict dimension checks, saved-file measurements, and both healthy controls.
+Process and compiler checks do not establish native geometry acceptance.
+See [fractional circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) for the defect and evidence limits.
+
 ## Read recipe availability
 
 `AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
@@ -441,6 +460,9 @@ plans keep their recorded grouping. See
 [larger SOLIDWORKS batches](../Changes/Research/Supervisor/Catalogue/LargeSolidWorksVerificationBatches.md).
 Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
+Routine shutdown records document closure and owned-process exit separately.
+Proved forced cleanup selects bounded fresh-process recovery without accepting the forced exit as normal.
+See [routine shutdown recovery](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md).
 New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.
@@ -766,6 +788,15 @@ The original canonical capture, source pins and saved-file evidence must remain 
 Partial neutral exports remain research envelopes with unresolved qualification flags.
 No model repair provider is configured.
 See [cache usage and verified limits](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md) for commands, layout requirements and process evidence.
+## Investigate decoder deadlines
+
+Separate input preparation, source pinning, public reader execution, cache persistence and result publication when profiling a deadline stop.
+Record wall time, CPU time, input hashes and the exact source revision for each stage.
+A small working set does not establish that the reader used the execution budget.
+Use copied sealed captures and a separate output directory; keep active stores and settled receipts unchanged.
+On Windows, repeated verified artifact intake avoids synchronizing disposable duplicate data, while new artifacts retain normal durability.
+The [artifact reuse change](../Changes/Research/Controller/VerifiedArtifactReuse.md) records measured boundaries and the remaining historical-attribution limit.
+Do not resize a deadline from an input-size or memory correlation alone.
 
 ## Related information
 

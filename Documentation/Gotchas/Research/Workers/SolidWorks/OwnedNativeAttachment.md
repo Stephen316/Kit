@@ -33,6 +33,13 @@ Cleanup records the original exception separately from cleanup exceptions. It
 always retains the owned process outcome and never releases or stops an unrelated
 application. A forced owned cleanup is recorded as a failure, not a normal exit.
 
+Parallel catalogue startup can end before attachment with exit code 1 and no
+established cause. Inspect the attempt's bounded native streams, stream receipt,
+startup failure receipt, worker log and lifetime together. Application events
+are time and executable-name matches, not proof that an event belongs to the
+held process. Event publication can lag the immediate query. See
+[startup observability](../../../../Changes/Research/Supervisor/Catalogue/SolidWorksStartupObservability.md).
+
 The three failed trials remain retained. Their sealed input hashes did not change.
 The final native evidence and its exact acceptance scope are recorded in
 [catalogue sample authoring](../../../../Changes/Research/Supervisor/Catalogue/CatalogueSampleAuthoring.md).

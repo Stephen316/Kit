@@ -1085,6 +1085,40 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "B13-SW-COMBINED-PIN-20261210",
+      "Boundary": "Combined shutdown and circle research pin; preserve active Run04 and replace only unstarted successors",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/566",
+          "Revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "A08c-CircleDriving",
+      "Boundary": "Fractional circle authoring guard and explicit driver; fresh native replay pending",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/565",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "CaptureQueue20261209",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3201,6 +3235,80 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608",
       "Exit": "Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge",
       "Blocker": "Native project synchronization and formal remote review or Actions unavailable under supplied operator constraints; runtime and retained-control qualification remain parent work"
+    },
+    {
+      "Id": "A08c-CircleDriving",
+      "Name": "Exact fractional circle authoring",
+      "Status": "checking",
+      "Owner": "circle repair implementation agent",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md",
+      "Branch": "fix/recipe-circle-driving-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/565",
+      "Exit": "Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases",
+      "Blocker": "Native replay awaits the exclusive oracle; configured approval remains unavailable"
+    },
+    {
+      "Id": "B13-SW-COMBINED-PIN-20261210",
+      "Name": "Combined shutdown and circle capture deployment",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "combined-pin implementation sub-agent t3-7f7e7acb-9e8c61e5d0b8b0a4",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md",
+      "Branch": "codex/combined-shutdown-circle-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/566",
+      "Exit": "Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt",
+      "Blocker": "Native replay waits for Run04 to release the serialized oracle; remote CI and configured approval remain separate readiness requirements"
+    },
+    {
+      "Id": "CaptureQueue20261209",
+      "Name": "Sustain SOLIDWORKS capture with owned shutdown recovery",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex gpt-6.1-sol implementation session t3-46546191-37f9bfb3594b7bdc",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md",
+      "Branch": "fix/solidworks-routine-shutdown",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564",
+      "Exit": "Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule",
+      "VerificationRevision": "9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3",
+      "Verification": "67 distinct selected local cases have passing results after setup correction; native idle shutdown exited normally without forced cleanup; first capture and decoder completed; 256 cases prepared through supported catalogue tooling",
+      "Blocker": "Current-head configured approval unavailable while GitHub Actions is disabled; remote CI is excluded from the operator-authorized local deployment gate; broader CAD and unsupported-family acceptance remain separate",
+      "ForgeObservation": "Documentation/Planning/CaptureQueueObservation.json"
+    },
+    {
+      "Id": "B13-SW-GUARD-RESTORE-20261210",
+      "Name": "Restore combined capture guard around live Run07",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "guard restore implementation sub-agent",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "B13"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md",
+      "Branch": "codex/guard-restore-20261210",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhQIbaQ",
+      "ExternalResource": "Existing Run07 licensed serialized native owner",
+      "Verification": "Guard 17948 adopted launcher 24960; reader-conflict smokes passed; Run08 queued; D:/KitRuns/RepairResults/GuardRestore-sol.json",
+      "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate",
+      "Blocker": "GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository; current-head CI and configured approval unavailable. Broader B13 pilot, Run08 completion and future refill execution remain open",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"
     }
   ],
   "Dependencies": {

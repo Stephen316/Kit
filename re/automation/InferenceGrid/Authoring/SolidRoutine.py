@@ -11,12 +11,13 @@ from uuid import uuid4
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from Records import read_record
 from Sessions import write_private
+from InferenceGrid.Authoring.RoutineFallback import FreshSolidHost, MarkFallback
 
 
 # an application lease belongs to the catalogue rather than an individual short-lived decoder worker
 @contextmanager
 def OwnSolidRoutine(Directory, SourceRoot, HostPath, Revision):
-    Host = read_record(HostPath)
+    Host = FreshSolidHost(read_record(HostPath))
     if Host.get("verification_mode") != "document_reopen":
         yield None
         return
@@ -48,17 +49,16 @@ def OwnSolidRoutine(Directory, SourceRoot, HostPath, Revision):
             write_private(Active, {"generation": Queue.name})
             Active.replace(QueueRoot / "Active.json")
             yield Owner
-            if Owner.poll() is not None:
+            if Owner.poll() is not None and not MarkFallback(Directory, Owner.poll()):
                 raise RuntimeError(f"SOLIDWORKS routine owner stopped; inspect {Queue}")
         finally:
             (Queue / "stop").touch(exist_ok=True)
             try:
-                status = Owner.wait(timeout=45)
+                status = Owner.wait(timeout=150)
                 if status == 73:
                     from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
-
                     raise OracleWaitEnd("routine capture deferred because the oracle is occupied")
-                if status != 0:
+                if status != 0 and not MarkFallback(Directory, status):
                     raise RuntimeError(f"routine owner cleanup failed; inspect {Queue}")
                 ready = read_record(Queue / "ready.json")
                 write_private(Queue / "OwnerExit.json", dict(revision=Revision, pid=ready["pid"],

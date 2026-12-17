@@ -11,7 +11,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | CaptureQueue20261209 |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:vertex-references | Vertex references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:edge-references | Edge references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:face-references | Face references | Unmapped — check current claims |
@@ -142,7 +142,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204, A04-MidplaneTermination |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:offset-start-extrude | Offset start extrude | CadCampaign20261204 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204, B13-SW-COMBINED-PIN-20261210, A08c-CircleDriving |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | PR244 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:cut-revolve | Cut revolve | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:thin-revolve | Thin revolve | PR247 |

@@ -25,7 +25,7 @@ class MemoryCompletion(Structure):
 
 
 class DesktopProcess:
-    def __init__(self, argv, cwd, *, stdout=None, hold_stdin=False, allow_descendants=False, environment=None, commit_limit_bytes=None):
+    def __init__(self, argv, cwd, *, stdout=None, stderr=None, hold_stdin=False, allow_descendants=False, environment=None, commit_limit_bytes=None):
         self.job = win32job.CreateJobObject(None, f"Local\\KitDesktop-{secrets.token_hex(24)}")
         if win32api.GetLastError() == 183:
             self.job.Close()
@@ -67,8 +67,9 @@ class DesktopProcess:
                     raise
             with open(os.devnull, "wb") as sink:
                 output = (stdout if stdout is not None else sink).fileno()
+                error_output = stderr.fileno() if stderr is not None else output
                 info = create_suspended(
-                    argv, cwd, os.environ if environment is None else environment, output, output, int(self.job), stdin=source, hidden=True
+                    argv, cwd, os.environ if environment is None else environment, output, error_output, int(self.job), stdin=source, hidden=True
                 )
                 self.handle = info.process
                 self.pid = int(info.pid)

@@ -251,10 +251,27 @@ Publication still requires current-revision CI, configured approval and separate
 The parent B13 pilot and production conversion acceptance remain unfinished.
 
 See [axis evidence](../../../re/solidworks/authoring/RevolveAxisSelection.md), [axis change](../../Changes/Research/Operations/RevolveAxisSelection.md) and [host policy](../../Changes/Research/Operations/CaptureHostFallbackLadder.md).
+PR #580 closed unmerged as superseded by #601; its exact tip and evidence remain in #601 and #603, and historical attribution remains open. This is not implementation acceptance.
+
+Capture operations replacement: [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains the source histories and original delivery evidence for A08c-SolidWorksStartupObservability, A08-DecodeDeadlinePersistence, A08c-CircleDriving, B13-SW-GUARD-RECOVERY-PARALLEL-20261210 and A08a-StaleLeaseDiagnostics. Their existing owners, dependencies, outstanding evidence and source PR links remain in force. Project task mappings for #559, #562 and #569 remain unverified. The #564 and #565 task cards link #601 and retain their In Progress statuses and owners.
+
+## A08-DecodeDeadlinePersistence
+
+Task `A08-DecodeDeadlinePersistence` is active, owned by Codex Sol 6.1 on `repair/catalogue-deadline-sol`.
+Scope: profile copied sealed decoder inputs and avoid redundant Windows artifact synchronization while preserving integrity and new-artifact durability.
+Dependencies: current main `218701b09e38ac8832d59273a0183dc17b3a5c55`, pinned incident runtime `c4978ddfe85e8b1dd61dfaa341481dee37b2cf54`, and independently retained captures.
+PR #554 owns cache/source preparation; PR #561 owns SQLite contention recovery.
+PRs #557, #559 and #560 retain their separate preflight, startup diagnostics and property-reader work.
+Original delivery [PR #562](https://github.com/TryUniCAD/Kit/pull/562) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601), with the [change entry](../../Changes/Research/Controller/VerifiedArtifactReuse.md) and [evidence record](../../../re/automation/Acceptance/DecodeDeadline/ArtifactReuseEvidence.json).
+Exit: real controller intake checks, byte-identical affected and held-out neutral outputs, measured duplicate synchronization avoidance, current-head CI and configured approval.
+Historical attribution of the live deadline stops and successful supervised deadline replay remain separate unfinished requirements.
+Project synchronization: field lookup succeeded, but paginated task lookup and retry returned the GitHub GraphQL rate limit before a native In Progress update could be verified.
+No live store, process, source pin, settled receipt, deadline or qualification was modified.
+The production support boundary and roadmap milestones are unchanged.
 
 ## A08a-StaleLeaseDiagnostics
 
-Owner: Codex research sub-agent. Scope: passive renewal timing and delayed-loop stack samples for two historical stale-lease incidents. Dependencies: existing A03 ownership and lease fencing and A08a supervision. Delivery: [PR #580](https://github.com/TryUniCAD/Kit/pull/580). Exit: process-boundary diagnostics, current-head CI and configured review; historical blocking cause remains unproven. No live capture or pinned source was changed. Related SQLite contention work remains separate in [PR #561](https://github.com/TryUniCAD/Kit/pull/561).
+Owner: Codex research sub-agent. Scope: passive renewal timing and delayed-loop stack samples for two historical stale-lease incidents. Dependencies: existing A03 ownership and lease fencing and A08a supervision. Delivery: [PR #580](https://github.com/TryUniCAD/Kit/pull/580); replacement [PR #601](https://github.com/TryUniCAD/Kit/pull/601) retains this scope, and [PR #603](https://github.com/TryUniCAD/Kit/pull/603) also contains its source history. Exit: process-boundary diagnostics, current-head CI and configured review; historical blocking cause remains unproven. No live capture or pinned source was changed. Related SQLite contention work remains separate in [PR #561](https://github.com/TryUniCAD/Kit/pull/561).
 
 The [change entry](../../Changes/Research/Supervisor/Runtime/PassiveLeaseTiming.md) describes the diagnostic limits. Initial project lookup failed because the GraphQL query was rejected. The corrected lookup located the organization project; diagnostic card `PVTI_lADOFJcHKs4BtfoKzhQUaoQ` was set to In Progress and its live status was verified.
 
@@ -283,6 +300,28 @@ Scope: prevent one cancelled resident-reader claim from failing healthy queued d
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
 The [change entry](../../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md) records the local process evidence. No live campaign, pinned checkout or settled ledger record is modified.
+## Status and ownership
+
+Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.
+Scope: guard typed circle creation and explicitly drive fractional diameters while retaining strict measurement.
+Dependencies: failure pin `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`, original Run04 receipts, and an exclusive native replay window.
+The [project card](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=335939062) records its scoped owner and verified In Progress status.
+Original delivery [PR #565](https://github.com/TryUniCAD/Kit/pull/565) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); measured native replay remains pending.
+Exit: local Windows process and interop compilation checks, configured review, and fresh native replay of both failures with unchanged tolerance.
+Native replay is held while the live capture owns SOLIDWORKS. No live run or pinned checkout is changed.
+The [change entry](../../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) records the evidence limits.
+All 209 selected local Windows checks passed. The three decimal cases also passed the shared shard completeness check.
+The exact native snap or relation mechanism remains unproven; production conversion acceptance remains open.
+
+Task `A08c-SolidWorksStartupObservability` is active, owned by Codex on
+`codex/solidworks-startup-observability`. Scope: retain bounded native streams,
+held-process startup exit evidence and matching Windows events for catalogue
+attempts. It depends on the existing desktop admission, ownership and recovery
+controls. Original delivery [PR #559](https://github.com/TryUniCAD/Kit/pull/559) closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601). Exit requires
+process-boundary evidence, current-head CI and configured review; live native
+failure evidence remains pending. The project card lookup was retried but the
+GitHub API rate limit prevented inventory and status verification. This work does not claim a
+startup repair or CAD acceptance. See [startup observability](../../Changes/Research/Supervisor/Catalogue/SolidWorksStartupObservability.md).
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
 
@@ -2916,3 +2955,10 @@ Pending project updates are the child claim, native In Progress status, agent/ru
 Remote readback at source commit `ec5a33bcbae015770f3434f0bf08c3cb705567cc` found a mergeable PR but no qualifying CI or configured approval.
 The external code-owner report failed; its accompanying review was skipped because the integration had no remaining credits.
 This child is not formally merge-ready, and no merge, queue enrollment or watch was requested.
+## B13-SW-GuardRecoveryParallel
+
+Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery implementation agent. It depends on PR #568 and the pinned capture deployment. The active scope fixes counts initialization before generated entries reach the same-loop status summary and retains stopped-guard custody evidence. The [change entry](../../Changes/Research/Operations/GuardGeneratedCountsRecovery.md) records local regression and resumed capture evidence. Original progress baselines, sealed Run09 and source/configuration pins are preserved. Run08 drained before sealing, so no surviving owner required adoption. Exit still requires current delivery review and five-process native concurrency/memory evidence; conversion qualification remains separate.
+
+Project synchronization was attempted after the recovery. PR #568 has no directly linked project item; the broader native project inventory request failed with an API rate-limit error. Updating and reading back the existing capture task card remains pending; no remote status change is claimed.
+
+Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568, closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.

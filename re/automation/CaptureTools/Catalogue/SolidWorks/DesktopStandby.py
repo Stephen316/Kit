@@ -17,6 +17,7 @@ class StandbyProcess:
     started: float
     deadline: float
     ready: float | None = None
+    streams: tuple = ()
 
 
 class DesktopStandby:
@@ -118,12 +119,14 @@ class DesktopStandby:
                 or self.desktop.launch_delay()):
             return
         started = time()
+        folder = Path(mkdtemp(prefix="standby-start-", dir=self.desktop.root))
+        streams = []
         try:
-            cad = self.desktop.start_native()
+            cad = self.desktop.start_native(folder=folder, streams=streams)
         except OSError as error:
             capacity.phase_event("standby_launch_failed", "", failure=str(error))
             return
-        entry = StandbyProcess(cad, 0, started, monotonic()+120)
+        entry = StandbyProcess(cad, 0, started, monotonic()+120, streams=tuple(streams))
         self.available.append(entry)
         capacity.track(cad, "standby")
         capacity.starting_pids.add(cad.pid)
@@ -149,6 +152,8 @@ class DesktopStandby:
                             cad.close()
                 life["cleanup_failure"] = str(error)
             finally:
+                for stream in entry.streams:
+                    stream.thread.join(timeout=0.25)
                 self.desktop.release_hang(cad.pid)
                 with self.capacity.condition:
                     self.capacity.phase_event("standby_discarded", "", **life)

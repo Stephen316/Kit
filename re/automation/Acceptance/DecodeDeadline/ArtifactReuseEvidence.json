@@ -1,0 +1,978 @@
+{
+  "schema": 1,
+  "task": "A08-DecodeDeadlinePersistence",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/562",
+  "outcome": "fix_unverified",
+  "scope": "verified duplicate Windows artifact reuse; historical deadline attribution and supervised deadline acceptance remain unverified",
+  "incident_source": "c4978ddfe85e8b1dd61dfaa341481dee37b2cf54",
+  "delivery_base": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "replacement": {
+    "path": "re/automation/Artifacts.py",
+    "sha256": "09a537585b4c2b5ab92d723832b631720d09bca43b1eff314aabcb1741f4c654"
+  },
+  "sealed_inputs": {
+    "capture_receipt": "dbaa9b3a2aed1a93f64eaa7bbc9bd62ffae169f83f5a312e2c7cb74605524178",
+    "capture_result": "b04d8e382844390532fb6e26789e6801173fe76d264666aaf4dfb84a52715b67",
+    "affected_bundles": [
+      "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a",
+      "b2d92434f78d70b6a432bfb43fa1ed83030f7ea953cfa78de7dfcbe0e211cb01"
+    ],
+    "held_out_bundle": "53624abb64b85f36e557baf244792aaa10c635f4ae3a4311ce84bb7a6452035e"
+  },
+  "claims": [
+    {
+      "classification": "proven_from_source",
+      "claim": "catalogue decoder jobs inherit the 300 second execution timeout; it includes preparation and execution",
+      "source": [
+        "re/automation/Records.py",
+        "re/automation/Ledger.py",
+        "re/automation/Sessions.py",
+        "re/automation/InferenceGrid/Authoring/SubmitSolidBatch.py"
+      ]
+    },
+    {
+      "classification": "correlation",
+      "claim": "two reported live retry attempts stopped at deadline after 346.844 and 342.969 seconds; process-group peak memory was 45023232 and 44404736 bytes; the stacks are unavailable"
+    },
+    {
+      "classification": "reproduced",
+      "claim": "same sealed inputs complete uncached in 35.162 and 20.432 seconds under profiling; this omits the authenticated live cache store and is not a full live job replay"
+    },
+    {
+      "classification": "reproduced",
+      "claim": "private cold failure-cache replay exceeds 300 seconds before finishing its first affected eight-archive bundle; stack samples include artifact synchronization inside occurrence publication"
+    },
+    {
+      "classification": "proven_from_source",
+      "claim": "baseline duplicate record and file intake synchronize a temporary duplicate before detecting the existing target"
+    },
+    {
+      "classification": "reproduced",
+      "claim": "candidate duplicate intake performs zero fsync calls and returns the same content hashes while retaining stored-content verification"
+    },
+    {
+      "classification": "reproduced",
+      "claim": "all 24 public CLI reports and document artifact bytes match exactly, with 16 affected and 8 held-out inputs; all remain unresolved"
+    },
+    {
+      "classification": "unproven",
+      "claim": "historical live timeout attribution, CPU contention, and an input-size or history-based deadline rule remain unestablished"
+    }
+  ],
+  "duplicate_comparison": [
+    {
+      "variant": "baseline",
+      "kind": "record",
+      "seconds": 12.418845399995917,
+      "sync_calls": 1,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "baseline",
+      "kind": "record",
+      "seconds": 7.549444200005382,
+      "sync_calls": 1,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "baseline",
+      "kind": "record",
+      "seconds": 22.93389759999991,
+      "sync_calls": 1,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "baseline",
+      "kind": "file",
+      "seconds": 0.16718209999089595,
+      "sync_calls": 1,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    },
+    {
+      "variant": "baseline",
+      "kind": "file",
+      "seconds": 0.1563428999943426,
+      "sync_calls": 1,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    },
+    {
+      "variant": "baseline",
+      "kind": "file",
+      "seconds": 2.0658288999984507,
+      "sync_calls": 1,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    },
+    {
+      "variant": "candidate",
+      "kind": "record",
+      "seconds": 0.0012438000121619552,
+      "sync_calls": 0,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "candidate",
+      "kind": "record",
+      "seconds": 0.0012376999948173761,
+      "sync_calls": 0,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "candidate",
+      "kind": "record",
+      "seconds": 0.0012592999992193654,
+      "sync_calls": 0,
+      "sha256": "f72e582c2c4d94a5a8e64b7b3bd3b7cafa9666ef8b2e4ef3e7f9ae6e69cebd3b"
+    },
+    {
+      "variant": "candidate",
+      "kind": "file",
+      "seconds": 0.0044550999882631,
+      "sync_calls": 0,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    },
+    {
+      "variant": "candidate",
+      "kind": "file",
+      "seconds": 0.004416700001456775,
+      "sync_calls": 0,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    },
+    {
+      "variant": "candidate",
+      "kind": "file",
+      "seconds": 0.00458480000088457,
+      "sync_calls": 0,
+      "sha256": "2da500a27879fa91079576f5355837d3311208c8df3b25aa11f6e1173ec1d03a"
+    }
+  ],
+  "public_replay": {
+    "equal": true,
+    "archives": 24,
+    "affected": 16,
+    "held_out": 8,
+    "public_options": {
+      "strict": true,
+      "include_brep": false,
+      "include_tessellation": false
+    },
+    "rows": [
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "256ba1ba5bf8372b51150700c6aa5ee8c78f726e4614f741a83ca4d0e2fafea5",
+        "neutral_sha256": "e32f3a03ff12b4c4474c379ab8c90c8a5fd0c0fd4c2def1fdee4c12f8618cce3",
+        "artifact_sha256": "2fa7af60ff4166401795bcb059a7e5c7c6682ddd5a0a83ff6aed61355bd4f327",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "b890bc7621c5829f4f7e54c039c256642bf128d6cd261d3ac5b6b319be1f3bfe",
+        "neutral_sha256": "2104a25d4695cfd9b4e73942552de4e26c1477df94db09f754890955051bc7ba",
+        "artifact_sha256": "9d966870bdfa9414c669040d6f5295cb6cd7d7e8a63daea83638ae3f8a32571c",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+        "source_sha256": "24c26c7b46424ce2d16051b5cc59a93b0ecf3c4449179e13cfaa06bfb9846a74",
+        "neutral_sha256": "909df90592a844111b0a7ebc233ef8e6be9b88a6aed7637d2f4d24f9bec3a51f",
+        "artifact_sha256": "33a011bb2591a0ce55451d26592b68ce4eeb602a6bf407ef1cef759cc39b3e40",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+        "source_sha256": "7e7c82add8cee655841abd165731410419837e10fa082eac83995b390449f076",
+        "neutral_sha256": "1096297bf6e0dd1cfcff6dce38057eba1619bf1aa883b6fbe85f89e242f4c127",
+        "artifact_sha256": "6fdc6e1236c6880ba7df57546f2698b554ace87762a77b64153fa381cf63a633",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+        "source_sha256": "f508351f3e30e2dfdfbdf93321c2b50d451aadac74ed9dc1c87cc412720bb1eb",
+        "neutral_sha256": "88b8992a895401ebc360ee64adbcd81a3d49e541017d1d7fa9c97b9bd59b2a4a",
+        "artifact_sha256": "d0da6d242d4479fe35571dadf51365ee5dec9f776c86bc1a4f2efab277168487",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+        "source_sha256": "72a2127721ab3aba604fd2885d21778393e9b897c1679ac8f06f702ece37ca8a",
+        "neutral_sha256": "29aa345fc0c78b95e8c59486a878495563a02b9ef1d19fffece30d057d4a5cf2",
+        "artifact_sha256": "1b05b3109ff490952f6c11d0a0ac4888d412e84f1a848d56ccb5cb66632d6fb2",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-edit-width_mm-135.384375.SLDPRT",
+        "source_sha256": "b6fc67f079a0accf053de45add356d066383e4f52412784dad8ce505b131c1b6",
+        "neutral_sha256": "ad302f150458f6319fbbcb9655efe4627205388dfaeca5e891bb4fa9643cca22",
+        "artifact_sha256": "f16d8fb4cc7037fb366595510f3f7c3b9d816e8f8db5685992837ed8ac73779a",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9698b82d8b2be347",
+        "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+        "source_sha256": "f446df0616d134fb58f2d9e261785957aaef8c5ccce8cf5c3d8664ea1ed88532",
+        "neutral_sha256": "df25457a693eccead6dcb65e98b30aa1dbf6b89013649241d0231dd27b80789b",
+        "artifact_sha256": "fd411faf3244f9fd34314f33a5bfa3d61a9da86e8b4fc0666d11d6085e0cc4c0",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "fcdf1151cda869a7c448aa43f90395077bdacd7689a842c62bb44e78af44d6d6",
+        "neutral_sha256": "bba578aa9ddfcc3f5619477eb7de1574869eb76eb29fa42c2bfdc92af4d8ad65",
+        "artifact_sha256": "6276404f803473f81d20c6ab15388a34d87cd668a6ce591094d7da17944a3ec5",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "783ef8c6d91478246883606f86f67b5a72ac0f8e511b5bf20734f54b09557a8b",
+        "neutral_sha256": "1cd605d85e4e84ffd58f89241091268f76e4e5fcd26f792d65580f654f97ecb0",
+        "artifact_sha256": "df910514f717622bcd873102ecb1daa6b7f272a1327700da955a37904dce0baa",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-direction-negative.SLDPRT",
+        "source_sha256": "114f9cf3804a3c0c0e0ce11ac0de53a721bca5ecc5fa27add2870908739459f5",
+        "neutral_sha256": "0f9d7625f762eab583e62177f387d3c51f27ed3c5503e4f703abb30a2440c7c9",
+        "artifact_sha256": "366e9228a4d117f93de5b3873302840892c6043e74027872fd608e219bca6855",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-edit-depth_mm-11.SLDPRT",
+        "source_sha256": "d372dde864e1e298e71dd4b30c0da567403b2d313ce6fd1cd1e5b0f0c240feba",
+        "neutral_sha256": "2acbc305dcc53077bd7b44663f3ab81f76a0a6062a37c029d602fbe443391785",
+        "artifact_sha256": "e05b794e610cccb7843aa52b01f3718602618c960a0ca600da87e14b64e75ede",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-edit-height_mm-22.SLDPRT",
+        "source_sha256": "87198c39cede67515998146085896eb5ec7980da63cf3310440758fa047ed9d7",
+        "neutral_sha256": "4de4f51632ab9168021e8f397a2fe52354f67845c396a553e6d18b7538cd7291",
+        "artifact_sha256": "44f7af18d5be311da298e5a5f334891608cec862e27dacaf4a6a266228be4b8a",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-edit-width_mm-70.60625.SLDPRT",
+        "source_sha256": "cad21ba9100936a97137c9aa73533440ac7b33604a8832a0ce29619ec38811c2",
+        "neutral_sha256": "f05071ce8e50609d860f6b7d391b036bcc0aac82544f642f5e0e404aa95586e3",
+        "artifact_sha256": "110eafa5ab13c3df9f2bb0da342c148d11ffadd22ca78f21e56a3e92b86658ef",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-plane-yz.SLDPRT",
+        "source_sha256": "61e4099e815ae7f9857e4dabbf95f619a442524552e41577d9d38e56ed559118",
+        "neutral_sha256": "dcae35a00856568c85024f7247f3213fb04532c80082890c4d3fed4dc785ef87",
+        "artifact_sha256": "5d2ce1bb366b87c6193d3a4379046fd0da365177c592d09f7c9a29a4fc1dbdb6",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:9cb72efe4b6089c9",
+        "file": "P03-solidworks-units-inch.SLDPRT",
+        "source_sha256": "660afbb0ce5a51035180f00952fe856ea6b13aad01007b182073c11594a405f6",
+        "neutral_sha256": "384cedcc93b6c2435e9644da168552efa64feaccf4bf50acf79d7b9aa65d1f31",
+        "artifact_sha256": "8dfa3d300fd509098bb8ba690fa9d196457a3b07b2e0ea281eab639ef79389fe",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "9d21ac12a4cd4d5c03f32e99c66a1ba82777bc842daf9cf3ce4193215b160cf4",
+        "neutral_sha256": "8427fa5cf26b91c98c54ac60b2f126558ef49922ccf2f1cb8f33ea4133dda961",
+        "artifact_sha256": "7e45ea1809c93ef483071405dd44585c29331a6d7d410f0db0d397a6aec318f7",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+        "source_sha256": "07a471e41a691a11cda64334f0de321efc12d41ac40385e2b59b3d4ac7f682e4",
+        "neutral_sha256": "c151ca977181faa14caa60572407243a79e6334f0008031d332ebe72cf0076a0",
+        "artifact_sha256": "84170a5229b0419bf5cba6006dddb169203f65e0ac6a091fb5e3e96d5c4ba458",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+        "source_sha256": "79bcdd78070804fe533552aa7827feedb893e1aeeb862d019207347ad5ed1472",
+        "neutral_sha256": "fd2ef53c819e1b509e5ea69d9cc409a3e284bcd524209481cb40ceb290ec0b1d",
+        "artifact_sha256": "c4ce760ac58d1195ac95a51f2112c8696c7d994c745bad191b499aa0a58ad316",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+        "source_sha256": "2f2c7c3164f7b0d75ba94dcdf5214081282ea12bc01ada8d7705d47a61c4ebcd",
+        "neutral_sha256": "3b229df45605528830034a36990917f41bda0b2120e2710628ee889a4eb46ed0",
+        "artifact_sha256": "1a9e90774a9a0fc49cf105b5b9255c266da7a0fef46b59dc22727754a1a4f7f8",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-edit-depth_mm-2.821875.SLDPRT",
+        "source_sha256": "5f9cf80f104ae910810436a658b3b11124267fbc2b81231b8aeddafbd1274c82",
+        "neutral_sha256": "62e8939e5499841c5ab6e59620ab1b28a2d49beba9c02a940b471ea432e7a43b",
+        "artifact_sha256": "d40d0c66f694eea9405672282debff8e88f54f3dc688611ccdbf6dc0a90fadee",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+        "source_sha256": "df00a6287f1ef5d04ef08b16cb3a1f791f7a34cd8c7e01df7e2c596ccfd078d5",
+        "neutral_sha256": "9a6e8b440ab4b5788905af5236c3134afb7815369197f5e2a054ccd8cce87474",
+        "artifact_sha256": "c5a78ab4e00e99c08284ce174e871a5ea2b92ccf745e3adbecccddad49afc7f5",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+        "source_sha256": "b399c456a1ef7ba906a56209354bf659f40e5b9260408b4de5bec5ec7b994384",
+        "neutral_sha256": "0fb6256da374a309a3bb0721e8834a34c5b3fedff0772b6cb7e84eadf012f2e9",
+        "artifact_sha256": "822f8e5259a56d834350157b934f84e9f8d5e08ad4ad74c606780df4b6bc9543",
+        "status": "unresolved"
+      },
+      {
+        "sample": "solidworks:a31cecc2cbd7ca48",
+        "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+        "source_sha256": "68b91900147e1de843d2616ea0c25df03009e6471971fbb5c737060324827fdb",
+        "neutral_sha256": "6773aff19f52e3094118a1194ac46cab91356eeb5f487171e28bacf103eb9405",
+        "artifact_sha256": "acb3dbefa5e5fac70ad2fee6bec59aaa512abac634d23a161edfda47aefcd186",
+        "status": "unresolved"
+      }
+    ],
+    "qualification": "unresolved; portable completeness and native acceptance remain unestablished"
+  },
+  "baseline_profile": {
+    "stages": [
+      {
+        "stage": "public_decode_document",
+        "wall": 4.416901799995685,
+        "cpu": 4.359375
+      },
+      {
+        "stage": "research_evidence",
+        "wall": 0.5878133999940474,
+        "cpu": 0.59375
+      },
+      {
+        "stage": "affected0",
+        "wall": 35.16235549999692,
+        "cpu": 25.40625
+      },
+      {
+        "stage": "affected3",
+        "wall": 20.43232199999329,
+        "cpu": 18.84375
+      },
+      {
+        "stage": "heldout0",
+        "wall": 0.9367863000079524,
+        "cpu": 0.921875
+      },
+      {
+        "stage": "heldout1",
+        "wall": 0.8381324999936623,
+        "cpu": 0.828125
+      },
+      {
+        "stage": "heldout2",
+        "wall": 0.844933200001833,
+        "cpu": 0.84375
+      },
+      {
+        "stage": "heldout3",
+        "wall": 0.8545556000026409,
+        "cpu": 0.859375
+      },
+      {
+        "stage": "heldout4",
+        "wall": 0.9574141999910353,
+        "cpu": 0.953125
+      },
+      {
+        "stage": "heldout5",
+        "wall": 0.9101894000050379,
+        "cpu": 0.90625
+      },
+      {
+        "stage": "heldout6",
+        "wall": 0.8613755000114907,
+        "cpu": 0.84375
+      },
+      {
+        "stage": "heldout7",
+        "wall": 1.0051590999937616,
+        "cpu": 1.0
+      },
+      {
+        "stage": "cache_init_cold",
+        "wall": 8.62435140000889,
+        "cpu": 5.109375
+      },
+      {
+        "stage": "artifact_record_cold",
+        "wall": 1.5200666000018828,
+        "cpu": 0.0
+      },
+      {
+        "stage": "artifact_record_duplicate",
+        "wall": 0.16192399999999907,
+        "cpu": 0.0
+      },
+      {
+        "stage": "artifact_record_duplicate_again",
+        "wall": 0.2084058000036748,
+        "cpu": 0.0
+      },
+      {
+        "stage": "artifact_file_cold",
+        "wall": 1.5125070000067353,
+        "cpu": 0.0
+      },
+      {
+        "stage": "artifact_file_duplicate",
+        "wall": 1.2536672999995062,
+        "cpu": 0.0
+      },
+      {
+        "stage": "artifact_file_duplicate_again",
+        "wall": 0.10293719999026507,
+        "cpu": 0.0
+      },
+      {
+        "stage": "cache_cold_affected0_0",
+        "wall": 37.045453699989594,
+        "cpu": 7.0625
+      },
+      {
+        "stage": "cache_cold_affected0_1",
+        "wall": 41.12529720000748,
+        "cpu": 1.09375
+      },
+      {
+        "stage": "cache_cold_affected0_2",
+        "wall": 26.8303842000023,
+        "cpu": 1.078125
+      },
+      {
+        "stage": "cache_cold_affected0_3",
+        "wall": 53.87202189999516,
+        "cpu": 1.359375
+      },
+      {
+        "stage": "cache_cold_affected0_4",
+        "wall": 43.27211340000213,
+        "cpu": 1.25
+      },
+      {
+        "stage": "cache_cold_affected0_5",
+        "wall": 139.2485355999961,
+        "cpu": 1.1875
+      },
+      {
+        "stage": "cache_cold_affected0_6",
+        "wall": 29.13309269999445,
+        "cpu": 1.546875
+      },
+      {
+        "stage": "cache_cold_affected0_7",
+        "wall": 9.013244100002339,
+        "cpu": 1.546875
+      },
+      {
+        "stage": "cache_cold_affected3_0",
+        "wall": 36.55734400000074,
+        "cpu": 1.6875
+      },
+      {
+        "stage": "cache_cold_affected3_1",
+        "wall": 74.90230809999048,
+        "cpu": 1.921875
+      },
+      {
+        "stage": "cache_cold_affected3_2",
+        "wall": 94.76330960000632,
+        "cpu": 1.609375
+      },
+      {
+        "stage": "cache_cold_affected3_3",
+        "wall": 8.623667399995611,
+        "cpu": 1.3125
+      },
+      {
+        "stage": "cache_cold_affected3_4",
+        "wall": 7.811197499991977,
+        "cpu": 1.453125
+      },
+      {
+        "stage": "cache_cold_affected3_5",
+        "wall": 29.851651999997557,
+        "cpu": 1.265625
+      },
+      {
+        "stage": "cache_cold_affected3_6",
+        "wall": 22.223644800003967,
+        "cpu": 1.390625
+      },
+      {
+        "stage": "cache_cold_affected3_7",
+        "wall": 64.4823660000111,
+        "cpu": 1.46875
+      },
+      {
+        "stage": "cache_check_cold",
+        "wall": 9.107479400001466,
+        "cpu": 7.546875
+      },
+      {
+        "stage": "cache_init_warm",
+        "wall": 13.744888000001083,
+        "cpu": 6.21875
+      },
+      {
+        "stage": "cache_warm_affected0_0",
+        "wall": 13.248465900003794,
+        "cpu": 0.234375
+      },
+      {
+        "stage": "cache_warm_affected0_1",
+        "wall": 2.4283340999973007,
+        "cpu": 0.171875
+      },
+      {
+        "stage": "cache_warm_affected0_2",
+        "wall": 19.937246799992863,
+        "cpu": 0.15625
+      },
+      {
+        "stage": "cache_warm_affected0_3",
+        "wall": 3.38669949999894,
+        "cpu": 0.171875
+      },
+      {
+        "stage": "cache_warm_affected0_4",
+        "wall": 1.8351494999951683,
+        "cpu": 0.140625
+      },
+      {
+        "stage": "cache_warm_affected0_5",
+        "wall": 1.5382919999974547,
+        "cpu": 0.140625
+      },
+      {
+        "stage": "cache_warm_affected0_6",
+        "wall": 1.9437489000119967,
+        "cpu": 0.15625
+      },
+      {
+        "stage": "cache_warm_affected0_7",
+        "wall": 1.2787497000099393,
+        "cpu": 0.15625
+      },
+      {
+        "stage": "cache_warm_affected3_0",
+        "wall": 2.9690273000014713,
+        "cpu": 0.140625
+      },
+      {
+        "stage": "cache_warm_affected3_1",
+        "wall": 1.1955186999985017,
+        "cpu": 0.15625
+      },
+      {
+        "stage": "cache_warm_affected3_2",
+        "wall": 1.1611739000072703,
+        "cpu": 0.171875
+      },
+      {
+        "stage": "cache_warm_affected3_3",
+        "wall": 66.12545609999506,
+        "cpu": 0.15625
+      },
+      {
+        "stage": "cache_warm_affected3_4",
+        "wall": 1.915174299996579,
+        "cpu": 0.1875
+      },
+      {
+        "stage": "cache_warm_affected3_5",
+        "wall": 3.3555352999974275,
+        "cpu": 0.234375
+      },
+      {
+        "stage": "cache_warm_affected3_6",
+        "wall": 2.2127402999904007,
+        "cpu": 0.1875
+      },
+      {
+        "stage": "cache_warm_affected3_7",
+        "wall": 1.7823924999975134,
+        "cpu": 0.296875
+      },
+      {
+        "stage": "cache_check_warm",
+        "wall": 47.539496400000644,
+        "cpu": 8.5625
+      }
+    ],
+    "cache_stats": [
+      {
+        "label": "cold",
+        "stats": {
+          "available": true,
+          "unavailable_reason": null,
+          "public_decode_document": {
+            "hits": 0,
+            "misses": 16
+          },
+          "research_evidence": {
+            "hits": 0,
+            "misses": 16
+          },
+          "seconds": 718.7534016999998,
+          "saved_compute_seconds": 0.0,
+          "source_pins": {
+            "public_decode_document": {
+              "revision": "1bb5f3bc745b182fdfc61f5a9dae723287fdbe79c9e1f7458cca8bb2c93db297",
+              "manifest_sha256": "01582a55d3216fff1cbf86b91a040b0c214943f641113f245011dd47216f5e79"
+            },
+            "research_evidence": {
+              "revision": "1fd6a26780c36dd2952ac10504c9c3c94d1603462b055395033cd8ef54124b70",
+              "manifest_sha256": "30b863839d33104762d7727c68c23b7800fc825a44a99c134b124a36fe8351f2"
+            }
+          }
+        }
+      },
+      {
+        "label": "warm",
+        "stats": {
+          "available": true,
+          "unavailable_reason": null,
+          "public_decode_document": {
+            "hits": 16,
+            "misses": 0
+          },
+          "research_evidence": {
+            "hits": 16,
+            "misses": 0
+          },
+          "seconds": 126.31154230004176,
+          "saved_compute_seconds": 25.490662100011832,
+          "source_pins": {
+            "public_decode_document": {
+              "revision": "1bb5f3bc745b182fdfc61f5a9dae723287fdbe79c9e1f7458cca8bb2c93db297",
+              "manifest_sha256": "01582a55d3216fff1cbf86b91a040b0c214943f641113f245011dd47216f5e79"
+            },
+            "research_evidence": {
+              "revision": "1fd6a26780c36dd2952ac10504c9c3c94d1603462b055395033cd8ef54124b70",
+              "manifest_sha256": "30b863839d33104762d7727c68c23b7800fc825a44a99c134b124a36fe8351f2"
+            }
+          }
+        }
+      }
+    ],
+    "completed": true
+  },
+  "candidate_cache_profile": {
+    "stages": [
+      {
+        "stage": "cache_init_cold",
+        "wall": 30.610870299991802,
+        "cpu": 6.046875
+      },
+      {
+        "stage": "cache_cold_affected0_0",
+        "wall": 17.467330999992555,
+        "cpu": 9.375
+      },
+      {
+        "stage": "cache_cold_affected0_1",
+        "wall": 6.704718700013473,
+        "cpu": 1.296875
+      },
+      {
+        "stage": "cache_cold_affected0_2",
+        "wall": 29.308986999996705,
+        "cpu": 1.296875
+      },
+      {
+        "stage": "cache_cold_affected0_3",
+        "wall": 13.866820900002494,
+        "cpu": 1.453125
+      },
+      {
+        "stage": "cache_cold_affected0_4",
+        "wall": 52.958835800003726,
+        "cpu": 1.140625
+      },
+      {
+        "stage": "cache_cold_affected0_5",
+        "wall": 25.124753600000986,
+        "cpu": 1.421875
+      },
+      {
+        "stage": "cache_cold_affected0_6",
+        "wall": 31.151258999991114,
+        "cpu": 1.5
+      },
+      {
+        "stage": "cache_cold_affected0_7",
+        "wall": 23.485454399997252,
+        "cpu": 1.578125
+      },
+      {
+        "stage": "cache_cold_affected3_0",
+        "wall": 5.016995699988911,
+        "cpu": 1.1875
+      },
+      {
+        "stage": "cache_cold_affected3_1",
+        "wall": 3.7522276999952737,
+        "cpu": 1.0625
+      },
+      {
+        "stage": "cache_cold_affected3_2",
+        "wall": 4.570423999990453,
+        "cpu": 1.5
+      },
+      {
+        "stage": "cache_cold_affected3_3",
+        "wall": 68.9055939999962,
+        "cpu": 1.234375
+      },
+      {
+        "stage": "cache_cold_affected3_4",
+        "wall": 5.4342356999986805,
+        "cpu": 1.1875
+      },
+      {
+        "stage": "cache_cold_affected3_5",
+        "wall": 4.768190400005551,
+        "cpu": 1.84375
+      },
+      {
+        "stage": "cache_cold_affected3_6",
+        "wall": 3.728179400000954,
+        "cpu": 1.546875
+      },
+      {
+        "stage": "cache_cold_affected3_7",
+        "wall": 4.028637099996558,
+        "cpu": 1.734375
+      },
+      {
+        "stage": "cache_check_cold",
+        "wall": 39.327588700005435,
+        "cpu": 9.28125
+      },
+      {
+        "stage": "cache_init_warm",
+        "wall": 9.014075700004469,
+        "cpu": 8.484375
+      },
+      {
+        "stage": "cache_warm_affected0_0",
+        "wall": 1.7519045999943046,
+        "cpu": 0.25
+      },
+      {
+        "stage": "cache_warm_affected0_1",
+        "wall": 0.8337189000012586,
+        "cpu": 0.203125
+      },
+      {
+        "stage": "cache_warm_affected0_2",
+        "wall": 0.901239800004987,
+        "cpu": 0.1875
+      },
+      {
+        "stage": "cache_warm_affected0_3",
+        "wall": 0.6930320999963442,
+        "cpu": 0.203125
+      },
+      {
+        "stage": "cache_warm_affected0_4",
+        "wall": 0.7759159999986878,
+        "cpu": 0.21875
+      },
+      {
+        "stage": "cache_warm_affected0_5",
+        "wall": 0.6925052000005962,
+        "cpu": 0.125
+      },
+      {
+        "stage": "cache_warm_affected0_6",
+        "wall": 0.7854261999891605,
+        "cpu": 0.25
+      },
+      {
+        "stage": "cache_warm_affected0_7",
+        "wall": 0.7107271999993827,
+        "cpu": 0.265625
+      },
+      {
+        "stage": "cache_warm_affected3_0",
+        "wall": 2.0121722999901976,
+        "cpu": 0.296875
+      },
+      {
+        "stage": "cache_warm_affected3_1",
+        "wall": 0.7005823999934364,
+        "cpu": 0.21875
+      },
+      {
+        "stage": "cache_warm_affected3_2",
+        "wall": 0.7440100999956485,
+        "cpu": 0.25
+      },
+      {
+        "stage": "cache_warm_affected3_3",
+        "wall": 0.9068388000014238,
+        "cpu": 0.265625
+      },
+      {
+        "stage": "cache_warm_affected3_4",
+        "wall": 0.7524388000019826,
+        "cpu": 0.28125
+      },
+      {
+        "stage": "cache_warm_affected3_5",
+        "wall": 1.018308300001081,
+        "cpu": 0.328125
+      },
+      {
+        "stage": "cache_warm_affected3_6",
+        "wall": 1.0893935000058264,
+        "cpu": 0.296875
+      },
+      {
+        "stage": "cache_warm_affected3_7",
+        "wall": 0.8071312000101898,
+        "cpu": 0.265625
+      },
+      {
+        "stage": "cache_check_warm",
+        "wall": 9.177502900012769,
+        "cpu": 8.875
+      }
+    ],
+    "cache_stats": [
+      {
+        "label": "cold",
+        "stats": {
+          "available": true,
+          "unavailable_reason": null,
+          "public_decode_document": {
+            "hits": 0,
+            "misses": 16
+          },
+          "research_evidence": {
+            "hits": 0,
+            "misses": 16
+          },
+          "seconds": 300.27043119998416,
+          "saved_compute_seconds": 0.0,
+          "source_pins": {
+            "public_decode_document": {
+              "revision": "1bb5f3bc745b182fdfc61f5a9dae723287fdbe79c9e1f7458cca8bb2c93db297",
+              "manifest_sha256": "01582a55d3216fff1cbf86b91a040b0c214943f641113f245011dd47216f5e79"
+            },
+            "research_evidence": {
+              "revision": "e614936c850d46680fe39372c3c5460d8261f991a9b2be3e24c3d70d9d3e2384",
+              "manifest_sha256": "6ca3b91dbf3da19f350077736b69e848c64aea7572a4626ad56158ff4cfdf4b1"
+            }
+          }
+        }
+      },
+      {
+        "label": "warm",
+        "stats": {
+          "available": true,
+          "unavailable_reason": null,
+          "public_decode_document": {
+            "hits": 16,
+            "misses": 0
+          },
+          "research_evidence": {
+            "hits": 16,
+            "misses": 0
+          },
+          "seconds": 15.17298319999827,
+          "saved_compute_seconds": 29.90645829999994,
+          "source_pins": {
+            "public_decode_document": {
+              "revision": "1bb5f3bc745b182fdfc61f5a9dae723287fdbe79c9e1f7458cca8bb2c93db297",
+              "manifest_sha256": "01582a55d3216fff1cbf86b91a040b0c214943f641113f245011dd47216f5e79"
+            },
+            "research_evidence": {
+              "revision": "e614936c850d46680fe39372c3c5460d8261f991a9b2be3e24c3d70d9d3e2384",
+              "manifest_sha256": "6ca3b91dbf3da19f350077736b69e848c64aea7572a4626ad56158ff4cfdf4b1"
+            }
+          }
+        }
+      }
+    ],
+    "completed": true
+  },
+  "validation": [
+    {
+      "check": "Integration",
+      "exit": 0,
+      "seconds": 7.511656600006972
+    },
+    {
+      "check": "Black",
+      "exit": 0,
+      "seconds": 0.9487489000021014
+    },
+    {
+      "check": "Collect",
+      "exit": 0,
+      "seconds": 0.9136822000000393
+    }
+  ],
+  "shared_shard": {
+    "planned_tests": 2,
+    "executed_tests": 2,
+    "status": "passed",
+    "completeness": "## Test suite report\n\nCompleteness verification passed for 2 executed tests.\n2 passed\n0 tests reused results that merge-group run none verified.\n\n| Shard | Tests | Estimated seconds | Measured seconds |\n| ----- | ----- | ----------------- | ---------------- |\n| 1 | 2 | 2.0 | 9.3 |\n\n"
+  },
+  "self_review": {
+    "priorities": ["P1", "P2"],
+    "findings": [],
+    "reviewed_boundaries": [
+      "corruption refusal",
+      "bounded source hashing",
+      "new artifact synchronization",
+      "POSIX directory synchronization",
+      "existing-target races",
+      "unchanged decoder stages and qualification"
+    ],
+    "limits": "self-review is not configured current-head approval"
+  },
+  "remaining_gates": [
+    "historical live timeout attribution",
+    "supervised candidate execution under the original 300 second budget",
+    "current-head hosted CI including Pyright Mypy and steering",
+    "configured current-head APPROVED review and native reports",
+    "merge-group acceptance",
+    "live project synchronization after GraphQL rate-limit exhaustion"
+  ],
+  "ai_calls": {
+    "additional_provider_calls": 0,
+    "delegated_agents": 0,
+    "reverse_engineering_calls": 0,
+    "configured_review": "requested separately after publication; completion not established"
+  },
+  "live_mutations": false,
+  "deployment": false
+}

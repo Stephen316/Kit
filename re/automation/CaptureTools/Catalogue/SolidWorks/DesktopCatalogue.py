@@ -137,13 +137,20 @@ class CatalogueDesktop:
             self.capacity.phase_event('hung_owned_launch_hold' if hung else 'hung_owned_launch_release','',pids=list(hung))
         return 1.0 if hung else max(0.0,self.next_launch-monotonic())
 
-    def start_native(self,commit_limit=None):
+    def start_native(self, commit_limit=None, *, folder, streams):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
+        from CaptureTools.Catalogue.SolidWorks.StartupEvidence import BoundedStream
         self.next_launch=monotonic()+1.0
-        return DesktopProcess(self.native_command,self.exe.parent,allow_descendants=True,
-            environment=NativeSolidEnv(self.host),commit_limit_bytes=commit_limit)
+        streams.extend([BoundedStream(folder/'NativeStdout.log'), BoundedStream(folder/'NativeStderr.log')])
+        try:
+            return DesktopProcess(self.native_command,self.exe.parent,allow_descendants=True,
+                stdout=streams[0].writer,stderr=streams[1].writer,
+                environment=NativeSolidEnv(self.host),commit_limit_bytes=commit_limit)
+        finally:
+            for stream in streams:
+                stream.writer.close()
 
-    def launch(self,assignment=None,author_created=None):
+    def launch(self, folder, streams, assignment, author_created):
         delay=self.launch_delay()
         if delay:
             return None,delay
@@ -152,11 +159,12 @@ class CatalogueDesktop:
             entry,waiting=self.standby.take(author_created,limit)
             if entry is not None:
                 assignment.update(prestarted=True,idle_seconds=monotonic()-entry.ready)
+                streams.extend(entry.streams)
                 return (time(),entry.process),0
             if waiting:
                 assignment.setdefault("wait_started",monotonic())
                 return None,.25
-        return (time(),self.start_native(limit)),0
+        return (time(),self.start_native(limit, folder=folder, streams=streams)),0
 
     def phase(self,manifest,phase,count):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
@@ -170,11 +178,13 @@ class CatalogueDesktop:
         assignment={"prestarted":False,"idle_seconds":0.0}
         failure=None
         result=None
+        streams=[]
+        startup_failure=None
         author_created=None
         if self.standby.target and phase=="second":
             output=Path(read_record(manifest)["cases"][0]["output"])
             author_created=read_record(output/"first-owner.json")["created"]
-        launch=partial(self.launch,assignment,author_created) if self.standby.target else self.launch
+        launch=partial(self.launch,folder,streams,assignment,author_created)
         with self.capacity.admit_phase(manifest,phase,launch,file_count=count) as (started,cad):
             wait_started=assignment.pop("wait_started",None)
             life.update(pid=cad.pid,started=started,process_commit_limit_bytes=cad.commit_limit_bytes,
@@ -250,6 +260,12 @@ class CatalogueDesktop:
                     if resource is not None:
                         life['resource_stop']=resource
             finally:
+                if failure is not None and 'attached' not in life:
+                    try:
+                        from CaptureTools.Catalogue.SolidWorks.StartupEvidence import observe_exit
+                        startup_failure=observe_exit(cad,started)
+                    except Exception as error:
+                        life['startup_evidence_error']=str(error)
                 try:
                     try:
                         resource=self.capacity.resource_failure(cad)
@@ -273,9 +289,12 @@ class CatalogueDesktop:
                 finally:
                     try:
                         if "attached" not in life and failure is not None:
-                            blockers=self.sibling_hangs(cad.pid,started,registration_end)
-                            if blockers:
-                                life['blocked_by_hung_owned']=blockers
+                            try:
+                                blockers=self.sibling_hangs(cad.pid,started,registration_end)
+                                if blockers:
+                                    life['blocked_by_hung_owned']=blockers
+                            except Exception as diagnostic:
+                                life['hang_diagnostic_error']=str(diagnostic)
                         stop_owned(cad,folder,life,self.capacity,representative=result is not None,
                             on_unconfirmed=self.capacity.block_launches)
                     except Exception as cleanup:
@@ -296,6 +315,29 @@ class CatalogueDesktop:
                         raise SolidRecovery(UNSAFE_NATIVE_EXIT,
                             f"catalogue owned cleanup could not be established; inspect {folder}") from failure
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
+        try:
+            for stream in streams:
+                stream.thread.join(timeout=0.25)
+            from shutil import copyfile
+            snapshots = {}
+            for stream, name in zip(streams, ('stdout', 'stderr'), strict=True):
+                target = folder / ('NativeStdout.log' if name == 'stdout' else 'NativeStderr.log')
+                snapshot = stream.snapshot()
+                if stream.path != target:
+                    snapshot['original_path'] = str(stream.path)
+                    if snapshot['complete'] and stream.path.is_file():
+                        copyfile(stream.path, target)
+                snapshots[name] = snapshot
+            write_private(folder/'NativeStreams.json', snapshots)
+            if startup_failure is not None:
+                from CaptureTools.Catalogue.SolidWorks.StartupEvidence import record_exit
+                record_exit(folder,startup_failure)
+        except Exception as error:
+            life['startup_evidence_error']=str(error)
+            try:
+                write_private(folder/'Lifetime.json',life)
+            except Exception:
+                pass
         if failure is not None:
             if isinstance(failure,ValueError):
                 raise failure

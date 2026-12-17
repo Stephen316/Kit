@@ -20,6 +20,46 @@ def ReadHost(record):
     return path, host
 
 
+def FailureEvidence(run):
+    root = pathlib.Path(run) / 'Catalogue' / 'NativeAttempts'
+    if not root.exists():
+        return None
+    for schedule in sorted(root.glob('*/Capture/DesktopSchedule.json')):
+        if schedule.is_symlink() or not schedule.resolve().is_relative_to(root.resolve()):
+            raise ValueError('capture evidence escapes cohort')
+        report = json.loads(schedule.read_bytes())
+        if report.get('status') not in ('failed', 'partial', 'rejected'):
+            continue
+        for lifetime in sorted(schedule.parent.glob('*/Lifetime.json')):
+            if lifetime.is_symlink() or not lifetime.resolve().is_relative_to(root.resolve()):
+                raise ValueError('phase evidence escapes cohort')
+            raw = lifetime.read_bytes()
+            life = json.loads(raw)
+            if not life.get('failure') or life.get('attached') is not None:
+                continue
+            reason = None
+            worker_evidence = {}
+            if life.get('unexpected_native_exit'):
+                reason = 'native exit before attachment'
+            elif life.get('retry_kind') == 'owned_registration_timeout':
+                reason = 'owned registration timeout'
+            else:
+                log = lifetime.parent / 'Worker.log'
+                if log.exists():
+                    if log.is_symlink() or not log.resolve().is_relative_to(root.resolve()):
+                        raise ValueError('worker evidence escapes cohort')
+                    text = log.read_text(errors='replace')
+                    if 'Owned SOLIDWORKS automation unavailable' in text or 'attachment identity differs' in text:
+                        reason = 'owned attachment failure'
+                        worker_evidence = {'worker_log': str(log),
+                                           'worker_log_sha256': hashlib.sha256(log.read_bytes()).hexdigest()}
+            if reason:
+                return {**worker_evidence, 'reason': reason, 'schedule': str(schedule),
+                        'schedule_sha256': hashlib.sha256(schedule.read_bytes()).hexdigest(),
+                        'lifetime': str(lifetime), 'lifetime_sha256': hashlib.sha256(raw).hexdigest()}
+    return None
+
+
 def PrepareCommand(root, run, mode, case_file, selected_host):
     import sys
     return [sys.executable,'-B',str(root/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),

@@ -1,0 +1,35 @@
+{
+  "SchemaVersion": 1,
+  "ObservedAt": "2026-12-10T00:38:30.753456+00:00",
+  "TaskId": "CaptureQueue20261209",
+  "BoundedScope": "B13-SW-CAPTURE-QUEUE-20261209",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564",
+  "ImplementationRevision": "9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3",
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhQDL2E",
+  "ProjectUrl": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhQDL2E",
+  "NativeStatus": "In Progress",
+  "Assignees": ["Stephen316"],
+  "Agent": "Codex gpt-6.1-sol implementation session t3-46546191-37f9bfb3594b7bdc",
+  "Runner": "OpenAI",
+  "DeliveryLinkedInTaskBody": true,
+  "LiveFieldsReadBack": true,
+  "LocalGate": {
+    "DistinctSelectedCasesWithPassingResults": 67,
+    "SetupFailuresCorrectedAndReplayed": true,
+    "NativeIdleShutdown": "normal exit observed; forced cleanup false; peer inventory unchanged",
+    "FirstCapture": "completed",
+    "FirstDecoder": "completed",
+    "Refill": "128 additional qualification cases prepared by the live guard function through supported catalogue tooling"
+  },
+  "RemoteCI": "unavailable; operator excludes remote CI from the local deployment gate",
+  "Review": {
+    "Requested": true,
+    "CurrentHeadApprovalAvailable": false
+  },
+  "ScopeLimits": [
+    "No conversion acceptance claim",
+    "No feature-semantic parent completion",
+    "Unsupported executable recipes remain explicit",
+    "Existing Done project cards preserved"
+  ]
+}

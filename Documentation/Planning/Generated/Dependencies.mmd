@@ -261,3 +261,13 @@ flowchart LR
   A08-StartupRetryProfile["A08-StartupRetryProfile: Startup retry policy and profile"]
   A08 --> A08-StartupRetryProfile
   A08c-OwnerTrace["A08c-OwnerTrace: Bounded local serializer owner tracing"]
+  A08c-CircleDriving["A08c-CircleDriving: Exact fractional circle authoring"]
+  A08 --> A08c-CircleDriving
+  B13-SW-COMBINED-PIN-20261210["B13-SW-COMBINED-PIN-20261210: Combined shutdown and circle capture deployment"]
+  A03 --> B13-SW-COMBINED-PIN-20261210
+  A08 --> B13-SW-COMBINED-PIN-20261210
+  CaptureQueue20261209["CaptureQueue20261209: Sustain SOLIDWORKS capture with owned shutdown recovery"]
+  A03 --> CaptureQueue20261209
+  A08 --> CaptureQueue20261209
+  B13-SW-GUARD-RESTORE-20261210["B13-SW-GUARD-RESTORE-20261210: Restore combined capture guard around live Run07"]
+  B13 --> B13-SW-GUARD-RESTORE-20261210

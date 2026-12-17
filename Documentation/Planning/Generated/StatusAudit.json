@@ -1244,6 +1244,40 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "B13-SW-COMBINED-PIN-20261210",
+      "Boundary": "Combined shutdown and circle research pin; preserve active Run04 and replace only unstarted successors",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/566",
+          "Revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "A08c-CircleDriving",
+      "Boundary": "Fractional circle authoring guard and explicit driver; fresh native replay pending",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/565",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "CaptureQueue20261209",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"
