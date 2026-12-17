@@ -14,14 +14,14 @@ OUT = ROOT / '.rescratch/offline-corpus-bounded'
 ENV = {**os.environ, 'PYTHONPATH': str(ROOT / 'src') + os.pathsep + str(ROOT / 'Cli'), 'PYTHONDONTWRITEBYTECODE': '1'}
 
 
-def run(command, directory, label):
+def run(command, directory, label, timeout=60):
     directory.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter_ns()
     with (directory / (label + '.stdout')).open('wb') as stdout, (directory / (label + '.stderr')).open('wb') as stderr:
         try:
             with subprocess.Popen(command, cwd=ROOT, env=ENV, stdout=stdout, stderr=stderr, start_new_session=True) as process:
                 try:
-                    code = process.wait(timeout=60)
+                    code = process.wait(timeout=timeout)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
                     process.wait()
@@ -36,14 +36,12 @@ def decode(asset, manifest, output):
     path = asset['path']
     directory = output / 'assets' / hashlib.sha256(path.encode()).hexdigest()
     results = []
-    if asset['format'] in ('sldprt', 'f3d', 'f3z'):
-        reader = 'solidworks' if asset['format'] == 'sldprt' else 'fusion'
+    if asset['format'] in ('sldprt', 'sldasm', 'f3d', 'f3z'):
+        reader = 'solidworks' if asset['format'] in ('sldprt', 'sldasm') else 'fusion'
         command = [sys.executable, '-m', 'KitCli', 'research', '--offline', '--root', str(ROOT), reader, '--manifest', str(manifest), '--asset', path, '--output', str(directory / 'deterministic')]
         if reader == 'fusion':
             command.append('--allow-partial')
-        results.append(run(command, directory, 'reader'))
-    elif asset['format'] == 'sldasm':
-        results.append({'exit': 'unsupported', 'reason': 'deterministic reader supports parts and fusion archives only'})
+        results.append(run(command, directory, 'reader', 600 if asset['format'] == 'sldasm' else 60))
     command = [sys.executable, '-m', 'KitCli', 'decode', path, '--partial', '-o', str(directory / 'cli.json')]
     results.append(run(command, directory, 'cli'))
     files = {str(item.relative_to(output)): {'sha256': hashlib.sha256(item.read_bytes()).hexdigest(), 'bytes': item.stat().st_size} for item in directory.rglob('*') if item.is_file()}

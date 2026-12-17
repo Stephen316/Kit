@@ -1,11 +1,17 @@
 from pathlib import Path as FilePath
 from json import dumps as EncodeJson, loads as DecodeJson
 
+from pytest import mark as TestMark
+
+from interchange.document.Models.DocumentModel import CadDocument
+
 from tests.CliResearch.CheckReceipt import CheckReceipt
 from tests.CliResearch.DirectReader import DirectReader
 from tests.CliResearch.ResearchAssets import KSwAsset
 from tests.CliResearch.ResearchClient import ResearchCli
 from tests.CliResearch.ResearchRoot import ResearchRoot
+from tests.CliResearch.Assembly.LinkProof import CheckAsmProof
+from tests.Convert.Commands.CliProcess import CliProcess
 
 # the reserved part exercises pinned batch paths with embedded spaces
 KHoldoutAsset = (
@@ -108,3 +114,130 @@ def CheckSwBatchPin(TmpPath: FilePath) -> None:
     assert "asset bytes differ from the pinned digest/prefix" in Result.stderr
     assert not Batch.exists()
     assert not list(TmpPath.glob(".reader-*"))
+
+
+# separate private staging roots must preserve assembly evidence across reader invocations
+@TestMark.parametrize(
+    "FileName,MateCount",
+    (
+        ("ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM", 3),
+        ("Cylinder Head Assy 1.SLDASM", 240),
+    ),
+)
+def CheckAssembly(TmpPath: FilePath, FileName: str, MateCount: int) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        + FileName
+    )
+    First = TmpPath / "First"
+    Second = TmpPath / "Second"
+    for Target in (First, Second):
+        Result = DirectReader(
+            TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+        )
+        assert Result.returncode == 0, Result.stderr
+    for FileName in ("document.json", "receipt.json"):
+        assert (First / FileName).read_bytes() == (Second / FileName).read_bytes()
+    Receipt = DecodeJson((First / "receipt.json").read_bytes())
+    assert Receipt["assembly_counts"]["mates"] == MateCount
+    CheckAsmProof(First)
+    Target = TmpPath / "Blocked.json"
+    Rejected = CliProcess(
+        TmpPath, "convert", str(First / "document.json"), str(Target), "--json"
+    )
+    assert Rejected.returncode == 1 and not Target.exists()
+    assert "UnqualifiedResearch" in Rejected.stderr
+
+
+# corrupt component pins must fail before an otherwise readable assembly becomes visible
+@TestMark.parametrize("FieldName,FieldValue", (("sha256", "0" * 64), ("size_bytes", 1)))
+def CheckLinkPins(TmpPath: FilePath, FieldName: str, FieldValue: str | int) -> None:
+    Manifest = DecodeJson((ResearchRoot() / "re/automation/Corpus.json").read_bytes())
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM"
+    )
+    for Entry in Manifest["assets"]:
+        if Entry["path"].endswith("/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT"):
+            Entry[FieldName] = FieldValue
+    ManifestPath = TmpPath / "Manifest.json"
+    _ = ManifestPath.write_text(EncodeJson(Manifest), encoding="utf-8")
+    Target = TmpPath / "Rejected"
+    Result = DirectReader(
+        TmpPath,
+        "SolidworksReader.py",
+        "--asset",
+        Asset,
+        "--manifest",
+        str(ManifestPath),
+        "--output",
+        str(Target),
+    )
+    assert Result.returncode == 1 and not Target.exists()
+    assert not list(TmpPath.glob(".reader-*"))
+
+
+# cached meshes must not turn a missing pinned component into a resolved source
+def CheckLostLink(TmpPath: FilePath) -> None:
+    Manifest = DecodeJson((ResearchRoot() / "re/automation/Corpus.json").read_bytes())
+    Manifest["assets"] = [
+        Entry
+        for Entry in Manifest["assets"]
+        if not Entry["path"].endswith("/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT")
+    ]
+    ManifestPath = TmpPath / "Manifest.json"
+    _ = ManifestPath.write_text(EncodeJson(Manifest), encoding="utf-8")
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM"
+    )
+    Target = TmpPath / "Missing"
+    Result = DirectReader(
+        TmpPath,
+        "SolidworksReader.py",
+        "--asset",
+        Asset,
+        "--manifest",
+        str(ManifestPath),
+        "--output",
+        str(Target),
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = CadDocument.from_json(
+        (Target / "document.json").read_text(encoding="utf-8")
+    )
+    assert Document.assembly is not None
+    Missing = next(
+        Entry
+        for Entry in Document.assembly.definitions
+        if Entry.name == "CUBIERTA DE SOPORTE DE ARBOL DE LEVAS"
+    )
+    assert Missing.attributes["source_resolved"] is False
+    assert not Missing.document_id and Missing.mesh_ids
+    CheckAsmProof(Target)
+
+
+# real nested assemblies must expose pinned part links while retaining unresolved native scope
+def CheckNestedLink(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "Engine Assy KF EDIT 2.SLDASM"
+    )
+    Target = TmpPath / "Nested"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Receipt = DecodeJson((Target / "receipt.json").read_bytes())
+    assert Receipt["assembly_counts"]["documents"] == 45
+    assert Receipt["assembly_counts"]["mates"] == 772
+    Linked = Receipt["linked_sources"]
+    assert (
+        sum(Entry["source"]["format_id"] == "solidworks.sldasm" for Entry in Linked)
+        == 4
+    )
+    assert (
+        sum(Entry["source"]["format_id"] == "solidworks.sldprt" for Entry in Linked)
+        == 41
+    )
+    assert Receipt["portable_complete"] is False

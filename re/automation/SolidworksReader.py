@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import os
+import ntpath
 import re
 import shutil
 import subprocess
@@ -35,8 +36,9 @@ def pinned_asset(manifest, entries, asset_path):
     if len(matches) != 1:
         raise ValueError("asset must occur exactly once in the manifest")
     asset = matches[0]
-    if asset.get("kind") != "native" or asset.get("format") != "sldprt" or Path(asset_path).suffix.casefold() != ".sldprt":
-        raise ValueError("this reader accepts pinned SLDPRT parts only")
+    if (asset.get("kind") != "native" or asset.get("format") not in ("sldprt", "sldasm")
+            or Path(asset_path).suffix.casefold() != "." + asset["format"]):
+        raise ValueError("this reader accepts pinned SLDPRT parts and SLDASM assemblies only")
     if not re.fullmatch(r"[0-9a-f]{40}", asset["git_blob"]) or entries.get(asset_path) != asset["git_blob"]:
         raise ValueError("asset blob does not match its pinned revision/path")
     return asset
@@ -90,25 +92,81 @@ def write_private(path, payload):
 
 def load_reader(root):
     sys.path.insert(0, str(root / "src"))
-    from convert.adapters.solidworks.Core.Adapter import ReadSldprt
+    from convert.adapters.base import ReadOptions
+    from convert.adapters.solidworks.Core.Adapter import ReadSldprt, SldprtAdapter, SemanticShaTwo, KSourceSemanticShaTwoFive
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     from convert.adapters.solidworks.Container.Format import KitDocStream
     from interchange.Core.Common import FreezeMapping
     from interchange.document.Models.DocumentModel import CadDocument
 
-    def read(content, asset_path, *, configuration):
+    def read(content, asset_path, *, configuration, siblings=None):
         archive = SldprtArchive.from_bytes(content, asset_path)
         if archive.get(KitDocStream) is not None:
             raise ValueError("embedded Kit documents are not independent native reader evidence")
-        document = ReadSldprt(content, Config=configuration)
+        if siblings is None:
+            document = ReadSldprt(content, Config=configuration)
+        else:
+            folder, labels, pins = siblings
+            document = SldprtAdapter().read(content, ReadOptions(configuration=configuration, strict=True,
+                values={"component_search_root": str(folder), "resolve_components": True, "discover_companions": False}))
+        if (document.assembly is not None) != (Path(asset_path).suffix.casefold() == ".sldasm"):
+            raise ValueError("native document type differs from the pinned asset")
+
+        if siblings is not None:
+            encoded = document.to_json(indent=None).encode("utf-8")
+            original = encoded
+            for path, logical in labels.items():
+                for ascii_only in (True, False):
+                    physical = json.dumps(str(path), ensure_ascii=ascii_only)[1:-1].encode()
+                    canonical = json.dumps(logical, ensure_ascii=ascii_only)[1:-1].encode()
+                    encoded = encoded.replace(physical, canonical)
+            if json.dumps(str(folder))[1:-1].encode() in encoded:
+                raise ValueError("temporary dependency location escaped assembly read")
+            document = CadDocument.from_json(encoded.decode("utf-8"))
+
+            def qualify(value, *, linked=False):
+                if linked:
+                    source = pins.get(value.source.path)
+                    if source is None or value.source.sha256 != source["sha256"]:
+                        raise ValueError("linked component differs from its pinned source")
+                assembly = value.assembly
+                if assembly is not None:
+                    assembly = replace(assembly, documents=tuple(
+                        replace(item, document=qualify(item.document, linked=True))
+                        for item in assembly.documents
+                    ))
+                    documents = {item.id: item.document for item in assembly.documents}
+                    for definition in assembly.definitions:
+                        if not definition.document_id:
+                            continue
+                        child = documents[definition.document_id]
+                        if (definition.source_path != child.source.path
+                                or definition.source_sha256 != child.source.sha256
+                                or definition.source_format_id != child.source.format_id):
+                            raise ValueError("assembly definition differs from its pinned component")
+                        if definition.configuration_name and not any(
+                            config.active and config.name == definition.configuration_name
+                            for config in child.configurations
+                        ):
+                            raise ValueError("pinned component configuration differs from its assembly reference")
+                value = replace(value, assembly=assembly, metadata=FreezeMapping({
+                    **value.metadata, "kit.research_read_status": "unqualified",
+                }))
+                return replace(value, metadata=FreezeMapping({
+                    **value.metadata, KSourceSemanticShaTwoFive: SemanticShaTwo(value),
+                }))
+
+            document = qualify(document)
+            del original, encoded
         document = replace(
             document,
             metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
         )
         document.assert_valid()
         encoded = document.to_json(indent=None).encode("utf-8")
-        if len(encoded) > 64 * 1024 * 1024:
-            raise ValueError("neutral artifact exceeds 64 MiB")
+        limit = 256 if siblings is not None else 64
+        if len(encoded) > limit * 1024 * 1024:
+            raise ValueError(f"neutral artifact exceeds {limit} MiB")
         rebuilt = CadDocument.from_json(encoded.decode("utf-8"))
         rebuilt.assert_valid()
         if rebuilt.to_json(indent=None).encode("utf-8") != encoded:
@@ -122,6 +180,75 @@ def prepare_reader(root, configuration):
     return partial(load_reader(root), configuration=configuration)
 
 
+def assembly_sources(manifest, entries, process, asset, folder):
+    parent = PurePosixPath(asset["path"]).parent
+    labels, names, sources = {}, set(), []
+    total = 0
+    for item in manifest["assets"]:
+        path = PurePosixPath(item["path"])
+        if path.parent != parent or path.suffix.casefold() not in (".sldasm", ".sldprt") or item == asset:
+            continue
+        sibling = pinned_asset(manifest, entries, item["path"])
+        name = path.name
+        if (not name or name.casefold() in names or any(c in name for c in r":\/")
+                or name.endswith((" ", ".")) or ntpath.isreserved(name)):
+            raise ValueError("unsafe or ambiguous assembly sibling")
+        names.add(name.casefold())
+        total += sibling["size_bytes"]
+        if total > 1024**3 or len(names) > 256:
+            raise ValueError("assembly sibling set exceeds its limit")
+        target = folder / name
+        write_private(target, read_pinned_blob(process, sibling))
+        labels[target.resolve()] = sibling["path"]
+        sources.append(sibling)
+    return (folder, labels, {source["path"]: source for source in sources}), sources
+
+
+def native_evidence(encoded, assembly):
+    document = json.loads(encoded)
+    if not assembly:
+        return reader_evidence(document)
+    mesh_arrays = []
+    linked_sources = []
+    pending = [(document, "", None)]
+    while pending:
+        value, prefix, link = pending.pop()
+        if link is not None:
+            payload = json.dumps(value, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
+            link["document_sha256"] = hashlib.sha256(payload).hexdigest()
+            link["digest_serialization"] = "compact_sorted_json_ensure_ascii"
+        for index, mesh in enumerate(value["meshes"]["$tuple"]):
+            for key in ("vertices", "triangles", "normals"):
+                array = mesh.pop(key)
+                payload = json.dumps(array, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
+                mesh_arrays.append(dict(path=f"{prefix}/meshes/$tuple/{index}/{key}", sha256=hashlib.sha256(payload).hexdigest(),
+                                        count=len(array["$tuple"])))
+        if value["assembly"] is not None:
+            for index, item in enumerate(value["assembly"]["documents"]["$tuple"]):
+                path = f"{prefix}/assembly/documents/$tuple/{index}/document"
+                child = item["document"]
+                child_link = dict(path=path, document_id=item["id"], source=child["source"])
+                linked_sources.append(child_link)
+                pending.append((child, path, child_link))
+            value["assembly"]["documents"] = {"$tuple": []}
+        if link is not None:
+            component_evidence = reader_evidence(value, limit=1_000_000)
+            link["counts"] = component_evidence["counts"]
+            link["unresolved"] = component_evidence["unresolved"]
+    evidence = reader_evidence(document, limit=1_000_000)
+    evidence["mesh_arrays"] = mesh_arrays
+    evidence["mesh_accounting"] = "whole_array_digests_only"
+    evidence["linked_sources"] = linked_sources
+    evidence["linked_document_accounting"] = "whole_document_digests_and_unresolved"
+    evidence["counts_scope"] = "root_without_linked_documents"
+    evidence["assembly_counts"] = {key: len(document["assembly"][key]["$tuple"])
+                                   for key in ("definitions", "instances", "documents", "mates", "mate_groups", "mate_entities")}
+    evidence["assembly_counts"]["documents"] = sum(
+        link["path"].count("/assembly/documents/") == 1 for link in linked_sources
+    )
+    return evidence
+
+
 def write_asset(asset, content, identity, directory, read):
     identity = {**identity, "source": asset}
     fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -130,11 +257,12 @@ def write_asset(asset, content, identity, directory, read):
         **identity, "fingerprint": fingerprint,
         "neutral_sha256": hashlib.sha256(encoded).hexdigest(),
         "serialization": "CadDocument JSON", "validation": "model_and_reconstruction_passed",
-        "streams": sorted(archive.streams), **reader_evidence(json.loads(encoded)),
+        "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm"),
     }
     receipt_bytes = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
-    if len(receipt_bytes) > 32 * 1024 * 1024:
-        raise ValueError("evidence receipt exceeds 32 MiB")
+    receipt_limit = 192 if asset["format"] == "sldasm" else 32
+    if len(receipt_bytes) > receipt_limit * 1024 * 1024:
+        raise ValueError(f"evidence receipt exceeds {receipt_limit} MiB")
     write_private(directory / "document.json", encoded)
     write_private(directory / "receipt.json", receipt_bytes)
     return {
@@ -180,7 +308,13 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
                 if batch:
                     directory = staging / hashlib.sha256(asset["path"].encode("utf-8")).hexdigest()
                     directory.mkdir(mode=0o700)
-                result, size = write_asset(asset, content, identity, directory, read)
+                if asset["format"] == "sldasm":
+                    with tempfile.TemporaryDirectory(dir=staging) as temp:
+                        siblings, sources = assembly_sources(manifest, entries, process, asset, Path(temp).resolve())
+                        proof = dict(identity, assembly_sources=sources, component_resolution="pinned_components")
+                        result, size = write_asset(asset, content, proof, directory, partial(read, siblings=siblings))
+                else:
+                    result, size = write_asset(asset, content, identity, directory, read)
                 del content
                 written += size
                 if written > 4 * 1024 * 1024 * 1024:
@@ -217,7 +351,7 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Decode pinned SOLIDWORKS parts into research neutral JSON and explicit evidence")
+    parser = argparse.ArgumentParser(description="Decode pinned SOLIDWORKS parts and assemblies into research neutral JSON and explicit evidence")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("Corpus.json"))
     parser.add_argument("--asset", action="append")
