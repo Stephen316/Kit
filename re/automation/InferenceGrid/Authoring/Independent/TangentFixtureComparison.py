@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path[:0] = [str(HERE), str(HERE.parent)]
 
 from TangentFixtureDispatch import (
     AUTHOR, Canonical, Check, ERRORS, Existing, FILES, REOPEN, Record, REQUEST, Require, Scope, ValidateRequest, WriteNew,
