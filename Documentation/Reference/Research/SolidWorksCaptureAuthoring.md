@@ -48,3 +48,16 @@ Changed helper bytes fail admission before queued native work.
 These observations remain unqualified research evidence.
 P02 qualification requires independent evidence admission and the frozen-rule protocol.
 See [the A08f change](../../Changes/Research/Workers/SolidWorks/CircularReadbackQueue.md) for process verification and the native build prerequisite.
+
+## Document demonstrators
+
+Run `python re/automation/CaptureTools/Catalogue/SolidWorks/CheckDocumentContract.py`
+for an offline check of batch preparation and synthetic observations. It uses
+a temporary directory and never starts CAD. Supply a short temporary root on
+Windows if the native path limit is exceeded.
+
+The assembly and drawing demonstrators use pre-existing part saves with
+matching case identities and receipts. Pass PrerequisiteFiles to RunSolidBatch
+on an existing authorized fresh-process lane. Desktop and routine modes are
+refused. These demonstrators have no autonomous catalogue assignment.
+See [document verification](../../Changes/Research/Workers/SolidWorks/Documents/DocumentVerification.md).

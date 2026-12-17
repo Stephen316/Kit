@@ -55,7 +55,6 @@ public sealed partial class SolidWorksCapture
             string ConfigurationPath=Path.GetFullPath(TextValue(Case,"configuration"));
             Check(Path.GetDirectoryName(Destination)==Path.GetFullPath(Output) && Seen.Add(Destination)
                 && Path.GetDirectoryName(ConfigurationPath)==Destination && File.Exists(ConfigurationPath),"Native batch case escapes its owned directory");
-            CheckPrerequisites(ConfigurationPath);
             CheckConfigured(ConfigurationPath);
         }
     }

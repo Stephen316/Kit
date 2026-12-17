@@ -7,3 +7,8 @@ drawing = 3. See the [document type enumeration](https://help.solidworks.com/202
 and [`OpenDoc6`](https://help.solidworks.com/2026/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks~OpenDoc6.html).
 
 This is reopen plumbing only, not evidence of assembly or drawing authoring.
+
+For an edited drawing, [ReplaceViewModel](https://help.solidworks.com/2025/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IDrawingDoc~ReplaceViewModel.html)
+takes the replacement path, drawing views and model instances. The demonstrator
+requires each root component and checks all three referenced paths before
+and after replacement. Native behavior has not been measured.

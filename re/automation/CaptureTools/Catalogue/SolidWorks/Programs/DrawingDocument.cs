@@ -104,4 +104,38 @@ public sealed partial class SolidWorksCapture
         Check(views.Count==3 && views.ContainsKey("Front") && views.ContainsKey("Top") && views.ContainsKey("Right"),"Unexpected drawing view roster");
         return Row("document_kind","drawing","sheets",new object[]{Row("name",sheet.GetName(),"width_m",properties[5],"height_m",properties[6],"scale",properties[2]/properties[3],"projection",properties[4]!=0?"first_angle":"third_angle","show_hidden",display.Value==1,"views",new object[]{views["Front"],views["Top"],views["Right"]})});
     }
+    static void CheckDrawingSources(IModelDoc2 Document, string Expected, List<object> Views, List<object> Instances)
+    {
+        var SheetView=((IDrawingDoc)Document).GetFirstView() as IView;
+        Check(SheetView!=null,"Missing drawing sheet");
+        var Names=new HashSet<string>(StringComparer.Ordinal);
+        for(var View=SheetView.GetNextView() as IView; View!=null; View=View.GetNextView() as IView) {
+            Check(Names.Add(View.GetName2()),"Duplicate drawing view");
+            string Source=View.GetReferencedModelName();
+            Check(Path.IsPathRooted(Source) && String.Equals(Path.GetFullPath(Source),Expected,StringComparison.OrdinalIgnoreCase),
+                "Drawing view has a different model dependency");
+            if(Views!=null) {
+                var Root=View.RootDrawingComponent;
+                var Instance=Root==null?null:Root.Component;
+                Check(Instance!=null,"Missing instance for drawing model replacement");
+                Views.Add(View);
+                Instances.Add(Instance);
+            }
+        }
+        Check(Names.SetEquals(new[]{"Front","Top","Right"}),"Drawing model replacement needs exactly three named views");
+    }
+
+    void ReplaceDrawingSource(IModelDoc2 Document, string Previous, string Target)
+    {
+        CheckPrerequisites(documentConfigurationPath);
+        Check(!String.Equals(Previous,Target,StringComparison.OrdinalIgnoreCase),"Drawing edit did not change model");
+        var Views=new List<object>();
+        var Instances=new List<object>();
+        CheckDrawingSources(Document,Previous,Views,Instances);
+        Check(((IDrawingDoc)Document).ReplaceViewModel(Target,Views.ToArray(),Instances.ToArray()),
+            "Drawing model replacement failed");
+        Rebuild(Document);
+        CheckDrawingSources(Document,Target,null,null);
+        CheckPrerequisites(documentConfigurationPath);
+    }
 }

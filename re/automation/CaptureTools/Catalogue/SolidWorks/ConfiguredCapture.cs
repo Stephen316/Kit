@@ -144,7 +144,7 @@ public sealed partial class SolidWorksCapture
         return value;
     }
 
-    public static void CheckConfigured(string path) { Configuration(path); }
+    public static void CheckConfigured(string path) { CheckPrerequisites(path); Configuration(path); }
 
     Dictionary<string, object> ConfiguredRecipe(string recipe)
     {

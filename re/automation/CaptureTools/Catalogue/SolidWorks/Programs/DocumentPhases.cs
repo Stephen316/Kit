@@ -59,6 +59,8 @@ public sealed partial class SolidWorksCapture
 
     Dictionary<string,object> MeasureDocument(IModelDoc2 Document,Dictionary<string,object> Parameters,string Label)
     {
+        if(TextValue(configuredCase,"document_kind")=="drawing")
+            CheckDrawingSources(Document,DrawingDependency(ProgramData(),Parameters),null,null);
         var Reading=TextValue(configuredCase,"document_kind")=="assembly"
             ? AssemblyMeasure(Document,documentConfigurationPath,Parameters,Label)
             : MeasureDrawingDocument((ModelDoc2)Document);
@@ -68,7 +70,12 @@ public sealed partial class SolidWorksCapture
 
     void EditDocument(IModelDoc2 Document,Dictionary<string,object> Before,Dictionary<string,object> After,Dictionary<string,object> Program,string Parameter)
     {
-        if(TextValue(configuredCase,"document_kind")=="drawing") { Check(Parameter!="model","Drawing model replacement requires its native implementation"); ApplyDrawingDocument((ModelDoc2)Document,Program); return; }
+        if(TextValue(configuredCase,"document_kind")=="drawing") {
+            if(Parameter=="model")
+                ReplaceDrawingSource(Document,DrawingDependency(Program,Before),DrawingDependency(Program,After));
+            ApplyDrawingDocument((ModelDoc2)Document,Program);
+            return;
+        }
         if(Parameter=="offset_mm") AssemblyOffset(Document,documentConfigurationPath,Before,NumberValue(After,"offset_mm"));
         else if(Parameter=="first_component") AssemblyReplace(Document,documentConfigurationPath,Before,After);
         else throw new InvalidOperationException("Unsupported assembly edit " + Parameter);
