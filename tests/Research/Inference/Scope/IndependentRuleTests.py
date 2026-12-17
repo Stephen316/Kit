@@ -133,3 +133,9 @@ def CheckHeldRead(TmpPath: FilePath) -> None:
     )
     assert "rule is not independently qualified" in ErrorText
     assert not Target.exists()
+
+
+# reopening the exposure database must still refuse both directions of control reuse
+def CheckEditReuse() -> None:
+    Output = RunAutomation("Acceptance/EditDifferentials/CheckExposure.py")
+    assert "disjoint plans 12 overlap refusals" in Output
