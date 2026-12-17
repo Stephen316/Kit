@@ -1,0 +1,4554 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+  "source_hashes": {
+    "/family:standardmate:coincident-mate/saved_observations/0": "d014fc18b4e8e89f1232a8c6757e14375bc36fd508b3ca70df79fbc7ccb7ad34",
+    "/family:standardmate:coincident-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:coincident-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:coincident-mate/reopened_observations/0": "40a7ff1da8f22c38706b25b7035760659842b16e62520ce1939132c69b830aaa",
+    "/family:standardmate:coincident-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:coincident-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:coincident-mate/driving_edit/2": "1c110b050b0203cb3ae8e9dffd9935fc913848bb3f7b828adc49f69d4d129db5",
+    "/family:standardmate:coincident-mate/recompute/0": "7ee782d0a99534642928b09c55700cc378be9b91db17c0fb494acf9d51e8f8c1",
+    "/family:standardmate:coincident-mate/restore/1": "2e7a1067fca7c1771d731cfb4453e64ba4e4448f570218c8be8a637fb69acb9c",
+    "/family:standardmate:parallel-mate/saved_observations/0": "9a374e3043a76d8fdc9716d3fa349d40022ca9fbbce2954db0a9b855884bf052",
+    "/family:standardmate:parallel-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:parallel-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:parallel-mate/reopened_observations/0": "7870ea3f7af91e9033dfac7514b9df485257948d9999294dffd7cf8f9a94102c",
+    "/family:standardmate:parallel-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:parallel-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:parallel-mate/driving_edit/2": "6b97c37c129104e186387c0856b19c320f8249e0f06714d0a51b4025be38be98",
+    "/family:standardmate:parallel-mate/recompute/0": "08f5014190a84f694c59e7ea1d9ab2e9aec1c60766496575f66a4699c58e5cb8",
+    "/family:standardmate:parallel-mate/restore/1": "b18ad410f052e6e7c0fd4965178071dfa58a35a776a067be05544efb471a0f41",
+    "/family:standardmate:perpendicular-mate/saved_observations/0": "cc386bb8baa7dc7d47f1675c367a7140760d5a8c10081e6b6be262aab0da2142",
+    "/family:standardmate:perpendicular-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:perpendicular-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:perpendicular-mate/reopened_observations/0": "f812bcdd63e71ebe7ca6e6c86015a8992e4e71283ce50408a9e83257ef65c684",
+    "/family:standardmate:perpendicular-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:perpendicular-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:perpendicular-mate/driving_edit/2": "62d1765e82e453d88e477937f1ea8020a54b3bbfdc05c588e9de3ebf0986bc65",
+    "/family:standardmate:perpendicular-mate/recompute/0": "825e7a7d61a751b50489002a49cf335af90a034a371469e9c7dd2180c5de765e",
+    "/family:standardmate:perpendicular-mate/restore/1": "b0ba89063180bcca012b0f8d2191169acefb05356f7ba5fa5231589d856fb1db",
+    "/family:standardmate:tangent-mate/saved_observations/0": "c589f86a483ab467e009f952dfe1071e102bc886b1efe12697da8ccf20a4956a",
+    "/family:standardmate:tangent-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:tangent-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:tangent-mate/reopened_observations/0": "14351d7fab44e041ccf93b488665d8cc4ddf7a5be3ab50a4e20eebf68fdcf9af",
+    "/family:standardmate:tangent-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:tangent-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:tangent-mate/driving_edit/2": "c5e7fecc0f6c0dd1274618c635cd81d5a8f93afdba7511142fa87565ab6dac69",
+    "/family:standardmate:tangent-mate/recompute/0": "e41e72c2b70a7eda98c24287228714cb37842269758080c74e49693007c2fe9e",
+    "/family:standardmate:tangent-mate/restore/1": "d4dbde142e0f999cb8ea7779b571ab92cf49250c45ddc78415771c9fe86cda6d",
+    "/family:standardmate:concentric-mate/saved_observations/0": "32b6c21e503ca54a76c0ffae4b4258617a014da33a0e175b657f38d209ec9bca",
+    "/family:standardmate:concentric-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:concentric-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:concentric-mate/reopened_observations/0": "6c66a7112926a7eb5791db8e08286028dccb40cdc7f7eb6be02ca717891a2263",
+    "/family:standardmate:concentric-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:concentric-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:concentric-mate/driving_edit/2": "c4c416e036f3e9c345f92e722d5ba8087705a7d12c25a9680299e31c745fbfa3",
+    "/family:standardmate:concentric-mate/recompute/0": "6f79b883f64cf8d9316134e45d68ed2ead2fbea15636bba51c0cb86d98f5388c",
+    "/family:standardmate:concentric-mate/restore/1": "d73d2cec20ee1b27565827dde14345f71485f0ac7b1a3cac48912c95a0f53e4a",
+    "/family:standardmate:distance-mate/saved_observations/0": "869da22503fc43af5a3089a7b0c7f7a3fdb40dff4a81df4dfb0e2c07959d680d",
+    "/family:standardmate:distance-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:distance-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:distance-mate/reopened_observations/0": "336a5564bd0ede60a47582e18550b34fb20a0de07d92113c0b575bb4282fa4a8",
+    "/family:standardmate:distance-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:distance-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:distance-mate/driving_edit/2": "9ad457c7bad7eed68a7fdbf2b26a59add2821b3b2b9479e83cf5451521cdfb01",
+    "/family:standardmate:distance-mate/recompute/0": "d5ffdb2a80f25596d396e4aac077a1927f0075d72a77e7e38f88b0dc75223134",
+    "/family:standardmate:distance-mate/restore/1": "9b6239161495313a2a50d08d347b1d6889fcb73732ed1bf4fbefcca3db025096",
+    "/family:standardmate:angle-mate/saved_observations/0": "2694b7fc54b0a798fdd7e8cf69901d137d78dbbb595468e0c9c424b435d58552",
+    "/family:standardmate:angle-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:angle-mate/saved_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:angle-mate/reopened_observations/0": "51b866d77edc2db23484fca4d0a2055cdf333cb34e248aed4082ec6d685058b2",
+    "/family:standardmate:angle-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:angle-mate/reopened_observations/2": "c41c52fd77146f536233077c889e71cc60b5c40c4e805c818dd753e68c487ff9",
+    "/family:standardmate:angle-mate/driving_edit/2": "35ef079d52076e8c982d875be36eaa9135092cba49305d0145d77d64cd9feb7f",
+    "/family:standardmate:angle-mate/recompute/0": "ee3d1b3908e5bd14c24d42df53650bf0821d7dde7af2cacfc177d489e657341e",
+    "/family:standardmate:angle-mate/restore/1": "3cf784fcdb1858a56fe223a1e792cc53eb5fef8538a08d10adb0da7149dc21c7",
+    "/family:standardmate:lock-mate/saved_observations/0": "c030e55695044809fea29d8b7ed901304ab7035d512ad0cd1b6d6c00303ed559",
+    "/family:standardmate:lock-mate/saved_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:lock-mate/reopened_observations/0": "016a32577a933616e865e79e86c8ef2b16c1bb663639bbea36068c447e847ee1",
+    "/family:standardmate:lock-mate/reopened_observations/1": "6707caad89c12666230a6f91c11ce2cce31a80fe7c1c3bab29405dcb7bbed3c3",
+    "/family:standardmate:lock-mate/driving_edit/2": "1f3c81f5d64128aa31cd5ea9dd4d4d9c0f73b3112f702ebb68c48a91af2c9914",
+    "/family:standardmate:lock-mate/recompute/0": "715f386b35802a44e275f36c12f0e08166439bb384fb3af07325e886bfba9885",
+    "/family:standardmate:lock-mate/restore/1": "03807b5552df8b8cdd4a30ba16b598790e77ca2f1eee61278f7b8d165d4702a5"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/1"
+      },
+      "reasons": [
+        "The max absolute/relative volume tolerance cannot be expressed in one comparison; identity, branch, suppression and diagnostic checks remain separate."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-signed_plane_separation",
+      "phase": "saved",
+      "quantity": "signed_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-plane_normal_angle_modulo_180",
+      "phase": "saved",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-signed_plane_separation",
+      "phase": "reopened",
+      "quantity": "signed_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-plane_normal_angle_modulo_180",
+      "phase": "reopened",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-edited-signed_plane_separation",
+      "phase": "edited",
+      "quantity": "signed_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-signed_plane_separation",
+      "phase": "recomputed",
+      "quantity": "signed_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-plane_normal_angle_modulo_180",
+      "phase": "recomputed",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-signed_plane_separation",
+      "phase": "restored",
+      "quantity": "signed_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:coincident-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:coincident-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-plane_normal_angle_modulo_180",
+      "phase": "saved",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-plane_normal_angle_modulo_180",
+      "phase": "reopened",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-edited-plane_normal_angle_modulo_180",
+      "phase": "edited",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-plane_normal_angle_modulo_180",
+      "phase": "recomputed",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-plane_normal_angle_modulo_180",
+      "phase": "restored",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:parallel-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:parallel-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-plane_normal_angle",
+      "phase": "saved",
+      "quantity": "plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-plane_normal_angle",
+      "phase": "reopened",
+      "quantity": "plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-edited-plane_normal_angle",
+      "phase": "edited",
+      "quantity": "plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-plane_normal_angle",
+      "phase": "recomputed",
+      "quantity": "plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-plane_normal_angle",
+      "phase": "restored",
+      "quantity": "plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:perpendicular-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:perpendicular-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-signed_contact_gap",
+      "phase": "saved",
+      "quantity": "signed_contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-contact_normal_mismatch_modulo_180",
+      "phase": "saved",
+      "quantity": "contact_normal_mismatch_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-signed_contact_gap",
+      "phase": "reopened",
+      "quantity": "signed_contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-contact_normal_mismatch_modulo_180",
+      "phase": "reopened",
+      "quantity": "contact_normal_mismatch_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-edited-signed_contact_gap",
+      "phase": "edited",
+      "quantity": "signed_contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-edited-contact_normal_mismatch_modulo_180",
+      "phase": "edited",
+      "quantity": "contact_normal_mismatch_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-signed_contact_gap",
+      "phase": "recomputed",
+      "quantity": "signed_contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-contact_normal_mismatch_modulo_180",
+      "phase": "recomputed",
+      "quantity": "contact_normal_mismatch_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-signed_contact_gap",
+      "phase": "restored",
+      "quantity": "signed_contact_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-contact_normal_mismatch_modulo_180",
+      "phase": "restored",
+      "quantity": "contact_normal_mismatch_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:tangent-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:tangent-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-selected_axis_distance",
+      "phase": "saved",
+      "quantity": "selected_axis_distance",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-axis_angle_modulo_180",
+      "phase": "saved",
+      "quantity": "axis_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-selected_axis_distance",
+      "phase": "reopened",
+      "quantity": "selected_axis_distance",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-axis_angle_modulo_180",
+      "phase": "reopened",
+      "quantity": "axis_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-edited-selected_axis_distance",
+      "phase": "edited",
+      "quantity": "selected_axis_distance",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-edited-axis_angle_modulo_180",
+      "phase": "edited",
+      "quantity": "axis_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-selected_axis_distance",
+      "phase": "recomputed",
+      "quantity": "selected_axis_distance",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-axis_angle_modulo_180",
+      "phase": "recomputed",
+      "quantity": "axis_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-selected_axis_distance",
+      "phase": "restored",
+      "quantity": "selected_axis_distance",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-axis_angle_modulo_180",
+      "phase": "restored",
+      "quantity": "axis_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:concentric-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:concentric-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-plane_normal_angle_modulo_180",
+      "phase": "saved",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-absolute_plane_separation",
+      "phase": "saved",
+      "quantity": "absolute_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-plane_normal_angle_modulo_180",
+      "phase": "reopened",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-absolute_plane_separation",
+      "phase": "reopened",
+      "quantity": "absolute_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-edited-absolute_plane_separation",
+      "phase": "edited",
+      "quantity": "absolute_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance_mm+3.7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-plane_normal_angle_modulo_180",
+      "phase": "recomputed",
+      "quantity": "plane_normal_angle_modulo_180",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-absolute_plane_separation",
+      "phase": "recomputed",
+      "quantity": "absolute_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance_mm+3.7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-absolute_plane_separation",
+      "phase": "restored",
+      "quantity": "absolute_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "distance_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:distance-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:distance-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-branch_mapped_plane_normal_angle",
+      "phase": "saved",
+      "quantity": "branch_mapped_plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle_deg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_drag_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-saved-source_output_drag_rotation_difference",
+      "phase": "saved",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-branch_mapped_plane_normal_angle",
+      "phase": "reopened",
+      "quantity": "branch_mapped_plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle_deg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_drag_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-reopened-source_output_drag_rotation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-edited-branch_mapped_plane_normal_angle",
+      "phase": "edited",
+      "quantity": "branch_mapped_plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle_deg+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-branch_mapped_plane_normal_angle",
+      "phase": "recomputed",
+      "quantity": "branch_mapped_plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle_deg+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-recomputed-source_output_drag_rotation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-branch_mapped_plane_normal_angle",
+      "phase": "restored",
+      "quantity": "branch_mapped_plane_normal_angle",
+      "unit": "degree",
+      "expected": {
+        "expression": "angle_deg"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_drag_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:angle-mate",
+      "observation_id": "normalised-restored-source_output_drag_rotation_difference",
+      "phase": "restored",
+      "quantity": "source_output_drag_rotation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:angle-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-lock_probe_translation_change",
+      "phase": "saved",
+      "quantity": "lock_probe_translation_change",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-lock_probe_rotation_change",
+      "phase": "saved",
+      "quantity": "lock_probe_rotation_change",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-source_output_relative_translation_difference",
+      "phase": "saved",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-saved-source_output_orientation_difference",
+      "phase": "saved",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-lock_probe_translation_change",
+      "phase": "reopened",
+      "quantity": "lock_probe_translation_change",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-lock_probe_rotation_change",
+      "phase": "reopened",
+      "quantity": "lock_probe_rotation_change",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-source_output_relative_translation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-reopened-source_output_orientation_difference",
+      "phase": "reopened",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-edited-relative_translation",
+      "phase": "edited",
+      "quantity": "relative_translation",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          10,
+          5,
+          7
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-lock_probe_translation_change",
+      "phase": "recomputed",
+      "quantity": "lock_probe_translation_change",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-lock_probe_rotation_change",
+      "phase": "recomputed",
+      "quantity": "lock_probe_rotation_change",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-source_output_relative_translation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-recomputed-source_output_orientation_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-restored-relative_translation",
+      "phase": "restored",
+      "quantity": "relative_translation",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          10,
+          5,
+          7
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-restored-source_output_relative_translation_difference",
+      "phase": "restored",
+      "quantity": "source_output_relative_translation_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:standardmate:lock-mate",
+      "observation_id": "normalised-restored-source_output_orientation_difference",
+      "phase": "restored",
+      "quantity": "source_output_orientation_difference",
+      "unit": "degree",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/standardmate.draft.json",
+        "pointer": "/family:standardmate:lock-mate/restore/1"
+      },
+      "status": "unverified"
+    }
+  ]
+}

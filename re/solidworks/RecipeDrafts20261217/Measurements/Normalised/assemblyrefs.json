@@ -1,0 +1,1381 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+  "source_hashes": {
+    "/family:assemblyrefs:in-context-feature/saved_observations/2": "ba7bd43c2fbf17e536364d02f2f48fed1bd2d10234ec86c7ca1ee7c00df36044",
+    "/family:assemblyrefs:in-context-feature/reopened_observations/0": "953e985c516fb73b8881a295b2b1b27d3555076cc781fa242f176586d9e85e61",
+    "/family:assemblyrefs:in-context-feature/restore/1": "dcac252c18e76291cac19ae0aca9997ead2e7df3a31fd47ceda73ba297f621c5",
+    "/family:assemblyrefs:in-context-feature/driving_edit/1": "3a781d86a0d254f652b6d61f512ac756cc51f9f357941af546220d6dea6f9668",
+    "/family:assemblyrefs:in-context-feature/recompute/0": "f45931e36f73bf9d88a757ffbebcc9edac33c3ed2c7104985b28e14253d14ad2",
+    "/family:assemblyrefs:in-context-feature/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:external-reference/saved_observations/2": "ba7bd43c2fbf17e536364d02f2f48fed1bd2d10234ec86c7ca1ee7c00df36044",
+    "/family:assemblyrefs:external-reference/reopened_observations/0": "ff79f9c32bfbf8a3f7136e25aab54ee06b289c6e16d9491a164cceb6f501b758",
+    "/family:assemblyrefs:external-reference/restore/1": "dcac252c18e76291cac19ae0aca9997ead2e7df3a31fd47ceda73ba297f621c5",
+    "/family:assemblyrefs:external-reference/driving_edit/1": "3a781d86a0d254f652b6d61f512ac756cc51f9f357941af546220d6dea6f9668",
+    "/family:assemblyrefs:external-reference/recompute/0": "f45931e36f73bf9d88a757ffbebcc9edac33c3ed2c7104985b28e14253d14ad2",
+    "/family:assemblyrefs:external-reference/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:assembly-layout/saved_observations/2": "363825275050eeca7be6e810d1f976f66d45c1fa7bca421f8dc48f728411502a",
+    "/family:assemblyrefs:assembly-layout/reopened_observations/0": "29b1ed7017a187dddbc25bf673e0baa6432b1bc09c3eccfcb0a5e19dac04c060",
+    "/family:assemblyrefs:assembly-layout/restore/1": "a6adfb9d0afb5c17f50e156f5a52a871a55d21799ff1bf5931a65688d1c3d9b7",
+    "/family:assemblyrefs:assembly-layout/driving_edit/1": "d91ce9612743184f54a9552c9adb831c0dd38bc73dbf022e3498dcf09d977504",
+    "/family:assemblyrefs:assembly-layout/recompute/0": "0f53996bc23f4624e98893719be9585684c02d0176b759c1c5a6921b439c7bff",
+    "/family:assemblyrefs:assembly-layout/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:layout-sketch/saved_observations/2": "8f4b161542dc3acdf8b5de18afa5f960cf18092ec45104801f48e4e50ec17d00",
+    "/family:assemblyrefs:layout-sketch/reopened_observations/0": "7f69ed755976a0b8c0b7417eb8d3733ddf9a76e4e697411dd98aa1deb1ed04f0",
+    "/family:assemblyrefs:layout-sketch/restore/1": "2e0f96a2df6dde8ed9852c41a0dee4b5747f25032814470ae8f464c6e8ea9056",
+    "/family:assemblyrefs:layout-sketch/recompute/0": "3dfa0bf63e66a98adf2983321596fe7378a0c447f2444f09720a4fd2a577f105",
+    "/family:assemblyrefs:layout-sketch/driving_edit/1": "e8a7e74638fd1cdcfe231b5751131a01ae30f14a0a0d1186a722e40e254632ed",
+    "/family:assemblyrefs:layout-sketch/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:smart-component/saved_observations/2": "c31e7dcbdddb0fac0f3581774497f4a75a67283030e496c7d1f1bba32558d5cd",
+    "/family:assemblyrefs:smart-component/reopened_observations/0": "1e168418ba665b6e142ef311b2a7c8440ea05f5e127f4b99d1ff4f83de8ec539",
+    "/family:assemblyrefs:smart-component/restore/1": "00099f1e65678a92db2cf0603cd738cc0ffc1a89827051db2b61cab227ab2b19",
+    "/family:assemblyrefs:smart-component/recompute/0": "b2699f38055bbd6d85c0fd48de372f36be60645bef2dee14fe1903a0e5923e46",
+    "/family:assemblyrefs:smart-component/driving_edit/1": "82fec8e23d4323b28f2785c46b8a4c39aabc098cbe60bfe4ff12ee9251de3ede",
+    "/family:assemblyrefs:smart-component/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:mate-reference/saved_observations/2": "9a041e30ea267c6510b6dcfb1f30a68e8b49658245477a9ba633dadff6046076",
+    "/family:assemblyrefs:mate-reference/reopened_observations/0": "684391f77d9ed19153313bb42686e78027ab44b719257e8aede362d4b26aea6d",
+    "/family:assemblyrefs:mate-reference/restore/1": "993d953e20bc5aed335a53ec1b1b038516b0a2c235e093d5414e0a7e0b2f55e0",
+    "/family:assemblyrefs:mate-reference/recompute/0": "3c6ca337d62a1d5a49955edec0c99042391241b43d0caa53c462f79b7fd53749",
+    "/family:assemblyrefs:mate-reference/driving_edit/1": "cf77cb84c40a711113ebdd0ba174b68626820f63afcfd27cc8d0458d06dc31b4",
+    "/family:assemblyrefs:mate-reference/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a",
+    "/family:assemblyrefs:derived-assembly/saved_observations/2": "cc2fbcb6df7e9abda2c84797ea0498ad39bbe61cce284a3b80af552034fc2d13",
+    "/family:assemblyrefs:derived-assembly/reopened_observations/0": "e13eb71229c5873db98d9af5a975b3809fbd490a71ac6a98d4b96694ee53172e",
+    "/family:assemblyrefs:derived-assembly/restore/1": "8aa6ddf3bf75f2c9c415f69dab5f02bc82e5059469178c041797bdd769a3a8b0",
+    "/family:assemblyrefs:derived-assembly/driving_edit/1": "75251341a64eb7c123fae29b074522679a9de33d9c491bd8b41245fc2f070dcb",
+    "/family:assemblyrefs:derived-assembly/recompute/0": "b70094814509e0b37363b7f563619c590748d13893b533ac583f11b883fa5cd4",
+    "/family:assemblyrefs:derived-assembly/saved_observations/1": "9aadabb1c3bf77f0646971e3247e11a6048df0a47153f82a459c50c91d89d50a"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-saved-boss_width",
+      "phase": "saved",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-saved-owner_volume",
+      "phase": "saved",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-reopened-boss_width",
+      "phase": "reopened",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-reopened-owner_volume",
+      "phase": "reopened",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-restored-boss_width",
+      "phase": "restored",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-restored-owner_volume",
+      "phase": "restored",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-saved-boss_width",
+      "phase": "saved",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-saved-owner_volume",
+      "phase": "saved",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-reopened-boss_width",
+      "phase": "reopened",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-reopened-owner_volume",
+      "phase": "reopened",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-restored-boss_width",
+      "phase": "restored",
+      "quantity": "boss_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-restored-owner_volume",
+      "phase": "restored",
+      "quantity": "owner_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "4800+18*source_edge_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-saved-anchor_separation",
+      "phase": "saved",
+      "quantity": "anchor_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "anchor_spacing"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-reopened-anchor_separation",
+      "phase": "reopened",
+      "quantity": "anchor_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "anchor_spacing"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-restored-anchor_separation",
+      "phase": "restored",
+      "quantity": "anchor_separation",
+      "unit": "mm",
+      "expected": {
+        "expression": "anchor_spacing"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-saved-rectangle_width",
+      "phase": "saved",
+      "quantity": "rectangle_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "rectangle_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-saved-rectangle_height",
+      "phase": "saved",
+      "quantity": "rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-saved-rectangle_perimeter",
+      "phase": "saved",
+      "quantity": "rectangle_perimeter",
+      "unit": "mm",
+      "expected": {
+        "expression": "2*(rectangle_width+8)"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-reopened-rectangle_width",
+      "phase": "reopened",
+      "quantity": "rectangle_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "rectangle_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-reopened-rectangle_height",
+      "phase": "reopened",
+      "quantity": "rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-reopened-rectangle_perimeter",
+      "phase": "reopened",
+      "quantity": "rectangle_perimeter",
+      "unit": "mm",
+      "expected": {
+        "expression": "2*(rectangle_width+8)"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-restored-rectangle_width",
+      "phase": "restored",
+      "quantity": "rectangle_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "rectangle_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-restored-rectangle_height",
+      "phase": "restored",
+      "quantity": "rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-restored-rectangle_perimeter",
+      "phase": "restored",
+      "quantity": "rectangle_perimeter",
+      "unit": "mm",
+      "expected": {
+        "expression": "2*(rectangle_width+8)"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-recomputed-rectangle_height",
+      "phase": "recomputed",
+      "quantity": "rectangle_height",
+      "unit": "mm",
+      "expected": {
+        "value": 8
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-saved-hole_center_offset",
+      "phase": "saved",
+      "quantity": "hole_center_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_center_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-saved-hole_diameter",
+      "phase": "saved",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-saved-receiver_volume",
+      "phase": "saved",
+      "quantity": "receiver_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 4721.460183660255
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-reopened-hole_center_offset",
+      "phase": "reopened",
+      "quantity": "hole_center_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_center_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-reopened-hole_diameter",
+      "phase": "reopened",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-reopened-receiver_volume",
+      "phase": "reopened",
+      "quantity": "receiver_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 4721.460183660255
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-restored-hole_center_offset",
+      "phase": "restored",
+      "quantity": "hole_center_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_center_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-restored-hole_diameter",
+      "phase": "restored",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-restored-receiver_volume",
+      "phase": "restored",
+      "quantity": "receiver_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 4721.460183660255
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-recomputed-hole_diameter",
+      "phase": "recomputed",
+      "quantity": "hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-recomputed-receiver_volume",
+      "phase": "recomputed",
+      "quantity": "receiver_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 4721.460183660255
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-saved-receiver_plane_offset",
+      "phase": "saved",
+      "quantity": "receiver_plane_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "receiver_plane_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-saved-mating_plane_separation",
+      "phase": "saved",
+      "quantity": "mating_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-reopened-receiver_plane_offset",
+      "phase": "reopened",
+      "quantity": "receiver_plane_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "receiver_plane_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-reopened-mating_plane_separation",
+      "phase": "reopened",
+      "quantity": "mating_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-restored-receiver_plane_offset",
+      "phase": "restored",
+      "quantity": "receiver_plane_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "receiver_plane_offset"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-restored-mating_plane_separation",
+      "phase": "restored",
+      "quantity": "mating_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-recomputed-mating_plane_separation",
+      "phase": "recomputed",
+      "quantity": "mating_plane_separation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-saved-source_block_depth",
+      "phase": "saved",
+      "quantity": "source_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-saved-destination_volume",
+      "phase": "saved",
+      "quantity": "destination_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-reopened-source_block_depth",
+      "phase": "reopened",
+      "quantity": "source_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-reopened-destination_volume",
+      "phase": "reopened",
+      "quantity": "destination_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-restored-source_block_depth",
+      "phase": "restored",
+      "quantity": "source_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-restored-destination_volume",
+      "phase": "restored",
+      "quantity": "destination_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "200*source_block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-edited-driver_displacement_magnitude",
+      "phase": "edited",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-recomputed-driver_displacement_magnitude",
+      "phase": "recomputed",
+      "quantity": "driver_displacement_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_edge_width + 5 if source_edge_width <= 45 else source_edge_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "anchor_spacing + 5 if anchor_spacing <= 45 else anchor_spacing - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "rectangle_width + 5 if rectangle_width <= 45 else rectangle_width - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "hole_center_offset + 5 if hole_center_offset <= 45 else hole_center_offset - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "receiver_plane_offset + 5 if receiver_plane_offset <= 45 else receiver_plane_offset - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "observation_id": "normalised-edited-signed-width",
+      "phase": "edited",
+      "quantity": "edited_driver_value",
+      "unit": "mm",
+      "expected": {
+        "expression": "source_block_depth + 5 if source_block_depth <= 45 else source_block_depth - 5"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:in-context-feature",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:in-context-feature/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:external-reference",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:external-reference/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:assembly-layout",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:assembly-layout/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:layout-sketch",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:layout-sketch/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:smart-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:smart-component/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:mate-reference",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:mate-reference/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/driving_edit/1"
+      },
+      "reasons": [
+        "The signed edit is extracted; independent before and read-back measurements and missing driver handling remain required."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrefs:derived-assembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrefs.draft.json",
+        "pointer": "/family:assemblyrefs:derived-assembly/saved_observations/1"
+      },
+      "reasons": [
+        "Body counts, reference identity, bounding box and centre of mass require independent native-control observations not encoded in case controls."
+      ]
+    }
+  ]
+}

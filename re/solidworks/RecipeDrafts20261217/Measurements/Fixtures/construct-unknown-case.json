@@ -1,0 +1,48 @@
+{
+  "synthetic": true,
+  "scope_id": "synthetic:constructs",
+  "phase": "edited",
+  "case_id": "unknown",
+  "references": {
+    "control": {
+      "unit": "mm",
+      "value": 5
+    },
+    "prior": {
+      "unit": "mm",
+      "value": 8
+    }
+  },
+  "observations": [
+    {
+      "observation_id": "conditional",
+      "unit": "mm",
+      "value": 56
+    },
+    {
+      "observation_id": "trigonometric",
+      "unit": "mm",
+      "value": 1
+    },
+    {
+      "observation_id": "combined",
+      "unit": "mm",
+      "value": 10.15
+    },
+    {
+      "observation_id": "max",
+      "unit": "mm3",
+      "value": 10.15
+    },
+    {
+      "observation_id": "paired",
+      "unit": "mm",
+      "value": 5.005
+    },
+    {
+      "observation_id": "sequential",
+      "unit": "mm",
+      "value": 8.005
+    }
+  ]
+}

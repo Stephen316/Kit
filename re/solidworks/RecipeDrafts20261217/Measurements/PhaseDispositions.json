@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "missing_phases": [
+    {
+      "scope_id": "family:document:assembly-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:assembly-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:document-properties",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-properties/driving_edit/1"
+      },
+      "source_sha256": "5c21211099511d79ad7d003dbf0bc5196f874f9e3eb6eac23fd99ee2d73afb84",
+      "reason": "The passage requires property, configuration and linked-note expectations that have not yet been bound to this case."
+    },
+    {
+      "scope_id": "family:document:document-properties",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-properties/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:document-tolerances",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-tolerances/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:document-units",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:document-units/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:drawing-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:drawing-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:origin-and-primary-planes",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:origin-and-primary-planes/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:part-document",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:part-document/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:document:persistent-identity",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/document.draft.json",
+        "pointer": "/family:document:persistent-identity/recompute/0"
+      },
+      "source_sha256": "995a53133165ce42fe9b5babc71a735663884798582027f42c62879ad82b1677",
+      "reason": "The passage requires separate edited and suppressed checkpoint inventories and corresponding independently measured source states; those comparisons are not yet bound."
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/restore/0"
+      },
+      "source_sha256": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+      "reason": "Restoration depends on the target retaining the original driving width; the captured passage requires checking that retained driver and baseline."
+    },
+    {
+      "scope_id": "family:properties:attribute",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:attribute/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:body-material",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:body-material/recompute/0"
+      },
+      "source_sha256": "1cfada7b24b2406f5d4648e33ab6f802d7ed0c9b55893be2d57542bce29c2b91",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:configuration-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:configuration-property/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:custom-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:custom-property/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:density",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:density/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:linked-property",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:linked-property/recompute/0"
+      },
+      "source_sha256": "ce2550c398375203027a986967b669465fe9ebddc988bf3b5502d262474fc138",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:mass-override",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:mass-override/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:part-material",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:part-material/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:properties:sensor",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/properties.draft.json",
+        "pointer": "/family:properties:sensor/recompute/0"
+      },
+      "source_sha256": "03de1123b5a79b6fa03199d4bed7e165d0b5dcd4d72d5a271d33f6074a8e027c",
+      "reason": "The passage describes exploratory dependency suppression and distinguishes unsupported or stale results; no universal expected outcome is established."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/saved_observations/0"
+      },
+      "source_sha256": "9f3b22329d11a52c2c046e36908f5a4810b670ed8fbd4ab47d3945ba82f34c24",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/reopened_observations/0"
+      },
+      "source_sha256": "2272b090ffaa7b4f9c9b2ffac37fb6eee8ef7dc8ed23591c980b3008ea1ea022",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/restore/0"
+      },
+      "source_sha256": "a8dd57d2f45b60115594566ed37ebd8355b36b8ca4a5300844de9f99f0e2a17e",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/driving_edit/0"
+      },
+      "source_sha256": "1b9d7d063d3eb5f9ceb401b4528595ae749367adcb4f23478ceb84b0e3701e94",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/saved_observations/0"
+      },
+      "source_sha256": "ad12aded02bc3fb085935a087d755ff7ee397483af2449393409ceb4120c24e2",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/reopened_observations/0"
+      },
+      "source_sha256": "31d317ecc411c1bbb38ad053fd563d3c0afb76f70f0b4646618da33fc1b7a7d3",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/restore/0"
+      },
+      "source_sha256": "3dc19d59a57662a5ef355b4184d5035a9337272a132318153b3a5d6da6b478ef",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/saved_observations/0"
+      },
+      "source_sha256": "e934f9dafaba46574976b2758c463c2a1e71b7ae5eb7acaa77e2f62b68b0ddba",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/reopened_observations/0"
+      },
+      "source_sha256": "6a11ccc86f163131cbe98ad7c5615d99c788d805ef9778873dc8a0730e07f835",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/recompute/0"
+      },
+      "source_sha256": "ef69f521885b81e7f27c82ba04dd59d349d3582cb32295aa108035f10c265de4",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/restore/0"
+      },
+      "source_sha256": "29ff19b65b51a3566604c6116f0252dc800b51feda3b8985bf6d0aeb9ac5e7a3",
+      "reason": "The passage requires scenario-specific state, diagnostic and checkpoint interpretation; a universal fixed outcome is not established."
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/1"
+      },
+      "source_sha256": "c2e146e9809b00de1a5802d8bda88ff24f96dc1f6cc2a4aff71a5505a9d1ef8f",
+      "reason": "The passage makes linked weld expectations conditional on an established association; unsupported linkage remains unresolved."
+    }
+  ]
+}

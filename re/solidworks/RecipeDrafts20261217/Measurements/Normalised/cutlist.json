@@ -1,0 +1,2327 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+  "source_hashes": {
+    "/family:cutlist:cut-list-folder/saved_observations/0": "feca1b9f545729194c887b477f712ded19b32fface926390e734b7e64bb303ac",
+    "/family:cutlist:cut-list-folder/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:cut-list-folder/saved_observations/2": "0e4d8f1e0c510ef7ad9e8d0f9494d1bb6eeabdde19e8150b22c33852e32e6078",
+    "/family:cutlist:cut-list-folder/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:cut-list-folder/saved_observations/4": "ee4b59ad5d9afd311cc3753c9d306982ed08c902e9d60b7045addfa5c0e1f33a",
+    "/family:cutlist:cut-list-folder/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:cut-list-folder/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:cut-list-folder/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:cut-list-folder/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:cut-list-folder/driving_edit/1": "1052c7f287aed41c054bdaefbd7e812db460b338bcc8fb623b9da8e22394af85",
+    "/family:cutlist:cut-list-folder/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:cut-list-folder/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:cut-list-folder/recompute/0": "32e63fc97b7bf4b011585eb71f5598075e78535abf8b9e7fd96ff7248108a0e9",
+    "/family:cutlist:cut-list-folder/recompute/1": "412a5a3b58478d5c30ba32ea79b944192e4719ba48723bed7ec13487b43cbae2",
+    "/family:cutlist:cut-list-folder/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:cut-list-folder/recompute/3": "66a68e604edfc3bd9814bdc539170f30d92e8ad874d455f612b4d6412b0566ac",
+    "/family:cutlist:cut-list-folder/restore/0": "391967e3995e7f65685dbd11b35035bf8612ec4c01861e33ff4a26943db78b0d",
+    "/family:cutlist:cut-list-folder/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:cut-list-folder/restore/2": "13b7a3ca2fa00397f8c0eb17180a1b39908d1c796f191c62b47ddeeb32840f96",
+    "/family:cutlist:cut-list-item/saved_observations/0": "abc31008504e79e42aa58b104eb41776be762b39bffdcd938f4a9b5a50614723",
+    "/family:cutlist:cut-list-item/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:cut-list-item/saved_observations/2": "0e4d8f1e0c510ef7ad9e8d0f9494d1bb6eeabdde19e8150b22c33852e32e6078",
+    "/family:cutlist:cut-list-item/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:cut-list-item/saved_observations/4": "ee4b59ad5d9afd311cc3753c9d306982ed08c902e9d60b7045addfa5c0e1f33a",
+    "/family:cutlist:cut-list-item/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:cut-list-item/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:cut-list-item/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:cut-list-item/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:cut-list-item/driving_edit/1": "1052c7f287aed41c054bdaefbd7e812db460b338bcc8fb623b9da8e22394af85",
+    "/family:cutlist:cut-list-item/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:cut-list-item/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:cut-list-item/recompute/0": "32e63fc97b7bf4b011585eb71f5598075e78535abf8b9e7fd96ff7248108a0e9",
+    "/family:cutlist:cut-list-item/recompute/1": "71c866ed3bfa406272cdcb7729ac9ed5281767228f120dfbb9716f429db46a24",
+    "/family:cutlist:cut-list-item/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:cut-list-item/recompute/3": "66a68e604edfc3bd9814bdc539170f30d92e8ad874d455f612b4d6412b0566ac",
+    "/family:cutlist:cut-list-item/restore/0": "ec4132664a12783d427a7738a98f4adced1aff883c0af6288666d7a57e80ce12",
+    "/family:cutlist:cut-list-item/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:cut-list-item/restore/2": "13b7a3ca2fa00397f8c0eb17180a1b39908d1c796f191c62b47ddeeb32840f96",
+    "/family:cutlist:cut-list-sorting/saved_observations/0": "2e85c6ce6cde76c2f4cb0f8abc92ec203054f1e5629d7439a53d03ed08e2f161",
+    "/family:cutlist:cut-list-sorting/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:cut-list-sorting/saved_observations/2": "6d3025bc3c81f3a518ef30bf82ab008ba5f209ae5267769031caef7278c3cbf4",
+    "/family:cutlist:cut-list-sorting/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:cut-list-sorting/saved_observations/4": "6b369496601a2f8f357d66c655110c16d4e6d2d68c5c6cbb4db6c138138fa13c",
+    "/family:cutlist:cut-list-sorting/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:cut-list-sorting/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:cut-list-sorting/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:cut-list-sorting/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:cut-list-sorting/driving_edit/1": "85c8f075c2a208663f07019288deebc69f29e25fe24fa5bb6f9e1bef0b5dc272",
+    "/family:cutlist:cut-list-sorting/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:cut-list-sorting/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:cut-list-sorting/recompute/0": "127bff5f00514b5d4e79ce5a39fbd3a2ec80524aac3ec5001af1806b4204e4a3",
+    "/family:cutlist:cut-list-sorting/recompute/1": "f3d24992d86204c3a9bf1bdccb26888b0521a84981ece5b5ba12b79eef636853",
+    "/family:cutlist:cut-list-sorting/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:cut-list-sorting/recompute/3": "c5a1ccc3867157a179e8c97cf48071cb95e46b743e1766007162dd2fd32d2087",
+    "/family:cutlist:cut-list-sorting/restore/0": "39bce7d73d33cb6545165b5cbf1cd22c5dab8eac6cb29796e86caf9b0d83af25",
+    "/family:cutlist:cut-list-sorting/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:cut-list-sorting/restore/2": "aeef76f3f635e84b006df58f69a5afe0e9c39d63e57ad9634d4c0ab060f84efa",
+    "/family:cutlist:bounding-box-properties/saved_observations/0": "3cf5ff03237aa0cacf8ea54fd43b1ee4e4a883ae4519ab7a786cc686b39a7d42",
+    "/family:cutlist:bounding-box-properties/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:bounding-box-properties/saved_observations/2": "cc9058846e58cd1f300e9aaa48c8c86633a3b041e6a1578b8453565cc68b8524",
+    "/family:cutlist:bounding-box-properties/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:bounding-box-properties/saved_observations/4": "ee4b59ad5d9afd311cc3753c9d306982ed08c902e9d60b7045addfa5c0e1f33a",
+    "/family:cutlist:bounding-box-properties/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:bounding-box-properties/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:bounding-box-properties/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:bounding-box-properties/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:bounding-box-properties/driving_edit/1": "6113094ed9fb7ac2a8c5c713cd69e935e428f9e9fbdecc06088ca50f6fc273bc",
+    "/family:cutlist:bounding-box-properties/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:bounding-box-properties/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:bounding-box-properties/recompute/0": "32e63fc97b7bf4b011585eb71f5598075e78535abf8b9e7fd96ff7248108a0e9",
+    "/family:cutlist:bounding-box-properties/recompute/1": "24c5f98c819ff645e68c0450e23fdf81ed67e550b43383d36510ee592edc86d9",
+    "/family:cutlist:bounding-box-properties/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:bounding-box-properties/recompute/3": "66a68e604edfc3bd9814bdc539170f30d92e8ad874d455f612b4d6412b0566ac",
+    "/family:cutlist:bounding-box-properties/restore/0": "f2c36e86a103a7f6c7e6c9dcbd5a922d49b0893d8f8c01b5e916655295f77d1f",
+    "/family:cutlist:bounding-box-properties/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:bounding-box-properties/restore/2": "13b7a3ca2fa00397f8c0eb17180a1b39908d1c796f191c62b47ddeeb32840f96",
+    "/family:cutlist:as-welded-configuration/saved_observations/0": "df9f38d6e1b237c5a6d98f1aad24ea6507fd547fa6cfb479da643ed1b5079b59",
+    "/family:cutlist:as-welded-configuration/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:as-welded-configuration/saved_observations/2": "2bd15cca4a898b36611f42fcc772e35be1aa0fb918a8c4760bb1c1dfb727add4",
+    "/family:cutlist:as-welded-configuration/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:as-welded-configuration/saved_observations/4": "ea8b0bd51c10f91345449dfa01374ca5eb9944de7ba8418dbe8d82c612f9a011",
+    "/family:cutlist:as-welded-configuration/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:as-welded-configuration/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:as-welded-configuration/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:as-welded-configuration/reopened_observations/3": "d1aa5ed1b7a3ecc52afb133966d0f23f4061774997c99041fdbb810a693cd62d",
+    "/family:cutlist:as-welded-configuration/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:as-welded-configuration/driving_edit/1": "f62f19f351dbc4f3bf9c5496a71c17a7a3e0a3690c09553c7cdc66801d2e6702",
+    "/family:cutlist:as-welded-configuration/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:as-welded-configuration/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:as-welded-configuration/recompute/0": "32e63fc97b7bf4b011585eb71f5598075e78535abf8b9e7fd96ff7248108a0e9",
+    "/family:cutlist:as-welded-configuration/recompute/1": "5dbb9445504a0c7b0c2711d309436708ecca9aaba9b34a7ae6f5294ba4a11468",
+    "/family:cutlist:as-welded-configuration/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:as-welded-configuration/recompute/3": "66a68e604edfc3bd9814bdc539170f30d92e8ad874d455f612b4d6412b0566ac",
+    "/family:cutlist:as-welded-configuration/restore/0": "881010f6b9016e7d3bf919462467b613d9f08390b0113fe6765c86125afbcfe0",
+    "/family:cutlist:as-welded-configuration/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:as-welded-configuration/restore/2": "13b7a3ca2fa00397f8c0eb17180a1b39908d1c796f191c62b47ddeeb32840f96",
+    "/family:cutlist:as-machined-configuration/saved_observations/0": "fcebe0af41b6c88bba4b22da0c17e562db7b2b6f32afd264aad0a45e3e42e9ad",
+    "/family:cutlist:as-machined-configuration/saved_observations/1": "b13acd4b17fb5a83eba85f401b40fb7890638fe92e873c2a50d58acb14cacf72",
+    "/family:cutlist:as-machined-configuration/saved_observations/2": "a69756e55fa76974290e2f69b618daa21cf945b365612aeb874de88b383513d5",
+    "/family:cutlist:as-machined-configuration/saved_observations/3": "95bc0710d70d1e758bdd7c02de94e9dfbad2c1b0d910f7defb505f3877efe2d1",
+    "/family:cutlist:as-machined-configuration/saved_observations/4": "ea8b0bd51c10f91345449dfa01374ca5eb9944de7ba8418dbe8d82c612f9a011",
+    "/family:cutlist:as-machined-configuration/reopened_observations/0": "0e919082bf4b65ed45e694b280d9d07252c9d2c27fcebf7b757123f83f55cecc",
+    "/family:cutlist:as-machined-configuration/reopened_observations/1": "3aa4d9ee16d29851746325f1b286f8901f89e39c7b65e2727f38f3ab97a6a45d",
+    "/family:cutlist:as-machined-configuration/reopened_observations/2": "9c930d1ca6b3d9dfa445d30d1f9ffa8713f59443dde802b9ae7d4cd3527e63d2",
+    "/family:cutlist:as-machined-configuration/reopened_observations/3": "d1aa5ed1b7a3ecc52afb133966d0f23f4061774997c99041fdbb810a693cd62d",
+    "/family:cutlist:as-machined-configuration/driving_edit/0": "f5ab6220234aa447c7a08636ffb30b1ca354adbd49991425bf8b6b38c15c97bd",
+    "/family:cutlist:as-machined-configuration/driving_edit/1": "b064947a9ca9f586ab28073eab330cea669822086da0a0d5b15f1b5f08948db7",
+    "/family:cutlist:as-machined-configuration/driving_edit/2": "1f21549343e5df3c45879f706bb27228df5356cb35bcf3f8de749b614ee9ba81",
+    "/family:cutlist:as-machined-configuration/driving_edit/3": "03eb0d31bb6f65cfc32514e2bc4edea96061a3ee49e9e99018f8c4691a8b3292",
+    "/family:cutlist:as-machined-configuration/recompute/0": "32e63fc97b7bf4b011585eb71f5598075e78535abf8b9e7fd96ff7248108a0e9",
+    "/family:cutlist:as-machined-configuration/recompute/1": "c01394234381d182cce7557d95e87f0e55cda857c0e15beb396ecbc8b6cc1eac",
+    "/family:cutlist:as-machined-configuration/recompute/2": "b29a474975b3c6ce904764b7cba3a77c5baa53f8b83535232e7c334f72f5dc91",
+    "/family:cutlist:as-machined-configuration/recompute/3": "66a68e604edfc3bd9814bdc539170f30d92e8ad874d455f612b4d6412b0566ac",
+    "/family:cutlist:as-machined-configuration/restore/0": "8761dae3ee8c39937f2bdb7594c56cd1dfa067c556a75218a78d864d232be801",
+    "/family:cutlist:as-machined-configuration/restore/1": "bc95363e3676bb13b75e8daeddd015d82f8c231c63a1784735f769667aaa27c2",
+    "/family:cutlist:as-machined-configuration/restore/2": "13b7a3ca2fa00397f8c0eb17180a1b39908d1c796f191c62b47ddeeb32840f96"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-saved-designated_member_path_length",
+      "phase": "saved",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-saved-active_configuration_body_count",
+      "phase": "saved",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-saved-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-saved-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "saved",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-reopened-designated_member_path_length",
+      "phase": "reopened",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-reopened-active_configuration_body_count",
+      "phase": "reopened",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-reopened-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-reopened-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-edited-designated_member_path_length",
+      "phase": "edited",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/driving_edit/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-recomputed-designated_member_path_length",
+      "phase": "recomputed",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-recomputed-active_configuration_body_count",
+      "phase": "recomputed",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count-1"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-recomputed-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-recomputed-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/recompute/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-restored-designated_member_path_length",
+      "phase": "restored",
+      "quantity": "designated_member_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-restored-active_configuration_body_count",
+      "phase": "restored",
+      "quantity": "active_configuration_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "member_count"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-restored-semantic_association_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_association_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/restore/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "observation_id": "normalised-restored-max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "phase": "restored",
+      "quantity": "max_abs_world_bounds_coordinate_difference_vs_matching_source",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/restore/2"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:cutlist:cut-list-folder",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-folder/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-item",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-item/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    },
+    {
+      "scope_id": "family:cutlist:cut-list-sorting",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:cut-list-sorting/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    },
+    {
+      "scope_id": "family:cutlist:bounding-box-properties",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:bounding-box-properties/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    },
+    {
+      "scope_id": "family:cutlist:as-welded-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-welded-configuration/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    },
+    {
+      "scope_id": "family:cutlist:as-machined-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/cutlist.draft.json",
+        "pointer": "/family:cutlist:as-machined-configuration/saved_observations/2"
+      },
+      "reasons": [
+        "Volume max(absolute, relative) cannot be expressed by one comparison; sort ordering, configuration propagation and native regrouping require separately observed references."
+      ]
+    }
+  ]
+}

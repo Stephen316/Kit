@@ -1,0 +1,2774 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+  "source_hashes": {
+    "/family:assemblyrepresentation:resolved-component/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:resolved-component/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:resolved-component/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:resolved-component/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:resolved-component/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:resolved-component/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:resolved-component/saved_observations/3": "4be6c981e98c91d22d53be24f48da58588ffbc714412669d247d650d1f2f672a",
+    "/family:assemblyrepresentation:resolved-component/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:lightweight-component/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:lightweight-component/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:lightweight-component/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:lightweight-component/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:lightweight-component/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:lightweight-component/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:lightweight-component/saved_observations/3": "4fb50fed0a8dbee2739b3bc22c0021409706df6c1dadd9123f2b43d46633aec2",
+    "/family:assemblyrepresentation:lightweight-component/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:speedpak/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:speedpak/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:speedpak/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:speedpak/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:speedpak/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:speedpak/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:speedpak/saved_observations/3": "5a6c0b071acb5f009d4e5a7bf5290684ee3cdad338e8b38b5a8f3e539413a7fc",
+    "/family:assemblyrepresentation:speedpak/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:large-design-review/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:large-design-review/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:large-design-review/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:large-design-review/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:large-design-review/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:large-design-review/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:large-design-review/saved_observations/3": "0161e570cdacb3042c535dfadbedd0da245aee95889a610c1e5aad8b5586ea04",
+    "/family:assemblyrepresentation:large-design-review/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:simplified-configuration/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:simplified-configuration/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:simplified-configuration/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:simplified-configuration/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:simplified-configuration/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:simplified-configuration/saved_observations/3": "5214dbfd38db87814d82a5fb47d11d042a4641ab3b0ee5d2a2a7d3ac3b20c40c",
+    "/family:assemblyrepresentation:simplified-configuration/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:display-state/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:display-state/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:display-state/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:display-state/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:display-state/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:display-state/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:display-state/saved_observations/3": "1eee81acdbc6fbb728fd1a3d429284a348725aae56776afbece02f881dcf5685",
+    "/family:assemblyrepresentation:display-state/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071",
+    "/family:assemblyrepresentation:alternate-position/saved_observations/1": "d6ae721f949149a19cb47c16a0cef534d0289bc98e40c73c0b907c4f91a032d7",
+    "/family:assemblyrepresentation:alternate-position/reopened_observations/1": "de66d443882c5cda9a6a3712bf9966d62ad6a58873237c892db88a74385db5c9",
+    "/family:assemblyrepresentation:alternate-position/restore/1": "ec2ebfb05f51a5a726fa913aae6506bfb7df43b5a1dfbaa3e6d97e0b52a03da9",
+    "/family:assemblyrepresentation:alternate-position/driving_edit/1": "e5542a8fd3e5118c4b6701e3002e3f6ce2d9b4337dae4f68f9b30f1aff442bda",
+    "/family:assemblyrepresentation:alternate-position/driving_edit/0": "abd891d375ba8c668e6415c17bb241d7f61d8a82fc17cc0bf5f6ccf76b0b21f6",
+    "/family:assemblyrepresentation:alternate-position/recompute/1": "d6bb81cfa9d80e1258c726b3e3f7be9634493af5db5cdac6ba0699c967fdcffe",
+    "/family:assemblyrepresentation:alternate-position/saved_observations/3": "694b1a21c06e435b28324db794cc2dea3c4233ad5e6f75fbdbcd7ac86050ed20",
+    "/family:assemblyrepresentation:alternate-position/saved_observations/2": "43cc0d8f7e33d4aba1cd2e9903f54f20362914b68a99c788244ebaa19dd5a071"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-saved-c1_translation_xy",
+      "phase": "saved",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-saved-c1_box_min_xy",
+      "phase": "saved",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-saved-c1_box_max_xy",
+      "phase": "saved",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-saved-resolved_body_count",
+      "phase": "saved",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-saved-error_count",
+      "phase": "saved",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-reopened-c1_translation_xy",
+      "phase": "reopened",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-reopened-c1_box_min_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-reopened-c1_box_max_xy",
+      "phase": "reopened",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-reopened-resolved_body_count",
+      "phase": "reopened",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-reopened-error_count",
+      "phase": "reopened",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-restored-c1_translation_xy",
+      "phase": "restored",
+      "quantity": "c1_translation_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-restored-c1_box_min_xy",
+      "phase": "restored",
+      "quantity": "c1_box_min_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[40,travel]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-restored-c1_box_max_xy",
+      "phase": "restored",
+      "quantity": "c1_box_max_xy",
+      "unit": "mm",
+      "expected": {
+        "expression": "[53,travel+17]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-restored-resolved_body_count",
+      "phase": "restored",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-restored-error_count",
+      "phase": "restored",
+      "quantity": "error_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-edited-c1_height_increase",
+      "phase": "edited",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-edited-travel_change_magnitude",
+      "phase": "edited",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-recomputed-c1_height_increase",
+      "phase": "recomputed",
+      "quantity": "c1_height_increase",
+      "unit": "mm",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-recomputed-travel_change_magnitude",
+      "phase": "recomputed",
+      "quantity": "travel_change_magnitude",
+      "unit": "mm",
+      "expected": {
+        "value": 4
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-recomputed-resolved_body_count",
+      "phase": "recomputed",
+      "quantity": "resolved_body_count",
+      "unit": "count",
+      "expected": {
+        "expression": "19-excluded_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "observation_id": "normalised-edited-signed-travel",
+      "phase": "edited",
+      "quantity": "c1_distance_after_edit",
+      "unit": "mm",
+      "expected": {
+        "expression": "travel + 4 if travel <= 57 else travel - 4"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:resolved-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:resolved-component/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:lightweight-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:lightweight-component/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:speedpak",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:speedpak/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:large-design-review",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:large-design-review/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:simplified-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:simplified-configuration/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:display-state",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:display-state/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/1"
+      },
+      "reasons": [
+        "Height depends on configuration via a lookup and volume/mass use max-based tolerances; neither lookup nor max is supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/driving_edit/0"
+      },
+      "reasons": [
+        "The signed travel is extracted; mode transitions and before/read-back observations still require reconciliation."
+      ]
+    },
+    {
+      "scope_id": "family:assemblyrepresentation:alternate-position",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblyrepresentation.draft.json",
+        "pointer": "/family:assemblyrepresentation:alternate-position/saved_observations/3"
+      },
+      "reasons": [
+        "Representation-specific state, identity sets and centre of mass require independently measured matched controls; mode may prevent geometry readback."
+      ]
+    }
+  ]
+}

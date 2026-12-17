@@ -1,0 +1,4480 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+  "source_hashes": {
+    "/family:interchange:step-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:step-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:step-import-export/setup/2": "65832467dd05061fdc009fb61f087a311e45234a1ab601db4da33b3f3ecafd72",
+    "/family:interchange:step-import-export/setup/3": "af832ac19d74bde2b6003db4a5f2b003abc0ad2f708e28f67e7c423c70716d5e",
+    "/family:interchange:step-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:step-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:step-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:step-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:step-import-export/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:step-import-export/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:step-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:step-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:step-import-export/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:iges-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:iges-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:iges-import-export/setup/2": "684889898086529e1343518c8b678c2ae5ba6c87d74cd433c4c9eb2abb8969a0",
+    "/family:interchange:iges-import-export/setup/3": "4617650b91888b36902c41cef1c46e2e049fb6ec661a4fd95c9a6dbbf6b7031b",
+    "/family:interchange:iges-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:iges-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:iges-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:iges-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:iges-import-export/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:iges-import-export/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:iges-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:iges-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:iges-import-export/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:parasolid-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:parasolid-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:parasolid-import-export/setup/2": "7086cf1c0fd8031b1a4d3bccd003a523943d7701658e0900cc149b87d76f54b9",
+    "/family:interchange:parasolid-import-export/setup/3": "d50ad0986bc00b27e00f7c32b46ee3efce63537838126c57e27b7e5b56965088",
+    "/family:interchange:parasolid-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:parasolid-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:parasolid-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:parasolid-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:parasolid-import-export/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:parasolid-import-export/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:parasolid-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:parasolid-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:parasolid-import-export/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:acis-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:acis-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:acis-import-export/setup/2": "a29ca25ffc070452d7b2aff6435c1376ddd9de7dfd9d38729ad6a8ab9e3a7236",
+    "/family:interchange:acis-import-export/setup/3": "3a5eebf6afad14c0647039a9bac67a103dcb5e6da0e7aab0ed63e6c1656d94a8",
+    "/family:interchange:acis-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:acis-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:acis-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:acis-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:acis-import-export/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:acis-import-export/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:acis-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:acis-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:acis-import-export/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:three-dimensional-interconnect/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:three-dimensional-interconnect/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:three-dimensional-interconnect/setup/2": "abbd93d98a351581739038c6949a22dcac1214cee8fa795c931e2a6295d34fbc",
+    "/family:interchange:three-dimensional-interconnect/setup/3": "4a98dbc23f5ef78218f48f5734232d4e175536bf1a8d9da47efc6b5d1981dfd9",
+    "/family:interchange:three-dimensional-interconnect/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:three-dimensional-interconnect/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:three-dimensional-interconnect/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:three-dimensional-interconnect/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:three-dimensional-interconnect/setup/8": "db65c0185c9a7dc3959b5404e2da58a3a86718cba76a7dcebbbf55c2c8338375",
+    "/family:interchange:three-dimensional-interconnect/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:three-dimensional-interconnect/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:three-dimensional-interconnect/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:three-dimensional-interconnect/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:three-dimensional-interconnect/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:dxf-dwg-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:dxf-dwg-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:dxf-dwg-import-export/setup/2": "1e5d61659a58826800a64d522c92c650936a42c84e2e66e8d51c2ac3184ca9af",
+    "/family:interchange:dxf-dwg-import-export/setup/3": "bb32eeba72771f4280f21bd1ed44e86e7c9ecd5fce1df73fb13f8498726a6617",
+    "/family:interchange:dxf-dwg-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:dxf-dwg-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:dxf-dwg-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:dxf-dwg-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:dxf-dwg-import-export/saved_observations/4": "d6b42c7e69cb6e607ff60d401d15e60135baf867e0f1f443f30d9b0d05dbfff9",
+    "/family:interchange:dxf-dwg-import-export/reopened_observations/2": "d6b42c7e69cb6e607ff60d401d15e60135baf867e0f1f443f30d9b0d05dbfff9",
+    "/family:interchange:dxf-dwg-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:dxf-dwg-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:dxf-dwg-import-export/recompute/0": "40d15623784619a280d09d57e683dc5094f22fa7bb4599b4e588a61dff4f326c",
+    "/family:interchange:stl-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:stl-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:stl-import-export/setup/2": "79106bbe423e63c6c34ed71d3e421f95e5d61253c6d2bd772b695cddd6acb8d7",
+    "/family:interchange:stl-import-export/setup/3": "4352f8abae3943c690b757f7131e424ade574c80d6897cfe1bbe5717b0a6abb6",
+    "/family:interchange:stl-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:stl-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:stl-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:stl-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:stl-import-export/setup/8": "25ef78d3f94661c1d0235fc2069c8f8e9ffca39d238913b9236d7836aa21bfdb",
+    "/family:interchange:stl-import-export/saved_observations/4": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:stl-import-export/reopened_observations/2": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:stl-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:stl-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:stl-import-export/recompute/0": "63db533fff103d4a9877fdb17c99128387f787deafce86b1c55216d4eb0ad39e",
+    "/family:interchange:obj-import/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:obj-import/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:obj-import/setup/2": "45a826011d93ff069609c8be872769301869e97083662431b5745769367d816e",
+    "/family:interchange:obj-import/setup/3": "5fba64b0820d585608347ea81d5e18ebc1c9bdd69cb6b09804987cf7c6c66b61",
+    "/family:interchange:obj-import/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:obj-import/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:obj-import/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:obj-import/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:obj-import/setup/8": "25ef78d3f94661c1d0235fc2069c8f8e9ffca39d238913b9236d7836aa21bfdb",
+    "/family:interchange:obj-import/saved_observations/4": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:obj-import/reopened_observations/2": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:obj-import/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:obj-import/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:obj-import/recompute/0": "63db533fff103d4a9877fdb17c99128387f787deafce86b1c55216d4eb0ad39e",
+    "/family:interchange:ply-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:ply-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:ply-import-export/setup/2": "9735de28f62acec5d2006b1970d5e2ade853be6b534ac80213f9c53520d31023",
+    "/family:interchange:ply-import-export/setup/3": "cffea1356173b1530a9f4f1181de4226b47efd46f200d8217e65d88b72c806f1",
+    "/family:interchange:ply-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:ply-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:ply-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:ply-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:ply-import-export/setup/8": "25ef78d3f94661c1d0235fc2069c8f8e9ffca39d238913b9236d7836aa21bfdb",
+    "/family:interchange:ply-import-export/saved_observations/4": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:ply-import-export/reopened_observations/2": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:ply-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:ply-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:ply-import-export/recompute/0": "63db533fff103d4a9877fdb17c99128387f787deafce86b1c55216d4eb0ad39e",
+    "/family:interchange:three-mf-import-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:three-mf-import-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:three-mf-import-export/setup/2": "758faacf100cb2ef423a81f90e7c2024f3059ea181454454419f3b1d7c13125d",
+    "/family:interchange:three-mf-import-export/setup/3": "ff4c7e4f214530843eeaa5064b71389612302c503356a6c649b93b1bf5f30a44",
+    "/family:interchange:three-mf-import-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:three-mf-import-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:three-mf-import-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:three-mf-import-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:three-mf-import-export/setup/8": "25ef78d3f94661c1d0235fc2069c8f8e9ffca39d238913b9236d7836aa21bfdb",
+    "/family:interchange:three-mf-import-export/saved_observations/4": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:three-mf-import-export/reopened_observations/2": "350e05f9b7df06b1b4cc5e808fb4a49d93aa739372b45a24712266e007a58185",
+    "/family:interchange:three-mf-import-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:three-mf-import-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:three-mf-import-export/recompute/0": "63db533fff103d4a9877fdb17c99128387f787deafce86b1c55216d4eb0ad39e",
+    "/family:interchange:ifc-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:ifc-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:ifc-export/setup/2": "6afac62ef69fe10d14ff49c211205b9b157b6e8d654a0fcea30284ff0be159f7",
+    "/family:interchange:ifc-export/setup/3": "d2c5443c7093bcaf63a2f31008082bb759f5ee2caeeffd0e1cfbb08946b374a1",
+    "/family:interchange:ifc-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:ifc-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:ifc-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:ifc-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:ifc-export/saved_observations/4": "0046f2771a8204a844a9819e8e4c7eaf87df87b64ae6f6f19f04a52c9089fe0c",
+    "/family:interchange:ifc-export/reopened_observations/2": "0046f2771a8204a844a9819e8e4c7eaf87df87b64ae6f6f19f04a52c9089fe0c",
+    "/family:interchange:ifc-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:ifc-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:ifc-export/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:pdf-export/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:pdf-export/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:pdf-export/setup/2": "eb685a57cfd34a36168c240db2f6b5c38905d63a489eabd11794b4a3a6fe42cb",
+    "/family:interchange:pdf-export/setup/3": "67396930cba2362d28d1676480e2974e03191c8ba1bd9d98b9db38fe0bdd17e1",
+    "/family:interchange:pdf-export/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:pdf-export/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:pdf-export/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:pdf-export/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:pdf-export/setup/8": "74a0eb444fcf83b6165a9e803fddd7dde1f7e88269ead63682d62aebb9cf9bf4",
+    "/family:interchange:pdf-export/saved_observations/4": "02c30f025a0846048cd6a401b45ebbf460ac075d4d1c9f77c5b831cdec12ebc6",
+    "/family:interchange:pdf-export/reopened_observations/2": "02c30f025a0846048cd6a401b45ebbf460ac075d4d1c9f77c5b831cdec12ebc6",
+    "/family:interchange:pdf-export/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:pdf-export/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:pdf-export/recompute/0": "40d15623784619a280d09d57e683dc5094f22fa7bb4599b4e588a61dff4f326c",
+    "/family:interchange:edrawings-publication/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:edrawings-publication/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:edrawings-publication/setup/2": "413502ba05fd338cf78b9f33e813ce9cbbdd5222023d5c080f9ccfc440673772",
+    "/family:interchange:edrawings-publication/setup/3": "f91d1096e9f990d34d2a52d9e27af2145467dd1f7f66d6b7ed385cfa9ed3c464",
+    "/family:interchange:edrawings-publication/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:edrawings-publication/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:edrawings-publication/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:edrawings-publication/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:edrawings-publication/saved_observations/4": "0046f2771a8204a844a9819e8e4c7eaf87df87b64ae6f6f19f04a52c9089fe0c",
+    "/family:interchange:edrawings-publication/reopened_observations/2": "0046f2771a8204a844a9819e8e4c7eaf87df87b64ae6f6f19f04a52c9089fe0c",
+    "/family:interchange:edrawings-publication/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:edrawings-publication/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:edrawings-publication/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:foreign-cad-import/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:foreign-cad-import/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:foreign-cad-import/setup/2": "36bab82db0a45a6d6edc09331ff64be28bddab3997cd5eae077b221395aaec5e",
+    "/family:interchange:foreign-cad-import/setup/3": "d7cd06d1ee500e72f3c2cdf9f5da6db7c9f34abda87264f58aebe9668c0a6ce9",
+    "/family:interchange:foreign-cad-import/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:foreign-cad-import/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:foreign-cad-import/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:foreign-cad-import/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:foreign-cad-import/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:foreign-cad-import/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:foreign-cad-import/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:foreign-cad-import/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:foreign-cad-import/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:imported-feature/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:imported-feature/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:imported-feature/setup/2": "f512305509f5d80ac0d2c3abb8e3ac2d945f55089fc1ffa86d51ac305540abf3",
+    "/family:interchange:imported-feature/setup/3": "004d3c63f952dbca56bdd8da09daf15082ffb7b9fa5b4d8a9e5db4a06b175b08",
+    "/family:interchange:imported-feature/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:imported-feature/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:imported-feature/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:imported-feature/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:imported-feature/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:imported-feature/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:imported-feature/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:imported-feature/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:imported-feature/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6",
+    "/family:interchange:external-import-link/setup/0": "6ed47803c368bf4c87434273d400fe15149fe2e8ff084b93f331cf254e6e77d6",
+    "/family:interchange:external-import-link/setup/1": "7b83b9c3c0651cc50376bee38bca890faf1160413c409bdd8dfc4f7e4de6ab86",
+    "/family:interchange:external-import-link/setup/2": "d6f271ec38b6f62b9d5adb08904c466ffff8d292eed24a3d0bd134ae33c9ff0d",
+    "/family:interchange:external-import-link/setup/3": "f94fd77415b37642d5dd017d6fd060ad71a7e24820bf1c11323fab02c815596c",
+    "/family:interchange:external-import-link/setup/4": "edb04dbb196eae15fb7d1799df73effaab8d0b2ed51dda8511c1e2ec30114106",
+    "/family:interchange:external-import-link/setup/5": "7edcc328e07d86a108800a5903134a8cacbc521227ea2249c35322987e887f78",
+    "/family:interchange:external-import-link/setup/6": "93e47f69f6b13fe46a5a4c9300226f4089e634897532eeb4ce377d7f0f57d69f",
+    "/family:interchange:external-import-link/setup/7": "3f2a688e671893a89cdf0118ee0b12793f41d1f335feb96ba78870ebab1d4642",
+    "/family:interchange:external-import-link/setup/8": "db65c0185c9a7dc3959b5404e2da58a3a86718cba76a7dcebbbf55c2c8338375",
+    "/family:interchange:external-import-link/saved_observations/4": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:external-import-link/reopened_observations/2": "ce82dcdeaf8331377c023d940a5d13722f7ac718a92fb0de1b640828bfc89ff0",
+    "/family:interchange:external-import-link/restore/0": "0eabb84023facf8edb243c68ec1105ad9b0250917b56ff5a928f414addc408b7",
+    "/family:interchange:external-import-link/driving_edit/1": "7f22828c673a40469cbdb894c3c17fe97d4841fdf7408d865aad3505e5b289ae",
+    "/family:interchange:external-import-link/recompute/0": "04991a9f32c72e35f2ca2ede88ecc4fc021a3183d0cc01c7e908bac16c9305c6"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/restore/0"
+      },
+      "reasons": [
+        "The PDF draft has distinct 0.1 mm view and 0.001 mm dimension-text tolerances but does not identify which applies to a retained driving width."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "reasons": [
+        "Reference-dependent identities, diagnostics and unavailable or inapplicable quantities require matched measurements; mesh topology and volume checks apply only when the stated conditions hold."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/driving_edit/1"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/recompute/0"
+      },
+      "reasons": [
+        "The conditional width is extracted; a missing retained driver, separate before/after readings, and other quantities in this passage still require reconciliation and must not be treated as a pass."
+      ]
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/restore/0"
+      },
+      "reasons": [
+        "Restoration checks other than width compare with a measured baseline; retained-driver absence is a strict failure, not an available restoration."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-saved-closed_rectangle_loop_count",
+      "phase": "saved",
+      "quantity": "closed_rectangle_loop_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-saved-rectangle_endpoints",
+      "phase": "saved",
+      "quantity": "rectangle_endpoints",
+      "unit": "mm",
+      "expected": {
+        "expression": "[[0,0],[width_mm,0],[width_mm,11],[0,11]]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-saved-rectangle_extents",
+      "phase": "saved",
+      "quantity": "rectangle_extents",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-saved-displayed_width",
+      "phase": "saved",
+      "quantity": "displayed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-reopened-closed_rectangle_loop_count",
+      "phase": "reopened",
+      "quantity": "closed_rectangle_loop_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-reopened-rectangle_endpoints",
+      "phase": "reopened",
+      "quantity": "rectangle_endpoints",
+      "unit": "mm",
+      "expected": {
+        "expression": "[[0,0],[width_mm,0],[width_mm,11],[0,11]]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-reopened-rectangle_extents",
+      "phase": "reopened",
+      "quantity": "rectangle_extents",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-reopened-displayed_width",
+      "phase": "reopened",
+      "quantity": "displayed_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-saved-symmetric_surface_box_deviation",
+      "phase": "saved",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-saved-signed_enclosed_volume",
+      "phase": "saved",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-reopened-symmetric_surface_box_deviation",
+      "phase": "reopened",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-reopened-signed_enclosed_volume",
+      "phase": "reopened",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-saved-symmetric_surface_box_deviation",
+      "phase": "saved",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-saved-signed_enclosed_volume",
+      "phase": "saved",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-reopened-symmetric_surface_box_deviation",
+      "phase": "reopened",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-reopened-signed_enclosed_volume",
+      "phase": "reopened",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-saved-symmetric_surface_box_deviation",
+      "phase": "saved",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-saved-signed_enclosed_volume",
+      "phase": "saved",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-reopened-symmetric_surface_box_deviation",
+      "phase": "reopened",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-reopened-signed_enclosed_volume",
+      "phase": "reopened",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-saved-symmetric_surface_box_deviation",
+      "phase": "saved",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-saved-signed_enclosed_volume",
+      "phase": "saved",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-reopened-symmetric_surface_box_deviation",
+      "phase": "reopened",
+      "quantity": "symmetric_surface_box_deviation",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-reopened-signed_enclosed_volume",
+      "phase": "reopened",
+      "quantity": "signed_enclosed_volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 0.0001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-saved-visible_object_configuration_count",
+      "phase": "saved",
+      "quantity": "visible_object_configuration_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-reopened-visible_object_configuration_count",
+      "phase": "reopened",
+      "quantity": "visible_object_configuration_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-saved-page_count",
+      "phase": "saved",
+      "quantity": "page_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-saved-page_size",
+      "phase": "saved",
+      "quantity": "page_size",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          210,
+          297
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-saved-view_scale",
+      "phase": "saved",
+      "quantity": "view_scale",
+      "unit": "ratio",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-saved-view_size",
+      "phase": "saved",
+      "quantity": "view_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-saved-dimension_text_numeric",
+      "phase": "saved",
+      "quantity": "dimension_text_numeric",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-reopened-page_count",
+      "phase": "reopened",
+      "quantity": "page_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-reopened-page_size",
+      "phase": "reopened",
+      "quantity": "page_size",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          210,
+          297
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-reopened-view_scale",
+      "phase": "reopened",
+      "quantity": "view_scale",
+      "unit": "ratio",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-reopened-view_size",
+      "phase": "reopened",
+      "quantity": "view_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-reopened-dimension_text_numeric",
+      "phase": "reopened",
+      "quantity": "dimension_text_numeric",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-saved-visible_object_configuration_count",
+      "phase": "saved",
+      "quantity": "visible_object_configuration_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-reopened-visible_object_configuration_count",
+      "phase": "reopened",
+      "quantity": "visible_object_configuration_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-saved-bounding_box_min",
+      "phase": "saved",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-saved-bounding_box_max",
+      "phase": "saved",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-saved-centroid",
+      "phase": "saved",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-reopened-bounding_box_min",
+      "phase": "reopened",
+      "quantity": "bounding_box_min",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-reopened-bounding_box_max",
+      "phase": "reopened",
+      "quantity": "bounding_box_max",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm,11,13]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-reopened-centroid",
+      "phase": "reopened",
+      "quantity": "centroid",
+      "unit": "mm",
+      "expected": {
+        "expression": "[width_mm/2,5.5,6.5]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "143*width_mm"
+      },
+      "comparison": "relative",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-restored-driving_width",
+      "phase": "restored",
+      "quantity": "driving_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-recomputed-rectangle_or_view_height",
+      "phase": "recomputed",
+      "quantity": "rectangle_or_view_height",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-recomputed-rectangle_or_view_height",
+      "phase": "recomputed",
+      "quantity": "rectangle_or_view_height",
+      "unit": "mm",
+      "expected": {
+        "value": 11
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:step-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:step-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:iges-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:iges-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:parasolid-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:parasolid-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:acis-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:acis-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-dimensional-interconnect",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-dimensional-interconnect/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:dxf-dwg-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:dxf-dwg-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:stl-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:stl-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:obj-import",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:obj-import/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ply-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ply-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:three-mf-import-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:three-mf-import-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:ifc-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:ifc-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:pdf-export",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:pdf-export/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:edrawings-publication",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:edrawings-publication/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:foreign-cad-import",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:foreign-cad-import/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:imported-feature",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:imported-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-edited-conditional-width",
+      "phase": "edited",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:interchange:external-import-link",
+      "observation_id": "normalised-recomputed-conditional-width",
+      "phase": "recomputed",
+      "quantity": "retained_driver_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width_mm + 3 if width_mm <= 57 else width_mm - 3"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/interchange.draft.json",
+        "pointer": "/family:interchange:external-import-link/recompute/0"
+      },
+      "status": "unverified"
+    }
+  ]
+}

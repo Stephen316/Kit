@@ -1,0 +1,4201 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+  "source_hashes": {
+    "/family:simulation:static-study/saved_observations/2": "12787964d10b77fdae8aecf4b20ba9ebb729f3eb8d5e4ea240cae275317bba90",
+    "/family:simulation:static-study/reopened_observations/2": "55f2c54e7826b30c02db7d7583c36451cba06b646b124a784e4f6a9bc7a2db20",
+    "/family:simulation:static-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:static-study/restore/0": "b6ea0b9a9213770ecb31b6cfeba717dcec947b69b43141bb3b901f9171490a1c",
+    "/family:simulation:static-study/driving_edit/1": "b7aac15dace59a1f2555fcf03f8300b009912a9f96fa27faa405776a1e49c3a3",
+    "/family:simulation:frequency-study/saved_observations/2": "27e4ddae5741be78a1530dedd9c262a08a7d6d4dd86a51480afc7e795b80a656",
+    "/family:simulation:frequency-study/reopened_observations/2": "29ec27ed8d70525db96745394eb5277fa94d36abbb4d0ca7ace1e70227716c89",
+    "/family:simulation:frequency-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:frequency-study/restore/0": "84beda60d32794c947e1ea1aee2cb12c51617590ced8d86ae0b78b0267966fb3",
+    "/family:simulation:frequency-study/driving_edit/1": "1e738b4e207cc008715ea67467873520b5b25c3d687b3e96398b38e2bf63bebb",
+    "/family:simulation:buckling-study/saved_observations/2": "fb4de6977415fa74b00f223b62f0bc9753cdbe0eb976321c2693a97e5c820b63",
+    "/family:simulation:buckling-study/reopened_observations/2": "bf3790fa59054a7fd3e0bc1646b7b22cb3dcf60e93b38de096a65d3ef0ad422f",
+    "/family:simulation:buckling-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:buckling-study/restore/0": "99c78e04363ecbcb8e3d82a38e7d48bdbf1b3e490d4d32a7114feaf7aef5da7d",
+    "/family:simulation:buckling-study/driving_edit/1": "9077ca2ef2be42d0f2d392ad38e7aa841e81b10fa5d2ce22a836692b5698bef5",
+    "/family:simulation:thermal-study/saved_observations/2": "3b2255f1148dee9b8e5f1ddce3d322dc18cce1263b13a189ac677bb1141b5882",
+    "/family:simulation:thermal-study/reopened_observations/2": "1359cc4f83764013dc6a8e616d53cf5f0d93672599ba2bbf03855e5c61499e2d",
+    "/family:simulation:thermal-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:thermal-study/restore/0": "bc983c590b1e101ada21c98657bd455f0fde4683c224226f2de7c86477e802a3",
+    "/family:simulation:thermal-study/driving_edit/1": "f844651fd617d323959dad995ae63dc6bc7059f89481674c4fd410e84f7474b7",
+    "/family:simulation:nonlinear-study/saved_observations/2": "7777f8947cf0e6343578cf5979f4808cb1c4aea34baa9484dae0ee8cd6a4c436",
+    "/family:simulation:nonlinear-study/reopened_observations/2": "bfceee39c4d626bec77daa06129281ee4abaf116e307634fc7eb5f819c887efd",
+    "/family:simulation:nonlinear-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:nonlinear-study/restore/0": "add70a6fe13e10386ae53aaad87eb0549deb2cb9cc45a452e0998098cc40fe24",
+    "/family:simulation:nonlinear-study/driving_edit/1": "74d45d5d7d297820727ec77ab12fdf0240c7b732c59bc96c3c29e0063b0a17ee",
+    "/family:simulation:dynamic-study/saved_observations/2": "3350b61e0b19a54439173e40fc036ea25152a4de9f1bb68eb333b612a7c2ae0c",
+    "/family:simulation:dynamic-study/reopened_observations/2": "39fb63191d878cd0d632ba92ac7a4e4aec93a3beda10a061768c13399b5ae953",
+    "/family:simulation:dynamic-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:dynamic-study/restore/0": "cd27ed4ea49e7f73c4ae21ecd766b201ff7bdaedb1875e260dad9ab676646420",
+    "/family:simulation:dynamic-study/driving_edit/1": "fdce443ca72784b7ec2c5291385242de215cd0c7af792f371e8f76468e7f42fb",
+    "/family:simulation:fatigue-study/saved_observations/2": "a85bedaa48a77c22f73e2ed15ebb901e7f757c941abc2346634c30840abb26f7",
+    "/family:simulation:fatigue-study/reopened_observations/2": "e9c42bebb0791b528382635d194d7dbecd89ed6937da1c9775a89549acba73be",
+    "/family:simulation:fatigue-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:fatigue-study/restore/0": "a92c1789af5922f05144af58d8b0110f05b208af70ee8ba7f01c11148181313b",
+    "/family:simulation:fatigue-study/driving_edit/1": "7a0876759c71e96831b139dad977e142be4c435fddb75010071a1e19bd1979fa",
+    "/family:simulation:drop-test-study/saved_observations/2": "a616836781d0f54eaacd613fdda2ad1613b4cc4a0c3025af660d3b159218531f",
+    "/family:simulation:drop-test-study/reopened_observations/2": "8e94375f6262ceb15ae9abdfb11f64b5561ead04ea7ddaeb2a5b6a2d08aa2651",
+    "/family:simulation:drop-test-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:drop-test-study/restore/0": "18e952daf56da66c8e0605c8020309f8192e77b4b9991c37a4956b704e7adede",
+    "/family:simulation:drop-test-study/driving_edit/1": "2f966446483670ca5843d13222c5c25eef5958c418854f75f90ab843a5120ce6",
+    "/family:simulation:design-study/saved_observations/2": "11fe957f21dace060b73c2f1c92cb9eafc2dc47e5c2bfd4b6d2a5190786c85c7",
+    "/family:simulation:design-study/reopened_observations/2": "f1d15ed0892479439b8b606f7bd91319669cf2b9938ce08e2ba764704eb97f58",
+    "/family:simulation:design-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:design-study/restore/0": "c60fc10cca8df645b85f53aa1dc0ed8b37a4b2e4021a45c7f3b460b899d6d836",
+    "/family:simulation:design-study/driving_edit/1": "3583c97d73ddd75008ba36a957938057413779c89961afe0b59c2c9c92ea5934",
+    "/family:simulation:topology-study/saved_observations/2": "a2181035cbae69a7e8299abd35add28d02effe2f6372d2af80401652ff156e00",
+    "/family:simulation:topology-study/reopened_observations/2": "dc9ca45b7526acc09bd3323b2a17bd8229e6d8c27a82fa2a15ebd4073a4d3969",
+    "/family:simulation:topology-study/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:topology-study/restore/0": "abac2afcde26deb16bbc3a5cee9490a4da5d22a4990a4171e4b5be6b50b6f12f",
+    "/family:simulation:topology-study/driving_edit/1": "1e3b90957bc96aa62217fa04028967fdc71551f57738914972aa516bf46afc48",
+    "/family:simulation:mesh-definition/saved_observations/2": "82ddf3ac7783eb3488d973750342502484a9a18db95d1839bd807ddb4875f7aa",
+    "/family:simulation:mesh-definition/reopened_observations/2": "35dd30b4eaafc274e108f729498c10fccda88bda21bbc6ae356acbab083ad452",
+    "/family:simulation:mesh-definition/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:mesh-definition/restore/0": "db64d66b77e0a27256cad4b233cdd09625e9d3e3af2e3f427d05571f0115232f",
+    "/family:simulation:mesh-definition/driving_edit/1": "afda6833fbf81b4b2b5ff7ac77ca25c304e0d4bca01986deb4a95c4637d70686",
+    "/family:simulation:fixture/saved_observations/2": "9fb4c2b586f35efb81c42ee90a68b188485d118a8f717d08f098ae2da42d6783",
+    "/family:simulation:fixture/reopened_observations/2": "f431c8bf3c84175d5680f395ff1ebcf5c467a269ce8ed55be30f2a8ef7f62b42",
+    "/family:simulation:fixture/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:fixture/restore/0": "497ca36e2c4f48999e343d66184ace55bb965c14a30e38303798d76aad2f59b4",
+    "/family:simulation:fixture/driving_edit/1": "4388d6253a34549804064f77fa63ca2f4d829bff5959fff774d74e7501dc9e16",
+    "/family:simulation:load/saved_observations/2": "1632320d8ef76076bf400e0d2928aeaa2cd21a19e61ec0044e99cad44e4d93f8",
+    "/family:simulation:load/reopened_observations/2": "e513306be24fc445dcf98f4d9efcf374a8c0e2ecddb6c0ff48b688296baca091",
+    "/family:simulation:load/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:load/restore/0": "b6ea0b9a9213770ecb31b6cfeba717dcec947b69b43141bb3b901f9171490a1c",
+    "/family:simulation:load/driving_edit/1": "b7aac15dace59a1f2555fcf03f8300b009912a9f96fa27faa405776a1e49c3a3",
+    "/family:simulation:contact-set/saved_observations/2": "ecd57dbdc14efb4ff51892bd642d7ecc9369c0d28f46ad08033a382624e74719",
+    "/family:simulation:contact-set/reopened_observations/2": "bc42b32004e75784d688ea553cb8c12f425f2cf8b3b2e2154d906ef349df9965",
+    "/family:simulation:contact-set/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:contact-set/restore/0": "56b4308f518eb1c51fab404b05d027ea601e8a8c719c7880d1aae1551da6021a",
+    "/family:simulation:contact-set/driving_edit/1": "9ace594f329c5d47c2d13b9c64bb8afcc21a068c73697ed1d79c992a61b4ae20",
+    "/family:simulation:connector/saved_observations/2": "a7f51c7530bee3e6744e266ed486db0d72918fae6a57e19dd487f81215841227",
+    "/family:simulation:connector/reopened_observations/2": "ea3d096ee185b2c00381af7e81436d0e89cbbc9c87e1c6fa967b1717b6da2a2e",
+    "/family:simulation:connector/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:connector/restore/0": "dcafd13420f4787ffa7c8c4ebb94566fbecb17da4cb5f87040cfe381d5f5a912",
+    "/family:simulation:connector/driving_edit/1": "4ecc2d904670fd1a5f80acf9a49bdf0490b066adc96310fe6037c8d1752da85a",
+    "/family:simulation:result-plot/saved_observations/2": "d99524a44277e6c7c03e819438dd8ce1a224efc5d1b32a5849cee819d7d94420",
+    "/family:simulation:result-plot/reopened_observations/2": "7dbdb08f02847900f1002e5549ee85027662a67322bb2f383b57a638f7803e41",
+    "/family:simulation:result-plot/recompute/0": "e5d5c83aa8b7cc15bac6935751a018ab97f620ea9d44885920f8a6edf63a8b1d",
+    "/family:simulation:result-plot/restore/0": "762589ce3c31d9d49d2a403f606342e530269b9c110c82dc036b700090fe5770",
+    "/family:simulation:result-plot/driving_edit/1": "91964178b90f6bb8b85ef9288e73d90896764d38e143c4c5aa191c36b14511e2"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:simulation:static-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/saved_observations/2"
+      },
+      "reasons": [
+        "Paired solver results and volume use max(absolute, relative) thresholds not representable by one comparison; availability, references and diagnostic state remain separate."
+      ]
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/driving_edit/1"
+      },
+      "reasons": [
+        "The edited target depends on a conditional unsupported by the expression evaluator: provide readback minus the requested conditional value."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:static-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:static-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "modes",
+      "expected": {
+        "expression": "mode_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "modes",
+      "expected": {
+        "expression": "mode_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "modes",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "modes",
+      "expected": {
+        "expression": "mode_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:frequency-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "modes",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:frequency-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "compressive_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "compressive_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "compressive_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:buckling-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:buckling-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "°C",
+      "expected": {
+        "expression": "hot_temperature_C"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "°C",
+      "expected": {
+        "expression": "hot_temperature_C"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "°C",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "°C",
+      "expected": {
+        "expression": "hot_temperature_C"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:thermal-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "°C",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:thermal-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "final_displacement_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "final_displacement_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "final_displacement_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:nonlinear-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:nonlinear-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "peak_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "peak_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "peak_force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:dynamic-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:dynamic-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "cycles",
+      "expected": {
+        "expression": "cycles"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "cycles",
+      "expected": {
+        "expression": "cycles"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "cycles",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "cycles",
+      "expected": {
+        "expression": "cycles"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fatigue-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "cycles",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fatigue-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "drop_height_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "drop_height_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "drop_height_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:drop-test-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:drop-test-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "upper_width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "upper_width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "upper_width_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:design-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:design-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "%",
+      "expected": {
+        "expression": "target_volume_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "%",
+      "expected": {
+        "expression": "target_volume_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "%",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "%",
+      "expected": {
+        "expression": "target_volume_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:topology-study",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "%",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:topology-study/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "element_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "element_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "element_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:mesh-definition",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:mesh-definition/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "faces",
+      "expected": {
+        "expression": "fixed_face_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "faces",
+      "expected": {
+        "expression": "fixed_face_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "faces",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "faces",
+      "expected": {
+        "expression": "fixed_face_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:fixture",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "faces",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:fixture/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "N",
+      "expected": {
+        "expression": "force_N"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:load",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "N",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:load/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "expression": "friction_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "expression": "friction_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "dimensionless",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "dimensionless",
+      "expected": {
+        "expression": "friction_coefficient"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:contact-set",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "dimensionless",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:contact-set/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "bolt_diameter_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "bolt_diameter_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "mm",
+      "expected": {
+        "expression": "bolt_diameter_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:connector",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:connector/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-saved-source_output_body_count_difference",
+      "phase": "saved",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-saved-source_output_center_of_mass_difference",
+      "phase": "saved",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-saved-driver_readback",
+      "phase": "saved",
+      "quantity": "driver_readback",
+      "unit": "MPa",
+      "expected": {
+        "expression": "legend_max_MPa"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-reopened-source_output_body_count_difference",
+      "phase": "reopened",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-reopened-source_output_center_of_mass_difference",
+      "phase": "reopened",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-reopened-driver_readback",
+      "phase": "reopened",
+      "quantity": "driver_readback",
+      "unit": "MPa",
+      "expected": {
+        "expression": "legend_max_MPa"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-recomputed-source_output_body_count_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-recomputed-source_output_center_of_mass_difference",
+      "phase": "recomputed",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-recomputed-driver_readback_minus_requested",
+      "phase": "recomputed",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "MPa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-restored-source_output_body_count_difference",
+      "phase": "restored",
+      "quantity": "source_output_body_count_difference",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-restored-source_output_center_of_mass_difference",
+      "phase": "restored",
+      "quantity": "source_output_center_of_mass_difference",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-restored-driver_readback",
+      "phase": "restored",
+      "quantity": "driver_readback",
+      "unit": "MPa",
+      "expected": {
+        "expression": "legend_max_MPa"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:simulation:result-plot",
+      "observation_id": "normalised-edited-driver_readback_minus_requested",
+      "phase": "edited",
+      "quantity": "driver_readback_minus_requested",
+      "unit": "MPa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/simulation.draft.json",
+        "pointer": "/family:simulation:result-plot/driving_edit/1"
+      },
+      "status": "unverified"
+    }
+  ]
+}

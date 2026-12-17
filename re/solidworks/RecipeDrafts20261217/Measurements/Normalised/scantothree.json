@@ -1,0 +1,1356 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+  "source_hashes": {
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/0": "5a8728acdb3bd1042fb0bd6ecc3e19e5c61fcf87c524311aa8182af8efa9d164",
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/1": "dd0f1b8eb50ac020843c7b144dee762f363991a1fffe1446b12c6117ae8924d2",
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/2": "54f405580e6c8c3569083cb1b8e5071b24a83d27c564eaff82f7ce673759fdef",
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/3": "e338edd2c449d7bb4e85bd4b26cceb25ffeaa51c61d38db35eb265834c66d92d",
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/4": "865599b17469d20617b50dfce6e328e3a070341d5dc7ee480e0f121e9542c2a9",
+    "/family:scantothree:scanto3d-mesh-preparation/saved_observations/5": "4d534106e9ec9aa7318065104635b13b4c58844e8fb8b5315753b717e74e6176",
+    "/family:scantothree:scanto3d-mesh-preparation/reopened_observations/0": "f953a12837907a31b5736b36d36f02d2fba4baa26fdcca4851cbd8d80b26bf9e",
+    "/family:scantothree:scanto3d-mesh-preparation/reopened_observations/1": "c1ec8ee2ebce505b39d565eb0b9834b6aaa338994c7e44b80d9403c64ace6511",
+    "/family:scantothree:scanto3d-mesh-preparation/reopened_observations/2": "6a3825baeb2dfe39977539d23ec661d1af0e255108dfaca35fe43ce0d7280d0d",
+    "/family:scantothree:scanto3d-mesh-preparation/driving_edit/0": "24e5452709edf350ba8f34a52c11841c881784d9cce2a091d2a8c12599abe553",
+    "/family:scantothree:scanto3d-mesh-preparation/driving_edit/1": "2df45c71124dbca2b4923b7c909f98e4074c1633631e8803b1dcce1715668796",
+    "/family:scantothree:scanto3d-mesh-preparation/recompute/0": "4d6a3d68486656d502059f53db7ce2e2323019e64deec660ed3f3ae4425bf5a3",
+    "/family:scantothree:scanto3d-mesh-preparation/recompute/1": "88d7f402ea5d66538422efee493a71e0c8defb2b04fb504dfdc27f57be53e04e",
+    "/family:scantothree:scanto3d-mesh-preparation/restore/0": "30ea5f8752008dc9408ae48f282681b4cb415b2b6f3b0d8b28041637dd56d21f",
+    "/family:scantothree:scanto3d-mesh-preparation/restore/1": "43d01f03cef9c97c4a99a9c912920d09d92a68a970ef254214a04f80f1544fa2",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/0": "42e322af4a3579436e6600587ea6a6345e5d0b677e87fd96f68111720b455f89",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/1": "dd0f1b8eb50ac020843c7b144dee762f363991a1fffe1446b12c6117ae8924d2",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/2": "54f405580e6c8c3569083cb1b8e5071b24a83d27c564eaff82f7ce673759fdef",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/3": "e338edd2c449d7bb4e85bd4b26cceb25ffeaa51c61d38db35eb265834c66d92d",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/4": "c7f86e313b1dd50339054febc1c566787289676eec79c800d1c3c01472587607",
+    "/family:scantothree:scanto3d-curve-generation/saved_observations/5": "995acfab98600f6c387c7d787a02b458d4172a749f965ea23a2ed0b1dc0fc9ad",
+    "/family:scantothree:scanto3d-curve-generation/reopened_observations/0": "f953a12837907a31b5736b36d36f02d2fba4baa26fdcca4851cbd8d80b26bf9e",
+    "/family:scantothree:scanto3d-curve-generation/reopened_observations/1": "c1ec8ee2ebce505b39d565eb0b9834b6aaa338994c7e44b80d9403c64ace6511",
+    "/family:scantothree:scanto3d-curve-generation/reopened_observations/2": "6a3825baeb2dfe39977539d23ec661d1af0e255108dfaca35fe43ce0d7280d0d",
+    "/family:scantothree:scanto3d-curve-generation/driving_edit/0": "24e5452709edf350ba8f34a52c11841c881784d9cce2a091d2a8c12599abe553",
+    "/family:scantothree:scanto3d-curve-generation/driving_edit/1": "2df45c71124dbca2b4923b7c909f98e4074c1633631e8803b1dcce1715668796",
+    "/family:scantothree:scanto3d-curve-generation/recompute/0": "4d6a3d68486656d502059f53db7ce2e2323019e64deec660ed3f3ae4425bf5a3",
+    "/family:scantothree:scanto3d-curve-generation/recompute/1": "88d7f402ea5d66538422efee493a71e0c8defb2b04fb504dfdc27f57be53e04e",
+    "/family:scantothree:scanto3d-curve-generation/restore/0": "30ea5f8752008dc9408ae48f282681b4cb415b2b6f3b0d8b28041637dd56d21f",
+    "/family:scantothree:scanto3d-curve-generation/restore/1": "43d01f03cef9c97c4a99a9c912920d09d92a68a970ef254214a04f80f1544fa2",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/0": "17379fe231327c4a94fd9fd2636f0659815b6c3b60fa2dedb3bb62d5a1d08d61",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/1": "dd0f1b8eb50ac020843c7b144dee762f363991a1fffe1446b12c6117ae8924d2",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/2": "54f405580e6c8c3569083cb1b8e5071b24a83d27c564eaff82f7ce673759fdef",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/3": "e338edd2c449d7bb4e85bd4b26cceb25ffeaa51c61d38db35eb265834c66d92d",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/4": "57ab0b2a6327cf900f40b106fdbe8bd37f56891e4903e4f21cc763589c08809d",
+    "/family:scantothree:scanto3d-surface-generation/saved_observations/5": "cb2bb7eb5f31fd15cac28f80ea16505e4dd58b3a885116795bdd3ca6036f147a",
+    "/family:scantothree:scanto3d-surface-generation/reopened_observations/0": "f953a12837907a31b5736b36d36f02d2fba4baa26fdcca4851cbd8d80b26bf9e",
+    "/family:scantothree:scanto3d-surface-generation/reopened_observations/1": "c1ec8ee2ebce505b39d565eb0b9834b6aaa338994c7e44b80d9403c64ace6511",
+    "/family:scantothree:scanto3d-surface-generation/reopened_observations/2": "6a3825baeb2dfe39977539d23ec661d1af0e255108dfaca35fe43ce0d7280d0d",
+    "/family:scantothree:scanto3d-surface-generation/driving_edit/0": "24e5452709edf350ba8f34a52c11841c881784d9cce2a091d2a8c12599abe553",
+    "/family:scantothree:scanto3d-surface-generation/driving_edit/1": "2df45c71124dbca2b4923b7c909f98e4074c1633631e8803b1dcce1715668796",
+    "/family:scantothree:scanto3d-surface-generation/recompute/0": "4d6a3d68486656d502059f53db7ce2e2323019e64deec660ed3f3ae4425bf5a3",
+    "/family:scantothree:scanto3d-surface-generation/recompute/1": "88d7f402ea5d66538422efee493a71e0c8defb2b04fb504dfdc27f57be53e04e",
+    "/family:scantothree:scanto3d-surface-generation/restore/0": "30ea5f8752008dc9408ae48f282681b4cb415b2b6f3b0d8b28041637dd56d21f",
+    "/family:scantothree:scanto3d-surface-generation/restore/1": "43d01f03cef9c97c4a99a9c912920d09d92a68a970ef254214a04f80f1544fa2",
+    "/family:scantothree:featureworks-recognition/saved_observations/0": "52a24247252322eb2166692f5e44f3f44f447257b8dd287f7ef7b692128109ee",
+    "/family:scantothree:featureworks-recognition/saved_observations/1": "dd0f1b8eb50ac020843c7b144dee762f363991a1fffe1446b12c6117ae8924d2",
+    "/family:scantothree:featureworks-recognition/saved_observations/2": "54f405580e6c8c3569083cb1b8e5071b24a83d27c564eaff82f7ce673759fdef",
+    "/family:scantothree:featureworks-recognition/saved_observations/3": "e338edd2c449d7bb4e85bd4b26cceb25ffeaa51c61d38db35eb265834c66d92d",
+    "/family:scantothree:featureworks-recognition/saved_observations/4": "1852ac40811eccf595a0519d1706d5b5410cd9003ca265b9ab6a9974513ec73e",
+    "/family:scantothree:featureworks-recognition/reopened_observations/0": "f953a12837907a31b5736b36d36f02d2fba4baa26fdcca4851cbd8d80b26bf9e",
+    "/family:scantothree:featureworks-recognition/reopened_observations/1": "c1ec8ee2ebce505b39d565eb0b9834b6aaa338994c7e44b80d9403c64ace6511",
+    "/family:scantothree:featureworks-recognition/reopened_observations/2": "6a3825baeb2dfe39977539d23ec661d1af0e255108dfaca35fe43ce0d7280d0d",
+    "/family:scantothree:featureworks-recognition/driving_edit/0": "b3877092e235b1402b051b1155f7c44e4d149c8b9bbeb26be829e9353d6f3ad9",
+    "/family:scantothree:featureworks-recognition/driving_edit/1": "e01f9e1b8ce1b1d31008bfcd24a09a12ebf1a6e40d5fd317a614de4d1cf97479",
+    "/family:scantothree:featureworks-recognition/recompute/0": "4d6a3d68486656d502059f53db7ce2e2323019e64deec660ed3f3ae4425bf5a3",
+    "/family:scantothree:featureworks-recognition/recompute/1": "88d7f402ea5d66538422efee493a71e0c8defb2b04fb504dfdc27f57be53e04e",
+    "/family:scantothree:featureworks-recognition/restore/0": "3a283181faf0de6c7f8dba11e7b7858976b88d47b733fe07ff997b9d430cbc18",
+    "/family:scantothree:featureworks-recognition/restore/1": "43d01f03cef9c97c4a99a9c912920d09d92a68a970ef254214a04f80f1544fa2",
+    "/family:scantothree:recognition-diagnostics/saved_observations/0": "0f3ff38d86c3e0f1d47a42eca43ff640172ff44f8e879560bf84e90101f218cc",
+    "/family:scantothree:recognition-diagnostics/saved_observations/1": "dd0f1b8eb50ac020843c7b144dee762f363991a1fffe1446b12c6117ae8924d2",
+    "/family:scantothree:recognition-diagnostics/saved_observations/2": "54f405580e6c8c3569083cb1b8e5071b24a83d27c564eaff82f7ce673759fdef",
+    "/family:scantothree:recognition-diagnostics/saved_observations/3": "e338edd2c449d7bb4e85bd4b26cceb25ffeaa51c61d38db35eb265834c66d92d",
+    "/family:scantothree:recognition-diagnostics/saved_observations/4": "1852ac40811eccf595a0519d1706d5b5410cd9003ca265b9ab6a9974513ec73e",
+    "/family:scantothree:recognition-diagnostics/saved_observations/5": "454484205c0df7792ae85ac2696c314782fc089dc0fb34aefdb128bebfe85cd3",
+    "/family:scantothree:recognition-diagnostics/reopened_observations/0": "f953a12837907a31b5736b36d36f02d2fba4baa26fdcca4851cbd8d80b26bf9e",
+    "/family:scantothree:recognition-diagnostics/reopened_observations/1": "c1ec8ee2ebce505b39d565eb0b9834b6aaa338994c7e44b80d9403c64ace6511",
+    "/family:scantothree:recognition-diagnostics/reopened_observations/2": "6a3825baeb2dfe39977539d23ec661d1af0e255108dfaca35fe43ce0d7280d0d",
+    "/family:scantothree:recognition-diagnostics/driving_edit/0": "b3877092e235b1402b051b1155f7c44e4d149c8b9bbeb26be829e9353d6f3ad9",
+    "/family:scantothree:recognition-diagnostics/driving_edit/1": "e01f9e1b8ce1b1d31008bfcd24a09a12ebf1a6e40d5fd317a614de4d1cf97479",
+    "/family:scantothree:recognition-diagnostics/recompute/0": "4d6a3d68486656d502059f53db7ce2e2323019e64deec660ed3f3ae4425bf5a3",
+    "/family:scantothree:recognition-diagnostics/recompute/1": "88d7f402ea5d66538422efee493a71e0c8defb2b04fb504dfdc27f57be53e04e",
+    "/family:scantothree:recognition-diagnostics/restore/0": "3a283181faf0de6c7f8dba11e7b7858976b88d47b733fe07ff997b9d430cbc18",
+    "/family:scantothree:recognition-diagnostics/restore/1": "43d01f03cef9c97c4a99a9c912920d09d92a68a970ef254214a04f80f1544fa2"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-saved-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-reopened-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-edited-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "edited",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-recomputed-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-restored-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-saved-max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-reopened-max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-recomputed-max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "observation_id": "normalised-restored-max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_specified_vertex_or_bbox_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-saved-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-reopened-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-edited-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "edited",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-recomputed-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-restored-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-saved-max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-saved-max_abs_curve_length_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_curve_length_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.04,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-reopened-max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-reopened-max_abs_curve_length_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_curve_length_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.04,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-recomputed-max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-recomputed-max_abs_curve_length_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_curve_length_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.04,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-restored-max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_sampled_curve_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "observation_id": "normalised-restored-max_abs_curve_length_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_curve_length_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.04,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-saved-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-reopened-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-edited-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "edited",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-recomputed-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-restored-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-saved-max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-saved-max_abs_surface_normal_angle_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_surface_normal_angle_difference_vs_matching_native",
+      "unit": "degrees",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-reopened-max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-reopened-max_abs_surface_normal_angle_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_surface_normal_angle_difference_vs_matching_native",
+      "unit": "degrees",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-recomputed-max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-recomputed-max_abs_surface_normal_angle_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_surface_normal_angle_difference_vs_matching_native",
+      "unit": "degrees",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-restored-max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_surface_or_trim_sample_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "observation_id": "normalised-restored-max_abs_surface_normal_angle_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_surface_normal_angle_difference_vs_matching_native",
+      "unit": "degrees",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-saved-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-reopened-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-edited-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "edited",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-recomputed-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-restored-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-saved-max_abs_dimension_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-saved-max_abs_volume_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-reopened-max_abs_dimension_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-reopened-max_abs_volume_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-recomputed-max_abs_dimension_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-recomputed-max_abs_volume_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-restored-max_abs_dimension_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-restored-max_abs_volume_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-saved-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-reopened-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-edited-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "edited",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-recomputed-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-restored-tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "tree_owner_reference_rebuild_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-saved-max_abs_dimension_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-saved-max_abs_volume_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-saved-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-reopened-max_abs_dimension_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-reopened-max_abs_volume_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-reopened-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-recomputed-max_abs_dimension_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-recomputed-max_abs_volume_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-recomputed-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-restored-max_abs_dimension_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_dimension_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-restored-max_abs_volume_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_volume_difference_vs_matching_native",
+      "unit": "mm^3",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.1,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "observation_id": "normalised-restored-max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "max_abs_center_of_mass_coordinate_difference_vs_matching_native",
+      "unit": "mm",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/restore/1"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/driving_edit/1"
+      },
+      "reasons": [
+        "A/B/C/H cases have mutually exclusive edit values and controls lack a numeric case selector; do not require all cases in one observation record."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-mesh-preparation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-mesh-preparation/saved_observations/4"
+      },
+      "reasons": [
+        "Case-specific geometry, topology, tolerances involving independently measured mesh error and diagnostic persistence require separately identified native references."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/driving_edit/1"
+      },
+      "reasons": [
+        "A/B/C/H cases have mutually exclusive edit values and controls lack a numeric case selector; do not require all cases in one observation record."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-curve-generation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-curve-generation/saved_observations/4"
+      },
+      "reasons": [
+        "Case-specific geometry, topology, tolerances involving independently measured mesh error and diagnostic persistence require separately identified native references."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/driving_edit/1"
+      },
+      "reasons": [
+        "A/B/C/H cases have mutually exclusive edit values and controls lack a numeric case selector; do not require all cases in one observation record."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:scanto3d-surface-generation",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:scanto3d-surface-generation/saved_observations/4"
+      },
+      "reasons": [
+        "Case-specific geometry, topology, tolerances involving independently measured mesh error and diagnostic persistence require separately identified native references."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/driving_edit/1"
+      },
+      "reasons": [
+        "A/B/C/H cases have mutually exclusive edit values and controls lack a numeric case selector; do not require all cases in one observation record."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:featureworks-recognition",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:featureworks-recognition/saved_observations/4"
+      },
+      "reasons": [
+        "Case-specific geometry, topology, tolerances involving independently measured mesh error and diagnostic persistence require separately identified native references."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/driving_edit/1"
+      },
+      "reasons": [
+        "A/B/C/H cases have mutually exclusive edit values and controls lack a numeric case selector; do not require all cases in one observation record."
+      ]
+    },
+    {
+      "scope_id": "family:scantothree:recognition-diagnostics",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/scantothree.draft.json",
+        "pointer": "/family:scantothree:recognition-diagnostics/saved_observations/4"
+      },
+      "reasons": [
+        "Case-specific geometry, topology, tolerances involving independently measured mesh error and diagnostic persistence require separately identified native references."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1932 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+  "source_hashes": {
+    "/family:state:feature-order/saved_observations/0": "025c695bb879845778e9c73f485a6be11716b61385c398f355527c5338064652",
+    "/family:state:feature-order/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:feature-order/reopened_observations/0": "029e92f357e00d6f1faf635e61f3026d70fc858a0b067b6bdef73d65c98d6e10",
+    "/family:state:feature-order/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:feature-order/driving_edit/0": "58c49271103409a817816a5ae5e9a2701ac47c2be662f696af61ff76d9f0719b",
+    "/family:state:feature-order/recompute/0": "1c0072c77fe497cfd8d9ac1ca5018985fc95eaa48b8be73c2e54bf33fa523c4c",
+    "/family:state:feature-order/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:feature-order/restore/0": "5b2780bb5dbdcfa7abe4e4e0721252c027d523f32eab0e6cad5363f3565774ee",
+    "/family:state:feature-order/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:suppression/saved_observations/0": "2be5588ba31e7c4b1ce232e7b2a45695414d68a650a56accf685885f7ef5c57a",
+    "/family:state:suppression/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:suppression/reopened_observations/0": "0c8bf513ebab094e3c7c79d312ac6e309b0c629f180adfc40dc5a6459d1f6447",
+    "/family:state:suppression/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:suppression/driving_edit/0": "f756f794a31112c8eb97a0f27bf276ddea25813fff40eaae4fd80d0ed2d8a09e",
+    "/family:state:suppression/recompute/0": "db5dd19d7934e9f4a85d60a1c996d5181184c23da1a12e5703ff2fa81a73a046",
+    "/family:state:suppression/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:suppression/restore/0": "41394e4b13bf603ee1781c63e6f1c7d685393fca18a633d17102b134e510adac",
+    "/family:state:suppression/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:rollback/saved_observations/0": "e934f9dafaba46574976b2758c463c2a1e71b7ae5eb7acaa77e2f62b68b0ddba",
+    "/family:state:rollback/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:rollback/reopened_observations/0": "6a11ccc86f163131cbe98ad7c5615d99c788d805ef9778873dc8a0730e07f835",
+    "/family:state:rollback/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:rollback/reopened_observations/2": "649de54c1b5c99a32205761f748dccd36bd3fdb8e56f1cc695b8611d9dece60b",
+    "/family:state:rollback/driving_edit/0": "8c52b45b38393c67f9f5cdc5146cd491b92fe46b1b32e097e460166a9e86e6dc",
+    "/family:state:rollback/recompute/0": "ef69f521885b81e7f27c82ba04dd59d349d3582cb32295aa108035f10c265de4",
+    "/family:state:rollback/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:rollback/restore/0": "29ff19b65b51a3566604c6116f0252dc800b51feda3b8985bf6d0aeb9ac5e7a3",
+    "/family:state:rollback/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:frozen-features/saved_observations/0": "bd614a4e6deabbe8c227ec6ba7b19dfb8a836d13e435badae77223a6f51d871c",
+    "/family:state:frozen-features/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:frozen-features/reopened_observations/0": "680a03afb54be87194e28d9fef4a6a88bb36c680f0edc94beb87087b70a9d1e5",
+    "/family:state:frozen-features/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:frozen-features/driving_edit/0": "1b9d7d063d3eb5f9ceb401b4528595ae749367adcb4f23478ceb84b0e3701e94",
+    "/family:state:frozen-features/recompute/0": "d418a47028be8682787cc32d1291e2cb2d8dbce3b180d3108b79c8ecc550aea5",
+    "/family:state:frozen-features/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:frozen-features/restore/0": "1be93e0877dec8f69d199e0b1b401bff057b19a8372f1b275d570274ef019b73",
+    "/family:state:frozen-features/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:rebuild-state/saved_observations/0": "ad12aded02bc3fb085935a087d755ff7ee397483af2449393409ceb4120c24e2",
+    "/family:state:rebuild-state/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:rebuild-state/reopened_observations/0": "31d317ecc411c1bbb38ad053fd563d3c0afb76f70f0b4646618da33fc1b7a7d3",
+    "/family:state:rebuild-state/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:rebuild-state/driving_edit/0": "3b71c55e6132f905bf6f6aace1d8de44c9dfc4a00ec7f18acdb2cc58539eed3d",
+    "/family:state:rebuild-state/recompute/0": "8efa8b264697222e92114b1eb3b0ea2418b2a6999a2f67899969314c0803c1e0",
+    "/family:state:rebuild-state/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:rebuild-state/restore/0": "3dc19d59a57662a5ef355b4184d5035a9337272a132318153b3a5d6da6b478ef",
+    "/family:state:rebuild-state/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:feature-errors-and-warnings/saved_observations/0": "9f3b22329d11a52c2c046e36908f5a4810b670ed8fbd4ab47d3945ba82f34c24",
+    "/family:state:feature-errors-and-warnings/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:feature-errors-and-warnings/reopened_observations/0": "2272b090ffaa7b4f9c9b2ffac37fb6eee8ef7dc8ed23591c980b3008ea1ea022",
+    "/family:state:feature-errors-and-warnings/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:feature-errors-and-warnings/driving_edit/0": "3b5de0b67550c5536c8a5b49e283d7b37fb9a2f3c939f462ce76b8d76725c10f",
+    "/family:state:feature-errors-and-warnings/recompute/0": "2b6c090abbace6d279117824e5fd646f11acfb5dfc3d98f3ff9e90f8a96b5801",
+    "/family:state:feature-errors-and-warnings/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:feature-errors-and-warnings/restore/0": "a8dd57d2f45b60115594566ed37ebd8355b36b8ca4a5300844de9f99f0e2a17e",
+    "/family:state:feature-errors-and-warnings/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:parent-child-dependencies/saved_observations/0": "a5c388ea5d4ec2e9694acb7324a11e9280cdb36a6ba16ad860691ebdf404c53e",
+    "/family:state:parent-child-dependencies/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:parent-child-dependencies/reopened_observations/0": "d05338d4a7e3246100f468eaac9aff9a9908ccaa863ca3950a84cf17490e6136",
+    "/family:state:parent-child-dependencies/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:parent-child-dependencies/reopened_observations/2": "568937b21473d1c70088441073813f9af0358c7bd180ac58a0445ffb9efd7b9b",
+    "/family:state:parent-child-dependencies/driving_edit/0": "60603ff90845c6f006d12332e100effe0b8ab5b17f85a09a51a18bc0edc3b4ce",
+    "/family:state:parent-child-dependencies/recompute/0": "68a16e330eee78bcf9d3c6fb4ad84d238df753a24716328b663689d8930fdc20",
+    "/family:state:parent-child-dependencies/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:parent-child-dependencies/restore/0": "33fc2de14dcd23931402485cf2a3ccb1e0ec65cd8212b23ead9ec3b6a1c93154",
+    "/family:state:parent-child-dependencies/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8",
+    "/family:state:feature-folders/saved_observations/0": "a20b23ac36c195f3775fcccb8793b52ad67c2a142482c931813715cafe78a895",
+    "/family:state:feature-folders/saved_observations/1": "715458b322df7fc8ed3bcc44a4d9a57391eb4f0a2e46aea37de48f69e2d8ce89",
+    "/family:state:feature-folders/reopened_observations/0": "0538b971fb71f6792e3bf7b496694619e53500dba1e4eaaa90165921637243e6",
+    "/family:state:feature-folders/reopened_observations/1": "c4870fcefdb3b8b4fa24198a2307d55b5365cfba7628564e05b15457abe4f2ad",
+    "/family:state:feature-folders/driving_edit/0": "6c137a7a5d1a04dd5aa3bd4684231fd1067d251eec9cdcd03f5c548e65247136",
+    "/family:state:feature-folders/recompute/0": "9e2de3e072767664bef4f86139fd3f91b0abdd63c0e7e972037b29c23d59395c",
+    "/family:state:feature-folders/recompute/1": "b8692c9ce9fbaabd0bfc8cab3c8ad0bc33a18675781378fd06587f6294895731",
+    "/family:state:feature-folders/restore/0": "cb3edf5791f7b335f2864c7c35b2e49a9845488787b1431653e5870df8f34de7",
+    "/family:state:feature-folders/restore/1": "0c287cdf0e4291dae8277fc28a92bc10287015d51a6990ba4ae69661bc1028e8"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-68"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-68"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-restored-volume",
+      "phase": "restored",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-68"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-68"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-restored-volume",
+      "phase": "restored",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-restored-volume",
+      "phase": "restored",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-saved-body_count",
+      "phase": "saved",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-saved-volume",
+      "phase": "saved",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-reopened-body_count",
+      "phase": "reopened",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-reopened-volume",
+      "phase": "reopened",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-restored-body_count",
+      "phase": "restored",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-restored-volume",
+      "phase": "restored",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*width-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-recomputed-body_count",
+      "phase": "recomputed",
+      "quantity": "body_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-recomputed-width",
+      "phase": "recomputed",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-recomputed-volume",
+      "phase": "recomputed",
+      "quantity": "volume",
+      "unit": "mm^3",
+      "expected": {
+        "expression": "300*(width+2)-60"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "observation_id": "normalised-edited-width",
+      "phase": "edited",
+      "quantity": "width",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "observation_id": "normalised-edited-width_before_bar_return",
+      "phase": "edited",
+      "quantity": "width_before_bar_return",
+      "unit": "mm",
+      "expected": {
+        "expression": "width+2"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-05,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/driving_edit/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-order",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-order/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:suppression",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:suppression/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/reopened_observations/2"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rollback",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rollback/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:frozen-features",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:frozen-features/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:rebuild-state",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:rebuild-state/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-errors-and-warnings",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-errors-and-warnings/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/driving_edit/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:parent-child-dependencies",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:parent-child-dependencies/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/recompute/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:state:feature-folders",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/state.draft.json",
+        "pointer": "/family:state:feature-folders/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states still require source-specific applicability and checkpoint bindings.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    }
+  ]
+}

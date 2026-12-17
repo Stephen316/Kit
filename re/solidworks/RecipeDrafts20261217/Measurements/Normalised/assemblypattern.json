@@ -1,0 +1,855 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+  "source_hashes": {
+    "/family:assemblypattern:linear-component-pattern/saved_observations/3": "6f0cc9dda85749bb6b4d0dcd7b89d546217cacbee321ecaef3cacdfe2fd7c9a3",
+    "/family:assemblypattern:linear-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:linear-component-pattern/driving_edit/2": "a5b34282054878ef290291b18b3bd6b06045db6f132f5ab1e313af690d6cac81",
+    "/family:assemblypattern:linear-component-pattern/recompute/0": "037e2c210f3844eadde88cac4b921d4da3f9e63c52eac5818368ba277478ff89",
+    "/family:assemblypattern:linear-component-pattern/restore/0": "f4e3abbe92c8a96bdecae31cd01b684836088054680ad5424d49b4151c89d5c9",
+    "/family:assemblypattern:linear-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:circular-component-pattern/saved_observations/3": "1df0318d37c3b2a2f53c85aea5b41fe045a78c0bd2c1b16f4e5c3f6079efd193",
+    "/family:assemblypattern:circular-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:circular-component-pattern/driving_edit/2": "5296d246cbea8d993f95f27aab44ebb1b0130f8f6b0c6b413a838922c4b5f80d",
+    "/family:assemblypattern:circular-component-pattern/recompute/0": "b7160007ef362ea4c227a00bb7b28a85e09907fe49426bb7f42254269962007f",
+    "/family:assemblypattern:circular-component-pattern/restore/0": "886c06adb27b9490b629c5cbb0ab7fcb1f2bd447ccacd2c23f42a8287ea753d3",
+    "/family:assemblypattern:circular-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:curve-component-pattern/saved_observations/3": "60b7c77a5cbd5e514cf7312580bd445e3a48d4acfda7e71e673add17487fada4",
+    "/family:assemblypattern:curve-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:curve-component-pattern/driving_edit/2": "c7396bd13b4dbe6811b7ad78a1ff14a47fe2ec6faf53d3af23444e21d065c639",
+    "/family:assemblypattern:curve-component-pattern/recompute/0": "037e2c210f3844eadde88cac4b921d4da3f9e63c52eac5818368ba277478ff89",
+    "/family:assemblypattern:curve-component-pattern/restore/0": "f4e3abbe92c8a96bdecae31cd01b684836088054680ad5424d49b4151c89d5c9",
+    "/family:assemblypattern:curve-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:sketch-component-pattern/saved_observations/3": "e64c819dd579c72ee8f669e461210a3f22a4645d8bd85d8e303177221b724d38",
+    "/family:assemblypattern:sketch-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:sketch-component-pattern/driving_edit/2": "42bc7bd139a3742a9c993781ff1eee6528c70b523ec18c730af8bfea202e0839",
+    "/family:assemblypattern:sketch-component-pattern/recompute/0": "f2b1ded2947a1d8c35d2d5705e95b8cfa66c22f74ef60d3523ee6f8735391fd1",
+    "/family:assemblypattern:sketch-component-pattern/restore/0": "f8c4ec93934e1f44eb153dfc084b6ac7b95c9194e4ce02b0b5f035c31c102cb9",
+    "/family:assemblypattern:sketch-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:pattern-driven-component-pattern/saved_observations/3": "4dd54dc8f8274e7197d63aa40761867395aae61853c3906c908ba49315bdea12",
+    "/family:assemblypattern:pattern-driven-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:pattern-driven-component-pattern/driving_edit/2": "9a830dfb4a083d468de57bdab844fe7aa4821e41c869a6ed857a9f183257ec0b",
+    "/family:assemblypattern:pattern-driven-component-pattern/recompute/0": "72770858419657d19b8850157cf7d35303e91f44b78aee916f9de5fd7672475d",
+    "/family:assemblypattern:pattern-driven-component-pattern/restore/0": "84d640608946ee5946e0c925b641f305478635148896cfdc39c60c8605fa454e",
+    "/family:assemblypattern:pattern-driven-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:chain-component-pattern/saved_observations/3": "0838a3a670f7f7ebeb1526d5e10f45669ec63d3850e30fa21e85b8d2c7b45920",
+    "/family:assemblypattern:chain-component-pattern/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:chain-component-pattern/driving_edit/2": "767870f99dacc6ca91572ea2b475e4c5c13b0f52a2e163d01a40566d4bef2bcd",
+    "/family:assemblypattern:chain-component-pattern/recompute/0": "c18d81e781e7171366021698339e4561faa9c9da7d8da439bd13a9529e3bac55",
+    "/family:assemblypattern:chain-component-pattern/restore/0": "2387f1b3cf949f9e27d73907121bec22af6960fff70724dbec6dc661013627d2",
+    "/family:assemblypattern:chain-component-pattern/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67",
+    "/family:assemblypattern:chain-component-pattern/setup/2": "3b8f874a4d75d552f7b2ae3e7770613ff071315da7df28472092c5cfab6f7e84",
+    "/family:assemblypattern:mirror-components/saved_observations/3": "388ac0206ed440f07f4ca0c6a1746a929321410bbf67d86b2120b46fbf5cb23b",
+    "/family:assemblypattern:mirror-components/reopened_observations/3": "c20f09db2a80b54460aabc1541f507697b3008989ae03bb056aad3bd140911ab",
+    "/family:assemblypattern:mirror-components/driving_edit/2": "97e2e1d844808f48d7ed96c35d908bacf5256699ef7a3e6bb74ae432669ad1dd",
+    "/family:assemblypattern:mirror-components/recompute/0": "7c28962f7e05756e278eebbad1595fd0ab96808a008d355a224ed7fdd8faaf14",
+    "/family:assemblypattern:mirror-components/restore/0": "bb338797971b427022ccc8918ad1b7a511872d349dcb815f031f929bd1420a28",
+    "/family:assemblypattern:mirror-components/saved_observations/4": "7c94e959ca730a1ea105432d6234bba8157b82550ceda40103b93aced3309b67"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-saved-occurrence_count",
+      "phase": "saved",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_count",
+      "phase": "reopened",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-saved-first_last_origin_span",
+      "phase": "saved",
+      "quantity": "first_last_origin_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "(count-1)*spacing"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-reopened-first_last_origin_span",
+      "phase": "reopened",
+      "quantity": "first_last_origin_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "(count-1)*spacing"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-edited-case2_spacing",
+      "phase": "edited",
+      "quantity": "case2_spacing",
+      "unit": "mm",
+      "expected": {
+        "value": 37
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-recomputed-case2_occurrence_origin_x",
+      "phase": "recomputed",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          37,
+          74,
+          111
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "observation_id": "normalised-restored-case2_occurrence_origin_x",
+      "phase": "restored",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          23,
+          46,
+          69
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-saved-occurrence_count",
+      "phase": "saved",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_count",
+      "phase": "reopened",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-saved-occurrence_radius",
+      "phase": "saved",
+      "quantity": "occurrence_radius",
+      "unit": "mm",
+      "expected": {
+        "value": 100
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_radius",
+      "phase": "reopened",
+      "quantity": "occurrence_radius",
+      "unit": "mm",
+      "expected": {
+        "value": 100
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-edited-case2_spacing",
+      "phase": "edited",
+      "quantity": "case2_spacing",
+      "unit": "degree",
+      "expected": {
+        "value": 37
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-recomputed-case2_signed_angles",
+      "phase": "recomputed",
+      "quantity": "case2_signed_angles",
+      "unit": "degree",
+      "expected": {
+        "value": [
+          0,
+          37,
+          74,
+          111
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "observation_id": "normalised-restored-case2_signed_angles",
+      "phase": "restored",
+      "quantity": "case2_signed_angles",
+      "unit": "degree",
+      "expected": {
+        "value": [
+          0,
+          23,
+          46,
+          69
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "observation_id": "normalised-saved-occurrence_count",
+      "phase": "saved",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_count",
+      "phase": "reopened",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "observation_id": "normalised-edited-case2_spacing",
+      "phase": "edited",
+      "quantity": "case2_spacing",
+      "unit": "mm",
+      "expected": {
+        "value": 37
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "observation_id": "normalised-recomputed-case2_occurrence_origin_x",
+      "phase": "recomputed",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          37,
+          74,
+          111
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "observation_id": "normalised-restored-case2_occurrence_origin_x",
+      "phase": "restored",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          23,
+          46,
+          69
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "observation_id": "normalised-saved-occurrence_count",
+      "phase": "saved",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_count",
+      "phase": "reopened",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "observation_id": "normalised-edited-case2_spacing",
+      "phase": "edited",
+      "quantity": "case2_spacing",
+      "unit": "mm",
+      "expected": {
+        "value": 37
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "observation_id": "normalised-recomputed-case2_occurrence_origin_x",
+      "phase": "recomputed",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          37,
+          74,
+          111
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "observation_id": "normalised-restored-case2_occurrence_origin_x",
+      "phase": "restored",
+      "quantity": "case2_occurrence_origin_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          23,
+          46,
+          69
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "observation_id": "normalised-saved-occurrence_count",
+      "phase": "saved",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "observation_id": "normalised-reopened-occurrence_count",
+      "phase": "reopened",
+      "quantity": "occurrence_count",
+      "unit": "count",
+      "expected": {
+        "expression": "count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "observation_id": "normalised-edited-case2_spacing",
+      "phase": "edited",
+      "quantity": "case2_spacing",
+      "unit": "mm",
+      "expected": {
+        "value": 37
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "observation_id": "normalised-recomputed-case2_hole_and_fastener_axis_x",
+      "phase": "recomputed",
+      "quantity": "case2_hole_and_fastener_axis_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          20,
+          57,
+          94,
+          131
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "observation_id": "normalised-restored-case2_hole_and_fastener_axis_x",
+      "phase": "restored",
+      "quantity": "case2_hole_and_fastener_axis_x",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          20,
+          43,
+          66,
+          89
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "observation_id": "normalised-saved-path_length",
+      "phase": "saved",
+      "quantity": "path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "2*straight_run+74*3.141592653589793"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "observation_id": "normalised-reopened-path_length",
+      "phase": "reopened",
+      "quantity": "path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "2*straight_run+74*3.141592653589793"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "observation_id": "normalised-edited-case2_straight_run",
+      "phase": "edited",
+      "quantity": "case2_straight_run",
+      "unit": "mm",
+      "expected": {
+        "value": 317
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "observation_id": "normalised-recomputed-case2_path_length",
+      "phase": "recomputed",
+      "quantity": "case2_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 866.4778563656447
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "observation_id": "normalised-restored-case2_path_length",
+      "phase": "restored",
+      "quantity": "case2_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 710.4778563656447
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "observation_id": "normalised-saved-reflection_plane_x",
+      "phase": "saved",
+      "quantity": "reflection_plane_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "plane_x"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/saved_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "observation_id": "normalised-reopened-reflection_plane_x",
+      "phase": "reopened",
+      "quantity": "reflection_plane_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "plane_x"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/reopened_observations/3"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "observation_id": "normalised-edited-case2_mirror_plane_x",
+      "phase": "edited",
+      "quantity": "case2_mirror_plane_x",
+      "unit": "mm",
+      "expected": {
+        "value": 43
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "observation_id": "normalised-recomputed-case2_reflected_marker_x_plus_source_offset",
+      "phase": "recomputed",
+      "quantity": "case2_reflected_marker_x_plus_source_offset",
+      "unit": "mm",
+      "expected": {
+        "value": 7
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "observation_id": "normalised-restored-case2_reflected_marker_x_plus_source_offset",
+      "phase": "restored",
+      "quantity": "case2_reflected_marker_x_plus_source_offset",
+      "unit": "mm",
+      "expected": {
+        "value": -33
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/restore/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:assemblypattern:linear-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:linear-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:circular-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:circular-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:curve-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:curve-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:sketch-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:sketch-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:pattern-driven-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:pattern-driven-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:chain-component-pattern",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:chain-component-pattern/saved_observations/3"
+      },
+      "reasons": [
+        "Chain instance count and closure are explicitly unverified and must be measured against native controls."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/saved_observations/4"
+      },
+      "reasons": [
+        "Per-instance variable-length transforms, identities and matched control volumes require observations or max-based tolerances not representable in this format."
+      ]
+    },
+    {
+      "scope_id": "family:assemblypattern:mirror-components",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assemblypattern.draft.json",
+        "pointer": "/family:assemblypattern:mirror-components/saved_observations/3"
+      },
+      "reasons": [
+        "General reflected markers require measured source marker coordinates; do not substitute insertion origins."
+      ]
+    }
+  ]
+}
