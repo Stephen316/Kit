@@ -31,7 +31,7 @@ reader = config["reader"]
 dest = run / "Output"
 if job.get("inputs"):
     from WorkingFiles import Run
-    data = Run(job["inputs"], run, reader, config.get("learning"))
+    data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]))
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
@@ -52,6 +52,12 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("library"):
+        library=item["library"]
+        rows.append("  library " + library["status"] + " " + library.get("reason",""))
+        for candidate in library.get("components",[]):
+            rows.append("    " + candidate["definition"] + " " + candidate["status"] + " " +
+                        candidate.get("path",candidate["native_reference"]))
     for edge in item.get("components",[]):
         rows.append("  component " + edge["status"] + " " + edge["path"])
     if item.get("property_read"):

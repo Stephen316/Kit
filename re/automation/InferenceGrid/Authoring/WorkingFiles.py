@@ -12,12 +12,12 @@ def Hash(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def ReadOne(source, search, target, strict, expected):
+def ReadOne(source, search, target, strict, expected, resolve=True):
     sys.path.insert(0, str(Path.cwd() / "src"))
     from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
     from convert.adapters.base import ReadOptions
     options = ReadOptions(strict=strict, include_brep=False, include_tessellation=False,
-                          values={"component_search_root": str(search), "resolve_components": True,
+                          values={"component_search_root": str(search), "resolve_components": resolve,
                                   "discover_companions": False})
     doc = SldprtAdapter().read(source, options)
     if doc.source.sha256 != expected or Hash(source) != expected:
@@ -150,7 +150,7 @@ def BindHeld(run, learning, reader):
                 transitions=transition_files,status=bound["status"],capture_authorized=False)
 
 
-def Run(inputs, run, reader, learning=None):
+def Run(inputs, run, reader, learning=None, libraries=()):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
@@ -202,8 +202,8 @@ def Run(inputs, run, reader, learning=None):
             for strict in (True, False):
                 temp = folder / "reading.tmp"
                 try:
-                    result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search,temp,
-                                             str(int(strict)),pin], cwd=sdk, capture_output=True, timeout=600)
+                    result = subprocess.run([sys.executable,"-I","-B",Path(__file__).resolve(),path,search or folder,temp,
+                                             str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True, timeout=600)
                 except subprocess.TimeoutExpired:
                     raise ValueError("reader timeout")
                 if result.returncode:
@@ -214,7 +214,14 @@ def Run(inputs, run, reader, learning=None):
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
-                Enqueue(entry,search,files,queue,expected,Hash)
+                Enqueue(entry,search or folder,files,queue,expected,Hash)
+                if libraries and strict and path.suffix.lower()==".sldasm" and any(
+                        finding["code"]=="missing_component" for finding in entry["findings"]):
+                    from WorkingLibraries import Queue
+                    try:
+                        Queue(entry,folder,reader,libraries,files,queue,expected,Save,Hash)
+                    except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+                        entry["library"]=dict(status="held",reason=str(exc)[:350],linkage="not_established")
                 properties=entry.get("property_read") or {}
                 if learning and properties.get("mass_record"):
                     requests.setdefault("mass_cache",{})[pin]=properties
@@ -425,6 +432,9 @@ def Run(inputs, run, reader, learning=None):
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             errors["challenge planning"] = str(exc)
     Reconcile(documents,errors,output,Hash,Save)
+    if libraries:
+        from WorkingLibraries import ReconcileLibraries
+        ReconcileLibraries(documents,errors,output,Hash,Save)
     if learning and learning.get("cut_owner") and (run / "Challenges.json").exists():
         try:
             batch = json.loads((run / "Challenges.json").read_bytes())
@@ -440,4 +450,4 @@ def Run(inputs, run, reader, learning=None):
 
 
 if __name__ == "__main__":
-    ReadOne(*map(Path,sys.argv[1:4]),bool(int(sys.argv[4])),sys.argv[5])
+    ReadOne(*map(Path,sys.argv[1:4]),bool(int(sys.argv[4])),sys.argv[5],len(sys.argv)<7 or sys.argv[6]=="1")
