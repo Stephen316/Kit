@@ -592,3 +592,5 @@ See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusion
 For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/WorkingComponentLibraries.md).
 
 For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
+
+For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.

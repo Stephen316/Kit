@@ -1,0 +1,7 @@
+# Working fillet tangent challenges
+
+Run RunSolidWorks.py with an existing frozen learning profile and configured radius owner. Strict working parts with typed tangent switches now trigger one shared control search per batch. A fresh reader process repeats the projection, checks its source digest and numeric owner, and uses the frozen exposure store, active claims and cohort exclusions to find controls.
+
+TangentChallenge.json links each source and decoded document digest to the opposite-setting controls by normalized case digest. Documents.json and Results.txt record the plan digest or a hold. An inactive proposal grants no capture, qualification or publication authority. Recheck admission before dispatch. The existing constant-radius fixture can test the switch value. Testing propagation through a chain still requires tangent geometry.
+
+At 30e02b543c493bf2dbc60a8372c56fea5b989570 the working command on Fillet.SLDPRT recovered owner 36 with propagation enabled. Three controls passed planning with predictions true, false and true. The disabled case was selected for comparison. The inactive plan SHA-256 was f9f05201597a98069440cf3449f49c2e9b2f8eaa3172ddf6056ad890c07da637. The configured radius capture budget was zero. The command exited 3 with learning and part properties held. The combined catalogue passed all three sketch planner modes after restoring the pinned uv.lock in the sparse checkout. It reports 58 ready qualification entries, 15 reserved, 187 missing builders and 325 missing written recipes.
