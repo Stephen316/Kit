@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "family": "family:sketchedit",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Offline reading of the catalogue, related documentation and research, selected production source, and upstream open PR titles, bodies and changed files, including targeted patches; no tests or CAD.",
+    "limitations": [
+      "Targeted keyword and source inspection is not an exhaustive uncertainty census and cannot prove absence; empty evidence or reader arrays indicate no direct match found.",
+      "SupportMatrix.md describes revision 1619f00, not the inspected revision. Historical results and open PRs are not current acceptance.",
+      "The current task policy says SOLIDWORKS is read-only, despite bounded writer claims in the older matrix and snapshot. This audit grants no write support.",
+      "Sketch offset/intersection array association to named operations is a hypothesis, not established ownership."
+    ]
+  },
+  "records": [
+    {
+      "item": "sgSketch offsets and sketch_offsets alternate item bodies; exact operation ownership unproven",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch offsets and sketch_offsets",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchedit:offset-entities",
+        "family:sketchedit:offset-on-surface"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "sgSketch intersections alternate item bodies; exact operation ownership unproven",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch intersections",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchedit:intersection-curve"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "sgSketch silhouettes alternate item bodies",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch silhouettes",
+      "kind": "unsupported record",
+      "blocking_subfeature_ids": [
+        "family:sketchedit:silhouette-entities"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "External reference proxy line geometry is retained as native data rather than decoded line geometry; association with Convert Entities remains unproven",
+      "file": "re/solidworks/SketchStreamInventory.md",
+      "section": "Native records inside Contents/Config-0-ResolvedFeatures",
+      "kind": "partial record",
+      "blocking_subfeature_ids": [
+        "family:sketchedit:convert-entities"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "sgSketch tools alternate item bodies; correspondence to individual editing operations is not established",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py",
+      "section": "KSketchFields / sgSketch tools",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sketchedit:trim-entities",
+        "family:sketchedit:extend-entities",
+        "family:sketchedit:split-entities",
+        "family:sketchedit:sketch-fillet",
+        "family:sketchedit:sketch-chamfer",
+        "family:sketchedit:offset-entities",
+        "family:sketchedit:offset-on-surface",
+        "family:sketchedit:convert-entities",
+        "family:sketchedit:silhouette-entities",
+        "family:sketchedit:intersection-curve",
+        "family:sketchedit:face-curves",
+        "family:sketchedit:move-entities",
+        "family:sketchedit:copy-entities",
+        "family:sketchedit:rotate-entities",
+        "family:sketchedit:scale-entities",
+        "family:sketchedit:stretch-entities",
+        "family:sketchedit:replace-entity",
+        "family:sketchedit:segment-entities",
+        "family:sketchedit:make-path"
+      ],
+      "stage": "decode"
+    }
+  ]
+}
