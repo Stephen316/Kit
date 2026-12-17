@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
 // SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 //
 // This SPDX license identifier and copyright notice must not be
@@ -22,13 +22,13 @@ public sealed partial class SolidWorksCapture
         var Entries=Array(Configuration["prerequisites"]).Cast<Dictionary<string,object>>().Where(Entry=>
             new[]{"recipe","case","role","kind"}.All(Key=>TextValue(Entry,Key)==TextValue(Value,Key))).ToArray();
         Check(Entries.Length==1 && TextValue(Value,"role")=="component" && TextValue(Value,"kind")=="part", "Assembly component does not resolve uniquely to a pinned part");
-        return Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(ConfigurationPath)),TextValue(Entries[0],"file").Replace('/',Path.DirectorySeparatorChar)));
+        return PinnedInputPath(ConfigurationPath,TextValue(Entries[0],"file"));
     }
 
     void ActivateAssembly(IModelDoc2 Document)
     {
         int Error=0;
-        var Activated=app.ActivateDoc3(Document.GetTitle(),false,0,ref Error) as IModelDoc2;
+        var Activated=NativeAs<IModelDoc2>(app.ActivateDoc3(Document.GetTitle(),false,0,ref Error));
         Check(Activated!=null && Error==0 && Activated.GetTitle()==Document.GetTitle(),"Activate owned assembly");
     }
 
@@ -38,7 +38,7 @@ public sealed partial class SolidWorksCapture
         Check(!String.Equals(First,Second,StringComparison.OrdinalIgnoreCase),"Assembly requires distinct component files");
         string Template=app.GetDocumentTemplate(2,"",0,0,0);
         Check(!String.IsNullOrEmpty(Template),"Missing assembly template");
-        var Document=app.INewDocument2(Template,0,0,0) as IModelDoc2;
+        var Document=NativeAs<IModelDoc2>(app.INewDocument2(Template,0,0,0));
         Check(Document!=null && Document.GetType()==2,"Create assembly document");
         try {
             AddAssemblyComponent(Document,ConfigurationPath,First,0);
@@ -56,7 +56,7 @@ public sealed partial class SolidWorksCapture
         var Part=AssemblyPart(PathValue,out Opened);
         try {
             ActivateAssembly(Document);
-            var Component=((IAssemblyDoc)Document).AddComponent5(PathValue,0,"",false,"",Offset*.001,0,0);
+            var Component=NativeCast<IAssemblyDoc>(Document).AddComponent5(PathValue,0,"",false,"",Offset*.001,0,0);
             Check(Component!=null,"Insert assembly component");
             CheckPrerequisites(ConfigurationPath);
         } finally { if(Opened) app.CloseDoc(Part.GetTitle()); }
@@ -64,7 +64,7 @@ public sealed partial class SolidWorksCapture
 
     IModelDoc2 AssemblyPart(string PathValue,out bool Opened)
     {
-        var Existing=app.GetOpenDocumentByName(PathValue) as IModelDoc2;
+        var Existing=NativeAs<IModelDoc2>(app.GetOpenDocumentByName(PathValue));
         Opened=Existing==null;
         if(Existing!=null) return Existing;
         object Status;
@@ -73,7 +73,7 @@ public sealed partial class SolidWorksCapture
 
     IComponent2 AssemblyComponent(IModelDoc2 Document,string PathValue)
     {
-        var Components=Array(((IAssemblyDoc)Document).GetComponents(true)).Cast<IComponent2>().Where(Component=>
+        var Components=Array(NativeCast<IAssemblyDoc>(Document).GetComponents(true)).Cast<IComponent2>().Where(Component=>
             String.Equals(Path.GetFullPath(Component.GetPathName()),Path.GetFullPath(PathValue),StringComparison.OrdinalIgnoreCase)).ToArray();
         Check(Components.Length==1,"Assembly component path is not unique");
         return Components[0];
@@ -83,7 +83,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Document.GetType()==2,"Expected assembly document");
         CheckPrerequisites(ConfigurationPath);
-        var Components=Array(((IAssemblyDoc)Document).GetComponents(true)).Cast<IComponent2>().ToArray();
+        var Components=Array(NativeCast<IAssemblyDoc>(Document).GetComponents(true)).Cast<IComponent2>().ToArray();
         Check(Components.Length==2,"Assembly must contain exactly two components");
         var Rows=new List<object>();
         foreach(string Name in new[]{"first_component","second_component"}) {
@@ -110,7 +110,7 @@ public sealed partial class SolidWorksCapture
         double[] Data=Array(Transform.ArrayData).Select(Convert.ToDouble).ToArray();
         Check(Data.Length>=16,"Invalid assembly component transform");
         Data[9]=Offset*.001; Data[10]=0; Data[11]=0;
-        var Changed=math.CreateTransform(Data) as MathTransform;
+        var Changed=NativeAs<MathTransform>(math.CreateTransform(Data));
         Check(Changed!=null && Component.SetTransformAndSolve3(Changed,false),"Change assembly component offset");
         Rebuild(Document);
         CheckPrerequisites(ConfigurationPath);
@@ -127,7 +127,7 @@ public sealed partial class SolidWorksCapture
             ActivateAssembly(Document);
             Document.ClearSelection2(true);
             Check(Component.Select4(false,null,false),"Select component to replace");
-            Check(((IAssemblyDoc)Document).ReplaceComponents2(New,"",false,0,true),"Replace assembly component");
+            Check(NativeCast<IAssemblyDoc>(Document).ReplaceComponents2(New,"",false,0,true),"Replace assembly component");
             Document.ClearSelection2(true);
             Rebuild(Document);
             CheckPrerequisites(ConfigurationPath);
