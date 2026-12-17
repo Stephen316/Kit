@@ -1,4 +1,4 @@
-﻿# Route working cut owners into conditional P04 planning
+# Route working cut owners into conditional P04 planning
 
 `CutFindings` reads a strict working-file receipt and its matching
 document. It requires a typed cut and a resolved-feature record span.
@@ -26,3 +26,5 @@ had SHA-256 `93f27bb59943925ea404cc43a6e4fb7f8d5e85a100956f1974b99f43389ac318`.
 No native calls or exposure updates occurred.
 
 See the [shared extrusion qualification marker](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/CutOwnerRouting.md).
+
+Use the [retained replay cache](P04ReplayCache.md) to reuse unchanged evidence across runs.
