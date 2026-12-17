@@ -38,7 +38,7 @@ def CheckRelGate(TmpPath: FilePath, ChangeKind: str) -> None:
     assert not list(TmpPath.rglob("*.SLDPRT"))
 
 
-# a public saved-measurement verifier must reject solid measurements substituted for a written relation capture
+# a public saved measurement verifier must reject solid measurements substituted for a written relation capture
 @CaseMark.parametrize(
     "Recipe", ("rel-horizontal", "rel-normal", "rel-pierce", "rel-equal-curvature")
 )

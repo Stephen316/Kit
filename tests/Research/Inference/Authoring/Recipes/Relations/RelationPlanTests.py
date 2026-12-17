@@ -14,7 +14,7 @@ from sys import executable as PythonExe
 from pytest import mark as CaseMark
 
 from tests.Research.SupervisorClient import KRepoRoot
-from tests.Research.Inference.Authoring.Recipes.RelationTargets import KRelationTargets
+from tests.Research.Inference.Authoring.Recipes.Relations.RelationTargets import KRelationTargets
 
 
 # the public planner must preserve mode reservations and native pending status for the complete relation batch

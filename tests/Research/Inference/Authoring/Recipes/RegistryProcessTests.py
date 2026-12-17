@@ -16,7 +16,7 @@ from tests.Research.SupervisorClient import KRepoRoot
 from tests.Research.Inference.Authoring.Recipes.LegacyCases import KLegacyCases
 from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
 from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
-from tests.Research.Inference.Authoring.Recipes.RelationTargets import KRelationTargets
+from tests.Research.Inference.Authoring.Recipes.Relations.RelationTargets import KRelationTargets
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 
 

@@ -16,8 +16,8 @@ public sealed partial class SolidWorksCapture
     Dictionary<string,object> RelationMeasure(IModelDoc2 Document,string Label)
     {
         var Reading=Measure(Document,Label,false);
-        Reading["surface_body_count"]=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        Reading["surface_body_count"]=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Length;
+        var Bodies=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         var Bounds=new List<double>();
         if(Bodies.Length>0) {
             Check(Bodies.Length==1,"Normal relation seed must have one body");
@@ -37,8 +37,8 @@ public sealed partial class SolidWorksCapture
                 "dimensions",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
                 "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray()));
             if(Feature.GetTypeName2()!="ProfileFeature" && Feature.GetTypeName2()!="3DProfileFeature") continue;
-            var Sketch=(ISketch)Feature.GetSpecificFeature2(); int SupportType=0;
-            var Support=Sketch.Is3D()?null:Sketch.GetReferenceEntity(ref SupportType) as IFeature;
+            var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2()); int SupportType=0;
+            var Support=Sketch.Is3D()?null:NativeAs<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
             Sketches.Add(Row("name",Feature.Name,"is_3d",Sketch.Is3D(),"support_type",SupportType,"support_name",Support==null?null:Support.Name,
                 "invalid_relation_counts",new[]{1,2,6}.Select(Filter=>Sketch.RelationManager.GetRelationsCount(Filter)).ToArray(),
                 "constraint_status",Sketch.GetConstrainedStatus(),"fully_defined",Sketch.GetConstrainedStatus()==3,

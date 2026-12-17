@@ -58,8 +58,8 @@ public sealed partial class SolidWorksCapture
         Check(Array(Program["edits"]).Length==0,"Written relation recipes have no driving edits");
         var Variants=Array(Program["variants"]);
         Check(Variants.Length<=1,"Unexpected relation variants");
-        foreach(var Value in Variants) {
-            var Variant=MapValue(Value); var Options=MapValue(Variant["options"]); var Nested=MapValue(Variant["program"]);
+        foreach(var Variant in Variants.Select(MapValue)) {
+            var Options=MapValue(Variant["options"]); var Nested=MapValue(Variant["program"]);
             Check(Variant.Count==4 && TextValue(Variant,"name")=="units-inch" && MapValue(Variant["parameters"]).Count==0
                 && Options.Count==3 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1
                 && TextValue(Options,"variant")=="units-inch","Invalid relation unit variant");
