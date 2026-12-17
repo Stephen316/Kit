@@ -43,6 +43,25 @@ def reconcile(folder,entry,assets):
     Require(seen==set(sources),"unowned assembly document")
     return count
 
+def bind_constraints(entry):
+    items={"sldasm:instance:"+str(x["id"]):x for x in entry.get("occurrences",[])}
+    states={}
+    constraints=entry["root_constraints"]
+    for entity in constraints["mate_entities"]:
+        path=entity["instance_path"]["$tuple"]
+        if not path:
+            state="no_occurrence_path"
+        elif not items:
+            state="unchecked"
+        elif all(items[key].get("paired",False) for key in path):
+            state="paired_path"
+        else:
+            state="unpaired_path"
+        states[entity["id"]]=state
+    entry["entity_bindings"]=states
+    entry["paired_path_mates"]=[rule["id"] for rule in constraints["mates"]
+        if rule["entity_ids"]["$tuple"] and all(states[key]=="paired_path" for key in rule["entity_ids"]["$tuple"])]
+
 def Coverage(settings,workers,output,reader=None):
     original=settings["assembly_reads"]
     spec=dict(original)
@@ -90,6 +109,7 @@ def Coverage(settings,workers,output,reader=None):
                     item["paired"]=bool(binding and binding["state"]=="paired"
                         and binding["configuration"]==item["configuration"])
                 entry["paired_occurrences"]=sum(x["paired"] for x in entry["occurrences"])
+            bind_constraints(entry)
             continue
         token=digest(dict(root=str(Path(original["root"])),revision=spec["revision"],
             manifest=spec["manifest_sha256"],source=source))
