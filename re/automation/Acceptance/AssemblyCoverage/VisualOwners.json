@@ -1,0 +1,42 @@
+{
+  "challenges": [
+    "wrong assembly label",
+    "duplicate feature id",
+    "changed feature byte",
+    "changed class token"
+  ],
+  "config": "4549cf7baa9a3ae2fc1dc85e4302f7f292916c445cd8fa14dedb13d02db3ab5b",
+  "exit": 3,
+  "implementation": "25b9548aeedcef395b7ceecb7d9b6d227c7997d2",
+  "incorrect_matches": 0,
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "masked_entity_matches": {
+    "cylinder_head": 162,
+    "turbo": 21,
+    "v8": 248
+  },
+  "native_acceptance": "not_established",
+  "reader": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "report_sha256": "26a1dd500f6335a426a3e482bcd8ae7f8f73e67f8f879db58914623aa1696f21",
+  "v8": {
+    "additional": 40,
+    "ambiguous_ids": [
+      23,
+      24,
+      51,
+      67,
+      89
+    ],
+    "bindings": {
+      "paired_path": 935,
+      "paired_visual": 51,
+      "unpaired_path": 8,
+      "unpaired_visual": 8
+    },
+    "direct": 425,
+    "exact_names": 272,
+    "records": 367,
+    "sha256": "a02b1267a06d88477ef071e5e42cbcf868abf92afc501eba8fdc09b6f3e28cf8",
+    "stream": "ThirdPtyStore/VisualStates"
+  }
+}

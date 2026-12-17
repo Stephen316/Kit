@@ -421,3 +421,7 @@ from fully linked assembly outputs.
 [Root mate recovery](../../Changes/Research/Supervisor/Catalogue/Integration/RootMates.md)
 compares published constraints and exposes held local mates with per-entity
 occurrence evidence in Dependencies.json.
+
+[Historical mate ownership](../../Changes/Research/Supervisor/Catalogue/Integration/VisualOwners.md)
+adds visual state evidence for renamed root occurrences without replacing
+direct instance paths or releasing missing sources.
