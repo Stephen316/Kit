@@ -315,6 +315,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                                     finding = dict(source=pin, document=entry["document"],
                                                    feature=proposal["feature"], reason=proposal["reason"],
                                                    alternatives=recipes)
+                                    if proposal.get("comparison_only"):
+                                        finding["comparison_only"]=True
                                     if len(recipes)>1:
                                         finding['working_path']=key
                                     bucket = requests.setdefault(recipe, [])
@@ -343,6 +345,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         offset=AttachOffset(learning,reader,documents,run,Save,Hash)
         if offset:
             report["offset_challenge"]=offset
+            if learning.get("offset_candidates") and offset.get("artifact"):
+                from Independent.WorkingOffsetComparison import Attach as CompareOffset
+                comparison=CompareOffset(learning,offset,run,Save,Hash)
+                if comparison:
+                    report["offset_comparison"]=comparison
+                    if comparison["status"]=="held":
+                        errors["offset comparison"]=comparison["reason"]
             if offset["status"]=="held":
                 errors["offset challenge"]=offset["reason"]
             Save(index,report)
@@ -376,6 +385,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             current_challenge=Hash(run / "Challenges.json")
+            support=batch.get("hole_profiles",{}).get("support_challenge")
+            if support:
+                report["hole_support_challenge"]={k:v for k,v in support.items() if k!="plan"}
+                report["hole_support_challenge"]["controls"]=len(support.get("plan",{}).get("cases",[]))
+                if support["status"]=="held":
+                    errors["hole support challenge"]=support["reason"]
             for doc in documents.values():
                 from WorkingRectangles import Bind as BindRectangles, BindRadial
                 if doc["strict"] and doc.get("hole_owners"):

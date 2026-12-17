@@ -57,6 +57,10 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
+if data.get("hole_support_challenge"):
+    rows.append("  hole support challenge " + json.dumps(data["hole_support_challenge"]))
+if data.get("offset_comparison"):
+    rows.append("  offset comparison " + json.dumps(data["offset_comparison"]))
 if data.get("offset_challenge"):
     rows.append("  offset challenge " + json.dumps(data["offset_challenge"]))
 if data.get("tangent_fixture"):
@@ -138,6 +142,8 @@ for source, item in data["documents"].items():
         timeline=item["measured_timeline"]
         rows.append("  native feature types " + timeline["status"] + " " +
                     str(len(timeline.get("matches",{}))) + " matched " + timeline.get("reason",""))
+        for owner,check in timeline.get("typed_checks",{}).items():
+            rows.append("  typed operation " + owner + " " + json.dumps(check))
     if "measured_boss" in item:
         boss=item["measured_boss"]
         if boss["status"]=="native_field_match":

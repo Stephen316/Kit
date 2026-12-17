@@ -107,6 +107,15 @@ def Compile(spec, requests, db):
             held={pin:v for pin,v in unverified.items() if pin in pins}
             return Transfer(kind,spec,valid,held) if valid else dict(targets=held)
         holes=SelectedTransfer("hole_profile","hole_owners")
+        hole_sources=sorted(pin for pin,item in inputs.items() if item.get("hole_owners"))
+        if hole_sources:
+            try:
+                from HoleSupportChallenge import Prepare
+                control=Prepare(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
+                holes["support_challenge"]=dict(status="prepared",sources=hole_sources,
+                    capture_authorized=False,**control)
+            except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+                holes["support_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
         radial=SelectedTransfer("revolve_rectangle","revolve_owners")
         sketch_transfer=Transfer("length",spec,verified,unverified)
         Rectangles(spec,verified,sketch_transfer)
@@ -209,6 +218,9 @@ def Compile(spec, requests, db):
                 entry["inference"]=trial
             if competing:
                 entry.update(status="comparison_only",reason="ambiguous extrusion requires distinguishing evidence")
+            elif any(f.get("comparison_only") for f in findings):
+                entry.update(status="comparison_only",capture_authorized=False,
+                             reason="typed family controls require independent operation evidence")
             else:
                 entry.update(status="prepared",reason="native owner admission required")
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:

@@ -14,6 +14,8 @@ from pathlib import Path
 # source changes must invalidate executable assumptions rather than silently reusing old native bindings
 def RecipeHash(RecipeKey):
     Source = Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
+    if RecipeKey == "hole-support-qualification":
+        Source = Path(__file__).resolve().with_name("HoleSupportQualification.json")
     if Source.is_symlink() or not Source.is_file():
         raise ValueError("written recipe specification must be a regular source file")
     with Source.open("rb") as Stream:

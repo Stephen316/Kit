@@ -610,3 +610,5 @@ For missing written scopes, [compile the fork draft cases](../../Changes/Researc
 To [resume a working read](../../Changes/Research/Inference/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.
 
 Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
+
+[Working feature controls](../../Changes/Research/Inference/WorkingFeatureControls.md) describes typed operation checks and independent support planning.

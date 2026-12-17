@@ -36,13 +36,19 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         | set(KSketchTargets)
         | set(KRefTargets)
         | set(KRelationTargets)
-        | {"pattern-linear", "pattern-circular"}
+        | {"split-body", "pattern-linear", "pattern-circular", "hole-support-qualification"}
         | set(KFixedOperations)
     )
     Written = DecodeJson(
         (KRepoRoot / "re/automation/FeatureRecipeSpecs.json").read_bytes()
     )
     Recipes = {Entry["id"]: Entry for Entry in Written["recipes"]}
+    (Support,) = DecodeJson(
+        (KRepoRoot / "re/automation/CaptureTools/Catalogue/Recipes/HoleSupportQualification.json").read_bytes()
+    )["recipes"]
+    assert Support["id"] not in Recipes
+    assert Support["entries"] == {"solidworks": Recipes["hole-simple"]["entries"]["solidworks"]}
+    Recipes[Support["id"]] = Support
     for Recipe, Descriptor in Registry.items():
         Source = EncodeJson(
             Recipes[Recipe],
@@ -60,12 +66,14 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 *KSketchTargets,
                 *KRefTargets,
                 *KRelationTargets,
+                "split-body",
                 "pattern-linear",
                 "pattern-circular",
                 *KFixedOperations,
                 "fillet-constant",
                 "chamfer-angle-distance",
                 "hole-simple",
+                "hole-support-qualification",
                 "shell",
                 "move-body",
                 "scale-body",

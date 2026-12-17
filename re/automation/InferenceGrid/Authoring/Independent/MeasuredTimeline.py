@@ -44,6 +44,49 @@ def TrainingSources(inputs,groups,training):
     return found
 
 
+def MeasureTyped(row,peer,feature):
+    import math
+    definition=row["definition"]
+    native=feature["operation"]
+    typed=peer.definition
+    Require(row["suppressed"] is False and peer.suppressed is False,"inactive typed operation")
+    Require(definition["end_condition"]["value"]=="blind","unsupported typed end condition")
+    def Length(name,expected):
+        field=definition[name]
+        value=field["value"]
+        Require(field["unit"]=="mm" and field["kind"]["value"]=="length" and
+                type(value) in (int,float) and type(expected) in (int,float) and
+                math.isfinite(value) and math.isfinite(expected) and
+                math.isclose(value,expected*1000,rel_tol=0,abs_tol=1e-10),
+                "native "+name+" differs")
+        return value
+    if definition["$type"]=="HoleFeature":
+        data=typed.object_data
+        Require(row["attributes"]["native_type"]=="Cut" and feature["type"]=="SketchHole"
+                and data["native_class"]=="moSketchHole" and data["native_object_id"]==row["attributes"]["native_object_id"]
+                and native["kind"]=="simple_hole" and native["type"]==0 and native["draft"] is False,
+                "different native hole operation")
+        return dict(depth_mm=Length("depth",native["depth_m"]),diameter_mm=Length("diameter",native["diameter_m"]))
+    Require(feature["type"]==row["attributes"]["native_type"]=="Extrusion" and
+            type(typed).__name__=="ExtrusionFeature" and native["kind"]=="extrude" and
+            native["end1"]==0 and native["both_directions"] is False and native["thin"] is False
+            and native["from_type"] in (0,3) and typed.end_condition.value=="blind"
+            and typed.symmetric is definition["symmetric"] is False,
+            "different native extrusion operation")
+    depth=Length("length",native["depth1_m"])
+    Require(typed.length.unit=="mm" and typed.length.value==depth and type(native["reverse_direction"]) is bool
+            and typed.reversed is definition["reversed"] is native["reverse_direction"],"different depth or direction")
+    fields=dict(depth_mm=depth,reverse_direction=typed.reversed)
+    if native["from_type"]==3:
+        Require(type(native["offset_reverse"]) is bool and native["offset_m"]>0,"invalid native offset")
+        signed=Length("offset",native["offset_m"]*(-1 if native["offset_reverse"] else 1))
+        Require(typed.offset.unit=="mm" and typed.offset.value==signed,"different retained offset")
+        fields.update(signed_offset_mm=signed,offset_reverse=native["offset_reverse"])
+    else:
+        Require(native["offset_m"]==0 and typed.offset is definition["offset"] is None,"unexpected offset")
+    return fields
+
+
 def Compare(pin,binding,spec,record,rows,db,training):
     from SketchLengthTransfer import Preflight
     from SketchOnlyEvidence import TimelineCase
@@ -71,6 +114,7 @@ def Compare(pin,binding,spec,record,rows,db,training):
     ids=Counter(row["id"] for row in working)
     native_names=Counter(row["name"] for row in measured)
     unique={f["name"]:f for f in measured if native_names[f["name"]]==1}
+    typed_checks={}
     matches={}
     held={}
     for row in working:
@@ -88,6 +132,12 @@ def Compare(pin,binding,spec,record,rows,db,training):
         if any(feature[k] for k in ("suppressed","error_code","warning")):
             held[key]="native feature inactive or unhealthy"
             continue
+        if (row["definition"] or {}).get("$type") in ("HoleFeature","ExtrusionFeature"):
+            try:
+                fields=MeasureTyped(row,peer,feature)
+                typed_checks[key]=dict(status="training_replay_match",fields=fields,publication=False)
+            except (TypeError,KeyError,AttributeError,ValueError,OverflowError) as exc:
+                typed_checks[key]=dict(status="held",reason=str(exc)[:180],publication=False)
         native=(row["definition"] or {}).get("object_data",{})
         cls=native.get("native_class")
         if not cls or native.get("native_object_id")!=object_id or getattr(peer.definition,"object_data",{}).get("native_class")!=cls:
@@ -99,7 +149,7 @@ def Compare(pin,binding,spec,record,rows,db,training):
     Require(ReadBytes(path)==sample["raw"] and ReadBytes(target)==data,"working source changed")
     return dict(status="measured_subset" if matches else "held",source=pin,document=binding["document_sha256"],
                 checkpoint=sample["checkpoint"],build=sample["build"],native=digest(sample["native"]),
-                baseline=spec["baseline"],recipe=case["case"]["recipe"],training_case=case["source"],matches=matches,holds=held,
+                baseline=spec["baseline"],recipe=case["case"]["recipe"],training_case=case["source"],matches=matches,holds=held,typed_checks=typed_checks,
                 unmatched_native=[f["name"] for f in measured if f["name"] not in {m["name"] for m in matches.values()}],
                 registry_admission=False,native_acceptance="not_established")
 

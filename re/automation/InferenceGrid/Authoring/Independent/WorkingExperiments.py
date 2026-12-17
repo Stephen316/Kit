@@ -21,6 +21,33 @@ FAMILIES = {
 }
 
 
+def FeatureSignature(row):
+    attrs=row.get("attributes") or {}
+    signature={key:attrs.get(key) for key in
+               ("native_type","family_code","schema_code","operation_code","termination_code")}
+    definition=row.get("definition") or {}
+    native=signature["native_type"]
+    if native in ("Cut","Draft","Mirror","Shell","Chamfer"):
+        signature.update(definition=definition.get("$type"),
+                         native_class=(definition.get("object_data") or {}).get("native_class"),
+                         suppressed=row.get("suppressed"),owner=row.get("id"))
+    return signature
+
+
+def ControlRecipe(signature):
+    if signature.get("suppressed") is not False or not signature.get("owner"):
+        return None
+    kind=(signature["native_type"],signature["definition"],signature["native_class"])
+    return {
+        ("Cut","HoleFeature",None):"hole-simple",
+        ("Cut","NativeFeatureDefinition","moSketchHole"):"hole-simple",
+        ("Draft","NativeFeatureDefinition","moDraft_c"):"draft-neutral",
+        ("Mirror","NativeFeatureDefinition","moMirrorSolid_c"):"mirror-body",
+        ("Shell","ShellFeature",None):"shell",
+        ("Chamfer","ChamferFeature",None):"chamfer-angle-distance",
+    }.get(kind)
+
+
 def Build(document_bytes, receipt, plans):
     """Return proposals and holds without changing capture or exposure state."""
     if sha256(document_bytes).hexdigest() != receipt["document"]:
@@ -54,8 +81,7 @@ def Build(document_bytes, receipt, plans):
             continue
         attrs = row.get("attributes") or {}
         native = attrs.get("native_type")
-        signature = {key: attrs.get(key) for key in
-                     ("native_type", "family_code", "schema_code", "operation_code", "termination_code")}
+        signature = FeatureSignature(row)
         key = json.dumps([signature, issue["reason"]], sort_keys=True, separators=(",", ":"))
         entry = grouped.setdefault(key, dict(feature=signature, reason=issue["reason"], evidence=[]))
         occurrence = dict(path=path, feature_id=row.get("id"), finding=issue)
@@ -64,10 +90,9 @@ def Build(document_bytes, receipt, plans):
     if any(f.get("code") == "learning_held" for f in receipt.get("findings", [])):
         for index, row in enumerate(rows):
             attrs = row.get("attributes") or {}
-            if attrs.get("native_type") not in FAMILIES:
+            if attrs.get("native_type") not in FAMILIES and not ControlRecipe(FeatureSignature(row)):
                 continue
-            signature = {key: attrs.get(key) for key in
-                         ("native_type", "family_code", "schema_code", "operation_code", "termination_code")}
+            signature = FeatureSignature(row)
             if any(entry["feature"] == signature for entry in grouped.values()):
                 continue
             reason = "unmatched learning route"
@@ -78,9 +103,13 @@ def Build(document_bytes, receipt, plans):
     for entry in grouped.values():
         native = entry["feature"]["native_type"]
         prefix = FAMILIES.get(native)
+        control=ControlRecipe(entry["feature"]) if receipt["strict"] else None
         matches = [p for p in plans if isinstance(p, dict) and isinstance(p.get("recipe"), str)
-                   and prefix and p["recipe"].startswith(prefix)]
-        if not matches:
+                   and (p["recipe"]==control or (prefix and p["recipe"].startswith(prefix)))]
+        if control and matches:
+            entry["comparison_only"]=True
+            entry["hold"]="control family only, exact operation and native evidence required"
+        elif not matches:
             entry["hold"] = "no existing planner route for this typed feature"
         elif len({p["recipe"] for p in matches}) != 1:
             entry["hold"] = "typed feature does not identify a unique planner recipe"

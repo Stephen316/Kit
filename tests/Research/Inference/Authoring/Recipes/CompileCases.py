@@ -24,6 +24,7 @@ KFixedOperations = {
 
 # fixed seeds and distinct overrides exercise the registered operation contracts
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("split-body", {"split_x_mm": 20}),
     ("pattern-linear", {"count": 2}),
     ("pattern-linear", {"count": 3}),
     ("pattern-circular", {"count": 3}),

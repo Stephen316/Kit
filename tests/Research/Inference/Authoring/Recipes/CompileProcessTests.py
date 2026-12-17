@@ -50,6 +50,7 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
         "scale-body": "scale_body",
         "move-body": "move_body",
         "mirror-body": "mirror_body",
+        "split-body": "body_operation",
         "pattern-linear": "feature_pattern",
         "pattern-circular": "feature_pattern",
         **KFixedOperations,
