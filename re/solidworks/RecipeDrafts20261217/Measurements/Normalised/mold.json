@@ -1,0 +1,1530 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+  "source_hashes": {
+    "/family:mold:parting-line/saved_observations/0": "34229e71965e424051fa83b645bd7f64c4f1d0bebf5937cfc615e05d2371905f",
+    "/family:mold:parting-line/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:parting-line/saved_observations/2": "8374bbd1a3f9758ad7ba2183e5530d310bbfea1dff2f2e61588bd84102b2e4b7",
+    "/family:mold:parting-line/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:parting-line/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:parting-line/reopened_observations/1": "34229e71965e424051fa83b645bd7f64c4f1d0bebf5937cfc615e05d2371905f",
+    "/family:mold:parting-line/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:parting-line/reopened_observations/3": "8374bbd1a3f9758ad7ba2183e5530d310bbfea1dff2f2e61588bd84102b2e4b7",
+    "/family:mold:parting-line/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:parting-line/driving_edit/0": "99ca533c06c0a2b4725648f7ba71269bab12f2480a3965abca42e62f95f5a537",
+    "/family:mold:parting-line/driving_edit/1": "59771b9f8177c1d9f9ecf7ade3aa5240055eb27d499e7d7232a65c7da016d1cf",
+    "/family:mold:parting-line/recompute/0": "d4fe1b8687e5e7d4dff964ffe8fc375db8be9df17f39da207f7932441785d11e",
+    "/family:mold:parting-line/recompute/1": "4dbcd5617f963965e48eb0b66a81bf88eb99931a0476f5f66d75506ebfb479aa",
+    "/family:mold:parting-line/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:parting-line/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:parting-line/restore/0": "5ca8b07727d0e02cf21c10518ed2f152828b53a6f774f23c6924b08c576a54be",
+    "/family:mold:parting-line/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:shut-off-surface/saved_observations/0": "d7fb38c883ca6cba971e5c0bdab1b4eaddb2f0f1a31dc2f43e4b6cce09169b38",
+    "/family:mold:shut-off-surface/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:shut-off-surface/saved_observations/2": "bdf1adf4adcb28554e6616ee93ecc971b1f330803e00e061976abc39fbe53a03",
+    "/family:mold:shut-off-surface/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:shut-off-surface/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:shut-off-surface/reopened_observations/1": "d7fb38c883ca6cba971e5c0bdab1b4eaddb2f0f1a31dc2f43e4b6cce09169b38",
+    "/family:mold:shut-off-surface/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:shut-off-surface/reopened_observations/3": "bdf1adf4adcb28554e6616ee93ecc971b1f330803e00e061976abc39fbe53a03",
+    "/family:mold:shut-off-surface/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:shut-off-surface/driving_edit/0": "f34a774ff35e9aace4a87e8944eb7a22e7124a92bb32a0b028fb2dd2319edadb",
+    "/family:mold:shut-off-surface/driving_edit/1": "665c2fa90947ee91d228fdf93c87b8767faeff6b9ec4a3eb20ed223828b059bc",
+    "/family:mold:shut-off-surface/recompute/0": "056b0a310026ab67f425ff0564aa13c4d7e8ad0bb8265e38708a776eed771917",
+    "/family:mold:shut-off-surface/recompute/1": "b3a93dd4f08d1520e245fef436b7234c581d4abc05b60a2ed2b468fc42a1d7dc",
+    "/family:mold:shut-off-surface/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:shut-off-surface/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:shut-off-surface/restore/0": "9812d206a1bb4c567b3fdd82e0d4b84a3acb94d5207c2e5ac953fa7365baa184",
+    "/family:mold:shut-off-surface/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:parting-surface/saved_observations/0": "ab575e74344be10addea37fe15361017ee700de1ce4859a3fdec34997e3ef7db",
+    "/family:mold:parting-surface/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:parting-surface/saved_observations/2": "36801a0713c467f010e766af491ad439e082a302cdca5158a8f0261c0371b7cd",
+    "/family:mold:parting-surface/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:parting-surface/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:parting-surface/reopened_observations/1": "ab575e74344be10addea37fe15361017ee700de1ce4859a3fdec34997e3ef7db",
+    "/family:mold:parting-surface/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:parting-surface/reopened_observations/3": "36801a0713c467f010e766af491ad439e082a302cdca5158a8f0261c0371b7cd",
+    "/family:mold:parting-surface/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:parting-surface/driving_edit/0": "6768bbea19feba19ffca9c01730273d78abebaf69ad4647c9c0f26bcbd3a904f",
+    "/family:mold:parting-surface/driving_edit/1": "a98a35327c984a5689d71a85d641cc339f74c50f68b60613e0f67941905d956b",
+    "/family:mold:parting-surface/recompute/0": "b8981a0863960e24177c8028e392d1dcc23cffb3675cffdd9c01b34c15bfe12d",
+    "/family:mold:parting-surface/recompute/1": "fe03db3166b185407bcd42accfd05ce9d94b11bfd5d3434eda02fedc1bd88ac1",
+    "/family:mold:parting-surface/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:parting-surface/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:parting-surface/restore/0": "65faaea49369437e0b959d01bb1d8e2240a759e7772d6cb32ebb5df33cd2b041",
+    "/family:mold:parting-surface/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:tooling-split/saved_observations/0": "a5f24159efb02ff103701ac7c11d134e7ac57877797fce16a50bb4e408af3c06",
+    "/family:mold:tooling-split/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:tooling-split/saved_observations/2": "551e324d5ff2e0beb95a7409ca070e1d7e28068fefd9249ea7d71da4e1458265",
+    "/family:mold:tooling-split/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:tooling-split/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:tooling-split/reopened_observations/1": "a5f24159efb02ff103701ac7c11d134e7ac57877797fce16a50bb4e408af3c06",
+    "/family:mold:tooling-split/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:tooling-split/reopened_observations/3": "551e324d5ff2e0beb95a7409ca070e1d7e28068fefd9249ea7d71da4e1458265",
+    "/family:mold:tooling-split/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:tooling-split/driving_edit/0": "19c22bc88bcf77dc5170c72025f1068894da72501fad452fc4176b5311238e10",
+    "/family:mold:tooling-split/driving_edit/1": "b7caefc53a6a8fedf693e03aaae69d3b7014c9d078955b7b29b90ddc90ccce97",
+    "/family:mold:tooling-split/recompute/0": "040156c0f49f3d2e71ce082151a5a41556d8f4c236361dc70fdd02f521a93613",
+    "/family:mold:tooling-split/recompute/1": "5d3620de776f0c76f92df2694c7d1a6a1063f677b7bc7aa3cf54970d74620c84",
+    "/family:mold:tooling-split/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:tooling-split/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:tooling-split/restore/0": "dac51ed89628576b708cefb9e429e526a8be8b41a650f5efbef33379a3a79209",
+    "/family:mold:tooling-split/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:core/saved_observations/0": "b8812083b3c226786d73f1b71f2b21f6636ce24f1d6cfa0285f5770033f8f823",
+    "/family:mold:core/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:core/saved_observations/2": "fc8cdd6284b31a6bac2a17a53f894415e3e12049f5a40a0b965b5ac39e86540a",
+    "/family:mold:core/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:core/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:core/reopened_observations/1": "b8812083b3c226786d73f1b71f2b21f6636ce24f1d6cfa0285f5770033f8f823",
+    "/family:mold:core/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:core/reopened_observations/3": "fc8cdd6284b31a6bac2a17a53f894415e3e12049f5a40a0b965b5ac39e86540a",
+    "/family:mold:core/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:core/driving_edit/0": "4ced385e4632d2a771017dfc4aae29f84e0b9fe15591a22997ddefdad96962f8",
+    "/family:mold:core/driving_edit/1": "b0c82ab0e632330a035ded7fbc5240ac0ff1eef139d64023abb18807ee9031cf",
+    "/family:mold:core/recompute/0": "4f1e29b3539ef709211244f6b6fd8149593ce933b2f372d2ede97ca1afe9df4a",
+    "/family:mold:core/recompute/1": "90410dab8036fa8bc52cbf1cf41cd8186fc60776188b7a2647a9e850ffb8fef3",
+    "/family:mold:core/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:core/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:core/restore/0": "3b5f7a4986daff71ed688a9738099012fee1b9128f37b3b4947185505e905b4a",
+    "/family:mold:core/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:cavity/saved_observations/0": "01b63cec73dbe74ff9a1297529cdfad37114b698a947403f67c553e63609e116",
+    "/family:mold:cavity/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:cavity/saved_observations/2": "367bbdfeeaa9aca86a9f587de8c6542a148ec10c1a70d38a207b9decd155252d",
+    "/family:mold:cavity/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:cavity/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:cavity/reopened_observations/1": "01b63cec73dbe74ff9a1297529cdfad37114b698a947403f67c553e63609e116",
+    "/family:mold:cavity/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:cavity/reopened_observations/3": "367bbdfeeaa9aca86a9f587de8c6542a148ec10c1a70d38a207b9decd155252d",
+    "/family:mold:cavity/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:cavity/reopened_observations/5": "aa830e63efc35e854de36d894df18924ab2a0990a9ca37d72de1288fe03811f9",
+    "/family:mold:cavity/driving_edit/0": "2b74dfe90c78e3b94da93ef764f2010e5d65ea21fee794b531e4887f0944db76",
+    "/family:mold:cavity/driving_edit/1": "e10d2b5eed5e9a9b408587534e7fdcf0756b91203e1d512755f288cf3181e2e7",
+    "/family:mold:cavity/recompute/0": "b0d5b2b78637d0eac6f071fc84f67ca78edf345e02a91bc4d08b0b732c4617f3",
+    "/family:mold:cavity/recompute/1": "21020d39c56905197a43b26d009e7cdaf2575c33bf13ae575d81c3d22f5c0228",
+    "/family:mold:cavity/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:cavity/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:cavity/restore/0": "506e95eb04e4fc9308766de0aec9ce5655a83046abdcf2114643dce0169e3fdc",
+    "/family:mold:cavity/restore/1": "c6394f67f2df2b35b85af950edbe3d836a25f4a917b321a6a3768cee028aeeb9",
+    "/family:mold:interlock-surface/saved_observations/0": "da429af2ba02859f12aae3c94d98df4fdcb978bfb477982e31c09e71905d6136",
+    "/family:mold:interlock-surface/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:interlock-surface/saved_observations/2": "a6a9c1c7bde7f9394105867d1acfc71c2249a67332ce0642e1c998f680b7d386",
+    "/family:mold:interlock-surface/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:interlock-surface/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:interlock-surface/reopened_observations/1": "da429af2ba02859f12aae3c94d98df4fdcb978bfb477982e31c09e71905d6136",
+    "/family:mold:interlock-surface/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:interlock-surface/reopened_observations/3": "a6a9c1c7bde7f9394105867d1acfc71c2249a67332ce0642e1c998f680b7d386",
+    "/family:mold:interlock-surface/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:interlock-surface/driving_edit/0": "c88d95606656ee39de2a32363d0076db944f66b00ca6499302d5173cc832b75b",
+    "/family:mold:interlock-surface/driving_edit/1": "cbad9900e05f7fcb100ea6fd5aba1eb18184e8370b9d70b90a7c2ffcd81652be",
+    "/family:mold:interlock-surface/recompute/0": "375bc23fc94a772729c64066c99653c66a5571749d2f4638cf8d523c58fa0366",
+    "/family:mold:interlock-surface/recompute/1": "5e4eb4b8a020a431d82fe645a0ead890e015c8ce5cd6986966335ada37a0c51c",
+    "/family:mold:interlock-surface/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:interlock-surface/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:interlock-surface/restore/0": "b1885e3bb71ed304e5d4eb6692d98894b343a6c7d0d229b66a17fe46eeb61cec",
+    "/family:mold:interlock-surface/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5",
+    "/family:mold:mold-folders/saved_observations/0": "c9887aec9588dc8e4b47009b1139758b9a5e9a394e2d7c0b28d0e4b3f8934f6c",
+    "/family:mold:mold-folders/saved_observations/1": "e23045b4f70bd4b9b5d1a48926da3df348f7e88e0d585675f5ec8c1480b4ed4a",
+    "/family:mold:mold-folders/saved_observations/2": "d92b23011881b339003b06d5f35ce138a881e5987c0b64c093968aedfc3528a5",
+    "/family:mold:mold-folders/saved_observations/3": "58d53d631f31b00dd6a75cb6246420ce6685c13e2aa5bf7c309c81d776e215ce",
+    "/family:mold:mold-folders/reopened_observations/0": "bbe839d2efe49763736e7c5a370f436caa9afd36251c500d414865af77f97b71",
+    "/family:mold:mold-folders/reopened_observations/1": "c9887aec9588dc8e4b47009b1139758b9a5e9a394e2d7c0b28d0e4b3f8934f6c",
+    "/family:mold:mold-folders/reopened_observations/2": "76e5b58186787ea95556fd83346cf95c58fe6e93f7f4ffafb13ae2eb7f52c13f",
+    "/family:mold:mold-folders/reopened_observations/3": "d92b23011881b339003b06d5f35ce138a881e5987c0b64c093968aedfc3528a5",
+    "/family:mold:mold-folders/reopened_observations/4": "5e6d8e097dc684ca6ca94dcf7b1efe2702e3a298c93804c484870cf4e8c808f6",
+    "/family:mold:mold-folders/driving_edit/0": "f34a774ff35e9aace4a87e8944eb7a22e7124a92bb32a0b028fb2dd2319edadb",
+    "/family:mold:mold-folders/driving_edit/1": "665c2fa90947ee91d228fdf93c87b8767faeff6b9ec4a3eb20ed223828b059bc",
+    "/family:mold:mold-folders/recompute/0": "056b0a310026ab67f425ff0564aa13c4d7e8ad0bb8265e38708a776eed771917",
+    "/family:mold:mold-folders/recompute/1": "94ba65a7a2152e72c88785531fd7e1e11f4b8066d538c13297aa2d3d947b0fcc",
+    "/family:mold:mold-folders/recompute/2": "21809afaa0c27496206437e8da66ace65305d5bdc32465953c8f7d2720435e69",
+    "/family:mold:mold-folders/recompute/3": "c9fc1891731e100b5c2e5768ba8bb8d722577f819bc3f54d3e630eb590066405",
+    "/family:mold:mold-folders/restore/0": "9812d206a1bb4c567b3fdd82e0d4b84a3acb94d5207c2e5ac953fa7365baa184",
+    "/family:mold:mold-folders/restore/1": "e55e57e1b0257eff5c1f5b92a72b834ecb21a237856ae369581be030d7459cb5"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-saved-example1_draft_angle",
+      "phase": "saved",
+      "quantity": "example1_draft_angle",
+      "unit": "degrees",
+      "expected": {
+        "expression": "draft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-reopened-example1_draft_angle",
+      "phase": "reopened",
+      "quantity": "example1_draft_angle",
+      "unit": "degrees",
+      "expected": {
+        "expression": "draft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-edited-example1_draft_angle",
+      "phase": "edited",
+      "quantity": "example1_draft_angle",
+      "unit": "degrees",
+      "expected": {
+        "value": 6.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-recomputed-example1_draft_angle",
+      "phase": "recomputed",
+      "quantity": "example1_draft_angle",
+      "unit": "degrees",
+      "expected": {
+        "value": 6.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-restored-example1_draft_angle",
+      "phase": "restored",
+      "quantity": "example1_draft_angle",
+      "unit": "degrees",
+      "expected": {
+        "expression": "draft_angle"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-saved-example1_opening_diameter",
+      "phase": "saved",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-reopened-example1_opening_diameter",
+      "phase": "reopened",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-edited-example1_opening_diameter",
+      "phase": "edited",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-recomputed-example1_opening_diameter",
+      "phase": "recomputed",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-restored-example1_opening_diameter",
+      "phase": "restored",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-saved-example1_extension_width",
+      "phase": "saved",
+      "quantity": "example1_extension_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "extension_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-reopened-example1_extension_width",
+      "phase": "reopened",
+      "quantity": "example1_extension_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "extension_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-edited-example1_extension_width",
+      "phase": "edited",
+      "quantity": "example1_extension_width",
+      "unit": "mm",
+      "expected": {
+        "value": 6.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-recomputed-example1_extension_width",
+      "phase": "recomputed",
+      "quantity": "example1_extension_width",
+      "unit": "mm",
+      "expected": {
+        "value": 6.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-restored-example1_extension_width",
+      "phase": "restored",
+      "quantity": "example1_extension_width",
+      "unit": "mm",
+      "expected": {
+        "expression": "extension_width"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-saved-example1_block_depth",
+      "phase": "saved",
+      "quantity": "example1_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-reopened-example1_block_depth",
+      "phase": "reopened",
+      "quantity": "example1_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-edited-example1_block_depth",
+      "phase": "edited",
+      "quantity": "example1_block_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 19.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-recomputed-example1_block_depth",
+      "phase": "recomputed",
+      "quantity": "example1_block_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 19.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-restored-example1_block_depth",
+      "phase": "restored",
+      "quantity": "example1_block_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "block_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-saved-example1_core_depth",
+      "phase": "saved",
+      "quantity": "example1_core_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "core_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-reopened-example1_core_depth",
+      "phase": "reopened",
+      "quantity": "example1_core_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "core_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-edited-example1_core_depth",
+      "phase": "edited",
+      "quantity": "example1_core_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-recomputed-example1_core_depth",
+      "phase": "recomputed",
+      "quantity": "example1_core_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-restored-example1_core_depth",
+      "phase": "restored",
+      "quantity": "example1_core_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "core_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:core",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-saved-example1_shrink_percent",
+      "phase": "saved",
+      "quantity": "example1_shrink_percent",
+      "unit": "percent",
+      "expected": {
+        "expression": "shrink_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-reopened-example1_shrink_percent",
+      "phase": "reopened",
+      "quantity": "example1_shrink_percent",
+      "unit": "percent",
+      "expected": {
+        "expression": "shrink_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-edited-example1_shrink_percent",
+      "phase": "edited",
+      "quantity": "example1_shrink_percent",
+      "unit": "percent",
+      "expected": {
+        "value": 2.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-recomputed-example1_shrink_percent",
+      "phase": "recomputed",
+      "quantity": "example1_shrink_percent",
+      "unit": "percent",
+      "expected": {
+        "value": 2.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-restored-example1_shrink_percent",
+      "phase": "restored",
+      "quantity": "example1_shrink_percent",
+      "unit": "percent",
+      "expected": {
+        "expression": "shrink_percent"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-saved-example1_interlock_depth",
+      "phase": "saved",
+      "quantity": "example1_interlock_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "interlock_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-reopened-example1_interlock_depth",
+      "phase": "reopened",
+      "quantity": "example1_interlock_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "interlock_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-edited-example1_interlock_depth",
+      "phase": "edited",
+      "quantity": "example1_interlock_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 4.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-recomputed-example1_interlock_depth",
+      "phase": "recomputed",
+      "quantity": "example1_interlock_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 4.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-restored-example1_interlock_depth",
+      "phase": "restored",
+      "quantity": "example1_interlock_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "interlock_depth"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-saved-example1_opening_diameter",
+      "phase": "saved",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-reopened-example1_opening_diameter",
+      "phase": "reopened",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-edited-example1_opening_diameter",
+      "phase": "edited",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-recomputed-example1_opening_diameter",
+      "phase": "recomputed",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 7.2
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-restored-example1_opening_diameter",
+      "phase": "restored",
+      "quantity": "example1_opening_diameter",
+      "unit": "mm",
+      "expected": {
+        "expression": "opening_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-saved-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "saved",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-reopened-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "reopened",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-recomputed-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "recomputed",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "observation_id": "normalised-restored-semantic_state_mismatch_count_vs_matching_source",
+      "phase": "restored",
+      "quantity": "semantic_state_mismatch_count_vs_matching_source",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/restore/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:mold:parting-line",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:parting-line",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-line/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:shut-off-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:shut-off-surface/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:parting-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:parting-surface/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:tooling-split",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:tooling-split/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:core",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:core",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:core/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:cavity",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:cavity/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:interlock-surface",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:interlock-surface/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/saved_observations/2"
+      },
+      "reasons": [
+        "Source-dependent geometry, conditional sheet/solid counts, adjacency and ordered folder membership need identified corresponding measurements."
+      ]
+    },
+    {
+      "scope_id": "family:mold:mold-folders",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/mold.draft.json",
+        "pointer": "/family:mold:mold-folders/driving_edit/1"
+      },
+      "reasons": [
+        "Absolute driver values apply only to the explicitly specified example-1 edit."
+      ]
+    }
+  ]
+}
