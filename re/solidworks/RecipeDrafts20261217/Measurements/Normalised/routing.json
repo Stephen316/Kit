@@ -1,0 +1,3454 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+  "source_hashes": {
+    "/family:routing:piping-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:piping-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:piping-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:piping-route/setup/3": "b97506ce73f8663d83084bfc1782a8c0e25c6a6b5cd77316489600908444b53f",
+    "/family:routing:piping-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:piping-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:piping-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:piping-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:piping-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:piping-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:piping-route/reopened_observations/1": "14ef2331897e9f3b499b496cb9abee612174163d99d9812e89a00dde2850204f",
+    "/family:routing:piping-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:piping-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:piping-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:flexible-tubing-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:flexible-tubing-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:flexible-tubing-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:flexible-tubing-route/setup/3": "9d0bbd1ea89608e214bcac28b13fa407be742b45ee98deb037c7edeb54632f9b",
+    "/family:routing:flexible-tubing-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:flexible-tubing-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:flexible-tubing-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:flexible-tubing-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:flexible-tubing-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:flexible-tubing-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:flexible-tubing-route/reopened_observations/1": "120a1124b2a84a7b5f010d1875accb964d43022d9fd7f54ca15270d49f1a9ca2",
+    "/family:routing:flexible-tubing-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:flexible-tubing-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:flexible-tubing-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:electrical-wire-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:electrical-wire-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:electrical-wire-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:electrical-wire-route/setup/3": "46e0826cfe5464d5526210d9f63654db54959c08931e739c9ea1fe35d3e96050",
+    "/family:routing:electrical-wire-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:electrical-wire-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:electrical-wire-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:electrical-wire-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:electrical-wire-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:electrical-wire-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:electrical-wire-route/reopened_observations/1": "2319520c663a36c1b877cc2330666cd6e8907fdd72cd9169d0101185e11d6b06",
+    "/family:routing:electrical-wire-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:electrical-wire-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:electrical-wire-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:cable-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:cable-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:cable-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:cable-route/setup/3": "0c92735fdf4d37ab6ed140fe3e31eec9eb643a8183abdec89132f182339d9769",
+    "/family:routing:cable-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:cable-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:cable-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:cable-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:cable-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:cable-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:cable-route/reopened_observations/1": "d5785335d13d10dcf8f61cca4de681dcaaa67bc4de39518230a890ad720bbd50",
+    "/family:routing:cable-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:cable-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:cable-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:cable-tray-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:cable-tray-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:cable-tray-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:cable-tray-route/setup/3": "a0b7e5548467e45d8aa2cc12cef420ed8657b97e4aa321ce14396cbe51516d8e",
+    "/family:routing:cable-tray-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:cable-tray-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:cable-tray-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:cable-tray-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:cable-tray-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:cable-tray-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:cable-tray-route/reopened_observations/1": "186b807329fe9d3c4586b0636ef847202cf0387cb1c04a1abe2bd9a9f0cba1b2",
+    "/family:routing:cable-tray-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:cable-tray-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:cable-tray-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:ducting-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:ducting-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:ducting-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:ducting-route/setup/3": "b5b22eea206927679d544c681ab441038f14993b0ef80597108e5e0e3b26c8fe",
+    "/family:routing:ducting-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:ducting-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:ducting-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:ducting-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:ducting-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:ducting-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:ducting-route/reopened_observations/1": "c51d5aa3d7ef4e23b2a96416fa5d1ae244bf9b858e8a0919684424ac84e4b77d",
+    "/family:routing:ducting-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:ducting-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:ducting-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:trunking-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:trunking-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:trunking-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:trunking-route/setup/3": "e5cc484a73488703373b7d2be8606aa436a46fd63f56683422ba7c9f5ad63119",
+    "/family:routing:trunking-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:trunking-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:trunking-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:trunking-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:trunking-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:trunking-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:trunking-route/reopened_observations/1": "c15412f781afdd526cdba8ee402db4bc00dd49525fa97de18e1b672ac4bfa2c3",
+    "/family:routing:trunking-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:trunking-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:trunking-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:conduit-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:conduit-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:conduit-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:conduit-route/setup/3": "47fe1aade1dd632d85f959e36ad3d9e2b323780a5b8d285e252d978c552d2f81",
+    "/family:routing:conduit-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:conduit-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:conduit-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:conduit-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:conduit-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:conduit-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:conduit-route/reopened_observations/1": "2d321fa4b84e0a6cc76ca62756c79cc702cb7b48077db8ff6e00936fc27728ed",
+    "/family:routing:conduit-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:conduit-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:conduit-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:ribbon-cable-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:ribbon-cable-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:ribbon-cable-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:ribbon-cable-route/setup/3": "10b575a54ab32449a7453b7f2a3c669dba5ba53e10f46bf5497308d00442591a",
+    "/family:routing:ribbon-cable-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:ribbon-cable-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:ribbon-cable-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:ribbon-cable-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:ribbon-cable-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:ribbon-cable-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:ribbon-cable-route/reopened_observations/1": "78ed0c27799741a3c1fc62d2b4e2ebcb184caee308dcc2cf53e15c7e77567e5d",
+    "/family:routing:ribbon-cable-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:ribbon-cable-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:ribbon-cable-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:flex-cable-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:flex-cable-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:flex-cable-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:flex-cable-route/setup/3": "334cc045b4866f44b26d85b4d63231a1770c0b67440143251b96b5cb71b3cd46",
+    "/family:routing:flex-cable-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:flex-cable-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:flex-cable-route/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:flex-cable-route/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:flex-cable-route/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:flex-cable-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:flex-cable-route/reopened_observations/1": "d8e3d54bde34fef2785a9fa833d675c8dff97b599f03bb7adfe5cf3aafcd53df",
+    "/family:routing:flex-cable-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:flex-cable-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:flex-cable-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:user-defined-route/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:user-defined-route/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:user-defined-route/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:user-defined-route/setup/3": "b7b7f5b3d2dfe44937b03c5be3d7cfc4fbaa6a3764d6890725c684d1c79ae9aa",
+    "/family:routing:user-defined-route/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:user-defined-route/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:user-defined-route/setup/6": "07ac372e02638097770eaf17588c1a412a990d347651c37e953377b5e7c3774e",
+    "/family:routing:user-defined-route/setup/7": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:user-defined-route/setup/8": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:user-defined-route/setup/9": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:user-defined-route/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:user-defined-route/reopened_observations/1": "b4c141f21395d826b0e6a1e1ebe69f0f4717d8ada007b205fcdb1da660fc2ace",
+    "/family:routing:user-defined-route/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:user-defined-route/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:user-defined-route/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:connection-point/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:connection-point/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:connection-point/setup/2": "f839e6a459894819f9ae52a99a2f48d3b21665e776ef7afa417ba9a421d3ab67",
+    "/family:routing:connection-point/setup/3": "88a75c234e0d7dedf4b38690f5c8637222937208b9ec175e53ef5254e7dde68d",
+    "/family:routing:connection-point/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:connection-point/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:connection-point/setup/6": "3b6c6d9017b53cebeda5a33566a41a19228b4e972a76bd795782421287d5109b",
+    "/family:routing:connection-point/setup/7": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:connection-point/setup/8": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:connection-point/setup/9": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:connection-point/saved_observations/2": "624ae64350b882b38044bc9acccc8f1ab37286315a8f2d4b07fcc0835e7af43e",
+    "/family:routing:connection-point/reopened_observations/1": "ce1c1cbbc3be8b83d8c778ac13e55e85823620a7a2cb43b677ac2b05c4bad8cd",
+    "/family:routing:connection-point/driving_edit/1": "78011c093e761063df6b651f1a06e7a4922996d3e90a88b1aa6ef94e5f4a93b6",
+    "/family:routing:connection-point/recompute/0": "e9d4c217875b27daff84760e5d321e3977c1affcb8009c4b3fe105d86b71520a",
+    "/family:routing:connection-point/restore/0": "c1a60300e62cecbd95ef2773470ece345e9658f2ff718930eeb29ce0d29e0876",
+    "/family:routing:route-point/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:route-point/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:route-point/setup/2": "f839e6a459894819f9ae52a99a2f48d3b21665e776ef7afa417ba9a421d3ab67",
+    "/family:routing:route-point/setup/3": "5f29de15b3ad7c6aa1220ae5bcc7cc1e334767757370e2e98bcb658dce27bb46",
+    "/family:routing:route-point/setup/4": "7b09d44a941787e3badc07c0c18cc28c48f72cc079b5840120ec3aea7c87b95c",
+    "/family:routing:route-point/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:route-point/setup/6": "3b6c6d9017b53cebeda5a33566a41a19228b4e972a76bd795782421287d5109b",
+    "/family:routing:route-point/setup/7": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:route-point/setup/8": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:route-point/setup/9": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:route-point/saved_observations/2": "624ae64350b882b38044bc9acccc8f1ab37286315a8f2d4b07fcc0835e7af43e",
+    "/family:routing:route-point/reopened_observations/1": "1953082f48306043ed66f2682caf39a9f4d60439edc5f8e7a03f5cbf0b0c53f4",
+    "/family:routing:route-point/driving_edit/1": "78011c093e761063df6b651f1a06e7a4922996d3e90a88b1aa6ef94e5f4a93b6",
+    "/family:routing:route-point/recompute/0": "e9d4c217875b27daff84760e5d321e3977c1affcb8009c4b3fe105d86b71520a",
+    "/family:routing:route-point/restore/0": "c1a60300e62cecbd95ef2773470ece345e9658f2ff718930eeb29ce0d29e0876",
+    "/family:routing:route-fitting/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:route-fitting/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:route-fitting/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:route-fitting/setup/3": "b7298ce27aaef651b8ba74b40552d1dce273dc49856b1beda7059d2b9df0072c",
+    "/family:routing:route-fitting/setup/4": "fbf9ff87a40992b8a9bef502703e6969544c269546c4329490af81f3d7e4ada5",
+    "/family:routing:route-fitting/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:route-fitting/setup/6": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:route-fitting/setup/7": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:route-fitting/setup/8": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:route-fitting/saved_observations/2": "1266ef83eddae2a134c82566d25b750e082fcebc31d2a5c78c83616ebbd201c8",
+    "/family:routing:route-fitting/reopened_observations/1": "8f01535f5b91d6f6f6db8d52c3247551213d2995ac59b22dcac73b82758d7519",
+    "/family:routing:route-fitting/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:route-fitting/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:route-fitting/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f",
+    "/family:routing:route-flattening/setup/0": "ea5acb974efc2d788cd3a3f26a972ef009cb7953805c93cf59868234cbdefd8d",
+    "/family:routing:route-flattening/setup/1": "435b4d3954c98ea21a8c4583578b15f6688926d7d89d1f55ba7384b2c6ba33f8",
+    "/family:routing:route-flattening/setup/2": "7c45131f381c6cc35c8b5530de79a1267fedf505df1b7beeb2ba839bf03741c6",
+    "/family:routing:route-flattening/setup/3": "277ee454b649b49bf7c9ef4123e6d9be11958b8513a72f2c20870ed733b237c4",
+    "/family:routing:route-flattening/setup/4": "00dc6d869cd8470eebd19ebb4c89529306ad6d0e4caa0abd41f1ef96bc8e3462",
+    "/family:routing:route-flattening/setup/5": "5d6f08c093f2d09261a65c9040240f1b02ca14807380c0e1857e423f38316bf0",
+    "/family:routing:route-flattening/setup/6": "e875771485f75da461dbc8c2f3882cbc6e8db5847ead55b89dd907ac32ef9f19",
+    "/family:routing:route-flattening/setup/7": "a39a607478aa1c4affc88a3786939823686345d7b4c2a8f87766ad602ea4e233",
+    "/family:routing:route-flattening/setup/8": "46627f08c8dbc73859455229cd8bbcf341d5ea65d5a732eccabac6cf0ea1ed22",
+    "/family:routing:route-flattening/setup/9": "dfbf209040bb5d8c1fc1fdfbf6696f492353c219199dc944d5d144c88ef849b4",
+    "/family:routing:route-flattening/saved_observations/2": "44240c0981dcb4ae3e96bc4a47e2dc300457e81f7581e75a2221f0680172bce7",
+    "/family:routing:route-flattening/reopened_observations/1": "ebfa31800d7102c4d014ae379661b7a7585f2c14be085ac848cb185e587ed829",
+    "/family:routing:route-flattening/driving_edit/1": "c390136b5d621bf993314d6ec1cf11f1ff5f31827f2be613e7f22fc6d732b117",
+    "/family:routing:route-flattening/recompute/0": "9aea198ff0392a83f53b88cfe8078fbba3eb40ea6afc052609003f1f3dfcd3c8",
+    "/family:routing:route-flattening/restore/0": "e5e6791d65ab51e0c9dbcedf34683a9980ef5e2fea154883cc1e1a0a81638a8f"
+  },
+  "gaps": [
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/saved_observations/2"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/reopened_observations/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/driving_edit/1"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/recompute/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/restore/0"
+      },
+      "reasons": [
+        "Reference identities, paired geometry and diagnostics need phase-matched measurements; proposed route geometry is subject to native fitting and constraint behavior."
+      ]
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/saved_observations/2"
+      },
+      "reasons": [
+        "The proposed curved 3D route length has no explicit total-length tolerance; the setup specifies tangent and flat-length tolerances, not total 3D length. Flattened geometry is distinct."
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:piping-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:piping-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flexible-tubing-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flexible-tubing-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:electrical-wire-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:electrical-wire-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:cable-tray-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:cable-tray-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ducting-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ducting-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:trunking-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:trunking-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:conduit-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:conduit-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:ribbon-cable-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:ribbon-cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:flex-cable-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:flex-cable-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:user-defined-route",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:user-defined-route/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "observation_id": "normalised-saved-point_position",
+      "phase": "saved",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "observation_id": "normalised-reopened-point_position",
+      "phase": "reopened",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "observation_id": "normalised-edited-carrier_face_offset",
+      "phase": "edited",
+      "quantity": "carrier_face_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "offset_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "observation_id": "normalised-recomputed-point_position",
+      "phase": "recomputed",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm+11,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:connection-point",
+      "observation_id": "normalised-restored-point_position",
+      "phase": "restored",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:connection-point/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "observation_id": "normalised-saved-point_position",
+      "phase": "saved",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "observation_id": "normalised-reopened-point_position",
+      "phase": "reopened",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "observation_id": "normalised-edited-carrier_face_offset",
+      "phase": "edited",
+      "quantity": "carrier_face_offset",
+      "unit": "mm",
+      "expected": {
+        "expression": "offset_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "observation_id": "normalised-recomputed-point_position",
+      "phase": "recomputed",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm+11,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-point",
+      "observation_id": "normalised-restored-point_position",
+      "phase": "restored",
+      "quantity": "point_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "[offset_mm,0,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-point/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-fitting",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-fitting/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-saved-route_3d_endpoint_b",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-saved-route_3d_endpoint_a",
+      "phase": "saved",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-reopened-route_3d_endpoint_b",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-reopened-route_3d_endpoint_a",
+      "phase": "reopened",
+      "quantity": "route_3d_endpoint_a",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/reopened_observations/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-edited-first_tangent_length",
+      "phase": "edited",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-recomputed-route_3d_endpoint_b",
+      "phase": "recomputed",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm+11,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-recomputed-first_tangent_length",
+      "phase": "recomputed",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm+11"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-restored-route_3d_endpoint_b",
+      "phase": "restored",
+      "quantity": "route_3d_endpoint_b",
+      "unit": "mm",
+      "expected": {
+        "expression": "[tangent_length_mm+bend_radius_mm,tangent_length_mm+bend_radius_mm,0]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:routing:route-flattening",
+      "observation_id": "normalised-restored-first_tangent_length",
+      "phase": "restored",
+      "quantity": "first_tangent_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "tangent_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/routing.draft.json",
+        "pointer": "/family:routing:route-flattening/restore/0"
+      },
+      "status": "unverified"
+    }
+  ]
+}
