@@ -497,9 +497,8 @@ Use [conditional cut replay](../../Changes/Research/Supervisor/Catalogue/Integra
 for P04 bundles with both blind and through-all terminations. The research
 comparison keeps the original registry admission unchanged.
 
-Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
-to test new P04 inputs against the measured conditional contract while keeping
-the frozen blind-depth rule held.
+Use [automatic conditional P04 controls](../../Changes/Research/Supervisor/Catalogue/Integration/AutomaticConditionalCutControls.md)
+to prepare disjoint controls when the held rule matches the retained conditional evidence.
 
 ## Discovery and control exposure
 
