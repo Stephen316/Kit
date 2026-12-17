@@ -1,4 +1,3 @@
-from math import ulp as UnitLastPlace
 from typing import TypedDict
 
 from convert.adapters.solidworks.Container.Archive import (
@@ -9,6 +8,7 @@ from convert.adapters.solidworks.Container.Archive import (
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
 from convert.adapters.solidworks.Container.LocalFrame import ReadLocalPose
+from convert.adapters.solidworks.Resolved.IsAxialCache import IsAxialCache
 from convert.adapters.solidworks.Sketch.Cursor import SketchArchive, ReadDimFields
 from convert.adapters.solidworks.Sketch.DimHandle import KEmptyDimPart, ReadDimRoute
 from convert.adapters.solidworks.Sketch.DisplayFields import (
@@ -163,9 +163,12 @@ def ReadDepthRefs(
     if AllowCacheRoundoff:
         RequireArch(Copies[1], Metres, "saved depth copy agrees with parameter")
         RequireArch(
-            abs(Copies[0] - Metres) <= 2 * UnitLastPlace(Metres),
+            Copies[0] == Metres
+            or IsAxialCache(
+                Copies[0], Metres, Reference["points_metres"], Reference["vectors"]
+            ),
             True,
-            "rounded depth copy agrees with parameter",
+            "depth cache agrees with parameter or axial reference points",
         )
     else:
         RequireArch(Copies, (Metres,) * 2, "depth copies agree with parameter")
