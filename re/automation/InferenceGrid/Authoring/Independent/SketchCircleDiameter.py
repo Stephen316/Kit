@@ -80,6 +80,8 @@ def Learn(store_path, baseline, build):
     Require(store.resolve(strict=True)==store, "redirected exposure store")
     with closing(sqlite3.connect(store.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
         version=db.execute("PRAGMA data_version").fetchone()
+        exposure_tokens=frozenset(r[0] for r in db.execute(
+            "select token from exposure group by token having min(owner)='training' and max(owner)='training'"))
         found=db.execute("SELECT payload FROM frozen WHERE identity=?",(baseline,)).fetchone()
         Require(found is not None, "unknown frozen registry")
         record=json.loads(found[0])
@@ -98,7 +100,7 @@ def Learn(store_path, baseline, build):
         seen=set(); selected=[]; checkpoint_index={}; skipped=0
         for row in rows:
             try:
-                case=Preflight(db,row,observe=TimelineCase,checkpoint_index=checkpoint_index)
+                case=Preflight(db,row,observe=TimelineCase,checkpoint_index=checkpoint_index,training=exposure_tokens)
                 Require(seen.isdisjoint(case["tokens"]), "overlapping circle evidence")
                 seen.update(case["tokens"])
                 selected.append(case)
@@ -116,7 +118,7 @@ def Learn(store_path, baseline, build):
         for row in rows:
             if any(list(SourceKey(row))==case["source"] for case in selected):continue
             try:
-                case=Preflight(db,row,observe=TimelineCase,checkpoint_index=checkpoint_index)
+                case=Preflight(db,row,observe=TimelineCase,checkpoint_index=checkpoint_index,training=exposure_tokens)
                 Require(seen.isdisjoint(case["tokens"]), "overlapping circle evidence")
                 seen.update(case["tokens"])
                 challenge_cases.append(case)

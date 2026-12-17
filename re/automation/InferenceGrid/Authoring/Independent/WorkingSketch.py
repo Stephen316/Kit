@@ -45,7 +45,9 @@ def SketchTargets(inputs,timelines,spec,snapshot):
 
 
 def Transfer(kind,spec,targets,held):
-    if kind=="circle":
+    if kind=="circle_geometry":
+        from SketchCircleGeometry import Learn,FreezeCandidate
+    elif kind=="circle":
         from SketchCircleDiameter import Learn
         from SketchCircleProjection import FreezeCandidate
     else:

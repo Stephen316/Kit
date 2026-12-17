@@ -7,7 +7,9 @@ import sys
 
 here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here),str(here.parent),str(here.parents[2])]
-if sys.argv[1:]==["circle"]:
+if sys.argv[1:]==["circle_geometry"]:
+    from SketchCircleGeometry import Project
+elif sys.argv[1:]==["circle"]:
     from SketchCircleProjection import Project
 elif sys.argv[1:] in ([],["length"]):
     from SketchLengthProjection import Project

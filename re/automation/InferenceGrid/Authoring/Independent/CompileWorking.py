@@ -100,6 +100,16 @@ def Compile(spec, requests, db):
         verified,unverified=SketchTargets(inputs,timelines,spec,snapshot)
         sketch_transfer=Transfer("length",spec,verified,unverified)
         circles=Transfer("circle",spec,verified,unverified)
+        targets={pin:verified[pin] for pin,r in circles.get("targets",{}).items() if r.get("status")=="provisional"}
+        if targets:
+            geometry=Transfer("circle_geometry",spec,targets,{})
+            circles["geometry"]=geometry
+            for pin,result in geometry.get("targets",{}).items():
+                if result.get("status")!="provisional":
+                    continue
+                scalar,=circles["targets"][pin]["fields"]
+                if any(result["fields"][key]!=scalar[key] for key in ("owner","parameter")) or result["fields"]["diameter_m"]!=scalar["value"]:
+                    geometry["targets"][pin]=dict(status="held",reason="circle owner or diameter mismatch")
     measured_targets=requests.pop("measured_boss",{})
     measured_boss={}
     if measured_targets:
