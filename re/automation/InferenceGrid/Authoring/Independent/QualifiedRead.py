@@ -94,13 +94,18 @@ def Main():
     for name in ("store","validation","source","output"):
         parser.add_argument("--"+name,required=True,type=Path)
     parser.add_argument("--slot",default="auto")
-    for name in ("baseline","build"):
-        parser.add_argument("--"+name,required=True)
+    parser.add_argument("--baseline",required=True)
+    parser.add_argument("--build",default="auto")
     args = parser.parse_args()
     Require(not args.output.exists() and not args.output.is_symlink(),"output already exists")
     path = args.store.resolve(strict=True)/"Exposure.sqlite3"
     Require(path.resolve(strict=True)==path,"redirected evidence store")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
+        retained = None
+        if args.build=="auto":
+            from MeasuredSource import FrozenSource, ConfirmSource
+            retained = FrozenSource(args,db)
+            args.build = retained[-1]["build"]
         route = None
         if args.slot=="auto":
             from SelectQualified import Select
@@ -110,6 +115,8 @@ def Main():
             Require(all(route[key]==projection[key] for key in ("source","validation_sha256")),
                     "input changed during automatic selection")
             projection["selection"] = route
+        if retained is not None:
+            ConfirmSource(args,db,retained,projection)
     payload = json.dumps(projection,sort_keys=True,allow_nan=False,indent=2)
     with args.output.open("x",encoding="utf-8") as stream:
         stream.write(payload+"\n")
