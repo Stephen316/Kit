@@ -58,19 +58,36 @@ def ReadOne(source, search, target, strict, expected):
         except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
             cut=dict(status="held",reason=str(exc)[:240])
     planes=[]
+    merges=[]
+    mirror=None
     if strict and source.suffix.lower()==".sldprt":
+        here=Path(__file__).resolve().parent
+        sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
         for step in doc.feature_timeline:
             attrs=step.attributes
-            if (attrs.get("family_code"),attrs.get("operation_code"),attrs.get("termination_code"))!=(320,0,4):
+            if (attrs.get("family_code"),attrs.get("operation_code"))!=(320,0):
                 continue
-            here=Path(__file__).resolve().parent
-            sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
             try:
-                from UpToPlaneEnd import Project
-                planes.append(Project(source,expected,attrs["native_object_id"]))
+                from BossMergeResult import Project as Merge
+                merges.append(Merge(source,expected,attrs["native_object_id"]))
             except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
-                planes.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
-    print(json.dumps({"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+                merges.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+            if attrs.get("termination_code")==4:
+                try:
+                    from UpToPlaneEnd import Project
+                    planes.append(Project(source,expected,attrs["native_object_id"]))
+                except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+                    planes.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+        if any(s.attributes.get("native_type")=="Mirror" for s in doc.feature_timeline):
+            try:
+                from InferenceGrid.Authoring.Mirror.Decode import Decode
+                fields=Decode(source.read_bytes())
+                if fields["source"]!=expected or Hash(source)!=expected:
+                    raise ValueError("mirror input changed")
+                mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
+            except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
+                mirror=dict(status="held",reason=str(exc)[:240])
+    print(json.dumps({"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -287,6 +304,11 @@ def Run(inputs, run, reader, learning=None):
                 if timeline and doc["strict"] and Hash(Path(doc["source"]))==doc["sha256"] and Hash(
                         output/doc["directory"]/"document.json")==doc["document"]:
                     doc["measured_timeline"]=timeline
+                    match=batch.get("mirrors",{}).get(doc["sha256"])
+                    if match:
+                        if match.get("status")=="training_native_match" and match["fields"]!=(doc.get("mirror") or {}).get("fields"):
+                            match=dict(status="held",reason="working and retained mirror fields differ")
+                        doc["mirror_comparison"]=match
                     labels=batch.get("timeline_learning",{}).get("results",{}).get(doc["sha256"])
                     if labels:
                         doc["timeline_candidates"]=labels

@@ -88,6 +88,12 @@ for source, item in data["documents"].items():
             rows.append("  measured boss depth " + json.dumps(dict(owner=boss["owner"],value_m=boss["native_depth_m"],build=boss["build"],status=boss["status"])))
         else:
             rows.append("  boss comparison " + boss["status"] + " " + boss.get("reason",""))
+    if item.get("mirror"):
+        rows.append("  mirror " + json.dumps(item["mirror"]))
+    if item.get("mirror_comparison"):
+        rows.append("  mirror comparison " + item["mirror_comparison"]["status"])
+    for merge in item.get("merge_results",[]):
+        rows.append("  boss merge " + json.dumps(merge))
     for plane in item.get("end_planes",[]):
         rows.append("  extrusion end plane " + json.dumps(plane))
     if "cut_validation" in item:

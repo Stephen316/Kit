@@ -72,6 +72,15 @@ def Compile(spec, requests, db):
     from MeasuredTimeline import Align
     inputs=requests.pop("working_timeline",{})
     timelines=Align(inputs,spec,db,record,groups,exposed)
+    mirrors={}
+    for pin,timeline in timelines.items():
+        if timeline.get("recipe")!="mirror-body":
+            continue
+        try:
+            from MirrorWorking import MatchRetained
+            mirrors[pin]=MatchRetained(inputs[pin]["path"],pin,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
+            mirrors[pin]=dict(status="held",reason=str(exc)[:240])
     from TimelineLearning import Learn
     try:
         labels=Learn(inputs,spec,record,groups,exposed,timelines,db)
@@ -304,7 +313,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,measured_boss=measured_boss,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,mirrors=mirrors,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])
