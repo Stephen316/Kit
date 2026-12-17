@@ -1,0 +1,1202 @@
+{
+  "_meta": {
+    "family": "family:appearance",
+    "scope_ids": [
+      "family:appearance:appearance",
+      "family:appearance:decal",
+      "family:appearance:texture",
+      "family:appearance:scene",
+      "family:appearance:light",
+      "family:appearance:camera",
+      "family:appearance:display-mode",
+      "family:appearance:color",
+      "family:appearance:transparency",
+      "family:appearance:named-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (brief-reported prefix only; full hash unavailable)",
+    "generated_by": "appearance recipe drafting subagent",
+    "notes": [
+      "Proposals only; no CAD session, capture, tests or production qualification were performed. All stages remain unverified.",
+      "The brief reports an assignment catalogue hash beginning 05dec6e1, but git show of the catalogue at the stated 24c19927 revision hashes to 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1, matching the inspected live file. This discrepancy is unresolved.",
+      "All ten catalogue scopes share seven planning options and acceptance requirements; repeated family/subfeature dependencies are deduplicated. Bounds and UI modes are research hypotheses, not verified legal domains.",
+      "FeatureRecipeSpecs.json excludes appearance and has no exact appearance scope; no exact appearance recipe was identified in the examined open PRs. PR #644 supplies generic discovery, not these recipes. Planning Links.json contains no exact appearance ScopeId; that is not proof of live ownership clearance.",
+      "PR #232 is open at 201db51ab16b8e8bec876423e7ef120bf95ee7f4 and scopes stored part visuals only. PR #121 is broad research; PRs #225, #623, #632, #633 and #638 have bounded or incidental mentions, not full presentation recipes.",
+      "All scopes require revision-bound source/output hashes and scope, preserved owners and units, three distinctive cases plus holdout and invalid, offline conversion, healthy native controls, feature tree and domain semantics, driving edit/recompute/restore, suppression and diagnostics; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:appearance:appearance": {
+    "status": "unverified",
+    "name": "Appearance",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Use a plain appearance asset; record its exact identity, locator and digest.",
+      "For each case, apply a distinct plain appearance to the requested part, selected left body, its top face, or the left boss feature.",
+      "Record scope, configuration, asset link, mapping, orientation, visibility and projection; mark inapplicable axes explicitly and do not infer textured behavior from a plain appearance.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "owner_scope",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "part",
+        "notes": "Proposed categories: part, body, face, feature; verify support on the pinned build."
+      }
+    ],
+    "examples": [
+      {
+        "id": "appearance-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "owner_scope": "part"
+        },
+        "why_distinctive": "Proposed Appearance case 1: Case_A with owner_scope part; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "appearance-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "owner_scope": "body"
+        },
+        "why_distinctive": "Proposed Appearance case 2: Case_B with owner_scope body; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "appearance-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "owner_scope": "face"
+        },
+        "why_distinctive": "Proposed Appearance case 3: Case_C with owner_scope face; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "appearance-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "owner_scope": "feature"
+      },
+      "why_independent": "Freeze Case_H and the distinct feature category before fitting; neither control value appears in an example and the category is not numeric interpolation."
+    },
+    "invalid": {
+      "id": "appearance-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "owner_scope": "part"
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record appearance entry, actual owner identity, inherited versus overridden appearance and visible color on the intended body or face; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record appearance entry, actual owner identity, inherited versus overridden appearance and visible color on the intended body or face. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and appearance entry, actual owner identity, inherited versus overridden appearance and visible color on the intended body or face; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and appearance entry, actual owner identity, inherited versus overridden appearance and visible color on the intended body or face against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Appearance cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record scope, configuration, asset link, mapping, orientation, visibility and projection; mark inapplicable axes explicitly and do not infer textured behavior from a plain appearance.",
+        "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+        "PR #121 has bounded appearance allocation research; PR #225 addresses a sheet-metal master, not a presentation recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "How is appearance precedence resolved among part, body, face and feature across suppression and configuration switching?",
+      "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "PR #121 has bounded appearance allocation research; PR #225 addresses a sheet-metal master, not a presentation recipe.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:decal": {
+    "status": "unverified",
+    "name": "Decal",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Use an independently created asymmetric four-quadrant image with an arrow; record its digest and link/embedded status. Hold placement origin and scale fixed.",
+      "For each case, place an asymmetric labeled image decal on the left body top planar face using planar projection and the requested rotation.",
+      "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; verify these proposed settings exist on the pinned build.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "decal-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 0
+        },
+        "why_distinctive": "Proposed Decal case 1: Case_A with rotation_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "decal-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "rotation_deg": 40
+        },
+        "why_distinctive": "Proposed Decal case 2: Case_B with rotation_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "decal-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "rotation_deg": 110
+        },
+        "why_distinctive": "Proposed Decal case 3: Case_C with rotation_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "decal-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "rotation_deg": 137
+      },
+      "why_independent": "Freeze Case_H and rotation_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "decal-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "rotation_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record decal entry, target face identity, image locator and arrow orientation at marked face corners; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record decal entry, target face identity, image locator and arrow orientation at marked face corners. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and decal entry, target face identity, image locator and arrow orientation at marked face corners; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and decal entry, target face identity, image locator and arrow orientation at marked face corners against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Decal cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; verify these proposed settings exist on the pinned build."
+      ]
+    },
+    "unresolved_questions": [
+      "Does a missing image produce a diagnostic or fallback, and are placement, clipping, mapping and link semantics preserved independently of texture?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:texture": {
+    "status": "unverified",
+    "name": "Texture",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Create and hash a non-square checker asset with an arrow; hold tile scale and placement origin fixed and record pixel dimensions.",
+      "For each case, apply a tiled asymmetric checker texture to the left top face with planar mapping and the requested rotation.",
+      "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; do not infer effective face ownership from stored part data.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "texture-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "rotation_deg": 0
+        },
+        "why_distinctive": "Proposed Texture case 1: Case_A with rotation_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "texture-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "rotation_deg": 40
+        },
+        "why_distinctive": "Proposed Texture case 2: Case_B with rotation_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "texture-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "rotation_deg": 110
+        },
+        "why_distinctive": "Proposed Texture case 3: Case_C with rotation_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "texture-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "rotation_deg": 137
+      },
+      "why_independent": "Freeze Case_H and rotation_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "texture-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "rotation_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record texture asset locator, face owner, mapping parameters and orientation of the asymmetric checker; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record texture asset locator, face owner, mapping parameters and orientation of the asymmetric checker. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and texture asset locator, face owner, mapping parameters and orientation of the asymmetric checker; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and texture asset locator, face owner, mapping parameters and orientation of the asymmetric checker against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Texture cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, asset link, planar mapping, rotation, visibility and projection; do not infer effective face ownership from stored part data.",
+        "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader."
+      ]
+    },
+    "unresolved_questions": [
+      "Which texture mapping, scale and face-owner fields correspond to the bounded wire fields in PR #232?",
+      "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:scene": {
+    "status": "unverified",
+    "name": "Scene",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Choose a locally available asymmetric scene asset, pin its digest and exact identity, and hold camera and lights constant. If it cannot rotate, record unsupported rather than substitute another variable.",
+      "For each case, select the same explicitly identified scene and change its environment rotation to the requested value.",
+      "Record document/display-state scope, configuration, scene asset link, environment mapping, rotation and scene visibility; projection is the fixed camera setting, not assumed scene ownership.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "environment_rotation_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "scene-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "environment_rotation_deg": 0
+        },
+        "why_distinctive": "Proposed Scene case 1: Case_A with environment_rotation_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "scene-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "environment_rotation_deg": 40
+        },
+        "why_distinctive": "Proposed Scene case 2: Case_B with environment_rotation_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "scene-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "environment_rotation_deg": 110
+        },
+        "why_distinctive": "Proposed Scene case 3: Case_C with environment_rotation_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "scene-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "environment_rotation_deg": 137
+      },
+      "why_independent": "Freeze Case_H and environment_rotation_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "scene-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "environment_rotation_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record active scene identity, environment asset locator, rotation and background or reflection orientation; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record active scene identity, environment asset locator, rotation and background or reflection orientation. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and active scene identity, environment asset locator, rotation and background or reflection orientation; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and active scene identity, environment asset locator, rotation and background or reflection orientation against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigSceneSlice2026.md",
+          "section": "Disclosed physical profiles",
+          "claim": "Two disclosed scenes have different bounded environment and light owner records; other scene classes and user-facing presentation semantics remain open."
+        }
+      ],
+      "proposed": [
+        "The Scene cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document/display-state scope, configuration, scene asset link, environment mapping, rotation and scene visibility; projection is the fixed camera setting, not assumed scene ownership.",
+        "PR #623 and #633 cover bounded feature timeline scene ordering; #632 checks ordered inventory and #638 concerns circle diameter display ties. PR #121 covers bounded saved scene research, not a complete rendered-scene recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Is scene orientation persisted per document, configuration, or display state, and can the asset resolve without network access?",
+      "PR #623 and #633 cover bounded feature timeline scene ordering; #632 checks ordered inventory and #638 concerns circle diameter display ties. PR #121 covers bounded saved scene research, not a complete rendered-scene recipe.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:light": {
+    "status": "unverified",
+    "name": "Light",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Keep ambient and all other lights fixed and record the requested elevation and intensity; use a matte seed for visible illumination contrast.",
+      "For each case, create or select one directional light and set its azimuth while holding elevation and intensity fixed.",
+      "Record light owner, configuration, linked environment asset if any, direction and enabled visibility. Mapping and projection are inapplicable to a directional light unless the pinned build exposes them.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "light-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0
+        },
+        "why_distinctive": "Proposed Light case 1: Case_A with azimuth_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "light-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "azimuth_deg": 40
+        },
+        "why_distinctive": "Proposed Light case 2: Case_B with azimuth_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "light-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "azimuth_deg": 110
+        },
+        "why_distinctive": "Proposed Light case 3: Case_C with azimuth_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "light-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137
+      },
+      "why_independent": "Freeze Case_H and azimuth_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "light-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "azimuth_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record named light count, type, enabled state, direction values and highlight direction on the seed; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record named light count, type, enabled state, direction values and highlight direction on the seed. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and named light count, type, enabled state, direction values and highlight direction on the seed; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and named light count, type, enabled state, direction values and highlight direction on the seed against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigSceneSlice2026.md",
+          "section": "Independently saved one and two direction controls",
+          "claim": "One- and two-directional light controls passed bounded native author/reopen pairs and bracket controls; they carry no held-out or production qualification."
+        }
+      ],
+      "proposed": [
+        "The Light cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record light owner, configuration, linked environment asset if any, direction and enabled visibility. Mapping and projection are inapplicable to a directional light unless the pinned build exposes them.",
+        "PR #121 includes independently saved one- and two-directional-light research; the proposed angle edit does not duplicate or qualify its bounded work."
+      ]
+    },
+    "unresolved_questions": [
+      "Which light coordinate frame, intensity units and enable-state semantics survive configuration switches and edit/reopen?",
+      "PR #121 includes independently saved one- and two-directional-light research; the proposed angle edit does not duplicate or qualify its bounded work.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:camera": {
+    "status": "unverified",
+    "name": "Camera",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Record camera position, target, up direction, distance and projection; use a fixed asymmetric seed and retain a reference image.",
+      "For each case, create a named camera, aim it at the seed centre and set its azimuth while keeping distance, elevation and orthographic projection fixed.",
+      "Record document owner, active configuration, linked asset if any, camera orientation, visibility and orthographic projection. Material texture mapping is not assumed to apply.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "camera-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0
+        },
+        "why_distinctive": "Proposed Camera case 1: Case_A with azimuth_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "camera-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "azimuth_deg": 40
+        },
+        "why_distinctive": "Proposed Camera case 2: Case_B with azimuth_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "camera-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "azimuth_deg": 110
+        },
+        "why_distinctive": "Proposed Camera case 3: Case_C with azimuth_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "camera-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137
+      },
+      "why_independent": "Freeze Case_H and azimuth_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "camera-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "azimuth_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record camera entry, orientation, target, projection type and framing of the two distinct bodies; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record camera entry, orientation, target, projection type and framing of the two distinct bodies. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and camera entry, orientation, target, projection type and framing of the two distinct bodies; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and camera entry, orientation, target, projection type and framing of the two distinct bodies against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/SavedPartViewRead2026.md",
+          "section": "Direct archive evidence",
+          "claim": "Bounded saved orthographic document-pose records were read and replayed; perspective, public presentation transfer and native visual acceptance remain separate."
+        }
+      ],
+      "proposed": [
+        "The Camera cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document owner, active configuration, linked asset if any, camera orientation, visibility and orthographic projection. Material texture mapping is not assumed to apply."
+      ]
+    },
+    "unresolved_questions": [
+      "Are named cameras distinct from stored document pose and user-environment view, and does an orthographic camera persist through fresh reopen?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:display-mode": {
+    "status": "unverified",
+    "name": "Display mode",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Keep view pose fixed and use an asymmetric two-body part; record display state, configuration and selected mode explicitly.",
+      "For each case, select the requested display mode for a named display state.",
+      "Record document/display-state scope, configuration, mode visibility and camera projection; asset link, texture mapping and appearance orientation are not presumed properties of display mode.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "mode",
+        "unit": "category",
+        "min": null,
+        "max": null,
+        "default": "wireframe",
+        "notes": "Proposed categories: wireframe, hidden lines removed, shaded, shaded with edges; verify support on the pinned build."
+      }
+    ],
+    "examples": [
+      {
+        "id": "display-mode-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "mode": "wireframe"
+        },
+        "why_distinctive": "Proposed Display mode case 1: Case_A with mode wireframe; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "display-mode-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "mode": "hidden lines removed"
+        },
+        "why_distinctive": "Proposed Display mode case 2: Case_B with mode hidden lines removed; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "display-mode-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "mode": "shaded"
+        },
+        "why_distinctive": "Proposed Display mode case 3: Case_C with mode shaded; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "display-mode-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "mode": "shaded with edges"
+      },
+      "why_independent": "Freeze Case_H and the distinct shaded with edges category before fitting; neither control value appears in an example and the category is not numeric interpolation."
+    },
+    "invalid": {
+      "id": "display-mode-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "mode": "wireframe"
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record active display-state name and selected display mode, visible silhouette, edges and shaded faces; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record active display-state name and selected display mode, visible silhouette, edges and shaded faces. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and active display-state name and selected display mode, visible silhouette, edges and shaded faces; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and active display-state name and selected display mode, visible silhouette, edges and shaded faces against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Display mode cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record document/display-state scope, configuration, mode visibility and camera projection; asset link, texture mapping and appearance orientation are not presumed properties of display mode."
+      ]
+    },
+    "unresolved_questions": [
+      "Which display modes and state-to-configuration associations persist on this build, and is the mode document-wide or viewport-specific?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:color": {
+    "status": "unverified",
+    "name": "Color",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Use untextured opaque colors and a fixed renderer; capture numeric source properties separately from screenshots.",
+      "For each case, set the left top-face color with the requested red channel, green 29 and blue 61, retaining a distinct underlying body color.",
+      "Record face scope, configuration, color asset link if any and visibility. Mapping, orientation and projection are fixed or inapplicable for a uniform color.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "red_channel",
+        "unit": "8-bit channel",
+        "min": 0,
+        "max": 255,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "color-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "red_channel": 0
+        },
+        "why_distinctive": "Proposed Color case 1: Case_A with red_channel 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "color-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "red_channel": 40
+        },
+        "why_distinctive": "Proposed Color case 2: Case_B with red_channel 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "color-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "red_channel": 110
+        },
+        "why_distinctive": "Proposed Color case 3: Case_C with red_channel 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "color-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "red_channel": 137
+      },
+      "why_independent": "Freeze Case_H and red_channel 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "color-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "red_channel": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record face and body owner identities, entered RGB values and visible effective face/body contrast; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record face and body owner identities, entered RGB values and visible effective face/body contrast. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and face and body owner identities, entered RGB values and visible effective face/body contrast; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and face and body owner identities, entered RGB values and visible effective face/body contrast against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Color cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record face scope, configuration, color asset link if any and visibility. Mapping, orientation and projection are fixed or inapplicable for a uniform color.",
+        "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader."
+      ]
+    },
+    "unresolved_questions": [
+      "How are stored RGB values and effective face/body colors related, including inheritance and color-space conversion?",
+      "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:transparency": {
+    "status": "unverified",
+    "name": "Transparency",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Use a plain fixed color and camera; record the interface scale and any inverted opacity convention before comparing numerical values.",
+      "For each case, set left body appearance transparency to the requested percentage against an opaque right body.",
+      "Record body scope, configuration, appearance asset link, visibility and fixed camera projection. Mapping and orientation are inapplicable for a uniform finish unless exposed by the material.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "transparency_percent",
+        "unit": "percent",
+        "min": 0,
+        "max": 100,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "transparency-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "transparency_percent": 0
+        },
+        "why_distinctive": "Proposed Transparency case 1: Case_A with transparency_percent 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "transparency-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "transparency_percent": 30
+        },
+        "why_distinctive": "Proposed Transparency case 2: Case_B with transparency_percent 30; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "transparency-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "transparency_percent": 70
+        },
+        "why_distinctive": "Proposed Transparency case 3: Case_C with transparency_percent 70; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "transparency-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "transparency_percent": 83
+      },
+      "why_independent": "Freeze Case_H and transparency_percent 83 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "transparency-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "transparency_percent": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record body owner, entered transparency value and visible background or occluded-edge contrast against the opaque control; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record body owner, entered transparency value and visible background or occluded-edge contrast against the opaque control. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and body owner, entered transparency value and visible background or occluded-edge contrast against the opaque control; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and body owner, entered transparency value and visible background or occluded-edge contrast against the opaque control against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Research/Solidworks/VendorBossPresentationContrast.md",
+          "section": "Verification and limits",
+          "claim": "A bounded comparison of a vendor part and a prior native-saved edit matched the measured material, appearance and four lights; display-state names differed. It did not qualify general presentation transfer."
+        }
+      ],
+      "proposed": [
+        "The Transparency cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record body scope, configuration, appearance asset link, visibility and fixed camera projection. Mapping and orientation are inapplicable for a uniform finish unless exposed by the material.",
+        "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the interface represent opacity or transparency, and do renderer-specific values and scope precedence survive reopen?",
+      "PR #232 is open and covers bounded active-configuration-0 stored part visuals, not effective body/face appearance or native round-trip; coordinate owner linkage rather than duplicate its reader.",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  },
+  "family:appearance:named-view": {
+    "status": "unverified",
+    "name": "Named view",
+    "prerequisites": [
+      "family:document",
+      "family:configuration"
+    ],
+    "setup": [
+      "Proposed: on a licensed isolated SOLIDWORKS authoring machine pin executable/build and clean template identity. Sketch a 40 x 20 mm rectangle with corners (0,0) and (40,20) mm and extrude it 10 mm as the left body using a named driving depth; sketch a separate rectangle from (60,0) to (100,20) mm and extrude it 10 mm as the right body. Keep uniform physical density, record feature/body identities, tree, volume and centre of mass. The proposed baseline is two solids, 16,000 mm³ total volume and centre of mass (50,10,5) mm.",
+      "Create configurations Case_A, Case_B, Case_C and Case_H with identical starting geometry and record active configuration and display-state associations. Make each case independently; reserve Case_H and its source hash before any inferred rule or writer is fitted.",
+      "Create a different deterministic view name for each configuration and record the original pose; maintain fixed orthographic projection and camera target.",
+      "For each case, orient the model at the requested azimuth with fixed elevation and save that orientation under a unique user-named view.",
+      "Record view owner and configuration, view name, orientation, visibility and projection; asset link and texture mapping are not assumed named-view properties.",
+      "Record source file hash, dependencies, template and asset digests, owner references, names, units and version. Keep linked assets in a controlled fixture directory; conversion must run offline without a CAD runtime, network, vendor kernel or donor data.",
+      "Bracket source and output measurements with healthy control documents in separate fresh application processes; discard the batch if either control fails. Capture load/rebuild diagnostics, feature tree, bodies, geometry and presentation-specific values."
+    ],
+    "controls": [
+      {
+        "name": "configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Case_A",
+        "notes": "Proposed distinct configuration names: Case_A, Case_B, Case_C, Case_H; actual display-state association must be measured."
+      },
+      {
+        "name": "azimuth_deg",
+        "unit": "deg",
+        "min": 0,
+        "max": 360,
+        "default": 0,
+        "notes": "Proposed bounded test domain only; verify exact legal limits and units before authoring."
+      }
+    ],
+    "examples": [
+      {
+        "id": "named-view-example-1",
+        "values": {
+          "configuration": "Case_A",
+          "azimuth_deg": 0
+        },
+        "why_distinctive": "Proposed Named view case 1: Case_A with azimuth_deg 0; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "named-view-example-2",
+        "values": {
+          "configuration": "Case_B",
+          "azimuth_deg": 40
+        },
+        "why_distinctive": "Proposed Named view case 2: Case_B with azimuth_deg 40; compare persisted owner and state against the other examples."
+      },
+      {
+        "id": "named-view-example-3",
+        "values": {
+          "configuration": "Case_C",
+          "azimuth_deg": 110
+        },
+        "why_distinctive": "Proposed Named view case 3: Case_C with azimuth_deg 110; compare persisted owner and state against the other examples."
+      }
+    ],
+    "holdout": {
+      "id": "named-view-holdout",
+      "values": {
+        "configuration": "Case_H",
+        "azimuth_deg": 137
+      },
+      "why_independent": "Freeze Case_H and azimuth_deg 137 before fitting; its numeric value differs from all examples and is not their pairwise midpoint."
+    },
+    "invalid": {
+      "id": "named-view-invalid",
+      "values": {
+        "configuration": "Missing_Configuration",
+        "azimuth_deg": 0
+      },
+      "why_invalid": "The target configuration is deliberately absent from the document, so the requested owner/configuration binding is structurally impossible."
+    },
+    "expected_refusal": "Proposed: reject the missing-configuration input with an explicit diagnostic and no successful output or destination modification; unlike healthy Case_A, no silently remapped presentation or partial success is acceptable. If the native UI blocks the request earlier, record its refusal separately from converter refusal.",
+    "saved_observations": [
+      "Proposed before save: record named-view entry, active configuration, orientation and framing against the asymmetric seed; capture numeric fields, actual owner, references and configuration, not just pixels.",
+      "After save, record source/output digests, saved settings, asset resolution and warnings. Compare feature tree, body count, volume and centre of mass with the source control; missing owner, altered geometry, unresolved asset or warning differs from the healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: reopen each source and converted output in separate fresh processes, reselect its configuration and record named-view entry, active configuration, orientation and framing against the asymmetric seed. A missing entry, changed value or mismatched owner fails relative to its healthy source control.",
+      "Record body count, volume, centre of mass, feature tree, asset resolution, load/rebuild errors and both bracketing controls; an empty tree or geometry and any dropped state are failures."
+    ],
+    "driving_edit": [
+      "In the reopened candidate change the named seed depth from 10 mm to 14 mm using its live feature dimension; keep intended presentation owner and configuration fixed.",
+      "Record edited depth, owner identity and named-view entry, active configuration, orientation and framing against the asymmetric seed; compare to an independently edited healthy source control."
+    ],
+    "recompute": [
+      "Rebuild and record success/errors, updated body count, volume, centre of mass, feature tree and unchanged presentation ownership and parameters relative to the edited healthy source. With uniform density and only the left 10 mm depth changed to 14 mm, the proposed analytical control is two solids, 19,200 mm³ and centre of mass (45,10,6.1666667) mm; measure and apply a declared tolerance.",
+      "Suppress the owner-producing feature where possible, capture whether the presentation is hidden, retained or diagnosed; restore the feature and compare the owner. For document-level presentation suppress and restore the separate seed feature while the second body remains present. Unexpected owner loss, stale geometry or an unreported failure is a failure."
+    ],
+    "restore": [
+      "Restore the left depth to 10 mm, unsuppress the seed feature, rebuild and restore the original active configuration and presentation setting. Confirm the proposed baseline of two solids, 16,000 mm³ and centre of mass (50,10,5) mm at a declared tolerance.",
+      "Save and reopen in a fresh process; confirm restored tree, geometry, owner and named-view entry, active configuration, orientation and framing against the asymmetric seed against the original healthy control; retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigViewSlice2026.md",
+          "section": "Native intervals and process verification",
+          "claim": "Two bounded saved view groups were decoded with names and transform fields; native viewport and application acceptance remain open."
+        }
+      ],
+      "proposed": [
+        "The Named view cases, bounds, controls, expected behavior, edit, suppression, restore and refusal are proposed and unverified.",
+        "Record view owner and configuration, view name, orientation, visibility and projection; asset link and texture mapping are not assumed named-view properties."
+      ]
+    },
+    "unresolved_questions": [
+      "Are user-named views stored separately from standard views and cameras, and is their visibility or active selection per configuration?",
+      "API member unresolved: identify and cite an authoring and readback route before automation; verify proposed UI operations and supported combinations on the pinned build.",
+      "Are all seven catalogue axes applicable here, and which are coupled to display state rather than configuration? Record inapplicable axes explicitly.",
+      "Can source/output provenance, exact owners, linked assets and full offline lossless native edit/reopen qualification be established without donor bytes or a CAD runtime in conversion?"
+    ]
+  }
+}

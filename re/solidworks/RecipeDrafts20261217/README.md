@@ -19,20 +19,26 @@ converted, or qualified. Every entry has `status: "unverified"`; proposed values
   prerequisites, setup, controls (units and bounds), three examples, holdout, invalid, expected_refusal,
   saved/reopened observations, driving_edit, recompute, restore, evidence (`measured` citations separate from `proposed`)
   and unresolved_questions.
-- `Drafts/History/*.v1.json`: first drafts of document, properties, configuration and tables, before independent review.
+- `Drafts/History/*.v1.json`: every family's first draft, before independent review.
 - `Audits/`: catalogue coverage, dependency map, duplicate detection, evidence index, unresolved fields and their
-  classification, implementation audit, binary structure draft, and independent reviews of the four primary families.
-- `Briefs/`: the instructions given to the drafting and audit workers.
+  classification, implementation audit, binary structure draft, and one independent review per family
+  (`review-<family>.json`, or `.md` where the reviewer returned its findings as a report instead of a file).
+- `Briefs/`: the instructions given to the drafting, audit, review and revision workers.
 
 ## Coverage
 
-35 families, 325 IDs, 325 unverified, 0 skipped. Every file parses; key sets match the catalogue exactly with no
-duplicates; every `measured` citation points to an existing file. Document, properties, configuration and tables were
-independently reviewed (all entries needed fixes) and revised; `_meta.revision_log` records each change. The other 31
-families have not yet had an independent review.
+35 families, 325 IDs, 325 unverified, 0 skipped. Together with the 260 IDs already in `FeatureRecipeSpecs.json` this
+covers all 585 catalogue subfeatures, with no overlap. Every file parses; key sets match the catalogue exactly with no
+duplicates; all 15 fields are present in every entry; every `measured` citation (47 distinct files) exists at the
+inspected revision.
 
-Known exception: in `family:document:origin-and-primary-planes` the held-out plane value repeats an example value because
-the control has only three values; the held-out width (71 mm) is unseen.
+Every family was independently reviewed against the drafting rules; no entry passed unchanged. Each family was then
+revised and `_meta.revision_log` records what changed and any rejected finding. The common fixes were: driving edits
+made on the converted output rather than by regenerating from source, numeric tolerances on saved and reopened
+observations, held-out values that are not extrapolations of the examples, and invalid cases that reach the converter.
+
+Every held-out case has at least one value unseen in its examples. In 24 scopes an enum or flag control repeats an
+example value because the control has too few values (for example `plane=top`, `projection_convention=third-angle`).
 
 ## Boundaries
 

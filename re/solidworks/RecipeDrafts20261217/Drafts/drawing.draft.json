@@ -16,16 +16,93 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite delegated drawing recipe drafter",
     "notes": [
-      "Source re/solidworks/PlannerCatalog/Sources/FeaturePlan.json; all 10 scopes share options model references, sheet identity, units, scale, format ownership, external references, and dependencies family:document and family:configuration.",
-      "All catalogue acceptance requirements apply: revision-bound source/output hashes and explicit scope; preserve owners, references, units, placement, constraints and live dependencies; three examples, held-out and invalid cases where meaningful; offline conversion without CAD runtime, vendor kernel, network or donor bytes; target application healthy controls, feature tree and geometry/domain semantics; driving edit, recompute and restore including suppression and diagnostics; separate bounded alpha from strict lossless qualification.",
-      "All bounds, defaults, dimensions, tolerances and behavioral expectations are proposed, not observed. Bounds describe fixture preflight, not proven vendor limits. Seal a separately authored holdout before inference.",
-      "Live Links.json has no drawing scope match. Open PR 121 describes a bounded blank ANSI A drawing and scale lifecycle with a populated-note viewport limitation, not a full drawing recipe. PR 644 is discovery tooling; PR 200 is a bounded part configuration reader. No exact-scope recipe was found in checked-in specs or the inspected PR recipe-spec files.",
-      "No native CAD capture or conversion was performed. No family is qualified by this draft.",
-      "Open PR 121 has a bounded blank-drawing writer recipe at src/convert/adapters/solidworks/Core/DrawingWriting/MakeBlankWriteRecipe.py; it is not this full scope. Its 9,927-file PR exceeds GitHub diff inventory limits; its complete head tree and FeatureRecipeSpecs.json were inspected for drawing recipe paths, but every changed file could not be manually reviewed."
-    ]
+      "Catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "All bounds, tolerances and behaviors are proposed and unverified, not vendor limits or observed acceptance. No live CAD capture or conversion was performed. Holdouts must be independently authored and sealed before inference; healthy controls bracket each candidate in fresh processes.",
+      "Catalogue requirements include offline conversion without CAD runtime, vendor kernel, network or donor bytes, preserving references and live dependencies, model-driving edit, rebuild, restore and applicable suppression, and honest distinction between bounded work and strict lossless qualification.",
+      "Live-scope snapshot had no drawing match; prior investigation reported PR 121's bounded blank-drawing and scale lifecycle, PR 644's discovery tooling and PR 200's bounded part-configuration reader. Their current state and complete scope are not reverified here; do not infer full drawing support or duplicate a verified exact-scope recipe."
+    ],
+    "revision_log": {
+      "family:drawing:drawing-sheet": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: replace linearly extrapolated holdout with independently sealed value 5"
+        ],
+        "rejected": []
+      },
+      "family:drawing:sheet-format": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures"
+        ],
+        "rejected": []
+      },
+      "family:drawing:sheet-size": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures"
+        ],
+        "rejected": []
+      },
+      "family:drawing:sheet-scale": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: replace linearly extrapolated holdout with independently sealed value 5"
+        ],
+        "rejected": []
+      },
+      "family:drawing:projection-convention": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: declare projection enum in every case and paired control"
+        ],
+        "rejected": []
+      },
+      "family:drawing:sheet-properties": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: vary first-sheet dimensions, scale and projection with paired controls"
+        ],
+        "rejected": []
+      },
+      "family:drawing:layers": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: replace linearly extrapolated holdout with independently sealed value 5"
+        ],
+        "rejected": []
+      },
+      "family:drawing:drawing-blocks": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: replace linearly extrapolated holdout with independently sealed value 5"
+        ],
+        "rejected": []
+      },
+      "family:drawing:detached-drawing": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures"
+        ],
+        "rejected": []
+      },
+      "family:drawing:detailing-mode": {
+        "addressed": [
+          "P1: identify and inspect the offline-converted output, edit and restore on it, and exercise its own linked model driver and suppression",
+          "P2: quantify saved and reopened observations and remove unsupported mode procedures",
+          "P2: replace linearly extrapolated holdout with independently sealed value 5"
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:drawing:drawing-sheet": {
     "status": "unverified",
@@ -39,7 +116,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Create sheet_count sheets named Sheet-01 onward, with a 200 × 150 mm custom size and 1:1 scale; place a front view on the first and last sheet, linked to the same saved part configuration. When there is only one sheet, place the view once, not twice.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -77,9 +159,9 @@
     "holdout": {
       "id": "drawing-sheet-holdout",
       "values": {
-        "sheet_count": 7
+        "sheet_count": 5
       },
-      "why_independent": "Seven independently authored sheets stress a longer ordered list. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal five sheets with independently named and placed views before inference; 5 is neither an example, pairwise midpoint nor one-step extrapolation."
     },
     "invalid": {
       "id": "drawing-sheet-invalid",
@@ -88,45 +170,51 @@
       },
       "why_invalid": "sheet_count=-1 lies outside the proposed inclusive fixture range 1..8; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record sheet order, names, active sheet, view owners, model/configuration and format references, units and scale; missing, duplicate or misowned nodes fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Sheet and owned-view counts: n sheets and one view if n=1, otherwise two views, tolerance 0 sheets/views; names, order, active sheet, owner, scale and reference identities exact (0 mismatches). View origins: mm, absolute tolerance 0.01 mm per coordinate.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Sheet and owned-view counts: n sheets and one view if n=1, otherwise two views, tolerance 0 sheets/views; names, order, active sheet, owner, scale and reference identities exact (0 mismatches). View origins: mm, absolute tolerance 0.01 mm per coordinate.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Rename the last sheet Edited-Last and save."
+      "On the converted output record the original last-sheet name and owner; rename it Edited-Last, save, rebuild and close.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and reopen; the renamed sheet should retain its view and reference with no errors.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Reopen in a fresh target-application process: exactly n sheets; Edited-Last retains its original view and owner, all other names/order unchanged; compare view origins within 0.01 mm and record diagnostics.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the original last-sheet name, save and reopen; compare original inventory and ownership."
+      "Restore the recorded last-sheet name on the converted output, save, rebuild and reopen; verify exact names, order, references and owners and original origins within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Which sheet identity persists across rename and reorder, and how are view, format, model and configuration references owned?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:sheet-format": {
@@ -141,7 +229,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "On a 200 × 150 mm sheet, edit the format; draw a 10 mm horizontal line from (marker_x_mm, 10) in sheet coordinates and label it FORMAT-A. Save the format to a local file, exit format editing and place a model view in sheet space.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -190,45 +283,51 @@
       },
       "why_invalid": "marker_x_mm=-1 lies outside the proposed inclusive fixture range 1..40; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record format reference, line endpoints, label, format owner and view placement; missing or misowned elements fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Format line endpoint and view-origin coordinates: mm, absolute tolerance 0.01 mm per coordinate; line baseline (x,10)-(x+10,10), edited (x+5,10)-(x+15,10), restored baseline. Marker, label, format owner and view identity: count/mismatches tolerance 0 items.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Format line endpoint and view-origin coordinates: mm, absolute tolerance 0.01 mm per coordinate; line baseline (x,10)-(x+10,10), edited (x+5,10)-(x+15,10), restored baseline. Marker, label, format owner and view identity: count/mismatches tolerance 0 items.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Move the format line 5 mm right in format editing; leave the view unchanged."
+      "On the converted output record both line endpoints and view origin; enter format editing, shift the line +5 mm in x and 0 mm in y, leave the view fixed and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and reopen; compare line endpoints and verify the view did not move; record any format-reload prompt.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; check edited endpoints and fixed view origin to 0.01 mm and exact label/ownership; record any format-reload prompt.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Move the line back, save and reopen; verify original endpoints and view position."
+      "Move the output format line back to its recorded endpoints, save, rebuild and reopen; compare endpoints and view origin within 0.01 mm, with exact ownership.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Is the format embedded or externally referenced, and how do reload, shared ownership and coordinates behave?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:sheet-size": {
@@ -243,7 +342,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Create a custom sheet width_mm × 150 mm, with minimal or disabled format; place a 1:1 front view of a linked 40 × 20 mm face at a fixed sheet position.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -292,45 +396,51 @@
       },
       "why_invalid": "width_mm=-1 lies outside the proposed inclusive fixture range 100..500; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record sheet width, height, orientation and view position; wrong dimensions, clipping or a missing view fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Sheet width and height: mm, absolute tolerance 0.01 mm; baseline (w,150), edited (w+10,150), restored (w,150). View origin and bounding coordinates: mm, tolerance 0.01 mm per coordinate; missing views and outside-sheet boundary violations: count tolerance 0 views/violations.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Sheet width and height: mm, absolute tolerance 0.01 mm; baseline (w,150), edited (w+10,150), restored (w,150). View origin and bounding coordinates: mm, tolerance 0.01 mm per coordinate; missing views and outside-sheet boundary violations: count tolerance 0 views/violations.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Increase only sheet width by 10 mm."
+      "On the converted output record sheet width w, height 150 mm and view origin/bounds; increase width to w+10 mm, keep height and origin fixed, then save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and reopen; measure width and height and check view position and any clipping or reflow.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; verify (w+10,150) mm, unchanged origin, full view bounds inside sheet and 0 missing views, using 0.01 mm tolerance.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the original width, save and reopen; verify the baseline extent and placement."
+      "Set the output width back to w, save, rebuild and reopen; verify (w,150) mm and the recorded full view bounds and origin within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "What custom size limits, orientation, unit conversion and format/view reflow semantics apply?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:sheet-scale": {
@@ -345,7 +455,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Set the sheet scale to scale_numerator:5 on a 200 × 150 mm sheet; insert a front view using sheet scale of a linked 40 mm model edge, placed clear of the border. Select an unnotched full 40 mm edge.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -383,9 +498,9 @@
     "holdout": {
       "id": "sheet-scale-holdout",
       "values": {
-        "scale_numerator": 7
+        "scale_numerator": 5
       },
-      "why_independent": "7:5 enlarges instead of shrinking and is independently authored. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal a 5:5 sheet-scale drawing before inference; 5 is neither an example, pairwise midpoint nor one-step extrapolation."
     },
     "invalid": {
       "id": "sheet-scale-invalid",
@@ -394,45 +509,51 @@
       },
       "why_invalid": "scale_numerator=0 lies outside the proposed inclusive fixture range 1..8; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record sheet ratio, inherited view setting, 40 mm model edge and paper length, proposed 40 × numerator / 5 mm; a mismatch over proposed 0.2 mm fails.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Sheet ratio and inherited-view setting: exact, 0 property mismatches. Selected unnotched 40 mm model edge on paper: mm, absolute tolerance 0.2 mm; baseline and restored 40*n/5 mm, edited 40*(n+1)/5 mm, including fresh reopen.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Sheet ratio and inherited-view setting: exact, 0 property mismatches. Selected unnotched 40 mm model edge on paper: mm, absolute tolerance 0.2 mm; baseline and restored 40*n/5 mm, edited 40*(n+1)/5 mm, including fresh reopen.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Increase the sheet-scale numerator by 1, retaining the view's inherited-scale setting."
+      "On the converted output record numerator n, denominator 5, inheritance and selected edge length; set numerator n+1 with denominator 5, retain inheritance and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and measure proposed 40 × (numerator + 1) / 5 mm paper length; a stale inherited view or error fails.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; measure paper edge 40*(n+1)/5 mm within 0.2 mm and confirm exact ratio and inheritance.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the numerator, save and reopen; verify the original ratio and paper edge length."
+      "Restore numerator n on the converted output, save, rebuild and reopen; verify ratio n:5, inheritance and paper length 40*n/5 mm within 0.2 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "What are legal ratios and rounding rules, and when does a view inherit versus override sheet scale?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:projection-convention": {
@@ -447,7 +568,13 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Build an asymmetric part model_width_mm × 20 × 10 mm with a 4 × 3 mm notch near one corner. Add a front and an aligned right-side projected view on a custom sheet. For each width, independently author the other projection convention at the same width as a paired control so convention and width can be separated.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Use 1:1 view scale with a 200 × 150 mm sheet, front-view center (70,75) mm; place the aligned right-side view at (120,75) mm in third-angle and (20,75) mm in first-angle. Independently author a paired control at the same width and opposite convention using the same centers and notch; record any native placement or alignment constraint that prevents this as unresolved.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -457,27 +584,38 @@
         "max": 100,
         "default": 31,
         "notes": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
+      },
+      {
+        "name": "projection_convention",
+        "unit": "enum",
+        "min": "first-angle",
+        "max": "third-angle",
+        "default": "first-angle",
+        "notes": "Proposed two-value unordered set: first-angle or third-angle; min/max delimit the listed set, not a numeric order. Repetition is unavoidable."
       }
     ],
     "examples": [
       {
         "id": "projection-convention-case-1",
         "values": {
-          "model_width_mm": 31
+          "model_width_mm": 31,
+          "projection_convention": "first-angle"
         },
         "why_distinctive": "Use first-angle projection at 31 mm."
       },
       {
         "id": "projection-convention-case-2",
         "values": {
-          "model_width_mm": 47
+          "model_width_mm": 47,
+          "projection_convention": "third-angle"
         },
         "why_distinctive": "Use third-angle projection at 47 mm."
       },
       {
         "id": "projection-convention-case-3",
         "values": {
-          "model_width_mm": 79
+          "model_width_mm": 79,
+          "projection_convention": "first-angle"
         },
         "why_distinctive": "Use first-angle projection at 79 mm."
       }
@@ -485,9 +623,10 @@
     "holdout": {
       "id": "projection-convention-holdout",
       "values": {
-        "model_width_mm": 68
+        "model_width_mm": 68,
+        "projection_convention": "third-angle"
       },
-      "why_independent": "Use an independently authored third-angle 68 mm part with the notch at a different corner. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Seal an independently authored third-angle 68 mm notched model before inference; width differs from examples, midpoints and one-step extrapolations. The two-value convention enum necessarily repeats; its paired control uses first-angle at the same width."
     },
     "invalid": {
       "id": "projection-convention-invalid",
@@ -496,45 +635,51 @@
       },
       "why_invalid": "model_width_mm=-1 lies outside the proposed inclusive fixture range 20..100; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record convention, both view types and centers, and which edge contains the notch; a swapped, missing or misoriented view fails.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "View centers and notch coordinates: mm, absolute tolerance 0.01 mm per coordinate against independently authored paired controls at the same width, convention and alignment. Convention, view type, notch side and ownership: 0 categorical mismatches; view count tolerance 0 views.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "View centers and notch coordinates: mm, absolute tolerance 0.01 mm per coordinate against independently authored paired controls at the same width, convention and alignment. Convention, view type, notch side and ownership: 0 categorical mismatches; view count tolerance 0 views.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Switch to the other convention and create a new aligned right-side view; retain the old view separately."
+      "On the converted output record convention, both view centers, notch coordinates and ownership; switch to the other convention, create a new aligned right-side projected view in its paired-control position, retain old views, and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild; compare new orientation and placement to a separately authored healthy control using the new convention, and record whether the old view moves.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; compare the new view type, alignment, center and notch with the separately authored same-width opposite-convention control within 0.01 mm, and compare original views with baseline.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Remove the new view, restore the original convention, save and reopen; verify the original views and notch locations."
+      "Remove only the added output view, restore the original convention, save, rebuild and reopen; verify original count, identities, centers and notch coordinates within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Do first- and third-angle changes affect existing views or only newly created projected views, and how is alignment owned?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:sheet-properties": {
@@ -547,9 +692,14 @@
     "setup": [
       "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
-      "Create sheets S-name_suffix and Reference. Set the first to 200 × 150 mm, 2:5 scale and third-angle projection, and the second to 240 × 150 mm, 1:1 and first-angle projection. Put a linked model view on each and use mm document units.",
+      "Create sheets S-name_suffix and Reference. Set the first to sheet_width_mm × sheet_height_mm, scale_numerator:5 and projection_convention; set Reference to 240 × 150 mm, 1:1 and first-angle. Place a linked model view on each and use mm document units. For each case independently author four paired controls: add 10 mm to width only; add 10 mm to height only; add 1 to the numerator only; and flip projection only. Keep every other first-sheet property and the complete Reference tuple fixed; record each pair.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -559,37 +709,85 @@
         "max": 99,
         "default": 11,
         "notes": "Proposed fixture-generator bounds only; vendor domain, precision and default are unresolved."
+      },
+      {
+        "name": "sheet_width_mm",
+        "unit": "mm",
+        "min": 150,
+        "max": 400,
+        "default": 180,
+        "notes": "Proposed first-sheet fixture bounds only."
+      },
+      {
+        "name": "sheet_height_mm",
+        "unit": "mm",
+        "min": 100,
+        "max": 250,
+        "default": 130,
+        "notes": "Proposed first-sheet fixture bounds only."
+      },
+      {
+        "name": "scale_numerator",
+        "unit": "integer numerator of ratio n:5",
+        "min": 1,
+        "max": 8,
+        "default": 1,
+        "notes": "Proposed first-sheet fixture bounds only."
+      },
+      {
+        "name": "projection_convention",
+        "unit": "enum",
+        "min": "first-angle",
+        "max": "third-angle",
+        "default": "first-angle",
+        "notes": "Proposed two-value unordered set: first-angle or third-angle; repetition is unavoidable."
       }
     ],
     "examples": [
       {
         "id": "sheet-properties-case-1",
         "values": {
-          "name_suffix": 11
+          "name_suffix": 11,
+          "sheet_width_mm": 180,
+          "sheet_height_mm": 130,
+          "scale_numerator": 1,
+          "projection_convention": "first-angle"
         },
-        "why_distinctive": "Suffix 11 tests distinct first-sheet identity."
+        "why_distinctive": "Small first-sheet dimensions and 1:5 first-angle tuple, with independently authored single-variable pairs."
       },
       {
         "id": "sheet-properties-case-2",
         "values": {
-          "name_suffix": 23
+          "name_suffix": 23,
+          "sheet_width_mm": 240,
+          "sheet_height_mm": 170,
+          "scale_numerator": 2,
+          "projection_convention": "third-angle"
         },
-        "why_distinctive": "Suffix 23 varies identity with independent second-sheet properties."
+        "why_distinctive": "Intermediate dimensions and 2:5 third-angle tuple, with independently authored single-variable pairs."
       },
       {
         "id": "sheet-properties-case-3",
         "values": {
-          "name_suffix": 41
+          "name_suffix": 41,
+          "sheet_width_mm": 360,
+          "sheet_height_mm": 210,
+          "scale_numerator": 4,
+          "projection_convention": "first-angle"
         },
-        "why_distinctive": "Suffix 41 repeats the test with a third unique name."
+        "why_distinctive": "Larger dimensions and 4:5 first-angle tuple, with independently authored single-variable pairs."
       }
     ],
     "holdout": {
       "id": "sheet-properties-holdout",
       "values": {
-        "name_suffix": 37
+        "name_suffix": 37,
+        "sheet_width_mm": 317,
+        "sheet_height_mm": 197,
+        "scale_numerator": 5,
+        "projection_convention": "third-angle"
       },
-      "why_independent": "Independently author suffix 37, both sheets and a different referenced model. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal both sheets, suffix 37, 317 × 197 mm, 5:5, third-angle and a different referenced model before inference. Each numeric control differs from examples, their pairwise midpoints and one-step extrapolations; the two-value enum necessarily repeats."
     },
     "invalid": {
       "id": "sheet-properties-invalid",
@@ -598,45 +796,51 @@
       },
       "why_invalid": "name_suffix=-1 lies outside the proposed inclusive fixture range 1..99; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record each name, width, height, scale, projection, view owner, units and model reference; cross-sheet leakage or swapped tuples fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "For each sheet, width, height and view-origin coordinates: mm, absolute tolerance 0.01 mm per coordinate against its independently authored baseline. Sheet names, numerator:5 ratios, projections, view owners, units and references: 0 property mismatches; Reference remains unchanged in all phases.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "For each sheet, width, height and view-origin coordinates: mm, absolute tolerance 0.01 mm per coordinate against its independently authored baseline. Sheet names, numerator:5 ratios, projections, view owners, units and references: 0 property mismatches; Reference remains unchanged in all phases.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Rename the first sheet Edited-name_suffix and change its scale from 2:5 to 3:5; leave Reference unchanged."
+      "On the converted output record both property tuples and view origins; rename the first sheet Edited-name_suffix and change its ratio from n:5 to (n+1):5, leaving Reference unchanged; save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and reopen; verify the edited first sheet, unchanged Reference tuple and correct view ownership.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; verify the first name and (n+1):5 ratio, unchanged first dimensions/projection/owner and entire Reference tuple, with dimensions/origins within 0.01 mm.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the first name and 2:5 ratio, save and reopen; compare both property tuples."
+      "Restore the output first sheet's recorded name and n:5 ratio, save, rebuild and reopen; verify both original tuples exactly and dimensions/origins within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Which properties belong to a sheet versus document or view, and does rename preserve persistent references?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:layers": {
@@ -651,7 +855,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Create layer_count named layers L01 onward with distinguishable colors; add a separate note to each at a known distinct sheet position; make all visible.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -689,9 +898,9 @@
     "holdout": {
       "id": "layers-holdout",
       "values": {
-        "layer_count": 7
+        "layer_count": 5
       },
-      "why_independent": "Independently author seven layers with different names and colors. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal five layers with distinct names and colors before inference; 5 is neither an example, pairwise midpoint nor one-step extrapolation."
     },
     "invalid": {
       "id": "layers-invalid",
@@ -700,45 +909,51 @@
       },
       "why_invalid": "layer_count=-1 lies outside the proposed inclusive fixture range 1..8; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record layer names, colors, visibility and each note's text, position and layer; missing or incorrectly assigned notes fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Layer and owned-note counts: n each, tolerance 0 items; visible-note count n at baseline and restore, n-1 after hide, tolerance 0 notes. Names, colors, visibility and owners exact (0 mismatches); note positions: mm, tolerance 0.01 mm per coordinate.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Layer and owned-note counts: n each, tolerance 0 items; visible-note count n at baseline and restore, n-1 after hide, tolerance 0 notes. Names, colors, visibility and owners exact (0 mismatches); note positions: mm, tolerance 0.01 mm per coordinate.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Hide the last layer without deleting its note; leave other layers visible."
+      "On the converted output record all layer/owner/visibility states and positions; hide the last layer without deleting its note, leave other layers visible, and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild and reopen; its note should be hidden but still owned by the layer, with all other notes visible.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; verify n owners, n-1 visible notes, unchanged positions within 0.01 mm and the hidden note still owned by the last layer.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Show the last layer, save and reopen; verify baseline ownership and visibility."
+      "Show the last layer on the output, save, rebuild and reopen; verify n visible and owned notes and baseline names, colors and positions within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Which layer attributes and item assignments persist, and is visibility scoped to document, sheet or view?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:drawing-blocks": {
@@ -751,9 +966,14 @@
     "setup": [
       "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
-      "Create a block definition of a 10 mm horizontal line joined to a 5 mm vertical line; place instance_count instances at (20 + 20i, 30) mm for zero-based i on a 200 × 150 mm sheet.",
+      "Create a shared block definition with 10 mm horizontal and 5 mm vertical arms for examples, or 12 mm horizontal and 6 mm vertical arms for the independently authored holdout. Place instance_count instances at (20 + 20i, 30) mm for zero-based i on a 200 × 150 mm sheet; for the holdout use y=45 mm. Record L as the actual horizontal baseline and preserve all insertion points.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -791,9 +1011,9 @@
     "holdout": {
       "id": "drawing-blocks-holdout",
       "values": {
-        "instance_count": 7
+        "instance_count": 5
       },
-      "why_independent": "Independently author seven instances of a 12 mm by 6 mm L at a different y coordinate. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal five instances of a 12 mm by 6 mm L at a different y coordinate before inference; 5 is neither an example, pairwise midpoint nor one-step extrapolation."
     },
     "invalid": {
       "id": "drawing-blocks-invalid",
@@ -802,45 +1022,51 @@
       },
       "why_invalid": "instance_count=-1 lies outside the proposed inclusive fixture range 1..8; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Record definition geometry, instance count, position, rotation, scale and owner; missing or exploded instances or incorrect transforms fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Horizontal arm length and instance position: mm, absolute tolerance 0.01 mm per measurement, arm baseline L, edited L+2, restored L; insertion points unchanged. Rotation: degrees, tolerance 0.01 degrees; scale: ratio, tolerance 0.000001; count, shared definition identity and non-exploded ownership: 0 mismatches.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Horizontal arm length and instance position: mm, absolute tolerance 0.01 mm per measurement, arm baseline L, edited L+2, restored L; insertion points unchanged. Rotation: degrees, tolerance 0.01 degrees; scale: ratio, tolerance 0.000001; count, shared definition identity and non-exploded ownership: 0 mismatches.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity."
     ],
     "driving_edit": [
-      "Edit the shared definition's horizontal arm from 10 to 12 mm without moving insertion points."
+      "On the converted output measure the shared horizontal arm baseline L (10 mm in examples, 12 mm in holdout) and each insertion point; edit the shared arm to L+2 mm without moving instances and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Rebuild; compare all arm lengths and positions against an independently authored healthy control, recording whether instances remain linked.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild, save, close and reopen in a fresh target-application process; check every instance has arm L+2 mm within 0.01 mm, unchanged insertion points and linked non-exploded shared definition, against an independently authored healthy control.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the 10 mm arm, save and reopen; compare geometry and all placements."
+      "Restore the output shared arm to its recorded L, save, rebuild and reopen; compare every arm, insertion point, rotation, scale and shared ownership against baseline with the declared tolerances.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Are instances linked to an editable definition, and how are transforms, ownership, nested and external blocks stored?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:detached-drawing": {
@@ -853,9 +1079,14 @@
     "setup": [
       "Establish a saved healthy part document and named active configuration; record their names, paths and hashes.",
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
-      "Create and save a linked model with a model_width_mm × 20 mm front face and drawing view; save a detached drawing through the application and record version and local reference identities.",
+      "Create a 1:1 front view linked to the isolated model with model_width_mm × 20 mm front face; save a detached drawing and record version, local reference identities, mode and cached width.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -904,45 +1135,52 @@
       },
       "why_invalid": "model_width_mm=-1 lies outside the proposed inclusive fixture range 20..100; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "Before detaching record model path, configuration and view width; after detached save record mode, reference identity and cached extent when exposed; empty view or lost identity fails.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Referenced model width: mm, tolerance 0.01 mm, w then w+5 then w. At 1:1 view scale cached/resolved view width: mm, tolerance 0.2 mm, w before reconnection, w+5 after supported refresh, w after restore. Mode, reference and missing-view mismatches: 0 items.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Referenced model width: mm, tolerance 0.01 mm, w then w+5 then w. At 1:1 view scale cached/resolved view width: mm, tolerance 0.2 mm, w before reconnection, w+5 after supported refresh, w after restore. Mode, reference and missing-view mismatches: 0 items.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity.",
+      "With the converted output model temporarily unavailable, record the detached-mode indicator, cached 1:1 view width w within 0.2 mm and unresolved reference; restore exactly that isolated model and separately record resolved reference and refreshed extent. Unsupported states are limitations, not passes."
     ],
     "driving_edit": [
-      "Restore model availability, open in a mode permitting model edits, add 5 mm to model width and save the model; retain the original detached drawing as a control."
+      "With the isolated output model temporarily unavailable, open the converted detached output and record cached width and unresolved-reference state; restore that exact isolated reference, open it in a supported resolved mode, edit its width from w to w+5 mm and save.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Reconnect or reopen and rebuild through the supported workflow; compare when width refreshes versus the unchanged detached control and record prompts.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Rebuild the converted output, save, close and reopen after reconnecting; compare refreshed 1:1 width w+5 mm within 0.2 mm and reference identity with independently authored healthy controls; retain a separate unchanged detached control and record prompts.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore model width, rebuild, save in the intended detached state, reopen and compare cached width and reference to baseline."
+      "Restore the isolated output-referenced model to w, rebuild the converted output, save in the intended detached state, close and reopen with reference unavailable; verify cached width w within 0.2 mm and baseline reference identity.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Which cached representations and unresolved references persist, and what are the version-specific reconnect, refresh and missing-model behaviors?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   },
   "family:drawing:detailing-mode": {
@@ -957,7 +1195,12 @@
       "Proposed oracle-only fixture: author a 40 × 20 × 10 mm part with a 4 × 3 mm asymmetric corner notch, except where model width is a control. Author and save a separate drawing; never use captured vendor data as production writer input.",
       "Create a resolved model-linked drawing with a front view and note_count distinct sheet notes N01 onward at known positions; save and close. Open a separate copy in detailing mode.",
       "Record document units, all sheet identities and order, view placements, format ownership, external references, model/configuration identity and relevant constraints. Measure a healthy control before and after each candidate in separate fresh processes.",
-      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification."
+      "Future offline conversion must not use a CAD runtime, vendor kernel, network or donor bytes; record source/output hashes, revision, application version, explicit scope and diagnostics. Bounded alpha does not establish strict lossless qualification.",
+      "Proposed linked-model fixture: isolate a writable copy of the saved referenced model and identify its configuration, hash and full unnotched horizontal width-driving dimension W (40 mm unless model_width_mm is controlled). Use the existing front view if present, otherwise create one, linked to that exact model; record view scale s and a measurable corresponding full-width edge. Preserve independent native controls.",
+      "After saving the authored source, convert it and its referenced model offline without CAD, SDK, vendor kernel, network or donor data. Place the converted model in an isolated output workspace, explicitly resolve the converted drawing to that model, record paths, hashes, version and configuration, and open the converted output in the target application between independently authored healthy controls in fresh processes. If conversion, reference resolution or measurement is unavailable, record a blocker, not a pass.",
+      "For each invalid case, submit a fixture manifest containing all control defaults except the stated invalid override to the fixture preflight before any CAD action. Require an out-of-range diagnostic naming that control and value, non-success status and no candidate file; run the same manifest with all defaults as the healthy control and require accepted preflight and candidate creation. These are proposed harness outcomes, not vendor refusal claims.",
+      "Run two ordered cycles on the converted output: first the scope-specific driving edit, recompute and restore; then the separate model-driving edit, recompute and restore. The latter checks live associativity without confounding the scope-specific measurements.",
+      "Author the corner notch as a separately suppressible feature; select an unnotched full-width edge visible in the output's front view. If the model, feature, edge or required edit cannot be resolved, record the blocker and do not claim acceptance."
     ],
     "controls": [
       {
@@ -995,9 +1238,9 @@
     "holdout": {
       "id": "detailing-mode-holdout",
       "values": {
-        "note_count": 7
+        "note_count": 5
       },
-      "why_independent": "Independently author seven notes with different text and a different model. This value differs from all examples and all pairwise midpoints; seal before inference."
+      "why_independent": "Independently author and seal five notes with different text and model before inference; 5 is neither an example, pairwise midpoint nor one-step extrapolation."
     },
     "invalid": {
       "id": "detailing-mode-invalid",
@@ -1006,45 +1249,52 @@
       },
       "why_invalid": "note_count=-1 lies outside the proposed inclusive fixture range 1..8; this is not a claim about native vendor limits."
     },
-    "expected_refusal": "The proposed fixture preflight should return an out-of-range diagnostic and leave no candidate file; an in-range healthy control creates its candidate. No native refusal behavior is asserted.",
+    "expected_refusal": "The proposed fixture preflight rejects the complete manifest with the invalid control override, identifies the out-of-range control and value, returns non-success and creates no candidate file; the otherwise identical all-default healthy manifest passes preflight and creates its candidate. This is a proposed harness refusal, not a claim about vendor behavior.",
     "saved_observations": [
       "In the fully resolved control record note text, position, ownership, view extent and model reference; missing or misowned notes fail.",
-      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control."
+      "Record visible tree, settings, references and diagnostics; unexpected repair or missing-reference messages distinguish a failure from a healthy control.",
+      "Note inventory: n notes, tolerance 0; text and owner mismatches tolerance 0 notes, with last note gaining -EDIT then restoring exactly. Note positions and view bounds: mm, absolute tolerance 0.01 mm per coordinate; mode-indicator mismatches: 0 states against resolved and detailing controls.",
+      "At save, record referenced model driver W in mm (absolute tolerance 0.01 mm), corresponding paper edge W*s in mm (absolute tolerance 0.2 mm), view scale s as an exact ratio, and rebuild error count (0 errors tolerance); compare reference identities, diagnostics and output ownership exactly against the healthy control. Establish the oracle measurement noise floor first; if it exceeds a proposed tolerance, leave acceptance unresolved rather than relax it."
     ],
     "reopened_observations": [
-      "In a fresh process reopen the saved candidate and compare the same inventory, properties, placement and reference identity to the saved observations and healthy controls; missing, changed or misowned items fail.",
-      "For a detached drawing reopen with the model temporarily unavailable and distinguish cached display from live reference resolution; for detailing mode record the mode indicator and compare both detailing and resolved opens."
+      "In a fresh target-application process reopen the saved converted output and repeat all saved quantities, units and tolerances for baseline, edited and restored states against paired healthy controls; compare reference identity, ownership, diagnostics and mode exactly. Missing views, repair prompts, unexpected reference resolution or errors fail.",
+      "Note inventory: n notes, tolerance 0; text and owner mismatches tolerance 0 notes, with last note gaining -EDIT then restoring exactly. Note positions and view bounds: mm, absolute tolerance 0.01 mm per coordinate; mode-indicator mismatches: 0 states against resolved and detailing controls.",
+      "Reopen and measure the model driver in mm (tolerance 0.01 mm), corresponding paper edge W*s in mm (tolerance 0.2 mm) and rebuild error count (tolerance 0 errors); verify the exact view scale and model/configuration identity.",
+      "Reopen the converted output in fresh detailing and resolved processes, recording mode indicators, each note and reference; compare counts exactly and positions/view bounds within 0.01 mm."
     ],
     "driving_edit": [
-      "In detailing mode append -EDIT to the last sheet note, save and close; record unsupported-action dialogs."
+      "Open a copy of the converted output in detailing mode in the target application; record n notes, positions and text, append -EDIT to the last note, save and close. Treat an unsupported action as an unverified limitation, not a pass.",
+      "Model-driving cycle, after scope-specific restoration: reconnect the exact isolated output-referenced model if needed and record baseline width W mm, scale s and paper edge W*s mm; edit that model's width to W+5 mm and save. Reopen the converted output in a mode supporting reference updates; an unsupported edit or reconnect is an unverified limitation."
     ],
     "recompute": [
-      "Reopen in detailing and fully resolved modes; compare edited and unchanged notes and record whether model rebuild is available in each mode.",
-      "Record rebuild status and diagnostics. In a separate disposable model copy, suppress and restore one nonessential model feature where supported, checking view/reference behavior and explicitly recording unsupported mode or stale-view diagnostics."
+      "Reopen the edited converted output in fresh detailing and fully resolved target-application processes; verify n notes, exact edited/unchanged text and owners, positions and view bounds within 0.01 mm, and record mode indicators and rebuild availability.",
+      "Model-driving cycle: rebuild and save the converted output, close and reopen it in a fresh target-application process; verify model width W+5 within 0.01 mm and corresponding paper edge (W+5)*s within 0.2 mm, unchanged owner/reference and zero rebuild errors against an independently authored edited healthy control."
     ],
     "restore": [
-      "Restore the original note in an allowed mode, save and verify baseline in both modes."
+      "Restore the original last-note text on the converted output in an allowed mode, save and reopen in both modes; compare baseline text/owners exactly and positions within 0.01 mm.",
+      "Model-driving cycle, after its recompute: restore the same output-referenced model driver to W, save, rebuild and reopen the converted output; verify W within 0.01 mm, paper edge W*s within 0.2 mm, original ownership/references and zero rebuild errors against a restored healthy control.",
+      "After restoring both cycles, on that same isolated output-referenced model suppress the separately authored corner-notch feature, save and rebuild the converted output; record the view and require the notch absent with zero errors. Restore the feature, save, rebuild and reopen the output; require the original notch present, same references and zero errors against paired controls. If unsupported, record the exact diagnostic and leave suppression acceptance unverified."
     ],
     "evidence": {
       "measured": [
         {
           "file": "re/solidworks/LaterPhaseCoverage.md",
           "section": "Inventory and coverage",
-          "claim": "At audited base 1619f00bf the offline inventory reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats; this is an offline audit, not a native measurement of this recipe."
+          "claim": "At audited base 1619f00bf a case-sensitive tracked-file inventory found no uppercase .SLDDRW fixture; the offline audit reported no matching SOLIDWORKS drawing fixture or drawing reader in kit formats. This is not a native measurement of this recipe."
         }
       ],
       "proposed": [
         "Setup, cases, bounds, tolerances and expected behavior are proposed and unverified; no native capture or drawing measurement was performed for this draft.",
         "re/solidworks/CaptureBacklog.md, Then: document state, assemblies and drawings, proposes linked view, orientation/scale and associativity controls; this draft specializes that backlog.",
-        "Open PR 121 describes a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 describes generic discovery, not an exact-scope authored drawing recipe."
+        "Prior inspection reported PR 121 described a narrow blank ANSI A drawing scale lifecycle and populated-note viewport limitation; PR 644 described generic discovery, not an exact-scope authored drawing recipe."
       ]
     },
     "unresolved_questions": [
       "Which edits, saves, rebuilds and reference refreshes are supported in detailing mode, and how does it differ from detached mode?",
       "API member unresolved; verify authoring and readback operations against the installed vendor version.",
       "What are the actual legal vendor ranges, refusal diagnostics, tolerances and version gates?",
-      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Open PR 200 is only a bounded part configuration reader.",
-      "How should this recipe integrate with open PR 644 discovery and open PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
+      "How do document/configuration prerequisites, suppressed model features and external reference resolution interact? Prior inspection described PR 200 as only a bounded part configuration reader.",
+      "How should this recipe integrate with the previously inspected PR 644 discovery tooling and PR 121's bounded blank drawing/scale lifecycle without duplicating or overstating either?"
     ]
   }
 }

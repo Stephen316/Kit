@@ -14,17 +14,191 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite custom-family recipe drafter",
     "notes": [
-      "Draft proposals only; no live CAD capture, execution or measured evidence.",
+      "Draft proposals only; no live CAD capture or execution was performed for this revision. One cited checked-in source reports related measured evidence; it does not establish custom-attribute support.",
       "Catalogue options are research axes, not established legal domains or proof that provider, callback or persistent reference applies to every scope.",
       "Each scope inherits the catalogue acceptance clauses: revision-bound source/output hashes; owners, references, units, placement, constraints and dependencies; distinctive, held-out and invalid cases; offline conversion without runtime, vendor kernel, network or donor bytes; native healthy-control checks; edit, recompute, restore, suppression and diagnostics; separate bounded-alpha and strict-lossless qualification.",
-      "Checked-in SOLIDWORKS recipe specs explicitly exclude custom; planning links and open PR titles/bodies have no exact custom-scope mention. Open PR 644 provides general discovery tooling, not an authored custom recipe; future integration must avoid duplication.",
       "Numeric bounds and intended behavior are fixture proposals, not vendor limits. Invalid input is rejected by the proposed fixture harness; native behavior must be observed separately.",
-      "Assignment brief reported only assignment catalogue hash prefix 05dec6e1..., but git show at assignment revision independently hashes to the live 4df47bda... value. This discrepancy remains unresolved.",
-      "Open PR 656 extends PR 644 discovery with refill tooling, and PR 661 extends that with refill controls; neither authors these custom scopes."
-    ]
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "The checked-in recipe specs exclude custom; PR 644 was recorded as discovery tooling rather than an authored custom recipe in /tmp/recipe-context/pr644.json and /tmp/recipe-context/pr644.diff. PR 656 and PR 661 were previously described as refill tooling, but their current status and exact scope have not been independently verified here."
+    ],
+    "revision_log": {
+      "family:custom:library-feature": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output radius edit, rebuild, restore and fresh reopen with before/after measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:macro-feature": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output radius edit, rebuild, restore and fresh reopen with before/after measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:third-party-feature": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output radius edit, rebuild, restore and fresh reopen with before/after measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:custom-property-page": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output semantic edit and restoration plus independent 40→41→40 mm driving geometry edit and measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "action": "Require persistent document property and actual owner; record page reconstruction, field initialization and current selection separately without assuming persistence."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:add-in-command": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output semantic edit and restoration plus independent 40→41→40 mm driving geometry edit and measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:custom-attribute": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output semantic edit and restoration plus independent 40→41→40 mm driving geometry edit and measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:embedded-object": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output semantic edit and restoration plus independent 40→41→40 mm driving geometry edit and measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      },
+      "family:custom:third-party-storage": {
+        "findings_addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "action": "Converted-output semantic edit and restoration plus independent 40→41→40 mm driving geometry edit and measurements."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / recompute / restore",
+            "action": "Defined quantitative absolute tolerances and full geometry/semantic measurements across source, converted, edited and restored states in a declared frame with analytic predictions."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / reopened_observations",
+            "action": "Control-before, fresh-process converted candidate, control-after, recorded diagnostics and failed-control batch invalidation."
+          }
+        ],
+        "additional_self_check": "Independently reserved a distinct non-midpoint, non-one-step-extrapolated holdout; specified an observable invalid harness fixture and healthy comparison; checked cited measured evidence and kept proposals unverified.",
+        "findings_rejected": []
+      }
+    }
   },
   "family:custom:library-feature": {
     "status": "unverified",
@@ -34,11 +208,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Prepare an independently authored library feature defining a circular blind cut of depth 4 mm; insert it at the selected top-face centre with the case radius. Record the source library identity and dimension mapping.",
       "Record whether insertion has any provider identity, callback or external reference; their existence is not assumed.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -76,46 +252,54 @@
     "holdout": {
       "id": "library-feature-holdout",
       "values": {
-        "radius_mm": 16
+        "radius_mm": 2
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 2 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "library-feature-invalid",
       "values": {
         "radius_mm": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter radius_mm=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record the inserted library feature, its top-face parent, cut radius and depth; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "One centred blind cylindrical cut of depth 4 mm; intended remaining volume is 16000 − 4πr² mm³ for radius r. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect library cut, its top-face parent, radius and 4 mm depth; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
       "In a fresh process, inspect the inserted library feature, its top-face parent, cut radius and depth, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Rename or remove the independently authored library source only after saving a healthy copy; compare reopening, reference resolution and edit diagnostics against the intact-source control.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, edit the inserted cut radius to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline radius x mm (choose an example or holdout where x+1 remains within the fixture bounds) and library cut, its top-face parent, radius and 4 mm depth; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output edit the library cut radius from x to x+1 mm; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and library cut, its top-face parent, radius and 4 mm depth. Measure every measurement_definition: require x+1 mm at tolerance ±0.0001 mm and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "For radius r=x+1 mm, require volume 16000-4πr² mm³ (±0.01), and apply the area, centre and bounds predictions in measurement_definitions. Retain measurements and diagnostics.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore radius_mm from x + 1 to the original x and rebuild.",
-      "Record the inserted library feature, its top-face parent, cut radius and depth, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output edit the library cut radius from x+1 back to x mm, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "One centred blind cylindrical cut of depth 4 mm; intended remaining volume is 16000 − 4πr² mm³ for radius r.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -123,7 +307,63 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "cut radius and depth",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "radius x then x+1 then x; depth 4",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000-4πr² for measured radius r",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "owner/reference identity and rebuild/error state",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same resolved owner; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "independent fixture geometry in the declared frame for radius r",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "volume 16000-4πr²; area 4800+8πr; centre of mass (20,20,(80000-32πr²)/(16000-4πr²)); bounding box (0,0,0) to (40,40,10)"
+      }
     ]
   },
   "family:custom:macro-feature": {
@@ -134,11 +374,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Prepare an independently authored test macro feature with a documented synthetic provider identity and radius parameter. Its intended rebuild result is a centred cylindrical boss of height 2 mm on the selected top face.",
       "Record provider identity, parameter schema, callback registration, selected face and their observable associations.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -176,46 +418,54 @@
     "holdout": {
       "id": "macro-feature-holdout",
       "values": {
-        "radius_mm": 16
+        "radius_mm": 4
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 4 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "macro-feature-invalid",
       "values": {
         "radius_mm": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter radius_mm=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record the macro feature node, selected top-face reference, radius parameter and rebuild diagnostic; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "One centred boss of height 2 mm; intended total volume is 16000 + 2πr² mm³ for radius r. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect macro feature node, provider, top-face reference, radius and 2 mm boss height; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
       "In a fresh process, inspect the macro feature node, selected top-face reference, radius parameter and rebuild diagnostic, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Disable the test macro provider in a separate reopen and record the node, geometry, edit and rebuild diagnostics; restore it and compare with the healthy control.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, edit the macro feature radius through its available editing interface to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline radius x mm (choose an example or holdout where x+1 remains within the fixture bounds) and macro feature node, provider, top-face reference, radius and 2 mm boss height; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output edit the macro feature radius using its test provider from x to x+1 mm; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and macro feature node, provider, top-face reference, radius and 2 mm boss height. Measure every measurement_definition: require x+1 mm at tolerance ±0.0001 mm and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "For radius r=x+1 mm, require volume 16000+2πr² mm³ (±0.01), and apply the area, centre and bounds predictions in measurement_definitions. Retain measurements and diagnostics.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore radius_mm from x + 1 to the original x and rebuild.",
-      "Record the macro feature node, selected top-face reference, radius parameter and rebuild diagnostic, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output edit the macro feature radius using its test provider from x+1 back to x mm, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "One centred boss of height 2 mm; intended total volume is 16000 + 2πr² mm³ for radius r.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -223,7 +473,63 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "boss radius and height",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "radius x then x+1 then x; height 2",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000+2πr² for measured radius r",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "node, provider, face reference and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same resolved identities; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "independent fixture geometry in the declared frame for radius r",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "volume 16000+2πr²; area 4800+4πr; centre of mass (20,20,(80000+22πr²)/(16000+2πr²)); bounding box (0,0,0) to (40,40,12)"
+      }
     ]
   },
   "family:custom:third-party-feature": {
@@ -234,11 +540,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Use an independently authored, locally installed test provider, not a proprietary sample, to insert a third-party feature intended to make a centred cylindrical boss 2 mm high from the selected face.",
       "Record its provider identifier, parameter schema and radius, callback identity and selected-face reference, if each is observable.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -276,46 +584,54 @@
     "holdout": {
       "id": "third-party-feature-holdout",
       "values": {
-        "radius_mm": 16
+        "radius_mm": 6
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 6 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "third-party-feature-invalid",
       "values": {
         "radius_mm": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter radius_mm=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record the third-party feature node, provider identity, selected-face reference, radius and rebuild state; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "One centred boss of height 2 mm; intended total volume is 16000 + 2πr² mm³ for radius r. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect third-party feature node, provider, top-face reference, radius and 2 mm boss height; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
       "In a fresh process, inspect the third-party feature node, provider identity, selected-face reference, radius and rebuild state, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Reopen a separate copy without the provider and record feature identity, geometry visibility and rebuild/edit diagnostics; restore the provider and compare the healthy copy.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, edit the provider feature radius using its documented interface to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline radius x mm (choose an example or holdout where x+1 remains within the fixture bounds) and third-party feature node, provider, top-face reference, radius and 2 mm boss height; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output edit the third-party feature radius using its independent test provider from x to x+1 mm; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and third-party feature node, provider, top-face reference, radius and 2 mm boss height. Measure every measurement_definition: require x+1 mm at tolerance ±0.0001 mm and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "For radius r=x+1 mm, require volume 16000+2πr² mm³ (±0.01), and apply the area, centre and bounds predictions in measurement_definitions. Retain measurements and diagnostics.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore radius_mm from x + 1 to the original x and rebuild.",
-      "Record the third-party feature node, provider identity, selected-face reference, radius and rebuild state, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output edit the third-party feature radius using its independent test provider from x+1 back to x mm, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "One centred boss of height 2 mm; intended total volume is 16000 + 2πr² mm³ for radius r.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -323,7 +639,63 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "boss radius and height",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "radius x then x+1 then x; height 2",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000+2πr² for measured radius r",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match corresponding native source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "node, provider, face reference and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same resolved identities; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "independent fixture geometry in the declared frame for radius r",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "volume 16000+2πr²; area 4800+4πr; centre of mass (20,20,(80000+22πr²)/(16000+2πr²)); bounding box (0,0,0) to (40,40,12)"
+      }
     ]
   },
   "family:custom:custom-property-page": {
@@ -334,11 +706,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Register an independently authored test provider with a page containing one integer field and a command that proposes to store its submitted value in an identifiable document property on the selected part.",
       "Record the provider identity and field schema; log whether the page, callback, property and selected owner are persistent rather than assuming transient UI is saved.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -376,46 +750,55 @@
     "holdout": {
       "id": "custom-property-page-holdout",
       "values": {
-        "value": 16
+        "value": 8
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 8 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "custom-property-page-invalid",
       "values": {
         "value": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter value=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
-      "Before closing, record the stored document property value, selected owner and, when the provider is present, reopened page field; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
+      "Before closing, inspect the stored document property and its actual document owner, and compare with the submitted integer. Record page reconstruction, field initialization and current selection separately as transient, unverified provider behavior. Missing or mismatched persisted property or document owner fails; a missing page or selection fails only if a separately established applicable persistence requirement requires it.",
       "Submitting the page should set the identifiable document property to the case integer while the base volume remains 16000 mm³; persistence of the page itself is not assumed. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect document property's name, actual document owner and integer value; record page reconstruction, field initialization and current selection separately; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
-      "In a fresh process, inspect the stored document property value, selected owner and, when the provider is present, reopened page field, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
+      "In the fresh-process converted output, inspect the stored property and actual document owner against the corresponding native source. Separately record whether the page can be reconstructed, its initial field and current selection; do not treat transient UI/selection absence as loss absent an established applicable persistence requirement.",
       "Reopen a copy without the page provider; compare the saved property and base solid with the healthy copy and record whether the UI is unavailable without treating that as document corruption.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, open the test page and change its integer field, then submit to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline integer x and document property's name, actual document owner and integer value; record page reconstruction, field initialization and current selection separately; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output submit the integer through the test page to the same document property from x to x+1; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and document property's name, actual document owner and integer value; record page reconstruction, field initialization and current selection separately. Measure every measurement_definition: require x+1 at tolerance 0 and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "On the same converted output while the custom value remains x+1, separately change the known base driving dimension from 40 to 41 mm and rebuild. Require 41 mm ±0.0001, 1 body, volume 16400 mm³ ±0.01, area 4900 mm² ±0.01, centre (20.5,20,5) mm and bounds (0,0,0)–(41,40,10) mm each coordinate ±0.0001; confirm the custom value and intended owner survive.",
+      "Restore the base dimension from 41 to 40 mm on that converted output and rebuild; require 40 mm ±0.0001, volume 16000 mm³ ±0.01, area 4800 mm² ±0.01, centre (20,20,5) mm and bounds (0,0,0)–(40,40,10) mm each coordinate ±0.0001, with custom value still x+1 and intended owner resolved.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore value from x + 1 to the original x and rebuild.",
-      "Record the stored document property value, selected owner and, when the provider is present, reopened page field, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output submit the integer through the test page to the same document property from x+1 back to x, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "Submitting the page should set the identifiable document property to the case integer while the base volume remains 16000 mm³; persistence of the page itself is not assumed.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -423,7 +806,70 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "document property value",
+        "unit": "integer",
+        "tolerance": 0,
+        "expected": "x, x+1, then x on the same document owner",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "base driving dimension",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "40, 41, then 40",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "property name, owner, provider response and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same property and owner; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "analytic base geometry at the normal and changed base dimensions",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "40×40×10: volume 16000, area 4800, centre (20,20,5), bounds (0,0,0)–(40,40,10); 41×40×10: volume 16400, area 4900, centre (20.5,20,5), bounds (0,0,0)–(41,40,10)"
+      }
     ]
   },
   "family:custom:add-in-command": {
@@ -434,11 +880,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Register an independently authored add-in with a command that takes the case integer and proposes to write it to a named property on the selected part; record command identity and inputs.",
       "Record provider identity, callback registration, parameter schema and selection where observable; distinguish the runtime command from the saved document effect.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -476,46 +924,55 @@
     "holdout": {
       "id": "add-in-command-holdout",
       "values": {
-        "value": 16
+        "value": 12
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 12 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "add-in-command-invalid",
       "values": {
         "value": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter value=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
-      "Before closing, record the selected owner and named document property after the command, not a presumed command tree node; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
+      "Before closing, record the actual document owner and named property after the command, not a presumed command tree node. Compare the property with the case input; record current selection separately as transient. Missing or mismatched persisted property or document owner, or an error diagnostic, fails the proposed check.",
       "The command should store the case integer in the named property and leave the base volume at 16000 mm³; the command itself need not be stored in the document. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect named document property, actual document owner and integer value; the command itself need not persist; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
-      "In a fresh process, inspect the selected owner and named document property after the command, not a presumed command tree node, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
+      "In a fresh process inspect the actual document owner and named property after the command, solid count, volume and rebuild diagnostics. Compare persisted data, owner and geometry to source; record current selection separately without requiring it to persist. New errors or lost persisted semantics are failure or an explicitly classified unsupported case.",
       "Reopen a copy with the add-in disabled; record whether the stored property can be inspected independently of command availability and compare the base solid with the healthy copy.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, run the same command with the changed integer on the selected part to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline integer x and named document property, actual document owner and integer value; the command itself need not persist; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output run the test command to set the same document property integer from x to x+1; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and named document property, actual document owner and integer value; the command itself need not persist. Measure every measurement_definition: require x+1 at tolerance 0 and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "On the same converted output while the custom value remains x+1, separately change the known base driving dimension from 40 to 41 mm and rebuild. Require 41 mm ±0.0001, 1 body, volume 16400 mm³ ±0.01, area 4900 mm² ±0.01, centre (20.5,20,5) mm and bounds (0,0,0)–(41,40,10) mm each coordinate ±0.0001; confirm the custom value and intended owner survive.",
+      "Restore the base dimension from 41 to 40 mm on that converted output and rebuild; require 40 mm ±0.0001, volume 16000 mm³ ±0.01, area 4800 mm² ±0.01, centre (20,20,5) mm and bounds (0,0,0)–(40,40,10) mm each coordinate ±0.0001, with custom value still x+1 and intended owner resolved.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore value from x + 1 to the original x and rebuild.",
-      "Record the selected owner and named document property after the command, not a presumed command tree node, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output run the test command to set the same document property integer from x+1 back to x, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "The command should store the case integer in the named property and leave the base volume at 16000 mm³; the command itself need not be stored in the document.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -523,7 +980,70 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "document property value",
+        "unit": "integer",
+        "tolerance": 0,
+        "expected": "x, x+1, then x on the same document owner",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "base driving dimension",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "40, 41, then 40",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "property name, owner, command result and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same property and owner; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "analytic base geometry at the normal and changed base dimensions",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "40×40×10: volume 16000, area 4800, centre (20,20,5), bounds (0,0,0)–(40,40,10); 41×40×10: volume 16400, area 4900, centre (20.5,20,5), bounds (0,0,0)–(41,40,10)"
+      }
     ]
   },
   "family:custom:custom-attribute": {
@@ -534,11 +1054,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Define a synthetic attribute schema with one integer field and attach one instance with the case value to the selected top face, if supported by the installed version.",
       "Record schema identity, attached owner and persistent selection, along with whether any provider and callback participate.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -576,39 +1098,47 @@
     "holdout": {
       "id": "custom-attribute-holdout",
       "values": {
-        "value": 16
+        "value": 13
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 13 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "custom-attribute-invalid",
       "values": {
         "value": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter value=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record the attached attribute instance, schema identity, integer value and resolved top-face owner; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "One attribute instance should expose the case integer on the selected face, with no intended geometry change and base volume 16000 mm³. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect one attribute instance, schema, integer value and intended resolved top-face owner; compare identities and ownership exactly (tolerance 0) against the matching native source. Record parameter values with the tolerances in measurement_definitions."
     ],
     "reopened_observations": [
       "In a fresh process, inspect the attached attribute instance, schema identity, integer value and resolved top-face owner, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Reopen a copy without any optional schema provider and record whether the attribute can still be inspected; compare schema, value and owner against the healthy control.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, change the attached attribute integer on the same owner to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline integer x and one attribute instance, schema, integer value and intended resolved top-face owner; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output edit the integer on the same top-face attribute from x to x+1; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and one attribute instance, schema, integer value and intended resolved top-face owner. Measure every measurement_definition: require x+1 at tolerance 0 and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "On the same converted output while the custom value remains x+1, separately change the known base driving dimension from 40 to 41 mm and rebuild. Require 41 mm ±0.0001, 1 body, volume 16400 mm³ ±0.01, area 4900 mm² ±0.01, centre (20.5,20,5) mm and bounds (0,0,0)–(41,40,10) mm each coordinate ±0.0001; confirm the custom value and intended owner survive.",
+      "Restore the base dimension from 41 to 40 mm on that converted output and rebuild; require 40 mm ±0.0001, volume 16000 mm³ ±0.01, area 4800 mm² ±0.01, centre (20,20,5) mm and bounds (0,0,0)–(40,40,10) mm each coordinate ±0.0001, with custom value still x+1 and intended owner resolved.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore value from x + 1 to the original x and rebuild.",
-      "Record the attached attribute instance, schema identity, integer value and resolved top-face owner, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output edit the integer on the same top-face attribute from x+1 back to x, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [
@@ -621,7 +1151,8 @@
       "proposed": [
         "One attribute instance should expose the case integer on the selected face, with no intended geometry change and base volume 16000 mm³.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -629,8 +1160,71 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?",
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?",
       "How do visual-state representation attributes and family:properties:attribute relate, if at all, to an independently defined custom attribute?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "attribute instances and integer value",
+        "unit": "count / integer",
+        "tolerance": 0,
+        "expected": "one instance on the resolved top face; x, x+1, then x",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "base driving dimension",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "40, 41, then 40",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "schema, resolved face owner and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same schema and intended face; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "analytic base geometry at the normal and changed base dimensions",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "40×40×10: volume 16000, area 4800, centre (20,20,5), bounds (0,0,0)–(40,40,10); 41×40×10: volume 16400, area 4900, centre (20.5,20,5), bounds (0,0,0)–(41,40,10)"
+      }
     ]
   },
   "family:custom:embedded-object": {
@@ -641,11 +1235,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Independently generate a plain-text payload of exactly the case number of ASCII A characters and record its length and SHA-256; embed it as an object in the part using a compatible test provider if available.",
       "Record embedded versus linked mode, object identity, owner and provider identity. Record applicable callback and persistent references without assuming they exist.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -683,46 +1279,55 @@
     "holdout": {
       "id": "embedded-object-holdout",
       "values": {
-        "payload_length": 16
+        "payload_length": 14
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 14 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "embedded-object-invalid",
       "values": {
         "payload_length": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter payload_length=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record embedded object identity, embedded-versus-linked state and extracted payload length and SHA-256; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "An embedded object should return exactly the original synthetic text bytes with no intended change to the 16000 mm³ base volume; no external link should be substituted. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect object identity, embedded-not-linked mode, owner and exact synthetic text bytes and SHA-256, without executing untrusted content; compare identities and ownership exactly (tolerance 0) against the matching native source. Require exact payload bytes and matching SHA-256 (0 byte tolerance), not only the length."
     ],
     "reopened_observations": [
       "In a fresh process, inspect embedded object identity, embedded-versus-linked state and extracted payload length and SHA-256, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Reopen a copy with the object provider unavailable and record object, payload extraction, activation and diagnostics separately from the healthy copy; do not execute the object.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, replace the embedded synthetic text with one additional ASCII A and update the object to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline payload of x ASCII A bytes and object identity, embedded-not-linked mode, owner and exact synthetic text bytes and SHA-256, without executing untrusted content; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output replace the embedded synthetic text without executing the object from x to x+1 ASCII A bytes; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and object identity, embedded-not-linked mode, owner and exact synthetic text bytes and SHA-256, without executing untrusted content. Measure every measurement_definition: require x+1 bytes at tolerance 0 and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "On the same converted output while the custom value remains x+1, separately change the known base driving dimension from 40 to 41 mm and rebuild. Require 41 mm ±0.0001, 1 body, volume 16400 mm³ ±0.01, area 4900 mm² ±0.01, centre (20.5,20,5) mm and bounds (0,0,0)–(41,40,10) mm each coordinate ±0.0001; confirm the custom value and intended owner survive.",
+      "Restore the base dimension from 41 to 40 mm on that converted output and rebuild; require 40 mm ±0.0001, volume 16000 mm³ ±0.01, area 4800 mm² ±0.01, centre (20,20,5) mm and bounds (0,0,0)–(40,40,10) mm each coordinate ±0.0001, with custom value still x+1 and intended owner resolved.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore payload_length from x + 1 to the original x and rebuild.",
-      "Record embedded object identity, embedded-versus-linked state and extracted payload length and SHA-256, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output replace the embedded synthetic text without executing the object from x+1 back to x ASCII A bytes, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "An embedded object should return exactly the original synthetic text bytes with no intended change to the 16000 mm³ base volume; no external link should be substituted.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -730,7 +1335,70 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "synthetic object payload length and content",
+        "unit": "bytes",
+        "tolerance": 0,
+        "expected": "exactly x, x+1, then x ASCII A bytes; matching SHA-256 at each state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "base driving dimension",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "40, 41, then 40",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "object identity, embedded-not-linked mode and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same embedded object; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "analytic base geometry at the normal and changed base dimensions",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "40×40×10: volume 16000, area 4800, centre (20,20,5), bounds (0,0,0)–(40,40,10); 41×40×10: volume 16400, area 4900, centre (20.5,20,5), bounds (0,0,0)–(41,40,10)"
+      }
     ]
   },
   "family:custom:third-party-storage": {
@@ -741,11 +1409,13 @@
       "family:selection"
     ],
     "setup": [
-      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid. Record its 16000 mm³ healthy base volume and select the centre of its top face.",
+      "Create a new part containing a 40 mm × 40 mm × 10 mm rectangular solid in the declared model frame; its proposed base volume is 16000 mm³. Select the centre of its top face and make one 40 mm base dimension a known editable driving dimension.",
       "Use an independently authored test provider to write exactly the case number of ASCII A characters to one named provider-owned storage item in the part; record payload length and SHA-256.",
       "Record provider identity, storage item name, schema, owner and any applicable persistent references or rebuild callback; do not assume it is a feature node.",
       "Use a new part and fresh session per case. Keep the provider available for healthy controls; record application version, provider version, source revision, case values, unit system, selection and source hash.",
-      "For each example and holdout, save a vendor-authored source, close it, reopen in a fresh session, and separately evaluate offline conversion with no CAD runtime, vendor kernel, network or donor blocks. Compare output hash and native reopen results to its source and healthy control; unsupported semantics must be explicitly refused rather than silently dropped."
+      "For each example and holdout, author and save a vendor source and reopen it in a fresh session. Record separate source and output hashes, not byte equality. Convert offline without CAD runtime, vendor kernel, network or donor blocks; unsupported semantics must be explicitly refused rather than silently dropped. Prepare separately authored native source states with corresponding edits for numerical comparisons; holdout data must not inform format rules.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "Before each candidate batch, measure and record a known-good vendor-authored control in the target application against its own recorded baseline, including bodies, volume, centre of mass, feature tree and load/rebuild diagnostics. Start a fresh target-app process to open and rebuild the offline-converted candidate, record all dialogs and load/rebuild errors, measure it, edit, rebuild, restore, save and reopen it. Immediately afterwards measure the same known-good control again against its baseline. Retain both control results and diagnostics; if either control fails, discard the entire candidate batch."
     ],
     "controls": [
       {
@@ -783,46 +1453,55 @@
     "holdout": {
       "id": "third-party-storage-holdout",
       "values": {
-        "payload_length": 16
+        "payload_length": 17
       },
-      "why_independent": "Reserved before inference; 16 differs from 3, 7 and 11 and is not the midpoint of any pair; capture in a fresh session and never use it to derive rules."
+      "why_independent": "Proposed as a separately reserved holdout for this scope before any inference: 17 is distinct from 3, 7 and 11, is neither a pairwise midpoint nor a one-step linear extrapolation of them, and will not be used to derive rules. Capture separately in a fresh session."
     },
     "invalid": {
       "id": "third-party-storage-invalid",
       "values": {
         "payload_length": 0
       },
-      "why_invalid": "Zero is outside this explicitly proposed fixture domain [1, 19]; it is not asserted to be invalid in SOLIDWORKS."
+      "why_invalid": "Fixture parameter payload_length=0 is below the proposed minimum 1; it is not asserted to be invalid in the vendor application. Start from a saved healthy base part, then submit the same synthetic case request as the healthy value 3 case with 0 to the fixture harness before invoking the provider or modifying the base."
     },
-    "expected_refusal": "The proposed fixture harness should refuse zero before mutation, leave the original document and its measured state unchanged, and record the validation diagnostic. The healthy value 3 should proceed; record native behavior separately without assuming the application rejects zero.",
+    "expected_refusal": "Proposed harness behavior: reject the value 0 before any vendor/provider mutation with diagnostic INVALID_FIXTURE_VALUE and no output for that invalid case; record the pre/post source hash and geometric measurements as unchanged. In a separate identical healthy fixture, value 3 must proceed and save a nonempty source without that diagnostic. Record native zero-input behavior separately; no vendor refusal is asserted.",
     "saved_observations": [
       "Before closing, record the named provider-owned storage item, provider identity, payload length and SHA-256; compare against the case input and a fresh healthy base. Missing or mismatched values/owners or an error diagnostic fail the proposed check.",
       "Reading the named item through the test provider should return exactly the synthetic text bytes and leave the 16000 mm³ base volume unchanged. Record the actual solid count and volume, not an inferred measurement.",
-      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results."
+      "Record source file SHA-256, application/provider versions, provider availability, feature tree and warning/rebuild state; these are evidence to be captured, not existing results.",
+      "Use a common model frame in mm: base corner (0,0,0), sides along +x and +y, thickness along +z, top face z=10; compare equivalent native source and converted states in that frame.",
+      "At source save, source reopen, converted reopen, each rebuilt edited state, restoration and restored reopen record solid body count (count, tolerance 0, expected 1), volume (mm³, ±0.01), surface area (mm², ±0.01), centre-of-mass coordinates (mm, ±0.0001 each), and both bounding-box corners (mm, ±0.0001 per coordinate). Compare each state against the corresponding independently authored native source state and independent analytic predictions; record measurements, not just pass/fail. Count and identity are exact (tolerance 0); any extra load/rebuild error fails.",
+      "At each recorded state inspect provider identity, storage item, owner and exact synthetic text bytes and SHA-256; compare identities and ownership exactly (tolerance 0) against the matching native source. Require exact payload bytes and matching SHA-256 (0 byte tolerance), not only the length."
     ],
     "reopened_observations": [
       "In a fresh process, inspect the named provider-owned storage item, provider identity, payload length and SHA-256, solid count, volume and rebuild diagnostics. Compare to source observation and a separately reopened healthy control; missing or changed data, owner, geometry or a new error is a failure or explicitly classified unsupported case.",
       "Reopen a separate copy without the test provider, save only after recording the original hash, then restore the provider and check the named item and payload; compare with the healthy control.",
-      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable."
+      "For any offline-converted output, record its SHA-256, reopen natively and compare semantic state to source and healthy control; retain separately the outcome when a required provider is unavailable.",
+      "Open the converted candidate in a fresh target-app process after the control-before measurement; record the candidate hash, every dialog, load and rebuild diagnostic, and the complete feature tree. Apply all measurement_definitions and compare with the matching native source; missing semantics or new errors are failure or explicit unsupported refusal, never a pass.",
+      "After the restored candidate is closed, remeasure the same known-good control and compare it with its baseline. Retain both control measurements and diagnostics; discard the entire batch if either control fails."
     ],
     "driving_edit": [
-      "For each healthy saved case with original value x, replace the named storage payload with one additional ASCII A using the test provider to x + 1; keep the same provider, owner and all other parameters.",
-      "Record the changed parameter or payload, its owner and measured solid count/volume; save an edited copy and record its hash."
+      "On the offline-converted output reopened in the target application, with the necessary independent test provider available, record baseline payload of x ASCII A bytes and provider identity, storage item, owner and exact synthetic text bytes and SHA-256; record the full measurement_definitions and compare with the matching native source.",
+      "On that same converted output replace the named storage payload using the independent test provider from x to x+1 ASCII A bytes; retain the same owner, provider and all other inputs. Record the intended before/after values and target document identity."
     ],
     "recompute": [
-      "Rebuild after the edit and record the visible rebuild diagnostic and resulting domain state. Compare the new value or payload and geometry against the independently predicted changed value, not only against the saved image.",
-      "Where a feature can be suppressed, suppress it, rebuild, record the changed node/geometry and diagnostic, then unsuppress and rebuild; otherwise record suppression as not applicable or unresolved, not as passed."
+      "Rebuild that converted output, recording all load/rebuild diagnostics, tree and provider identity, storage item, owner and exact synthetic text bytes and SHA-256. Measure every measurement_definition: require x+1 bytes at tolerance 0 and compare actual geometry and semantics against the independently authored matching native edited source and analytic prediction.",
+      "On the same converted output while the custom value remains x+1, separately change the known base driving dimension from 40 to 41 mm and rebuild. Require 41 mm ±0.0001, 1 body, volume 16400 mm³ ±0.01, area 4900 mm² ±0.01, centre (20.5,20,5) mm and bounds (0,0,0)–(41,40,10) mm each coordinate ±0.0001; confirm the custom value and intended owner survive.",
+      "Restore the base dimension from 41 to 40 mm on that converted output and rebuild; require 40 mm ±0.0001, volume 16000 mm³ ±0.01, area 4800 mm² ±0.01, centre (20,20,5) mm and bounds (0,0,0)–(40,40,10) mm each coordinate ±0.0001, with custom value still x+1 and intended owner resolved.",
+      "If suppression applies to a feature, perform suppression and unsuppression on a separate candidate copy, rebuilding and recording node, geometry and diagnostics for each; otherwise mark it not applicable or unresolved, not passed."
     ],
     "restore": [
-      "Restore payload_length from x + 1 to the original x and rebuild.",
-      "Record the named provider-owned storage item, provider identity, payload length and SHA-256, volume and diagnostics again; require semantic equality with the original healthy state, then save, hash, close and reopen to verify restoration. Do not require byte-for-byte archive identity."
+      "On the same converted output replace the named storage payload using the independent test provider from x+1 back to x ASCII A bytes, rebuild and record all measurement_definitions and diagnostics. Require original semantic value, owner and matching geometry within stated tolerances against the initial converted and native source states.",
+      "Save and hash the restored converted output, close it, start a fresh target-app process and reopen that same output. Rebuild and repeat semantic, full tree and numerical measurements; require restoration to the recorded baseline without requiring byte-identical document hashes.",
+      "Immediately measure the known-good control again with its baseline and record all values and diagnostics; discard the whole batch if either control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "Reading the named item through the test provider should return exactly the synthetic text bytes and leave the 16000 mm³ base volume unchanged.",
         "All domains, provider behaviors, reference persistence and refusal expectations require independent native capture and have not been measured.",
-        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification."
+        "Distinctive cases, held-out case and invalid harness case are proposals only; bounded-alpha evidence is not strict-lossless qualification.",
+        "All measurement definitions, analytic predictions, tolerances, invalid-harness diagnostic and edit procedures are proposed acceptance criteria, not observed results."
       ]
     },
     "unresolved_questions": [
@@ -830,7 +1509,70 @@
       "Which documented authoring, inspection and rebuild API members apply? API member unresolved; no member is asserted here.",
       "Which catalogue axes (provider identity, parameter schema, rebuild callback, persistent references and unavailable provider behavior) actually apply, and how are unsupported or absent-provider states distinguished from data loss?",
       "How will the offline converter preserve applicable semantics without CAD runtime, vendor kernel, network or donor blocks, and where must it refuse?",
-      "PRs 644, 656 and 661 are open with discovery and refill tooling; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+      "PR 644 was recorded as discovery tooling; current status and scope of PRs 656 and 661 need independent verification; how will these proposals integrate without duplicate discovery or claiming executable coverage?"
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "storage payload length and content",
+        "unit": "bytes",
+        "tolerance": 0,
+        "expected": "exactly x, x+1, then x ASCII A bytes; matching SHA-256 at each state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid bodies",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": 1,
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "base driving dimension",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "40, 41, then 40",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "expected": "16000 initially and restored; 16400 with one 40 mm base dimension increased to 41 mm",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "centre of mass and each bounding-box coordinate in the same declared model frame",
+        "unit": "mm",
+        "tolerance": 0.0001,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "expected": "match source or independently predicted edited state",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "provider, storage item, owner and diagnostics",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "same provider and item; no new load or rebuild error",
+        "tolerance_note": "Proposed absolute tolerance, not a measured result."
+      },
+      {
+        "quantity": "feature tree node order, type, suppression, ownership, provider and references; load and rebuild errors",
+        "unit": "exact semantic match",
+        "tolerance": 0,
+        "expected": "match the corresponding native source; no additional error or unresolved required reference"
+      },
+      {
+        "quantity": "analytic base geometry at the normal and changed base dimensions",
+        "unit": "mm, mm², mm³",
+        "tolerance": "length and coordinates ±0.0001 mm; area ±0.01 mm²; volume ±0.01 mm³",
+        "expected": "40×40×10: volume 16000, area 4800, centre (20,20,5), bounds (0,0,0)–(40,40,10); 41×40×10: volume 16400, area 4900, centre (20.5,20,5), bounds (0,0,0)–(41,40,10)"
+      }
     ]
   }
 }

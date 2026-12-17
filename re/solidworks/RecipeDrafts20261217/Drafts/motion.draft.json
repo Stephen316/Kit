@@ -18,17 +18,345 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1...",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "motion recipe drafting agent",
     "notes": [
-      "All domains, actions and observations are proposed and unverified; no CAD capture or native acceptance was run.",
-      "The brief supplied only the 05dec6e1... prefix of the assignment catalogue hash.",
-      "Catalogue options are research axes, not established legal combinations; friction, loads, keyframes and solvers may not apply to every mode.",
-      "Family and subfeature prerequisite arrays are deduplicated.",
-      "The registry excludes motion and no exact motion scope occurs in inspected planning links or open PR text/file inventory; recheck live project ownership before capture.",
-      "PR 644 is generic discovery, not a motion recipe. Force text in PRs 600, 610 and 638 refers to gates remaining in force, not motion loads.",
-      "At assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca, git show of this catalogue hashes to 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1, the same as the inspected revision; this conflicts with the 05dec6e1... prefix stated in the brief and is not a reconstruction of that claimed hash."
-    ]
+      "Catalogue file re/solidworks/PlannerCatalog/Sources/FeaturePlan.json is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "All domains, actions, limits, tolerances and observations are proposed and unverified; no CAD capture or native acceptance was run.",
+      "Catalogue options are research axes, not established legal combinations. Recheck live ownership and PR 644 before capture; the supplied snapshot describes generic discovery, not an exact-scope recipe."
+    ],
+    "revision_log": {
+      "family:motion:animation": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "setup / driving_edit",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:basic-motion": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:motion-analysis": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:mate-controller": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / controls / recompute",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:motor": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / recompute",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:spring": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:damper": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / recompute",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:force": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:torque": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:gravity": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:contact": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "setup / recompute",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      },
+      "family:motion:motion-plot": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / saved_observations",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P2",
+            "field": "recompute / restore",
+            "disposition": "addressed in proposed recipe"
+          },
+          {
+            "severity": "P1",
+            "field": "setup / controls",
+            "disposition": "addressed in proposed recipe"
+          }
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:motion:animation": {
     "status": "unverified",
@@ -39,10 +367,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
-      "Create an Animation study with initial and final position keyframes for the slider distance mate.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
+      "Create an Animation study on a distance mate between a fixed support plane and parallel slider plane. Set initial distance 0 mm at 0 s; this driven mate is the only axial constraint, with no conflicting motor. Set an end keyframe at duration with distance equal to end_displacement, select linear interpolation and record readback.",
       "Set study duration and end_displacement (mm) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and end_displacement, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and end_displacement = 23 mm.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -95,37 +425,49 @@
         "duration": 6.2,
         "end_displacement": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "animation-missing-reference",
+      "id": "animation-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "end_displacement": 11,
-        "reference": "missing driven distance mate"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "animation-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "end_displacement": 11,
+          "reference": "missing driven distance mate"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record keyframe times, driven mate and slider positions at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure slider position at 0 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and end_displacement within ±0.001 mm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare keyframe times, driven mate and slider positions with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure slider position at 0 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and end_displacement within ±0.001 mm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change end_displacement (mm) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record end_displacement = 11 mm, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit end-keyframe driven distance field from 11 to 23 mm while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 mm threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: end position and end keyframe change while the start stays fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, end_displacement, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at end_displacement = 23 mm.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore end_displacement (mm) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare keyframe times, driven mate and slider positions and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore end_displacement to 11 mm and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -139,7 +481,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -148,7 +490,9 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?",
+      "Can the driven distance mate be keyframed with linear interpolation without overconstraint, and does its end distance read back?"
     ]
   },
   "family:motion:basic-motion": {
@@ -160,10 +504,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Create a Basic Motion study with a constant linear slider driver; disable other loads and contacts.",
       "Set study duration and linear_speed (mm/s) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and linear_speed, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and linear_speed = 23 mm/s.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -216,37 +562,49 @@
         "duration": 6.2,
         "linear_speed": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "basic-motion-missing-reference",
+      "id": "basic-motion-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "linear_speed": 11,
-        "reference": "missing driven slider component"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "basic-motion-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "linear_speed": 11,
+          "reference": "missing driven slider component"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record study type, duration, driver reference and speed, slider positions and calculation diagnostics at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and linear_speed within ±0.001 mm/s. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare study type, duration, driver reference and speed, slider positions and calculation diagnostics with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and linear_speed within ±0.001 mm/s. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change linear_speed (mm/s) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record linear_speed = 11 mm/s, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit linear_speed from 11 to 23 mm/s while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 mm/s threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: end displacement changes while the driver reference and starting position remain fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, linear_speed, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at linear_speed = 23 mm/s.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore linear_speed (mm/s) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare study type, duration, driver reference and speed, slider positions and calculation diagnostics and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore linear_speed to 11 mm/s and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -260,7 +618,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -269,7 +627,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:motion-analysis": {
@@ -281,10 +640,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Create a Motion Analysis study with constant axial force on the free slider and declared mass; disable gravity and friction.",
       "Set study duration and force_magnitude (N) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and force_magnitude, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and force_magnitude = 23 N.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -337,37 +698,49 @@
         "duration": 6.2,
         "force_magnitude": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "motion-analysis-missing-reference",
+      "id": "motion-analysis-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "force_magnitude": 11,
-        "reference": "missing loaded slider component"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "motion-analysis-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "force_magnitude": 11,
+          "reference": "missing loaded slider component"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record study type, duration, load direction and magnitude, mass, position over time and solver diagnostics at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and force_magnitude within ±0.001 N. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare study type, duration, load direction and magnitude, mass, position over time and solver diagnostics with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and force_magnitude within ±0.001 N. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change force_magnitude (N) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record force_magnitude = 11 N, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit force_magnitude from 11 to 23 N while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 N threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: slider motion changes with force while mass, direction and duration are fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, force_magnitude, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at force_magnitude = 23 N.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore force_magnitude (N) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare study type, duration, load direction and magnitude, mass, position over time and solver diagnostics and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore force_magnitude to 11 N and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -381,7 +754,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -390,7 +763,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:mate-controller": {
@@ -402,10 +776,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
-      "Add a mate controller for the slider distance mate with initial and target positions; include it in a study only if supported.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
+      "Add a controller for the slider distance mate, with position 1 at 0 mm and position 2 at target_distance. Require an experimentally confirmed supported association to a timed study, with position 1 at 0 s and position 2 at duration. If unavailable, mark this timed fixture unresolved; controller-only coverage needs a separate recipe.",
       "Set study duration and target_distance (mm) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and target_distance, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and target_distance = 23 mm.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -458,37 +834,49 @@
         "duration": 6.2,
         "target_distance": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "mate-controller-missing-reference",
+      "id": "mate-controller-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "target_distance": 11,
-        "reference": "missing controlled distance mate"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "mate-controller-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "target_distance": 11,
+          "reference": "missing controlled distance mate"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record controller node, owned mate, position entries and slider placement at each position at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure slider position at each controller position, including 0 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and target_distance within ±0.001 mm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare controller node, owned mate, position entries and slider placement at each position with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure slider position at each controller position, including 0 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and target_distance within ±0.001 mm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change target_distance (mm) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record target_distance = 11 mm, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit controller position 2 distance from 11 to 23 mm while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 mm threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: the second controller position and slider placement change while the initial position and referenced mate stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, target_distance, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at target_distance = 23 mm.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore target_distance (mm) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare controller node, owned mate, position entries and slider placement at each position and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore target_distance to 11 mm and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -502,7 +890,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -511,7 +899,9 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?",
+      "Does the installation support the proposed timed mate-controller association and position interpolation? If not, the timed recipe remains unresolved."
     ]
   },
   "family:motion:motor": {
@@ -523,10 +913,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Use a rotating shaft with concentric mechanical mate to a fixed support; add a constant rotary motor in a compatible study.",
       "Set study duration and rotational_speed (rpm) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and rotational_speed, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and rotational_speed = 23 rpm.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -579,37 +971,49 @@
         "duration": 6.2,
         "rotational_speed": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "motor-missing-reference",
+      "id": "motor-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "rotational_speed": 11,
-        "reference": "missing motor shaft axis"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "motor-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "rotational_speed": 11,
+          "reference": "missing motor shaft axis"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record motor node, shaft and axis references, signed speed, shaft orientation and diagnostics at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed unwrapped shaft angle including revolution count at 0.05 s and duration, degrees, ±0.1 degree; also record orientation, but never use orientation modulo 360 degrees alone against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and rotational_speed within ±0.001 rpm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare motor node, shaft and axis references, signed speed, shaft orientation and diagnostics with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed unwrapped shaft angle including revolution count at 0.05 s and duration, degrees, ±0.1 degree; also record orientation, but never use orientation modulo 360 degrees alone against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and rotational_speed within ±0.001 rpm. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change rotational_speed (rpm) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record rotational_speed = 11 rpm, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit rotational_speed from 11 to 23 rpm while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 rpm threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: angular displacement changes with speed while shaft, axis and initial orientation stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, rotational_speed, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at rotational_speed = 23 rpm.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore rotational_speed (rpm) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare motor node, shaft and axis references, signed speed, shaft orientation and diagnostics and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore rotational_speed to 11 rpm and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -623,7 +1027,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -632,7 +1036,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:spring": {
@@ -644,10 +1049,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Connect a translational spring between support and slider attachment points in a compatible analysis study; set declared nonzero initial extension.",
       "Set study duration and stiffness (N/m) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and stiffness, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and stiffness = 23 N/m.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -700,37 +1107,49 @@
         "duration": 6.2,
         "stiffness": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "spring-missing-reference",
+      "id": "spring-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "stiffness": 11,
-        "reference": "missing spring attachment point"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "spring-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "stiffness": 11,
+          "reference": "missing spring attachment point"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record spring node, attachment owners and points, stiffness, free length, initial extension, position or spring force over time at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and stiffness within ±0.001 N/m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare spring node, attachment owners and points, stiffness, free length, initial extension, position or spring force over time with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and stiffness within ±0.001 N/m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change stiffness (N/m) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record stiffness = 11 N/m, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit stiffness from 11 to 23 N/m while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 N/m threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: spring response changes with stiffness while attachments, free length and initial extension stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, stiffness, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at stiffness = 23 N/m.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore stiffness (N/m) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare spring node, attachment owners and points, stiffness, free length, initial extension, position or spring force over time and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore stiffness to 11 N/m and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -744,7 +1163,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -753,7 +1172,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:damper": {
@@ -765,10 +1185,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
-      "Connect a linear damper between support and slider attachment points in a compatible analysis study and specify nonzero initial velocity if supported.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
+      "Connect a linear damper between named support and slider points in a compatible analysis study. Set and read back initial slider velocity +100 mm/s at 0 s and a fixed initial position; disable other loads and prescribed drivers after release. If nonzero initial velocity cannot be configured and verified, mark the fixture unresolved rather than expect a changed response.",
       "Set study duration and damping_coefficient (N*s/m) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and damping_coefficient, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and damping_coefficient = 23 N*s/m.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -821,37 +1243,49 @@
         "duration": 6.2,
         "damping_coefficient": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "damper-missing-reference",
+      "id": "damper-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "damping_coefficient": 11,
-        "reference": "missing damper attachment point"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "damper-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "damping_coefficient": 11,
+          "reference": "missing damper attachment point"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record damper node, attachment owners and points, coefficient, initial velocity, velocity or damper force over time at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed slider velocity at 0.05 s and duration, mm/s, ±0.01 mm/s against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and damping_coefficient within ±0.001 N*s/m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare damper node, attachment owners and points, coefficient, initial velocity, velocity or damper force over time with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed slider velocity at 0.05 s and duration, mm/s, ±0.01 mm/s against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and damping_coefficient within ±0.001 N*s/m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change damping_coefficient (N*s/m) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record damping_coefficient = 11 N*s/m, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit damping_coefficient from 11 to 23 N*s/m while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 N*s/m threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: velocity decay or damper force changes while endpoints and initial velocity stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, damping_coefficient, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at damping_coefficient = 23 N*s/m.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore damping_coefficient (N*s/m) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare damper node, attachment owners and points, coefficient, initial velocity, velocity or damper force over time and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore damping_coefficient to 11 N*s/m and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -865,7 +1299,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -874,7 +1308,9 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?",
+      "Can +100 mm/s initial velocity be configured and read back before release? Without verified excitation, the response experiment is unresolved."
     ]
   },
   "family:motion:force": {
@@ -886,10 +1322,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Apply a constant force to a named slider face along a named assembly axis in a compatible analysis study; declare mass and disable other loads.",
       "Set study duration and force_magnitude (N) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and force_magnitude, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and force_magnitude = 23 N.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -942,37 +1380,49 @@
         "duration": 6.2,
         "force_magnitude": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "force-missing-reference",
+      "id": "force-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "force_magnitude": 11,
-        "reference": "missing loaded face"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "force-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "force_magnitude": 11,
+          "reference": "missing loaded face"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record force node, face owner, direction axis, magnitude, units, and position or acceleration over time at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and force_magnitude within ±0.001 N. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare force node, face owner, direction axis, magnitude, units, and position or acceleration over time with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and force_magnitude within ±0.001 N. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change force_magnitude (N) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record force_magnitude = 11 N, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit force_magnitude from 11 to 23 N while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 N threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: response changes with force while mass, face, direction and duration stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, force_magnitude, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at force_magnitude = 23 N.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore force_magnitude (N) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare force node, face owner, direction axis, magnitude, units, and position or acceleration over time and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore force_magnitude to 11 N and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -986,7 +1436,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -995,8 +1445,9 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?",
-      "PRs 600, 610 and 638 mention gates remaining in force, not motion loads; verify they have not since acquired a force-load recipe or claim."
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "PRs 600, 610 and 638 mention gates remaining in force, not motion loads; verify they have not since acquired a force-load recipe or claim.",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:torque": {
@@ -1008,10 +1459,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Use a freely rotating shaft on a concentric mate; apply constant torque about its named axis in a compatible analysis study and declare mass properties.",
       "Set study duration and torque_magnitude (N*m) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and torque_magnitude, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and torque_magnitude = 23 N*m.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -1064,37 +1517,49 @@
         "duration": 6.2,
         "torque_magnitude": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "torque-missing-reference",
+      "id": "torque-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "torque_magnitude": 11,
-        "reference": "missing torque axis"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "torque-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "torque_magnitude": 11,
+          "reference": "missing torque axis"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record torque node, shaft owner, axis, direction, magnitude, units, and angle or angular acceleration over time at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed unwrapped shaft angle at 0.05 s and duration, degrees, ±0.1 degree against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and torque_magnitude within ±0.001 N*m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare torque node, shaft owner, axis, direction, magnitude, units, and angle or angular acceleration over time with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed unwrapped shaft angle at 0.05 s and duration, degrees, ±0.1 degree against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and torque_magnitude within ±0.001 N*m. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change torque_magnitude (N*m) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record torque_magnitude = 11 N*m, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit torque_magnitude from 11 to 23 N*m while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 N*m threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: rotation changes with torque while inertia, axis and initial state stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, torque_magnitude, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at torque_magnitude = 23 N*m.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore torque_magnitude (N*m) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare torque node, shaft owner, axis, direction, magnitude, units, and angle or angular acceleration over time and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore torque_magnitude to 11 N*m and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -1108,7 +1573,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -1117,7 +1582,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:gravity": {
@@ -1129,10 +1595,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
       "Orient the slider axis vertically and enable gravity along a named negative vertical axis in a compatible analysis study; declare mass.",
       "Set study duration and gravity_acceleration (m/s^2) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and gravity_acceleration, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and gravity_acceleration = 23 m/s^2.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -1185,37 +1653,49 @@
         "duration": 6.2,
         "gravity_acceleration": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "gravity-missing-reference",
+      "id": "gravity-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "gravity_acceleration": 11,
-        "reference": "missing gravity direction reference"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "gravity-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "gravity_acceleration": 11,
+          "reference": "missing gravity direction reference"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record gravity node, direction reference, acceleration magnitude, mass and vertical position or acceleration over time at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed vertical slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and gravity_acceleration within ±0.001 m/s^2. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare gravity node, direction reference, acceleration magnitude, mass and vertical position or acceleration over time with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed vertical slider displacement at 0.05 s and duration, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and gravity_acceleration within ±0.001 m/s^2. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change gravity_acceleration (m/s^2) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record gravity_acceleration = 11 m/s^2, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit gravity_acceleration from 11 to 23 m/s^2 while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 m/s^2 threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: vertical motion changes with gravity while direction, initial state and mass stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, gravity_acceleration, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at gravity_acceleration = 23 m/s^2.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore gravity_acceleration (m/s^2) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare gravity node, direction reference, acceleration magnitude, mass and vertical position or acceleration over time and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore gravity_acceleration to 11 m/s^2 and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -1229,7 +1709,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -1238,7 +1718,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   },
   "family:motion:contact": {
@@ -1250,10 +1731,12 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
-      "Create two separately owned contacting bodies in a compatible analysis study, apply a declared normal load and tangential driver, and define a contact pair.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
+      "Create separate slider and flat support with a named planar contact pair, a constant 10 N normal load and +10 mm/s tangential prescribed translation throughout the study. Record faces, directions, load readback, relative speed and contact state. Require measured sustained slip at 0.05 s and at the end in both controls; otherwise mark the experiment inconclusive. A changed prescribed displacement is not evidence of friction.",
       "Set study duration and friction_coefficient (dimensionless) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and friction_coefficient, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and friction_coefficient = 0.23 dimensionless.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
@@ -1306,37 +1789,49 @@
         "duration": 6.2,
         "friction_coefficient": 0.38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "contact-missing-reference",
+      "id": "contact-negative-duration",
       "values": {
-        "duration": 2.3,
+        "duration": -0.1,
         "friction_coefficient": 0.11,
-        "reference": "missing second contact body"
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "contact-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "friction_coefficient": 0.11,
+          "reference": "missing second contact body"
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record contact node, component and face references, coefficient, contact state, and tangential motion or friction force at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure signed tangential friction force at 0.05 s and duration, N, ±0.01 N, and exact contact/slip state against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and friction_coefficient within ±0.001 dimensionless. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare contact node, component and face references, coefficient, contact state, and tangential motion or friction force with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure signed tangential friction force at 0.05 s and duration, N, ±0.01 N, and exact contact/slip state against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and friction_coefficient within ±0.001 dimensionless. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change friction_coefficient (dimensionless) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record friction_coefficient = 0.11 dimensionless, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit friction_coefficient from 0.11 to 0.23 dimensionless while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 dimensionless threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after the edit; compare to an independently authored control with the same duration and new parameter. Proposed result: contact response changes with friction while pair, normal load and driver stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, friction_coefficient, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at friction_coefficient = 0.23 dimensionless.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure. Require measured slip in candidate and both controls; compare tangential friction force, not prescribed displacement."
     ],
     "restore": [
-      "Restore friction_coefficient (dimensionless) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare contact node, component and face references, coefficient, contact state, and tangential motion or friction force and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore friction_coefficient to 0.11 dimensionless and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -1350,7 +1845,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -1359,7 +1854,9 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?",
+      "Can the proposed load and driver sustain measured slip at both samples, and can signed tangential friction force be read back?"
     ]
   },
   "family:motion:motion-plot": {
@@ -1371,20 +1868,22 @@
     ],
     "setup": [
       "This is a proposed corpus recipe only. Later secure exclusive authorised access to a licensed oracle; record version, service pack, locale, licence entitlement, study mode, solver settings and applicable units.",
-      "Save independent fixed support and moving slider or shaft components. Assemble with a documented mechanical mate and free degree of motion; name every owner, axis, face and mate. Use sufficient travel or free rotation to avoid limits in all cases.",
-      "Calculate a compatible study with the slider driven at the requested constant speed; create a displacement-versus-time plot for its named component and axis and sample it at 0.37 s.",
+      "Save independent fixed support and moving slider or shaft components. Constrain transverse translations and rotations but leave axial translation free until a distance mate is driven, or constrain shaft translation and tilt but leave axial rotation free. Name owners, axes, faces, mates and the common assembly frame. Provide sufficient travel for all cases; record limits and absence of collisions.",
+      "Create a compatible study with a constant-speed driver on the named slider. Set and read back duration and speed before calculation, then create its displacement-versus-time plot and sample at 0.37 s.",
       "Set study duration and linear_speed (mm/s) from each case. Record requested and read-back settings, keyframe times, load references, friction and licence where applicable; explicitly mark non-applicable catalogue axes.",
-      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Create independently authored healthy controls before and after each fresh-process batch.",
+      "After setting each case, read back duration and linear_speed, evaluate the Animation or calculate the study, record status and diagnostics, sample as specified below, then save and hash after close. Create any plot only after calculation.",
+      "For each example and holdout, independently author healthy controls with that case's exact parameters, geometry, constraints, initial state and solver settings; measure one before and one after its fresh-process candidate batch. If either fails, discard that batch. The edit sequence uses example 1 as baseline; separately author its edited-parameter control at duration 2.3 s and linear_speed = 23 mm/s.",
+      "Capture revision, scope, hashes, geometry and mass, component and constraint tree, owners, units, placements, suppression and diagnostics. Record both baseline-matched bracketing controls and the separate edited-parameter control.",
       "After the three paired cases author separate one-factor duration and parameter ladders; reserve holdout before deriving rules. Conversion must be offline without CAD runtime, vendor kernel, network or donor bytes."
     ],
     "controls": [
       {
         "name": "duration",
         "unit": "s",
-        "min": 0.1,
+        "min": 0.4,
         "max": 10,
         "default": 2.3,
-        "notes": "Proposed range and baseline, not vendor limits. Study starts at 0 s; persistence needs measurement."
+        "notes": "Proposed range 0.4–10 s, not a vendor limit; duration must exceed the 0.37 s sample."
       },
       {
         "name": "linear_speed",
@@ -1427,37 +1926,49 @@
         "duration": 6.2,
         "linear_speed": 38
       },
-      "why_independent": "Reserved before derivation; each value differs from every example and all pairwise midpoints, so neither is a trivial midpoint interpolation. Run in an independent fresh process."
+      "why_independent": "Reserved before derivation and ladder selection; each value differs from every example, every pairwise midpoint and either one-step linear extrapolation of any example pair. Generate in an independent fresh process; never fit rules to this case."
     },
     "invalid": {
-      "id": "motion-plot-missing-reference",
+      "id": "motion-plot-negative-duration",
       "values": {
-        "duration": 2.3,
-        "reference": "missing plotted slider component",
-        "linear_speed": 11
+        "duration": -0.1,
+        "linear_speed": 11,
+        "reference": "valid baseline references"
       },
-      "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      "why_invalid": "Duration -0.1 s is below the proposed recipe minimum; this is not an established vendor limit.",
+      "fixture": "Copy the valid baseline structured converter-input fixture, set only its numeric duration to -0.1 s and retain all valid references. Invoke the offline converter with an existing destination, recording its hash before and after. If no input adapter can represent this invalid value, record the fixture blocked, not passed.",
+      "additional_case": {
+        "id": "motion-plot-missing-reference",
+        "values": {
+          "duration": 2.3,
+          "reference": "missing plotted slider component",
+          "linear_speed": 11
+        },
+        "why_invalid": "Structurally impossible: a study element references an entity absent from the assembly. Inject the malformed reference through a controlled input if native authoring refuses it."
+      }
     },
-    "expected_refusal": "Native authoring or rebuild should report the missing reference, or the offline converter should reject it with a specific diagnostic before publishing partial output. A healthy baseline resolves the reference and completes without that diagnostic. Measure actual behavior rather than assuming a dialog.",
+    "expected_refusal": "Proposed converter-layer contract: reject the negative duration with a duration-specific diagnostic and failure before publishing, create no partial output, and leave the existing destination byte-for-byte unchanged. An otherwise identical healthy fixture at 2.3 s succeeds without that diagnostic. If the invalid fixture cannot reach the converter, mark blocked; acceptance of it is failure. Vendor authoring refusal is separate and cannot establish converter refusal. Apply the same destination check and a reference-specific diagnostic to the additional missing-reference case.",
     "saved_observations": [
-      "Record plot node, source component and direction, quantity, axis units, time range and displacement at 0.37 s at save with values and units; compare against healthy controls and flag a missing node, wrong owner, stale value or diagnostic.",
-      "Record assembly tree, transforms, constraints, body counts, volume, centre of mass and suppression as applicable; hash saved source and manifest and record revision. Missing entities or changed geometry versus control are failures."
+      "After settings readback and evaluation/calculation, before save, record study type and node, owners, reference identities, units, inputs, solver state, suppression and diagnostics. Measure plotted signed slider displacement at 0.37 s, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and linear_speed within ±0.001 mm/s. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Record geometry and the complete feature tree alongside the numerical samples; save, close, then hash source and manifest. Missing node, wrong owner, stale value, no bodies or new diagnostic is a failure against the healthy control."
     ],
     "reopened_observations": [
-      "In a fresh target process reopen source and offline candidate; compare plot node, source component and direction, quantity, axis units, time range and displacement at 0.37 s with saved source and healthy controls. Missing references, changed units or solver errors differ from healthy controls.",
-      "Compare tree, placements, constraints, component and body counts, volume and centre of mass with declared tolerances. Record repair prompts, absent output and rebuild errors, not merely open success."
+      "In a fresh target application process, open the converted candidate without repair and record what persisted before recalculation: definition, control values, references, result data and missing or stale state. Reopen the independent matching source control separately. Distinguish persisted data from newly computed output.",
+      "Rebuild then evaluate/calculate if results are absent or need refresh; record the operation and diagnostics. Measure plotted signed slider displacement at 0.37 s, mm, ±0.01 mm against the same-parameter independent control. Record requested and actual times in seconds, requested and read-back duration within ±0.001 s, and linear_speed within ±0.001 mm/s. Provisional acceptance thresholds, not established vendor guarantees: exact component/body counts (difference 0), feature and reference identities, suppression and diagnostic categories; per-body volume within max(0.01 mm³, 0.000001 × control volume); centre of mass within 0.01 mm per coordinate in the common assembly frame at the same state. Compare tree node-by-node, owners, placements, constraints, load and rebuild errors. Calibrate precision and repeatability with healthy controls; if these thresholds are unjustified, record acceptance unresolved, not a silent tolerance relaxation.",
+      "Measure geometry at the same initial and sampled states as the matching controls. A failed bracketing control invalidates the batch; failure to persist a required definition, calculate a comparable result, or preserve body and feature tree is failure."
     ],
     "driving_edit": [
-      "In the reopened candidate change linear_speed (mm/s) from the first to the second example while holding duration, owners and other inputs fixed; record old, requested and read-back values.",
-      "Suppress the relevant study item or driving mate where supported, observe suppression state or diagnostic, then unsuppress. Record a native refusal if unsupported."
+      "In the reopened converted baseline candidate in the target application, record linear_speed = 11 mm/s, duration 2.3 s, and all baseline sample values above; compare against baseline-matched controls.",
+      "Edit linear_speed from 11 to 23 mm/s while holding duration 2.3 s, initial state, owners and other inputs fixed. Record requested and actual readback against the ±0.001 mm/s threshold.",
+      "If supported, suppress the study item or driving mate, record state or diagnostic, then unsuppress before recomputation; record a native refusal if unsupported."
     ],
     "recompute": [
-      "Rebuild and recalculate after changing driver speed; compare the plot to an independently authored control with the same duration and new speed. Proposed result: displacement at 0.37 s changes while the source, plot axis and query time stay fixed.",
-      "Record calculation status, resolved references, tree, time-dependent measurements and solver warnings; missing or stale output, unexpectedly unchanged response or new errors fail the comparison."
+      "In the converted candidate rebuild and evaluate/calculate after editing. Record actual sample times, linear_speed, responses and geometry using the numeric thresholds above; compare with the separately authored 2.3 s edited control at linear_speed = 23 mm/s.",
+      "Compare before and edited responses against their respective controls. If healthy baseline and edited controls do not differ above the stated tolerance at any sampled time, mark the response-change experiment inconclusive, not pass or fail based only on unchanged response. Missing references, failed calculation, new diagnostic or candidate/control mismatch is failure."
     ],
     "restore": [
-      "Restore linear_speed (mm/s) and suppression to baseline; rebuild and recalculate.",
-      "Save, close and reopen in another fresh process; compare plot node, source component and direction, quantity, axis units, time range and displacement at 0.37 s and assembly geometry against baseline and both controls within measured tolerances. Record diagnostics and output hashes; a mismatch is failure."
+      "In the converted candidate restore linear_speed to 11 mm/s and original suppression state; rebuild and evaluate/calculate. Record restored readback and responses at the same times, units and tolerances as before editing.",
+      "Save, close and reopen the restored candidate in a fresh target process. Record which results persisted; recalculate only as needed and label newly computed output. Compare restored numerical values, tree, references, bodies, geometry and diagnostics to baseline and both baseline-matched controls. Hash the output; discard the batch if either control fails."
     ],
     "evidence": {
       "measured": [],
@@ -1471,7 +1982,7 @@
         "Catalogue acceptance requirement, not evidence of completion: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
         "Catalogue acceptance requirement, not evidence of completion: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Catalogue acceptance requirement, not evidence of completion: Bounded alpha and strict lossless qualification remain separate.",
-        "The checked-in registry excludes motion; open PR 644 concerns generic discovery rather than an authored exact-scope recipe."
+        "The supplied PR 644 snapshot describes generic offline recipe discovery; recheck its live state and exact motion-scope coverage before capture. This is not evidence of native acceptance."
       ]
     },
     "unresolved_questions": [
@@ -1480,7 +1991,8 @@
       "Which catalogue axes (time, keyframes, units, friction, load references, solver settings and licence dependency) apply, and what are the actual bounds, defaults and combinations?",
       "Which fields, owners, suppression states, units and results persist across save, offline conversion, edit and fresh reopen?",
       "What diagnostics and unchanged destination behavior occur for missing references, and what measured geometry and motion tolerances distinguish failures from controls?",
-      "Recheck live project ownership before capture; how should this recipe integrate with open PR 644 without duplicating its boundary?"
+      "Recheck live project ownership before capture; how should this recipe integrate with PR 644 (live state to be rechecked) without duplicating its boundary?",
+      "Is a structured converter input adapter available that represents a negative duration with valid references, and will the converter reject it without changing an existing destination?"
     ]
   }
 }

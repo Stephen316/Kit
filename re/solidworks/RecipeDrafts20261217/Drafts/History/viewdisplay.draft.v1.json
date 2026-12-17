@@ -1,0 +1,918 @@
+{
+  "_meta": {
+    "family": "family:viewdisplay",
+    "scope_ids": [
+      "family:viewdisplay:hidden-lines-removed-view",
+      "family:viewdisplay:hidden-lines-visible-view",
+      "family:viewdisplay:shaded-view",
+      "family:viewdisplay:tangent-edges",
+      "family:viewdisplay:view-alignment",
+      "family:viewdisplay:view-focus",
+      "family:viewdisplay:view-lock",
+      "family:viewdisplay:view-labels",
+      "family:viewdisplay:model-break-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "generated_by": "Hoplite delegated recipe drafter",
+    "notes": [
+      "All nine entries are unverified proposals, not CAD captures, tested builders, proven native behavior or production support.",
+      "No exact-scope planning link or checked-in recipe matched at the inspected revision; live open-PR title/body search found no exact-scope claim. PR 644 is discovery tooling only.",
+      "Family and subfeature prerequisites both name family:baseview; duplicates were removed. Assignment catalogue SHA-256 was supplied only as a prefix."
+    ]
+  },
+  "family:viewdisplay:hidden-lines-removed-view": {
+    "status": "unverified",
+    "name": "Hidden lines removed view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Set the front view to hidden lines removed; set the matching control to hidden lines visible.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The bore's two back-projected edges are absent in the target and shown as hidden lines in the control; the outer silhouette remains in both.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Increase source length by 7 mm, keeping the bore centered, then rebuild the part.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the envelope grows by 3.5 mm at 1:2; hidden bore edges remain absent from the target but move in the control.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore source length and rebuild; the original envelope and target-versus-control contrast return.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:hidden-lines-removed-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which owners encode removed edges versus graphics cache, and which edge identities survive rebuild?",
+      "Does view mode persist independently of the referenced model display state?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:hidden-lines-visible-view": {
+    "status": "unverified",
+    "name": "Hidden lines visible view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Set the front view to hidden lines visible; set the matching control to hidden lines removed.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The bore's two back-projected edges appear as hidden lines with the recorded font in the target and are absent from the control.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Increase source length by 7 mm, keeping the bore centered, then rebuild the part.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the envelope grows by 3.5 mm at 1:2 and target hidden edges move to the new projected center; the control still omits them.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore length and rebuild; original edge positions, font and control contrast return.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:hidden-lines-visible-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "How are hidden-edge identity and font associated with a view rather than inherited sheet settings?",
+      "Are cached hidden lines regenerated after topology or display-state changes?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:shaded-view": {
+    "status": "unverified",
+    "name": "Shaded view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Set the front view to shaded without edges if available and record the actual variant; set the matching control to hidden lines removed.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The target shows filled faces rather than only linework; the control shows linework. Both have the same projected envelope.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Increase source length by 7 mm, keeping the bore centered, then rebuild the part.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the filled view grows by 3.5 mm at 1:2 with no stale fill; the control envelope agrees.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore length and rebuild; both envelopes return and only the target remains filled.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:shaded-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Are shading mode, appearance, source display state and optional edge overlay independently saved?",
+      "Is shading regenerated after fresh open or dependent on a saved graphics cache?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:tangent-edges": {
+    "status": "unverified",
+    "name": "Tangent edges",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Set a line display mode and tangent edges visible in the front view; remove tangent edges in its matching control. Identify the 3 mm fillet's tangent boundary.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The tangent boundary appears in the visible target but not the removed control; non-tangent outer edges remain in both. Record tangent-line font.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Change the source fillet radius from 3 mm to 4 mm with unchanged length, then rebuild the part.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the tangent boundary moves by 0.5 mm on the sheet at 1:2; the control still omits it and both retain outer edges.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore the 3 mm fillet and rebuild; original boundary position and target-versus-control contrast return.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:tangent-edges; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which tangent-edge modes and line styles are legal, and does this orientation expose the intended boundary?",
+      "Is the boundary tied to stable edge identity or regenerated tessellation?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-alignment": {
+    "status": "unverified",
+    "name": "View alignment",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Create a right projected child from the front base view with horizontal alignment, record both centers, and create a separately placed front view as an unaligned control.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The projected child and parent centers share the sheet vertical coordinate; the independent control need not follow the parent.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Move the parent center upward by 11 mm without manually moving the projected child or independent control.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "If horizontal alignment persists, parent and child vertical coordinates both increase by 11 mm after rebuild; the independent control remains in place.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Move the parent back and rebuild; parent and child return to their original common vertical coordinate while the control remains independent.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-alignment; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Which alignment types exist and what happens when alignment is broken or the parent is suppressed?",
+      "Are positions measured at centers, origins or outlines, and how is the alignment constraint stored?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-focus": {
+    "status": "unverified",
+    "name": "View focus",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Activate or focus the front view in the drawing UI and select a known edge; retain the other view as a focus-transfer control.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "Record the visible active-view cue and edge selection, then transfer focus to the control and record the changed cue.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Return focus to the front view and increase source length by 7 mm; record selected-edge identity if exposed.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild record the active cue and whether the edge remains selectable; compare the control without assuming focus persists.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore length and rebuild, explicitly refocus the original view and verify its cue and selection. After reopen record retained or reset focus without assuming either is failure.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-focus; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Is view focus persistent document state, transient session state, or specifically focus-lock behavior?",
+      "Which visible cue and selection behavior distinguish focused from merely selected views?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-lock": {
+    "status": "unverified",
+    "name": "View lock",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Attempt to lock the front view position in the drawing UI; leave the second view unlocked and record both centers.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "Attempt the same 11 mm drag on each view: the target is expected to stay at its center and the unlocked control to move. Record lock indicator or diagnostic.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "With lock active increase source length by 7 mm, then rebuild the part without manually moving the target.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the envelope grows by 3.5 mm at 1:2 while the locked center remains fixed and the control remains movable; record contrary behavior.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore length, rebuild, unlock and restore placement if needed, re-lock and reopen; repeat the drag and inspect the indicator.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-lock; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this scope mean position lock, focus lock, view-update lock, or a combination; which commands and persistence apply?",
+      "Does locking affect model updates or only placement, and how does it interact with alignment?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:view-labels": {
+    "status": "unverified",
+    "name": "View labels",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Create a front-view label with literal text VIEW A and view scale if available; leave the matching control unlabeled.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "The target shows VIEW A with recorded label position, text and visible scale; the control has no label. Measure the projected outline separately from label bounds.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Change the label to VIEW B and move the parent center upward by 11 mm; record label-to-view offset before and after.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild the label reads VIEW B and remains associated with the target; record whether its offset tracks the parent and confirm the control is unlabeled.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore text and parent position, rebuild and reopen; compare VIEW A, label placement and target association with baseline.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:view-labels; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification.",
+        "Related context only: Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/LineFontWidthUsesRestoreType.md, Line font width uses restore type two, distinguishes view-label and line-font width callers; it is not a measured view-label recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which label types are available for a base view and is the label anchored to the parent or sheet?",
+      "Which width serialization and caller ownership apply to view labels versus document line-font widths?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  },
+  "family:viewdisplay:model-break-view": {
+    "status": "unverified",
+    "name": "Model break view",
+    "prerequisites": [
+      "family:baseview"
+    ],
+    "setup": [
+      "All bounds, UI behavior and measurements here are unverified proposals, not native results. Use independently authored parts and drawings, fresh sessions, and healthy native controls before and after every capture batch.",
+      "Use millimetres. Construct a block with X=case length, Y=20 mm, Z=30 mm; cut a vertical 8 mm diameter through bore at X=length/2 and Y=10 mm. Fillet an outer Y-parallel edge by 3 mm, retaining driving features and names.",
+      "Create a drawing sheet large enough for two front views at 1:2, centered at sheet coordinates (90,120) and (170,120) mm. Record orientation, actual centers and reference identities before editing.",
+      "Attempt the model-break workflow for the front view and retain an unbroken control. Record actual parent, two break positions and gap; do not substitute an ordinary drawing break without evidence of equivalence.",
+      "Record the catalogue axes: line font, visibility, display state, edge identity, graphics cache, position and model association. Vary them in separate paired trials after identifying legal combinations; retain source revision, version, units and document hashes."
+    ],
+    "controls": [
+      {
+        "name": "block_length_mm",
+        "unit": "mm",
+        "min": 40,
+        "max": 120,
+        "default": 67,
+        "notes": "Proposed inclusive research range, not an established vendor limit. Bore center follows half the block length; all other model dimensions and scale are fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "short",
+        "values": {
+          "block_length_mm": 41
+        },
+        "why_distinctive": "Near the lower proposed bound; expected envelope 20.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "middle",
+        "values": {
+          "block_length_mm": 67
+        },
+        "why_distinctive": "Distinctive prime length; expected envelope 33.5 by 15 mm at 1:2."
+      },
+      {
+        "id": "long",
+        "values": {
+          "block_length_mm": 89
+        },
+        "why_distinctive": "Longer non-round length; expected envelope 44.5 by 15 mm at 1:2."
+      }
+    ],
+    "holdout": {
+      "id": "independent",
+      "values": {
+        "block_length_mm": 103
+      },
+      "why_independent": "103 mm is not an example or a midpoint of any pair; it is a separately chosen prime above all three, within the proposed range. Expected envelope 51.5 by 15 mm at 1:2."
+    },
+    "invalid": {
+      "id": "negative-length",
+      "values": {
+        "block_length_mm": -1
+      },
+      "why_invalid": "Negative length is outside the proposed 40–120 mm range and cannot construct this positive-length fixture."
+    },
+    "expected_refusal": "Proposed recipe admission rejects negative length before authoring or output mutation and emits an explicit diagnostic; the healthy 67 mm control is admitted and yields an associated measurable drawing. Vendor-specific refusal is unverified.",
+    "saved_observations": [
+      "Save and close both part and drawing, hash each, and retain requested and read-back values, application version, tree, centers, scale, reference association and diagnostics.",
+      "If accepted, the target shows break markers and a shortened projection while the control is continuous; record true model length separately from displayed length.",
+      "The expected unbroken front-view envelope is length/2 by 15 mm on the sheet. For a model-break view measure the unbroken control separately; missing association or rebuild errors differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen source and drawing; record missing-reference dialogs, tree, view center and scale, target setting, display state, exposed edge identities and diagnostics against the saved record.",
+      "Repeat target-versus-control visual and geometric comparisons. Stale, blank or misplaced graphics and missing edge or label cues are failures except for explicitly transient fields or fields whose persistence is unresolved."
+    ],
+    "driving_edit": [
+      "Increase source length by 7 mm while keeping break endpoints attached to intended source references, then rebuild the part.",
+      "Record source and drawing values, reference identity, projected envelope, feature/tree state and diagnostics before and after the edit."
+    ],
+    "recompute": [
+      "After drawing rebuild record whether marks and gap remain associated and whether true and displayed lengths change consistently; compare the unbroken control and report broken references.",
+      "In a separate paired trial suppress the bore or fillet, record resulting view or diagnostics, then unsuppress and rebuild; do not assume a particular suppression response."
+    ],
+    "restore": [
+      "Restore length and original break settings, rebuild and reopen; compare markers, gap, association and continuous control with baseline.",
+      "Save, close and reopen source and drawing; repeat target and healthy-control observations, retain before/after hashes, and report dialogs and rebuild errors."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measured evidence was found for this exact view-display scope; inputs and expectations are proposed and unverified.",
+        "Catalogue: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:viewdisplay / family:viewdisplay:model-break-view; option axes: line font, visibility, display state, edge identity, graphics cache, position, model association.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate..",
+        "Open PR 644 covers discovery tooling over existing recipes; it neither authors these scopes nor establishes a builder or native qualification."
+      ]
+    },
+    "unresolved_questions": [
+      "What distinguishes model-break view from the separate drawing break-view scope, and which source types support it?",
+      "Are break boundaries, shortened geometry, gap and references persisted or derived, and do edits preserve them?",
+      "Which UI sequence or API member authors and reads this exact scope? API member unresolved; record native readback and version before automation.",
+      "How will open PR 644 classify and consume this proposed recipe without conflating discovery with an executable builder or native acceptance?",
+      "Which fields and legal option combinations survive independent save/reopen, suppression, regeneration and held-out cases? Loader ownership and lossless offline generation remain unverified."
+    ]
+  }
+}

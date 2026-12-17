@@ -13,15 +13,261 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only this prefix was provided)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite structure recipe drafter",
     "notes": [
-      "All recipes, bounds and geometric expectations are unverified proposals, not authoring, decoding, writing or target-application acceptance evidence.",
-      "FeaturePlan.json supplies the complete scope, six research axes, dependencies and acceptance. The repeated family/subfeature weldment prerequisite is deduplicated.",
-      "Links.json contained no direct scope matches; live open PR inventory and exact scope search found no exact recipe. PR 644 adds discovery tooling. Live project claims were not inspected.",
-      "No live CAD, tests, captures, production writes, shared registries or project updates were performed.",
-      "Open PR 656 builds an independent refill on PR 644; PR 661 also changes discovery controls. Their stated scopes do not include structure recipes. PRs 657, 660 and 662 cover sketch, reference-plane and sketch-relation builders, respectively, not these seven structure recipes."
-    ]
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55; SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes; unresolved.",
+      "All recipes, domains, geometric expectations and tolerances are unverified proposals, not authoring, decoding, writing or target-application acceptance evidence.",
+      "The catalogue identifies seven scopes, six research axes, dependencies and acceptance. The supplied scope-links snapshot has no direct structure-scope match. PR 644 snapshot describes offline discovery tooling; recheck current status and recipe ownership before integration.",
+      "No live CAD, captures, production writes, shared registries or project updates were performed."
+    ],
+    "revision_log": {
+      "family:structure:primary-member": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "guide length, volume, placement and bounding box lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Only one member is created, yet corner order and connection selection are varied; those axes may not exist in this fixture.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:secondary-member": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "station, endpoints, axis length and body geometry lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Station fraction has no defined origin or direction for reversed guides.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:corner-management": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "gap, overlap and end-face geometry lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Minimum end-face separation need not equal nominal gap for every trim type or intersecting geometry.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:member-split": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "split position, segment lengths and areas lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The direction of split fraction and the direction of the 10 mm split-reference move are unspecified for reversed guides.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:member-pattern": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates 0°, 90° and 180°; instance count 5 extrapolates the 2, 3, 4 example ladder.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "pitch, instance offsets, sections and seed length lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. Pattern direction is only specified as normal to the seed, not toward the opposite edge, and an initial pitch of one fifth does not establish a persistent expression.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:connection-element": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates the examples' 0°, 90° and 180°.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "plate dimensions, position, volume and attachment lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The proposed square plate is not established as a native connection element preserving both member references; a generic solid would not demonstrate this scope.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      },
+      "family:structure:structure-system-folder": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "holdout.values",
+            "issue": "270° extrapolates 0°, 90° and 180°; member count 4 extrapolates the 1, 2, 3 example ladder.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations, reopened_observations",
+            "issue": "ordered membership, child geometry and body count lack numeric tolerances. The converted output is not explicitly measured between two healthy native control measurements.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P1",
+            "field": "driving_edit, recompute, restore",
+            "issue": "The edit is not explicitly targeted at the converted output, comparison is requested before rebuild, and numerical before/after/restored acceptance is unspecified.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "invalid, expected_refusal",
+            "issue": "The first guide is missing, but why_invalid says the second. A selection refusal before feature creation does not exercise a persisted broken reference or conversion refusal.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          },
+          {
+            "severity": "P2",
+            "field": "controls, setup",
+            "issue": "Reference pairs and trim order have null bounds without fully enumerated finite allowed domains. The parallel-member fixture assigns a corner priority and two-member connection even to its one-member baseline.",
+            "disposition": "addressed in the revised proposed fixture, measurements or edit protocol"
+          }
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:structure:primary-member": {
     "status": "unverified",
@@ -32,9 +278,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create one primary member along the first selected edge, using the second edge as corner context; keep the isolated measurement control untrimmed.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create one untrimmed primary member on the first directed guide; the second is rectangle context only. Do not claim a corner connection or priority exists.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -43,7 +290,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -51,7 +298,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -59,7 +306,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -67,7 +314,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -83,7 +330,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -164,13 +411,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "offset": 11
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "primary-member-invalid",
@@ -185,28 +432,35 @@
         "width": 200,
         "offset": 0
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
       "Inspect the primary feature, profile, selected guide, pierce point, alignment, body and guide length. For an untrimmed member the proposed axis length equals the selected edge (span for X, width for Y), and volume equals that length times (outer width times height minus inner width times height). Compare placement and bounding box to the section and pierce point.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect the primary feature, profile, selected guide, pierce point, alignment, body and guide length. For an untrimmed member the proposed axis length equals the selected edge (span for X, width for Y), and volume equals that length times (outer width times height minus inner width times height). Compare placement and bounding box to the section and pierce point."
+      "Inspect the primary feature, profile, selected guide, pierce point, alignment, body and guide length. For an untrimmed member the proposed axis length equals the selected edge (span for X, width for Y), and volume equals that length times (outer width times height minus inner width times height). Compare placement and bounding box to the section and pierce point.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase the selected first guide length by 20 mm at its unfixed end. Compare the member axis length and volume with the similarly edited healthy control.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Increase the selected first guide length by exactly 20 mm at its free end, keeping its fixed start, section, offset, alignment and pierce point unchanged.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "For an untrimmed control, require axis length baseline +20 mm within 0.01 mm and volume baseline +20 times hollow section area in mm^3 within max(1 mm^3, 0.01% of edited native volume). Compare placement and geometry with the independently edited native control, with zero rebuild errors and exact references.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Require original axis length within 0.01 mm and volume within max(1 mm^3, 0.01% of baseline native volume), with original placement, references, body count and tree.",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
@@ -215,8 +469,7 @@
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -224,7 +477,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:secondary-member": {
@@ -236,9 +491,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create two primary members on opposite parallel edges along the first selected guide direction. Create a secondary member between the primaries at the station fraction of the primary guide length; retain the second edge as corner reference.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create two parallel primary supports: for first guide P0-P1 use opposite P2-P3; P2-P0 use P3-P1; P3-P2 use P1-P0; P1-P3 use P0-P2. On each guide measure the same station fraction from its named start toward its named end and connect the points by an untrimmed secondary axis. The second edge is rectangle context, not a corner connection.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -247,7 +503,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -255,7 +511,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -263,7 +519,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -271,7 +527,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -287,7 +543,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -368,13 +624,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "station": 0.73
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "secondary-member-invalid",
@@ -389,28 +645,35 @@
         "width": 200,
         "station": 0.2
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
       "Inspect the secondary feature, its two supporting primary references, station, section, endpoints and body. In an untrimmed zero-gap control the distance between support axes is width for X-oriented primaries and span for Y-oriented primaries; compare measured axis length and endpoints, and separately record trim effects.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect the secondary feature, its two supporting primary references, station, section, endpoints and body. In an untrimmed zero-gap control the distance between support axes is width for X-oriented primaries and span for Y-oriented primaries; compare measured axis length and endpoints, and separately record trim effects."
+      "Inspect the secondary feature, its two supporting primary references, station, section, endpoints and body. In an untrimmed zero-gap control the distance between support axes is width for X-oriented primaries and span for Y-oriented primaries; compare measured axis length and endpoints, and separately record trim effects.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase the distance between the parallel primary support guides by 20 mm while holding station fraction; compare secondary endpoints and untrimmed length to the edited healthy control.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Increase distance between parallel support axes by exactly 20 mm perpendicular and outward, holding station fraction and guide directions fixed.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "Require support spacing and secondary axis length baseline +20 mm within 0.01 mm; the moved-support endpoint moves outward 20 mm and the fixed endpoint stays within 0.01 mm. Station stays within 0.0001. Compare endpoints, volume and attachments with the independently edited native control.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Require original support spacing, axis length and endpoints within 0.01 mm, station within 0.0001 and volume within max(1 mm^3, 0.01% of baseline native volume).",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
@@ -419,8 +682,7 @@
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -428,7 +690,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:corner-management": {
@@ -440,9 +704,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create two primary members along the two selected adjoining edges. At their shared corner propose the specified trim order and gap.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create two primary members on adjoining directed guides. If supported select a butt trim: one member is continuous and the lower-priority member has a planar end face parallel to the confronting side face of the continuous member. Identify these two faces and normals and apply the proposed normal gap. Other trim modes remain unverified.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -451,7 +716,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -459,7 +724,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -467,7 +732,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -475,7 +740,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -491,7 +756,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -572,13 +837,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "gap": 7
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "corner-management-invalid",
@@ -593,38 +858,45 @@
         "width": 200,
         "gap": 0
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
-      "Inspect the corner entry and the participating member identities and priority. Measure end-face separation, cut faces and overlap; for an accepted nonzero gap compare minimum separation with the requested gap without assuming a particular miter.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Inspect the corner entry, member identities and priority. Only for the proposed planar butt trim, measure signed normal separation of the identified trimmed end face and continuous-member side face, member ends and interference volume. Make no assumed gap-to-minimum-separation claim for other trim modes.",
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units.",
+      "Proposed normal separation tolerance is 0.01 mm; non-overlap control interference volume at most 1 mm^3. Record nominal gap and measured normal separation separately; no gap assertion applies to other trim modes."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect the corner entry and the participating member identities and priority. Measure end-face separation, cut faces and overlap; for an accepted nonzero gap compare minimum separation with the requested gap without assuming a particular miter."
+      "Inspect the corner entry, member identities and priority. Only for the proposed planar butt trim, measure signed normal separation of the identified trimmed end face and continuous-member side face, member ends and interference volume. Make no assumed gap-to-minimum-separation claim for other trim modes.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase the proposed corner gap by 1 mm; compare the measured face separation, member ends and unchanged guide geometry with the edited control.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Increase the converted output's accepted planar butt-trim nominal gap by exactly 1 mm, retaining the named face pair and priority.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "For this supported face pair only, require normal separation baseline +1 mm within 0.01 mm and agreement with the independently edited native control; interference at most 1 mm^3. Record actual trim result and unchanged guide coordinates; infer nothing about other trim modes.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Restore original gap and face-pair separation and end positions within 0.01 mm, interference at most 1 mm^3, and original priority, references and body count.",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "Inspect the corner entry and the participating member identities and priority. Measure end-face separation, cut faces and overlap; for an accepted nonzero gap compare minimum separation with the requested gap without assuming a particular miter.",
+        "Inspect the corner entry, member identities and priority. Only for the proposed planar butt trim, measure signed normal separation of the identified trimmed end face and continuous-member side face, member ends and interference volume. Make no assumed gap-to-minimum-separation claim for other trim modes.",
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -632,7 +904,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:member-split": {
@@ -644,9 +918,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create one straight primary member along the first guide. Place a perpendicular split reference at split fraction times the guide length, measured from the selected joint; propose a zero-gap split.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create one untrimmed straight primary on the first directed guide. Put a perpendicular zero-gap split reference at the fraction from the guide's named start toward its named end, including reversed guides. Corner priority and connection are inapplicable.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -655,7 +930,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -663,7 +938,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -671,7 +946,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -679,7 +954,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -695,7 +970,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -776,13 +1051,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "split fraction": 0.73
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "member-split-invalid",
@@ -797,28 +1072,35 @@
         "width": 200,
         "split fraction": 0.25
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
       "Inspect the split feature, parent member, split reference, segment body count and end locations. In the proposed untrimmed zero-gap control, expected segment lengths are fraction times axis length and (1 minus fraction) times axis length; their sum and section areas should match the unsplit member.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect the split feature, parent member, split reference, segment body count and end locations. In the proposed untrimmed zero-gap control, expected segment lengths are fraction times axis length and (1 minus fraction) times axis length; their sum and section areas should match the unsplit member."
+      "Inspect the split feature, parent member, split reference, segment body count and end locations. In the proposed untrimmed zero-gap control, expected segment lengths are fraction times axis length and (1 minus fraction) times axis length; their sum and section areas should match the unsplit member.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Move the split reference 10 mm inside the parent axis; compare both segment lengths, their unchanged total and the split reference with the edited control.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Move the perpendicular split reference 10 mm along the directed first guide toward its named end without moving the parent endpoints.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "Require start-side segment baseline +10 mm, end-side segment baseline -10 mm and their sum unchanged, each within 0.01 mm; compare split position, section area and volume with the independently edited native control.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Require segment lengths, split position and total within 0.01 mm of baseline, section areas within 0.1 mm^2 and volume within max(1 mm^3, 0.01% of baseline native volume).",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
@@ -827,8 +1109,7 @@
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -836,7 +1117,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:member-pattern": {
@@ -848,9 +1131,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create a straight seed member on the first edge and propose a linear pattern normal to it in the rectangle plane. Set pitch to one fifth of the opposite edge length so all proposed instances fit.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create a straight seed on the first directed guide. Pattern toward the opposite parallel guide along the second guide direction, normal to the seed in the rectangle plane. Propose a live pitch expression equal to the perpendicular edge length divided by eight, retained through edits. Count includes seed; up to seven instances at offsets k/8 are interior. If expression or count semantics is unavailable record unverified.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -859,7 +1143,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -867,7 +1151,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -875,7 +1159,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -883,7 +1167,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -899,7 +1183,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -921,7 +1205,7 @@
         "name": "instance count",
         "unit": "count",
         "min": 2,
-        "max": 5,
+        "max": 7,
         "default": 2,
         "notes": "Proposed research values and bounds, not verified vendor limits; the exact native control and applicability remain unresolved."
       }
@@ -953,7 +1237,7 @@
           "connection selection": "P2",
           "span": 600,
           "width": 300,
-          "instance count": 3
+          "instance count": 4
         },
         "why_distinctive": "Y-oriented guide and P2 joint, rotated profile and opposite priority."
       },
@@ -968,7 +1252,7 @@
           "connection selection": "P3",
           "span": 900,
           "width": 450,
-          "instance count": 4
+          "instance count": 7
         },
         "why_distinctive": "Longer reversed X guide, P3 joint and a different section, pierce point and extra parameter."
       }
@@ -980,13 +1264,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "instance count": 5
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "member-pattern-invalid",
@@ -1001,38 +1285,44 @@
         "width": 200,
         "instance count": 2
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
-      "Inspect pattern node, seed and direction references, total instance and body counts and member centerlines. Proposed instance offsets are k times opposite-edge-length divided by five for k from zero to count minus one; compare each section and axis length to the seed.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Inspect pattern node, seed and direction references, instance and body counts and centerlines. Proposed instance offsets are k times perpendicular edge length divided by eight for k from zero to count minus one; compare section and axis length to the seed.",
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect pattern node, seed and direction references, total instance and body counts and member centerlines. Proposed instance offsets are k times opposite-edge-length divided by five for k from zero to count minus one; compare each section and axis length to the seed."
+      "Inspect pattern node, seed and direction references, instance and body counts and centerlines. Proposed instance offsets are k times perpendicular edge length divided by eight for k from zero to count minus one; compare section and axis length to the seed.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase the rectangle edge perpendicular to the seed by 20 mm while retaining the pitch expression; compare the expected 4 mm pitch increase and each instance offset to the edited control.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Increase the perpendicular rectangle edge by exactly 20 mm outward toward the opposite guide, retaining live pitch = perpendicular length / 8 and instance count.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "After rebuild require pitch baseline +2.5 mm and instance k offset baseline +k times 2.5 mm toward the opposite guide, each within 0.01 mm; seed length and count unchanged. Compare coordinates with the independently edited native control.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Restore the perpendicular edge; pitch, each instance offset and seed length must be within 0.01 mm of baseline, with exact instance count, references and tree.",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "Inspect pattern node, seed and direction references, total instance and body counts and member centerlines. Proposed instance offsets are k times opposite-edge-length divided by five for k from zero to count minus one; compare each section and axis length to the seed.",
+        "Inspect pattern node, seed and direction references, instance and body counts and centerlines. Proposed instance offsets are k times perpendicular edge length divided by eight for k from zero to count minus one; compare section and axis length to the seed.",
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -1040,7 +1330,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:connection-element": {
@@ -1052,9 +1344,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create two primary members on the selected adjoining edges; propose a 30 mm square plate connection centered at the selected joint and normal to the rectangle plane. Do not assume a specific native connection type.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create two primary members on adjoining selected edges. Hypothesize a native 30 mm square thickness-controlled plate connection centered at the joint and normal to the rectangle plane. Establish native connection identity and both member references from the native feature tree and definition; a generic solid is not the scoped feature. If unavailable mark unverified, never substitute a generic plate.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -1063,7 +1356,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -1071,7 +1364,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -1079,7 +1372,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -1087,7 +1380,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -1103,7 +1396,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -1184,13 +1477,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "thickness": 9
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "connection-element-invalid",
@@ -1205,28 +1498,35 @@
         "width": 200,
         "thickness": 2
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
       "Inspect the connection entry, selected joint, both member references, body count, plate dimensions and position. If a separate uncut plate is accepted, proposed volume is 30 times 30 times thickness cubic mm; inspect intersection and trimming separately.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Inspect the connection entry, selected joint, both member references, body count, plate dimensions and position. If a separate uncut plate is accepted, proposed volume is 30 times 30 times thickness cubic mm; inspect intersection and trimming separately."
+      "Inspect the connection entry, selected joint, both member references, body count, plate dimensions and position. If a separate uncut plate is accepted, proposed volume is 30 times 30 times thickness cubic mm; inspect intersection and trimming separately.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase proposed plate thickness by 1 mm; compare thickness, joint attachment and separate body volume to the edited healthy control where the vendor exposes the parameter.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Increase the converted output's native connection plate thickness by exactly 1 mm only if the native connection and driving parameter are exposed; otherwise record unavailable and acceptance unverified.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "For a separately identifiable uncut 30 x 30 mm plate require thickness baseline +1 mm within 0.01 mm and isolated plate volume baseline +900 mm^3 within max(1 mm^3, 0.01% of edited native plate volume). For cut or merged geometry compare native control measurements without that formula. Require both member references and native identity unchanged.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Restore baseline thickness within 0.01 mm and isolated plate and total volume within max(1 mm^3, 0.01% of corresponding baseline native volume), plus original offsets, native feature and both references.",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
@@ -1235,8 +1535,7 @@
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -1244,7 +1543,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   },
   "family:structure:structure-system-folder": {
@@ -1256,9 +1557,10 @@
     "setup": [
       "Proposed offline corpus only: create a fresh millimetre part with a weldment and structure-system environment and an independently authored hollow rectangular profile. Do not use donor data.",
       "On XY create dimensioned references P0=(0,0,0), P1=(span,0,0), P2=(0,width,0), P3=(span,width,0) and straight perimeter guide edges. Fix the chosen connection vertex and record reference identities and constraints.",
-      "Create a structure system with the requested number of distinct primary members: the selected edge as seed plus parallel copies at evenly spaced interior stations. Give each member its own guide.",
-      "Apply all six proposed catalogue option axes where supported; record inapplicable or refused choices rather than silently substituting values.",
-      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control."
+      "Create the requested distinct parallel primaries: first selected guide is the seed, with independent dimensioned parallel guides at evenly spaced interior stations for other children. The second edge is orientation context. Parallel-only fixtures have no corner priority or connection; exercise those separately in a two-member corner fixture. Keep the selected guide length independent of other guides.",
+      "Check applicability of each catalogue axis. In single-member and parallel-only fixtures do not apply or assert corner priority or connection selection; they are fixture metadata. Vary them separately in a two-member corner fixture. Record unavailable axes, never silently substitute.",
+      "Save the source; record application version, exact case, feature tree, source hash, measurements and health. Convert the candidate offline without CAD runtime, vendor kernel, network or donor bytes; retain its output hash and an independent healthy native control.",
+      "Use only these pair/joint combinations: P0-P1,P0-P2 at P0; P2-P0,P2-P3 at P2; P3-P2,P3-P1 at P3; P1-P3,P1-P0 at P1. The shared joint is the named start of both guides. For actual corners, priority may be either directed pair order; validity remains unverified."
     ],
     "controls": [
       {
@@ -1267,7 +1569,7 @@
         "min": null,
         "max": null,
         "default": "40x20x2",
-        "notes": "Proposed hollow rectangular sections in mm: outside width x height x uniform wall. Cases 40x20x2, 50x30x3, 60x40x4 and 67x37x2.5; draw closed concentric rectangles. Availability unverified."
+        "notes": "Finite proposed sections (mm, outer width x height x wall): 40x20x2, 50x30x3, 60x40x4, 67x37x2.5; concentric rectangles. Native availability unverified."
       },
       {
         "name": "member references",
@@ -1275,7 +1577,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1,P0-P2",
-        "notes": "First guide is the main direction; second is the adjacent edge at the named joint. Labels are fixture references, not persistent IDs."
+        "notes": "Finite proposed directed pairs: P0-P1,P0-P2; P2-P0,P2-P3; P3-P2,P3-P1; P1-P3,P1-P0. First is member guide, second is adjacent context."
       },
       {
         "name": "corner trim order",
@@ -1283,7 +1585,7 @@
         "min": null,
         "max": null,
         "default": "P0-P1 > P0-P2",
-        "notes": "Proposed order of corner member references; actual availability and legal values unverified."
+        "notes": "For pair A,B proposed domain is A > B or B > A, only if both members actually meet. Otherwise inapplicable fixture metadata, not a feature setting. Legal native priorities unverified."
       },
       {
         "name": "pierce point",
@@ -1291,7 +1593,7 @@
         "min": null,
         "max": null,
         "default": "center",
-        "notes": "Proposed local center, lower-left, upper-right and upper-left. The profile must expose these points; native support is unverified."
+        "notes": "Finite proposed points: center, lower-left, upper-right, upper-left. Native support unverified."
       },
       {
         "name": "alignment",
@@ -1307,7 +1609,7 @@
         "min": null,
         "max": null,
         "default": "P0",
-        "notes": "Proposed selected joint: P0, P2, P3 or P1 at the shared ends of the selected edges."
+        "notes": "Finite proposed vertices P0, P1, P2, P3. Select the shared start of both directed guides. In single-member or parallel-only fixtures this is metadata, not a connection setting."
       },
       {
         "name": "span",
@@ -1329,7 +1631,7 @@
         "name": "member count",
         "unit": "count",
         "min": 1,
-        "max": 4,
+        "max": 6,
         "default": 1,
         "notes": "Proposed research values and bounds, not verified vendor limits; the exact native control and applicability remain unresolved."
       }
@@ -1361,7 +1663,7 @@
           "connection selection": "P2",
           "span": 600,
           "width": 300,
-          "member count": 2
+          "member count": 3
         },
         "why_distinctive": "Y-oriented guide and P2 joint, rotated profile and opposite priority."
       },
@@ -1376,7 +1678,7 @@
           "connection selection": "P3",
           "span": 900,
           "width": 450,
-          "member count": 3
+          "member count": 6
         },
         "why_distinctive": "Longer reversed X guide, P3 joint and a different section, pierce point and extra parameter."
       }
@@ -1388,13 +1690,13 @@
         "member references": "P1-P3,P1-P0",
         "corner trim order": "P1-P0 > P1-P3",
         "pierce point": "upper-left",
-        "alignment": 270,
+        "alignment": 237,
         "connection selection": "P1",
         "span": 735,
         "width": 337,
         "member count": 4
       },
-      "why_independent": "Reserve before inference: P1 joint, reversed Y guide, fourth profile, rotation and selection; independently chosen 735 by 337 mm rectangle and extra value. No control value equals an example or is a numeric interpolation midpoint of two example values."
+      "why_independent": "Reserved before inference: 237 degrees, independent 735 by 337 mm rectangle, fourth section, pierce point, joint and reference orientation, and the extra value. Numeric holdouts do not equal an example, midpoint, or one-step extrapolation."
     },
     "invalid": {
       "id": "structure-system-folder-invalid",
@@ -1409,28 +1711,36 @@
         "width": 200,
         "member count": 1
       },
-      "why_invalid": "The second reference does not exist in the fixture; this is structurally impossible despite otherwise matching the healthy baseline."
+      "why_invalid": "The first selected guide is absent, so the scoped reference cannot resolve; remaining values match the healthy baseline. The priority intentionally still identifies the missing guide."
     },
-    "expected_refusal": "The missing guide must be rejected at selection or creation or produce an unresolved-reference diagnostic and failed rebuild; no silent substitute or healthy-looking output. The otherwise identical baseline must create and rebuild normally.",
+    "expected_refusal": "First attempt authoring with the first guide absent: record selection/creation rejection or rebuild error and compare an otherwise identical healthy control; this alone does not prove conversion refusal. Separately save the healthy native baseline, delete only the first referenced guide while retaining the dependent feature, then save and reopen and record its broken reference and failed rebuild. If deletion cascades or the application cannot persist this state, record it unavailable; instead copy the parsed healthy neutral model, remove its first guide object while retaining the scoped reference, and feed that invalid graph to offline conversion. Require an explicit unresolved-reference diagnostic and no successful or partial output; convert the unmodified baseline as positive control. Do not manufacture donor bytes.",
     "saved_observations": [
       "Expand the structure system folder and record parent, ordered children, member count, referenced guides, profile assignments, bodies and diagnostics. Compare folder membership and order rather than assuming the folder contributes geometry.",
-      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence."
+      "Record each option axis as actually read or unsupported, hierarchy, suppression and references, guide coordinates, body count and diagnostics. Proposed values are not measured evidence.",
+      "Proposed protocol: measure the saved source and independently authored healthy native control in the target application before candidate evaluation. Record hashes, tree node types and order, references, suppression, input/read-back parameters and load/rebuild errors.",
+      "Proposed tolerances against native control and source: lengths, endpoints, bounding-box and center-of-mass coordinates in mm within 0.01 mm absolute per component; volume in mm^3 within max(1 mm^3, 0.01% of corresponding native control volume); section area in mm^2 within 0.1 mm^2; angle in degrees within 0.01 degree; dimensionless fractions within 0.0001. Body, feature and error counts have tolerance 0; tree type and order, references and suppression match exactly, with zero rebuild errors. Record raw measurements and units.",
+      "Record ordered folder child identities and count with zero tolerance; measure each child axis length and endpoints in mm within 0.01 mm absolute. Compare with the independent native control."
     ],
     "reopened_observations": [
       "Close and reopen in a fresh target-application process; repeat the saved checks against the healthy native control and record missing nodes, altered references or geometry, suppression, warnings and rebuild failures.",
-      "Expand the structure system folder and record parent, ordered children, member count, referenced guides, profile assignments, bodies and diagnostics. Compare folder membership and order rather than assuming the folder contributes geometry."
+      "Expand the structure system folder and record parent, ordered children, member count, referenced guides, profile assignments, bodies and diagnostics. Compare folder membership and order rather than assuming the folder contributes geometry.",
+      "Open the converted output in a fresh target-application process; record load/rebuild errors and the same quantities and tolerances against source and independent native control, including nonzero body count and nonempty tree. Measure a healthy native control after the candidate and discard the batch if either the pre- or post-candidate control fails. Record both control results and hashes."
     ],
     "driving_edit": [
-      "Increase the selected first guide length by 20 mm; compare its child and geometry to the edited control while checking folder membership and independent children remain unchanged.",
-      "Record driving values, feature state, references, body counts and geometric measurements before and after the edit alongside the independently edited control."
+      "Open the converted output in the target application. Record original driving value, reference identities, geometry, volume, body count, tree and errors, and the corresponding baseline in an independently authored healthy native control.",
+      "Extend only the selected first child guide by exactly 20 mm at its free end; other independent guide lengths stay fixed.",
+      "Apply the identical edit separately to the native control without replacing or baking the candidate feature; compare geometry only after rebuilding."
     ],
     "recompute": [
-      "Rebuild and inspect feature tree, diagnostics, dependency links, bodies and the measurements specified by the edit.",
-      "Suppress the scoped feature, or its named child if the scope is an unsuppressible container; rebuild and observe tree/body/diagnostic differences. Record unavailable suppression rather than claiming success."
+      "Rebuild the converted output and independently edited native control in the target application; record rebuild errors, live dependencies, feature tree, references, body counts and quantities.",
+      "Require selected child length baseline +20 mm within 0.01 mm and independent child lengths and endpoints within 0.01 mm of baseline. Folder child identities, order and count remain exactly unchanged. Compare with the independently edited native control.",
+      "Suppress the scoped feature or a named child if its container cannot be suppressed; rebuild and record visible tree/body/diagnostic changes. Record unavailable suppression as unverified."
     ],
     "restore": [
-      "Unsuppress the same entity, restore the original driving value and rebuild; compare original geometry, references, hierarchy and diagnostics to baseline.",
-      "Save and reopen again in a fresh process; repeat the hash-bound comparison and record deviations. A single matching measurement is not strict losslessness."
+      "Unsuppress the same entity if suppressed; restore the original driving value on both converted output and native control and rebuild both in the target application.",
+      "Require all child lengths and endpoints within 0.01 mm of baseline and folder child identities, order and count exactly unchanged; compare volume using max(1 mm^3, 0.01% of baseline native volume).",
+      "Save and reopen the restored output in a fresh process; compare the measured baseline, healthy native control, hashes, tree, references, suppression and diagnostics. A single matching measurement is not strict losslessness.",
+      "After all candidate edit and restoration measurements, measure the healthy native control again in the target application. If the control before or after the candidate fails, discard the batch; record both results."
     ],
     "evidence": {
       "measured": [],
@@ -1439,8 +1749,7 @@
         "Record source and output hashes, revision and scope; preserve owners, references, units, placement, constraints and live dependencies.",
         "Use three cases, held-out and invalid; compare save and fresh reopen, healthy controls, feature tree, geometry or domain semantics, driving edit, recompute, restore, suppression and diagnostics.",
         "Require offline conversion without CAD runtime, vendor kernel, network or donor bytes. Bounded alpha and strict lossless qualification are separate.",
-        "All controls, combinations, geometric expectations and refusals are proposals. Open pull request 644 adds discovery tooling, not an authored recipe for this scope; discovery is not capture or acceptance.",
-        "Open PR 656 builds independent refill on discovery and PR 661 changes refill controls; neither claims a structure recipe in its stated scope."
+        "The supplied PR 644 snapshot describes offline discovery tooling, not native acceptance; recheck status and exact recipe ownership before integration. All geometry and controls are unverified."
       ]
     },
     "unresolved_questions": [
@@ -1448,7 +1757,9 @@
       "API member unresolved: which cited authoring, reference readback, save, reopen and measurement members are valid in the target application version?",
       "Are all six catalogue axes applicable to this subfeature, and what are the legal combinations, units and refusal diagnostics? Proposed bounds are not proven vendor limits.",
       "No checked-in measured evidence for this exact scope was found; which independent control corpus, held-out reopens, feature ownership and offline serialization evidence will establish correctness?",
-      "How will this recipe integrate with open PR 644 discovery and PRs 656/661 refill work without attributing implementation to their bounded tooling or duplicating a future recipe?"
+      "How should this recipe integrate with PR 644 discovery without attributing implementation or acceptance to the tooling or duplicating a future recipe?",
+      "Can a missing first guide persist without cascade; otherwise can an invalid neutral graph yield an explicit conversion refusal with no partial result?",
+      "These numeric tolerances are proposed; what oracle precision and control noise justify them?"
     ]
   }
 }

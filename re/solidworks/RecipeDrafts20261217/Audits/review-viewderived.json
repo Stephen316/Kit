@@ -1,0 +1,428 @@
+{
+  "_meta": {
+    "family": "family:viewderived",
+    "reviewed_file": "/tmp/recipe-drafts/viewderived.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent reviewer"
+  },
+  "family:viewderived:projected-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change offset 120 to 130 mm and specify a source dimension with numeric original and edited values and its expected effect. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use offset 89 mm outside the proposed 90–160 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The proposed projected hole is not necessarily visible under hidden-line-removed display, but the display mode is unspecified.",
+        "suggested_fix": "Specify display mode and separately record hole-edge visibility, the projected envelope and alignment."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "parent-to-child horizontal offset and vertical alignment error",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "projected silhouette width and height in sheet coordinates",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible projected hole-edge count under the specified display mode",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:auxiliary-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Edit the selected edge's driving sketch angle from 19 to 24 degrees, and record its true length, orientation and reference identity. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use edge angle 10 degrees outside the proposed 11–43 degree range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "43 degrees is outside the example range and equals 2 x 31 - 19, a linear extrapolation.",
+        "suggested_fix": "Use 26 degrees, which lies within the example range and is not a pairwise midpoint; reserve it from derivation."
+      },
+      {
+        "field": "setup",
+        "severity": "P1",
+        "issue": "The prism is not reproducibly defined: one 30 mm edge and an unspecified asymmetric step do not define a closed profile or unique geometric reference.",
+        "suggested_fix": "Specify all profile vertices or constraints as a function of angle, step dimensions, edge identity, projection direction and placement."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "source edge true length and projected sheet length",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "source edge and auxiliary-view orientation angles",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "auxiliary-view centre position",
+        "unit": "mm",
+        "tolerance": 0.01
+      }
+    ]
+  },
+  "family:viewderived:detail-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change detail boundary radius 12 to 11 mm and model hole diameter 10 to 12 mm; record the boundary and displayed hole size. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use radius 7 mm outside the proposed 8–19 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls. Measure physical sheet geometry separately from model-dimension readback."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "19 mm is outside the 8–16 mm example range and extrapolates beyond it.",
+        "suggested_fix": "Use 13 mm, which lies within the example range and is not a pairwise midpoint."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "parent detail-boundary radius and displayed detail hole diameter in sheet coordinates",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "model hole diameter",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "detail scale factor",
+        "unit": "ratio",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:crop-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change crop radius 12 to 11 mm and model hole diameter 10 to 12 mm; record crop and hole measurements. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use radius 7 mm outside the proposed 8–19 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "19 mm is outside the 8–16 mm example range and extrapolates beyond it.",
+        "suggested_fix": "Use 13 mm, which lies within the example range and is not a pairwise midpoint."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "crop boundary radius and centre in sheet coordinates",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible hole diameter in sheet coordinates",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible geometry outside the crop boundary",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:section-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change cut_x 23 to 21 mm and model hole diameter 10 to 12 mm; record section position, envelope and intersection. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use cut_x 12 mm outside the proposed 13–37 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls. Include a numeric section-hole intersection width, including zero for absence."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "section-line x coordinate and displayed section envelope width and height",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "section hole-intersection width along the 50 mm axis, zero when absent",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible section hole-intersection count",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:aligned-section-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change section-path angle 19 to 24 degrees; measure path, section envelope and hole intersection. If an additional source edit is retained, specify its dimension and before/after geometry. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use bend angle 10 degrees outside the proposed 11–43 degree range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "43 degrees is outside the example range and equals 2 x 31 - 19, a linear extrapolation.",
+        "suggested_fix": "Use 26 degrees, within the example range and not a pairwise midpoint."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "section path leg angle",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "displayed aligned-section envelope width and height",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "hole chord length in section, zero if the path misses",
+        "unit": "mm",
+        "tolerance": 0.01
+      }
+    ]
+  },
+  "family:viewderived:broken-out-section": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change broken-out depth 7 to 12 mm, observe and measure the cavity, and specify any additional source edit with exact values and expected geometry. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use depth 3 mm outside the proposed 4–19 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls. Record the display mode and whether the cavity appears."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "19 mm lies outside the example range and equals 2 x 13 - 7, a linear extrapolation.",
+        "suggested_fix": "Use 11 mm, within the example range and not a pairwise midpoint."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "broken-out depth from front face and boundary radius",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible cavity diameter in sheet coordinates, zero if absent",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "visible cavity count",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:break-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change removed length 13 to 19 mm and bar length 80 to 90 mm without moving the first break line; measure displayed width, gap and model length. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use removed length 6 mm outside the proposed 7–29 mm range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls. Distinguish sheet-space width and gap from the physical model dimension."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "29 mm is beyond the 7–23 mm example range and extrapolates beyond it.",
+        "suggested_fix": "Use 17 mm, within the example range and not a pairwise midpoint."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "displayed broken-view outer width and break gap in sheet coordinates",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "physical model length and removed model span",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "break mark count",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:viewderived:alternate-position-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The procedure never explicitly targets the converted output in the target application; its additional source edit has no named dimension, before/after values, or measurable dependent outcome. The control edit also uses the holdout value without ensuring it remains unseen until expectations are frozen.",
+        "suggested_fix": "Open the converted drawing and converted source in the target application. Change the alternate configuration angle 19 to 24 degrees; measure both tip positions and configuration links. Specify any additional source edit with exact before/after values. Rebuild, measure before and after, then restore the original values, rebuild, save and reopen. Reserve the held-out input until expectations and rules are frozen."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The missing-parent case does not violate any stated control bound. An application opening a file with an unresolved-reference warning is not necessarily a refusal.",
+        "suggested_fix": "Use angle 10 degrees outside the proposed 11–43 degree range; require an explicit recipe-validator rejection with no output. Treat these as experimental bounds, not established native limits, and record native behavior separately."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The measurements have no numeric tolerances, so saved and reopened results are not quantitatively checkable.",
+        "suggested_fix": "Declare the suggested tolerances before capture, measure in the specified coordinates, compare saved and reopened values, and calibrate against independent healthy controls."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "43 degrees is outside the example range and equals 2 x 31 - 19, a linear extrapolation.",
+        "suggested_fix": "Use 26 degrees, within the example range and not a pairwise midpoint."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The tip-coordinate expectation assumes an identifiable point exactly 60 mm from the hinge, but the bar profile and tip reference are unspecified.",
+        "suggested_fix": "Define the bar profile, hinge axis, rotation sign, coordinate frame and identifiable tip point in both configurations."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "primary and alternate tip x and y relative to the hinge",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "primary and alternate configuration angle",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "distinct resolved configuration references",
+        "unit": "count",
+        "tolerance": 0
+      }
+    ]
+  }
+}

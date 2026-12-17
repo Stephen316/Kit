@@ -8,20 +8,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently offset datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently offset datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build each selected A face on an independently dimensioned extrusion, or each selected A datum as an offset plane. Provide an explicit normal-offset driver set to 0 mm initially, +3.7 mm after edit, and 0 mm after restore; preserve reference identity and normal.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B bottom planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B bottom planar face; A front datum plane / B rear planar face; A right planar face / B vertical datum plane; A offset datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -64,7 +65,7 @@
         "entities": "A offset datum plane / B datum plane",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "coincident-mate-invalid",
@@ -72,40 +73,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "The selected planes have zero separation and parallel normals within measured tolerance; record normal orientation and both reference identities. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Signed plane separation 0 +/- 0.001 mm and angle between plane normals modulo 180 degrees 0 +/- 0.01 degree; retain orientation branch and owners.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: The selected planes have zero separation and parallel normals within measured tolerance; record normal orientation and both reference identities. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Signed plane separation 0 +/- 0.001 mm and angle between plane normals modulo 180 degrees 0 +/- 0.01 degree; retain orientation branch and owners.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Edit the offset of the selected fixed-component reference plane by +3.7 mm; if the selected face is not a datum, alter its defining extrusion so the face moves +3.7 mm without changing its normal.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted A normal-offset driver 0 -> +3.7 -> 0 mm. Default driver values are 0 -> 3.7 -> 0 mm.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Plane separation 0 -> 0 -> 0 mm within 0.001 mm; compare owners and relation with the independently edited source. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: The selected planes have zero separation and parallel normals within measured tolerance; record normal orientation and both reference identities.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Signed plane separation 0 +/- 0.001 mm and angle between plane normals modulo 180 degrees 0 +/- 0.01 degree; retain orientation branch and owners. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted A normal-offset driver 0 -> +3.7 -> 0 mm. Default driver values are 0 -> 3.7 -> 0 mm.",
+      "Compare restored values to baseline: Plane separation 0 -> 0 -> 0 mm within 0.001 mm; compare owners and relation with the independently edited source. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
-        "Open PR 242 (https://github.com/TryUniCAD/Kit/pull/242) claims one aligned coincident-and-distance planar pair; PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims a read-only ordered parallel/distance/coincident group. These are bounded observations, not this general authoring recipe.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 242 (https://github.com/TryUniCAD/Kit/pull/242) claims one aligned coincident-and-distance planar pair; PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims a read-only ordered parallel/distance/coincident group. These are bounded observations, not this general authoring recipe.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -116,7 +119,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "How can the broader cases be compared with PR 242’s exact-receipt aligned planar pair without replaying its inputs as new qualification, and with PR 261’s bounded cold-reader group?"
     ]
   },
@@ -129,20 +132,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build every selected A face on a separate boss supported on an angle-driven plane. Use an auxiliary angle-driven plane coincident at baseline with the named front or offset datum, never an immutable default plane. Hinge the selected reference about an in-plane axis, with angular driver 0 -> 7 -> 0 degrees relative to its nominal orientation. Reject and do not qualify combinations that cannot be constructed.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B bottom planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B bottom planar face; A front datum plane / B rear planar face; A right planar face / B vertical datum plane; A offset datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -185,7 +189,7 @@
         "entities": "A offset datum plane / B datum plane",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "parallel-mate-invalid",
@@ -193,40 +197,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "The selected plane normals have absolute dot product near one, while their separation and available translation are recorded independently. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Plane-normal angle modulo 180 degrees 0 +/- 0.01 degree; compare signed separation with the corresponding source state within 0.001 mm.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: The selected plane normals have absolute dot product near one, while their separation and available translation are recorded independently. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Plane-normal angle modulo 180 degrees 0 +/- 0.01 degree; compare signed separation with the corresponding source state within 0.001 mm.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Rotate the selected fixed-component datum about a transverse axis by +7 degrees; for a face, change the face-defining feature so its normal rotates by the same amount.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted A reference angle driver 0 -> +7 -> 0 degrees from its nominal orientation. Default driver values are 0 -> 7 -> 0 degrees.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Normal mismatch modulo 180 is 0 -> 0 -> 0 degrees within 0.01 degree; compare separation and pose with the independently edited source. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: The selected plane normals have absolute dot product near one, while their separation and available translation are recorded independently.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Plane-normal angle modulo 180 degrees 0 +/- 0.01 degree; compare signed separation with the corresponding source state within 0.001 mm. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted A reference angle driver 0 -> +7 -> 0 degrees from its nominal orientation. Default driver values are 0 -> 7 -> 0 degrees.",
+      "Compare restored values to baseline: Normal mismatch modulo 180 is 0 -> 0 -> 0 degrees within 0.01 degree; compare separation and pose with the independently edited source. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
-        "Open PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims read-only recovery of one ordered parallel/distance/coincident group, not this general authoring recipe.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims read-only recovery of one ordered parallel/distance/coincident group, not this general authoring recipe.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -237,7 +243,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "How can broader parallel cases be compared with the bounded cold ordered group in PR 261 without treating that read-only slice as full authoring qualification?"
     ]
   },
@@ -250,20 +256,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide top/front/right planar faces and three orthogonal datum planes plus an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Provide top/front/right planar faces and three orthogonal datum planes plus an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build every selected A face on a separate boss supported on an angle-driven plane. Use an auxiliary angle-driven plane coincident at baseline with the named front or rotated datum, never an immutable default plane. Hinge the selected reference about an in-plane axis, with angular driver 0 -> 7 -> 0 degrees relative to its nominal orientation. Reject and do not qualify combinations that cannot be constructed.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B front planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B front planar face; A front datum plane / B top planar face; A right planar face / B horizontal datum plane; A rotated datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -306,7 +313,7 @@
         "entities": "A rotated datum plane / B datum plane",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "perpendicular-mate-invalid",
@@ -314,40 +321,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "The selected plane normals have dot product near zero; record their normals and retained free translations. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Plane-normal angle 90 +/- 0.01 degree; compare placement and mobility with the corresponding source state.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: The selected plane normals have dot product near zero; record their normals and retained free translations. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Plane-normal angle 90 +/- 0.01 degree; compare placement and mobility with the corresponding source state.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Rotate the selected fixed-component datum about a transverse axis by +7 degrees; for a face, change its defining feature to rotate the normal by the same amount.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted A reference angle driver 0 -> +7 -> 0 degrees from its nominal orientation. Default driver values are 0 -> 7 -> 0 degrees.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Plane-normal angle 90 -> 90 -> 90 degrees within 0.01 degree; compare references and pose with the independently edited source. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: The selected plane normals have dot product near zero; record their normals and retained free translations.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Plane-normal angle 90 +/- 0.01 degree; compare placement and mobility with the corresponding source state. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted A reference angle driver 0 -> +7 -> 0 degrees from its nominal orientation. Default driver values are 0 -> 7 -> 0 degrees.",
+      "Compare restored values to baseline: Plane-normal angle 90 -> 90 -> 90 degrees within 0.01 degree; compare references and pose with the independently edited source. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
         "No exact-scope recipe or named PR claim was found in the checked inventory.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -358,7 +367,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?"
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?"
     ]
   },
   "family:standardmate:tangent-mate": {
@@ -370,20 +379,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "On separate components construct a block with planar faces and a cylindrical boss and a block with a cylindrical boss and spherical boss; make the working radius one half the fixture size. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Construct editable working cylinders on both parts, a working sphere on B, and the necessary A/B planar faces. Initial working radius is s/2, where s=fixture_size_mm. Dimension A cylinder radius independently so it can increase 3.7 mm without breaking its boss; each selected A planar face has an independent normal-offset driver initially 0 mm. Put bosses on sufficiently large attached pads, record body counts, and preserve selected references. Contact-side options and acceptance remain unverified.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A planar top face / B outer cylindrical face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A planar top face / B outer cylindrical face; A outer cylindrical face / B planar front face; A planar top face / B spherical face; A outer cylindrical face / B outer cylindrical face."
       },
       {
         "name": "fixture_size_mm",
@@ -426,7 +436,7 @@
         "entities": "A outer cylindrical face / B outer cylindrical face",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "tangent-mate-invalid",
@@ -434,40 +444,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "The chosen surfaces touch without penetration at the proposed contact and the surface normals agree up to sign there; record their radius, contact side and reference owners. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Signed closest-surface gap at intended contact (negative for penetration) 0 +/- 0.001 mm; normal angle mismatch modulo 180 degrees 0 +/- 0.01 degree; record contact side and owners.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: The chosen surfaces touch without penetration at the proposed contact and the surface normals agree up to sign there; record their radius, contact side and reference owners. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Signed closest-surface gap at intended contact (negative for penetration) 0 +/- 0.001 mm; normal angle mismatch modulo 180 degrees 0 +/- 0.01 degree; record contact side and owners.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Change the fixed-component selected cylinder or sphere radius by +3.7 mm; for a fixed planar face, shift its defining plane +3.7 mm along its normal.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "For selected A cylinder radius use s/2 -> s/2+3.7 -> s/2 mm; for selected A plane offset use 0 -> +3.7 -> 0 mm, with s the case fixture size. For the default A plane use 0 -> 3.7 -> 0 mm offset; for example 2's A cylinder use radius 14.5 -> 18.2 -> 14.5 mm.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Signed contact gap 0 -> 0 -> 0 mm within 0.001 mm and contact-normal mismatch modulo 180 0 -> 0 -> 0 degrees within 0.01 degree; compare contact side and owners. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: The chosen surfaces touch without penetration at the proposed contact and the surface normals agree up to sign there; record their radius, contact side and reference owners.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Signed closest-surface gap at intended contact (negative for penetration) 0 +/- 0.001 mm; normal angle mismatch modulo 180 degrees 0 +/- 0.01 degree; record contact side and owners. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. For selected A cylinder radius use s/2 -> s/2+3.7 -> s/2 mm; for selected A plane offset use 0 -> +3.7 -> 0 mm, with s the case fixture size. For the default A plane use 0 -> 3.7 -> 0 mm offset; for example 2's A cylinder use radius 14.5 -> 18.2 -> 14.5 mm.",
+      "Compare restored values to baseline: Signed contact gap 0 -> 0 -> 0 mm within 0.001 mm and contact-normal mismatch modulo 180 0 -> 0 -> 0 degrees within 0.01 degree; compare contact side and owners. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
         "No exact-scope recipe or named PR claim was found in the checked inventory.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -478,7 +490,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "Are both cylinder-cylinder and sphere-plane candidates accepted, and which inside/outside contact and flip choices are available?"
     ]
   },
@@ -491,20 +503,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "On each cuboid make a through bore, an outside cylindrical boss and a reference axis through a cylindrical feature; their nominal diameters equal the fixture size. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Let s=fixture_size_mm. On each part construct a single 4s by 4s by s block. Drill a z-directed through bore of diameter s at nominal (x,y)=(-s,0), and add a separate attached z-directed shaft of diameter 0.8s and length s at nominal (x,y)=(+s,0). They do not intersect or close the bore; initial bore web is at least 0.5s and radial clearance to the opposing part's shaft is 0.1s. Create reference axes through the appropriate cylindrical feature. Drive the selected A bore, shaft or associated reference axis with its own transverse x-offset, initially 0 mm from its feature's nominal center; edit to +3.7 mm then restore to 0 mm. At the minimum s=8 mm the shifted shaft edge retains 1.1 mm margin to the block boundary and bore retains at least 4 mm web. Check each remains one connected solid and record axes and reference identities; rejected or broken fixtures do not qualify.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A bore cylindrical face / B shaft cylindrical face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A bore cylindrical face / B shaft cylindrical face; A shaft cylindrical face / B bore cylindrical face; A reference axis / B bore cylindrical face; A reference axis / B reference axis."
       },
       {
         "name": "fixture_size_mm",
@@ -547,7 +560,7 @@
         "entities": "A reference axis / B reference axis",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "concentric-mate-invalid",
@@ -555,40 +568,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "The selected axes are collinear: axis cross product and perpendicular line-to-line offset are near zero; measure axial sliding and rotation separately. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Shortest distance between selected axes 0 +/- 0.001 mm and axis angle modulo 180 degrees 0 +/- 0.01 degree; separately record axial sliding and rotation.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: The selected axes are collinear: axis cross product and perpendicular line-to-line offset are near zero; measure axial sliding and rotation separately. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Shortest distance between selected axes 0 +/- 0.001 mm and axis angle modulo 180 degrees 0 +/- 0.01 degree; separately record axial sliding and rotation.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Translate the center of the fixed-component bore, boss or reference axis by +3.7 mm perpendicular to its axis without changing its direction.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted A transverse axis-position driver x=0 -> +3.7 -> 0 mm relative to its block center. Default axis offset values are 0 -> 3.7 -> 0 mm from the selected feature's nominal center.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Selected-axis distance 0 -> 0 -> 0 mm within 0.001 mm and angular mismatch modulo 180 0 -> 0 -> 0 degrees within 0.01 degree; record positions and owners. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: The selected axes are collinear: axis cross product and perpendicular line-to-line offset are near zero; measure axial sliding and rotation separately.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Shortest distance between selected axes 0 +/- 0.001 mm and axis angle modulo 180 degrees 0 +/- 0.01 degree; separately record axial sliding and rotation. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted A transverse axis-position driver x=0 -> +3.7 -> 0 mm relative to its block center. Default axis offset values are 0 -> 3.7 -> 0 mm from the selected feature's nominal center.",
+      "Compare restored values to baseline: Selected-axis distance 0 -> 0 -> 0 mm within 0.001 mm and angular mismatch modulo 180 0 -> 0 -> 0 degrees within 0.01 degree; record positions and owners. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
         "No exact-scope recipe or named PR claim was found in the checked inventory.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -599,7 +614,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "Which axis/face pairs support rotational locking, and does the lock remove only axial rotation?"
     ]
   },
@@ -612,20 +627,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently offset datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "undefined",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B bottom planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B bottom planar face; A front datum plane / B rear planar face; A right planar face / B vertical datum plane; A offset datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -680,48 +696,51 @@
         "fixture_size_mm": 61,
         "distance_mm": 51.9
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. The held-out mate value 51.9 is distinct and is not a pairwise midpoint of 11.3, 22.7, 38.1. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. The held-out mate value 51.9 is distinct and is neither a pairwise midpoint nor a two-point linear extrapolation of 11.3, 22.7, 38.1. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "distance-mate-invalid",
       "values": {
         "entities": "A selected entity with B occurrence missing",
-        "fixture_size_mm": 17
+        "fixture_size_mm": 17,
+        "distance_mm": 11.3
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "Measure the separation of the selected parallel planes and compare it with the read-back mate distance; record side, normals and explicit length units. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Signed plane separation matches the displayed mate distance on its recorded side and branch within 0.001 mm; plane-normal angle modulo 180 degrees 0 +/- 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: Measure the separation of the selected parallel planes and compare it with the read-back mate distance; record side, normals and explicit length units. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Signed plane separation matches the displayed mate distance on its recorded side and branch within 0.001 mm; plane-normal angle modulo 180 degrees 0 +/- 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Edit the displayed mate distance to its baseline plus 3.7 mm and record the new expression.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted displayed distance d -> d+3.7 -> d mm with d the original distance_mm and branch unchanged. For the default case the displayed distance and absolute separation are 11.3 -> 15.0 -> 11.3 mm.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Signed separation sign*d -> sign*(d+3.7) -> sign*d mm within 0.001 mm and normal mismatch modulo 180 stays 0 +/- 0.01 degree; record branch and sign. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: Measure the separation of the selected parallel planes and compare it with the read-back mate distance; record side, normals and explicit length units.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Signed plane separation matches the displayed mate distance on its recorded side and branch within 0.001 mm; plane-normal angle modulo 180 degrees 0 +/- 0.01 degree. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted displayed distance d -> d+3.7 -> d mm with d the original distance_mm and branch unchanged. For the default case the displayed distance and absolute separation are 11.3 -> 15.0 -> 11.3 mm.",
+      "Compare restored values to baseline: Signed separation sign*d -> sign*(d+3.7) -> sign*d mm within 0.001 mm and normal mismatch modulo 180 stays 0 +/- 0.01 degree; record branch and sign. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
-        "Open PR 242 (https://github.com/TryUniCAD/Kit/pull/242) claims a single receipt-bound aligned positive distance mate paired with a coincident mate; PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims read-only recovery of one ordered parallel/distance/coincident group. Neither covers this general recipe.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 242 (https://github.com/TryUniCAD/Kit/pull/242) claims a single receipt-bound aligned positive distance mate paired with a coincident mate; PR 261 (https://github.com/TryUniCAD/Kit/pull/261) claims read-only recovery of one ordered parallel/distance/coincident group. Neither covers this general recipe.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -732,7 +751,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "How can the broader cases be compared with PR 242’s exact-receipt aligned planar pair without replaying its inputs as new qualification, and with PR 261’s bounded cold-reader group?"
     ]
   },
@@ -745,20 +764,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide top/front/right planar faces and three orthogonal datum planes plus an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "undefined",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B front planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B front planar face; A front datum plane / B top planar face; A right planar face / B horizontal datum plane; A rotated datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -813,48 +833,51 @@
         "fixture_size_mm": 61,
         "angle_deg": 149.3
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. The held-out mate value 149.3 is distinct and is not a pairwise midpoint of 23.7, 52.9, 113.1. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. The held-out mate value 149.3 is distinct and is neither a pairwise midpoint nor a two-point linear extrapolation of 23.7, 52.9, 113.1. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "angle-mate-invalid",
       "values": {
         "entities": "A selected entity with B occurrence missing",
-        "fixture_size_mm": 17
+        "fixture_size_mm": 17,
+        "angle_deg": 23.7
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "Measure the angle between oriented selected plane normals and compare it with the displayed mate angle, recording whether the application selects the supplementary or signed solution. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Oriented plane-normal angle compared to the displayed angle after recorded signed or supplementary branch mapping differs by at most 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: Measure the angle between oriented selected plane normals and compare it with the displayed mate angle, recording whether the application selects the supplementary or signed solution. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Oriented plane-normal angle compared to the displayed angle after recorded signed or supplementary branch mapping differs by at most 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "For each independent translation and rotation direction attempt a repeatable 1 mm or 1 degree drag of B; measure actual delta and compare with the same source-control probe within 0.001 mm and 0.01 degree. Record observed free and constrained directions; do not presume free directions are fixed.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Edit the displayed mate angle to its baseline plus 7 degrees and record the new expression and solution branch.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Converted displayed mate angle a -> a+7 -> a degrees with a the original angle_deg and original solution branch. For the default case the displayed angle and branch-mapped plane angle are 23.7 -> 30.7 -> 23.7 degrees.",
+      "Rebuild the converted output and independently apply the same edit to the source control. Branch-mapped plane-normal angle a -> a+7 -> a degrees within 0.01 degree; record signed or supplementary normalization. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: Measure the angle between oriented selected plane normals and compare it with the displayed mate angle, recording whether the application selects the supplementary or signed solution.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Oriented plane-normal angle compared to the displayed angle after recorded signed or supplementary branch mapping differs by at most 0.01 degree. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Converted displayed mate angle a -> a+7 -> a degrees with a the original angle_deg and original solution branch. For the default case the displayed angle and branch-mapped plane angle are 23.7 -> 30.7 -> 23.7 degrees.",
+      "Compare restored values to baseline: Branch-mapped plane-normal angle a -> a+7 -> a degrees within 0.01 degree; record signed or supplementary normalization. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
         "No exact-scope recipe or named PR claim was found in the checked inventory.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -865,7 +888,7 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
       "How are obtuse angles and supplementary or reversed branches normalized on save and reopen?"
     ]
   },
@@ -878,20 +901,21 @@
     ],
     "setup": [
       "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities.",
-      "Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an offset datum plane on each cuboid; start the two occurrence origins at distinct nonzero placements. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement.",
+      "Place A origin at (10,20,30) mm and B at (20,25,37) mm, both initially unrotated. Read back relative transform A^-1 B as translation (10,5,7) mm and identity rotation after mating; if solver moves an occurrence so this does not hold, record it and do not qualify this numeric fixture.",
       "Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value.",
       "Rebuild; record mate name, actual references, configuration, suppression, placement, relative pose, geometry, diagnostics and proposed mobility probes. Save, close, and hash the assembly and both complete part files with application build, source revision, units and selected options.",
       "Use identical healthy control(s) immediately before and after each batch. Keep corpus authoring separate from offline conversion, and run conversion without a CAD runtime, vendor kernel, network, or donor bytes. Record tool revision, explicit scope and hashes of all inputs and outputs; do not count an unsupported conversion as a pass.",
-      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply."
+      "On separate controls repeat the default with each available alignment/flip state, each available rotation-lock state and relevant values one factor at a time; measure solved degrees of freedom via visible drag/rebuild probes. Record unsupported combinations rather than presuming catalogue options apply.",
+      "Check the complete converted assembly and converted companion parts in a fresh target-application process between matching healthy vendor controls, measured before and after; if either control fails discard the batch. Independently edit the matching source control through the same states. Refused, missing or partial offline conversion is unqualified, not success."
     ],
     "controls": [
       {
         "name": "entities",
         "unit": "choice",
-        "min": null,
-        "max": null,
+        "min": 2,
+        "max": 2,
         "default": "A top planar face / B bottom planar face",
-        "notes": "Proposed concrete fixed-A / floating-B selections. These four pairs are candidate valid selections, not an established legal domain."
+        "notes": "Proposed recipe bound: exactly two references, one owned by each distinct A/B occurrence, not a verified vendor limit. Candidate pairs: A top planar face / B bottom planar face; A front datum plane / B rear planar face; A right planar face / B vertical datum plane; A offset datum plane / B datum plane."
       },
       {
         "name": "fixture_size_mm",
@@ -934,7 +958,7 @@
         "entities": "A offset datum plane / B datum plane",
         "fixture_size_mm": 61
       },
-      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to or a pairwise midpoint of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
+      "why_independent": "Uses a fourth, previously unseen entity pair and fixture dimension 61 mm, not equal to, a pairwise midpoint, or a two-point linear extrapolation of 17, 29 or 43 mm. Keep it sealed until the other cases establish the hypothesis."
     },
     "invalid": {
       "id": "lock-mate-invalid",
@@ -942,40 +966,42 @@
         "entities": "A selected entity with B occurrence missing",
         "fixture_size_mm": 17
       },
-      "why_invalid": "The second component and its reference are missing, so a mate requiring two independently owned entities cannot be constructed; the fixture size itself remains valid."
+      "why_invalid": "Only the A reference is selected; missing B gives cardinality one, outside the proposed recipe bound of exactly two references from distinct A/B owners. The numeric inputs remain within proposed bounds. This is not a proven vendor limit."
     },
-    "expected_refusal": "The UI should refuse the incomplete two-owner mate selection or show a visible error and must not produce a healthy, resolved mate. Capture the exact prompt or diagnostic; if it is silently accepted, classify that as an unexpected result. The matching healthy control must save and reopen with a resolved mate and no rebuild error.",
+    "expected_refusal": "Create the same two-part fixture as example 1, select only its A reference, omit B, and invoke the mate command with other values valid. Capture the disabled confirmation or visible error and verify that no resolved mate is created; silent acceptance is unexpected. In a separate healthy control select both example-1 references, accept, save and reopen a resolved mate with no rebuild error. If the healthy control fails, discard the batch.",
     "saved_observations": [
-      "Record the mate tree node, type, suppression/error state, both selected entity owners, configuration, read-back options and displayed value where applicable; compare with the intended case and the healthy control.",
-      "Record all six relative rigid-transform components; a controlled translation and rotation attempt should leave the locked relative transform unchanged. Measure and record both component placements and any remaining permitted translation/rotation with a repeatable drag probe; a wrong owner, lost mate, changed geometry or unexpected diagnostic is a failure.",
-      "Record source file hashes, app build, authoring revision, units, feature tree, component geometry and saved state. Independently compare the generated offline output with the source when a supported conversion exists; missing output or unresolved semantics is not acceptance."
+      "Measure the saved source and complete converted output: Relative translation and orientation are compared to source within 0.001 mm per coordinate and 0.01 degree; attempt 1 mm translation and 1 degree rotation along each independent axis, with locked relative change at most 0.001 mm and 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "Apply the 1 mm and 1 degree lock probes above.",
+      "Record application build, units, file hashes and all state values. Unsupported conversion, repair, empty tree, missing component or zero bodies is not acceptance."
     ],
     "reopened_observations": [
-      "Close and reopen the assembly with the exact companion part files resolved. Verify the same mate node, references and owning occurrences, options, value, placement, suppression and error state; compare against the saved source and healthy controls.",
-      "Remeasure: Record all six relative rigid-transform components; a controlled translation and rotation attempt should leave the locked relative transform unchanged. Probe the same permitted movements and record any rebuild error, missing reference, changed position or unexpected degree of freedom as a failure.",
-      "Repeat the target-application check on the complete offline output and its sibling files, if conversion exists; distinguish target failure from an unsupported conversion refusal."
+      "Reopen converted assembly and exact converted companions in a fresh target process bracketed by healthy controls. Compare to an independently reopened source control at baseline, edited and restored states: Relative translation and orientation are compared to source within 0.001 mm per coordinate and 0.01 degree; attempt 1 mm translation and 1 degree rotation along each independent axis, with locked relative change at most 0.001 mm and 0.01 degree.",
+      "Proposed tolerances, calibrate against repeated healthy-control noise before acceptance: source versus output body count difference 0 count; volume difference <= max(0.0001 mm^3, 0.0001% of source volume); center-of-mass difference <= 0.001 mm per coordinate in the same assembly frame. Compare relative translation to 0.001 mm per coordinate and orientation to 0.01 degree. Record driver values, tree, reference owners, options, suppression and diagnostics; wrong reference, missing body or error fails.",
+      "Apply the 1 mm and 1 degree lock probes above.",
+      "Compare saved/reopened tree and all recorded numeric values at these tolerances. Lost mate, changed branch, missing component, error, repair or tolerance breach fails."
     ],
     "driving_edit": [
-      "Reopen the saved healthy baseline and record its original edit value, selected references, component transforms and mate state.",
-      "Temporarily unfix A, move and rotate A by a recorded nonzero rigid transform, then fix A again; retain the lock and observe the relative transform of B.",
-      "Rebuild; record the edited value, owner/selection identities, component transforms, mate error state and the geometry/mobility measurement."
+      "Open the converted assembly and converted companion parts in the target application; independently open a matching source control. Record both reference owners, options, branch, driver and measured baseline; never substitute a vendor-authored control for the converted output.",
+      "Temporarily unfix converted A, translate its origin by (+3,+4,+5) mm and rotate +7 degrees about its local z axis; refix A with lock retained, then restore its initial pose. This is only a motion probe, not proof of a live parameter.",
+      "Rebuild the converted output and independently apply the same edit to the source control. A origin (10,20,30) -> (13,24,35) -> (10,20,30) mm; A rotation 0 -> 7 -> 0 degrees about z. Relative translation stays (10,5,7) mm and rotation identity within 0.001 mm and 0.01 degree. B origin (20,25,37) -> (13+10cos7deg-5sin7deg,24+10sin7deg+5cos7deg,42) -> (20,25,37) mm; B rotation 0 -> 7 -> 0 degrees. Rejection leaves qualification unresolved. Record actual values; the numbers here are proposed, not measured."
     ],
     "recompute": [
-      "After the driving edit, force a rebuild and measure the selected geometry and relative component pose against the edited intent: Record all six relative rigid-transform components; a controlled translation and rotation attempt should leave the locked relative transform unchanged.",
-      "Suppress the mate and rebuild; record the tree state and any additional motion, then unsuppress and rebuild. The mate must return to a resolved state and the target relationship; a rebuild error, missing owner or changed branch differs from the healthy control.",
-      "Save, close and reopen the edited state; independently repeat the relation, placement, reference, mobility and diagnostic measurements."
+      "Force rebuild of converted output and independently edited source. Relative translation and orientation are compared to source within 0.001 mm per coordinate and 0.01 degree; attempt 1 mm translation and 1 degree rotation along each independent axis, with locked relative change at most 0.001 mm and 0.01 degree. Apply the numeric body-property, pose and mobility tolerances in saved_observations.",
+      "Record identities, branch, driver, body count, volume, center of mass, pose and rebuild diagnostics. Suppress and unsuppress only where supported; rebuild and compare to the source. Record rejection or lost reference as failure.",
+      "Save both assemblies and companions; close and reopen edited converted output in a fresh target process between healthy controls and repeat reopened_observations. Missing output or failed control is not acceptance."
     ],
     "restore": [
-      "Restore the recorded original driving value or rigid placement, unsuppress the mate if needed, and rebuild.",
-      "Check that the original references, options, value, relative transform, relation and movement probes return within measured tolerance and no new diagnostic remains.",
-      "Save, close and reopen once more and compare the restored state against the original healthy control and its hashes; record changed file hashes without requiring byte identity."
+      "Restore the converted driver or pose and rebuild, and perform the same restore on the independently edited source control. Temporarily unfix converted A, translate its origin by (+3,+4,+5) mm and rotate +7 degrees about its local z axis; refix A with lock retained, then restore its initial pose. This is only a motion probe, not proof of a live parameter.",
+      "Compare restored values to baseline: A origin (10,20,30) -> (13,24,35) -> (10,20,30) mm; A rotation 0 -> 7 -> 0 degrees about z. Relative translation stays (10,5,7) mm and rotation identity within 0.001 mm and 0.01 degree. B origin (20,25,37) -> (13+10cos7deg-5sin7deg,24+10sin7deg+5cos7deg,42) -> (20,25,37) mm; B rotation 0 -> 7 -> 0 degrees. Rejection leaves qualification unresolved. Repeat source/output body-property, reference, pose and drag comparisons at stated tolerances; save all companion parts and close.",
+      "Reopen restored output in a fresh target process between healthy controls, repeat reopened_observations against restored source, and record all numbers and failures. Hashes record provenance and need not match."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All dimensions, selections, settings, expected relations, acceptance behavior and refusals in this recipe are proposed and have not been captured or verified for these cases.",
         "No exact-scope recipe or named PR claim was found in the checked inventory.",
-        "Open PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
+        "Unverified research lead, not current-state or measured evidence: PR 654 (https://github.com/TryUniCAD/Kit/pull/654) claims bounded nested mate reads; PR 665 (https://github.com/TryUniCAD/Kit/pull/665) claims pinned component linking with mate-bearing assemblies; PR 236 (https://github.com/TryUniCAD/Kit/pull/236) expressly rejects mates in its nested publication profile. These are separate boundaries, not complete mate qualification.",
         "Catalogue options are research axes, not verified legal values. Use checked-in FeaturePlan.json family:standardmate and this exact subfeature as the source of options and acceptance; no per-case measured native evidence was found in the inspected checkout.",
         "Require separate bounded-alpha and strict-lossless qualification; passing source authoring, a bounded reader, or one receipt does not establish either."
       ]
@@ -986,8 +1012,9 @@
       "What exact solved degrees of freedom, drag directions, rebuild diagnostics and suppression/unsuppression behavior does a healthy vendor control report?",
       "API member unresolved: which documented authoring and read-back members correspond to the recorded UI actions, selections and diagnostics?",
       "Can complete source and output owner/reference graphs be regenerated offline without donor data and independently accepted after saved reopen, edit and restore on a held-out case?",
-      "How should the bounded assembly research in open PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
-      "Does a lock mate accept each proposed face/datum selection and retain a relative transform when the fixed occurrence is temporarily freed and moved?"
+      "How should the bounded assembly research in PRs 654 and 665 and mate-rejecting assembly publication in PR 236 interact with this new recipe without claiming their slices qualify it?",
+      "Does a lock mate accept each proposed face/datum selection and retain a relative transform when the fixed occurrence is temporarily freed and moved?",
+      "Can a true live driving dimension or parameter move the locked converted assembly and rebuild? The temporary-unfix transform is only a motion probe and is not parametric qualification."
     ]
   },
   "_meta": {
@@ -995,7 +1022,7 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only prefix was provided)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite standardmate recipe drafter",
     "scope_ids": [
       "family:standardmate:coincident-mate",
@@ -1008,11 +1035,76 @@
       "family:standardmate:lock-mate"
     ],
     "notes": [
-      "Eight exact catalogue subfeature IDs, all stages unverified; family and repeated subfeature dependency lists deduplicated.",
-      "The existing checked-in FeatureRecipeSpecs excludes assembly; no exact standard-mate recipe was found. No matching planning Links.json entries were found.",
-      "Open PR 644 provides discovery infrastructure, not new exact-scope recipes. Open PR 242 covers a bounded aligned coincident/distance pair; PR 261 covers a bounded cold parallel/distance/coincident reader, not broad recipes.",
-      "The supplied evidence index excludes this family, so an empty measured list is not proof of no other evidence. No live CAD, native capture, offline conversion or target acceptance was executed.",
-      "Catalogue hash for assignment revision was supplied only as the displayed prefix; it has not been reconstructed or asserted as a full hash."
-    ]
+      "Catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Eight catalogue subfeatures remain unverified. No live CAD, conversion, native capture or target acceptance was performed.",
+      "PR references in proposed evidence are research leads rather than measurements or current-state evidence; verify scope and status independently."
+    ],
+    "revision_log": {
+      "family:standardmate:coincident-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Run the complete sequence on the converted assembly and companion parts in the target application; record before/after/restored driver, references and relation, comparing with an independently edited source control. Never qualify an unsupported conversion.",
+          "P1 saved_observations / reopened_observations: Use the proposed measurement definitions for saved, reopened, edited and restored output in a fresh target process between healthy controls; calibrate proposed tolerances against control noise.",
+          "P2 controls / invalid: Define the proposed candidate set and require exactly two references, one from each distinct occurrence; explicitly identify the missing-B selection as outside that recipe bound, not a proven vendor limit."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:parallel-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Run edit, rebuild and restore on converted output and companions against a source control; construct each selected A reference with an explicit angle driver, record its values and reference identity in all states, and leave rejected combinations unqualified.",
+          "P1 saved_observations / reopened_observations: Apply the proposed definitions across source/output saved, reopened, edited and restored states; measure the target output in a fresh process between healthy controls and calibrate tolerances against noise.",
+          "P2 controls / invalid: Define a proposed selection domain requiring exactly two references owned by distinct A/B occurrences, explain that the invalid case violates it, and retain the observable refusal versus healthy control."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:perpendicular-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Run the complete cycle on converted assembly and parts against an independently edited source control; make each selected A plane or face explicitly angle-driven and record its driver and reference identity before, after and restored.",
+          "P1 saved_observations / reopened_observations: Use the proposed quantitative definitions after save, fresh-process target reopen, edit and restore; bracket target measurement with healthy controls and calibrate against noise.",
+          "P2 controls / invalid: Define the proposed selection domain as exactly two references from distinct A/B occurrences, record that missing B violates it, and retain the observable refusal and healthy comparison."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:tangent-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Edit and restore converted output and companions in the target app against an independently edited source control; record driver, references, contact side, distance and normals in each state.",
+          "P1 saved_observations / reopened_observations: Define signed closest-surface gap and normal angle at contact with proposed tolerances; measure body properties and pose after save, fresh-process reopen, edit and restore between healthy controls; calibrate tolerances.",
+          "P2 controls / invalid: Declare the proposed candidate set and exactly two references from distinct A/B occurrences as the recipe domain; identify missing B as outside it and keep the observable refusal."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:concentric-mate": {
+        "addressed": [
+          "P1 setup: Define a reproducible solid with positive bore wall thickness and, where physical clearance is intended, shaft diameter smaller than bore diameter; dimension feature positions and axis drivers independently of outer size and inspect body counts.",
+          "P1 driving_edit / recompute / restore: Create an explicit transverse axis-position driver; edit, rebuild and restore converted output and companions in the target app, comparing driver and axis measurements against an independently edited source control.",
+          "P1 saved_observations / reopened_observations: Use proposed axis, pose and body-property definitions across saved, fresh-process reopened, edited and restored output; bracket measurements with healthy controls and calibrate tolerances.",
+          "P2 controls / invalid: Declare candidate entity pairs and exactly two references from distinct A/B owners as proposed recipe bounds; identify missing B as outside them."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:distance-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Perform edit/rebuild/save/reopen/restore on converted assembly and companion parts in the target app. Record driver and signed plane separation before, at baseline + 3.7 mm, and restored; compare with an independently edited source control.",
+          "P1 saved_observations / reopened_observations: Measure proposed quantities after save, fresh-process target reopen, edit and restore; bracket target measurement with healthy controls and calibrate provisional tolerances against noise.",
+          "P2 controls / invalid: Declare exactly two distinct-owner references as a proposed selection bound and include valid distance_mm. Retain the observable refusal versus healthy control; do not claim the proposed bound is a verified vendor limit."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:angle-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Run the edit in the target app on converted output; record original angle, +7 degree result, restored angle and plane angle/branch; compare with an independently edited source control.",
+          "P1 saved_observations / reopened_observations: Use proposed definitions on saved, fresh-process reopened, edited and restored output between healthy controls; explicitly account for signed or supplementary branch normalization and calibrate tolerances.",
+          "P2 controls / invalid: Declare exactly two distinct-owner references as a proposed selection bound and give the missing-B case a valid angle_deg; retain the visible refusal and do not present the bound as proven."
+        ],
+        "rejected": []
+      },
+      "family:standardmate:lock-mate": {
+        "addressed": [
+          "P1 driving_edit / recompute / restore: Use converted assembly and companions in the target app and an independently edited source control. Prescribe translation and rotation and before/after/restored component and relative poses; establish if moving temporarily unfixed A is feasible and test a live driver or mark parametric qualification unresolved.",
+          "P1 saved_observations / reopened_observations: Record relative transform and defined attempted displacements with numerical thresholds, plus source/output body properties, after save, fresh-process reopen, edit and restore. Bracket measurement with healthy controls and calibrate tolerances.",
+          "P2 controls / invalid: Define the proposed candidate set and require exactly two references from distinct A/B occurrences; specify missing B violates the recipe bound, retaining visible rejection against healthy control."
+        ],
+        "rejected": []
+      }
+    }
   }
 }

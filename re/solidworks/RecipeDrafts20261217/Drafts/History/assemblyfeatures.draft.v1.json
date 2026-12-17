@@ -1,0 +1,1043 @@
+{
+  "_meta": {
+    "family": "family:assemblyfeatures",
+    "scope_ids": [
+      "family:assemblyfeatures:assembly-cut",
+      "family:assemblyfeatures:assembly-hole",
+      "family:assemblyfeatures:assembly-hole-series",
+      "family:assemblyfeatures:assembly-fillet",
+      "family:assemblyfeatures:assembly-chamfer",
+      "family:assemblyfeatures:assembly-weld-bead",
+      "family:assemblyfeatures:exploded-view",
+      "family:assemblyfeatures:explode-line-sketch",
+      "family:assemblyfeatures:interference-detection",
+      "family:assemblyfeatures:clearance-verification"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only this prefix was supplied)",
+    "generated_by": "Hoplite assemblyfeatures recipe drafter",
+    "notes": [
+      "All bounds, examples, expected results, UI behavior and acceptance procedures are proposed and unverified. No CAD session or new capture was run.",
+      "Catalogue research axes for each scope, not established legal combinations: scope, propagate to parts, component references, explosion steps, measured volume, minimum distance. Inapplicable axes remain open research questions, not presumed options.",
+      "Catalogue acceptance for each scope: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+      "Before capture, confirm live ownership and prerequisites. Record revision-bound hashes of all source files, produced files, manifests and configurations, component identities, units, placements, mates, active options and dependency links. Use healthy controls and independently read back native output.",
+      "Offline conversion must use no CAD runtime, vendor kernel, network or donor bytes. Independently check native loadability, editable parametric history, geometry/domain semantics, refusal, suppression, recompute and restore; bounded alpha and strict lossless qualification are separate.",
+      "Links.json has no exact assemblyfeatures scope claim in the inspected checkout. Live PR 236 is a rigid-assembly publication subset rejecting additional native semantics; PR 654 is a bounded pinned assembly-reader effort; PR 644 adds discovery tooling. None is an exact-scope recipe or evidence that these recipes work.",
+      "Only the assignment hash prefix was supplied; it has not been expanded or independently verified.",
+      "Live PR 665 links staged component documents on the PR 654 assembly-reader work; PR 242 covers a measured planar-mate assembly subset. Both relate to fixture dependencies and do not cover these exact recipes."
+    ]
+  },
+  "family:assemblyfeatures:assembly-cut": {
+    "status": "unverified",
+    "name": "Assembly cut",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct part files A and B as 40 x 30 x 10 mm blocks; place A at z=0..10 and B at z=10..20, aligned in x and y; fully constrain their placements. Each uncut block has volume 12000 mm3.",
+      "On the top face sketch a centered width-by-6 mm rectangle and create an assembly through-all cut normal to the blocks, using the case-specific affected component selection and propagation choice.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-cut-example-1",
+        "values": {
+          "width": 2
+        },
+        "why_distinctive": "Select A only and leave propagation off; B is an uncut control."
+      },
+      {
+        "id": "assembly-cut-example-2",
+        "values": {
+          "width": 4
+        },
+        "why_distinctive": "Select A and B with propagation off; both assembly occurrences are cut."
+      },
+      {
+        "id": "assembly-cut-example-3",
+        "values": {
+          "width": 7
+        },
+        "why_distinctive": "Select A and B and enable propagation to the distinct part files if offered; compare with the no-propagation case."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-cut-holdout",
+      "values": {
+        "width": 5.3
+      },
+      "why_independent": "Select B only with propagation off, reversing the selected occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-cut-invalid",
+      "values": {
+        "width": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the feature node, sketch width, selected occurrence identities and propagation option; compare both occurrence and separately reopened part volumes with the analytical control.",
+      "Proposed numerical or semantic control: For each selected block, assembly-context volume is proposed as 12000 - 60*width mm3; an unselected block stays 12000 mm3. Measure separately reopened part files rather than inferring their geometry from assembly display.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the feature node, sketch width, selected occurrence identities and propagation option; compare both occurrence and separately reopened part volumes with the analytical control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change rectangle width to 6.1 mm, keeping scope and propagation unchanged.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the feature node, sketch width, selected occurrence identities and propagation option; compare both occurrence and separately reopened part volumes with the analytical control; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected block, assembly-context volume is proposed as 12000 - 60*width mm3; an unselected block stays 12000 mm3. Measure separately reopened part files rather than inferring their geometry from assembly display.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does the target version offer propagation for this cut, and how are standalone part features owned?",
+      "How are selection references and end conditions serialized for per-occurrence scope?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole": {
+    "status": "unverified",
+    "name": "Assembly hole",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 40 x 30 x 10 mm part blocks A and B. Stack them at z=0..10 and 10..20 with aligned xy origins and fully constrained placements.",
+      "Create a single centered, straight through-all assembly hole along z, selecting the case-specific components and propagation mode; choose a simple cylindrical hole mode if available.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "diameter",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-hole-example-1",
+        "values": {
+          "diameter": 2
+        },
+        "why_distinctive": "Select A only, propagation off; B is the untouched control."
+      },
+      {
+        "id": "assembly-hole-example-2",
+        "values": {
+          "diameter": 4
+        },
+        "why_distinctive": "Select both occurrences, propagation off."
+      },
+      {
+        "id": "assembly-hole-example-3",
+        "values": {
+          "diameter": 7
+        },
+        "why_distinctive": "Select both occurrences with propagation on if offered; independently compare standalone parts."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-hole-holdout",
+      "values": {
+        "diameter": 5.3
+      },
+      "why_independent": "Select B only with propagation off, reversing the scope. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-hole-invalid",
+      "values": {
+        "diameter": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the hole type, diameter, axis, selected component identities, and per-occurrence and standalone part volumes.",
+      "Proposed numerical or semantic control: A selected 10 mm thick block should have assembly-context volume 12000 - 2.5*pi*diameter^2 mm3; an unselected block remains 12000 mm3. Measure each standalone part independently.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the hole type, diameter, axis, selected component identities, and per-occurrence and standalone part volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change hole diameter to 6.1 mm without changing component scope.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the hole type, diameter, axis, selected component identities, and per-occurrence and standalone part volumes; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "A selected 10 mm thick block should have assembly-context volume 12000 - 2.5*pi*diameter^2 mm3; an unselected block remains 12000 mm3. Measure each standalone part independently.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Which hole mode permits explicit component scope and propagation in this version?",
+      "How are axis references and per-component results represented after reopening?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole-series": {
+    "status": "unverified",
+    "name": "Assembly Hole Series",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create three distinct 40 x 30 x 10 mm blocks A, B, C at z=0..10, 10..20 and 20..30 respectively; align them and fully constrain the placements.",
+      "Place a centered hole-series axis normal to the stack; choose the case-specific ordered participating components and, if configurable, straight through holes of the stated common diameter in each.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "nominal_diameter",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-hole-series-example-1",
+        "values": {
+          "nominal_diameter": 2
+        },
+        "why_distinctive": "Use A then B as series participants; C is the control."
+      },
+      {
+        "id": "assembly-hole-series-example-2",
+        "values": {
+          "nominal_diameter": 4
+        },
+        "why_distinctive": "Use A then B then C and record each member hole type and size."
+      },
+      {
+        "id": "assembly-hole-series-example-3",
+        "values": {
+          "nominal_diameter": 7
+        },
+        "why_distinctive": "Use B then C, leaving A as control; record whether each participant gets a part-level child."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-hole-series-holdout",
+      "values": {
+        "nominal_diameter": 5.3
+      },
+      "why_independent": "Use all three ordered participants and inspect each saved member independently. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-hole-series-invalid",
+      "values": {
+        "nominal_diameter": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the series node, ordered component references, each member hole definition, actual diameters and depths, and per-part volumes.",
+      "Proposed numerical or semantic control: Only if each member is a straight through cylinder of the common diameter, participating block volume is 12000 - 2.5*pi*nominal_diameter^2 mm3; otherwise capture actual member dimensions and compare each to its own independent formula.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the series node, ordered component references, each member hole definition, actual diameters and depths, and per-part volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change the common diameter to 6.1 mm, or the corresponding sizing field if only a standard size is exposed; record actual values.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the series node, ordered component references, each member hole definition, actual diameters and depths, and per-part volumes; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Only if each member is a straight through cylinder of the common diameter, participating block volume is 12000 - 2.5*pi*nominal_diameter^2 mm3; otherwise capture actual member dimensions and compare each to its own independent formula.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Can arbitrary common diameters and equal simple through holes be selected, or are standard sizes and different member forms required?",
+      "Is this scope distinct from the existing family:holes:hole-series recipe, and how should duplicate fixture work be shared?",
+      "What are the series propagation, ownership and end-member rules?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-fillet": {
+    "status": "unverified",
+    "name": "Assembly fillet",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two distinct 40 x 30 x 10 mm blocks A and B separated by 20 mm along x, fully constrained; identify one straight convex outer 40 mm edge on each.",
+      "Create a constant-radius assembly fillet on the specified outer edge selection; inspect whether the selected edges and component scope can be set in the installed version.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "radius",
+        "unit": "mm",
+        "min": 0.25,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-fillet-example-1",
+        "values": {
+          "radius": 0.5
+        },
+        "why_distinctive": "Select A edge only."
+      },
+      {
+        "id": "assembly-fillet-example-2",
+        "values": {
+          "radius": 1.5
+        },
+        "why_distinctive": "Select B edge only, reversing the referenced occurrence."
+      },
+      {
+        "id": "assembly-fillet-example-3",
+        "values": {
+          "radius": 3
+        },
+        "why_distinctive": "Select corresponding outer edges on both A and B if multi-component selection is supported."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-fillet-holdout",
+      "values": {
+        "radius": 2.3
+      },
+      "why_independent": "Select A edge and inspect the opposite untouched occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-fillet-invalid",
+      "values": {
+        "radius": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the fillet node, radius, selected edge and occurrence references, per-block volume and topology versus the analytical control.",
+      "Proposed numerical or semantic control: For each selected rectangular outer edge the proposed volume is 12000 - (1-pi/4)*radius^2*40 mm3; the other block is unchanged. Confirm the fillet never meets another edge.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the fillet node, radius, selected edge and occurrence references, per-block volume and topology versus the analytical control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change radius to 2.7 mm without changing edge selection.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the fillet node, radius, selected edge and occurrence references, per-block volume and topology versus the analytical control; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected rectangular outer edge the proposed volume is 12000 - (1-pi/4)*radius^2*40 mm3; the other block is unchanged. Confirm the fillet never meets another edge.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Is fillet an assembly-level feature in this version, and which selection and propagation modes are supported?",
+      "How are edge references stabilized under topology changes?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-chamfer": {
+    "status": "unverified",
+    "name": "Assembly chamfer",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two distinct 40 x 30 x 10 mm blocks A and B separated by 20 mm along x, fully constrained; identify one straight convex outer 40 mm edge on each.",
+      "Create an equal-distance assembly chamfer on the specified edge selection; record whether equal-distance mode and multi-component edge selection are offered.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "distance",
+        "unit": "mm",
+        "min": 0.25,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-chamfer-example-1",
+        "values": {
+          "distance": 0.5
+        },
+        "why_distinctive": "Select A edge only."
+      },
+      {
+        "id": "assembly-chamfer-example-2",
+        "values": {
+          "distance": 1.5
+        },
+        "why_distinctive": "Select B edge only, reversing the referenced occurrence."
+      },
+      {
+        "id": "assembly-chamfer-example-3",
+        "values": {
+          "distance": 3
+        },
+        "why_distinctive": "Select matching edges on both components if multi-component selection is supported."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-chamfer-holdout",
+      "values": {
+        "distance": 2.3
+      },
+      "why_independent": "Select A edge and inspect the untouched B control. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-chamfer-invalid",
+      "values": {
+        "distance": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the chamfer node, equal distances, selected component-edge references, volume and planar chamfer face.",
+      "Proposed numerical or semantic control: For each selected outer edge proposed volume is 12000 - 20*distance^2 mm3, derived from a 40 mm long right-triangle removal; untouched components remain 12000 mm3.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the chamfer node, equal distances, selected component-edge references, volume and planar chamfer face.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change equal chamfer distance to 2.7 mm without changing edge selection.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the chamfer node, equal distances, selected component-edge references, volume and planar chamfer face; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected outer edge proposed volume is 12000 - 20*distance^2 mm3, derived from a 40 mm long right-triangle removal; untouched components remain 12000 mm3.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does assembly-level equal-distance chamfer exist in this version and support the selected scope?",
+      "How does this differ from open PR 240, which is scoped to part-level chamfers?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-weld-bead": {
+    "status": "unverified",
+    "name": "Assembly weld bead",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two separate rectangular blocks: A at x=0..40, y=0..20, z=0..10 mm and B at x=0..40, y=0..10, z=10..30 mm. Fully constrain them. Their shared seam is the 40 mm edge at y=10, z=10 where the exposed top face of A meets the vertical outer face of B.",
+      "Use the assembly weld bead command to select the two intended components and touching faces, choose a continuous straight bead and set the proposed bead size.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "bead_size",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-weld-bead-example-1",
+        "values": {
+          "bead_size": 1
+        },
+        "why_distinctive": "Select the seam at size 1 mm."
+      },
+      {
+        "id": "assembly-weld-bead-example-2",
+        "values": {
+          "bead_size": 2
+        },
+        "why_distinctive": "Reverse the order of the two face selections at size 2 mm."
+      },
+      {
+        "id": "assembly-weld-bead-example-3",
+        "values": {
+          "bead_size": 4
+        },
+        "why_distinctive": "Select the corresponding opposite side of the seam at size 4 mm if offered."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-weld-bead-holdout",
+      "values": {
+        "bead_size": 3.3
+      },
+      "why_independent": "Use the original side and selection order. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-weld-bead-invalid",
+      "values": {
+        "bead_size": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the weld bead node, selected face owners, path and size; independently compare part and assembly volumes before and after.",
+      "Proposed numerical or semantic control: The bead feature, two face owners, path and size should persist. Determine whether this representation adds physical volume, a cosmetic annotation, or both before specifying a volume formula.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the weld bead node, selected face owners, path and size; independently compare part and assembly volumes before and after.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change bead size to 2.7 mm while retaining the seam references.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the weld bead node, selected face owners, path and size; independently compare part and assembly volumes before and after; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The bead feature, two face owners, path and size should persist. Determine whether this representation adds physical volume, a cosmetic annotation, or both before specifying a volume formula.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Is the bead represented as geometry, cosmetic metadata, or both for this version and mode?",
+      "Which face-pair and propagation choices are allowed, and how do they respond to suppression?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:exploded-view": {
+    "status": "unverified",
+    "name": "Exploded view",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 20 x 20 x 10 mm blocks A, B, C, stacked at z=0..10, 10..20 and 20..30; fully constrain the collapsed placement.",
+      "Create one named exploded view with one linear step moving the specified occurrence along positive z by the stated distance; do not alter the collapsed mates or part documents.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "distance",
+        "unit": "mm",
+        "min": 1,
+        "max": 40,
+        "default": 10,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "exploded-view-example-1",
+        "values": {
+          "distance": 5
+        },
+        "why_distinctive": "Move B by 5 mm."
+      },
+      {
+        "id": "exploded-view-example-2",
+        "values": {
+          "distance": 14
+        },
+        "why_distinctive": "Move C by 14 mm."
+      },
+      {
+        "id": "exploded-view-example-3",
+        "values": {
+          "distance": 28
+        },
+        "why_distinctive": "Move B and C together by 28 mm if grouped movement is supported."
+      }
+    ],
+    "holdout": {
+      "id": "exploded-view-holdout",
+      "values": {
+        "distance": 22.3
+      },
+      "why_independent": "Move A by 22.3 mm along positive z, selecting a different occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "exploded-view-invalid",
+      "values": {
+        "distance": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the named exploded view, ordered step count, selected occurrence identities, axis and displacement; compare expanded and collapsed transforms and component volumes.",
+      "Proposed numerical or semantic control: Expanded translations differ from collapsed translations by the requested z distance for selected occurrences only; collapsed transforms, part volumes, references and mates remain unchanged.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the named exploded view, ordered step count, selected occurrence identities, axis and displacement; compare expanded and collapsed transforms and component volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Edit the existing step distance to 18.7 mm.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the named exploded view, ordered step count, selected occurrence identities, axis and displacement; compare expanded and collapsed transforms and component volumes; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksFeatureDefinitionEvidence.md",
+          "section": "Offline receipt replay",
+          "claim": "The cited 111-part replay had an Exploded Views row in each part; the document explicitly says that row does not establish an exploded state."
+        }
+      ],
+      "proposed": [
+        "Expanded translations differ from collapsed translations by the requested z distance for selected occurrences only; collapsed transforms, part volumes, references and mates remain unchanged.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Which saved view and step fields persist per configuration, and can a fixed occurrence participate?",
+      "Does grouping preserve separate component references?",
+      "A generic Exploded Views folder does not establish an actual exploded state; how will an independent saved-view witness be captured?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:explode-line-sketch": {
+    "status": "unverified",
+    "name": "Explode line sketch",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two 20 x 20 x 10 mm blocks A and B in a z stack with identified corresponding face centers; create an exploded view that moves B along +z by the case line length while A remains fixed.",
+      "In the exploded state create one straight explode line from A top-face center to B bottom-face center; the exploded gap equals the step distance.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "line_length",
+        "unit": "mm",
+        "min": 1,
+        "max": 40,
+        "default": 10,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "explode-line-sketch-example-1",
+        "values": {
+          "line_length": 5
+        },
+        "why_distinctive": "Use a 5 mm exploded gap and the center-to-center line."
+      },
+      {
+        "id": "explode-line-sketch-example-2",
+        "values": {
+          "line_length": 14
+        },
+        "why_distinctive": "Use a 14 mm gap, selecting B then A to reverse endpoint selection."
+      },
+      {
+        "id": "explode-line-sketch-example-3",
+        "values": {
+          "line_length": 28
+        },
+        "why_distinctive": "Use a 28 mm gap with endpoints selected in the original order."
+      }
+    ],
+    "holdout": {
+      "id": "explode-line-sketch-holdout",
+      "values": {
+        "line_length": 22.3
+      },
+      "why_independent": "Use a separately created held-out assembly with the same measured face-center relation. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "explode-line-sketch-invalid",
+      "values": {
+        "line_length": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the explode-line sketch node, line endpoints, length and referenced component identities; compare against the independent transform-based control.",
+      "Proposed numerical or semantic control: The sketch owns one nonzero line of the chosen length, attached to the two specified component faces; expansion and collapse should preserve endpoint references, while collapse display behavior is to be observed.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the explode-line sketch node, line endpoints, length and referenced component identities; compare against the independent transform-based control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change the B explode-step distance to 18.7 mm, not just the displayed line length.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the explode-line sketch node, line endpoints, length and referenced component identities; compare against the independent transform-based control; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The sketch owns one nonzero line of the chosen length, attached to the two specified component faces; expansion and collapse should preserve endpoint references, while collapse display behavior is to be observed.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does the line remain associative when the explode step is edited?",
+      "Is the sketch preserved per configuration and hidden or transformed when the view collapses?",
+      "Is direct face-center selection available or are reference points needed?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:interference-detection": {
+    "status": "unverified",
+    "name": "Interference detection",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 20 x 20 x 10 mm blocks A and B with A at x=0..20, y=0..20, z=0..10 and B at x=(20-overlap)..(40-overlap), y=0..20, z=0..10; constrain using a driving placement dimension.",
+      "Run assembly interference detection on exactly the A and B occurrences, excluding touching-only pairs if offered; record evaluated selection and options.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "overlap",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 8,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "interference-detection-example-1",
+        "values": {
+          "overlap": 0.5
+        },
+        "why_distinctive": "Use a shallow 0.5 mm overlap."
+      },
+      {
+        "id": "interference-detection-example-2",
+        "values": {
+          "overlap": 2
+        },
+        "why_distinctive": "Use a 2 mm overlap."
+      },
+      {
+        "id": "interference-detection-example-3",
+        "values": {
+          "overlap": 6
+        },
+        "why_distinctive": "Use a 6 mm overlap."
+      }
+    ],
+    "holdout": {
+      "id": "interference-detection-holdout",
+      "values": {
+        "overlap": 3.7
+      },
+      "why_independent": "Use a freshly created pair of part documents and rerun evaluation. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "interference-detection-invalid",
+      "values": {
+        "overlap": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the selected pair, detection settings, reported pair count and overlap volume; distinguish a real zero-pair result from an unevaluated or failed command.",
+      "Proposed numerical or semantic control: One A/B pair should have intersection volume 200*overlap mm3. A separately positioned non-overlap control should yield no interference; compare numerical volume and occurrence identities rather than display color alone.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the selected pair, detection settings, reported pair count and overlap volume; distinguish a real zero-pair result from an unevaluated or failed command.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change driving overlap to 4.3 mm; separately move B to a 1 mm gap as a healthy no-interference control.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the selected pair, detection settings, reported pair count and overlap volume; distinguish a real zero-pair result from an unevaluated or failed command; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "One A/B pair should have intersection volume 200*overlap mm3. A separately positioned non-overlap control should yield no interference; compare numerical volume and occurrence identities rather than display color alone.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Are detection settings and results persistent after save, or must evaluation be rerun?",
+      "What tolerance and touching-only policy apply, and is overlap volume independently exposed?",
+      "What diagnostic occurs when a selected occurrence is missing or suppressed?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:clearance-verification": {
+    "status": "unverified",
+    "name": "Clearance verification",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 20 x 20 x 10 mm blocks A and B with A at x=0..20, y=0..20, z=0..10 and B at x=(20+gap)..(40+gap), y=0..20, z=0..10; constrain their placement with a driving dimension.",
+      "Run clearance verification on occurrences A and B with a 3 mm threshold, if available; record selection, comparison operator, tolerance and threshold.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version."
+    ],
+    "controls": [
+      {
+        "name": "gap",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 8,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "clearance-verification-example-1",
+        "values": {
+          "gap": 0.5
+        },
+        "why_distinctive": "Use 0.5 mm gap, below threshold."
+      },
+      {
+        "id": "clearance-verification-example-2",
+        "values": {
+          "gap": 2
+        },
+        "why_distinctive": "Use 2 mm gap, below threshold."
+      },
+      {
+        "id": "clearance-verification-example-3",
+        "values": {
+          "gap": 6
+        },
+        "why_distinctive": "Use 6 mm gap, above threshold."
+      }
+    ],
+    "holdout": {
+      "id": "clearance-verification-holdout",
+      "values": {
+        "gap": 3.7
+      },
+      "why_independent": "Use fresh part documents and a gap above threshold. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "clearance-verification-invalid",
+      "values": {
+        "gap": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value."
+    },
+    "expected_refusal": "The future recipe preflight must refuse this out-of-domain input before capture or output and identify the offending control; retain a valid example that proceeds as the healthy control. The native application may accept or interpret the value differently, which must be recorded rather than assumed.",
+    "saved_observations": [
+      "Proposed: inspect the selected occurrence pair, threshold, comparison rule, nearest distance and flagged pair count; distinguish an empty valid result from unevaluated or failed verification.",
+      "Proposed numerical or semantic control: Independent nearest distance is gap mm. Under a strict less-than 3 mm rule the first two cases fail clearance and the third and held-out case pass; confirm actual threshold semantics rather than assume them.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the selected occurrence pair, threshold, comparison rule, nearest distance and flagged pair count; distinguish an empty valid result from unevaluated or failed verification.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls."
+    ],
+    "driving_edit": [
+      "Change driving gap to 1.3 mm and rerun; then independently set 4.3 mm to cross the proposed threshold.",
+      "Record the changed parameter or placement and all selected references, and save a separate edited file set without overwriting the baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited assembly and each affected part, rerun any evaluation command, and record warnings, errors and selected references.",
+      "Compare the selected occurrence pair, threshold, comparison rule, nearest distance and flagged pair count; distinguish an empty valid result from unevaluated or failed verification; the changed driver should yield the recomputed proposed result, not a stale baseline."
+    ],
+    "restore": [
+      "Restore the original driver and case-specific scope, rebuild and rerun evaluation, then compare to baseline measurements and references.",
+      "Where this feature or component can be suppressed, suppress it and observe dependent state and diagnostics, then unsuppress and rebuild; if suppression is unavailable, record the explicit UI outcome rather than inventing a feature node.",
+      "Save and cold-reopen the restored file set; compare with the healthy baseline and preserve diagnostics and hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Independent nearest distance is gap mm. Under a strict less-than 3 mm rule the first two cases fail clearance and the third and held-out case pass; confirm actual threshold semantics rather than assume them.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Open PR 236 covers a bounded rigid assembly writer, PR 654 a bounded assembly reader, and PR 644 discovery tooling; these are contextual overlaps, not proof or exact-scope recipes.",
+        "Open PR 665 links pinned component documents, and PR 242 addresses a measured planar-mate assembly subset; neither is an exact-scope recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does this version persist clearance settings or results, or require recalculation on reopen?",
+      "Is the threshold strict or inclusive and how does tolerance affect comparison?",
+      "How are missing or suppressed occurrence references reported?",
+      "How does this interact with open PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  }
+}

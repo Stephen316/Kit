@@ -1,0 +1,990 @@
+{
+  "_meta": {
+    "family": "family:mechanicalmate",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "generated_by": "Hoplite mechanicalmate recipe drafter",
+    "scope_ids": [
+      "family:mechanicalmate:cam-mate",
+      "family:mechanicalmate:slot-mate",
+      "family:mechanicalmate:gear-mate",
+      "family:mechanicalmate:rack-and-pinion-mate",
+      "family:mechanicalmate:screw-mate",
+      "family:mechanicalmate:universal-joint-mate",
+      "family:mechanicalmate:hinge-mate",
+      "family:mechanicalmate:belt-chain-feature"
+    ],
+    "notes": [
+      "Draft only; no native CAD run, capture, conversion, decoder or writer verification was performed.",
+      "The repeated catalogue axes ratio, pitch, rotation sign, slot position, path contact, axis references and limits are unverified research axes, not legal value combinations or a claim that every axis applies to every scope.",
+      "Family and subfeature both list family:standardmate; it appears once per recipe.",
+      "All ranges, formulas, modes, refusal and observations are proposed; lengths are mm and angles degrees unless stated.",
+      "Live planning links had no exact mechanicalmate matches. Relevant open assembly and discovery PR descriptions were inspected; generated planning-board text is not a feature claim.",
+      "The historical part-file census does not establish assembly mate absence or native acceptance. The evidence index has no mechanicalmate entries because it covers other families.",
+      "Holdouts are distinct from all example values and are not pairwise example midpoints for either control; reserve them for disjoint capture."
+    ]
+  },
+  "family:mechanicalmate:cam-mate": {
+    "status": "unverified",
+    "name": "Cam mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use an 8 mm thick circular cam of radius 20 mm rotating about a fixed offset pivot and a roller of radius 5 mm whose center slides on the assembly Y axis. The cam center is (e sin θ, e cos θ).",
+      "Select the cam outer cylindrical face and follower roller face for contact; constrain the pivot and roller slide with standard mates without removing their intended motion.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "eccentricity",
+        "unit": "mm",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed circular cam center offset from pivot; cam radius fixed at 20 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 90,
+        "default": 15,
+        "notes": "Proposed angle from +Y, positive toward +X."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cam-mate-case-1",
+        "values": {
+          "eccentricity": 3,
+          "input_angle": 15
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "cam-mate-case-2",
+        "values": {
+          "eccentricity": 7,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "cam-mate-case-3",
+        "values": {
+          "eccentricity": 11,
+          "input_angle": 70
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "cam-mate-holdout",
+      "values": {
+        "eccentricity": 10,
+        "input_angle": 53
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "cam-mate-invalid-reference",
+      "values": {
+        "eccentricity": 3,
+        "input_angle": 15,
+        "cam_reference": "datum plane",
+        "follower_reference": "datum plane"
+      },
+      "why_invalid": "Two datum planes supply neither a cam surface nor follower contact geometry."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "For external contact on +Y, proposed roller-center Y = e cos(θ) + sqrt(25² − (e sin(θ))²) mm. Measure contact, rotation, position and chosen side.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance input angle +8° with eccentricity unchanged.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For external contact on +Y, proposed roller-center Y = e cos(θ) + sqrt(25² − (e sin(θ))²) mm. Measure contact, rotation, position and chosen side.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native mate accept a circular eccentric cam and cylindrical follower, or require a closed tangent face chain or another selection?",
+      "How is the selected contact side retained, including over a full revolution?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:slot-mate": {
+    "status": "unverified",
+    "name": "Slot mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Create a fixed plate 60 × 20 × 5 mm with a 50 mm long, 10 mm wide through slot; end radii are 5 mm and arc centers 40 mm apart. Use a cylindrical pin longer than plate thickness.",
+      "Select an accepted slot reference and the pin cylindrical face; choose a mode locating its axis at the given distance from the left arc center. Leave pin rotation free.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "pin_diameter",
+        "unit": "mm",
+        "min": 2,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed pin diameter within the 10 mm slot."
+      },
+      {
+        "name": "slot_position",
+        "unit": "mm",
+        "min": 0,
+        "max": 40,
+        "default": 5,
+        "notes": "Proposed distance along straight centerline from left arc center."
+      }
+    ],
+    "examples": [
+      {
+        "id": "slot-mate-case-1",
+        "values": {
+          "pin_diameter": 3,
+          "slot_position": 5
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "slot-mate-case-2",
+        "values": {
+          "pin_diameter": 4,
+          "slot_position": 16
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "slot-mate-case-3",
+        "values": {
+          "pin_diameter": 6,
+          "slot_position": 32
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "slot-mate-holdout",
+      "values": {
+        "pin_diameter": 7,
+        "slot_position": 37
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "slot-mate-invalid-reference",
+      "values": {
+        "pin_diameter": 3,
+        "slot_position": 5,
+        "slot_reference": "datum plane",
+        "pin_reference": "datum plane"
+      },
+      "why_invalid": "Two planes provide neither a slot nor a cylindrical pin."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "The proposed pin axis is normal to the plate, on the slot centerline, at the selected distance from the left arc center; measure that distance and check allowed motion.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Increase slot position by 2 mm within the straight portion.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "The proposed pin axis is normal to the plate, on the slot centerline, at the selected distance from the left arc center; measure that distance and check allowed motion.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native slot mode expresses absolute distance from the left arc center and which selection identifies the slot?",
+      "How do free, centered, distance, percent, end-arc, direction and limit modes map to saved fields?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:gear-mate": {
+    "status": "unverified",
+    "name": "Gear mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use two independently rotatable cylinders on fixed parallel axes separated by the sum of their pitch radii. Input radius is 10 mm; index a radial marker on each.",
+      "Select both rotational references and set the 10:driven-radius ratio with external-contact direction. Use standard mates to support each axle without locking rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "driven_pitch_radius",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 20,
+        "notes": "Proposed output pitch radius; input radius fixed at 10 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed rotation from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "gear-mate-case-1",
+        "values": {
+          "driven_pitch_radius": 20,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "gear-mate-case-2",
+        "values": {
+          "driven_pitch_radius": 25,
+          "input_angle": 35
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "gear-mate-case-3",
+        "values": {
+          "driven_pitch_radius": 40,
+          "input_angle": 80
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "gear-mate-holdout",
+      "values": {
+        "driven_pitch_radius": 17,
+        "input_angle": 57
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "gear-mate-invalid-reference",
+      "values": {
+        "driven_pitch_radius": 20,
+        "input_angle": 12,
+        "input_reference": "datum plane",
+        "output_reference": "datum plane"
+      },
+      "why_invalid": "Two planar references do not identify the two proposed rotating cylinders."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "With angles measured in the same world-axis convention, proposed output change is −(10/driven_pitch_radius) × input_angle. Measure signed rotations; do not infer tooth contact.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance input rotation by 9°; proposed output change is −90/driven_pitch_radius degrees.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "With angles measured in the same world-axis convention, proposed output change is −(10/driven_pitch_radius) × input_angle. Measure signed rotations; do not infer tooth contact.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native ratio use diameters, tooth counts or another convention and which reversal corresponds to the specified world-axis sign?",
+      "What happens for axis reversal, nonparallel axes and zero or negative ratios?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:rack-and-pinion-mate": {
+    "status": "unverified",
+    "name": "Rack and pinion mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Constrain a pinion cylinder about a fixed axis and a rectangular rack block to translate along a line tangent to its pitch circle. Index the initial rack position; no tooth geometry is proposed.",
+      "Choose the pinion rotational and rack translation references, set radius or equivalent travel per turn, and select the direction giving positive rack motion for positive pinion rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "pinion_pitch_radius",
+        "unit": "mm",
+        "min": 5,
+        "max": 35,
+        "default": 10,
+        "notes": "Proposed pitch radius."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed pinion angle from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "rack-and-pinion-mate-case-1",
+        "values": {
+          "pinion_pitch_radius": 10,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "rack-and-pinion-mate-case-2",
+        "values": {
+          "pinion_pitch_radius": 15,
+          "input_angle": 30
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "rack-and-pinion-mate-case-3",
+        "values": {
+          "pinion_pitch_radius": 25,
+          "input_angle": 60
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "rack-and-pinion-mate-holdout",
+      "values": {
+        "pinion_pitch_radius": 32,
+        "input_angle": 47
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "rack-and-pinion-mate-invalid-reference",
+      "values": {
+        "pinion_pitch_radius": 10,
+        "input_angle": 12,
+        "pinion_reference": "datum plane",
+        "rack_reference": "datum plane"
+      },
+      "why_invalid": "Two datum planes do not provide the proposed rotational and translation references."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "Proposed rack displacement is pitch_radius × input_angle × π/180 mm, with sign set by the selected direction; independently measure rack center travel and input angle.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance pinion rotation by 10°; proposed extra travel is radius × π/18 mm.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed rack displacement is pitch_radius × input_angle × π/180 mm, with sign set by the selected direction; independently measure rack center travel and input angle.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native definition use pitch diameter, travel-per-turn, or another ratio and which selection establishes direction?",
+      "Does the mate accept smooth cylinders and plain rack geometry, and how are reversal and travel limits represented?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:screw-mate": {
+    "status": "unverified",
+    "name": "Screw mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Constrain a cylindrical shaft and matching guide coaxially while leaving translation and rotation free. Add axial and angular markers; use smooth analytic cylinders, not a modeled helix.",
+      "Select the shaft and guide cylindrical references and define axial travel per revolution so positive rotation gives positive axial travel.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "lead",
+        "unit": "mm/revolution",
+        "min": 1,
+        "max": 10,
+        "default": 2,
+        "notes": "Proposed travel per full turn, not necessarily the native field convention."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 240,
+        "default": 36,
+        "notes": "Proposed rotation from indexed zero."
+      }
+    ],
+    "examples": [
+      {
+        "id": "screw-mate-case-1",
+        "values": {
+          "lead": 2,
+          "input_angle": 36
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "screw-mate-case-2",
+        "values": {
+          "lead": 4,
+          "input_angle": 90
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "screw-mate-case-3",
+        "values": {
+          "lead": 8,
+          "input_angle": 180
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "screw-mate-holdout",
+      "values": {
+        "lead": 7,
+        "input_angle": 117
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "screw-mate-invalid-reference",
+      "values": {
+        "lead": 2,
+        "input_angle": 36,
+        "shaft_reference": "datum plane",
+        "guide_reference": "datum plane"
+      },
+      "why_invalid": "Two datum planes do not supply the proposed coaxial cylindrical references."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "Proposed axial displacement is lead × input_angle/360 mm from indexed zero. Measure translation and signed rotation independently.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance rotation by 36°; proposed extra travel is lead/10 mm.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed axial displacement is lead × input_angle/360 mm from indexed zero. Measure translation and signed rotation independently.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native UI use travel per turn or turns per length, and how does handedness map to world-axis direction?",
+      "Are smooth cylinders accepted without threads, and which bounds and limits are supported?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:universal-joint-mate": {
+    "status": "unverified",
+    "name": "Universal joint mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Use two separately rotatable shafts with intersecting axes at a common pivot and a fixed frame. Mark an indexed radial direction on each shaft and define the initial yoke phase.",
+      "Select both shaft rotation references for a universal joint and retain the common pivot and phase. Do not model a cross unless selection requires it.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "shaft_angle",
+        "unit": "deg",
+        "min": 5,
+        "max": 55,
+        "default": 10,
+        "notes": "Proposed acute bend between shaft axes."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 80,
+        "default": 15,
+        "notes": "Proposed first-quadrant input angle from matched yoke phase."
+      }
+    ],
+    "examples": [
+      {
+        "id": "universal-joint-mate-case-1",
+        "values": {
+          "shaft_angle": 10,
+          "input_angle": 15
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "universal-joint-mate-case-2",
+        "values": {
+          "shaft_angle": 25,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "universal-joint-mate-case-3",
+        "values": {
+          "shaft_angle": 45,
+          "input_angle": 70
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "universal-joint-mate-holdout",
+      "values": {
+        "shaft_angle": 33,
+        "input_angle": 53
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "universal-joint-mate-invalid-reference",
+      "values": {
+        "shaft_angle": 10,
+        "input_angle": 15,
+        "input_reference": "datum plane",
+        "output_reference": "datum plane"
+      },
+      "why_invalid": "Two datum planes do not identify the two rotating shaft axes in this setup."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "For the declared proposed phase in the first quadrant, the ideal single-joint relation is tan(output_angle) = cos(shaft_angle) × tan(input_angle). Determine native phase convention first and compare angles in the fixed frame.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance input rotation by 5° with bend and initial yoke phase unchanged; independently recompute output angle.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For the declared proposed phase in the first quadrant, the ideal single-joint relation is tan(output_angle) = cos(shaft_angle) × tan(input_angle). Determine native phase convention first and compare angles in the fixed frame.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "What shaft and yoke references establish zero phase, and is the proposed tangent relation or reciprocal the native convention?",
+      "Must shaft axes intersect exactly and what bend angles, phase reversals or intermediate yoke geometry are accepted?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:hinge-mate": {
+    "status": "unverified",
+    "name": "Hinge mate",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Make a fixed leaf with an analytic cylindrical pin and moving leaf with matching bore, flat axial locating faces, and radial angle markers; start coaxial with faces touching.",
+      "Select the pin and bore cylinders and axial locating faces using the hinge selection flow; retain only the intended rotation.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "pin_diameter",
+        "unit": "mm",
+        "min": 4,
+        "max": 16,
+        "default": 6,
+        "notes": "Proposed matching pin and bore diameters."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 10,
+        "notes": "Proposed moving leaf rotation from aligned markers."
+      }
+    ],
+    "examples": [
+      {
+        "id": "hinge-mate-case-1",
+        "values": {
+          "pin_diameter": 6,
+          "input_angle": 10
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "hinge-mate-case-2",
+        "values": {
+          "pin_diameter": 10,
+          "input_angle": 35
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "hinge-mate-case-3",
+        "values": {
+          "pin_diameter": 14,
+          "input_angle": 80
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "hinge-mate-holdout",
+      "values": {
+        "pin_diameter": 11,
+        "input_angle": 63
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "hinge-mate-invalid-reference",
+      "values": {
+        "pin_diameter": 6,
+        "input_angle": 10,
+        "cylinder_reference": "datum plane",
+        "bore_reference": "datum plane"
+      },
+      "why_invalid": "Two planar references do not supply the proposed coaxial pin and bore pair."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "Proposed centerlines coincide, locating faces remain coincident, and the moving marker rotates through the specified angle without unintended translation. Check both owned references.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Rotate the moving leaf by 7° with axis and face references unchanged.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "Proposed centerlines coincide, locating faces remain coincident, and the moving marker rotates through the specified angle without unintended translation. Check both owned references.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Which cylindrical and planar reference pairs does the hinge require, and does its solver check pin/bore interference?",
+      "Are angular limits intrinsic to the hinge or separate mates, and how are they suppressed and restored?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:mechanicalmate:belt-chain-feature": {
+    "status": "unverified",
+    "name": "Belt chain feature",
+    "prerequisites": [
+      "family:standardmate"
+    ],
+    "setup": [
+      "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free.",
+      "Place two coplanar circular pulleys on parallel axes separated by 120 mm; input pitch radius is 10 mm and output radius is the control. Keep both free to rotate and use an open, uncrossed belt path.",
+      "Select both pulley circular references in a consistent order and create the belt/chain feature, enabling coupled pulley motion if available.",
+      "Record source files and immutable hashes, feature tree order, selected entity identities, units, directions, placements and solver state. Do not use captured archives as writer input."
+    ],
+    "controls": [
+      {
+        "name": "driven_pitch_radius",
+        "unit": "mm",
+        "min": 12,
+        "max": 45,
+        "default": 15,
+        "notes": "Proposed output pulley radius; input radius 10 mm and center separation 120 mm."
+      },
+      {
+        "name": "input_angle",
+        "unit": "deg",
+        "min": 0,
+        "max": 100,
+        "default": 12,
+        "notes": "Proposed angle from input pulley index."
+      }
+    ],
+    "examples": [
+      {
+        "id": "belt-chain-feature-case-1",
+        "values": {
+          "driven_pitch_radius": 15,
+          "input_angle": 12
+        },
+        "why_distinctive": "Small nonzero baseline for the setup and sign."
+      },
+      {
+        "id": "belt-chain-feature-case-2",
+        "values": {
+          "driven_pitch_radius": 22,
+          "input_angle": 40
+        },
+        "why_distinctive": "Intermediate geometry and motion contrast."
+      },
+      {
+        "id": "belt-chain-feature-case-3",
+        "values": {
+          "driven_pitch_radius": 40,
+          "input_angle": 90
+        },
+        "why_distinctive": "Larger geometry and motion contrast for reference stability."
+      }
+    ],
+    "holdout": {
+      "id": "belt-chain-feature-holdout",
+      "values": {
+        "driven_pitch_radius": 33,
+        "input_angle": 67
+      },
+      "why_independent": "Both values differ from every example and neither is a midpoint of any two example values. Reserve before authoring and capture in a fresh independent process."
+    },
+    "invalid": {
+      "id": "belt-chain-feature-invalid-reference",
+      "values": {
+        "driven_pitch_radius": 15,
+        "input_angle": 12,
+        "pulley_references": [
+          "single circular edge"
+        ]
+      },
+      "why_invalid": "A single pulley reference cannot define the proposed path between two distinct pulleys."
+    },
+    "expected_refusal": "Proposed: these selections cannot create a healthy mate or feature; record the actual rejection or diagnostic and check no healthy node is silently committed, compared with a valid same-session control. Immediate native refusal remains unverified; unsupported conversion must refuse before changing output.",
+    "saved_observations": [
+      "For proposed open no-slip motion both pulleys rotate in the same world-axis sense and output_angle = 10/driven_pitch_radius × input_angle. Proposed pitch path length is 2 sqrt(C²−(R−r)²) + π(R+r) + 2(R−r) asin((R−r)/C), C=120 mm, R=driven radius, r=10 mm; use radians.",
+      "Proposed: record the tree node/type, suppression and rebuild state, reference owners, component transforms, settings, units and source hashes. Missing/error nodes, changed reference, wrong placement or diagnostic fail against a healthy control."
+    ],
+    "reopened_observations": [
+      "Proposed: close and reopen the original saved assembly in a fresh target-application process. Remeasure the same node, references, settings, placements and kinematics; distinguish rebuild diagnostics from the healthy original.",
+      "When an offline conversion route exists, run without CAD runtime, network, vendor kernel or donor bytes; hash source and output and independently reopen output in the target application. Compare against the original control; report refusals separately and do not assume success."
+    ],
+    "driving_edit": [
+      "Advance input pulley by 11°; proposed output change is 110/driven_pitch_radius degrees and path remains tangent.",
+      "Record original and edited values, world-axis convention, reference ownership, transforms and independent before/after measurements."
+    ],
+    "recompute": [
+      "Rebuild after the driving edit; compare the dependent measurement and diagnostic state against the proposed analytic relationship and healthy control, not just save success.",
+      "Save, close and reopen in a fresh process and remeasure. Separately suppress and unsuppress the mate or feature, rebuilding and recording references and diagnostics in each state; an intentionally suppressed state is not itself a failure."
+    ],
+    "restore": [
+      "Restore the original driving value and unsuppressed state; rebuild, save, close and reopen in a fresh process.",
+      "Recheck original node, references, units, placement and measurement against the original healthy control; stale dependency, wrong direction, changed reference or rebuild diagnostic is a failure."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/CorpusCoverage.md",
+          "section": "Feature family x SOLIDWORKS version coverage / Table",
+          "claim": "The historical committed part-file census lists mechanical mates as tree only, write no, 0 samples; this aggregate is not assembly-mate qualification."
+        }
+      ],
+      "proposed": [
+        "For proposed open no-slip motion both pulleys rotate in the same world-axis sense and output_angle = 10/driven_pitch_radius × input_angle. Proposed pitch path length is 2 sqrt(C²−(R−r)²) + π(R+r) + 2(R−r) asin((R−r)/C), C=120 mm, R=driven radius, r=10 mm; use radians.",
+        "All geometry, units, bounds, selection behavior, case distinctions, diagnostics and analytic relations in this draft require native confirmation; no new capture or test was performed.",
+        "The catalogue supplies the scope, repeated research axes, standard-mate dependency and acceptance requirements; it does not prove any option combination.",
+        "Live overlap check: PR 644 describes recipe discovery over existing builders, and PR 656 prepares refill inputs; neither claims these written recipes. PR 654 and PR 665 describe pinned assembly reads/links, not native mechanical-mate acceptance. PR 242 and PR 261 describe bounded standard-mate assembly work. These descriptions are open PR claims, not checked-in measurement evidence."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the feature create a motion relation automatically or only optionally, and which selections determine pitch radii and path?",
+      "How do open versus crossed, belt versus chain, length, wrap order and contact-side options persist?",
+      "API member unresolved; establish a supported authoring and measurement route before capture.",
+      "Which of the catalogue's repeated axes (ratio, pitch, rotation sign, slot position, path contact, axis references and limits) actually apply to this scope, and which combinations are legal?",
+      "Confirm native limits, solver tolerances, selection types, invalid behavior, suppression, reference identity and measurements against independent healthy controls.",
+      "Coordinate with open PR 644 recipe discovery, 656 refill and 654/665 pinned assembly reading; they do not establish a recipe or native acceptance here. PR 242 and 261 cover bounded standard mates, not this mechanical mate.",
+      "Establish a revision-bound offline no-runtime, no-donor lossless route with source/output hashes; bounded alpha and strict lossless qualification remain separate."
+    ]
+  }
+}

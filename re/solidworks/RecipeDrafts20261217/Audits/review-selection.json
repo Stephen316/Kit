@@ -1,0 +1,580 @@
+{
+  "_meta": {
+    "family": "family:selection",
+    "reviewed_file": "/tmp/recipe-drafts/selection.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent selection reviewer"
+  },
+  "family:selection:body-identity": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      },
+      {
+        "field": "setup / examples",
+        "severity": "P1",
+        "issue": "All four bodies are selected for an identical cut, so swapping body IDs can preserve both the scope set and the physical result. Focus owner affects only the later edit, not initial scope membership.",
+        "suggested_fix": "Add strict-subset scope cases, distinct body geometry or cuts, and an intersected but unselected body; compare exact producer-to-body and affected/unaffected outcomes. Specify the sketch plane and through-all direction unambiguously."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "For one 2 mm through-hole in each body, focus 12000−10π → 16800−14π → 12000−10π; compare other bodies with source"
+      },
+      {
+        "quantity": "scope membership and producer links",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exact case-specific scoped bodies and correct producer mapping; include affected and unaffected bodies"
+      }
+    ]
+  },
+  "family:selection:edge-references": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Focus box 12000 → 16800 → 12000; each unchanged box 12000"
+      },
+      {
+        "quantity": "edge endpoints and converted-segment coincidence",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Four converted segments coincide with their intended owned cap edges; separately check semantic direction and source edge identity"
+      },
+      {
+        "quantity": "correct edge bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 in each healthy state"
+      }
+    ]
+  },
+  "family:selection:face-references": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Focus box 12000 → 16800 → 12000; each unchanged box 12000"
+      },
+      {
+        "quantity": "signed face-to-plane offset",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Absolute offset 2 for each of four planes; compare signed direction and owner to source"
+      },
+      {
+        "quantity": "oriented normal deviation",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "expected": "Compare target plane and face orientation with independently inspected source at each state"
+      },
+      {
+        "quantity": "face-plane bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 correct bindings"
+      }
+    ]
+  },
+  "family:selection:loop-and-coedge-orientation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      },
+      {
+        "field": "examples / holdout",
+        "severity": "P1",
+        "issue": "All cases use the same rectangular face and four through-holes; owner, rotation and UI selection order are not shown to change intrinsic coedge sense or loop topology.",
+        "suggested_fix": "Add independently authored topology or orientation contrasts and an unseen holdout. Verify actual directed edge use with the observer rather than using selection order as a proxy."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "focus volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "With four 2 mm diameter through-holes: 12000−40π → 16800−56π → 12000−40π"
+      },
+      {
+        "quantity": "hole diameters and seam positions",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Hole diameters 2; compare seam geometry to source"
+      },
+      {
+        "quantity": "oriented normal deviation",
+        "unit": "degree",
+        "tolerance": 0.01,
+        "expected": "Compare each target face with its source normal"
+      },
+      {
+        "quantity": "loops and directed edge uses",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "1 outer and 4 inner loops; compare exact membership and oriented use modulo cyclic start and periodic seam normalization without masking reversed sense"
+      }
+    ]
+  },
+  "family:selection:persistent-reference-rebinding": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Resolution status alone does not explicitly require resolving the same captured reference through each lifecycle state, or define how references from different documents relate. IDs scoped to different documents cannot safely be presumed byte-identical.",
+        "suggested_fix": "Capture source and target references separately with their owning documents; resolve the same reference within its own document after edit, reopen and restore; compare owner and geometry semantics across documents, recording native status and wrong-owner resolutions."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Focus box 12000 → 16800 → 12000; each unchanged box 12000"
+      },
+      {
+        "quantity": "edge endpoint and converted-segment agreement",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Each resolved edge agrees with its source-mapped witness at each state"
+      },
+      {
+        "quantity": "reference resolution and ownership",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 of 4 resolve to intended focus-owner edges in healthy states; record rather than assume the suppressed-state native result"
+      }
+    ]
+  },
+  "family:selection:selection-marks": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      },
+      {
+        "field": "setup / examples",
+        "severity": "P1",
+        "issue": "All cases select the same profile role and all four bodies in the same scope role. Changing order and unrelated geometry does not establish a difference in actual marks or distinguish swapped/subset scope assignments.",
+        "suggested_fix": "Add observed role or mark contrasts where supported plus strict-subset body-scope and unselected-body controls; retain uncertainty about numeric marks and persistence."
+      },
+      {
+        "field": "reopened_observations",
+        "severity": "P2",
+        "issue": "The request to re-observe creation-time marks and order after reopen conflicts with the warning that those inputs can be transient.",
+        "suggested_fix": "Record marks and selection order during creation only; after reopen inspect committed profile and scope semantics, and label transient observations unavailable when appropriate."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "For one 2 mm through-hole in each body, focus 12000−10π → 16800−14π → 12000−10π; compare other bodies with source"
+      },
+      {
+        "quantity": "profile and scoped-body bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "One correct profile and exact case-specific body set; record marks only when observable rather than assuming persistence"
+      }
+    ]
+  },
+  "family:selection:selection-sets": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      },
+      {
+        "field": "setup / examples",
+        "severity": "P2",
+        "issue": "All examples use the same four members and change only insertion order, owner and rotation; they do not cover distinct membership subsets.",
+        "suggested_fix": "Add separately authored nonempty strict subsets or mixed eligible member types and reserve an unseen membership variant. Record whether the application normalizes ordering."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Focus box 12000 → 16800 → 12000; each unchanged box 12000"
+      },
+      {
+        "quantity": "member endpoint and witness segment agreement",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Each selected edge matches its source-mapped witness at each state"
+      },
+      {
+        "quantity": "selection-set membership and owner links",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "Exact authored member set and producer for each edge; record order separately without assuming persistence"
+      }
+    ]
+  },
+  "family:selection:vertex-references": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The draft edits and suppresses the source before separately converting it, and does not explicitly perform the lifecycle on the converted output in the target application.",
+        "suggested_fix": "Convert the saved 10 mm source offline first; open the exact output in a fresh target process bracketed by healthy controls, then edit to 14 mm, rebuild, suppress and unsuppress, restore to 10 mm, save and reopen, recording each state against independent source measurements."
+      },
+      {
+        "field": "holdout.values.tolerance_mm",
+        "severity": "P1",
+        "issue": "The holdout value 0.007 is a linear extrapolation: 2 × 0.004 − 0.001. The tolerance is also a measurement setting rather than a source-model variation.",
+        "suggested_fix": "Reserve a non-derived value and add an unseen authored-model or reference variant. Set qualification tolerances independently of case identity."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The requested coordinate, geometry, volume and center-of-mass comparisons lack explicit numeric acceptance tolerances and complete before/after/restored expectations; semantic identity comparisons also need exact criteria.",
+        "suggested_fix": "Use explicit proposed tolerances and the measurement definitions for source, saved output, reopened output, edited and restored states; compare owners and bindings exactly."
+      },
+      {
+        "field": "controls.reference_scope / controls.selection_order",
+        "severity": "P2",
+        "issue": "String endpoints do not enumerate allowed configuration values, and target-label bounds alone do not require a valid nonduplicated permutation.",
+        "suggested_fix": "Enumerate part:C1 through part:C4 and A through D, and explicitly require one occurrence of each selected target label."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "focus extrusion depth",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "10 before, 14 after edit, 10 after restore; edited change 4"
+      },
+      {
+        "quantity": "center of mass",
+        "unit": "mm per coordinate",
+        "tolerance": 0.001,
+        "expected": "Compare each body against independently measured source at each state"
+      },
+      {
+        "quantity": "body count and rebuild errors",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 bodies and zero rebuild errors in healthy unsuppressed states"
+      },
+      {
+        "quantity": "per-body volume",
+        "unit": "mm^3",
+        "tolerance": 0.01,
+        "expected": "Focus box 12000 → 16800 → 12000; each unchanged box 12000"
+      },
+      {
+        "quantity": "vertex coordinate and witness-point separation",
+        "unit": "mm",
+        "tolerance": 0.001,
+        "expected": "Four witness points coincide with their intended labeled vertices; each vertex owner and relation matches exactly"
+      },
+      {
+        "quantity": "correct point-to-vertex bindings",
+        "unit": "count",
+        "tolerance": 0,
+        "expected": "4 in each healthy state"
+      }
+    ]
+  }
+}

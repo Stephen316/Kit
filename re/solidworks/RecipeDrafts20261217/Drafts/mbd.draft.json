@@ -16,14 +16,292 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied in assignment)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite delegated mbd recipe drafter",
     "notes": [
-      "All entries are proposed and unverified, not executable recipes or native acceptance.",
-      "Live scope links contained no family:mbd entries; open PR inventory searched by title, branch, body and recipe-related changed paths. PR 644 discovery and PR 656 refill do not claim an exact MBD recipe in their inspected descriptions.",
-      "Family and subfeature prerequisites are deduplicated. Each case must retain source revision, exact scope, source and output hashes and manifest; bounded alpha and strict lossless qualification are separate.",
-      "Catalogue options are research axes, not legal combinations. No live CAD was used."
-    ]
+      "All recipes, expected values and tolerances are proposed and unverified; no live CAD or acceptance was performed.",
+      "Catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Live scope links contained no family:mbd entries; PR 644 discovery and PR 656 refill were inspected as possible overlap, not native acceptance or exact-scope recipe ownership. Catalogue options are research axes, not proven legal combinations."
+    ],
+    "revision_log": {
+      "family:mbd:annotation-view": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations",
+            "issue": "The label offset and view orientation are not defined in a measurable coordinate frame; display layout could otherwise vary with camera or scaling."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:datum-system": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations",
+            "issue": "The recipe says to form and observe a datum system but does not identify an observable host object or feature control frame that stores the primary, secondary and tertiary references."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:dimxpert-feature": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "recompute",
+            "issue": "The edit increases the diameter by 2 mm but the comparison does not explicitly require a nominal diameter of hole_diameter + 2 mm, nor the changed volume."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:dimxpert-location-dimension": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "recompute",
+            "issue": "The post-edit comparison repeats the original hole_x and its limits despite explicitly moving the center by 3 mm."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:dimxpert-size-dimension": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "recompute",
+            "issue": "The post-edit instruction repeats the unedited nominal and limits; after diameter increases by 2 mm the expected annotation is wrong if hole_diameter denotes the original input."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:geometric-tolerance": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / driving_edit",
+            "issue": "Width changes but the hole, datum faces, basic dimensions and tolerance value remain unchanged, so the edit does not exercise an MBD-controlled location or prove the frame tracks its driving feature."
+          }
+        ],
+        "rejected": [],
+        "self_check": "Replaced 0.19 holdout because it extrapolated 0.05 and 0.12."
+      },
+      "family:mbd:three-dimensional-pdf-publication": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "holdout",
+            "issue": "The held-out numeric view_count 4 is the one-step linear extrapolation of example values 2 and 3, contrary to the review requirement."
+          },
+          {
+            "severity": "P1",
+            "field": "recompute / restore",
+            "issue": "Rebuilding the model does not update an already-published PDF; the recipe compares a stale publication without a republish step and does not inspect a republished restored artifact."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations",
+            "issue": "An interactive PDF reader may display an annotation without exposing its native feature association; the proposed check does not specify an observable association mechanism."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:three-dimensional-view": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P2",
+            "field": "controls / setup",
+            "issue": "Zoom as a percentage lacks a reference scale and viewport definition, so 80% is not reproducible or necessarily observable as an application value."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mbd:tolanalyst": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "recompute / restore",
+            "issue": "A rebuild of the assembly is not an explicit recomputation of the study, and the expected edited span and limits are not stated. The result can therefore be stale without failing the proposed check."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / saved_observations",
+            "issue": "The study requires model/analysis contributors and a supported worst-case method, but the instructions do not establish how the size tolerances map to recognized study features or what to do if that method is unavailable."
+          }
+        ],
+        "rejected": [],
+        "self_check": "Replaced 0.19 holdout because it extrapolated 0.05 and 0.12."
+      },
+      "family:mbd:tolerance-pattern": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit / controls",
+            "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input."
+          },
+          {
+            "severity": "P1",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The volume formula omits the 10 mm plate thickness: each 10 mm diameter through-hole removes 250π mm³, not 25π mm³."
+          },
+          {
+            "severity": "P1",
+            "field": "setup / driving_edit",
+            "issue": "Ten-millimetre-diameter holes at a 10 mm pitch touch tangentially, risking an invalid/non-manifold solid and merged or ambiguous cylindrical walls, contrary to the claimed distinct-hole control."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The pitch is not explicitly defined as a driving sketch dimension or feature-pattern parameter, so the specified pitch edit may not be actionable."
+          }
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:mbd:annotation-view": {
     "status": "unverified",
@@ -35,7 +313,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
-      "Create a top-facing annotation view named InspectionTop; attach a diameter annotation to the hole and position its label annotation_offset mm to the right of its center. Keep the annotation visible in this view and record its owner and view membership.",
+      "Create a top-facing annotation view InspectionTop with a diameter annotation on the hole. In the plate model frame with origin at sketch lower-left, X along width, Y along the 60 mm edge and Z along extrusion, place the label anchor at (20+annotation_offset,20,10) mm projected onto the top face. Record its model-frame coordinates and the full orthonormal view basis and handedness, owner, visibility and view membership. If model-frame anchor or orientation readback is unavailable, report unsupported, not passed.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -99,28 +377,40 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
       "InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: annotation label offset in defined model frame (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: view orientation angular deviation (degree), tolerance proposed absolute 0.01 degree.",
+      "Proposed measurement: view and annotation membership (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured.",
+      "Compare anchor coordinates to the defined model-frame target in mm within absolute 0.001 per coordinate and full orientation via relative 3D rotation <=0.01 degree; compare visibility, owner and membership exactly (count tolerance 0)."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let W be original width and delta be +4 mm when W <= 116 mm, otherwise -4 mm; edit the actual converted-output driving width from W to W+delta mm. Both values stay in the proposed [75,120] mm range."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and InspectionTop exists with its top-facing orientation, assigned diameter annotation, association with the hole, visibility and label offset; compare full view roster including hidden assigned views.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild converted output; require width W+delta mm, one body and volume 600×(W+delta)−250π mm³; compare center of mass and domain state to the equivalently edited native control. Original and restored width W have volume 600×W−250π mm³.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success.",
+      "Recall InspectionTop after rebuild; compare anchor and orientation in the defined model frame, owner and visibility to the edited native control."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore the converted-output driving width from W+delta to W mm.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [
@@ -148,7 +438,8 @@
       "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
       "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
       "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
-      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?",
+      "Can the label anchor be authored and read in the defined model frame independently of display scaling, and full view orientation read quantitatively?"
     ]
   },
   "family:mbd:three-dimensional-view": {
@@ -161,7 +452,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
-      "Create a top-facing annotation view containing a hole diameter annotation. Capture a named three-dimensional view called Inspection3D with that annotation visible and camera zoom zoom_percent; record the complete camera orientation, zoom, section/visibility state, active configuration and annotation roster.",
+      "Fix a 1000×1000 pixel viewport and orthographic projection. Set horizontal model-frame span to 12000/zoom_percent mm, where 120 mm is 100 percent. Capture Inspection3D with the hole annotation visible; record full orthonormal camera basis, projection, span, viewport, clipping planes, active configuration and visibility. If camera span or these controls cannot be established, report unsupported.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -180,7 +471,7 @@
         "min": 50,
         "max": 200,
         "default": 80,
-        "notes": "Proposed range; no vendor-supported bounds are asserted."
+        "notes": "Proposed orthographic magnification relative to a 1000×1000 pixel viewport and 120 mm horizontal model-frame span: zoom_percent=100×120/(horizontal span in mm). Bounds are not vendor claims; if span cannot be read report unsupported."
       }
     ],
     "examples": [
@@ -225,28 +516,40 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
       "Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: normalized camera scale relative to fixed viewport/reference (percent), tolerance proposed absolute 0.1 percentage point.",
+      "Proposed measurement: camera orientation angular deviation (degree), tolerance proposed absolute 0.01 degree.",
+      "Proposed measurement: visible annotations and body count (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured.",
+      "Compare normalized camera scale in percent within 0.1 percentage point, full orientation by relative 3D rotation <=0.01 degree, clipping plane positions in mm within absolute 0.001, and projection, viewport, visible body and annotation membership exactly (count tolerance 0)."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let W be original width and delta be +4 mm when W <= 116 mm, otherwise -4 mm; edit the actual converted-output driving width from W to W+delta mm. Both values stay in the proposed [75,120] mm range."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and Inspection3D appears in the view roster and recalls the recorded orientation, zoom, active configuration, visible body and hole annotation. Compare camera, visibility and annotation values rather than merely a thumbnail.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild converted output; require width W+delta mm, one body and volume 600×(W+delta)−250π mm³; compare center of mass and domain state to the equivalently edited native control. Original and restored width W have volume 600×W−250π mm³.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success.",
+      "Recall Inspection3D and compare camera scale, orientation, projection, clipping and exact visibility against the edited native control."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore the converted-output driving width from W+delta to W mm.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -263,7 +566,8 @@
       "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
       "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
       "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
-      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?",
+      "Can the installed application set and read orthographic span, viewport and clipping in the defined frame?"
     ]
   },
   "family:mbd:dimxpert-feature": {
@@ -340,28 +644,37 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³.",
       "InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: hole diameter and recognized feature nominal (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: associated cylindrical feature count (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the driving hole diameter by 2 mm, preserving the through cut.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let d be the original hole diameter and delta +2 mm when d <=18 mm, otherwise -2 mm. On the converted output edit its actual driving diameter from d to d+delta, within proposed [6,20] mm."
     ],
     "recompute": [
-      "Rebuild and compare measured hole diameter and InspectionHole is listed in the DimXpert tree, associates to the selected cylindrical wall, and reports the same nominal diameter as the driving hole; any detached reference or absent node is a mismatch.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild; require measured diameter and recognized nominal d+delta mm and volume 600×width−2.5π×(d+delta)² mm³, one body and same cylindrical association. Compare center of mass to the correspondingly edited native control. All examples and holdout use delta=+2 mm.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original hole diameter, rebuild and verify the original diameter and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore converted-output diameter d mm, rebuild and require nominal d and volume 600×width−2.5π×d² mm³.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -455,28 +768,39 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³.",
       "The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: diameter nominal, lower limit and upper limit (mm), tolerance proposed absolute 0.001 mm per value.",
+      "Proposed measurement: feature/annotation membership (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 2.5π×hole_diameter² mm³. The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the driving hole diameter by 2 mm, preserving the through cut.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let d be the original hole diameter and delta +2 mm when d <=18 mm, otherwise -2 mm. On the converted output edit its actual driving diameter from d to d+delta, within proposed [6,20] mm."
     ],
     "recompute": [
-      "Rebuild and compare measured hole diameter and The size annotation belongs to the cylindrical feature and displays the hole_diameter nominal with lower limit hole_diameter − 0.10 mm and upper limit hole_diameter + 0.10 mm; compare tolerance mode, units and view membership.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild; require measured diameter and recognized nominal d+delta mm and volume 600×width−2.5π×(d+delta)² mm³, one body and same cylindrical association. Compare center of mass to the correspondingly edited native control. All examples and holdout use delta=+2 mm.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success.",
+      "Require size annotation nominal d+delta mm and lower/upper d+delta−0.10 and d+delta+0.10 mm (absolute 0.001 mm each), same owner and view membership."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original hole diameter, rebuild and verify the original diameter and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore converted-output diameter d mm, rebuild and require nominal d and volume 600×width−2.5π×d² mm³.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails.",
+      "Require restored nominal d mm and limits d−0.10 and d+0.10 mm, with unchanged references (absolute 0.001 mm each)."
     ],
     "evidence": {
       "measured": [],
@@ -570,28 +894,37 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
       "The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: hole center x, location nominal and lower/upper limits (mm), tolerance proposed absolute 0.001 mm per value.",
+      "Proposed measurement: resolved references (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the driving hole center x coordinate by 3 mm.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let x be original hole_x and delta +3 mm when x <=42 mm, otherwise -3 mm. Edit converted-output actual driving X from x to x+delta mm, within proposed [12,45] mm."
     ],
     "recompute": [
-      "Rebuild and compare measured hole center x and The location annotation resolves the x=0 reference and hole axis and displays hole_x mm nominal with lower and upper limits hole_x − 0.10 and hole_x + 0.10 mm; record sign and direction and distinguish detached references.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild; require hole center and annotation nominal x+delta mm and limits x+delta−0.10 and x+delta+0.10 mm; volume remains 600×width−250π mm³. Compare x=0 face, hole axis, body count and center of mass to the correspondingly edited native control. All examples and holdout use delta=+3 mm.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original hole x coordinate, rebuild and verify the original location and annotation state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore the converted-output X coordinate from x+delta to x mm; rebuild and require nominal x, limits x−0.10 and x+0.10 mm, original volume and unchanged references.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -621,7 +954,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
-      "Assign datum A to the z=0 base face, B to the y=0 side, and C to the x=0 side. Form a three-datum reference system; datum_order codes are 1=ABC, 2=ACB, 3=BAC, 4=BCA, 5=CAB and 6=CBA. Record the actual primary, secondary and tertiary order and all face associations.",
+      "Assign datum A to z=0, B to y=0, C to the x=width end face. Propose a 0.10 mm diameter position feature control frame attached to the recognized hole as the observable host of ordered datum references; codes 1=ABC, 2=ACB, 3=BAC, 4=BCA, 5=CAB, 6=CBA. Inspect the actual frame, hole owner, ordered references and each face association. If a permutation or host is unsupported, record unsupported, not success.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -685,28 +1018,39 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
       "The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: ordered datum reference count and per-position equality (count), tolerance 0.",
+      "Proposed measurement: referenced face position (mm), tolerance proposed absolute 0.001 mm.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured.",
+      "Inspect the hole-owned position frame, three ordered labels and face associations exactly (count tolerance 0); C face position must be x=width mm within absolute 0.001 mm."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let W be original width and delta be +4 mm when W <= 116 mm, otherwise -4 mm; edit the actual converted-output driving width from W to W+delta mm. Both values stay in the proposed [75,120] mm range."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and The datum system presents the mapped ordered labels and each label resolves to its designated perpendicular face; compare primary/secondary/tertiary order, feature owners and view membership rather than the visible letters alone.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild converted output; require width W+delta mm, one body and volume 600×(W+delta)−250π mm³; compare center of mass and domain state to the equivalently edited native control. Original and restored width W have volume 600×W−250π mm³.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success.",
+      "After edit require C face x=W+delta mm with same frame owner, ordered references and A/B/C face identities; compare with edited native control."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore the converted-output driving width from W+delta to W mm.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -723,7 +1067,8 @@
       "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
       "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
       "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
-      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?",
+      "Does a hole-owned position frame accept every proposed datum order with C on the moving x=width face? Unsupported permutations are not passes."
     ]
   },
   "family:mbd:geometric-tolerance": {
@@ -735,7 +1080,7 @@
     ],
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
-      "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
+      "Set units to mm; sketch width × 60 mm rectangle at origin, extrude +Z 10 mm. Cut a 10 mm through-hole at (20,20) mm with an explicit driving 20 mm X sketch dimension from x=0.",
       "Assign datum A to z=0, B to y=0, and C to x=0. Recognize the hole as a cylindrical DimXpert feature, establish basic x and y locations relative to C and B, and attach a position tolerance with diameter zone position_tolerance and datum order A|B|C. Expose it in the top annotation view.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
@@ -788,9 +1133,9 @@
       "id": "held-out",
       "values": {
         "width": 101,
-        "position_tolerance": 0.19
+        "position_tolerance": 0.193
       },
-      "why_independent": "Width 101 and position_tolerance 0.19 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+      "why_independent": "Reserve width 101 mm and position tolerance 0.193 mm before deriving rules; neither appears in examples, and neither is a midpoint or one-step linear extrapolation of example values."
     },
     "invalid": {
       "id": "invalid-negative-width",
@@ -800,28 +1145,37 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
       "The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: position tolerance zone diameter and basic locations (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: ordered datum references and frame owner (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Edit converted-output driving hole X from 20 to 23 mm, preserving the hole and datum faces; both positions are inside every proposed plate width."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and The feature control frame shows position, the diameter-zone symbol, position_tolerance mm and ordered A|B|C datum references; its owner remains the hole feature and each datum remains attached to its face.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild; require hole center X and basic X location 23 mm, basic Y 20 mm, volume 600×width−250π mm³, one body, unchanged position_tolerance, A|B|C and frame owner; compare center of mass and references to edited native control.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore converted-output hole X from 23 to 20 mm, rebuild and require basic X 20 and Y 20 mm with unchanged frame and references.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -851,7 +1205,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Do not cut the default single hole; use the hole pattern in the next step.",
-      "Instead of the single hole, cut hole_count through holes, each 10 mm diameter, at x=12+10i, y=20, i=0..hole_count−1. Recognize them as one linear DimXpert feature pattern; establish basic x and y locations relative to C and B and attach a 0.10 mm diameter position tolerance to the pattern with datum order A|B|C (A=z=0, B=y=0, C=x=0).",
+      "Cut one 10 mm diameter through-hole at (12,20) mm. Create an explicitly driven linear feature pattern along +X with hole_count instances and pitch 11 mm: centers (12+11i,20) mm, i=0..hole_count−1. Record pattern owner and pitch parameter; recognize these distinct walls as one DimXpert pattern and attach a 0.10 mm diameter position tolerance with A=z=0, B=y=0, C=x=0 and basic locations. Width >=80 mm leaves positive edge clearance after 12 mm pitch even for six holes.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved native source and independently generated output, including all referenced objects.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -859,7 +1213,7 @@
       {
         "name": "width",
         "unit": "mm",
-        "min": 75,
+        "min": 80,
         "max": 120,
         "default": 80,
         "notes": "Proposed plate width; bounds and geometric assumptions require native confirmation."
@@ -915,33 +1269,44 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
-      "The part has one plate of volume 600×width − hole_count×25π mm³.",
+      "The part has one plate of volume 600×width − hole_count×250π mm³.",
       "The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved native source and independently generated output, including all referenced objects.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: hole center coordinates and diameter (mm), tolerance proposed absolute 0.001 mm per coordinate/value.",
+      "Proposed measurement: position tolerance diameter (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: associated hole count (count), tolerance 0.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured.",
+      "At pitch 11 mm require centers (12+11i,20) mm, diameter 10 mm, hole_count distinct walls and volume 600×width−hole_count×250π mm³; compare coordinates and diameter to absolute 0.001 mm and memberships exactly."
     ],
     "reopened_observations": [
-      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − hole_count×25π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − hole_count×250π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the driving spacing from 10 mm to 11 mm, keeping the hole count fixed and all holes inside the plate.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Edit the actual converted-output feature-pattern pitch from 11 to 12 mm while holding count and diameter fixed."
     ],
     "recompute": [
-      "Rebuild and compare the hole center x positions 12+11i and The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild; require centers (12+12i,20) mm, diameter 10 mm, volume 600×width−hole_count×250π mm³ and hole_count distinct walls. Compare owner, basic dimensions, tolerance, datum order and center of mass against edited native control.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore 10 mm pitch, rebuild and verify all original centers and pattern associations.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore pitch from 12 to 11 mm, rebuild and require centers (12+11i,20) mm, original volume and pattern associations.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "Proposed, not measured: The part has one plate of volume 600×width − hole_count×25π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
+        "Proposed, not measured: The part has one plate of volume 600×width − hole_count×250π mm³. The pattern associates exactly hole_count distinct cylindrical walls, each with the requested center; the pattern tolerance frame retains its 0.10 mm zone and ordered A|B|C datums. A tolerance applied only to one hole is a mismatch.",
         "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:tolerance-pattern.",
         "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
         "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
@@ -966,7 +1331,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
-      "Create up to four named three-dimensional views V1 through V4, respectively front, back, left and top, with the hole diameter annotation shown. Select the first view_count views and publish one three-dimensional PDF using a named local template; retain the source and PDF as separate artifacts.",
+      "Create five named views V1–V5: front, back, left, top and isometric, with hole diameter annotation shown. Select the first view_count views and publish a 3D PDF using a named local template; retain source and PDF separately. Record whether each view exposes the annotation; report unsupported if it cannot.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. The PDF is an additional publication artifact; check source model round-trip separately from PDF generation.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -983,7 +1348,7 @@
         "name": "view_count",
         "unit": "count",
         "min": 1,
-        "max": 4,
+        "max": 5,
         "default": 1,
         "notes": "Proposed range; no vendor-supported bounds are asserted."
       }
@@ -1009,18 +1374,18 @@
         "id": "example-c",
         "values": {
           "width": 108,
-          "view_count": 3
+          "view_count": 4
         },
-        "why_distinctive": "Width 108 mm and view_count 3 count exercise a distinct proposed configuration and measurement."
+        "why_distinctive": "Width 108 mm and four selected views exercise distinct geometry and view count."
       }
     ],
     "holdout": {
       "id": "held-out",
       "values": {
         "width": 101,
-        "view_count": 4
+        "view_count": 5
       },
-      "why_independent": "Width 101 and view_count 4 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+      "why_independent": "Reserve width 101 and five views before derivation. Neither appears in examples and five is neither a midpoint nor one-step linear extrapolation of view counts 1, 2 and 4."
     },
     "invalid": {
       "id": "invalid-negative-width",
@@ -1030,33 +1395,45 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³.",
-      "The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. The PDF is an additional publication artifact; check source model round-trip separately from PDF generation."
+      "Open the publication in an interactive 3D capable reader and require exactly view_count named views (count tolerance 0); select each and inspect model and visible annotation, recording security prompts and template. Compare orientation within 0.01 degree only if numerically exposed, otherwise mark unsupported. Verify annotation-to-hole association separately in the native model, never infer it from PDF display.",
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. The PDF is an additional publication artifact; check source model round-trip separately from PDF generation.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: published view count (count), tolerance 0.",
+      "Proposed measurement: underlying model annotation diameter (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: view orientation angular deviation when reader exposes it (degree), tolerance proposed absolute 0.01 degree.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured."
     ],
     "reopened_observations": [
-      "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³. The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Independently reopen source, converted model and published PDF. Repeat body, volume and center-of-mass checks and require exactly view_count named PDF views (count tolerance 0), model and visible annotation in each; check native feature association separately. Record reader limitations as unsupported.",
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let W be original width and delta be +4 mm when W <= 116 mm, otherwise -4 mm; edit the actual converted-output driving width from W to W+delta mm. Both values stay in the proposed [75,120] mm range."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild converted output; require width W+delta mm, one body and volume 600×(W+delta)−250π mm³; compare center of mass and domain state to the equivalently edited native control. Original and restored width W have volume 600×W−250π mm³.",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success.",
+      "After rebuilding edited converted model, publish a new edited PDF with the same template and selected views, save to a distinct filename, record its hash and reopen in the capable reader. Compare exposed view count, orientation, changed geometry and annotation to a separately republished edited native control; do not assume the original PDF updates."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Restore the converted-output driving width from W+delta to W mm.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails.",
+      "After restored rebuild, republish a third PDF to a distinct filename, record its hash, reopen and compare exposed view roster and content with separately republished restored native control and original publication. Preserve all three artifacts and hashes, without assuming hashes differ."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "Proposed, not measured: The part has one plate of volume 600×width − 250π mm³. The published PDF opens in a reader capable of interactive three-dimensional content and lists exactly the selected view_count named views; changing each view displays the model and annotation with its associated feature. Record reader security prompts and template identity.",
+        "Proposed, unmeasured: one-body plate volume is 600×width−250π mm³; a capable reader displays the selected view_count views and annotations. Check native feature associations separately.",
         "Catalogue research axes and acceptance requirements are from re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mbd / family:mbd:three-dimensional-pdf-publication.",
         "Acceptance requirements to be established: Revision-bound source and output hashes and explicit scope. | Preserve owners, references, units, placement, constraints and live dependencies. | Three distinctive cases plus held-out and invalid cases where meaningful. | Offline conversion without CAD runtime, vendor kernel, network or donor bytes. | Target application checks with healthy controls, feature tree and geometry or domain semantics. | Driving edit, recompute and restore, including suppression and diagnostics. | Bounded alpha and strict lossless qualification remain separate.",
         "PR 644 (open) describes offline recipe discovery without authoring a recipe for this scope; PR 656 (open) describes disjoint refill inputs for other recorded rules. Neither supplies a scope-specific native capture."
@@ -1081,7 +1458,7 @@
     "setup": [
       "Record the application version, add-in and license availability. Use an independent vendor-authored healthy control and a fresh model for each case; do not use vendor data as a donor for conversion.",
       "Set document units to mm. Sketch a width × 60 mm rectangle with lower-left at (0,0); extrude +Z by 10 mm as one solid plate. Cut a vertical through-hole at (20, 20) mm with 10 mm diameter.",
-      "Create a second separate 20×60×10 mm plate and an assembly placing it flush at the right end of the W×60×10 mm plate, so the total X span is W+20 mm. Fix the left occurrence and constrain the plates with flush and alignment mates so the second follows edits to W. Apply symmetric size tolerances ±left_tolerance on W and ±0.20 mm on the second plate width. Create a TolAnalyst study with a directed end-to-end X measurement and an assembly sequence that includes both parts; select worst-case analysis if available.",
+      "Create a separate 20×60×10 mm plate and an assembly with its left end flush to the first plate right end; fix the left occurrence and constrain alignment so the second follows width W. Define recognized planar size features on both plates associated with opposing end faces and symmetric tolerances ±left_tolerance and ±0.20 mm. Record each feature, datum/fixture face, occurrence, mate and analysis contributor. Create a directed end-to-end X study, include both occurrences in its fixture/assembly sequence and select worst-case analysis. If method, feature mapping or fixture references cannot be established, record unsupported, not passed.",
       "Record all source feature identities, references, units, placements, constraints, active configuration, view state, annotation state and model dimensions. Compare the saved assembly, its two referenced parts and the persisted study; retain independent hashes for each.",
       "Research axes from the catalogue (not confirmed valid options): feature association; datum order; tolerance semantics; view state; publish schema; license dependency."
     ],
@@ -1133,9 +1510,9 @@
       "id": "held-out",
       "values": {
         "width": 101,
-        "left_tolerance": 0.19
+        "left_tolerance": 0.193
       },
-      "why_independent": "Width 101 and left_tolerance 0.19 are not used in examples and neither is a pairwise midpoint of the example values. Reserve this combination before rule derivation."
+      "why_independent": "Reserve width 101 mm and left tolerance 0.193 mm before deriving rules; neither appears in examples, and neither is a midpoint or one-step linear extrapolation of example values."
     },
     "invalid": {
       "id": "invalid-negative-width",
@@ -1145,28 +1522,39 @@
       },
       "why_invalid": "A negative rectangular plate width is outside the proposed positive width bounds, so the geometric seed cannot be constructed under this recipe."
     },
-    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording.",
+    "expected_refusal": "The recipe validator must reject the negative width before emitting an output and report the width constraint; a healthy in-range control produces a seed and a scope object. Record the vendor diagnostic if attempted separately without assuming its wording. Executable fixture: submit this invalid values object to the proposed authoring validator with an empty destination. Require explicit rejected result or nonzero exit identifying width and no model output; submit example-a separately and require a successful model and scope object. If the validator does not exist, mark unsupported/not run.",
     "saved_observations": [
       "The part has one plate of volume 600×width − 250π mm³; the assembly has two distinct part occurrences, the second 20×60×10 mm.",
       "The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
-      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved assembly, its two referenced parts and the persisted study; retain independent hashes for each."
+      "Record creation/rebuild status, model tree, scope object, units and assigned references, source/output SHA-256 hashes and exact revision. Compare the saved assembly, its two referenced parts and the persisted study; retain independent hashes for each.",
+      "Proposed measurement: plate volume (mm³), tolerance proposed absolute 0.001 mm³.",
+      "Proposed measurement: center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "Proposed measurement: solid body count (count), tolerance 0.",
+      "Proposed measurement: driving dimension (mm), tolerance proposed absolute 0.001 mm.",
+      "Proposed measurement: study nominal, lower and upper X limits (mm), tolerance proposed absolute 0.001 mm per value.",
+      "Proposed measurement: study occurrence and contributor counts (count), tolerance 0.",
+      "Proposed measurement: assembly center of mass coordinates (mm), tolerance proposed absolute 0.001 mm per coordinate.",
+      "For every baseline, edited and restored state compare native source/control and independently converted output: solid body count exactly (count tolerance 0), volume (mm³, absolute 0.001), center of mass X/Y/Z (mm, absolute 0.001 each), driving values (mm, absolute 0.001), and full feature tree and rebuild errors. All other counts, membership, ownership, reference identities, order, visibility and diagnostic state compare exactly (count tolerance 0). Missing bodies, detached references or repairs fail.",
+      "Measure a known-good native control immediately before and immediately after output measurement in a fresh target-application process, including all geometry and domain quantities. Compare both to its previously recorded baseline with these tolerances and discard the batch if either fails. All values and tolerances are proposed, not measured.",
+      "Compare left volume 600×W−250π mm³ and right volume 12000 mm³ (absolute 0.001 mm³ each), two occurrences and body counts exactly, component and assembly center of mass X/Y/Z (mm, absolute 0.001 each) against native assembly. For supported worst-case study require nominal W+20 and lower/upper W+20±(left_tolerance+0.20) mm (absolute 0.001 mm), exact contributors, fixture references and method."
     ],
     "reopened_observations": [
       "Close and reopen the healthy source and output independently. The part has one plate of volume 600×width − 250π mm³; the assembly has two distinct part occurrences, the second 20×60×10 mm. The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
-      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison."
+      "Check exact persisted values, ownership, visible and hidden state, unresolved-reference diagnostics and no silent repair against the healthy control. A missing node, stale value, orphan reference or unexpected warning fails this proposed comparison.",
+      "Reopen the converted output in a fresh target-application process between before/after measurements of the healthy native control. Repeat every saved measurement with identical quantities, units and tolerances against source and baseline; discard the batch if either control fails. Missing nodes, repairs, detached references and stale values fail."
     ],
     "driving_edit": [
-      "Increase the plate width by 4 mm while preserving all referenced faces and the hole.",
-      "Save the edited model separately and record the changed source parameter, object associations and source/output hashes."
+      "Measure the healthy control, then open the independently converted output, not the source, in a fresh target-application process. Record its baseline geometry, domain state and hashes; compare to the native source. Perform the same edits on a separately saved native control, rebuild and measure baseline, edited and restored states for comparison.",
+      "Let W be original left width and delta +4 mm if W <=116 mm, otherwise -4 mm. Through converted assembly edit converted left part driving width from W to W+delta, preserving mates and staying within [75,120] mm."
     ],
     "recompute": [
-      "Rebuild; compare the revised width and The study identifies both occurrences, the correct end faces, their assembly sequence and tolerance contributors. The proposed nominal X span is W+20 mm and the linear worst-case limits are W+20±(left_tolerance+0.20) mm if the study supports that stack and method; compare actual method, contributors and units.",
-      "Suppress the source cut or the affected occurrence, rebuild, and record whether the affected object is suppressed, dangling or diagnosed. Compare with the same suppression in the healthy control; never interpret an absent diagnostic as success."
+      "Rebuild the converted assembly and explicitly rerun its study. Require nominal W+delta+20 mm, worst-case limits W+delta+20±(left_tolerance+0.20) mm, two occurrences, and left volume 600×(W+delta)−250π mm³; compare center of mass, contributors, references, mates and method to the equivalently edited and rerun native control. All examples and holdout use delta +4 mm, so nominal W+24 and limits W+24±(left_tolerance+0.20).",
+      "On the converted output rebuild and measure geometry and domain state; compare to the corresponding edited native control with declared tolerances, then save the rebuilt edited output separately and record its hash.",
+      "As a separate experiment suppress the source cut or affected occurrence in both output and native control, rebuild and compare suppressed, dangling and diagnostic states. Unsuppress and rebuild both before restoring; compare recovery, without treating an absent diagnostic as success."
     ],
     "restore": [
-      "Unsuppress the source feature or occurrence and rebuild; verify that associations and diagnostics recover against the healthy control.",
-      "Restore the original plate width, rebuild and verify the original dimension and annotation/analysis state.",
-      "Save and reopen the restored model; compare the original geometry, domain semantics and view/analysis state against the pre-edit control."
+      "Through converted assembly restore left width W, rebuild and explicitly rerun the study; require nominal W+20 mm, limits W+20±(left_tolerance+0.20) mm, original contributors, mates, reference faces and geometry.",
+      "Rebuild and measure the restored converted output; compare geometry, feature tree and all domain state to baseline and restored native control with stated tolerances. Save and close the restored converted output, reopen in a fresh target-application process and repeat measurements, then measure the healthy control again; discard the batch if either bracketing control fails."
     ],
     "evidence": {
       "measured": [],
@@ -1183,7 +1571,8 @@
       "What exact UI workflow and API member, if any, produces and reads each authored object? API member unresolved.",
       "Which legal parameter bounds, tolerance modes, unit conventions, precision and option combinations apply? All stated bounds are proposed.",
       "Which native fields, identities, references, view states and publish schema are required for a generative donor-free offline conversion and strict lossless qualification?",
-      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?"
+      "PR 644 provides discovery tooling and PR 656 prepares refill inputs; neither reviewed description establishes this exact MBD recipe. How will any future integration reserve cases and avoid overlapping their ownership?",
+      "Can the installed study map both recognized planar size features and datum/fixture references to a supported worst-case stack and rerun it? If not, classify unsupported."
     ]
   }
 }

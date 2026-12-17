@@ -7,10 +7,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the generated cuboid as a mesh body, selecting millimetres and recording all repair and import options.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -37,7 +41,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -45,7 +49,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -53,51 +57,90 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "Record body type, source bounds, accessible facet count, normals and connected shells.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: For baseline w=12 mm, bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and closed volume 648 mm³. Attempt associative in-document width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm², volume 1265.625 mm³.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Change source width and update or reimport the mesh; record whether a live source link exists.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "For baseline w=12 mm, bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and closed volume 648 mm³. Attempt associative in-document width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm², volume 1265.625 mm³.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -107,7 +150,8 @@
       "Can the imported source be updated associatively or only replaced?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:graphics-body": {
@@ -118,10 +162,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the generated cuboid as a graphics body and record the import mode.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -148,7 +196,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -156,7 +204,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -164,51 +212,92 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The visible graphics body should have the source bounds; record available tree, facet and measurement data without assuming solid semantics.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: For w=12 mm record bounds x 0..12, y 0..9, z 0..6 mm. Attempt associative width 12→15→12 mm in the converted candidate; at 15 mm bounds x 0..15, y 0..11.25, z 0..7.5 mm. Missing editable parameter fails live-parametric qualification.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately.",
+      "Capture a fixed orthographic camera, viewport size, zoom and visible calibrated mm scale, with image hash. Prefer available mm extents ±0.01 mm; otherwise record pixel bounds (pixel, difference 0 at identical calibration) as visual evidence only. Missing facets, volume, centre of mass or live edit are unavailable; C4/C6 cannot pass without semantic evidence."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass.",
+      "Repeat calibrated fixed-camera viewport capture and available mm bounds versus saved baseline at stated tolerances; absent volume, centre of mass or editable dimensions remain unavailable and C4/C6 unverified."
     ],
     "driving_edit": [
-      "Change source width and update or reimport the graphics body; record whether a live link exists.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "For w=12 mm record bounds x 0..12, y 0..9, z 0..6 mm. Attempt associative width 12→15→12 mm in the converted candidate; at 15 mm bounds x 0..15, y 0..11.25, z 0..7.5 mm. Missing editable parameter fails live-parametric qualification.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -218,7 +307,8 @@
       "Which counts, measurements, edits and suppression states are exposed?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:mesh-brep-body": {
@@ -229,10 +319,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the generated cuboid using the mesh BREP body option and record import choices.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -259,7 +353,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -267,7 +361,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -275,51 +369,90 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The body should be classified as mesh BREP, selectable, and have the source bounds; record available face, facet and shell counts.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: For w=12 mm measure bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and closed volume 648 mm³ where available. Attempt associative width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm² and volume 1265.625 mm³.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Change source width and update or reimport the mesh BREP, recording whether the edit is associative.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "For w=12 mm measure bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and closed volume 648 mm³ where available. Attempt associative width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm² and volume 1265.625 mm³.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -329,7 +462,8 @@
       "Are source edits and face selections retained across reimport?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:hybrid-body": {
@@ -340,10 +474,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Create the generated cuboid as a mesh BREP; add an analytic cylindrical boss on its top face, centred at (w/2, 3w/8), with diameter w/4 and height w/8. Record the operation and body classification.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -370,7 +508,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -378,7 +516,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -386,51 +524,90 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The proposed hybrid should expose both the faceted seed and analytic boss; measure bounds and, if closed, volume and inspect the join.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: At w=12 mm edit the same analytic boss diameter 3→4→3 mm while height remains 1.5 mm. Proposed boss volumes are 3.375π≈10.602875→6π≈18.849556→3.375π mm³; if one closed union is formed, total volume is 648 mm³ plus boss volume. Record boss/body identity and join against independently authored corresponding references.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Edit the boss diameter from w/4 to w/3 while leaving height at w/8.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "At w=12 mm edit the same analytic boss diameter 3→4→3 mm while height remains 1.5 mm. Proposed boss volumes are 3.375π≈10.602875→6π≈18.849556→3.375π mm³; if one closed union is formed, total volume is 648 mm³ plus boss volume. Record boss/body identity and join against independently authored corresponding references.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -440,7 +617,8 @@
       "Does the hybrid retain an editable boss and connected join on save and reopen?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:convert-to-mesh-body": {
@@ -451,10 +629,14 @@
     ],
     "setup": [
       "Create a dimensioned analytic cuboid at the origin, width w, depth 3w/4 and height w/2.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
-      "Create the analytic cuboid and select it for conversion to a mesh body using the proposed tolerance control.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Select the already-created analytic cuboid and convert it to a mesh body using the proposed tolerance control; record the resulting mesh shell and normals when available.",
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -481,7 +663,7 @@
           "width": 12,
           "tolerance": 0.1
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -489,7 +671,7 @@
           "width": 21,
           "tolerance": 0.25
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -497,7 +679,39 @@
           "width": 34,
           "tolerance": 0.4
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "tolerance": 0.1
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "tolerance": 0.1
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-tolerance-1",
+        "values": {
+          "width": 12,
+          "tolerance": 0.25
+        },
+        "why_distinctive": "Only tolerance changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-tolerance-2",
+        "values": {
+          "width": 12,
+          "tolerance": 0.4
+        },
+        "why_distinctive": "Only tolerance changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
@@ -506,42 +720,49 @@
         "width": 49,
         "tolerance": 0.17
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-width",
       "values": {
         "width": 0,
         "tolerance": 0.1
       },
-      "why_invalid": "Zero width is outside the proposed range and cannot define a nondegenerate solid."
+      "why_invalid": "Manifest width=0 mm, tolerance=0.1 mm violates the proposed generator range and cannot form a nondegenerate cuboid; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The result should be classified as a mesh body with the source bounds and one closed shell; record actual facet count and deviation without assuming a particular tessellation.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: Edit the retained analytic seed's width in the converted candidate 12→13.2→12 mm. Baseline bounds x 0..12, y 0..9, z 0..6 mm and volume 648 mm³; edited bounds x 0..13.2, y 0..9.9, z 0..6.6 mm and volume 862.488 mm³. If no retained live seed exists, fail live-parametric qualification.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Edit the source cuboid width upward by 10 percent, then rebuild; if the source is consumed or the relationship not live, record the limitation.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "Edit the retained analytic seed's width in the converted candidate 12→13.2→12 mm. Baseline bounds x 0..12, y 0..9, z 0..6 mm and volume 648 mm³; edited bounds x 0..13.2, y 0..9.9, z 0..6.6 mm and volume 862.488 mm³. If no retained live seed exists, fail live-parametric qualification.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -551,7 +772,8 @@
       "Is the analytic source retained as a live parent and can suppression and restoration be exercised?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:segment-mesh": {
@@ -562,10 +784,15 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the cuboid as a suitable mesh body; select its connected top and side facets and use mesh segmentation with the proposed threshold.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Select all top and adjacent side triangles (18 per face for n=3) sharing the 90° seam. Establish threshold availability and semantics before treating 15° and 105° as executable.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -588,9 +815,9 @@
         "name": "threshold",
         "unit": "degree",
         "min": 5,
-        "max": 85,
+        "max": 120,
         "default": 15,
-        "notes": "Proposed experimental range and logical control, not established native limits or an assured UI control."
+        "notes": "Proposed range only, including 105° to straddle the known 90° seam; vendor support and limits are not established."
       }
     ],
     "examples": [
@@ -601,7 +828,7 @@
           "divisions": 3,
           "threshold": 15
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -610,7 +837,7 @@
           "divisions": 5,
           "threshold": 35
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -619,53 +846,115 @@
           "divisions": 8,
           "threshold": 70
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3,
+          "threshold": 15
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3,
+          "threshold": 15
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5,
+          "threshold": 15
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8,
+          "threshold": 15
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-threshold-1",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "threshold": 35
+        },
+        "why_distinctive": "Only threshold changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-threshold-2",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "threshold": 70
+        },
+        "why_distinctive": "Only threshold changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11,
+        "divisions": 10,
         "threshold": 53
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0,
         "threshold": 15
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "Record segment count, membership, colour or selectable boundaries and compare the top/side seam to the seed. Bounds and connectivity should remain unchanged unless the operation reports otherwise.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: Set the converted candidate's segmentation threshold 15→105→15 degrees. For selected full top and adjacent side of the n=3 seed, 18 triangles per face share a 90° seam. The proposed grouping hypothesis predicts two 18-facet segments at 15°, one 36-facet segment at 105°, then two again. Record actual identities, membership and seam boundary counts against independently authored references; unsupported thresholds or different semantics leave the hypothesis unverified.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately.",
+      "Membership and boundary counts use count, tolerance 0 versus the corresponding independently authored threshold reference. The n=3 selected faces contain 36 triangles; record actual boundary counts at baseline, edit and restore."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Edit the proposed segmentation angle to 55 degrees and rebuild, recording segment membership before and after.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "Set the converted candidate's segmentation threshold 15→105→15 degrees. For selected full top and adjacent side of the n=3 seed, 18 triangles per face share a 90° seam. The proposed grouping hypothesis predicts two 18-facet segments at 15°, one 36-facet segment at 105°, then two again. Record actual identities, membership and seam boundary counts against independently authored references; unsupported thresholds or different semantics leave the hypothesis unverified.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -675,7 +964,8 @@
       "Do boundaries, normals and texture attributes survive segmentation and reopen?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:decimate-mesh": {
@@ -686,10 +976,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the cuboid as a suitable mesh body; select it and request the stated percentage reduction in facet count.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -725,7 +1019,7 @@
           "divisions": 3,
           "reduction": 15
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -734,7 +1028,7 @@
           "divisions": 5,
           "reduction": 30
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -743,53 +1037,114 @@
           "divisions": 8,
           "reduction": 65
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3,
+          "reduction": 15
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3,
+          "reduction": 15
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5,
+          "reduction": 15
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8,
+          "reduction": 15
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-reduction-1",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "reduction": 30
+        },
+        "why_distinctive": "Only reduction changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-reduction-2",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "reduction": 65
+        },
+        "why_distinctive": "Only reduction changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11,
+        "divisions": 10,
         "reduction": 47
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0,
         "reduction": 15
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "Record source and result facet counts and achieved reduction, bounds, connected shells and maximum surface deviation; expect fewer facets without an unreported open shell.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: Set reduction 15→45→15 percent in the converted candidate. The n=3 generator yields 108 seed triangles; record actual imported pre-decimation count, requested percentage, actual facet count, achieved reduction, shells and bidirectional deviation from the pre-decimation seed at every stage. Compare converted baseline to the saved post-decimation source, not the seed. Intentional decimation deviation has a separate proposed ≤0.1 mm bound and is not proof of lossless conversion.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Edit requested reduction to 45 percent and rebuild, recording requested and achieved counts.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "Set reduction 15→45→15 percent in the converted candidate. The n=3 generator yields 108 seed triangles; record actual imported pre-decimation count, requested percentage, actual facet count, achieved reduction, shells and bidirectional deviation from the pre-decimation seed at every stage. Compare converted baseline to the saved post-decimation source, not the seed. Intentional decimation deviation has a separate proposed ≤0.1 mm bound and is not proof of lossless conversion.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -799,7 +1154,8 @@
       "What facet minimum, topology, deviation and attribute-preservation constraints apply?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:convert-mesh-to-standard-brep": {
@@ -810,10 +1166,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the cuboid as mesh BREP; select the closed mesh and invoke conversion to standard BREP, recording fitting and tolerance options.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -840,7 +1200,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -848,7 +1208,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -856,51 +1216,90 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The standard BREP should have the seed bounds and closed volume 3w³/8; record face count and deviation because planar-face grouping is unknown.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: For w=12 mm measure bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and volume 648 mm³. Attempt associative seed width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm² and volume 1265.625 mm³. Reimport is not an edit.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Change source mesh width and update it, then rebuild conversion; report if reimport breaks the live edit.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "For w=12 mm measure bounds x 0..12, y 0..9, z 0..6 mm, area 468 mm² and volume 648 mm³. Attempt associative seed width 12→15→12 mm; edited bounds x 0..15, y 0..11.25, z 0..7.5 mm, area 731.25 mm² and volume 1265.625 mm³. Reimport is not an edit.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -910,7 +1309,8 @@
       "Are coplanar triangles merged and is the conversion relationship live after reimport?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:surface-from-mesh": {
@@ -921,10 +1321,14 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the cuboid as mesh BREP; select only all top-plane facets and create a planar surface from that patch.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -951,7 +1355,7 @@
           "width": 12,
           "divisions": 3
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -959,7 +1363,7 @@
           "width": 21,
           "divisions": 5
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -967,50 +1371,90 @@
           "width": 34,
           "divisions": 8
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11
+        "divisions": 10
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "The created surface should have area 3w²/4, a rectangular boundary and lie at z=w/2; record whether the seed remains and the surface is a distinct body.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: Attempt associative mesh width 12→15→12 mm. Compare the planar surface to independently authored references: at 12 mm x 0..12, y 0..9, z=6 mm, area 108 mm²; at 15 mm x 0..15, y 0..11.25, z=7.5 mm, area 168.75 mm². Record original facet references and surface owner; reimport is not an edit.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Change mesh width and update or reimport the seed, then rebuild the surface; record whether selected facets remain linked.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "Attempt associative mesh width 12→15→12 mm. Compare the planar surface to independently authored references: at 12 mm x 0..12, y 0..9, z=6 mm, area 108 mm²; at 15 mm x 0..15, y 0..11.25, z=7.5 mm, area 168.75 mm². Record original facet references and surface owner; reimport is not an edit.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. The checked-in surface-from-mesh recipe explicitly covers family:surfaces:surface-from-mesh, not this exact ID; it is related authoring intent, not measured evidence.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
@@ -1021,7 +1465,8 @@
       "Which surface-fitting route accepts the patch, and does source update retain references and a live edit?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "family:mesh:three-dimensional-texture": {
@@ -1032,10 +1477,15 @@
     ],
     "setup": [
       "Independently generate a closed cuboid at the origin, width w, depth 3w/4 and height w/2. Subdivide each face into an n by n grid, split every square along one local diagonal, weld shared vertices, and orient all triangles outward. Verify the source has 12n² triangles, 18n² edges and 6n²+2 vertices and record its hash.",
-      "Use a fresh part and a healthy unchanged control in the same target application version; record exact revision, version, units and source hash.",
       "Import the cuboid as a suitable mesh body; map a generated 4×4 black-and-white checker image to the top face in one repeat, and apply three-dimensional texture using the proposed relief depth.",
-      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. The source uses mm, one welded closed shell and outward normals, with no segments or texture except the explicit texture case. Later isolate untested axes; do not assume all combinations are supported.",
-      "Save source and observations with unique case IDs and hashes. Generate the checker image independently for the texture case; never use a vendor-saved donor as writer input."
+      "Catalogue axes: facets, units, connectivity, normals, segmentation, tolerance and texture mapping. Isolate untested axes later. Generated mesh seed uses mm, one welded shell and outward normals; the analytic seed has no mesh shell or normals until tessellated.",
+      "Independently generate and hash a 256×256 grayscale image with 4×4 cells, each 64×64 pixels, cell (i,j) 0 when i+j is even and 255 otherwise. Map UV (0,0) to (x=0,y=0), (1,0) to (w,0), (0,1) to (0,3w/4), one repeat. Cell centres Cij have u=(i+0.5)/4,v=(j+0.5)/4, i,j=0..3; measure geometry z in mm at each centre and record UV flips, polarity and failures.",
+      "Reserve the holdout before inference; author mixed-factor examples and common-baseline one-factor ladders separately.",
+      "Save and close the vendor-authored source, hash it after close, and record version, case ID, selected references, tree, geometry and settings. This is the source reference, not the converted candidate.",
+      "Measure a known-good vendor-authored control before the batch in the target application. Record hash, load/rebuild diagnostics, body count, bounds, volume and centre of mass where applicable; compare actual numbers to its independently established reference at declared tolerances.",
+      "On a clean machine without CAD runtime, vendor kernel, network or donor bytes, perform independent offline conversion to a distinct native target file. Record converter revision, diagnostic, dropped items, and source/output SHA-256 hashes; a refusal is not a candidate.",
+      "Start a fresh target-application process and open the identified converted output, not the source. Record load/repair diagnostics, rebuild, tree, references, geometry and baseline; preserve output identity through edit, rebuild, restore and reopen.",
+      "After candidate restoration and reopen, measure the same control again with the same thresholds and record actual before/after numbers. Discard the batch if either control fails or a required control measurement is unavailable."
     ],
     "controls": [
       {
@@ -1071,7 +1521,7 @@
           "divisions": 3,
           "relief_depth": 0.1
         },
-        "why_distinctive": "Small baseline with the coarsest proposed source."
+        "why_distinctive": "Common small baseline; n=3 is the coarsest example where applicable, not the minimum proposed input."
       },
       {
         "id": "medium",
@@ -1080,7 +1530,7 @@
           "divisions": 5,
           "relief_depth": 0.2
         },
-        "why_distinctive": "Intermediate dimensions and, where applicable, mesh density and operation setting."
+        "why_distinctive": "Mixed-factor intermediate case for interaction exploration, not a one-factor ladder."
       },
       {
         "id": "large-fine",
@@ -1089,53 +1539,115 @@
           "divisions": 8,
           "relief_depth": 0.6
         },
-        "why_distinctive": "Larger dimensions and, where applicable, a finer mesh and higher operation setting."
+        "why_distinctive": "Mixed-factor large case for interaction exploration, not a one-factor ladder."
+      },
+      {
+        "id": "ladder-width-1",
+        "values": {
+          "width": 21,
+          "divisions": 3,
+          "relief_depth": 0.1
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-width-2",
+        "values": {
+          "width": 34,
+          "divisions": 3,
+          "relief_depth": 0.1
+        },
+        "why_distinctive": "Only width changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-1",
+        "values": {
+          "width": 12,
+          "divisions": 5,
+          "relief_depth": 0.1
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-divisions-2",
+        "values": {
+          "width": 12,
+          "divisions": 8,
+          "relief_depth": 0.1
+        },
+        "why_distinctive": "Only divisions changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-relief_depth-1",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "relief_depth": 0.2
+        },
+        "why_distinctive": "Only relief_depth changes from the common baseline; all other controls remain fixed."
+      },
+      {
+        "id": "ladder-relief_depth-2",
+        "values": {
+          "width": 12,
+          "divisions": 3,
+          "relief_depth": 0.6
+        },
+        "why_distinctive": "Only relief_depth changes from the common baseline; all other controls remain fixed."
       }
     ],
     "holdout": {
       "id": "independent-large",
       "values": {
         "width": 49,
-        "divisions": 11,
+        "divisions": 10,
         "relief_depth": 0.37
       },
-      "why_independent": "All held-out control values differ from every example and none is a midpoint of two example values. Reserve this case before inferring any rule."
+      "why_independent": "Reserved before inference; each value differs from all example and ladder values and is neither a midpoint nor a one-step linear extrapolation. Do not inspect during rule derivation."
     },
     "invalid": {
-      "id": "invalid-zero",
+      "id": "invalid-generator-zero-divisions",
       "values": {
         "width": 12,
         "divisions": 0,
         "relief_depth": 0.1
       },
-      "why_invalid": "Zero subdivisions is outside the proposed range and cannot form the triangulated surface."
+      "why_invalid": "Manifest width=12 mm, divisions=0 and remaining controls at defaults violates the proposed generator range and cannot form triangulated faces; not an asserted vendor limit."
     },
-    "expected_refusal": "Reject the invalid input with an observable error, invalid-geometry diagnostic or no created result; do not silently substitute degenerate or repaired success. The adjacent healthy control should create its result without an error. Actual refusal wording and timing are unverified.",
+    "expected_refusal": "The fixture generator validates the explicit manifest before geometry construction, returns a logged non-success validation result naming the invalid field, exits normally without crash or timeout and creates no result file. Run the otherwise identical healthy manifest at default values and require normal success and a created nondegenerate geometry file. Missing output without a diagnostic, crash or timeout is a harness failure, not a refusal; no vendor bound is inferred.",
     "saved_observations": [
-      "Record image reference, top-face mapping, relief depth, resulting body type, raised/recessed range and facets; visual appearance alone is not geometry.",
-      "Record feature tree and body classification, selected references, placement, units, visibility, suppressibility and rebuild diagnostics against the healthy control; missing references, errors or a changed body type are failures.",
-      "Record source/result counts where available and revision-bound hashes, settings and observations. For closed solids record volume and centre of mass; otherwise mark not applicable, not zero."
+      "Record scope-specific baseline, edited and restored values: Edit relief depth 0.1→0.3→0.1 mm in the converted candidate. Record read-back depth, geometry heights at each named checker-cell centre, height range in mm, polarity and facet count at each state. Compare to independently authored 0.1 and 0.3 mm references and restored baseline within 0.01 mm. Nominal height ranges 0.1→0.3→0.1 mm are hypotheses until measured; appearance is not geometry.",
+      "Proposed thresholds calibrated against controls: each bounding-box extremum and centre-of-mass coordinate in mm, absolute error ≤0.01 mm; baseline versus authored post-operation source, edited versus independently authored edited reference, reopen/restore versus saved candidate baseline.",
+      "Body, shell, segment, face and facet counts in count, tolerance 0 where preservation is required; baseline versus post-operation source, reopen/restore versus saved candidate. Do not require original facet counts after intentional remeshing or decimation.",
+      "Closed-solid volume in mm³: error ≤max(0.01 mm³, 0.1% of reference); area in mm²: error ≤max(0.01 mm², 0.1% of reference). Compare to independently measured matching authored state, restored state to saved candidate baseline.",
+      "Maximum bidirectional surface deviation in mm ≤0.01 mm for persistence/restoration against saved baseline; compare baseline and edited geometry to corresponding authored references. Intentional fitting or decimation error is a separate threshold and not conversion losslessness.",
+      "Parameter read-back: lengths mm and angles degrees absolute error ≤0.01 of stated unit; percentages absolute error ≤0.01 percentage points. Tree, owner, body type, references, suppression and diagnostics: difference count 0 versus corresponding source or saved state.",
+      "All limits are proposed, not measured. Use instrument resolution finer than tolerance; missing required measurements, references or stable controls remain unavailable and unverified, not zero or a pass.",
+      "Compare load/rebuild errors and repairs (count, tolerance 0), tree, origin, planes, sketches, references, body type, placement, units and visibility with the independently measured authored post-operation source (difference count, tolerance 0); a missing required feature or repaired/empty candidate fails.",
+      "Record actual values and references, not only pass flags. Compare converted baseline to saved post-operation source; report intentional operation error versus pre-operation seed separately.",
+      "Image dimensions 256×256 pixels, image hash and UV domain match exactly (difference count 0); UV coordinates match authored source within 0.001 unitless UV. Compare measured z and relief range at Cij in mm versus matching authored references within 0.01 mm; missing samples are unverified."
     ],
     "reopened_observations": [
-      "Close and reopen in a fresh process between healthy controls; compare saved tree, reference identity, units, placement, body type, geometry and diagnostics. Missing or repaired bodies, changed metrics or an error differ from the healthy control.",
-      "Where supported compare persisted texture, normals and segments independently; report unavailable measurements explicitly."
+      "Save and close the converted candidate, hash it, then reopen in a fresh target process. Repeat applicable saved measurements against the saved baseline at the declared units and tolerances; compare tree, references, type, visibility and diagnostics with difference count 0.",
+      "Record persisted normals, connectivity, segments, texture mapping and selections against saved output and source, difference count 0 where preservation is required. Missing measurement is unavailable/unverified, not zero or a pass."
     ],
     "driving_edit": [
-      "Edit relief depth to 0.3 mm and rebuild; compare measured relief and facet count with baseline.",
-      "Record edited value, whether the original owner and selected references are retained, resulting geometry or an explicit inability to edit."
+      "Perform every edit only in the opened converted target document, retaining original owner and references. Record actual baseline, edited and restored values. Replacement, reimport, missing parameter, broken link or stale geometry fails live-parametric qualification.",
+      "Edit relief depth 0.1→0.3→0.1 mm in the converted candidate. Record read-back depth, geometry heights at each named checker-cell centre, height range in mm, polarity and facet count at each state. Compare to independently authored 0.1 and 0.3 mm references and restored baseline within 0.01 mm. Nominal height ranges 0.1→0.3→0.1 mm are hypotheses until measured; appearance is not geometry.",
+      "Record baseline, change the value in the converted document and read it back. Use independently authored edited model only as a measurement reference, never as replacement candidate."
     ],
     "recompute": [
-      "Rebuild after the edit, measure the result and check tree diagnostics against the healthy control; stale geometry, broken references or errors are failures.",
-      "Suppress the operation or body if supported and rebuild; record changed state. Unsuppress and rebuild. If unsupported, record this limitation, not a pass."
+      "Rebuild the same converted candidate after editing; compare read-back parameter (stated unit, ±0.01), diagnostics (count, tolerance 0), owner/references (difference count 0) and edited geometry against the independently authored edited reference at declared tolerances.",
+      "If supported, suppress the operation on the candidate, rebuild and record suppression state and body/result count; unsuppress, rebuild and compare to edited state. Unsupported or unobservable suppression remains unverified."
     ],
     "restore": [
-      "Restore the original driving value or original source asset, rebuild, save and reopen.",
-      "Compare restored geometry, body classification, selected references and diagnostics with the baseline and healthy control; any residual deviation beyond a separately measured tolerance is a failure."
+      "Restore the baseline driving value in the same converted document, rebuild and compare all applicable measurements to recorded baseline at the stated tolerances; do not restore by replacing the asset.",
+      "Save and close the restored candidate, hash it, reopen in a fresh process and repeat saved/reopened checks against baseline. Re-measure the healthy control; either bad control invalidates the batch."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
-        "All controls, values, actions, topology expectations, refusal behavior and measurements are proposed and unverified. No checked-in exact-scope recipe or exact-scope planning link was found; open PR 644/656 discovery and refill tooling do not themselves establish a mesh recipe.",
+        "All controls, bounds, operations, behavior and tolerances are proposed and unverified; no measured exact-mesh evidence is claimed. Supplied /tmp/recipe-context/pr644.json describes offline discovery and a bounded generator, not mesh qualification; current PR state is not established.",
         "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json family:mesh supplies the option axes, family:selection dependency and the same seven acceptance requirements for every subfeature; option domains are unverified.",
         "Qualification also requires independent offline conversion without CAD runtime, vendor kernel, network or donor bytes; source and output hashes; target checks with controls; edit, recompute, restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate."
       ]
@@ -1145,7 +1657,8 @@
       "Are image reference, mapping, relief and editable feature preserved after save and reopen?",
       "API member unresolved; establish the supported UI route, legal option combinations and actual parameter limits before automation.",
       "How are facets, connectivity, normals, units, segmentation, tolerance and texture mapping represented and preserved, including unsupported attributes?",
-      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?"
+      "Can suppression, driving edit, offline conversion and strict lossless native acceptance be demonstrated with independent held-out cases and healthy controls?",
+      "Does a checked-in or currently open exact-scope recipe or ownership claim exist beyond the inspected snapshot? Recheck before registration."
     ]
   },
   "_meta": {
@@ -1165,13 +1678,539 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied in brief)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite mesh recipe drafter",
     "notes": [
-      "Proposed research specifications only; no native capture or CAD application was run and no measured mesh evidence was found.",
-      "Checked-in surface-from-mesh recipe is mapped to family:surfaces:surface-from-mesh, not the exact mesh scope; coordinate consolidation before registration.",
-      "Planning links and open PR titles, bodies and changed-file lists checked; PR 644 and 656 implement discovery/refill, not exact mesh recipes. Live project ownership was not checked.",
-      "Options and acceptance are inherited from FeaturePlan.json for each scope; repeated family and subfeature dependencies are deduplicated."
-    ]
+      "Catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, SHA-256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Research proposals only; no CAD run or measured mesh evidence. All ranges, operations and tolerances remain unverified.",
+      "The related checked-in re/automation/FeatureRecipeSpecs.json surface-from-mesh recipe maps to family:surfaces:surface-from-mesh, not the exact mesh ID; coordinate consolidation before registration.",
+      "The supplied /tmp/recipe-context/pr644.json snapshot describes offline catalogue discovery and a bounded generator; it does not establish current PR state or mesh qualification."
+    ],
+    "revision_log": {
+      "family:mesh:imported-mesh-body": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "driving_edit / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:graphics-body": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "driving_edit / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          },
+          {
+            "finding": 9,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "resolution": "Specified fixed viewport and available bounds; missing semantics leave C4/C6 unverified."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:mesh-brep-body": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "driving_edit / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:hybrid-body": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "driving_edit / recompute / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:convert-to-mesh-body": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "driving_edit / recompute / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "setup",
+            "resolution": "Corrected coarse-example wording."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:segment-mesh": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "setup / driving_edit / saved_observations",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:decimate-mesh": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "saved_observations / driving_edit",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:convert-mesh-to-standard-brep": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "driving_edit / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:surface-from-mesh": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 7,
+            "severity": "P2",
+            "field": "driving_edit / restore",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mesh:three-dimensional-texture": {
+        "addressed": [
+          {
+            "finding": 1,
+            "severity": "P1",
+            "field": "setup / driving_edit / recompute / restore",
+            "resolution": "Added source/output hashes, offline conversion, fresh candidate process and controls before/after."
+          },
+          {
+            "finding": 2,
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations / restore",
+            "resolution": "Added measurement definitions, numeric tolerances, references and unavailable-data rules."
+          },
+          {
+            "finding": 3,
+            "severity": "P2",
+            "field": "invalid / expected_refusal",
+            "resolution": "Defined explicit invalid generator manifest and diagnostic, normal exit and healthy control; no vendor bound asserted."
+          },
+          {
+            "finding": 4,
+            "severity": "P2",
+            "field": "examples / controls",
+            "resolution": "Added one-factor ladders using a shared baseline and reserved holdout."
+          },
+          {
+            "finding": 5,
+            "severity": "P2",
+            "field": "holdout",
+            "resolution": "Reserved n=10, distinct from example values, midpoints and extrapolations."
+          },
+          {
+            "finding": 6,
+            "severity": "P2",
+            "field": "evidence.proposed / _meta.notes",
+            "resolution": "Removed unsupported PR state and PR 656 scope claims, retaining the supplied PR 644 snapshot description."
+          },
+          {
+            "finding": 7,
+            "severity": "P3",
+            "field": "examples.coarse-small.why_distinctive",
+            "resolution": "Corrected coarse-example wording."
+          },
+          {
+            "finding": 8,
+            "severity": "P2",
+            "field": "setup / saved_observations / driving_edit",
+            "resolution": "Specified scope-specific numeric baseline, edit, restoration, independent references and failure conditions."
+          }
+        ],
+        "rejected": []
+      }
+    }
   }
 }

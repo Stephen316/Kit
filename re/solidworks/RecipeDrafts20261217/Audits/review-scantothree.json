@@ -1,0 +1,298 @@
+{
+  "_meta": {
+    "family": "family:scantothree",
+    "reviewed_file": "/tmp/recipe-drafts/scantothree.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent Hoplite reviewer"
+  },
+  "family:scantothree:scanto3d-mesh-preparation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The sequence edits an external analytic master and possibly relinks a source, but does not identify an offline-converted output opened and edited in the target application. A native-source rebuild does not prove the converted mesh operation can be edited and restored.",
+        "suggested_fix": "Open the identified offline-converted output in a fresh target process; record baseline, edit its actual supported driving parameter or live reference, rebuild, restore, save and reopen while measuring the output. Mark unsupported or one-shot behavior blocked, not passed."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Landmark displacement and bounds have no numeric tolerances; triangle/component changes and selected versus unaffected regions have no case-specific expectations. Reopen repeats those undefined checks.",
+        "suggested_fix": "Specify sampled landmarks, count tolerances and numeric bounds per operation at saved, reopened, edited and restored states; distinguish intended topology edits from unrelated changes and compare to a matched native operation."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Tessellation is specified after authoring, operation, save and hash. A's omitted triangle, B's angular interval, C's selection and H's central patch are not uniquely specified, so fixture geometry and selection are not reproducible.",
+        "suggested_fix": "Define exact triangulation, omitted triangle, angular interval and selection coordinates; generate and hash the mesh before import and processing, and retain the same construction and identities through edit and restoration."
+      },
+      {
+        "field": "controls / holdout",
+        "severity": "P2",
+        "issue": "Selection lacks a finite admissible domain and mode/source compatibility; the different available-profile labels share one entitlement and do not test genuinely different license conditions.",
+        "suggested_fix": "Enumerate proposed selections and compatible tuples; treat same-entitlement profiles as provenance, not independent license coverage, and probe a genuinely unavailable entitlement separately."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The negative value violates the proposed range, but rejection relies on an unspecified proposed validator; the healthy case only passes the range check, not necessarily the native operation.",
+        "suggested_fix": "Name the proposed diagnostic, check source and existing output hashes remain unchanged, and compare with a healthy case that completes the supported operation; record native rejection, normalization or absence of the control separately."
+      },
+      {
+        "field": "setup / acceptance",
+        "severity": "P2",
+        "issue": "A healthy control is run alongside each case, but no measurement before and after the converted candidate is required, so degraded oracle state could be mistaken for an output defect.",
+        "suggested_fix": "Measure healthy vendor-authored controls on both sides of each candidate batch and invalidate the batch if either fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Unaffected landmark and bounding-box component difference versus matched native result",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm; calibrate against control repeatability before use"
+      },
+      {
+        "quantity": "Connected-component and triangle counts",
+        "unit": "count",
+        "tolerance": "0 count difference from same-action native control; establish a case-specific expected change instead of assuming simplification preserves counts"
+      },
+      {
+        "quantity": "Reference and selected-region identity and rebuild state",
+        "unit": "categorical",
+        "tolerance": "0 mismatches against matched control and recorded lifecycle state"
+      }
+    ]
+  },
+  "family:scantothree:scanto3d-curve-generation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The sequence edits an external analytic master and possibly relinks a source, but does not identify an offline-converted output opened and edited in the target application. A native-source rebuild does not prove the converted curve can be edited and restored.",
+        "suggested_fix": "Open the identified offline-converted output in a fresh target process; record baseline, edit its actual supported driving parameter or live reference, rebuild, restore, save and reopen while measuring the output. Mark unsupported or one-shot behavior blocked, not passed."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The four A corners and curved-surface distances lack numeric tolerances or a sampling scheme. Points anywhere on the cylinder could pass despite not lying on the requested section plane; reopening inherits the ambiguity.",
+        "suggested_fix": "Specify sample positions, endpoints, length and section-plane checks, including z=11.5 mm for B, with numeric bounds against matched native results at every lifecycle stage."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Tessellation is specified after authoring, operation, save and hash. A's omitted triangle, B's angular start and C's crease endpoints are not uniquely defined, so boundary and section curves cannot be reproduced.",
+        "suggested_fix": "Define exact triangulation, omitted triangle, angular interval and selection coordinates; generate and hash the mesh before import and processing, and retain the same construction and identities through edit and restoration."
+      },
+      {
+        "field": "controls / holdout",
+        "severity": "P2",
+        "issue": "Selection lacks a finite admissible domain and mode/source compatibility; the different available-profile labels share one entitlement and do not test genuinely different license conditions.",
+        "suggested_fix": "Enumerate proposed selections and compatible tuples; treat same-entitlement profiles as provenance, not independent license coverage, and probe a genuinely unavailable entitlement separately."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The negative value violates the proposed range, but rejection relies on an unspecified proposed validator; the healthy case only passes the range check, not necessarily the native operation.",
+        "suggested_fix": "Name the proposed diagnostic, check source and existing output hashes remain unchanged, and compare with a healthy case that completes the supported operation; record native rejection, normalization or absence of the control separately."
+      },
+      {
+        "field": "setup / acceptance",
+        "severity": "P2",
+        "issue": "A healthy control is run alongside each case, but no measurement before and after the converted candidate is required, so degraded oracle state could be mistaken for an output defect.",
+        "suggested_fix": "Measure healthy vendor-authored controls on both sides of each candidate batch and invalidate the batch if either fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "A outer-curve corner position and perimeter across x-extent edit",
+        "unit": "mm",
+        "tolerance": "proposed 0.01 mm per corner and 0.04 mm perimeter; nominal perimeter 100 -> 106 -> 100 mm if all four edges are represented"
+      },
+      {
+        "quantity": "B section point distance from z=11.5 mm and radial distance from selected radius",
+        "unit": "mm",
+        "tolerance": "proposed 0.01 mm plane residual; fit setting plus independently measured tessellation-error bound for analytic radial residual"
+      },
+      {
+        "quantity": "Curve count, topology and support/reference identity versus matched native operation",
+        "unit": "count / categorical",
+        "tolerance": "0 count or identity mismatches; establish native count before acceptance"
+      }
+    ]
+  },
+  "family:scantothree:scanto3d-surface-generation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The sequence edits an external analytic master and possibly relinks a source, but does not identify an offline-converted output opened and edited in the target application. A native-source rebuild does not prove the converted surface can be edited and restored.",
+        "suggested_fix": "Open the identified offline-converted output in a fresh target process; record baseline, edit its actual supported driving parameter or live reference, rebuild, restore, save and reopen while measuring the output. Mark unsupported or one-shot behavior blocked, not passed."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "An unspecified agreed tolerance, normal and extent checks, and sampled distances provide no fixed numeric acceptance or sampling domain; C and H lack case-specific geometry checks.",
+        "suggested_fix": "Define sampling and separate residual, trim-boundary, orientation and topology bounds for every fixture and lifecycle stage, allowing for measured tessellation error and using matched native controls."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Tessellation is specified after authoring, operation, save and hash. A's omitted triangle, B's angular extent and C's selected sloped patch are unspecified, so surface domains are not reproducible.",
+        "suggested_fix": "Define exact triangulation, omitted triangle, angular interval and selection coordinates; generate and hash the mesh before import and processing, and retain the same construction and identities through edit and restoration."
+      },
+      {
+        "field": "controls / holdout",
+        "severity": "P2",
+        "issue": "Selection lacks a finite admissible domain and mode/source compatibility; the different available-profile labels share one entitlement and do not test genuinely different license conditions.",
+        "suggested_fix": "Enumerate proposed selections and compatible tuples; treat same-entitlement profiles as provenance, not independent license coverage, and probe a genuinely unavailable entitlement separately."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The negative value violates the proposed range, but rejection relies on an unspecified proposed validator; the healthy case only passes the range check, not necessarily the native operation.",
+        "suggested_fix": "Name the proposed diagnostic, check source and existing output hashes remain unchanged, and compare with a healthy case that completes the supported operation; record native rejection, normalization or absence of the control separately."
+      },
+      {
+        "field": "setup / acceptance",
+        "severity": "P2",
+        "issue": "A healthy control is run alongside each case, but no measurement before and after the converted candidate is required, so degraded oracle state could be mistaken for an output defect.",
+        "suggested_fix": "Measure healthy vendor-authored controls on both sides of each candidate batch and invalidate the batch if either fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "A planar extent and signed point-to-plane residual",
+        "unit": "mm",
+        "tolerance": "proposed 0.01 mm absolute for extent and residual; nominal extent 31 x 19 -> 34 x 19 -> 31 x 19 mm"
+      },
+      {
+        "quantity": "B, C and H fitted-surface distance to selected independent reference and trimmed boundary",
+        "unit": "mm",
+        "tolerance": "proposed 0.01 mm versus matched native output; for analytic comparison include the fit setting and measured tessellation-error bound"
+      },
+      {
+        "quantity": "Surface orientation angular difference and face/owner identity",
+        "unit": "degree / count",
+        "tolerance": "proposed 0.1 degree maximum and 0 face/owner mismatches versus matched native output"
+      }
+    ]
+  },
+  "family:scantothree:featureworks-recognition": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The sequence edits an external analytic master and possibly relinks a source, but does not identify an offline-converted output opened and edited in the target application. A native-source rebuild does not prove the converted recognized feature can be edited and restored.",
+        "suggested_fix": "Open the identified offline-converted output in a fresh target process; record baseline, edit its actual supported driving parameter or live reference, rebuild, restore, save and reopen while measuring the output. Mark unsupported or one-shot behavior blocked, not passed."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Dimensions and volume have no numeric tolerances, cylinder and stepped cases lack explicit output measurements, and center of mass is omitted, allowing mirrored or misplaced outputs to pass.",
+        "suggested_fix": "Specify dimensions, volume, center of mass, body count and tree/reference checks against corresponding matched native controls for all cases at baseline, edit, restoration and fresh reopen."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Provenance mesh generation is ordered after importing, recognition, save and hash. B's 'one planar face' does not identify which cylinder end face is selected.",
+        "suggested_fix": "Generate and hash the provenance mesh and independently authored solid before recognition, record lineage and exact transform, and identify B's end face by coordinates and normal."
+      },
+      {
+        "field": "controls / holdout",
+        "severity": "P2",
+        "issue": "Selection lacks a finite admissible domain and mode/source compatibility; the different available-profile labels share one entitlement and do not test genuinely different license conditions.",
+        "suggested_fix": "Enumerate proposed selections and compatible tuples; treat same-entitlement profiles as provenance, not independent license coverage, and probe a genuinely unavailable entitlement separately."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The negative value violates the proposed range, but rejection relies on an unspecified proposed validator; the healthy case only passes the range check, not necessarily the native operation.",
+        "suggested_fix": "Name the proposed diagnostic, check source and existing output hashes remain unchanged, and compare with a healthy case that completes the supported operation; record native rejection, normalization or absence of the control separately."
+      },
+      {
+        "field": "setup / acceptance",
+        "severity": "P2",
+        "issue": "A healthy control is run alongside each case, but no measurement before and after the converted candidate is required, so degraded oracle state could be mistaken for an output defect.",
+        "suggested_fix": "Measure healthy vendor-authored controls on both sides of each candidate batch and invalidate the batch if either fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "A length and block volume across edit/restore",
+        "unit": "mm / mm^3",
+        "tolerance": "proposed 0.01 mm and 0.1 mm^3 absolute; lengths 31 -> 34 -> 31 and volumes 6479 -> 7106 -> 6479"
+      },
+      {
+        "quantity": "B radius and volume, C bore radius and volume, H pad height and volume",
+        "unit": "mm / mm^3",
+        "tolerance": "proposed 0.01 mm and 0.1 mm^3 absolute; B 13 -> 14 -> 13 and 3887π -> 4508π -> 3887π; C 5 -> 6 -> 5 and 5423-275π -> 5423-396π -> 5423-275π; H 5 -> 6 -> 5 and 8114 -> 8205 -> 8114"
+      },
+      {
+        "quantity": "Center-of-mass coordinate, body count and recognized feature identity versus matched native result",
+        "unit": "mm / count / categorical",
+        "tolerance": "proposed 0.01 mm per coordinate and 0 count/identity mismatches; calibrate numeric bounds to control repeatability"
+      }
+    ]
+  },
+  "family:scantothree:recognition-diagnostics": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The sequence edits an external analytic master and possibly relinks a source, but does not identify an offline-converted output opened and edited in the target application. A native-source rebuild does not prove the converted recognition and diagnostic state can be edited and restored.",
+        "suggested_fix": "Open the identified offline-converted output in a fresh target process; record baseline, edit its actual supported driving parameter or live reference, rebuild, restore, save and reopen while measuring the output. Mark unsupported or one-shot behavior blocked, not passed."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Only qualitative diagnostic and count observations are given; no numeric geometry, volume, position or tolerance detects alteration during recognition or diagnostic recovery.",
+        "suggested_fix": "Define per-case dimensions, volume, center of mass and body counts with numeric tolerances and record diagnostic identity, severity and stage against corresponding native controls; separate transient events from persisted state."
+      },
+      {
+        "field": "controls / examples / holdout",
+        "severity": "P2",
+        "issue": "Ambiguous, partial and unsupported geometry are desired diagnostic outcomes treated as candidate input modes. No defined trigger makes these fixtures diagnostic-positive; unsupported behavior cannot be inferred from a simple stepped solid.",
+        "suggested_fix": "Distinguish actual supported action from hypothesized diagnostic outcome, define reproducible candidate triggers and a healthy comparator, and mark a case blocked if its trigger is not observed."
+      },
+      {
+        "field": "setup / controls",
+        "severity": "P2",
+        "issue": "Provenance tessellation occurs after recognition and save; B's planar-face selection is ambiguous, the selection domain is not enumerated and profile labels describe the same entitlement.",
+        "suggested_fix": "Generate and hash inputs before recognition, specify B's end face and allowed source/selection tuples, treat profile labels as provenance, and separately probe unavailable entitlement."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "The only invalid case tests a hypothetical range validator rather than a native recognition diagnostic, without a named error or evidence that healthy recognition completes.",
+        "suggested_fix": "Name the proposed validator error, assert unchanged hashes and successful healthy recognition; separately identify a documented or empirically discovered native diagnostic trigger without asserting this negative value produces one."
+      },
+      {
+        "field": "setup / acceptance",
+        "severity": "P2",
+        "issue": "A healthy control is run alongside each case, but no measurement before and after the converted candidate is required, so degraded oracle state could be mistaken for an output defect.",
+        "suggested_fix": "Measure healthy vendor-authored controls on both sides of each candidate batch and invalidate the batch if either fails."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Block/cylinder/bore/step defining dimensions versus matched native control",
+        "unit": "mm",
+        "tolerance": "proposed 0.01 mm absolute; A length 31 -> 34 -> 31, B radius 13 -> 14 -> 13, C bore radius 5 -> 6 -> 5, H pad height 5 -> 6 -> 5"
+      },
+      {
+        "quantity": "Solid volume and each center-of-mass coordinate",
+        "unit": "mm^3 / mm",
+        "tolerance": "proposed 0.1 mm^3 and 0.01 mm per coordinate versus matched native result; establish repeatability before use"
+      },
+      {
+        "quantity": "Recognized/unrecognized body counts and observed diagnostic code, severity, selection and lifecycle stage",
+        "unit": "count / categorical",
+        "tolerance": "0 count or identity mismatches against corresponding native control; compare persistence only where independently observed"
+      }
+    ]
+  }
+}

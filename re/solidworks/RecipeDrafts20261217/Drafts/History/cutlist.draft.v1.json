@@ -1,0 +1,828 @@
+{
+  "_meta": {
+    "family": "family:cutlist",
+    "scope_ids": [
+      "family:cutlist:cut-list-folder",
+      "family:cutlist:cut-list-item",
+      "family:cutlist:cut-list-sorting",
+      "family:cutlist:bounding-box-properties",
+      "family:cutlist:as-welded-configuration",
+      "family:cutlist:as-machined-configuration"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only the prefix was supplied)",
+    "generated_by": "Hoplite cut-list recipe drafter",
+    "notes": [
+      "Offline proposals only; no CAD capture, conversion, native verification or acceptance was performed.",
+      "Catalogue options for every scope: body grouping, material, length, quantity, custom properties and configuration ownership. These are research axes, not proven legal combinations.",
+      "Catalogue acceptance: revision-bound source/output hashes and explicit scope; preserve owners, references, units, placement, constraints and live dependencies; three cases plus independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes; target checks with healthy controls; driving edit, recompute, restore, suppression and diagnostics; bounded alpha separate from strict lossless.",
+      "Family and subfeature dependencies both name family:weldment and family:configuration; prerequisites below are deduplicated.",
+      "No exact cut-list scope was found in checked-in recipes or planning scope links; the coverage audit reports six gaps and the supplied evidence index does not include this family. This search is bounded to the inspected sources.",
+      "Open PR 644 is recipe discovery tooling, PR 619 concerns a null cut-list pointer in an empty manager, and PR 200 concerns a bounded configuration master bridge; none is a populated cut-list recipe. Recheck live ownership before claiming implementation.",
+      "The table draft family:tables:weldment-cut-list-table covers drawing views, table cells and placement. These scopes cover model-native cut-list owners and state, not the drawing table."
+    ]
+  },
+  "family:cutlist:cut-list-folder": {
+    "status": "unverified",
+    "name": "Cut list folder",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; request automatic grouping and update. Record actual group membership rather than assuming the request succeeded.",
+      "Select the common-length group, assign literal custom property Batch=CL-A, and record the folder identity, member references, actual material and configuration owner.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-folder-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-folder-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-folder-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-folder-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "cut-list-folder-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8]."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Compare each folder's actual body membership, measured lengths, quantity, material and raw/evaluated Batch property with independently enumerated bodies. A missing folder or property owner is not a match.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "Increase only member i=0's path length by 7 mm and suppress member i=N-1 in the active configuration.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: if length participates in grouping, the edited body splits from its siblings and the suppressed last body is absent; check that remaining body and property owners are not exchanged.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore member i=0 length to L and unsuppress member i=N-1; update, save and reopen. Compare baseline body-to-folder links, grouping, quantity and property ownership.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Do body shape, length, material and configuration control folder merging, and how do properties move during split or merge?",
+      "How are folder, property and body identities retained across update, suppression and configuration changes?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:cut-list-item": {
+    "status": "unverified",
+    "name": "Cut list item",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set members i=0..N-2 to length L and member i=N-1 to L+11 mm; update and select the common-length cut-list item. Record its native identity and all referenced bodies.",
+      "Assign Batch=CL-A to the selected item; record raw/evaluated value, material, length, quantity and configuration ownership. Keep native item identity distinct from any drawing-table item number.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-item-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-item-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-item-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-item-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "cut-list-item-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8]."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Compare item identity, body references, material, length, quantity and Batch property against the actual source bodies; record whether the item is a folder or a distinct native object.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "Increase only member i=0's path length by 7 mm and suppress member i=N-1 in the active configuration.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: if length participates in grouping, the edited body leaves the equal-length item; each surviving quantity matches actual body membership and no item's property silently moves to another body.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore member i=0 length to L and unsuppress member i=N-1; update, save and reopen. Compare item identity, membership and properties, reporting any renumbering separately.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Is an item a distinct native object or the same node as a cut-list folder?",
+      "Which item identities, bodies, materials and custom properties survive splitting, merging and renumbering?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:cut-list-sorting": {
+    "status": "unverified",
+    "name": "Cut list sorting",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Set member i length to L+3i mm, update the cut list and record all actual group identities. Assign each group a unique literal SortKey with a fixed-width two-digit numeric suffix N-i; ascending SortKey and ascending length should yield opposite body orders.",
+      "Request ascending and descending SortKey order in the part cut-list tree if available. Record actual order, direction, numbering, group identity and body associations. Do not create a drawing table.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      }
+    ],
+    "examples": [
+      {
+        "id": "cut-list-sorting-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73
+        },
+        "why_distinctive": "Three-member baseline."
+      },
+      {
+        "id": "cut-list-sorting-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length."
+      },
+      {
+        "id": "cut-list-sorting-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149
+        },
+        "why_distinctive": "Six-member contrast with different count and length."
+      }
+    ],
+    "holdout": {
+      "id": "cut-list-sorting-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "cut-list-sorting-invalid",
+      "values": {
+        "member_count": 0,
+        "member_length_mm": 73
+      },
+      "why_invalid": "Zero bodies cannot make the specified populated cut list and is outside proposed [3,8]."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Record the ordered group IDs, body associations, SortKey literals and lengths. If native ascending fixed-width lexical ordering is supported, expected body indices are N-1 down to 0; otherwise record its diagnostic or actual collation.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "Increase member i=0's path length by 7 mm and suppress member i=N-1; record body identity and sort keys without assuming automatic update.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: explicit update yields the requested key order for all remaining groups, with current lengths and original body-to-key links; stale order or swapped associations fail.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore the original length and unsuppress the last member; reapply the baseline sort, update, save and reopen. Compare ordered identities, keys, numbering and body references.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the part cut-list tree support persistent property sorting and direction, or is sorting only exposed in a drawing table?",
+      "What are the actual collation, tie-break, numbering, update and per-configuration order rules?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:bounding-box-properties": {
+    "status": "unverified",
+    "name": "Bounding box properties",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles W=profile_width_mm mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+W], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Use W=profile_width_mm as the Y cross-section dimension in place of 10 mm. Give members i=0..N-2 length L and member i=N-1 length L+11 mm.",
+      "Request bounding-box properties for a common-length group; record native orientation, min/max coordinates, units, raw expressions, evaluated values and owner. A world-axis body has independent extents L by W by 6 mm and volume 6LW mm^3; the native box might use another orientation.",
+      "Create a secondary configuration; suppress the last member only there, rebuild and record its cut-list membership, then return to the primary configuration with all members unsuppressed before taking the baseline. Record whether group properties or owners are shared.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "profile_width_mm",
+        "unit": "mm",
+        "min": 7,
+        "max": 13,
+        "default": 7,
+        "notes": "Proposed Y-axis profile width W; Z height is 6 mm. Confirm actual orientation and bounds."
+      }
+    ],
+    "examples": [
+      {
+        "id": "bounding-box-properties-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "profile_width_mm": 7
+        },
+        "why_distinctive": "Three-member baseline. Profile width also varies."
+      },
+      {
+        "id": "bounding-box-properties-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "profile_width_mm": 9
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Profile width also varies."
+      },
+      {
+        "id": "bounding-box-properties-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "profile_width_mm": 11
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Profile width also varies."
+      }
+    ],
+    "holdout": {
+      "id": "bounding-box-properties-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193,
+        "profile_width_mm": 13
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "bounding-box-properties-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "profile_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate cross-section and outside proposed [7,13] mm."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Compare selected body world-axis bounds and volume with L, W, 6 and 6LW; separately record the native box orientation and displayed property values. Missing, misowned or stale fields fail.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "Increase member i=0's path length by 7 mm and suppress member i=N-1; record whether regrouping moves its box property owner.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: the edited body's world-X extent increases by 7 mm and its volume by 42W mm^3; its world-Y/Z extents remain W and 6 mm. Check native properties against their observed orientation.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore the original length, unsuppress the last member and update box properties; save and reopen. Compare per-body bounds, native orientation, raw/evaluated values and property ownership.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the native box use world-aligned, profile-aligned or optimized axes, including equal-dimension cases?",
+      "Which box values are authored or derived, and what update trigger, units, precision and configuration owner apply?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:as-welded-configuration": {
+    "status": "unverified",
+    "name": "As welded configuration",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Give all N separate members length L. Create named as-welded and as-machined configurations and record their actual relationship and whether native weldment-specific states exist rather than assuming names confer semantics.",
+      "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body and suppression ownership.",
+      "Activate the as-welded configuration for the baseline; inspect the as-machined configuration separately and retain both suppression maps.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "pocket_width_mm",
+        "unit": "mm",
+        "min": 2,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed side P of a square through-cut, not a proven native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "as-welded-configuration-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "pocket_width_mm": 2
+        },
+        "why_distinctive": "Three-member baseline. Cut size also varies."
+      },
+      {
+        "id": "as-welded-configuration-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "pocket_width_mm": 3
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Cut size also varies."
+      },
+      {
+        "id": "as-welded-configuration-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "pocket_width_mm": 4
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Cut size also varies."
+      }
+    ],
+    "holdout": {
+      "id": "as-welded-configuration-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193,
+        "pocket_width_mm": 5
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "as-welded-configuration-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "pocket_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate square cut and outside proposed [2,5] mm."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Record both configurations' parent links, feature suppression, body IDs, grouping, material, quantity and properties. Proposed aggregate as-welded volume is 60NL mm^3 if all N rectangular members remain intact; compare measured values.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "In as-welded, increase member i=0's path length by 7 mm and suppress member i=N-1 only in that configuration; record both configurations' feature and body suppression states.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: as-welded has N-1 bodies and volume 60((N-1)L+7) mm^3 with machining suppressed. Switch to as-machined and measure actual dimension propagation and cut-list state rather than assuming they are shared.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore first length and unsuppress the last member in as-welded; rebuild both configurations, save and reopen each. Compare suppression maps, configuration links, grouping, properties and baseline geometry.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Is an as-welded configuration automatic or explicitly created, and what native relationship binds it to as-machined?",
+      "Are cut-list groups, material, custom properties and dimensions shared or configuration-specific after edits and suppression?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  },
+  "family:cutlist:as-machined-configuration": {
+    "status": "unverified",
+    "name": "As machined configuration",
+    "prerequisites": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "setup": [
+      "Independently author a weldment part in millimetres with N=member_count separate nonintersecting structural members. Use individually driven, fully constrained parallel paths along world X starting at X=0, with Y=25i mm for i=0..N-1, and rectangular profiles 10 mm wide along Y and 6 mm high along Z. Body i occupies y=[25i,25i+10], z=[0,6]. L=member_length_mm is the nominal length. Verify actual orientation, paths and separate body identities.",
+      "Assign the same available material to all members before grouping; record actual identity and assignment level.",
+      "Give all N separate members length L. Create named as-welded and as-machined configurations and record their actual relationship and whether native weldment-specific states exist rather than assuming names confer semantics.",
+      "On member i=0 create a square through-cut of side P=pocket_width_mm, lower XY corner (15,2) mm, spanning z=[0,6]. Suppress it in as-welded and unsuppress it in as-machined; record actual affected body, cut scope and suppression ownership.",
+      "Activate the as-machined configuration for the baseline; inspect the as-welded configuration separately and retain both suppression maps.",
+      "Update the cut list; on the actual group containing member i=0 set literal custom property Batch=CL-A and record its raw and evaluated values and owning configuration. Record actual grouping and material; do not assume property sharing across configurations.",
+      "Inventory active configuration, parent/derived links, suppression, material, raw/evaluated properties, group and body identities, quantity, lengths and units.",
+      "Save and close; record source SHA-256, dependency hashes, source revision, requested and actual inputs, application build, locale and units. Reserve the holdout independently before deriving rules. When implemented, conversion must run offline without CAD runtime, vendor kernel, network or donor bytes; record output hashes and scope."
+    ],
+    "controls": [
+      {
+        "name": "member_count",
+        "unit": "count",
+        "min": 3,
+        "max": 8,
+        "default": 3,
+        "notes": "Proposed fixture count N, not a proven native limit."
+      },
+      {
+        "name": "member_length_mm",
+        "unit": "mm",
+        "min": 73,
+        "max": 193,
+        "default": 73,
+        "notes": "Proposed nominal path length L, not a proven native limit; measure actual lengths."
+      },
+      {
+        "name": "pocket_width_mm",
+        "unit": "mm",
+        "min": 2,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed side P of a square through-cut, not a proven native limit."
+      }
+    ],
+    "examples": [
+      {
+        "id": "as-machined-configuration-a",
+        "values": {
+          "member_count": 3,
+          "member_length_mm": 73,
+          "pocket_width_mm": 2
+        },
+        "why_distinctive": "Three-member baseline. Cut size also varies."
+      },
+      {
+        "id": "as-machined-configuration-b",
+        "values": {
+          "member_count": 4,
+          "member_length_mm": 107,
+          "pocket_width_mm": 3
+        },
+        "why_distinctive": "Four-member contrast with a different nominal length. Cut size also varies."
+      },
+      {
+        "id": "as-machined-configuration-c",
+        "values": {
+          "member_count": 6,
+          "member_length_mm": 149,
+          "pocket_width_mm": 4
+        },
+        "why_distinctive": "Six-member contrast with different count and length. Cut size also varies."
+      }
+    ],
+    "holdout": {
+      "id": "as-machined-configuration-held-out",
+      "values": {
+        "member_count": 8,
+        "member_length_mm": 193,
+        "pocket_width_mm": 5
+      },
+      "why_independent": "Every control value differs from and exceeds all examples, so none is an interpolation midpoint. Independently author and reserve the case before deriving rules, and freeze rules before inspecting it."
+    },
+    "invalid": {
+      "id": "as-machined-configuration-invalid",
+      "values": {
+        "member_count": 3,
+        "member_length_mm": 73,
+        "pocket_width_mm": 0
+      },
+      "why_invalid": "Zero width is a degenerate square cut and outside proposed [2,5] mm."
+    },
+    "expected_refusal": "The fixture or conversion validator must reject the invalid input with a scope-specific diagnostic before producing successful or partial output; the otherwise identical valid baseline must succeed. Native rejection or acceptance is a separate question.",
+    "saved_observations": [
+      "Record both configurations' parent links, feature suppression, body IDs, grouping and properties. Proposed as-machined count is N with volume 60NL-6P^2 mm^3; the as-welded counterpart is 60NL. Measure and compare affected-body identity.",
+      "Record full tree and suppression, active configuration, body/group references, material, lengths and units, quantity, raw/evaluated custom properties, body count, volume, centre of mass and rebuild diagnostics. Missing or stale values differ from a healthy control."
+    ],
+    "reopened_observations": [
+      "Open saved source and converted output in fresh target processes, bracketed by healthy control measurements; discard the batch if either control fails. Compare tree, owners, references, geometry, configurations, material, group membership, lengths, quantity and properties.",
+      "Record all load/rebuild diagnostics. A repair prompt, missing body or node, lost ownership, stale values or quantitative mismatch fails even if the document opens."
+    ],
+    "driving_edit": [
+      "In as-machined, increase member i=0's path length by 7 mm and suppress member i=N-1 only in that configuration while retaining the cut; record suppression in both configurations.",
+      "Capture before/after dimensions, identity, suppression and diagnostics; distinguish requested from observed behavior."
+    ],
+    "recompute": [
+      "Rebuild the model, explicitly update the cut list and any scope-specific derived properties, then save, close and reopen.",
+      "Proposed: as-machined has N-1 bodies and aggregate volume 60((N-1)L+7)-6P^2 mm^3, with the cut still on member i=0. Switch to as-welded and independently record edit propagation and cut-list state.",
+      "Measure body count, volume, centre of mass and per-body bounds with declared tolerances; compare against source and healthy controls. Record actual behavior rather than promoting a prediction to fact."
+    ],
+    "restore": [
+      "Restore first length and unsuppress the last member in as-machined; rebuild both configurations, save and reopen each. Compare cut scope, suppression, links, grouping, properties and baseline geometry.",
+      "Missing features, changed ownership, stale derived values, unexplained geometry differences or new warnings fail restoration."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+          "section": "Actual evidence and limits",
+          "claim": "A bounded empty cut-list property owner was distinguished from a null cut pointer and the property substream reproduced; populated cut-list items, native preservation and full-source conversion were not established."
+        },
+        {
+          "file": "Documentation/Gotchas/Research/Writers/SolidworksEmptyPropertyGuardDoesNotProveCutOwnerPresence.md",
+          "section": "Empty property policy does not prove cut-owner presence",
+          "claim": "An empty-property policy result does not by itself establish that a concrete cut-list owner exists."
+        }
+      ],
+      "proposed": [
+        "All bounds, legal combinations, geometry and predicted responses are unverified hypotheses; no native capture, conversion, independent holdout or application measurement has been performed.",
+        "Record source/output hashes, scope, tool revisions, application build, units, independent holdout lineage and healthy-control measurements. Refuse unsupported semantics; bounded alpha does not establish strict lossless qualification.",
+        "Related live work is bounded to PR 619's null cut-list pointer, PR 200's configuration master bridge and PR 644's discovery tooling; none establishes this populated cut-list recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Does as-machined inherit or share native cut-list groups and custom properties with as-welded, and what determines ownership?",
+      "Do machining feature scope, suppression, derived lengths and volume survive update, save and reopen?",
+      "API member unresolved: which version-specific authoring, update and read-back operations apply, and how does an unavailable operation report failure?",
+      "What persisted fields, references, units, precision, supported versions and update semantics are required for lossless conversion?",
+      "How should this populated scope interact with PR 619's null-pointer manager, PR 200's bounded configuration bridge and PR 644's discovery tooling without expanding their claims?",
+      "Can the proposed geometry, material assignment, independent holdout and edit/suppression/restore outcomes be reproduced with healthy controls?"
+    ]
+  }
+}

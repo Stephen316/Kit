@@ -4,7 +4,7 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite strictdata recipe drafter",
     "scope_ids": [
       "family:strictdata:native-metadata",
@@ -262,12 +262,112 @@
     },
     "notes": [
       "Every recipe, range and result is an unverified proposal, not native acceptance or strict losslessness.",
-      "GitHub raw content at the assignment revision hashes to 4df47bda and has the same Git blob as the inspected revision; this contradicts the supplied 05dec6e1 assignment prefix, whose source is unresolved.",
       "The six catalogue options are research axes, not legal combinations; record version, configuration, ownership, execution relevance, redundant-cache proof and lossless evidence for every case.",
-      "Family and subfeature dependency arrays were deduplicated. No exact-scope planning links or open PR title/body matches were found; open PR 644 provides discovery tooling, not these exact-scope recipes. PR 200 overlaps the configuration-reader boundary only.",
+      "Family and subfeature dependency arrays were deduplicated. The supplied planning-link snapshot lists no exact strictdata scope; its active PR 200 configuration bridge overlaps the configuration-reader boundary only. The supplied PR 644 snapshot describes discovery tooling, not these exact-scope recipes; current PR states were not rechecked.",
       "Lock held-out sources before field inference. Isolated native authoring and application checks are future oracle work; conversion must be offline without CAD runtime, vendor kernel, network or donor bytes.",
-      "Use synthetic data; do not publish personal metadata, private source material, proprietary software or opaque donor payloads."
-    ]
+      "Use synthetic data; do not publish personal metadata, private source material, proprietary software or opaque donor payloads.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved)."
+    ],
+    "revision_log": {
+      "family:strictdata:alternate-configuration-cache": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:annotation-layout": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Replaced extrapolated holdout with independently reserved 24 mm."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:display-tessellation": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:external-embedded-data": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Added a separate geometry-driving width edit as well as the scope-specific data edit.",
+          "Replaced the extrapolated 19-character holdout with 21 characters."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:font-and-arrow-settings": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Added independently varying arrow size and a non-extrapolated holdout."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:native-metadata": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Added a separate geometry-driving width edit as well as the scope-specific data edit.",
+          "Replaced the extrapolated 19-character holdout with 21 characters."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:precision-and-formatting": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:save-history": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:thumbnail": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Moved the proposed preview omission experiment out of measured evidence."
+        ],
+        "rejected": []
+      },
+      "family:strictdata:unknown-record-retention": {
+        "addressed": [
+          "Defined numeric observable tolerances and exact discrete comparison rules for saved and fresh-reopened states.",
+          "Required ordered edit, rebuild, and restoration of the converted output in the target application, or an explicit blocked/refused result rather than a native-source pass.",
+          "Specified executable out-of-bounds input and observable refusal against an in-range healthy control.",
+          "Rechecked cited measured evidence and independently reserved holdout against the review checklist.",
+          "Require independently identified unresolved owners and refuse unclassified output; if distinct native specimens are not found, record a corpus gap instead of assuming marker counts generate records."
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:strictdata:native-metadata": {
     "status": "unverified",
@@ -279,7 +379,7 @@
     ],
     "setup": [
       "Future oracle preparation only: create a native part with a 40 × 20 mm origin-anchored rectangular sketch and a 10 mm blind boss in millimetres. The baseline has one solid, volume 8000 mm³ and centre of mass (20, 10, 5) mm. Save separate source and healthy before/after controls. Drawing cases require an associated drawing.",
-      "Create configurations A and B. Set the configuration A property RecipeTag to X repeated property_length times and B to a distinct fixed value. Record native document version, visible metadata, property owner and inherited/overridden state without inventing authors or timestamps.",
+      "Create configurations A and B with independently controlled widths initially set to 40 mm. Set the configuration A property RecipeTag to X repeated property_length times and B to a distinct fixed value. Record native document version, visible metadata, property owner and inherited/overridden state without inventing authors or timestamps.",
       "Record revision, application build, source hash, explicit scope, catalogue option axes, owners, references, units, placement, constraints, suppression, geometry, diagnostics and manifest. Lock and hash the held-out source before inference.",
       "Only after source authoring, use an isolated offline candidate conversion with no CAD runtime, vendor kernel, network or donor bytes; record output hash or explicit refusal. Use the target application separately as an oracle with healthy controls before and after each fresh process."
     ],
@@ -319,38 +419,44 @@
     "holdout": {
       "id": "native-metadata-heldout",
       "values": {
-        "property_length": 19
+        "property_length": 21
       },
-      "why_independent": "Lock the independently authored 19 characters case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Reserve and hash the independently authored 21-character case before inference; it is distinct from 4, 7 and 12 and is neither a midpoint nor a one-step linear extrapolation of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "native-metadata-invalid",
       "values": {
         "property_length": -1
       },
-      "why_invalid": "property_length=-1 characters is outside the proposed recipe bounds [1, 30]; this is not a claim about native legal limits."
+      "why_invalid": "property_length=-1 characters is outside the proposed recipe bounds [1, 30]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace property_length with -1; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming property_length; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming property_length; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record each tag value and configuration owner, document version and visible native file metadata.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Reopen both configurations and compare exact property values, ownership, version and metadata; identify missing or reassigned fields.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change configuration A RecipeTag to Y repeated property_length times; leave B unchanged.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "In converted configuration A change RecipeTag from X repeated property_length times to Y repeated property_length times, keeping B unchanged; change the A driving width from 40 mm to 44 mm."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
-      "The rebuilt A tag is Y repeated property_length times and B remains unchanged; the solid and feature tree remain healthy.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
+      "Verify A width 44 mm, volume 8800 mm³ and centre (22, 10, 5) mm; A tag is the Y value and B and its tag remain unchanged. Apply the declared numeric and exact discrete tolerances.",
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
-      "Restore the A tag to X repeated property_length times and compare both owners and values with baseline.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
+      "Restore A width to 40 mm and its tag to X repeated property_length times; verify 8000 mm³, centre (20, 10, 5) mm and both configuration owners and values against baseline.",
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
@@ -424,48 +530,57 @@
       "values": {
         "alternate_width_mm": 67
       },
-      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "alternate-configuration-cache-invalid",
       "values": {
         "alternate_width_mm": 0
       },
-      "why_invalid": "alternate_width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits."
+      "why_invalid": "alternate_width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace alternate_width_mm with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming alternate_width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming alternate_width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record active configuration, width owner, suppression state, exact body count, bounding box and volume in each configuration, plus any visible stale-cache diagnostic.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "For A and B independently measure width and all bounding-box coordinates in mm at ±0.000001 mm, volume in mm³ at ±0.001 mm³, body count in solids at tolerance 0 and configuration/owner identity with 0 differences.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Fresh-reopen with A active, activate B and compare its owner and solid with source: B volume is expected to be alternate_width_mm × 200 mm³.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Switch A then B in the converted output and independently repeat width and bounding-box measurements in mm at ±0.000001 mm, volume in mm³ at ±0.001 mm³ and body/configuration/owner counts and identities at 0 differences.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "While B is active increase its driving width by 4 mm, leaving A at 40 mm.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "While B is active increase its driving width by 4 mm, leaving A at 40 mm."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "B volume should be (alternate_width_mm + 4) × 200 mm³; A should remain 8000 mm³ after switching back.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore B width, rebuild, switch A then B, and compare owners and volumes against the controls.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [],
       "proposed": [
         "All cases, bounds, expectations and refusals above are unverified hypotheses until independently captured and measured.",
-        "Prove ownership and execution relevance; classify caches as redundant only through controlled edit/reopen and loader evidence. Qualify strict losslessness separately from bounded editable alpha."
+        "Prove ownership and execution relevance; classify caches as redundant only through controlled edit/reopen and loader evidence. Qualify strict losslessness separately from bounded editable alpha.",
+        "The supplied planning-link snapshot /tmp/recipe-context/live-scope-links.jsonl records the PR 200 configuration master bridge as active; confirm current state and interaction before authoring. This is a planning overlap, not evidence of a strict-cache recipe."
       ]
     },
     "unresolved_questions": [
       "Which persisted owners and invalidation flags distinguish alternate caches from live configuration data?",
       "What evidence proves a cache redundant without losing inactive configuration history and suppressions?",
-      "How does this strict-cache scope interact with the bounded configuration reader in open PR 200?",
+      "How does this strict-cache scope interact with the bounded configuration reader listed as active in the supplied PR 200 planning-link snapshot, and what is its current state?",
       "API member unresolved for authoring and readback; confirm the UI route and version-specific bounds before implementing.",
       "How will independent source/output hashes, held-out provenance, offline isolation and all target-application acceptance observations be recorded?"
     ]
@@ -522,43 +637,51 @@
       "values": {
         "width_mm": 67
       },
-      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "display-tessellation-invalid",
       "values": {
         "width_mm": 0
       },
-      "why_invalid": "width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits."
+      "why_invalid": "width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace width_mm with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record tree, body count, exact volume width_mm × 200 mm³, bounding box, display settings and a screenshot of the solid.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "At fixed viewport dimensions and view, record image width and height in pixels (tolerance 0) and compare the projected foreground boundary to the matched source within 1 pixel after registration. Verify both healthy controls satisfy this threshold; otherwise the display comparison is inconclusive, not a strict-fidelity pass.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Compare fresh-reopened viewport, body/tree and display settings with the source; report missing or stale display separately from exact-geometry mismatch.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Compare fixed-view viewport dimensions at 0 pixel difference and projected foreground boundary at at most 1 pixel displacement after registration; require stable healthy controls and separately assess exact geometry and cache ownership.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Increase width_mm by 4 mm through the driving dimension.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Increase width_mm by 4 mm through the driving dimension."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "The displayed edge should follow the rebuilt solid, whose volume should be (width_mm + 4) × 200 mm³; observe refresh explicitly.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore width_mm and compare the viewport, exact volume and bounding box to baseline.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
         {
           "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/AssemblyTessellationOptOut.md",
           "section": "Assembly mesh filtering still needs cache evidence",
-          "claim": "Filtering output meshes must not remove native cache evidence used by strict assembly inspection when an external component cannot load; a cache does not prove source loading."
+          "claim": "Disabling the low-level mesh read removes cache evidence used by strict assembly inspection when an external component cannot load; cache evidence does not prove source loading."
         },
         {
           "file": "re/solidworks/records/SdkOrdinaryPartDefinition2026.md",
@@ -630,36 +753,44 @@
       "values": {
         "width_mm": 67
       },
-      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 67 mm case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "thumbnail-invalid",
       "values": {
         "width_mm": 0
       },
-      "why_invalid": "width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits."
+      "why_invalid": "width_mm=0 mm is outside the proposed recipe bounds [10, 80]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace width_mm with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming width_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record active configuration, view and body dimensions and the saved thumbnail or an explicit missing-preview diagnostic.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "For each decoded preview record width and height in pixels (tolerance 0 pixels), presence and configuration identity (0 differences); compare a fixed-view foreground silhouette to the matched source with maximum boundary displacement 1 pixel after registration. First prove both healthy controls satisfy this threshold, or mark image comparison inconclusive; this does not prove byte or strict fidelity.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Compare the fresh-reopened thumbnail and viewport against the matching source; distinguish missing, stale and wrong-configuration previews from geometry failures.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Repeat the fixed-view decoded preview measurement: 0 pixel difference in image dimensions and at most 1 pixel silhouette-boundary displacement, subject to healthy-control calibration; record missing or stale preview independently of geometry.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Increase width_mm by 4 mm, rebuild and save after capturing the new view.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Increase width_mm by 4 mm through the driving dimension; capture the changed view after the rebuild and save described next."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "Volume should be (width_mm + 4) × 200 mm³; compare saved thumbnail to the changed view and report whether the preview actually updated.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore width_mm, rebuild and save; compare decoded image and geometry with baseline without assuming pixel-identical compression.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
@@ -667,16 +798,12 @@
           "file": "re/solidworks/WriterResearch/PreviewStreams.md",
           "section": "Exact archive boundaries",
           "claim": "Eight bounded P03 sources contain independent 1420 × 710 and 640 × 480 previews; both change on width, height and depth edits."
-        },
-        {
-          "file": "re/solidworks/WriterResearch/PreviewStreams.md",
-          "section": "Omission candidate",
-          "claim": "Joint preview omission is a proposed native experiment, not established whole-document acceptance."
         }
       ],
       "proposed": [
         "All cases, bounds, expectations and refusals above are unverified hypotheses until independently captured and measured.",
-        "Prove ownership and execution relevance; classify caches as redundant only through controlled edit/reopen and loader evidence. Qualify strict losslessness separately from bounded editable alpha."
+        "Prove ownership and execution relevance; classify caches as redundant only through controlled edit/reopen and loader evidence. Qualify strict losslessness separately from bounded editable alpha.",
+        "The joint preview omission and regeneration experiment in re/solidworks/WriterResearch/PreviewStreams.md, Omission candidate, is proposed only; no native whole-document omission acceptance is established."
       ]
     },
     "unresolved_questions": [
@@ -736,38 +863,46 @@
     "holdout": {
       "id": "annotation-layout-heldout",
       "values": {
-        "offset_mm": 23
+        "offset_mm": 24
       },
-      "why_independent": "Lock the independently authored 23 mm case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Reserve and hash the independently authored 24 mm case before inference; it is distinct from 5, 9 and 16 and is neither a midpoint nor a one-step linear extrapolation of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "annotation-layout-invalid",
       "values": {
         "offset_mm": -1
       },
-      "why_invalid": "offset_mm=-1 mm is outside the proposed recipe bounds [3, 30]; this is not a claim about native legal limits."
+      "why_invalid": "offset_mm=-1 mm is outside the proposed recipe bounds [3, 30]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace offset_mm with -1; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming offset_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming offset_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record text, sheet-space label location, leader endpoints, owning view and attachment references, plus drawing view and part tree.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Measure label position, offset and leader endpoints in sheet mm at absolute tolerance 0.01 mm; text, view and attachment identity must have 0 differences. Require stable healthy-control readings at this tolerance or mark presentation inconclusive.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Reopen drawing and part; compare dimension text, attachment, offset and leader to the source. Detached leaders and wrong views fail independently of model volume.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Re-measure offset, label and leader coordinates in sheet mm within 0.01 mm and require text, view and attachment identity differences of 0; report baseline-control instability instead of widening tolerance.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change the part driving width from 40 mm to 44 mm.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Change the part driving width from 40 mm to 44 mm."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "Rebuild both documents; the dimension should show 44 mm, remain attached to the same view and retain the measured label location within a predeclared sheet-space tolerance.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore 40 mm, rebuild both documents and check text, attachments and label offset against baseline.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [],
@@ -793,7 +928,7 @@
     ],
     "setup": [
       "Future oracle preparation only: create a native part with a 40 × 20 mm origin-anchored rectangular sketch and a 10 mm blind boss in millimetres. The baseline has one solid, volume 8000 mm³ and centre of mass (20, 10, 5) mm. Save separate source and healthy before/after controls. Drawing cases require an associated drawing.",
-      "Create a drawing width dimension. Choose an installed font and visible arrow style, set font_height_mm and a fixed positive arrow size; record exact settings and whether each is a document setting or annotation override.",
+      "Create a drawing width dimension; choose an installed font and visible arrow style, set font_height_mm and arrow_size_mm for each case, and record exact settings and whether each is a document setting or annotation override. For one-factor isolation, also author companion controls at each training font height with arrow sizes 1 mm and 2.2 mm while holding all other settings fixed; do not use the held-out pair during inference.",
       "Record revision, application build, source hash, explicit scope, catalogue option axes, owners, references, units, placement, constraints, suppression, geometry, diagnostics and manifest. Lock and hash the held-out source before inference.",
       "Only after source authoring, use an isolated offline candidate conversion with no CAD runtime, vendor kernel, network or donor bytes; record output hash or explicit refusal. Use the target application separately as an oracle with healthy controls before and after each fresh process."
     ],
@@ -805,27 +940,38 @@
         "max": 10,
         "default": 2,
         "notes": "Proposed dimension character height; keep font and arrow style constant."
+      },
+      {
+        "name": "arrow_size_mm",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed positive dimension-arrow size; vary independently of font height and record the installed font and ownership."
       }
     ],
     "examples": [
       {
         "id": "font-and-arrow-settings-example-1",
         "values": {
-          "font_height_mm": 2
+          "font_height_mm": 2,
+          "arrow_size_mm": 1
         },
         "why_distinctive": "Low proposed rung: font_height_mm=2 mm."
       },
       {
         "id": "font-and-arrow-settings-example-2",
         "values": {
-          "font_height_mm": 3
+          "font_height_mm": 3,
+          "arrow_size_mm": 1.5
         },
         "why_distinctive": "Different interior proposed rung: font_height_mm=3 mm."
       },
       {
         "id": "font-and-arrow-settings-example-3",
         "values": {
-          "font_height_mm": 5
+          "font_height_mm": 5,
+          "arrow_size_mm": 2.2
         },
         "why_distinctive": "Larger proposed rung: font_height_mm=5 mm."
       }
@@ -833,38 +979,48 @@
     "holdout": {
       "id": "font-and-arrow-settings-heldout",
       "values": {
-        "font_height_mm": 8
+        "font_height_mm": 9,
+        "arrow_size_mm": 2.8
       },
-      "why_independent": "Lock the independently authored 8 mm case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Reserve and hash the independently authored (9 mm font height, 2.8 mm arrow size) case before inference. Each value is unseen and neither a midpoint nor a one-step extrapolation of its examples; the settings and available UI route remain unverified. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "font-and-arrow-settings-invalid",
       "values": {
-        "font_height_mm": 0
+        "font_height_mm": 0,
+        "arrow_size_mm": 1
       },
-      "why_invalid": "font_height_mm=0 mm is outside the proposed recipe bounds [1, 10]; this is not a claim about native legal limits."
+      "why_invalid": "font_height_mm=0 mm is outside the proposed recipe bounds [1, 10]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace font_height_mm with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming font_height_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming font_height_mm; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record font family and height, arrow style and size, owning view and the dimension appearance.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Measure font height and arrow size in mm at ±0.01 mm; compare font family, arrow style, visible text and owner exactly with 0 differences. Require healthy controls to resolve these values or mark inconclusive.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Compare settings, visible text, arrowheads and ownership with the source; report fallback fonts or incorrect arrows separately from geometry.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Compare font height and arrow size in mm at ±0.01 mm and family, arrow style, text and owner with 0 differences; report font fallback independently.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change the part driving width from 40 mm to 44 mm.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Change the part driving width from 40 mm to 44 mm."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "The drawing annotation should update to 44 mm while retaining font, height, arrow settings and owner.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore 40 mm and compare annotation text and all font and arrow settings to baseline.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
@@ -938,36 +1094,44 @@
       "values": {
         "decimal_places": 5
       },
-      "why_independent": "Lock the independently authored 5 places case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 5 places case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "precision-and-formatting-invalid",
       "values": {
         "decimal_places": -1
       },
-      "why_invalid": "decimal_places=-1 places is outside the proposed recipe bounds [0, 8]; this is not a claim about native legal limits."
+      "why_invalid": "decimal_places=-1 places is outside the proposed recipe bounds [0, 8]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace decimal_places with -1; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming decimal_places; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming decimal_places; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record the exact 40.125 mm driving value, displayed text, primary and dual settings, units and feature tree.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Measure exact width in mm at ±0.000001 mm; compare precision in decimal places, fraction denominator and each unit-row setting with tolerance 0, and displayed text at 0 character differences. Calibrate any displayed rounding against the source and healthy controls.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Compare exact value and every recorded formatting setting as well as displayed text; equal text alone does not prove inactive settings or other unit rows match.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Compare exact width in mm at ±0.000001 mm, all recorded precision and denominator counts at tolerance 0, and displayed text with 0 character differences.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change exact width from 40.125 mm to 44.125 mm.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Change exact width from 40.125 mm to 44.125 mm."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "Rebuilt exact width should be 44.125 mm and volume 8825 mm³; text should follow recorded precision and rounding, with other unit settings independently checked.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore 40.125 mm; check 8025 mm³, exact width, formatted text and all recorded settings.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
@@ -1004,7 +1168,7 @@
     ],
     "setup": [
       "Future oracle preparation only: create a native part with a 40 × 20 mm origin-anchored rectangular sketch and a 10 mm blind boss in millimetres. The baseline has one solid, volume 8000 mm³ and centre of mass (20, 10, 5) mm. Save separate source and healthy before/after controls. Drawing cases require an associated drawing.",
-      "Make save_count controlled saves, alternating the driving width between 40 mm and 44 mm and ending at 40 mm. Record each operation and timestamp separately; inspect whatever native history is exposed without inventing entries.",
+      "Make save_count controlled saves, alternating widths 40 mm and 44 mm where possible and setting the final save to 40 mm for every count, including one. Record each operation and timestamp separately; inspect whatever native history is exposed without inventing entries.",
       "Record revision, application build, source hash, explicit scope, catalogue option axes, owners, references, units, placement, constraints, suppression, geometry, diagnostics and manifest. Lock and hash the held-out source before inference.",
       "Only after source authoring, use an isolated offline candidate conversion with no CAD runtime, vendor kernel, network or donor bytes; record output hash or explicit refusal. Use the target application separately as an oracle with healthy controls before and after each fresh process."
     ],
@@ -1046,36 +1210,44 @@
       "values": {
         "save_count": 10
       },
-      "why_independent": "Lock the independently authored 10 saves case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 10 saves case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "save-history-invalid",
       "values": {
         "save_count": 0
       },
-      "why_invalid": "save_count=0 saves is outside the proposed recipe bounds [1, 12]; this is not a claim about native legal limits."
+      "why_invalid": "save_count=0 saves is outside the proposed recipe bounds [1, 12]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace save_count with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming save_count; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming save_count; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record visible revision or save history, current width and tree, source hashes and operation manifest; do not assume one native history record per save.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Count exposed history entries in records at tolerance 0 against the matching source state and compare their exposed values and order exactly (0 differences); record the operation manifest separately without asserting one retained record per save.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "Compare exposed history and feature state with the source; distinguish missing history, changed owners and normal save-induced metadata changes.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "Compare exposed history entry count in records with tolerance 0 and visible entry values and ordering with 0 differences, explaining separately any actual save-induced events; an unavailable history view is inconclusive.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change width to 44 mm, rebuild and make one additional controlled save.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Change width to 44 mm, rebuild and make one additional controlled save."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
       "Geometry should be 8800 mm³; record any native history change or lack of change rather than assuming an event count.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
       "Restore width to 40 mm, rebuild and save. Verify 8000 mm³ and baseline model state; keep new save events and compare history with the chronological manifest, not original byte equality.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [],
@@ -1101,7 +1273,7 @@
     ],
     "setup": [
       "Future oracle preparation only: create a native part with a 40 × 20 mm origin-anchored rectangular sketch and a 10 mm blind boss in millimetres. The baseline has one solid, volume 8000 mm³ and centre of mass (20, 10, 5) mm. Save separate source and healthy before/after controls. Drawing cases require an associated drawing.",
-      "Author marker_count distinct synthetic properties and save natively. In research inventory the resulting owners; select a source that actually contains an unresolved record. If none exists, report a corpus gap instead of inventing one.",
+      "Author marker_count distinct synthetic properties and save natively. Independently inventory each candidate and record the unresolved owner kind, owning path and length, source hash and distinguishing native authoring action. Select three sources with independently evidenced distinct unresolved owners and a fourth independently reserved held-out source; marker count alone is not proof. If these cannot be found, record the corpus gap and do not claim the cases exercise distinct unknown records.",
       "Record revision, application build, source hash, explicit scope, catalogue option axes, owners, references, units, placement, constraints, suppression, geometry, diagnostics and manifest. Lock and hash the held-out source before inference.",
       "Only after source authoring, use an isolated offline candidate conversion with no CAD runtime, vendor kernel, network or donor bytes; record output hash or explicit refusal. Use the target application separately as an oracle with healthy controls before and after each fresh process."
     ],
@@ -1143,36 +1315,44 @@
       "values": {
         "marker_count": 10
       },
-      "why_independent": "Lock the independently authored 10 markers case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Lock the independently authored 10 markers case before inference; it differs from every example and is not a midpoint of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "unknown-record-retention-invalid",
       "values": {
         "marker_count": 0
       },
-      "why_invalid": "marker_count=0 markers is outside the proposed recipe bounds [1, 12]; this is not a claim about native legal limits."
+      "why_invalid": "marker_count=0 markers is outside the proposed recipe bounds [1, 12]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace marker_count with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject marker_count=0 before source or output mutation with a marker_count bounds diagnostic. Separately, refuse any source with an unresolved or unclassified record required for strict fidelity before publishing output, with an ownership/fidelity diagnostic; a separately supported healthy control should proceed and reopen. Never emit opaque donor bytes.",
+    "expected_refusal": "Reject marker_count=0 before source or output mutation with a marker_count bounds diagnostic. Separately, refuse any source with an unresolved or unclassified record required for strict fidelity before publishing output, with an ownership/fidelity diagnostic; a separately supported healthy control should proceed and reopen. Never emit opaque donor bytes. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record source hash, markers, tree, version and a private research inventory of unresolved owner boundaries and lengths. Never copy opaque source bytes into production output.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Count marker properties and inventoried unresolved owner occurrences in records (tolerance 0), record their paths and lengths in bytes (tolerance 0), and compare exact marker values and hashes with 0 differences; differing marker count is not evidence of distinct unresolved owners.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "The native source control should reopen with its markers and geometry. A strict conversion must explicitly report any unowned or unclassified record that prevents fidelity rather than silently dropping or copying it.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "For native control or an eligible generatively reconstructed output compare marker count in properties, owner occurrence count in records and owner lengths in bytes at tolerance 0; compare paths and marker values exactly, 0 differences. An unclassified owner instead requires refusal, not a copied-record or omission pass.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "On the native source control change width to 44 mm; retain the markers.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "Only after an output is legitimately produced with all required owners generatively classified, change its width from 40 mm to 44 mm while retaining its markers; for an unclassified owner, the required refusal leaves this step blocked."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
-      "The native control should rebuild to 8800 mm³ with markers intact. Record which unresolved owners change; correlation alone does not prove redundancy.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
+      "If an eligible output exists verify width 44 mm, volume 8800 mm³ and centre (22, 10, 5) mm, with all markers and owners intact. Otherwise preserve the refusal and record output lifecycle as blocked; do not infer fidelity from the native control.",
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
-      "Restore 40 mm and verify 8000 mm³ and the marker set; retain independent hashes and unresolved-owner inventory.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
+      "For an eligible converted output restore width to 40 mm and verify 8000 mm³, centre (20, 10, 5) mm and the exact marker set; otherwise retain the refusal and leave this lifecycle unverified.",
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [
@@ -1245,38 +1425,45 @@
     "holdout": {
       "id": "external-embedded-data-heldout",
       "values": {
-        "payload_length": 19
+        "payload_length": 21
       },
-      "why_independent": "Lock the independently authored 19 characters case before inference; it differs from every example and is not a midpoint of any example pair."
+      "why_independent": "Reserve and hash the independently authored 21-character case before inference; it is distinct from 4, 7 and 12 and is neither a midpoint nor a one-step linear extrapolation of any example pair. The reserved value also is not a one-step linear extrapolation of any two examples."
     },
     "invalid": {
       "id": "external-embedded-data-invalid",
       "values": {
         "payload_length": 0
       },
-      "why_invalid": "payload_length=0 characters is outside the proposed recipe bounds [1, 64]; this is not a claim about native legal limits."
+      "why_invalid": "payload_length=0 characters is outside the proposed recipe bounds [1, 64]; this is not a claim about native legal limits.",
+      "fixture": "Clone the in-range example-1 input manifest and replace payload_length with 0; pass that manifest to the proposed recipe input validator (implementation not yet established) before creating or mutating any native document or output. Retain its diagnostic and the result of running the untouched example-1 manifest as a healthy control."
     },
-    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming payload_length; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value.",
+    "expected_refusal": "Reject the invalid recipe input before output or source mutation with a diagnostic naming payload_length; an in-range healthy control proceeds to authoring. This does not claim the native application itself rejects the value. Capture the invalid and healthy process exit status, diagnostic and output-directory listing: invalid must exit nonzero with the named bound violation and create no output; the healthy input must pass input validation without that diagnostic. A later unsupported conversion is separately reported, not called a healthy conversion.",
     "saved_observations": [
       "Record object presence, content length and exact synthetic content, owner and any link or broken-link indicator, together with part tree and source hash.",
-      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls."
+      "Record document version and configuration, owners, references, units, placement, constraints, suppression state, tree, exact geometry and diagnostics. Bind source and output hashes and identify differences from healthy controls.",
+      "Proposed measurement protocol: in the saved source and saved converted output measure width in mm (absolute tolerance 0.000001 mm), volume in mm³ (0.001 mm³), each centre-of-mass coordinate in mm (0.000001 mm), and body count in solids (tolerance 0); compare feature-node and configuration counts, owner/reference identities, settings, text and diagnostics exactly (tolerance 0 count or 0 character differences). With width w, height 20 mm and depth 10 mm the expected volume is 200w mm³ and centre is (w/2, 10, 5) mm. For each configuration use its own width. Calibrate the protocol against matched healthy before/after controls; record uncertainty and fail or mark inconclusive if the required tolerances are not measurable. These are proposed acceptance thresholds, not observed results.",
+      "Also measure surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm. For the origin-anchored cuboid, area is 60w + 400 mm² and bounds are (0,0,0) to (w,20,10) mm; require independently calibrated healthy controls."
     ],
     "reopened_observations": [
       "With network and original external source unavailable, fresh-reopen the source control and inspect the embedded content. Report a missing object, altered content or unexpected link separately.",
-      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls."
+      "In a fresh target process compare the tree node by node, body count, volume, centre of mass and geometry with the source. Record warnings and before/after healthy controls.",
+      "In a fresh target-application process, repeat the saved-state measurements: width ±0.000001 mm, volume ±0.001 mm³, each centre coordinate ±0.000001 mm, body count 0 solids difference and exact discrete identities/settings/text (0 differences), against the source and healthy before/after controls. A mismatch, repair dialog or missing item is a failure; if the output was refused there is no output reopen and that lifecycle remains unverified.",
+      "For the embedded object compare presence and owner at 0 identity differences, content length in characters at tolerance 0, exact content at 0 character differences, and link state at 0 differences; report an unavailable readback as inconclusive.",
+      "Repeat surface area in mm² at ±0.001 mm² and each bounding-box coordinate in mm at ±0.000001 mm against the source and healthy controls."
     ],
     "driving_edit": [
-      "Change the embedded synthetic text from X repeated payload_length times to Y repeated payload_length times; keep the solid unchanged.",
-      "Save the edited source or output as a separately hashed observation; preserve the original source."
+      "Only if an offline converted output exists: fresh-open a separately copied and hashed converted output in the target application between healthy controls, with its converted associated drawing where required; record baseline values, source/output hashes and owners. If conversion is refused or the required target action is unavailable, record the blocked lifecycle and do not substitute an edit on the native source.",
+      "In the converted output change the embedded content from X repeated payload_length times to Y repeated payload_length times and change the driving width from 40 mm to 44 mm; keep the same embedded owner and do not relink external content."
     ],
     "recompute": [
-      "Rebuild the edited part and associated drawing or other domain object.",
-      "Save and reopen; the same owner should display the Y text and the solid should remain 8000 mm³. Report any dependence on an unavailable external source.",
-      "In a separate scratch copy suppress and unsuppress the boss and record the tree and diagnostics; rebuild and verify the baseline body returns. A failed or unsupported step is a recorded gap, not a pass."
+      "Rebuild the edited converted output in the target application and its converted drawing if applicable; save the edited copy and capture its hash, diagnostics and observations without changing the source.",
+      "Verify width 44 mm, volume 8800 mm³ and centre (22, 10, 5) mm; after saving and reopening with the external source unavailable, the same embedded owner must contain the Y value without a broken link. Apply declared tolerances.",
+      "On a separate converted-output scratch copy suppress and unsuppress the boss, rebuild and compare the restored tree and solid using the declared tolerances; record an unsupported or failed operation as a gap, not a pass."
     ],
     "restore": [
-      "Restore the X text, save and reopen; compare content, embedded status, owner and geometry against baseline.",
-      "Save and fresh-reopen the restored result; compare tree, geometry, scope-specific properties and diagnostics with matched controls. Keep ordinary save-history changes distinct."
+      "In the target application restore the converted output driving dimension and any scope-specific data changed above, rebuild, save the restored copy, record its hash and fresh-reopen it between healthy controls.",
+      "Restore width to 40 mm and embedded content to X repeated payload_length times; with the external source unavailable verify 8000 mm³, centre (20, 10, 5) mm, content and embedded owner against baseline.",
+      "Compare restored tree, dimensions, volume, centre, ownership, domain-specific state and diagnostics to the baseline and healthy controls with the declared tolerances; distinguish ordinary save-history changes from lost source data."
     ],
     "evidence": {
       "measured": [],

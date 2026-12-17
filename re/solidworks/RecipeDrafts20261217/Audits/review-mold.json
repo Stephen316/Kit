@@ -1,0 +1,378 @@
+{
+  "_meta": {
+    "family": "mold",
+    "reviewed_file": "/tmp/recipe-drafts/mold.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent mold reviewer"
+  },
+  "family:mold:parting-line": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change draft angle from 2.3 degrees to 6.2 degrees, rebuild and measure before saving, then restore 2.3 degrees, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested edge lengths, face orientation, solid volume and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "edge lengths and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "draft angle and face-normal angular difference",
+        "unit": "degrees",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:shut-off-surface": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change opening diameter from 5.3 mm to 7.2 mm, rebuild and measure before saving, then restore 5.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested patch area, boundary size and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hole diameter, boundary lengths and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "shut-off patch area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:parting-surface": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change extension width from 3.3 mm to 6.2 mm, rebuild and measure before saving, then restore 3.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested extension width, area, direction, placement and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "extension width, boundary positions and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "parting sheet area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "extension direction angular difference",
+        "unit": "degrees",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:tooling-split": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change block depth from 15.3 mm to 19.2 mm, rebuild and measure before saving, then restore 15.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested side depths, volume, centres of mass, bounding boxes and non-overlap lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "side depths, bounding-box and per-body centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "individual body volumes and pairwise intersection volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:core": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change core depth from 5.3 mm to 7.2 mm, rebuild and measure before saving, then restore 5.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested core depth, volume, bounding box and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The recessed cylindrical pocket has no specified depth and the core direction relative to it is not fixed, so the examples lack a reproducible common fixture.",
+        "suggested_fix": "Propose and record a pocket depth and core direction, verify that each case can be created with the actual native workflow, and record a refusal rather than asserting a successful feature."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "core depth, bounding-box and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:cavity": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output and its converted referenced components in the target application. Record baseline values and geometry, change shrink setting from 1.3 percent to 2.2 percent, rebuild and measure before saving, then restore 1.3 percent, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested scale, volume, placement, bounding box and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      },
+      {
+        "field": "setup / reopened_observations",
+        "severity": "P2",
+        "issue": "The fixture has an assembly and two external parts but describes a single source/output hash and document; it does not specify a complete isolated converted dependency set or prevent resolving original source parts.",
+        "suggested_fix": "Manifest and hash assembly and both components on each side; reopen the converted assembly in a fresh process with only converted dependencies resolvable, and verify referenced paths, transforms, ownership and editable feature in each state."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "bounding-box, occurrence-translation and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "remaining and removed stock volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "occurrence rotation angular difference",
+        "unit": "degrees",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "shrink setting",
+        "unit": "percent",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:interlock-surface": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change interlock depth from 3.3 mm to 4.2 mm, rebuild and measure before saving, then restore 3.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested surface area, extent, placement and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "interlock depth, bounding-box and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "interlock sheet area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:mold:mold-folders": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+        "suggested_fix": "Open a copy of the hashed converted output in the target application. Record baseline values and geometry, change opening diameter from 5.3 mm to 7.2 mm, rebuild and measure before saving, then restore 5.3 mm, rebuild and reopen. Compare before, edited and restored states with the independently edited source and record references and diagnostics."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "The requested individual sheet areas, unchanged solid volume, folder and sheet counts lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+        "suggested_fix": "Use the proposed measurement definitions below for saved, reopened, edited and restored source/output comparisons. They are provisional, not vendor measurements; establish the healthy-control noise floor before using them for acceptance."
+      },
+      {
+        "field": "examples / setup",
+        "severity": "P2",
+        "issue": "All three examples vary only the upstream hole diameter while retaining the same prescribed folder membership and order. They are geometrically distinct but do not exercise preservation of different folder contents.",
+        "suggested_fix": "Add a separate proposed folder-state sweep, such as empty versus populated and different supported membership or order; retain the one-factor diameter sweep and independent holdout, and record unsupported arrangements as refusals."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hole diameter and centre-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "individual sheet areas",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "solid volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "relevant solid bodies, sheets, boundary edges and folder counts as applicable",
+        "unit": "count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "reference and owner resolution, closure, adjacency, folder membership and order as applicable",
+        "unit": "boolean",
+        "tolerance": 0
+      }
+    ]
+  }
+}

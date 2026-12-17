@@ -1,0 +1,773 @@
+{
+  "_meta": {
+    "family": "family:appearance",
+    "reviewed_file": "/tmp/recipe-drafts/appearance.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent appearance review"
+  },
+  "family:appearance:appearance": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup, examples",
+        "severity": "P2",
+        "issue": "Each owner change is coupled to a different configuration and unspecified distinct appearance, so the cases do not isolate ownership.",
+        "suggested_fix": "Hold asset and configuration constant in an owner-scope sweep, add separate configuration contrasts, and keep the feature-scope holdout independent."
+      },
+      {
+        "field": "_meta.notes, evidence.proposed",
+        "severity": "P2",
+        "issue": "The supplied PR #232 snapshot contains its title, body and branch but not its state or the claimed head SHA. The available snapshots do not establish current state for the other listed PRs.",
+        "suggested_fix": "Attach dated live PR state/head evidence or mark those claims unverified; retain that the ownership search is not clearance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "stored RGB, each 8-bit channel",
+        "unit": "channel count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "owner and inheritance equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:decal": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Decal placement origin and scale are merely described as fixed without numerical values or a coordinate frame.",
+        "suggested_fix": "Specify the origin, scale, face coordinate frame and measurable arrow landmarks."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "decal rotation, modulo 360",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "decal origin and arrow endpoints, each planar component",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "owner and asset digest equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:texture": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Tile scale and origin are fixed only in words, without values or a coordinate frame.",
+        "suggested_fix": "Specify numerical tile pitch, origin and coordinate frame and measure their persistence."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "texture rotation, modulo 360",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "texture tile pitch and origin, each component",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "owner and asset digest equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:scene": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Fixed camera and lights have no specified numerical values or coordinate frame.",
+        "suggested_fix": "Declare the fixed lighting, view, scene asset and environment rotation frame."
+      },
+      {
+        "field": "evidence.proposed",
+        "severity": "P2",
+        "issue": "The supplied snapshots do not establish the current state or scope of PRs #121, #623, #632, #633 and #638.",
+        "suggested_fix": "Provide dated revision-bound PR evidence or label each overlap and state unverified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "environment rotation, modulo 360",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "scene identity, owner and asset digest equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:light": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "Fixed elevation and intensity lack values and a direction coordinate frame.",
+        "suggested_fix": "Declare numeric elevation, intensity, coordinate frame and the fixed other lights."
+      },
+      {
+        "field": "evidence.measured",
+        "severity": "P2",
+        "issue": "The cited author/reopen phases and bracket controls passed, but the same section says the aggregate outcome was false because the separate property-getter arm failed; this material limit is omitted.",
+        "suggested_fix": "State the separate aggregate failure and pending queue execution alongside the bounded passing phases, with no held-out or production qualification."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "light azimuth and elevation",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "light count",
+        "unit": "lights",
+        "tolerance": 0
+      },
+      {
+        "quantity": "light enabled state and owner equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:camera": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The supposed asymmetric seed comprises two equal cuboids in a symmetric arrangement, making some poses ambiguous; distance and elevation are unspecified.",
+        "suggested_fix": "Use geometrically distinguishable asymmetric bodies, recompute the mass-property controls, and specify target, distance and elevation."
+      },
+      {
+        "field": "evidence.measured",
+        "severity": "P2",
+        "issue": "The cited record concerns saved document pose, not a created named camera; a user environment can override the document pose.",
+        "suggested_fix": "Label it as adjacent pose evidence only and keep named-camera and active-window behavior unresolved."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "camera orientation angular difference",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "camera position and target, each component",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "camera identity and projection equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:display-mode": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The two equal symmetrically placed cuboids are not the claimed asymmetric seed, and visual distinctions among modes lack a precise check.",
+        "suggested_fix": "Use asymmetric geometry, recalculate geometry controls, and define calibrated edge and shaded-face test regions."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "selected mode and display-state equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "visible test-region edge/face classification",
+        "unit": "mismatched regions",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:color": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The underlying body color and color-space/readback conventions are unspecified.",
+        "suggested_fix": "Specify the fixed body RGB and the conversion and readback conventions."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "stored face and body RGB, each 8-bit channel",
+        "unit": "channel count",
+        "tolerance": 0
+      },
+      {
+        "quantity": "face and body owner equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:transparency": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The fixed color and camera are unspecified, and the opacity-versus-transparency scale is unresolved.",
+        "suggested_fix": "Specify color, camera and a confirmed numerical transparency scale before comparing output with the control."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "body transparency readback",
+        "unit": "percentage points",
+        "tolerance": 0.1
+      },
+      {
+        "quantity": "body owner and visibility equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  },
+  "family:appearance:named-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "invalid, controls, expected_refusal",
+        "severity": "P1",
+        "issue": "Missing_Configuration does not violate an explicitly stated allowed-name bound, and the converter input that would expose the dangling binding is unspecified. The assumed configuration binding may not even apply to this document- or viewport-scoped object.",
+        "suggested_fix": "Establish the actual owner, legal domain and converter interface; construct a truly invalid input there and compare explicit diagnostic and unchanged destination with a healthy control, separately from any native UI refusal."
+      },
+      {
+        "field": "examples, holdout, setup",
+        "severity": "P2",
+        "issue": "Every example changes configuration together with the principal presentation variable, so differences cannot be attributed to either factor even though the listed holdout values are distinct.",
+        "suggested_fix": "Add same-configuration one-factor presentation contrasts and a configuration-only contrast; reserve the independently authored holdout before fitting."
+      },
+      {
+        "field": "saved_observations, reopened_observations, driving_edit, recompute, restore",
+        "severity": "P2",
+        "issue": "Saved/reopened presentation and geometry comparisons have no numeric tolerances. Area and bounding box are absent, and the edit target is not explicitly identified as the converted output in the target application.",
+        "suggested_fix": "Use the proposed measurement definitions, record exact owner/state and relevant numeric fields after save/reopen, and explicitly open the converted output in the target application for the ordered depth edit, rebuild, restoration and fresh reopen. Calibrate tolerances on the pinned oracle before acceptance."
+      },
+      {
+        "field": "setup, examples",
+        "severity": "P2",
+        "issue": "The seed consists of two equal symmetrically placed cuboids, not asymmetric geometry, and each case also changes the view name; elevation and target are unspecified.",
+        "suggested_fix": "Use distinguishable asymmetric geometry, recalculate the controls, specify the view frame and target, and separate name from pose contrasts."
+      },
+      {
+        "field": "evidence.measured",
+        "severity": "P2",
+        "issue": "The cited evidence measures bounded view groups but explicitly leaves user-view paths open; it does not establish user-named-view coverage.",
+        "suggested_fix": "Describe this as adjacent bounded-view evidence only and retain unresolved user-view and native viewport acceptance."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": 0
+      },
+      {
+        "quantity": "seed depth",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "total volume",
+        "unit": "mm^3",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "surface area",
+        "unit": "mm^2",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "center of mass, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "bounding-box endpoints, each component",
+        "unit": "mm",
+        "tolerance": 0.001
+      },
+      {
+        "quantity": "view orientation angular difference",
+        "unit": "degree",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "view target or pan, each component",
+        "unit": "mm",
+        "tolerance": 0.01
+      },
+      {
+        "quantity": "view name and projection equality",
+        "unit": "mismatch count",
+        "tolerance": 0
+      }
+    ]
+  }
+}

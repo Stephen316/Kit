@@ -1,0 +1,888 @@
+{
+  "_meta": {
+    "family": "mesh",
+    "reviewed_file": "/tmp/recipe-drafts/mesh.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent mesh reviewer"
+  },
+  "family:mesh:imported-mesh-body": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / restore",
+        "severity": "P2",
+        "issue": "The source-width edit provides no edited numeric width or expected baseline/edited/restored geometry; reimport may create a different owner rather than edit the converted result.",
+        "suggested_fix": "For a baseline w=12 mm specify an in-target edit to 15 mm and restoration to 12 mm when an associative driving parameter exists, with bounds (0..w, 0..3w/4, 0..w/2) and corresponding area/volume where applicable; fail live-parametric qualification if only reimport is possible."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      }
+    ]
+  },
+  "family:mesh:graphics-body": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / restore",
+        "severity": "P2",
+        "issue": "The source-width edit provides no edited numeric width or expected baseline/edited/restored geometry; reimport may create a different owner rather than edit the converted result.",
+        "suggested_fix": "For a baseline w=12 mm specify an in-target edit to 15 mm and restoration to 12 mm when an associative driving parameter exists, with bounds (0..w, 0..3w/4, 0..w/2) and corresponding area/volume where applicable; fail live-parametric qualification if only reimport is possible."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "A graphics-only body may not expose facet, volume or centre-of-mass measurements; generic observations do not state which acceptance checks remain unverified.",
+        "suggested_fix": "Specify a reproducible viewport/bounds measurement if available, record missing semantic measurements as unavailable, and do not claim closed-solid or full C6/C4 acceptance without measurable evidence."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      }
+    ]
+  },
+  "family:mesh:mesh-brep-body": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / restore",
+        "severity": "P2",
+        "issue": "The source-width edit provides no edited numeric width or expected baseline/edited/restored geometry; reimport may create a different owner rather than edit the converted result.",
+        "suggested_fix": "For a baseline w=12 mm specify an in-target edit to 15 mm and restoration to 12 mm when an associative driving parameter exists, with bounds (0..w, 0..3w/4, 0..w/2) and corresponding area/volume where applicable; fail live-parametric qualification if only reimport is possible."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      }
+    ]
+  },
+  "family:mesh:hybrid-body": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The boss edit is defined but the expected before/after/restored geometry is not quantified, so a stale or detached boss cannot be distinguished quantitatively.",
+        "suggested_fix": "At w=12 mm record diameter 3→4→3 mm, height 1.5 mm, resulting boss volume and output body identity; compare each state and rebuilt/restored body to the same converted candidate."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      },
+      {
+        "quantity": "Boss diameter and height",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "For w=12 mm: diameter 3→4→3 mm and height 1.5 mm; if the joined body is closed, expected volume is 3w³/8 + πd²(w/8)/4 mm³ at each state."
+      }
+    ]
+  },
+  "family:mesh:convert-to-mesh-body": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero width violates the proposed range but cannot produce the analytic seed for mesh conversion; the generic 'no created result' does not identify whether seed validation or conversion was attempted, and a missing result can also mean a crash.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P2",
+        "issue": "The 10% width change lacks explicit expected bounds or before/after/restored values and says 'source cuboid' without identifying the converted document.",
+        "suggested_fix": "On the opened converted candidate use the w=12 mm case, set width 12→13.2→12 mm, measure bounds and applicable volume at each step, and fail parametric qualification if the retained source feature is unavailable."
+      },
+      {
+        "field": "setup",
+        "severity": "P3",
+        "issue": "The analytic cuboid is created twice and described as a welded shell with normals although it has not yet been tessellated.",
+        "suggested_fix": "Create the analytic seed once; record mesh shell and normals only for the resulting mesh."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      }
+    ]
+  },
+  "family:mesh:segment-mesh": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "setup / driving_edit / saved_observations",
+        "severity": "P2",
+        "issue": "The cuboid has only 0° within-face and 90° across-edge normal changes, yet all proposed thresholds (15°, 35°, 70°, 53° and edited 55°) lie below 90°. If segmentation uses this angle, the sweep and edit cannot distinguish a working live parameter from stale membership.",
+        "suggested_fix": "Use a measured wedge or controlled faceted patch with a known intermediate dihedral angle between baseline and edited thresholds, or select thresholds straddling a relevant edge once legal limits are known. Specify segment membership and boundary counts before, after, and after restoration."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      },
+      {
+        "quantity": "Segment membership and boundary edge count",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to a versioned expected facet-membership set and its saved/restored baseline; report before/after separately and do not assume colors provide identity."
+      },
+      {
+        "quantity": "Segmentation threshold",
+        "unit": "degree",
+        "tolerance": 0.1,
+        "notes": "Proposed absolute read-back tolerance, with an input geometry containing a known edge angle between the tested thresholds."
+      }
+    ]
+  },
+  "family:mesh:decimate-mesh": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "saved_observations / driving_edit",
+        "severity": "P2",
+        "issue": "A change to 45% reduction does not state baseline and restored requested/achieved counts, or a bounded geometric error. The decimated source and pre-decimation seed must not be confused when assessing lossless conversion.",
+        "suggested_fix": "At w=12 mm and n=3 the independently generated source has 108 facets; measure the actual imported starting count, then request 15→45→15% and record actual facet counts, achieved reduction, shells and surface deviation at every state. Derive output acceptance from the saved post-decimation source; assess intentional decimation error separately."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      },
+      {
+        "quantity": "Achieved reduction",
+        "unit": "percent",
+        "tolerance": 0.1,
+        "notes": "Compute 100 × (source facets − result facets)/source facets; numerical comparison of stored and recomputed values, not a claim requested and achieved percentages must match."
+      }
+    ]
+  },
+  "family:mesh:convert-mesh-to-standard-brep": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / restore",
+        "severity": "P2",
+        "issue": "The source-width edit provides no edited numeric width or expected baseline/edited/restored geometry; reimport may create a different owner rather than edit the converted result.",
+        "suggested_fix": "For a baseline w=12 mm specify an in-target edit to 15 mm and restoration to 12 mm when an associative driving parameter exists, with bounds (0..w, 0..3w/4, 0..w/2) and corresponding area/volume where applicable; fail live-parametric qualification if only reimport is possible."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      }
+    ]
+  },
+  "family:mesh:surface-from-mesh": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "driving_edit / restore",
+        "severity": "P2",
+        "issue": "The source-width edit provides no edited numeric width or expected baseline/edited/restored geometry; reimport may create a different owner rather than edit the converted result.",
+        "suggested_fix": "For a baseline w=12 mm specify an in-target edit to 15 mm and restoration to 12 mm when an associative driving parameter exists. The top surface bounds are x=0..w, y=0..3w/4 and z=w/2; compare area and plane height at each state. Fail live-parametric qualification if only reimport is possible."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      },
+      {
+        "quantity": "Top planar surface area",
+        "unit": "mm²",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance against 3w²/4; for w=12→15→12 mm, expected 108→168.75→108 mm². Also measure z=w/2 in mm within 0.01 mm."
+      }
+    ]
+  },
+  "family:mesh:three-dimensional-texture": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The steps author and edit a target-application model, but never instruct an offline conversion, identify/open the converted candidate, or explicitly perform the edit on it. The sequence can pass on the healthy source even if conversion produces no usable output. A single healthy control is mentioned without explicit measured before-and-after results.",
+        "suggested_fix": "Save and hash the authored source, perform independent offline conversion, hash/open the distinct converted output in a fresh target process, and run baseline, driving edit, rebuild, restore and reopen on that output. Measure a known-good control before and after, discard the batch if either fails, and record before/after/restored values. A replacement import or inability to edit is unqualified, not a live-edit pass."
+      },
+      {
+        "field": "saved_observations / reopened_observations / restore",
+        "severity": "P2",
+        "issue": "Bounds, counts, geometry, volume, centre of mass and restoration lack numeric tolerances or defined comparisons; 'separately measured tolerance' does not establish a pass/fail threshold.",
+        "suggested_fix": "Add the proposed quantity/unit/tolerance definitions below to saved, reopened, edited and restored comparisons and identify the reference for each. Calibrate against controls before acceptance; unavailable measurements remain unverified rather than zero or a pass."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Zero divisions violates the stated range but the prescribed generator cannot form an importable surface at n=0. The refusing component is unspecified; 'no created result' can also mean a crash or harness failure.",
+        "suggested_fix": "Specify the attempted input and refusing component, require a logged validation/error result with normal process completion and no newly created result, then run a matching healthy control that succeeds. If scoped-operation refusal is intended, add a constructible invalid operation input and validate its actual bound; do not infer a vendor bound from the proposed range."
+      },
+      {
+        "field": "examples / controls",
+        "severity": "P2",
+        "issue": "All examples vary all controls together, so geometry, density and operation-setting effects cannot be attributed to individual factors. The three cases are distinct but do not form independent parameter ladders.",
+        "suggested_fix": "Retain three distinct examples but add one-factor-at-a-time cases with a common baseline, including operation settings where applicable; reserve the holdout before inference."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "The held-out divisions value 11 is a one-step linear extrapolation of example values 5 and 8: 11 = 2×8 − 5. It violates the independent holdout requirement even though it is not a midpoint.",
+        "suggested_fix": "Choose an unused integer within 1..12 that is neither an example nor a midpoint or one-step linear extrapolation of the examples, for example 10, and reserve it before inference."
+      },
+      {
+        "field": "evidence.proposed / _meta.notes",
+        "severity": "P2",
+        "issue": "The draft asserts PR 644 and 656 are open and do not author an exact mesh recipe. The supplied PR 644 snapshot has no state field and the supplied context has no PR 656 snapshot; current states and full PR 656 scope were not independently established.",
+        "suggested_fix": "Verify both PR states, head revisions and changed files through authorized live access and cite date and evidence, or remove the open-state and PR 656 scope assertions. Retain the supported, dated PR 644 discovery-tool description without implying mesh qualification."
+      },
+      {
+        "field": "examples.coarse-small.why_distinctive",
+        "severity": "P3",
+        "issue": "The description calls n=3 the coarsest proposed source, but the stated minimum is n=1.",
+        "suggested_fix": "Say it is the coarsest example, or include n=1 as the coarse case."
+      },
+      {
+        "field": "setup / saved_observations / driving_edit",
+        "severity": "P2",
+        "issue": "Checker image dimensions, mapping orientation and sampling positions are unspecified, and the relief edit lacks numeric baseline/after/restored geometry. Image appearance alone does not demonstrate geometric texture.",
+        "suggested_fix": "Define an independently generated, hashed image with fixed dimensions, black/white values, mapping orientation and UV domain; measure geometric heights at named cell centres and record the actual interpretation. For baseline 0.1→0.3→0.1 mm compare read-back and geometric height range at each state, or mark unsupported."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Bounding-box minimum and maximum per coordinate",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance against the corresponding authored source, then against saved baseline on reopen and restore; compare edited geometry with explicit edited dimensions."
+      },
+      {
+        "quantity": "Body count and applicable shell, face, facet and segment counts",
+        "unit": "count",
+        "tolerance": 0,
+        "notes": "Exact match to the appropriate source or saved baseline where preservation is required; do not assume facet counts survive remeshing. Record unavailable quantities as unverified."
+      },
+      {
+        "quantity": "Volume of each closed solid",
+        "unit": "mm³",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute floor; allow max(0.01 mm³, 0.1% of expected volume), calibrated against control repeatability. Not applicable for non-solids; compare edited and restored states to their respective references."
+      },
+      {
+        "quantity": "Centre of mass per coordinate for closed solids",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance versus independently measured source and restored baseline; unavailable for graphics or surface-only cases is unverified or not applicable."
+      },
+      {
+        "quantity": "Maximum bidirectional geometric surface deviation",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed tolerance for persistence and restored comparisons, not automatically a limit on intentional decimation or fitting. Declare both surfaces and use instrument resolution finer than the tolerance."
+      },
+      {
+        "quantity": "Relief control and measured top-face height range",
+        "unit": "mm",
+        "tolerance": 0.01,
+        "notes": "Proposed absolute tolerance for read-back and restoration against measured baseline, with fixed sample locations and mapping. Establish actual black/white height interpretation before asserting 0.1→0.3→0.1 mm geometry."
+      }
+    ]
+  }
+}

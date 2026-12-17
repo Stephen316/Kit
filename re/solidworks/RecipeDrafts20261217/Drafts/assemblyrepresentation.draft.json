@@ -13,14 +13,273 @@
     "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
     "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
     "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
-    "catalogue_sha256_assignment": "05dec6e1... (only this prefix was supplied in the brief)",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
     "generated_by": "Hoplite delegated recipe drafter",
     "notes": [
-      "Seven catalogue scopes are unverified proposals, not captures or proof of conversion or acceptance.",
-      "Catalogue dependencies repeat family prerequisites; each is listed once per scope.",
-      "No checked-in measurement specific to these representation scopes was found. Open PRs 654/665 concern pinned assembly reads/component links, PR 236 a bounded rigid assembly writer, and PR 644 discovery tooling; none is an exact-scope recipe. PR 200 concerns a bounded part configuration master bridge, not assembly configuration semantics.",
-      "All dimensions, ranges and expected outcomes are research proposals, not confirmed application legal limits."
-    ]
+      "Seven scopes remain unverified proposals; no native session or acceptance is claimed.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "All ranges, tolerances, fixtures and outcomes are proposals, not vendor-verified limits.",
+      "PR 236 and PR 644 snapshots in /tmp/recipe-context describe bounded assembly publication and recipe discovery, respectively; neither demonstrates acceptance for these scopes. Other referenced PRs require rechecking current state and scope before reliance."
+    ],
+    "revision_log": {
+      "family:assemblyrepresentation:resolved-component": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "The sequence authors and opens a vendor fixture but never converts it or identifies converted root and owned sibling files. The candidate edit can therefore be performed on the source, and the fresh-process check does not bracket target output with two healthy controls.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Both count controls have examples 0, 1, 2 and holdout 3, the next linear extrapolation. An unseen value alone is not independent under the brief.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Box and volume formulas have units but no numeric pass/fail tolerances; center of mass and exact body counts are not specified. The restored output is not explicitly saved and freshly reopened.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "C1 is an occurrence of C, but the source identities/configurations of C2..C8 and the base are unspecified. If they also reference C/A, the example-1 height edit changes multiple occurrences, contradicting the claimed 442 mm³ total increase. Fixed orientations and local origin are also needed for the box formula.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "The +4 mm edit takes the 61 mm holdout to 65 mm, beyond the declared 7..61 mm fixture domain, without a separate edited-state domain.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:lightweight-component": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "The recipe opens the authored source fixture but defines neither an offline converted bundle nor edits to its owned sibling. Reopen and edits could validate the source rather than conversion; the healthy-control sandwich is missing.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "The holdout count values 3 follow example sequences 0, 1, 2 by linear extrapolation, despite being unseen.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Numeric geometry observations lack tolerances, body count and center-of-mass comparisons are unspecified, and restored save and cold-reopen checks are not required.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "The base and C2..C8 source/configurations are unspecified. If they use C/A, editing C1's A height changes them too, invalidating the 442 mm³ total-volume delta. C1 orientation and origin are also insufficiently defined for the box.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "Holdout mate travel 61 mm becomes 65 mm after +4 mm, outside the stated fixture range.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:speedpak": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "No conversion step or converted outer assembly, subassembly and owned part identities are defined. The editable context and reopen may operate on vendor input, and no fresh-process control-output-control sequence is specified.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Count holdouts 3 extrapolate example counts 0, 1, 2; selected_face_count 5 also extrapolates examples 1, 2, 3. The holdout is not independent under the brief.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Numeric geometry tolerances and exact accessible-face membership/counts are absent. Center of mass, exact resolved body count and restored cold reopen are also unspecified.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "The base and C2..C8 may share C/A with C1. Changing A height would then modify multiple occurrences and invalidate the 442 mm³ total delta. The box also lacks fixed orientation and local origin.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "The +4 mm edit changes holdout travel from 61 to 65 mm, outside 7..61 mm.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:large-design-review": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "Only the vendor-authored fixture is saved and reopened; no offline conversion produces an identified output and no edit is directed to output-owned parts. Review-mode observations could all be of the source, with no healthy-control sandwich.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Excluded and hidden count holdouts 3 are linear extrapolations of examples 0, 1, 2.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Placement and volume have no numeric tolerance, center of mass and exact body count are unspecified, restored cold reopen is missing, and review-mode tree/graphics lacks an exact expected visible occurrence set.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "C2..C8 and the base have no source/configuration identities; if they share C/A with C1, the edit changes them too and the total delta is not 442 mm³. The box assumes unspecified part origin and fixed orientation.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "The +4 mm edit turns the 61 mm holdout into 65 mm, beyond the declared fixture range.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:simplified-configuration": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "No conversion is specified, so the saved candidate and editable resolved context may be the vendor-authored source. Fresh-process healthy controls on both sides of the target output are omitted.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Both count holdouts are 3, a linear extrapolation of examples 0, 1, 2.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Geometry formulas have no numeric tolerances or explicit body-count or center-of-mass thresholds. Restore does not require a saved fresh-process reopen.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "The ownership/configuration of C2..C8 and the base is ambiguous. If they reference C/A, the example-1 height edit changes them too, invalidating the 442 mm³ total increase. C1 origin and orientation for the box are unspecified.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "For the 61 mm holdout the +4 mm edit becomes 65 mm, outside 7..61 mm.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/unresolved_questions",
+            "issue": "The fixture labels ordinary assembly configurations as simplified but provides no differential observation to establish whether a distinct simplified representation exists or is preserved.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:display-state": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "The candidate is a vendor-authored fixture; no offline converted bundle is produced or named and editing can occur on the source. Two healthy controls bracketing the output in fresh target processes are not prescribed.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Holdout excluded and hidden counts of 3 are direct linear extrapolations of example counts 0, 1, 2.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "No numeric tolerance is specified for geometry or mass, density is not defined for the mass comparison, center-of-mass and body-count tests are absent, and restore does not require a saved cold reopen.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "C2..C8 and the base lack source/configuration identities. If they use C/A, changing C1's A height changes more than C1, invalidating the 442 mm³ total delta. The box assumes an unspecified local origin and orientation.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "The +4 mm edit to the 61 mm holdout results in 65 mm, outside 7..61 mm.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyrepresentation:alternate-position": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup/saved_observations/reopened_observations/driving_edit",
+            "issue": "The sequence only defines a vendor-authored fixture; it does not produce or identify a converted bundle. Position and driving edits may be inspected on input rather than converted output, without two fresh-process healthy controls bracketing the output.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "examples/holdout",
+            "issue": "Excluded and hidden holdout counts 3 are linear extrapolations of example counts 0, 1, 2.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations/reopened_observations/recompute/restore",
+            "issue": "Placement and volume have no numerical tolerances, center of mass and body count are not defined, and restored output need not be saved and cold-reopened.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/driving_edit/recompute",
+            "issue": "Source/configuration of the base and C2..C8 is unspecified. If they share C/A with C1, the height edit changes multiple solids and total +442 mm³ is incorrect. The placement formula depends on unspecified orientation and part origin.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "controls/driving_edit",
+            "issue": "The +4 mm edit moves the 61 mm holdout beyond the maximum to 65 mm.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          },
+          {
+            "severity": "P2",
+            "field": "setup/recompute",
+            "issue": "P0..P3 vary source configuration, suppression and visibility together with travel, and the baseline is separately saved. They cannot isolate position change or prove two positions survive in the same converted assembly.",
+            "disposition": "Addressed in the revised proposal; native verification remains outstanding."
+          }
+        ],
+        "rejected": []
+      }
+    }
   },
   "family:assemblyrepresentation:resolved-component": {
     "status": "unverified",
@@ -30,12 +289,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Open the top assembly resolved and explicitly resolve child occurrences; record selected configuration and resulting tree state before editing.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "Record the requested resolved open mode and initial child occurrence states.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -58,17 +318,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -87,20 +347,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "resolved-component-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -111,7 +371,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "resolved-component-invalid",
@@ -121,33 +381,33 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: C1 should be resolved, its source and selected configuration inspectable, and its mate and live body available.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: C1 should be resolved, its source and selected configuration inspectable, and its mate and live body available. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: C1 should be resolved, its source and selected configuration inspectable, and its mate and live body available. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: C1 should be resolved, its source and selected configuration inspectable, and its mate and live body available. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Compare the same saved assembly opened lightweight; do not equate observed session load state with a saved document field."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Compare a separately recorded lightweight open of the converted root with its resolved baseline, without assuming session load state is a stored field."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -161,13 +421,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Which component states are saved versus session-specific after a cold reopen?",
       "Does changing a source configuration or missing a source require explicit resolution before checking mates and geometry?"
     ]
@@ -180,12 +440,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Save the top assembly, close it, then open with C1 lightweight using the available load options; record any automatic resolution and its trigger.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "Record the requested lightweight open option for C1 and observations before any operation that might resolve it.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -208,17 +469,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -237,20 +498,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "lightweight-component-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -261,7 +522,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "lightweight-component-invalid",
@@ -271,33 +532,33 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The tree should identify lightweight loading or explicitly show automatic resolution; record which geometry and references are accessible without forcing resolution.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The tree should identify lightweight loading or explicitly show automatic resolution; record which geometry and references are accessible without forcing resolution. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The tree should identify lightweight loading or explicitly show automatic resolution; record which geometry and references are accessible without forcing resolution. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The tree should identify lightweight loading or explicitly show automatic resolution; record which geometry and references are accessible without forcing resolution. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Record state before and after any query or rebuild that may force resolution and compare with a resolved-open control."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Record C1 lightweight/resolved state exactly before and after every query or refresh; repeat numeric geometry in a separate resolved output open, not from cached graphics."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -311,13 +572,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Which tree or property queries reveal lightweight loading without forcing resolution?",
       "Which edits, mate queries or measurements force resolution, and is lightweight persisted or an open option?"
     ]
@@ -330,12 +591,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Place the fixture as a subassembly in an outer assembly; derive a SpeedPak configuration from the selected parent configuration and expose the first selected_face_count faces of the fixed base using a recorded face order. Open the outer assembly referencing that derived configuration.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "For the source, embed this fixture as a subassembly in an outer assembly with identity placement. Derive the proposed SpeedPak from the selected parent configuration and select the first selected_face_count of six base faces ordered -X,+X,-Y,+Y,-Z,+Z, with persistent face identities and parent link recorded. Selection legality is unverified.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -358,25 +620,25 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       },
       {
         "name": "selected_face_count",
         "unit": "faces",
         "min": 1,
-        "max": 5,
+        "max": 6,
         "default": 1,
-        "notes": "Proposed subset of the fixed base's six planar faces in a recorded orientation order, not an application limit."
+        "notes": "Proposed count among six distinct rectangular base faces, in fixed order -X,+X,-Y,+Y,-Z,+Z; vendor support unverified."
       }
     ],
     "examples": [
@@ -396,22 +658,22 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1,
+          "excluded_count": 2,
+          "hidden_count": 2,
           "selected_face_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "speedpak-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2,
-          "selected_face_count": 3
+          "excluded_count": 8,
+          "hidden_count": 8,
+          "selected_face_count": 6
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences. Select all six separately identified base faces."
       }
     ],
     "holdout": {
@@ -423,7 +685,7 @@
         "hidden_count": 3,
         "selected_face_count": 5
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full. Selected-face count 5 is absent from 1, 2, 6 and is neither a pairwise midpoint nor two-point extrapolation; selection legality remains unverified."
     },
     "invalid": {
       "id": "speedpak-invalid",
@@ -434,33 +696,35 @@
         "hidden_count": 0,
         "selected_face_count": 1
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The referenced derived configuration and selected base faces should be identifiable in the outer assembly; test selected versus nonselected geometry without assuming all child bodies load.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The referenced derived configuration and selected base faces should be identifiable in the outer assembly; test selected versus nonselected geometry without assuming all child bodies load. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass.",
+      "Proposed SpeedPak measurement: expected selected face identities are the first selected_face_count from -X,+X,-Y,+Y,-Z,+Z; compare identity set and count exactly (tolerance 0) and log each nonselected face access and every mode transition without assuming accessibility."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The referenced derived configuration and selected base faces should be identifiable in the outer assembly; test selected versus nonselected geometry without assuming all child bodies load. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The referenced derived configuration and selected base faces should be identifiable in the outer assembly; test selected versus nonselected geometry without assuming all child bodies load. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass.",
+      "Recheck selected face identities/count (tolerance 0), parent/derived link and nonselected access before and after a query; compare resolved geometry separately."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Compare against the fully resolved subassembly configuration and record whether selected faces and source references survive a source edit and explicit SpeedPak refresh."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Rebuild and save the converted inner subassembly, refresh the converted outer SpeedPak reference, and record selected face membership and count exactly, unselected face access and every automatic resolution. Compare in a separate resolved output open."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -474,13 +738,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Which faces may be selected and how is a SpeedPak configuration bound to its parent?",
       "What refresh is required after a source edit and which selected references remain usable without resolving?"
     ]
@@ -493,12 +757,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Save the assembly with graphics data, close it and reopen explicitly in large design review mode; record the open mode and available tree and graphics.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "Prepare source graphics and record the requested review-mode settings; distinguish the expected visible set from bodies available for numeric measurement.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -521,17 +786,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -550,20 +815,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "large-design-review-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -574,7 +839,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "large-design-review-invalid",
@@ -584,33 +849,33 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The mode indicator and available component tree and graphics should be visible; editable mates and geometry measurement may be unavailable and must not be inferred from graphics.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The mode indicator and available component tree and graphics should be visible; editable mates and geometry measurement may be unavailable and must not be inferred from graphics. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The mode indicator and available component tree and graphics should be visible; editable mates and geometry measurement may be unavailable and must not be inferred from graphics. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The mode indicator and available component tree and graphics should be visible; editable mates and geometry measurement may be unavailable and must not be inferred from graphics. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Contrast cold large-design-review and resolved opens of the same saved inputs, including after source edit and cache refresh."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Cold-open the converted output in review mode. Compare the graphics-visible set (base and C1..C18 excluding the specified suppressed and hidden IDs) exactly; separately compare the available tree ID set with the matched native review-mode control, since hidden or suppressed entries may still appear in a tree. Record requested/actual mode and unavailable items, then separately measure in resolved mode."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -624,13 +889,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Which representation data is persisted versus selected as an open mode?",
       "Which visibility, configuration, measurement and update operations work without switching modes, and what indicates stale graphics?"
     ]
@@ -643,12 +908,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Create named assembly configurations P0..P3 with specified source link, suppressed occurrences, hidden occurrences and mate distance; treat each as a proposed simplified configuration and activate the selected one.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "For each case author matched full and candidate simplified configurations in the same source assembly, with identical C1 source link, travel and visibility; the full configuration has no suppressed components and the candidate has the requested suppressed set. Record any separately exposed simplified-state indicator. If no distinct indicator exists, do not claim native simplified-representation preservation from ordinary suppression alone. When excluded_count is zero, the two suppression sets coincide; use nonzero examples for a suppression contrast and do not claim a distinct simplified representation without a distinct indicator.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -671,17 +937,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -700,20 +966,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "simplified-configuration-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -724,7 +990,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "simplified-configuration-invalid",
@@ -734,33 +1000,33 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The active configuration and suppression states should match the fixture; hidden unsuppressed components should remain distinct from excluded suppressed ones.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The active configuration and suppression states should match the fixture; hidden unsuppressed components should remain distinct from excluded suppressed ones. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The active configuration and suppression states should match the fixture; hidden unsuppressed components should remain distinct from excluded suppressed ones. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The active configuration and suppression states should match the fixture; hidden unsuppressed components should remain distinct from excluded suppressed ones. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Compare each simplified configuration with the unsuppressed control in the same source configuration, not attributing geometry changes to visibility."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Switch output between matched full and candidate configurations and record exact source links, suppression and any native simplified-state indicator. If no distinguishable indicator is exposed, report simplified semantics unproven, not preserved."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -774,15 +1040,16 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Is a simplified configuration a distinct native object or an ordinary assembly configuration using suppression?",
-      "How are suppressed components, source configurations and mates restored on switching configurations?"
+      "How are suppressed components, source configurations and mates restored on switching configurations?",
+      "Does any inspectable native indicator distinguish the candidate from an ordinary suppression configuration? If not, preservation of simplified representation remains unproven."
     ]
   },
   "family:assemblyrepresentation:display-state": {
@@ -793,12 +1060,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Create a named display state for the selected assembly configuration and hide the prescribed unsuppressed occurrences; keep exclusion via configuration suppression separate.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "Create named candidate and all-shown display states in the selected source configuration, differing only by the specified hidden unsuppressed set, not by suppression or source links.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -821,17 +1089,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -850,20 +1118,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "display-state-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -874,7 +1142,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "display-state-invalid",
@@ -884,33 +1152,33 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The named display state and shown or hidden components should match requested visibility, while active configuration and suppression states remain separately visible.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The named display state and shown or hidden components should match requested visibility, while active configuration and suppression states remain separately visible. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The named display state and shown or hidden components should match requested visibility, while active configuration and suppression states remain separately visible. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The named display state and shown or hidden components should match requested visibility, while active configuration and suppression states remain separately visible. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Switch to an all-shown display state and back without changing suppression; check visibility alone does not change resolved control mass."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "Switch output between candidate and all-shown states; check exact visible IDs and unchanged suppression/configuration, body count, volume, mass and centre of mass with the declared tolerances."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance."
     ],
     "evidence": {
       "measured": [],
@@ -924,13 +1192,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Are display states linked to configurations in this installation and how is that link recorded?",
       "What native readback distinguishes hidden, suppressed and lightweight occurrences, including on reopen?"
     ]
@@ -943,12 +1211,13 @@
       "family:configuration"
     ],
     "setup": [
-      "In a future controlled vendor session, create separately saved source part C with four configurations A/B/C/D. Each is a rectangular solid 13 mm in X by 17 mm in Y and height 5/7/11/13 mm respectively in Z. Record units, source hashes, version and names.",
-      "Create a fixed base and eight identifiable occurrences C1..C8. The base and C2..C8 use 13 x 17 x 5 mm solids. Place the base at the origin and C2..C8 at x=40*i mm, y=0, z=0 for i=2..8. Constrain C1 at x=40 mm, z=0 with a y-direction distance mate. Fix or fully constrain the other occurrences. Preserve source ownership, configuration links, transforms and mate references.",
-      "For the chosen case create or activate assembly configuration P<config_index> linking C1 to A/B/C/D by index; set the distance mate to travel mm, suppress excluded_count occurrences starting at C8 downward, then hide hidden_count of the highest remaining C8 downward. Keep C1 and the fixed base unsuppressed and visible.",
-      "Create an otherwise identical resolved healthy control with no suppressed or hidden occurrences using the same source configuration and mate distance. Capture a second all-shown control with the same suppression as the candidate; do not infer mass from graphics.",
-      "Create distinct assembly configurations P0..P3 with the C1 distance mate set to each case travel; switch between the active position and a separately saved baseline. If alternate-position presentation exists only in a drawing, capture a separate drawing view and do not conflate it with an assembly configuration.",
-      "After the three examples, separately sweep each control while keeping other inputs fixed to distinguish effects and record out-of-domain observations. Preserve source/output content hashes, versions, names, external reference identities and saved artifacts."
+      "Proposed future vendor authoring: create distinct source part C1Part, used only by C1, with A/B/C/D configurations of a single parametric rectangular solid 13 x 17 x h mm, h=5/7/11/13 mm. Use a separate FixedPart with one 13 x 17 x 5 mm solid for the base and C2..C18; it never references C1Part or its configurations. Uniform density is 0.001 g/mm^3 for both. Record versions, units, features, dimensions and file hashes.",
+      "Use axis-aligned local frames with solid local bounds [0,13] x [0,17] x [0,h] mm and identity rotations. Place fixed base at origin, C2..C18 at (40*i,0,0) mm for i=2..18, and constrain C1 to (40,travel,0) mm with a driving Y distance mate. All solids remain separate. Fully constrain all rotations and other coordinates; C1 alone uses C1Part.",
+      "For the case choose configuration P<config_index> selecting C1Part A/B/C/D; set travel, suppress excluded_count from C18 downward, and hide hidden_count highest remaining occurrences. Suppressed and hidden sets are disjoint, C1/C2/base remain unsuppressed and visible, including at 8+8. For each case separately sweep controls while holding the others fixed, and retain the held-out combination separately.",
+      "Author independently saved healthy native control bundles with the same selected case, geometry, density, configurations and representation, plus an all-shown control with matching suppression. Record root and sibling file names, references, hashes and expected measurements. Source and controls occupy separate directories and are not output files. Independently author an otherwise identical edited control with the signed mate change and 2 mm C1 height change, and record its density-defined centre of mass for comparison. Label and hash every control separately.",
+      "Within the same source root and case, author paired selectable positions A and B. Both use the same C1Part configuration, owner links, suppression and visibility; A has travel and B has travel+3 mm when travel <=58, otherwise travel-3 mm. No other state differs. Track a drawing overlay separately, if available, without claiming it follows from assembly positions.",
+      "Close source and controls; hash each owned file. Offline, on a clean environment without CAD, SDK, service, network, donor or fallback, convert the source to a separate output bundle. Identify and hash output root, every owned sibling and all resolved reference targets; never redirect to source or controls. If unsupported, require a diagnostic and no successful partial publication, and stop the acceptance sequence.",
+      "Bracket the entire candidate sequence with independently authored matched healthy controls in fresh target-application processes: measure the first control, then open the converted output and perform baseline, edit, rebuild, saved cold reopen, restore and restored cold reopen, then measure the second control in a fresh process. Use additional fresh output processes as each step requires. Record load/rebuild errors, hashes, links and measurements at every stage; if either control fails, discard the entire batch. Inspect requested representation before mode-changing queries; if needed use a separate fresh resolved output open for geometry, recording all automatic transitions. All edits target output-owned files only."
     ],
     "controls": [
       {
@@ -971,17 +1240,17 @@
         "name": "excluded_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count suppressed in active assembly configuration, selecting C8 downward; fixture bound, not a vendor limit. Excluded means suppressed, not hidden or deleted."
+        "notes": "Proposed fixture count of suppressed C18 downward, 0..8 inclusive; never C1 or C2; not a vendor limit."
       },
       {
         "name": "hidden_count",
         "unit": "components",
         "min": 0,
-        "max": 3,
+        "max": 8,
         "default": 0,
-        "notes": "Proposed count hidden, starting at highest unsuppressed occurrence C8 downward, disjoint from excluded components."
+        "notes": "Proposed count of hidden, unsuppressed occurrences, selecting from C18 downward after suppression; 0..8 inclusive, disjoint from suppressed and never C1 or C2."
       }
     ],
     "examples": [
@@ -1000,20 +1269,20 @@
         "values": {
           "config_index": 1,
           "travel": 19,
-          "excluded_count": 1,
-          "hidden_count": 1
+          "excluded_count": 2,
+          "hidden_count": 2
         },
-        "why_distinctive": "P1 links the second source configuration and distinguishes one suppressed from one hidden occurrence."
+        "why_distinctive": "P1 uses source configuration B and two distinct suppressed and hidden occurrences."
       },
       {
         "id": "alternate-position-example-3",
         "values": {
           "config_index": 2,
           "travel": 37,
-          "excluded_count": 2,
-          "hidden_count": 2
+          "excluded_count": 8,
+          "hidden_count": 8
         },
-        "why_distinctive": "P2 exercises a third source configuration, two excluded and two hidden occurrences, and a longer mate distance."
+        "why_distinctive": "P2 uses source configuration C and the maximum fixture counts, with disjoint suppressed and hidden occurrences."
       }
     ],
     "holdout": {
@@ -1024,7 +1293,7 @@
         "excluded_count": 3,
         "hidden_count": 3
       },
-      "why_independent": "P3 and every control value are absent from the examples; travel 61 mm is not a midpoint of 7, 19 and 37. This separately authored combination is withheld from inference."
+      "why_independent": "Reserved before inference: configuration D is a distinct fixture identity; 3 is absent from example counts 0, 2, 8 and is neither a pairwise midpoint nor a two-point linear extrapolation. Travel 61 mm is absent and neither a midpoint nor a two-point extrapolation of 7, 19, 37. The configuration index denotes one of only four fixed identities, not a numeric extrapolation. The separate authored combination is held out in full."
     },
     "invalid": {
       "id": "alternate-position-invalid",
@@ -1034,33 +1303,36 @@
         "excluded_count": 0,
         "hidden_count": 0
       },
-      "why_invalid": "Fixture index 4 is outside the proposed 0..3 domain and refers to no fixture configuration. This is a structurally invalid recipe request, not a claim about native configuration naming rules."
+      "why_invalid": "Executable invalid recipe request: submit the listed values through the same proposed authoring/validation path, with config_index 4 and only mappings 0..3 defined; index 4 is outside the fixture domain, not a claim about native vendor naming rules."
     },
-    "expected_refusal": "Proposed: the recipe validation boundary refuses the undefined fixture configuration before publishing an artifact and reports the missing mapping; the healthy P0 control saves, reopens and reports expected tree and references. For direct UI entry record the actual diagnostic or substitution instead of assuming rejection.",
+    "expected_refusal": "Proposed validation refuses the submitted invalid request with a non-success result and a missing-configuration diagnostic before creating or publishing any root or sibling; record exit/status, diagnostic and destination inventory. Run the otherwise identical index-0 healthy request through the same boundary and record its successful fixture save and reopen. If the boundary does not exist, mark unimplemented, not passed; do not infer a vendor UI refusal.",
     "saved_observations": [
-      "Proposed: The chosen position should show C1 at its measured y coordinate, with mate and source link inspectable in resolved mode; baseline should remain independently selectable.",
-      "Before closing, record active assembly and C1 source configuration, occurrence IDs and source paths, suppression separately from visibility, C1 transform, mate and diagnostics. Missing or changed identities, unresolved references or wrong visibility differ from the healthy control.",
-      "In resolved measurement mode compare C1 bounding box [40,53] x [travel,travel+17] x [0,height] mm and volume 221*height mm^3. Predicted total unsuppressed volume is 9945 + 221*(height-5) - 1105*excluded_count mm^3; hidden occurrences still contribute. Compare with independent part measures and record tolerances.",
-      "Record save status and any stale or out-of-date indication; a stale warning is not a healthy rebuilt control."
+      "Proposed before closing the converted output in the target application: record selected configuration, root and sibling ownership, file references, occurrence identities, tree, each suppression/visibility/load mode, mate, transforms, rebuild and save diagnostics. Identity, configuration, count, flag and error comparisons are exact (tolerance 0); compare to independently authored matched control and record unavailable fields as unresolved, not success.",
+      "Proposed numeric checks, unmeasured and subject to calibration on repeated healthy controls: C1 box [40,53] x [travel,travel+17] x [0,h] mm and translation (40,travel,0) mm within 0.001 mm/component; orientation within 0.001 degree. C1 volume = 221*h mm^3 and aggregate volume = 20995+221*(h-5)-1105*excluded_count mm^3, each within max(0.01 mm^3, 1e-6 times expected). Hidden unsuppressed components contribute.",
+      "Proposed: resolved body count is exactly 19-excluded_count solids (tolerance 0); mass equals aggregate mm^3 times density 0.001 g/mm^3 within max(0.00001 g, 1e-6 times expected); centre-of-mass x/y/z compare with the independently measured matched density-defined control within 0.001 mm/component. Record the independent controls and no-errors expectation (0 errors) in units, including when a mode cannot expose these values.",
+      "Representation-specific observation: Proposed: The chosen position should show C1 at its measured y coordinate, with mate and source link inspectable in resolved mode; baseline should remain independently selectable. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass.",
+      "Proposed paired position checks in the same output: A=t and B=t+3 mm for t<=58 or t-3 mm otherwise, both mate distances and translations within 0.001 mm; orientation within 0.001 degree, state/link identities exact (tolerance 0). Record individual and total volume, mass, centre of mass and body count in each position at the declared tolerances."
     ],
     "reopened_observations": [
-      "Close all documents and reopen the saved candidate in a fresh process in the requested mode; compare source/output hashes, tree, active and referenced configurations, load/suppression/visibility state, mate and diagnostics against saved observations and healthy control.",
-      "Proposed mode-specific observation: The chosen position should show C1 at its measured y coordinate, with mate and source link inspectable in resolved mode; baseline should remain independently selectable. If an operation is inaccessible or resolves the component, record that separately and use an independent resolved reopen for numeric geometry; do not treat cached graphics as geometry.",
-      "Where resolved access is available, check C1 placement and geometry against the declared formula and control. Missing components, wrong configuration, altered placement or stale/error indicators are failures, not passing cached images."
+      "After saving output-owned root and siblings, close all documents and cold-open the converted output root in a fresh target process in the requested mode. Check source/control hashes are unchanged and that all links resolve within the output bundle, never to source. Record requested and actual mode before and after queries; compare tree, IDs, references, active configurations, suppression, visibility and errors to saved baseline and independently authored control with exact tolerance 0.",
+      "Repeat all proposed saved geometry, body-count, density-defined mass and centre-of-mass comparisons at the same numeric tolerances in a separately recorded resolved output open if required; do not infer solids from cached graphics. Compare error counts and stale indicators to healthy controls with tolerance 0; log inaccessible data or automatic resolution as limitations, never success.",
+      "Representation-specific reopened observation: Representation-specific observation: Proposed: The chosen position should show C1 at its measured y coordinate, with mate and source link inspectable in resolved mode; baseline should remain independently selectable. Record exact 0-tolerance occurrence ID sets, selected state and error/stale counts, with before/after state for every query that may change representation; unavailable values are not a pass.",
+      "After cold reopen select A and B in the same converted root and repeat both position measurements and exact unchanged state/link checks; record inability to select either as unverified, not success."
     ],
     "driving_edit": [
-      "From the saved candidate, switch to an editable resolved context if the representation is read-only. Increase the selected configuration distance mate by 4 mm; record original and edited values and mode transition.",
-      "Change C1 source height by 2 mm in the selected source configuration, save the part and record whether the assembly marks the reference or representation stale. Preserve sibling configurations and links.",
-      "Suppress unsuppressed C2 in the active assembly configuration, rebuild, record its tree state and mate diagnostics, then unsuppress C2 and confirm the original case suppression."
+      "In the target application open the converted output, not source or controls; record before values travel=t and C1Part selected height=h. Preserve the observed mode and switch to editable resolved context only if needed. Change the output-owned C1 distance mate to t+4 mm when t<=57, otherwise t-4 mm (so 61 becomes 57); both remain in the 7..61 mm fixture domain. Record sign, old/new values and transition.",
+      "Edit only converted C1Part selected configuration height from h to h+2 mm, save the output-owned part, preserve its other configurations, and record reference/stale status. C1 is its only occurrence, so base and C2..C18 geometry and owner/configuration links must remain unchanged.",
+      "In the converted root suppress C2, rebuild and record its state and diagnostics, then unsuppress C2 and rebuild. Verify the case suppression and visibility sets return exactly; then measure the edited state."
     ],
     "recompute": [
-      "Rebuild in resolved edit mode, then perform the representation-specific refresh or reopen if required; record commands, diagnostics and any automatic resolution.",
-      "Proposed: where resolved measurement is available, C1 moves +4 mm in Y and its height increases 2 mm, so C1 volume and total unsuppressed volume both increase 442 mm^3 after C2 is restored. Check mates, owner/source references, configuration link and visibility/suppression against the healthy edited control.",
-      "Compare active position and baseline by configuration, transform and mate dimension; a drawing overlay is a separately identified secondary observation."
+      "Rebuild the converted output root and any owned subassembly and refresh its representation as needed; save output-owned siblings and root, then cold-reopen output in a fresh target process and remeasure. Record errors and automatic transitions; compare to the corresponding independently edited native control.",
+      "Proposed exact values after restoring C2: C1 y=t+4 mm for t<=57 or t-4 mm otherwise; height=h+2 mm; C1 and total unsuppressed volume increase 442 mm^3, body count remains 19-excluded_count. The box becomes [40,53] x [new y,new y+17] x [0,h+2] mm. Apply the saved 0.001 mm, 0.001 degree, volume, mass and centre-of-mass tolerances, and exact 0 state/diagnostic tolerances; all other component geometry must match baseline.",
+      "In the same converted root switch positions A/B: A is the edited travel and B retains its original paired distance; C1Part height change affects both. Compare each transform, box and mate within 0.001 mm, orientation within 0.001 degree, body/volume/mass/centre of mass at declared tolerances, and unchanged source links/suppression/visibility exactly; capture both again after cold reopen."
     ],
     "restore": [
-      "Restore original mate distance and C1 source height, unsuppress C2 if necessary, rebuild and refresh or reopen in the requested mode.",
-      "Proposed: original configuration link, transforms, source identities, suppression, visibility, geometry and diagnostics return to the saved baseline. Compare with a fresh resolved healthy control and record stale-cache or access limitations."
+      "In the target application, edit only the converted root and owned C1Part: restore mate from the recorded signed edited value to original t, restore selected height from h+2 to h, ensure C2 is unsuppressed, rebuild and refresh the output representation; preserve all original links, state and other component geometry.",
+      "Save converted siblings and root, close all documents and cold-open the converted output in a fresh target process. Remeasure original t, h, C1 box, orientation, individual/total volume, mass, centre of mass, body count and representation-specific state against baseline and independent matched healthy control using the declared numeric and exact 0 tolerances; recheck references and error counts. If unavailable or a control fails, record an unverified result, not acceptance.",
+      "Cold-reopen the restored output and check both paired A and B distances, placement, geometry and identical non-position states against their respective saved baselines using the declared tolerances."
     ],
     "evidence": {
       "measured": [],
@@ -1074,13 +1346,13 @@
         "Acceptance requirement, not yet demonstrated: Driving edit, recompute and restore, including suppression and diagnostics.",
         "Acceptance requirement, not yet demonstrated: Bounded alpha and strict lossless qualification remain separate.",
         "No checked-in measurement for this exact representation scope was found; all setup, bounds, figures and expected results here are unverified proposals.",
-        "Live overlap: open PR 654 reads pinned assemblies, PR 665 links pinned component documents and PR 236 addresses a bounded rigid nested assembly writer; none establishes this representation recipe or full parametric acceptance. PR 644 supplies discovery tooling, not a checked-in recipe for this scope. PR 200 addresses a bounded part configuration master bridge rather than assembly configurations."
+        "Overlap reported by the assignment snapshot: PR 236 addresses a bounded rigid assembly publication slice and PR 644 recipe discovery; other assembly-reader and part-configuration overlaps must be rechecked against current source and PR state. None establishes this proposed representation or acceptance."
       ]
     },
     "unresolved_questions": [
       "API member unresolved: which documented application calls and version-specific load, save, refresh and readback operations implement the UI steps?",
       "What are the actual legal option combinations, bounds, version gates and tolerances for this representation and proposed fixture?",
-      "How do bounded assembly readers in open PRs 654/665, the rigid writer in PR 236, and discovery tooling in PR 644 interact with this exact scope without overstating their coverage? Distinguish PR 200 part-configuration scope from this assembly configuration dependency.",
+      "How do the assembly-reader reports, the bounded writer in PR 236, PR 644 discovery and PR 200 part-configuration work interact with this scope? Verify their current states and boundaries before relying on them.",
       "Does this catalogue scope mean a configuration-based assembly position, a drawing alternate-position view, or both?",
       "What position constraints and suppression or configuration interactions are legal, and does any overlay depend on a derived drawing view?"
     ]
