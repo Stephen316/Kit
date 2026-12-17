@@ -10,6 +10,8 @@
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
     Parameters, Options = CaseValue["parameters"], CaseValue["options"]
+    if "document_kind" in Descriptor:
+        return DocumentProgram(CaseValue, Descriptor)
     Profile = {
         "kind": Descriptor["profile"],
         "support": "plane",
@@ -145,3 +147,21 @@ def RecipeProgram(CaseValue, Descriptor):
         "operation": Operation,
         "bindings": Bindings,
     }
+
+
+def DocumentProgram(CaseValue, Descriptor):
+    Parameters = CaseValue["parameters"]
+    Kind = Descriptor["document_kind"]
+    if Kind == "assembly":
+        return {"schema": 1, "document_kind": Kind, "components": [
+            {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
+            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 0.0]},
+        ]}
+    return {"schema": 1, "document_kind": Kind, "model_parameter": "model", "sheets": [{
+        "name": Parameters["sheet_name"]["value"], "width_m": 0.297, "height_m": 0.210,
+        "scale": Parameters["scale"], "projection": Parameters["orientation"]["value"],
+        "show_hidden": Parameters["show_hidden"]["value"], "views": [
+            {"name": "Front", "orientation": "front", "position_m": [0.08, 0.12]},
+            {"name": "Top", "orientation": "top", "position_m": [0.08, 0.05]},
+            {"name": "Right", "orientation": "right", "position_m": [0.19, 0.12]},
+        ]}] }

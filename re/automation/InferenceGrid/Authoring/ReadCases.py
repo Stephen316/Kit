@@ -50,7 +50,7 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (
             not isinstance(CaseValue, dict)
             or not {"application", "feature"} <= set(CaseValue)
-            or set(CaseValue) - {"application", "feature", "parameters", "options"}
+            or set(CaseValue) - {"application", "feature", "parameters", "options", "document_kind"}
         ):
             raise ValueError("invalid catalogue authoring case fields")
         Application = CaseValue["application"]
@@ -79,6 +79,7 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
 
         Inputs = {
             "recipe": Written["id"],
+            **({"document_kind": Overrides["document_kind"]} if "document_kind" in Overrides else {}),
             "parameters": Overrides.get("parameters", {}),
             "options": Overrides.get("options", {}),
         }
@@ -98,6 +99,8 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
                 "feature has no executable authoring recipe in the selected capture mode"
             )
         return None
+    if Overrides.get("document_kind", "part") != "part":
+        raise ValueError("recipe input refused: paired recipes require part document kind")
     CaseValue = NormalizeCase(
         Application,
         {

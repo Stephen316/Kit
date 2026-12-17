@@ -47,6 +47,8 @@ def EditValue(ParamName, Parameters, Descriptor):
 
 # every declared driving control produces a fully recompiled independent native geometry challenge
 def RecipeEdits(CaseValue, Descriptor):
+    if "document_kind" in Descriptor:
+        return DocumentEdits(CaseValue, Descriptor)
     Edits = []
     for ParamName in CaseValue["parameters"]:
         Value = EditValue(ParamName, CaseValue["parameters"], Descriptor)
@@ -60,4 +62,19 @@ def RecipeEdits(CaseValue, Descriptor):
                 "program": RecipeProgram(Changed, Descriptor),
             }
         )
+    return Edits
+
+
+def DocumentEdits(CaseValue, Descriptor):
+    Edits = []
+    for Name, Spec in Descriptor["parameters"].items():
+        if "edit" not in Spec:
+            continue
+        Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Spec["edit"]}}
+        Changed, _ = RecipeRules(Inputs)
+        if Changed["parameters"][Name] == CaseValue["parameters"][Name]:
+            continue
+        Edits.append({"parameter": Name, "value": Changed["parameters"][Name],
+            "parameters": Changed["parameters"], "prerequisites": Changed["prerequisites"],
+            "program": RecipeProgram(Changed, Descriptor)})
     return Edits
