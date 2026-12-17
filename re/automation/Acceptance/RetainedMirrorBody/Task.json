@@ -1,0 +1,23 @@
+{
+  "Id": "SW-AUTO-PIPELINE-MirrorBody",
+  "Parent": "SW-AUTO-PIPELINE",
+  "Owner": "Codex mirror worker",
+  "Branch": "codex/sw-auto-mirror",
+  "Base": "codex/auto-resolve",
+  "DependencyPR": "https://github.com/TryUniCAD/Kit/pull/643",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/652",
+  "Scope": "Offline source-only retained mirror-body recipe decoding, no live vendor calls",
+  "Dependencies": [
+    "FieldCycle reader 4a5b2156bb94a93b696080f55a1436f877cd62a3",
+    "18 immutable native verified cases",
+    "exact-build loader authority"
+  ],
+  "Exit": "72 deterministic source-only archive decodes match independent retained observations; ownership and refusal challenges pass",
+  "Status": "checking",
+  "Evidence": "Retained.json",
+  "ProductionAcceptance": "not_established",
+  "ProjectStatus": "In Progress verified by live GraphQL readback",
+  "ProjectSync": "PR #652 is linked in the parent card body; parent retains ownership; native Agent Runner and Assignees were empty at readback",
+  "EvidenceImplementation": "c038898ade29b16cfc725f799e5017a5b6a2f877",
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSOnoE"
+}
