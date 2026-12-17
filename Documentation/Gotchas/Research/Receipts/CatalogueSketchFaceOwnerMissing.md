@@ -1,4 +1,4 @@
-﻿# Catalogue sketch face support omits the native owning feature
+# Catalogue sketch face support omits the native owning feature
 
 A face-supported P04 sketch can have a typed historical selection naming an
 extrusion, but the retained catalogue reopen receipt alone does not establish
@@ -16,3 +16,7 @@ could support a separate comparison. The existing
 collector contains that query, but the catalogue receipt inspected here does not
 contain its result. Do not start a native session solely to fill this gap
 without the applicable capture authorization.
+
+The catalogue program collector now records an optional `support_face_owner`
+receipt for future captures; see [sketch face owner receipt](../../../Changes/Research/SketchFaceOwnerReceipt.md).
+Existing receipts remain missing this evidence and continue to hold.
