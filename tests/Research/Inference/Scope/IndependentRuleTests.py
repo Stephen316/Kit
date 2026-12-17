@@ -74,3 +74,25 @@ def CheckBaseline(TmpPath: FilePath) -> None:
     )
     assert "unused report path" in ErrorText
     assert ReportPath.read_text(encoding="utf-8") == "retained evidence\n"
+
+
+# offline preparation must preserve prior outputs before consulting any external native evidence
+def CheckRefillOutput(TmpPath: FilePath) -> None:
+    OutputPath = TmpPath / "Existing"
+    OutputPath.mkdir()
+    EvidencePath = OutputPath / "Selection.json"
+    _ = EvidencePath.write_text("retained evidence\n", encoding="utf-8")
+    ErrorText = RunAutomation(
+        "InferenceGrid/Authoring/Independent/RunRefill.py",
+        "--supervisor",
+        TmpPath / "AbsentSupervisor.json",
+        "--store",
+        TmpPath / "Absent.sqlite3",
+        "--baseline",
+        "unknown",
+        "--output",
+        OutputPath,
+        Expected=1,
+    )
+    assert "unused output directory" in ErrorText
+    assert EvidencePath.read_text(encoding="utf-8") == "retained evidence\n"

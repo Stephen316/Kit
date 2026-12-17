@@ -2010,6 +2010,24 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ## A08b-DisjointValidation
 
+### A08b-IndependentRefill
+
+Codex owns the offline integration child on `codex/sw-auto-independent-refill`
+above PR #650, including PR #644's recipe discovery implementation.
+`SW-AUTO-PIPELINE` item `PVTI_lADOFJcHKs4BtfoKzhSOnoE` was verified In Progress.
+Scope: select new disjoint executable authoring inputs for frozen learned rules,
+preserving exposure, failed validation slots, parked cohorts and existing allowances.
+Dependencies: #644, #650, the pinned native owner snapshot and its persistent exposure database.
+No vendor session or live guard is owned or changed by this child.
+Delivery: scoped normal PR pending publication.
+Exit: replayable case files, repeated process equivalence, finite reservation exhaustion,
+failed-slot refusal, unchanged live inputs, current-head CI and actual configured approval.
+The [change entry](../../Changes/Research/Recipes/IndependentEvidenceRefill.md)
+records eight selected cases for four rules, eight held rules and a zero-case stop after 64 reserved cases.
+Fresh native capture, independent rule qualification and production conversion remain open.
+
+### Frozen validation scope
+
 Codex owns `codex/sw-disjoint-validation` above PR #643 for
 `SW-AUTO-PIPELINE`, whose native project status remains In Progress.
 Scope: freeze registered decoder rules and all prior exposure, then compare

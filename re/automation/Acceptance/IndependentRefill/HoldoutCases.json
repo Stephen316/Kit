@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:two-direction-revolve",
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "angle1_deg": 79.73533993,
+        "angle2_deg": 41.87746637,
+        "height_mm": 10.75951401,
+        "inner_radius_mm": 9.85526822,
+        "outer_radius_mm": 19.27351423
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:two-direction-revolve",
+      "options": {
+        "basis": "XZ",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "angle1_deg": 98.28646799,
+        "angle2_deg": 44.82030792,
+        "height_mm": 11.20342519,
+        "inner_radius_mm": 9.42247417,
+        "outer_radius_mm": 17.4016269
+      }
+    }
+  ],
+  "schema_version": 1
+}

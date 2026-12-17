@@ -1,5 +1,9 @@
 # Offline SOLIDWORKS recipe discovery
 
+For new disjoint authoring cases after retained evidence is exhausted, use
+[independent evidence refill](../../Changes/Research/Recipes/IndependentEvidenceRefill.md).
+It preserves frozen validation exposure, existing recipe exclusions and parked cohorts.
+
 ## Scope and ownership
 
 Task `A08b-RecipeDiscovery` belongs to Codex on `codex/sw-recipe-discovery-auto`.
