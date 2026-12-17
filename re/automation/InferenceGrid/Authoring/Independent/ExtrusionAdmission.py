@@ -186,7 +186,7 @@ def Evaluate(profile, intent_path, intent_sha256, reservations_path, registry_pa
                 if sample["application"] == "solidworks" and sample["case"]["recipe"] == recipe:
                     planned.update(ControlTokens(sample["case"]))
         peers = set()
-        measured = set()
+        pair_tokens = []
         results = []
         requests = []
         features = set()
@@ -213,13 +213,18 @@ def Evaluate(profile, intent_path, intent_sha256, reservations_path, registry_pa
             owners = [reservations.execute("SELECT intent,case_index FROM claims WHERE token=?", (token,)).fetchone()
                       for token in sorted(all_tokens)]
             owned = all(owner == (intent_sha256, slot) for owner in owners)
-            overlaps = sorted(all_tokens & (registered | frozen_exposure | planned | other_claims | measured))
-            measured.update(captured)
+            overlaps = sorted(all_tokens & (registered | frozen_exposure | planned | other_claims))
+            pair_tokens.append(all_tokens)
             results.append(dict(slot=slot, identity=item["identity"], claim_identity=identity,
                                 plan_sha256=item["capture_plan_digest"], tokens_sha256=TokenDigest(all_tokens),
                                 sealed_evidence_count=len(captured), recipe=recipe, feature=feature,
                                 ownership_proven=owned, disjoint=not overlaps, overlap_tokens=overlaps, native=native))
             requests.append(request)
+        between_slots = pair_tokens[0] & pair_tokens[1]
+        if between_slots:
+            for entry in results:
+                entry["overlap_tokens"] = sorted(set(entry["overlap_tokens"]) | between_slots)
+                entry["disjoint"] = False
         Require(len(features) == 1, "frozen extrusion pair has different owner features")
         feature, = features
         guard = GuardEvidence(config, snapshot, state, feature, recipe)
@@ -243,7 +248,10 @@ def Evaluate(profile, intent_path, intent_sha256, reservations_path, registry_pa
                 and Allowance(profile, config) == (allowance, attempts)
                 and GuardEvidence(config, snapshot, state, feature, recipe) == guard
                 and [db.execute("pragma data_version").fetchone() for db in (reservations, registry)] == versions
-                and ReadBytes(intent_path) == raw, "extrusion eligibility inputs changed")
+                and ReadBytes(intent_path) == raw
+                and all(sha256(ReadBytes(Path(entry["native"]["folder"]) / "Report.json")).hexdigest()
+                        == entry["native"]["report_sha256"] for entry in results
+                        if "report_sha256" in entry["native"]), "extrusion eligibility inputs changed")
         Worktree(guard_root, state["source_pin"])
         Worktree(capture, settings["capture_revision"])
         return dict(status=status_name, recipe=recipe, intent_sha256=intent_sha256, snapshot=snapshot,
