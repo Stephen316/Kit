@@ -358,4 +358,6 @@ fields through this entry point.
 
 For a standalone read without a known recipe, use
 [automatic rule selection](../../Changes/Research/Supervisor/Catalogue/Integration/SelectQualifiedRule.md).
-The native build and exposure store remain required.
+Keep the exposure store. For frozen training archives the reader can
+[resolve the native build](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredSourceBuild.md)
+and compare projected values against the original reopened observations.
