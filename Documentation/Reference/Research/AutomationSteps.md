@@ -3055,3 +3055,5 @@ Owner: Codex research integration worker. Scope: retain the source heads listed 
 Working-file research can retain [held case bindings](../../Changes/Research/Inference/WorkingHeldCaseBindings.md) in run-local receipts after its challenge is saved. These predictions do not release supervisor holds or authorize capture.
 
 For working mirror-body sources, the [source-specific mirror comparison](../../Changes/Research/Inference/WorkingMirrorNativeComparison.md) can distinguish a raw decode from a match to that exact archive's retained training receipt. Neither result establishes independent qualification or native conversion acceptance.
+
+The offline [missing-component challenge](../../Changes/Research/Inference/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
