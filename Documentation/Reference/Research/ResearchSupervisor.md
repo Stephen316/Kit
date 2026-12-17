@@ -600,3 +600,5 @@ For strict working parts, [working property scopes](../../Changes/Research/Infer
 For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
 
 For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
+
+For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
