@@ -139,12 +139,16 @@ def FreezeControls(plan, ctx, binding):
 
 def VerifyToggle(report, expected, radius):
     observations = report["measurements"]["observations"]["reopened_files"]
-    for name in ("baseline-a", "baseline-b", "units-inch"):
+    program = report["case"]["options"]["program"]
+    unit, = [v["program"]["operation"] for v in program["variants"] if v["name"] == "units-inch"]
+    Require(type(unit["tangent_propagation"]) is bool and unit["radius_mm"] == radius,
+            "compiled tangent unit variant changed")
+    for name, flag in (("baseline-a", expected), ("baseline-b", expected), ("units-inch", unit["tangent_propagation"])):
         native, = [f for f in observations[f"{RECIPE}-solidworks-{name}.SLDPRT"]["feature_tree"] if f["name"] == OWNER]
         operation = native["operation"]
         Require(native["type"] == "Fillet" and native["suppressed"] is False and native["warning"] is False
                 and native["error_code"] == 0 and operation["kind"] == "fillet" and operation["type"] == 0
-                and operation["tangent_propagation"] is expected and operation["selected_edges_mm"]
+                and operation["tangent_propagation"] is flag and operation["selected_edges_mm"]
                 and isclose(operation["radius_m"], radius / 1000, abs_tol=1e-9, rel_tol=0),
                 f"fresh native tangent readback missed the intended switch: {name}")
 
