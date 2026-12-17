@@ -389,6 +389,17 @@
       ]
     },
     {
+      "scope_id": "family:extended:toolbox",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/saved_observations/2"
+      },
+      "reasons": [
+        "The expected finding, classification or clearance diameter varies conditionally with case controls; the expression evaluator has no conditional or lookup support."
+      ]
+    },
+    {
       "scope_id": "family:extended:inspection",
       "phase": "saved",
       "source": {
@@ -521,6 +532,17 @@
       ]
     },
     {
+      "scope_id": "family:extended:design-checker",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:design-checker/saved_observations/2"
+      },
+      "reasons": [
+        "The expected finding, classification or clearance diameter varies conditionally with case controls; the expression evaluator has no conditional or lookup support."
+      ]
+    },
+    {
       "scope_id": "family:extended:utilities",
       "phase": "saved",
       "source": {
@@ -584,6 +606,17 @@
       },
       "reasons": [
         "Source-matched values and dynamic identities cannot be evaluated as constants. Relative checks with an absolute floor and modulo-angle comparisons are not representable by the comparator."
+      ]
+    },
+    {
+      "scope_id": "family:extended:utilities",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:utilities/saved_observations/2"
+      },
+      "reasons": [
+        "The expected finding, classification or clearance diameter varies conditionally with case controls; the expression evaluator has no conditional or lookup support."
       ]
     },
     {
@@ -888,6 +921,57 @@
     },
     {
       "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-saved-outlet_gauge_pressure",
+      "phase": "saved",
+      "quantity": "outlet_gauge_pressure",
+      "unit": "Pa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-saved-global_mesh_size",
+      "phase": "saved",
+      "quantity": "global_mesh_size",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-saved-lost_boundary_owner_count",
+      "phase": "saved",
+      "quantity": "lost_boundary_owner_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
       "observation_id": "normalised-reopened-inlet_velocity",
       "phase": "reopened",
       "quantity": "inlet_velocity",
@@ -914,6 +998,57 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-reopened-outlet_gauge_pressure",
+      "phase": "reopened",
+      "quantity": "outlet_gauge_pressure",
+      "unit": "Pa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-reopened-global_mesh_size",
+      "phase": "reopened",
+      "quantity": "global_mesh_size",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-reopened-lost_boundary_owner_count",
+      "phase": "reopened",
+      "quantity": "lost_boundary_owner_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:flow-simulation/reopened_observations/2"
@@ -990,6 +1125,57 @@
     },
     {
       "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-recomputed-outlet_gauge_pressure",
+      "phase": "recomputed",
+      "quantity": "outlet_gauge_pressure",
+      "unit": "Pa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-recomputed-global_mesh_size",
+      "phase": "recomputed",
+      "quantity": "global_mesh_size",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-recomputed-lost_boundary_owner_count",
+      "phase": "recomputed",
+      "quantity": "lost_boundary_owner_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
       "observation_id": "normalised-restored-inlet_velocity",
       "phase": "restored",
       "quantity": "inlet_velocity",
@@ -1016,6 +1202,57 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-restored-outlet_gauge_pressure",
+      "phase": "restored",
+      "quantity": "outlet_gauge_pressure",
+      "unit": "Pa",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-restored-global_mesh_size",
+      "phase": "restored",
+      "quantity": "global_mesh_size",
+      "unit": "mm",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:flow-simulation/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:flow-simulation",
+      "observation_id": "normalised-restored-lost_boundary_owner_count",
+      "phase": "restored",
+      "quantity": "lost_boundary_owner_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:flow-simulation/restore/0"
@@ -1075,6 +1312,91 @@
     },
     {
       "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-saved-material_density",
+      "phase": "saved",
+      "quantity": "material_density",
+      "unit": "kg/m^3",
+      "expected": {
+        "value": 900
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-saved-melt_temperature",
+      "phase": "saved",
+      "quantity": "melt_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 220
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-saved-mold_temperature",
+      "phase": "saved",
+      "quantity": "mold_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-saved-injection_flow",
+      "phase": "saved",
+      "quantity": "injection_flow",
+      "unit": "cm^3/s",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-saved-lost_injection_face_reference_count",
+      "phase": "saved",
+      "quantity": "lost_injection_face_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
       "observation_id": "normalised-reopened-wall_thickness",
       "phase": "reopened",
       "quantity": "wall_thickness",
@@ -1118,6 +1440,91 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-reopened-material_density",
+      "phase": "reopened",
+      "quantity": "material_density",
+      "unit": "kg/m^3",
+      "expected": {
+        "value": 900
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-reopened-melt_temperature",
+      "phase": "reopened",
+      "quantity": "melt_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 220
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-reopened-mold_temperature",
+      "phase": "reopened",
+      "quantity": "mold_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-reopened-injection_flow",
+      "phase": "reopened",
+      "quantity": "injection_flow",
+      "unit": "cm^3/s",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-reopened-lost_injection_face_reference_count",
+      "phase": "reopened",
+      "quantity": "lost_injection_face_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:plastics/reopened_observations/2"
@@ -1197,6 +1604,91 @@
     },
     {
       "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-recomputed-material_density",
+      "phase": "recomputed",
+      "quantity": "material_density",
+      "unit": "kg/m^3",
+      "expected": {
+        "value": 900
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-recomputed-melt_temperature",
+      "phase": "recomputed",
+      "quantity": "melt_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 220
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-recomputed-mold_temperature",
+      "phase": "recomputed",
+      "quantity": "mold_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-recomputed-injection_flow",
+      "phase": "recomputed",
+      "quantity": "injection_flow",
+      "unit": "cm^3/s",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-recomputed-lost_injection_face_reference_count",
+      "phase": "recomputed",
+      "quantity": "lost_injection_face_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
       "observation_id": "normalised-restored-wall_thickness",
       "phase": "restored",
       "quantity": "wall_thickness",
@@ -1243,6 +1735,91 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-restored-material_density",
+      "phase": "restored",
+      "quantity": "material_density",
+      "unit": "kg/m^3",
+      "expected": {
+        "value": 900
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-restored-melt_temperature",
+      "phase": "restored",
+      "quantity": "melt_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 220
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-restored-mold_temperature",
+      "phase": "restored",
+      "quantity": "mold_temperature",
+      "unit": "degC",
+      "expected": {
+        "value": 40
+      },
+      "comparison": "absolute",
+      "tolerance": 0.001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-restored-injection_flow",
+      "phase": "restored",
+      "quantity": "injection_flow",
+      "unit": "cm^3/s",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:plastics/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:plastics",
+      "observation_id": "normalised-restored-lost_injection_face_reference_count",
+      "phase": "restored",
+      "quantity": "lost_injection_face_reference_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:plastics/restore/0"
@@ -1429,12 +2006,46 @@
     },
     {
       "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-saved-fastener_length",
+      "phase": "saved",
+      "quantity": "fastener_length",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
       "observation_id": "normalised-reopened-nominal_diameter",
       "phase": "reopened",
       "quantity": "nominal_diameter",
       "unit": "mm",
       "expected": {
         "expression": "nominal_diameter"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-reopened-fastener_length",
+      "phase": "reopened",
+      "quantity": "fastener_length",
+      "unit": "mm",
+      "expected": {
+        "value": 20
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
@@ -1497,12 +2108,80 @@
     },
     {
       "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-recomputed-fastener_length",
+      "phase": "recomputed",
+      "quantity": "fastener_length",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-recomputed-clearance_hole_diameter",
+      "phase": "recomputed",
+      "quantity": "clearance_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 5.5
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
       "observation_id": "normalised-restored-nominal_diameter",
       "phase": "restored",
       "quantity": "nominal_diameter",
       "unit": "mm",
       "expected": {
         "value": 3
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-restored-fastener_length",
+      "phase": "restored",
+      "quantity": "fastener_length",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:toolbox/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:toolbox",
+      "observation_id": "normalised-restored-clearance_hole_diameter",
+      "phase": "restored",
+      "quantity": "clearance_hole_diameter",
+      "unit": "mm",
+      "expected": {
+        "value": 3.4
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
@@ -2500,6 +3179,23 @@
     },
     {
       "scope_id": "family:extended:costing",
+      "observation_id": "normalised-saved-fixed_milling_charge",
+      "phase": "saved",
+      "quantity": "fixed_milling_charge",
+      "unit": "USD",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:costing/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:costing",
       "observation_id": "normalised-reopened-part_width",
       "phase": "reopened",
       "quantity": "part_width",
@@ -2543,6 +3239,23 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:costing/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:costing",
+      "observation_id": "normalised-reopened-fixed_milling_charge",
+      "phase": "reopened",
+      "quantity": "fixed_milling_charge",
+      "unit": "USD",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:costing/reopened_observations/2"
@@ -2619,6 +3332,23 @@
     },
     {
       "scope_id": "family:extended:costing",
+      "observation_id": "normalised-recomputed-fixed_milling_charge",
+      "phase": "recomputed",
+      "quantity": "fixed_milling_charge",
+      "unit": "USD",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:costing/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:costing",
       "observation_id": "normalised-restored-part_width",
       "phase": "restored",
       "quantity": "part_width",
@@ -2662,6 +3392,23 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:costing/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:costing",
+      "observation_id": "normalised-restored-fixed_milling_charge",
+      "phase": "restored",
+      "quantity": "fixed_milling_charge",
+      "unit": "USD",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:costing/restore/0"
@@ -2721,6 +3468,23 @@
     },
     {
       "scope_id": "family:extended:sustainability",
+      "observation_id": "normalised-saved-recycled_content",
+      "phase": "saved",
+      "quantity": "recycled_content",
+      "unit": "percent",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:sustainability/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:sustainability",
       "observation_id": "normalised-reopened-part_width",
       "phase": "reopened",
       "quantity": "part_width",
@@ -2761,6 +3525,23 @@
       "unit": "km",
       "expected": {
         "expression": "transport_distance"
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:sustainability/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:sustainability",
+      "observation_id": "normalised-reopened-recycled_content",
+      "phase": "reopened",
+      "quantity": "recycled_content",
+      "unit": "percent",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
@@ -2840,6 +3621,23 @@
     },
     {
       "scope_id": "family:extended:sustainability",
+      "observation_id": "normalised-recomputed-recycled_content",
+      "phase": "recomputed",
+      "quantity": "recycled_content",
+      "unit": "percent",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:sustainability/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:sustainability",
       "observation_id": "normalised-restored-part_width",
       "phase": "restored",
       "quantity": "part_width",
@@ -2880,6 +3678,23 @@
       "unit": "km",
       "expected": {
         "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:sustainability/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:sustainability",
+      "observation_id": "normalised-restored-recycled_content",
+      "phase": "restored",
+      "quantity": "recycled_content",
+      "unit": "percent",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
@@ -3184,6 +3999,65 @@
     },
     {
       "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-saved-light_position",
+      "phase": "saved",
+      "quantity": "light_position",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          -40,
+          80
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-saved-light_intensity",
+      "phase": "saved",
+      "quantity": "light_intensity",
+      "unit": "relative",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-saved-appearance_rgb",
+      "phase": "saved",
+      "quantity": "appearance_rgb",
+      "unit": "channel",
+      "expected": {
+        "value": [
+          128,
+          128,
+          128
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/saved_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
       "observation_id": "normalised-saved-image_size",
       "phase": "saved",
       "quantity": "image_size",
@@ -3268,6 +4142,65 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-reopened-light_position",
+      "phase": "reopened",
+      "quantity": "light_position",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          -40,
+          80
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-reopened-light_intensity",
+      "phase": "reopened",
+      "quantity": "light_intensity",
+      "unit": "relative",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-reopened-appearance_rgb",
+      "phase": "reopened",
+      "quantity": "appearance_rgb",
+      "unit": "channel",
+      "expected": {
+        "value": [
+          128,
+          128,
+          128
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:render-tooling/reopened_observations/2"
@@ -3389,6 +4322,65 @@
     },
     {
       "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-recomputed-light_position",
+      "phase": "recomputed",
+      "quantity": "light_position",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          -40,
+          80
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-recomputed-light_intensity",
+      "phase": "recomputed",
+      "quantity": "light_intensity",
+      "unit": "relative",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-recomputed-appearance_rgb",
+      "phase": "recomputed",
+      "quantity": "appearance_rgb",
+      "unit": "channel",
+      "expected": {
+        "value": [
+          128,
+          128,
+          128
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
       "observation_id": "normalised-recomputed-image_size",
       "phase": "recomputed",
       "quantity": "image_size",
@@ -3477,6 +4469,65 @@
       },
       "comparison": "absolute",
       "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-restored-light_position",
+      "phase": "restored",
+      "quantity": "light_position",
+      "unit": "mm",
+      "expected": {
+        "value": [
+          30,
+          -40,
+          80
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-restored-light_intensity",
+      "phase": "restored",
+      "quantity": "light_intensity",
+      "unit": "relative",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 1e-06,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
+        "pointer": "/family:extended:render-tooling/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:extended:render-tooling",
+      "observation_id": "normalised-restored-appearance_rgb",
+      "phase": "restored",
+      "quantity": "appearance_rgb",
+      "unit": "channel",
+      "expected": {
+        "value": [
+          128,
+          128,
+          128
+        ]
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/extended.draft.json",
         "pointer": "/family:extended:render-tooling/restore/0"
