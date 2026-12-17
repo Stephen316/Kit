@@ -65,3 +65,5 @@ See [document verification](../../Changes/Research/Workers/SolidWorks/Documents/
 For assembly and drawing prerequisites, use a [verified baseline save](../../Changes/Research/Workers/SolidWorks/Documents/BaselinePrerequisites.md) from the earlier capture. Edited archives share the receipt and are ineligible.
 
 Use [document stage selection](../../Changes/Research/Workers/SolidWorks/Documents/DocumentStages.md) to plan shared prerequisites and resume dependent cases from the same verified capture history.
+
+For the two discovery demonstrators, see [controller submission and resume](../../Changes/Research/Workers/SolidWorks/Documents/DocumentCaptureJobs.md). Schema version 2 schedules shared parts and restores pinned document dependencies without using archived host paths.
