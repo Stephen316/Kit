@@ -106,6 +106,8 @@ def main(root):
     if (len(contrasts) != 1 or len(contrasts[0]["remaining"]) != 2 or contrasts[0]["steps"]
             or contrasts != list(PlanContrasts(reversed(rows))) or contrasts[0]["qualified"]):
         raise ValueError("unresolved draft hypotheses were lost")
+    if contrasts[0].get("operation_field") != "D1" or contrasts[0].get("reader_location") != (26,1073):
+        raise ValueError("expected retained operation reader agreement across exposed draft saves")
     print(json.dumps(dict(contrasts=contrasts,revision=revision, saves=len(seen), discovery=evidence),sort_keys=True))
 
 

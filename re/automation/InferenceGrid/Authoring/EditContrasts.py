@@ -23,6 +23,7 @@ def DiscoveryRows(plan, verified, submission, jobs, records):
 
 def PlanContrasts(rows):
     groups = {}
+    projections = {}
     seen = set()
     for key, result, row in sorted(rows, key=lambda x:x[:2]):
         pins = set(row["sources"].values())
@@ -34,6 +35,11 @@ def PlanContrasts(rows):
             scope = (row["recipe"], parameter, encoding, transform)
             matches = {(m["timeline_index"],m["offset"]) for m in row["numeric_matches"]
                        if [m["parameter"],m["encoding"],m["transform"]] == probe}
+            projection = row.get("operation_projection", {})
+            if (projection.get("status") == "matched" and projection["parameter"] == parameter
+                    and projection["transform"] == transform and projection["saves"] == len(pins)
+                    and tuple(projection["location"]) in matches):
+                projections.setdefault(scope,{})[key] = (projection["field"],tuple(projection["location"]))
             groups.setdefault(scope, {})[key] = (result,row["layouts"],matches)
     for scope, cases in sorted(groups.items()):
         seeds = [k for k,(_,_,hits) in cases.items() if len(hits) > 1]
@@ -66,10 +72,16 @@ def PlanContrasts(rows):
                     and not hits.intersection(remaining)):
                 contradictions.append(key)
         evidence = {k:v[0] for k,v in sorted(cases.items())}
-        yield dict(recipe=scope[0], parameter=scope[1], encoding=scope[2], transform=scope[3],
+        projected = projections.get(scope,{})
+        agreement = {}
+        if projected.keys() == cases.keys() and len(set(projected.values())) == 1 and not contradictions:
+            field, location = projected[seed]
+            if location in remaining:
+                agreement = dict(operation_field=field, reader_location=location)
+        yield dict(**agreement,recipe=scope[0], parameter=scope[1], encoding=scope[2], transform=scope[3],
                    seed=seed, results=evidence, steps=steps, remaining=sorted(remaining),
                    evidence_sha256=digest([scope,evidence]), qualified=False,
                    contradictions=contradictions,
                    next_action="investigate_conflicting_evidence" if contradictions
-                               else "independent_validation_required" if len(remaining)==1
+                               else "independent_validation_required" if len(remaining)==1 or agreement
                                else "distinct_control_or_loader_evidence_required")

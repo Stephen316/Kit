@@ -65,6 +65,12 @@ def RunDecode(SessionPath, ResultPath=None):
                 "sha256": sha256(RawValue).hexdigest(),
                 "size_bytes": len(RawValue),
             }
+    differentials = []
+    if pool:
+        from InferenceGrid.Authoring.ProjectEdits import ProjectDraft
+        differentials = list(CompareRecords(pool, BoundCase(SessionPath, PacketValue)))
+        for row in differentials:
+            ProjectDraft(row, pool[row["recipe"]], Sources)
     write_private(
         SessionPath / "result.json" if ResultPath is None else ResultPath,
         {
@@ -77,7 +83,7 @@ def RunDecode(SessionPath, ResultPath=None):
                     else "decode_unresolved"
                 ),
                 "samples": RecordsValue,
-                **({"edit_differentials": list(CompareRecords(pool, BoundCase(SessionPath, PacketValue)))} if pool else {}),
+                **({"edit_differentials": differentials} if pool else {}),
                 "execution": Execution,
                 "portable_complete": False,
             },
