@@ -29,7 +29,8 @@ def ReadOne(source, search, target, strict, expected):
         for item in doc.assembly.definitions:
             if item.id != doc.assembly.root_definition_id and not item.document_id:
                 findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
-    print(json.dumps({"diagnostics": len(findings), "findings": findings}))
+    owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
+    print(json.dumps({"diagnostics": len(findings), "findings": findings, "fillet_owners":owners}))
 
 
 def Save(path, value):
@@ -118,6 +119,11 @@ def Run(inputs, run, reader, learning=None):
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
                         entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
                         entry["diagnostics"] = len(entry["findings"])
+                if learning and learning.get("radius_owner") and entry["fillet_owners"]:
+                    for owner in entry["fillet_owners"]:
+                        requests.setdefault("fillet-constant",[]).append(dict(source=pin,document=entry["document"],
+                            feature=owner, path=str(path.resolve(strict=True)),reason="structural fillet owner",
+                            alternatives=["fillet-constant"]))
                 if learning and "plans" in learning:
                     try:
                         from Independent.WorkingExperiments import Build
@@ -172,11 +178,16 @@ def Run(inputs, run, reader, learning=None):
             if radius.get("status")=="qualified_field":
                 for doc in documents.values():
                     retry=radius["retries"].get(doc["sha256"])
-                    if retry and doc["strict"]:
+                    candidates=radius.get("working",{}).get(doc["sha256"])
+                    if (retry or candidates) and doc["strict"]:
                         if Hash(Path(doc["source"]))!=doc["sha256"]:
                             errors[doc["source"]]="source changed during radius learning"
                             continue
-                        doc["radius"]=dict(rule=radius["rule"],proof=radius["publication"],**retry)
+                        if retry:
+                            doc["radius"]=dict(rule=radius["rule"],proof=radius["publication"],**retry)
+                        elif candidates:
+                            doc["radius_candidates"]=candidates
+                            errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),"fillet ownership or build unverified"]))
                         Save(output / doc["directory"] / "receipt.json", doc)
             report["experiments"] = {name:dict(status=row["status"], reason=row["reason"], cases=len(row["cases"]))
                                      for name,row in batch["experiments"].items()}

@@ -59,3 +59,46 @@ def RadiusTrial(groups, findings, build, published=None):
                 exposure=sorted(excluded), sources=sorted({s["source"] for c in controls+reserved for s in c["samples"]}),
                 training_saves=None if published else len(examples), reloaded=published is not None, retries=matches, status="needs_independent_validation",
                 portable_complete=False,native_acceptance="not_established")
+
+
+def ProjectWorking(entry):
+    from pathlib import Path
+    from hashlib import sha256
+    from convert import open_document
+    from OperationFields import OwnerInputs
+    trial=entry["inference"]
+    Require(trial["status"]=="qualified_field","radius rule unavailable")
+    candidate=trial["candidate"]
+    plan=candidate["plan"]
+    working=trial["working"]={}
+    for finding in entry["findings"]:
+        pin=finding["source"]
+        if "path" not in finding or pin in working or pin in trial["retries"]:
+            continue
+        results=working[pin]=[]
+        try:
+            raw=Path(finding["path"]).read_bytes()
+            Require(sha256(raw).hexdigest()==pin,"working file changed")
+            document=open_document(raw,source_format="solidworks.sldprt",strict=True,
+                                   include_brep=False,include_tessellation=False)
+            steps=[s for s in document.feature_timeline if s.attributes.get("native_type")=="Fillet"]
+            Require(steps and len({s.id for s in steps})==len(steps),"ambiguous fillet identity")
+        except (ValueError,TypeError,KeyError,OSError) as exc:
+            results.append(dict(status="held",reason=str(exc)[:240]))
+            continue
+        for step in steps:
+            result=dict(owner=step.id,rule=trial["rule"],status="held",build=None,native_acceptance="not_established")
+            results.append(result)
+            try:
+                row=OwnerInputs(raw,document,step,True)
+                Require(row["signature"] in plan["signatures"],"unseen fillet signature")
+                radius=row["values"][plan["bindings"]["radius_m"]]
+                expected=candidate["mirror_deltas"]
+                observed=radius["mirror_deltas"]
+                missing=sorted(set(expected)-set(observed))
+                result.update(radius=radius,missing_mirrors=missing,status="candidate",
+                              reason="layout and build unverified" if missing else "build unverified")
+                if missing:
+                    result["counterexample"]=dict(expected=expected,observed=observed,signature=row["signature"])
+            except (TypeError,KeyError,ValueError) as exc:
+                result["reason"]=str(exc)[:240]

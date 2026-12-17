@@ -107,6 +107,8 @@ if __name__=="__main__":
         try:
             batch["capture_authorized"]="reserved radius pair only"
             Qualify(spec["radius_owner"],batch,entry)
+            from WorkingRadius import ProjectWorking
+            ProjectWorking(entry)
         except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
             entry.update(status="held",reason=str(exc)[-500:])
     print(json.dumps(batch))
