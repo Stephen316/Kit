@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 from xml.etree.ElementTree import Element
 
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
@@ -10,15 +12,12 @@ def ReadPropNames(SectionValue: Element) -> dict[str, int]:
     for ItemValue in SectionValue:
         if ItemValue.tag != "propertyNameDictionaryElement":
             continue
-        if (
-            set(ItemValue.attrib) != {"name", "pid"}
-            or len(ItemValue)
-            or (ItemValue.text or "").strip()
-        ):
+        if set(ItemValue.attrib) != {"name", "pid"} or len(ItemValue) or (ItemValue.text or "").strip():
             raise ValueError("part property dictionary has unclassified structure")
         NameValue = ItemValue.attrib["name"]
-        if NameValue.casefold() in SeenNames:
+        FoldedName = NameValue.casefold()
+        if FoldedName in SeenNames:
             raise ValueError("part property dictionary repeats a name")
-        SeenNames.add(NameValue.casefold())
+        SeenNames.add(FoldedName)
         ResultValue[NameValue] = ReadPropId(ItemValue.get("pid"))
     return ResultValue
