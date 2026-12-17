@@ -1,0 +1,455 @@
+{
+  "_meta": {
+    "family": "family:interchange",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraints g7"
+  },
+  "family:interchange:step-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:iges-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:parasolid-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:acis-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:three-dimensional-interconnect": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:dxf-dwg-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:stl-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:obj-import": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:ply-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:three-mf-import-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:ifc-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:pdf-export": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:edrawings-publication": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:foreign-cad-import": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:imported-feature": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  },
+  "family:interchange:external-import-link": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "height_mm": 11,
+      "depth_mm": 13,
+      "frame": "right-handed XYZ"
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. The 2D-only specimen is a width by 11 mm sketch or drawing view; format and workflow options are separate probes."
+  }
+}
