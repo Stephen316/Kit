@@ -59,6 +59,7 @@ def ReadOne(source, search, target, strict, expected):
             cut=dict(status="held",reason=str(exc)[:240])
     planes=[]
     merges=[]
+    directions=[]
     mirror=None
     if strict and source.suffix.lower()==".sldprt":
         here=Path(__file__).resolve().parent
@@ -72,6 +73,11 @@ def ReadOne(source, search, target, strict, expected):
                 merges.append(Merge(source,expected,attrs["native_object_id"]))
             except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                 merges.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+            try:
+                from BossDirectionState import Project as Direction
+                directions.append(Direction(source,expected,attrs["native_object_id"]))
+            except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+                directions.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
             if attrs.get("termination_code")==4:
                 try:
                     from UpToPlaneEnd import Project
@@ -87,7 +93,7 @@ def ReadOne(source, search, target, strict, expected):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    print(json.dumps({"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):

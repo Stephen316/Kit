@@ -94,6 +94,8 @@ for source, item in data["documents"].items():
         rows.append("  mirror " + json.dumps(item["mirror"]))
     if item.get("mirror_comparison"):
         rows.append("  mirror comparison " + item["mirror_comparison"]["status"])
+    for direction in item.get("directions",[]):
+        rows.append("  boss direction " + json.dumps(direction))
     for merge in item.get("merge_results",[]):
         rows.append("  boss merge " + json.dumps(merge))
     for plane in item.get("end_planes",[]):
