@@ -1,0 +1,776 @@
+{
+  "_meta": {
+    "family": "family:motion",
+    "reviewed_file": "/tmp/recipe-drafts/motion.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent motion reviewer"
+  },
+  "family:motion:animation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "setup / driving_edit",
+        "severity": "P2",
+        "issue": "The fixture omits the distance mate's initial dimension, interpolation, and exact keyframe field to edit; the separate free-degree-of-motion constraint could conflict with a locking distance mate.",
+        "suggested_fix": "Specify the driven mate and references, initial position, keyframe times, interpolation and exact end-keyframe value edited; establish how the remaining constraints allow that edit."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "end_displacement, requested versus readback at baseline, edit, and restore",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm; calibrate against control precision"
+      },
+      {
+        "quantity": "slider position at start and at final keyframe",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:basic-motion": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "linear_speed, requested versus readback at baseline, edit, and restore",
+        "unit": "mm/s",
+        "tolerance": "proposed absolute 0.001 mm/s; calibrate against control precision"
+      },
+      {
+        "quantity": "signed slider displacement at 0.05 s and study end",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:motion-analysis": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "force_magnitude, requested versus readback at baseline, edit, and restore",
+        "unit": "N",
+        "tolerance": "proposed absolute 0.001 N; calibrate against control precision"
+      },
+      {
+        "quantity": "signed slider displacement at 0.05 s and study end",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:mate-controller": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "setup / controls / recompute",
+        "severity": "P1",
+        "issue": "A study is conditional on support, but duration is always required and the lifecycle always recalculates a study. If no association is supported, there is no defined duration or recalculation to check.",
+        "suggested_fix": "Either require a verified supported study association for this proposed recipe, or split out a controller-only fixture with duration marked not applicable and an explicit controller-position activation and rebuild."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration, only if the controller-study association is supported; otherwise mark not applicable",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "target_distance, requested versus readback at baseline, edit, and restore",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm; calibrate against control precision"
+      },
+      {
+        "quantity": "slider position at each controller position",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:motor": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "saved_observations / recompute",
+        "severity": "P2",
+        "issue": "Shaft orientation alone can repeat modulo a revolution even when accumulated angular displacement differs, so unchanged orientation is not reliable evidence of a failed speed edit.",
+        "suggested_fix": "Measure signed unwrapped angle or revolution count against time at declared sample times and compare to matching controls, in addition to orientation and speed."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "rotational_speed, requested versus readback at baseline, edit, and restore",
+        "unit": "rpm",
+        "tolerance": "proposed absolute 0.001 rpm; calibrate against control precision"
+      },
+      {
+        "quantity": "signed unwrapped shaft angle at 0.05 s and study end",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.1 deg versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:spring": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "stiffness, requested versus readback at baseline, edit, and restore",
+        "unit": "N/m",
+        "tolerance": "proposed absolute 0.001 N/m; calibrate against control precision"
+      },
+      {
+        "quantity": "signed slider displacement at 0.05 s and study end",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:damper": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "setup / recompute",
+        "severity": "P1",
+        "issue": "Initial velocity is only specified if supported, yet a changed decay or damper force is required. Without nonzero relative velocity or another excitation the system can remain at rest for every coefficient.",
+        "suggested_fix": "Specify a reproducible nonzero velocity or a documented alternative excitation, its duration and readback; if neither is supported record the fixture as unresolved rather than expecting a changed response."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "damping_coefficient, requested versus readback at baseline, edit, and restore",
+        "unit": "N*s/m",
+        "tolerance": "proposed absolute 0.001 N*s/m; calibrate against control precision"
+      },
+      {
+        "quantity": "signed slider velocity at 0.05 s and study end",
+        "unit": "mm/s",
+        "tolerance": "proposed absolute 0.01 mm/s versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:force": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "force_magnitude, requested versus readback at baseline, edit, and restore",
+        "unit": "N",
+        "tolerance": "proposed absolute 0.001 N; calibrate against control precision"
+      },
+      {
+        "quantity": "signed slider displacement at 0.05 s and study end",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:torque": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "torque_magnitude, requested versus readback at baseline, edit, and restore",
+        "unit": "N*m",
+        "tolerance": "proposed absolute 0.001 N*m; calibrate against control precision"
+      },
+      {
+        "quantity": "signed unwrapped shaft angle at 0.05 s and study end",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.1 deg versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:gravity": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "gravity_acceleration, requested versus readback at baseline, edit, and restore",
+        "unit": "m/s^2",
+        "tolerance": "proposed absolute 0.001 m/s^2; calibrate against control precision"
+      },
+      {
+        "quantity": "signed vertical slider displacement at 0.05 s and study end",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:contact": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "setup / recompute",
+        "severity": "P2",
+        "issue": "The normal load, tangential driver and slip state are unspecified; a prescribed driver can give identical tangential motion for different coefficients, so generic response-change assertions may fail on a healthy fixture.",
+        "suggested_fix": "Declare the normal load, motion and contact conditions that create sustained slip, and compare measured tangential friction force and slip state at fixed times against controls. Treat applicability as unverified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "friction_coefficient, requested versus readback at baseline, edit, and restore",
+        "unit": "dimensionless",
+        "tolerance": "proposed absolute 0.001 dimensionless; calibrate against control precision"
+      },
+      {
+        "quantity": "signed tangential friction force at 0.05 s and study end",
+        "unit": "N",
+        "tolerance": "proposed absolute 0.01 N versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  },
+  "family:motion:motion-plot": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The recipe requests quantities and comparison against declared or measured tolerances without giving numerical thresholds, explicit sample times, or comparable before/edit/restore measurements. This cannot yield a reproducible acceptance decision.",
+        "suggested_fix": "Use the proposed quantities and thresholds below as provisional acceptance criteria; calibrate them against healthy controls, specify sample times, and record baseline, edited and restored values in the reopened converted candidate."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P1",
+        "issue": "The setup does not order calculation or evaluation after applying each case's settings and before saving time-dependent observations, and does not say what to do if results are not persisted on reopen.",
+        "suggested_fix": "Set and read back parameters, evaluate or calculate where applicable, record observable results and save; after fresh-process reopen record persistence and recalculate if needed, distinguishing stored data from newly computed output."
+      },
+      {
+        "field": "invalid / expected_refusal",
+        "severity": "P2",
+        "issue": "Both numeric invalid-case values are within the stated control bounds; the only defect is an absent reference, so the case does not satisfy the review requirement for a bound violation. Its alternative native or converter refusal also leaves the stage and unchanged destination behavior ambiguous.",
+        "suggested_fix": "Add a case outside an explicitly declared supported input bound, such as negative duration, with a valid reference; keep missing-reference coverage separately. Define which layer rejects it, a defect-specific diagnostic, no publication or destination change, and the neighboring healthy control. Do not assert proposed range endpoints are established vendor limits."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P2",
+        "issue": "The edit control uses a changed parameter, while restore asks for comparison to baseline and both controls without identifying which controls share baseline parameters or requiring rejection of a batch when either bracketing control fails.",
+        "suggested_fix": "Identify before/after bracketing controls as baseline-matched and require discarding the batch if either fails; compare the edited result to a separate same-duration edited-parameter control, and compare restored values to baseline-matched controls."
+      },
+      {
+        "field": "setup / controls",
+        "severity": "P1",
+        "issue": "The setup calculates and samples before setting duration and speed, and the declared minimum duration of 0.1 s excludes the required 0.37 s sample.",
+        "suggested_fix": "Set and read back speed and duration before calculation and plot creation; require duration greater than 0.37 s for every plot case or choose a sample time inside every allowed duration."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "study duration or keyframe end time, requested versus readback and reopened",
+        "unit": "s",
+        "tolerance": "proposed absolute 0.001 s; calibrate against control precision"
+      },
+      {
+        "quantity": "linear_speed, requested versus readback at baseline, edit, and restore",
+        "unit": "mm/s",
+        "tolerance": "proposed absolute 0.001 mm/s; calibrate against control precision"
+      },
+      {
+        "quantity": "plotted signed slider displacement at 0.37 s",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm versus the independently authored same-parameter control; record actual sample times and calibrate with healthy controls"
+      },
+      {
+        "quantity": "component and body counts and expected feature, reference and diagnostic presence",
+        "unit": "count",
+        "tolerance": "0 difference; compare owners, reference identities, suppression state and diagnostic category exactly"
+      },
+      {
+        "quantity": "body volume per component",
+        "unit": "mm^3",
+        "tolerance": "proposed maximum of 0.01 mm^3 and 0.000001 times the control volume"
+      },
+      {
+        "quantity": "centre of mass in the declared common assembly frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      }
+    ]
+  }
+}

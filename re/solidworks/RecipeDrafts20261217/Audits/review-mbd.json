@@ -1,0 +1,673 @@
+{
+  "_meta": {
+    "family": "family:mbd",
+    "reviewed_file": "/tmp/recipe-drafts/mbd.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent mbd reviewer"
+  },
+  "family:mbd:annotation-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "saved_observations",
+        "severity": "P2",
+        "issue": "The label offset and view orientation are not defined in a measurable coordinate frame; display layout could otherwise vary with camera or scaling.",
+        "suggested_fix": "Define a model-space or documented annotation-coordinate origin, direction and units; compare the offset and full orientation numerically, along with exact view membership and visibility."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "annotation label offset in defined model frame",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "view orientation angular deviation",
+        "unit": "degree",
+        "tolerance": "proposed absolute 0.01 degree"
+      },
+      {
+        "quantity": "view and annotation membership",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:three-dimensional-view": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "controls / setup",
+        "severity": "P2",
+        "issue": "Zoom as a percentage lacks a reference scale and viewport definition, so 80% is not reproducible or necessarily observable as an application value.",
+        "suggested_fix": "Define a fixed viewport and reference camera scale or replace the control with a documented, observable camera scalar; capture orientation, projection, scale and clipping state."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "normalized camera scale relative to fixed viewport/reference",
+        "unit": "percent",
+        "tolerance": "proposed absolute 0.1 percentage point"
+      },
+      {
+        "quantity": "camera orientation angular deviation",
+        "unit": "degree",
+        "tolerance": "proposed absolute 0.01 degree"
+      },
+      {
+        "quantity": "visible annotations and body count",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:dimxpert-feature": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "recompute",
+        "severity": "P1",
+        "issue": "The edit increases the diameter by 2 mm but the comparison does not explicitly require a nominal diameter of hole_diameter + 2 mm, nor the changed volume.",
+        "suggested_fix": "Measure nominal and geometry at d before, d+2 mm after, and d on restoration, and calculate the corresponding 600×width−2.5πd² mm³ for each state."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "hole diameter and recognized feature nominal",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "associated cylindrical feature count",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:dimxpert-size-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "recompute",
+        "severity": "P1",
+        "issue": "The post-edit instruction repeats the unedited nominal and limits; after diameter increases by 2 mm the expected annotation is wrong if hole_diameter denotes the original input.",
+        "suggested_fix": "Require d+2 mm nominal and d+2±0.10 mm limits after rebuild, then d and d±0.10 mm after restore; compare the cylindrical reference at each state."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "diameter nominal, lower limit and upper limit",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per value"
+      },
+      {
+        "quantity": "feature/annotation membership",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:dimxpert-location-dimension": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "recompute",
+        "severity": "P1",
+        "issue": "The post-edit comparison repeats the original hole_x and its limits despite explicitly moving the center by 3 mm.",
+        "suggested_fix": "Require x+3 mm nominal and x+3±0.10 mm limits after rebuild, then x and x±0.10 mm after restore, with unchanged resolved references."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "hole center x, location nominal and lower/upper limits",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per value"
+      },
+      {
+        "quantity": "resolved references",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:datum-system": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The recipe says to form and observe a datum system but does not identify an observable host object or feature control frame that stores the primary, secondary and tertiary references.",
+        "suggested_fix": "Name the proposed annotation or other native host for the datum reference system, its owner, and how to inspect its ordered references; keep unsupported operations unresolved until verified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "ordered datum reference count and per-position equality",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "referenced face position",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      }
+    ]
+  },
+  "family:mbd:geometric-tolerance": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "setup / driving_edit",
+        "severity": "P2",
+        "issue": "Width changes but the hole, datum faces, basic dimensions and tolerance value remain unchanged, so the edit does not exercise an MBD-controlled location or prove the frame tracks its driving feature.",
+        "suggested_fix": "Use a separate in-range driving hole-location change or add it after the width edit; compare its basic dimension, feature attachment and frame before, after and restored."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "position tolerance zone diameter and basic locations",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "ordered datum references and frame owner",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:tolerance-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "The volume formula omits the 10 mm plate thickness: each 10 mm diameter through-hole removes 250π mm³, not 25π mm³.",
+        "suggested_fix": "Use 600×width − hole_count×250π mm³ for non-overlapping through-holes and check the formula after the pitch edit and restore."
+      },
+      {
+        "field": "setup / driving_edit",
+        "severity": "P1",
+        "issue": "Ten-millimetre-diameter holes at a 10 mm pitch touch tangentially, risking an invalid/non-manifold solid and merged or ambiguous cylindrical walls, contrary to the claimed distinct-hole control.",
+        "suggested_fix": "Start with a pitch strictly greater than 10 mm, for example 11 mm, then edit to 12 mm; raise the proposed minimum width to 80 mm so a six-hole pattern retains positive edge clearance, and revise all center formulas and examples accordingly."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The pitch is not explicitly defined as a driving sketch dimension or feature-pattern parameter, so the specified pitch edit may not be actionable.",
+        "suggested_fix": "Create a single explicitly dimensioned linear pattern with a driving pitch and record its parameter and pattern owner."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "hole center coordinates and diameter",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate/value"
+      },
+      {
+        "quantity": "position tolerance diameter",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "associated hole count",
+        "unit": "count",
+        "tolerance": "0"
+      }
+    ]
+  },
+  "family:mbd:three-dimensional-pdf-publication": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "The held-out numeric view_count 4 is the one-step linear extrapolation of example values 2 and 3, contrary to the review requirement.",
+        "suggested_fix": "Expand the proposed count range to include at least five views and use examples 1, 2, 4 with holdout 5, adding a fifth distinguishable view; reserve the held-out combination before derivation."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "Rebuilding the model does not update an already-published PDF; the recipe compares a stale publication without a republish step and does not inspect a republished restored artifact.",
+        "suggested_fix": "After editing the converted model and rebuilding, republish to a new PDF, reopen it in the capable reader and compare view contents; repeat after restoring, preserving distinct hashes and artifacts."
+      },
+      {
+        "field": "saved_observations",
+        "severity": "P2",
+        "issue": "An interactive PDF reader may display an annotation without exposing its native feature association; the proposed check does not specify an observable association mechanism.",
+        "suggested_fix": "Check native model associations separately, and compare only PDF semantics actually exposed by the chosen reader; report association not observable rather than assuming it."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "published view count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "underlying model annotation diameter",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "view orientation angular deviation when reader exposes it",
+        "unit": "degree",
+        "tolerance": "proposed absolute 0.01 degree"
+      }
+    ]
+  },
+  "family:mbd:tolanalyst": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The edit is not explicitly performed on the independently converted output in the target application, and saving 'the edited model' before rebuild leaves the artifact and sequence ambiguous. Before/after/restored geometry is not quantified.",
+        "suggested_fix": "In a fresh target-application process open the converted output, measure and record baseline, edit its actual driving parameter, rebuild and measure the changed value and domain object, then restore, rebuild, save and reopen; repeat the corresponding edit on the native control and compare."
+      },
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P2",
+        "issue": "Volume and domain values have no numeric tolerances, and center of mass is absent; a single healthy control is not explicitly measured immediately before and after the fresh-process target-output measurement.",
+        "suggested_fix": "Declare provisional measurable tolerances for geometry and each domain value, compare body count, volume and center of mass against the source/control, and bracket each fresh-process measurement with before/after healthy controls. Reject the batch if either control fails."
+      },
+      {
+        "field": "driving_edit / controls",
+        "severity": "P2",
+        "issue": "The stated fixed positive edit can cross the declared control maximum when run at a valid upper-bound input.",
+        "suggested_fix": "Choose an in-range signed edit for every eligible case or distinguish initial-only bounds from permitted edit bounds, and specify exact expected pre-edit, edited and restored values."
+      },
+      {
+        "field": "recompute / restore",
+        "severity": "P1",
+        "issue": "A rebuild of the assembly is not an explicit recomputation of the study, and the expected edited span and limits are not stated. The result can therefore be stale without failing the proposed check.",
+        "suggested_fix": "Edit the converted left part through the converted assembly, rebuild and rerun the study, then require nominal W+24 mm and worst-case limits W+24±(left_tolerance+0.20) mm if the method is supported; restore W, rerun, and compare W+20 and its limits."
+      },
+      {
+        "field": "setup / saved_observations",
+        "severity": "P2",
+        "issue": "The study requires model/analysis contributors and a supported worst-case method, but the instructions do not establish how the size tolerances map to recognized study features or what to do if that method is unavailable.",
+        "suggested_fix": "Specify recognized feature and datum/fixture references for both contributors and make missing worst-case support an explicit unsupported outcome, not a passing alternative."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "plate volume",
+        "unit": "mm³",
+        "tolerance": "proposed absolute 0.001 mm³"
+      },
+      {
+        "quantity": "center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      },
+      {
+        "quantity": "solid body count",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "driving dimension",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "study nominal, lower and upper X limits",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per value"
+      },
+      {
+        "quantity": "study occurrence and contributor counts",
+        "unit": "count",
+        "tolerance": "0"
+      },
+      {
+        "quantity": "assembly center of mass coordinates",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm per coordinate"
+      }
+    ]
+  }
+}

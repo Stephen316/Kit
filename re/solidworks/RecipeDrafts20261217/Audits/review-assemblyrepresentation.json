@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "family": "assemblyrepresentation",
+    "reviewed_file": "/tmp/recipe-drafts/assemblyrepresentation.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent reviewer; no CAD session or native measurements performed"
+  },
+  "family:assemblyrepresentation:resolved-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"The sequence authors and opens a vendor fixture but never converts it or identifies converted root and owned sibling files. The candidate edit can therefore be performed on the source, and the fresh-process check does not bracket target output with two healthy controls.","suggested_fix":"Separate source, independent healthy controls and offline converted output bundle; bind hashes and owned references. Open control-output-control in fresh target-application processes and edit, save, reopen and restore the converted output and converted siblings only."},
+      {"field":"examples/holdout","severity":"P2","issue":"Both count controls have examples 0, 1, 2 and holdout 3, the next linear extrapolation. An unseen value alone is not independent under the brief.","suggested_fix":"Expand the valid occurrence/count domain and select unseen holdout counts that are not midpoints or extrapolations; keep sufficient unsuppressed occurrences for the combined counts."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Box and volume formulas have units but no numeric pass/fail tolerances; center of mass and exact body counts are not specified. The restored output is not explicitly saved and freshly reopened.","suggested_fix":"Declare proposed calibrated thresholds for box, placement, volume and center of mass, plus exact state and count comparisons, at baseline, edited rebuild and restored cold reopen."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"C1 is an occurrence of C, but the source identities/configurations of C2..C8 and the base are unspecified. If they also reference C/A, the example-1 height edit changes multiple occurrences, contradicting the claimed 442 mm³ total increase. Fixed orientations and local origin are also needed for the box formula.","suggested_fix":"Give C1 an independently editable output-owned part or put other occurrences on unaffected sources/configurations, fix all rotations and define the local origin; verify only C1 geometry changes."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"The +4 mm edit takes the 61 mm holdout to 65 mm, beyond the declared 7..61 mm fixture domain, without a separate edited-state domain.","suggested_fix":"Define a temporary edited-state domain including 65 mm or choose a bounded signed edit with its expected displacement."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: C1 box and translation components in mm within 0.001 mm absolute of the fixture prediction; orientation within 0.001 degree. Calibrate against repeated healthy controls.",
+      "Proposed: C1 and aggregate unsuppressed solid volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); center-of-mass x/y/z in mm within 0.001 mm of an independent control using declared density.",
+      "Proposed: exact tolerance 0 for identities, configuration links, resolved state, suppressed/hidden flags and error counts; solid count 9 minus excluded_count if each unsuppressed occurrence is one separate solid. Measure at baseline, after rebuild and restored cold reopen."
+    ]
+  },
+  "family:assemblyrepresentation:lightweight-component": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"The recipe opens the authored source fixture but defines neither an offline converted bundle nor edits to its owned sibling. Reopen and edits could validate the source rather than conversion; the healthy-control sandwich is missing.","suggested_fix":"Identify and hash separate source, control and converted root/sibling files, open control-output-control in fresh target processes, and perform the edit/rebuild/restore on the converted bundle."},
+      {"field":"examples/holdout","severity":"P2","issue":"The holdout count values 3 follow example sequences 0, 1, 2 by linear extrapolation, despite being unseen.","suggested_fix":"Expand the fixture and select unseen count values that are neither example midpoints nor linear extrapolations; maintain enough unsuppressed components for both counts."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Numeric geometry observations lack tolerances, body count and center-of-mass comparisons are unspecified, and restored save and cold-reopen checks are not required.","suggested_fix":"Set proposed calibrated numeric limits and exact state/count comparisons, including before and after any query that changes load mode; save and cold-reopen restored converted output."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"The base and C2..C8 source/configurations are unspecified. If they use C/A, editing C1's A height changes them too, invalidating the 442 mm³ total-volume delta. C1 orientation and origin are also insufficiently defined for the box.","suggested_fix":"Specify independent output-owned references or unaffected configurations for non-C1 occurrences, explicit axes/origins and constraints, and assert only C1 changes."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"Holdout mate travel 61 mm becomes 65 mm after +4 mm, outside the stated fixture range.","suggested_fix":"Allow that edit in a separate edited-state domain or use a bounded signed edit with expected displacement."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: lightweight/resolved state and automatic transitions have exact tolerance 0; capture state before and after potentially resolving queries and inspect geometry in a separately recorded resolved open.",
+      "Proposed: C1 box and placement in mm within 0.001 mm, rotation within 0.001 degree, and individual/aggregate volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); calibrate against repeated healthy controls.",
+      "Proposed: center-of-mass coordinates in mm within 0.001 mm of an independent density-defined control; counts, owners, configuration, suppression, visibility and errors exact with tolerance 0 at baseline, rebuild and restored cold reopen."
+    ]
+  },
+  "family:assemblyrepresentation:speedpak": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"No conversion step or converted outer assembly, subassembly and owned part identities are defined. The editable context and reopen may operate on vendor input, and no fresh-process control-output-control sequence is specified.","suggested_fix":"Convert offline to a separately identified and hashed complete output bundle. Open control-output-control in fresh target processes; edit the converted subassembly and converted part, refresh the converted outer assembly, and restore and cold-reopen that bundle."},
+      {"field":"examples/holdout","severity":"P2","issue":"Count holdouts 3 extrapolate example counts 0, 1, 2; selected_face_count 5 also extrapolates examples 1, 2, 3. The holdout is not independent under the brief.","suggested_fix":"Expand the fixture to have enough components and independently identifiable candidate faces, then select legal unseen interior counts that are neither pairwise midpoints nor linear extrapolations."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Numeric geometry tolerances and exact accessible-face membership/counts are absent. Center of mass, exact resolved body count and restored cold reopen are also unspecified.","suggested_fix":"Specify calibrated proposed geometry limits, exact selected-face IDs/count and observed nonselected outcomes, separating mode-preserving and resolved checks; save and cold-reopen the restored output."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"The base and C2..C8 may share C/A with C1. Changing A height would then modify multiple occurrences and invalidate the 442 mm³ total delta. The box also lacks fixed orientation and local origin.","suggested_fix":"Pin independent output-owned sources or unaffected configurations, define axes and base geometry, and assert only C1 changes."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"The +4 mm edit changes holdout travel from 61 to 65 mm, outside 7..61 mm.","suggested_fix":"State a separate permitted edited-state range including 65 mm or choose an in-range signed edit."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: selected base-face identities and count equal requested selected_face_count with tolerance 0; record each unselected face's accessibility and automatic resolution before/after queries.",
+      "Proposed resolved check: C1 placement/box in mm within 0.001 mm, orientation within 0.001 degree, C1/aggregate volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); calibrate on healthy controls.",
+      "Proposed: center-of-mass coordinates in mm within 0.001 mm against an independent density-defined control; counts, parent/derived links, selected-face membership, suppression, visibility and diagnostics exact with tolerance 0 at baseline, refreshed edit and restored cold reopen."
+    ]
+  },
+  "family:assemblyrepresentation:large-design-review": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"Only the vendor-authored fixture is saved and reopened; no offline conversion produces an identified output and no edit is directed to output-owned parts. Review-mode observations could all be of the source, with no healthy-control sandwich.","suggested_fix":"Create and hash a separate offline converted bundle, bracket its target-application open with healthy controls in fresh processes, and edit, rebuild, save, restore and cold-reopen the converted bundle; inspect review mode before switching."},
+      {"field":"examples/holdout","severity":"P2","issue":"Excluded and hidden count holdouts 3 are linear extrapolations of examples 0, 1, 2.","suggested_fix":"Expand fixture component count and choose unseen counts inside the example spans, avoiding pairwise midpoints while keeping hidden and suppressed sets disjoint."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Placement and volume have no numeric tolerance, center of mass and exact body count are unspecified, restored cold reopen is missing, and review-mode tree/graphics lacks an exact expected visible occurrence set.","suggested_fix":"Define proposed quantitative limits and exact mode/tree outcomes. Measure geometry in a separately recorded resolved open without inferring solids from graphics, then save and cold-reopen restored output."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"C2..C8 and the base have no source/configuration identities; if they share C/A with C1, the edit changes them too and the total delta is not 442 mm³. The box assumes unspecified part origin and fixed orientation.","suggested_fix":"Use unaffected output-owned sources or configurations for other occurrences, fix orientation and origins, and verify only C1 responds."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"The +4 mm edit turns the 61 mm holdout into 65 mm, beyond the declared fixture range.","suggested_fix":"Define a temporary edit domain including 65 mm, or use an in-range signed change."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: requested/observed open mode, visible/tree occurrence IDs and stale/diagnostic indicators have exact tolerance 0; distinguish unavailable information from an error and log switches to resolved mode.",
+      "Proposed independent resolved check: C1 placement/box in mm within 0.001 mm, orientation within 0.001 degree, individual and total volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); calibrate on repeated healthy controls.",
+      "Proposed: center-of-mass coordinates in mm within 0.001 mm of a density-defined independent control; counts, source links, suppression/visibility and errors exact with tolerance 0 before, after edit and restored cold reopen."
+    ]
+  },
+  "family:assemblyrepresentation:simplified-configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"No conversion is specified, so the saved candidate and editable resolved context may be the vendor-authored source. Fresh-process healthy controls on both sides of the target output are omitted.","suggested_fix":"Identify and hash separate source, controls and offline converted bundle. In fresh target processes open control-output-control, then edit, rebuild, restore, save and reopen the converted root and converted owned part."},
+      {"field":"examples/holdout","severity":"P2","issue":"Both count holdouts are 3, a linear extrapolation of examples 0, 1, 2.","suggested_fix":"Expand the valid count domain and fixture, and choose independently withheld counts that are neither equal to an example nor a midpoint or extrapolation, preserving disjoint sets."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Geometry formulas have no numeric tolerances or explicit body-count or center-of-mass thresholds. Restore does not require a saved fresh-process reopen.","suggested_fix":"Define calibrated proposed quantitative bounds and exact state comparisons; compare original, edited and restored output after save and cold reopen."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"The ownership/configuration of C2..C8 and the base is ambiguous. If they reference C/A, the example-1 height edit changes them too, invalidating the 442 mm³ total increase. C1 origin and orientation for the box are unspecified.","suggested_fix":"Give other occurrences unaffected converted sources/configurations, fully constrain axes and origins, and check C1 alone changes."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"For the 61 mm holdout the +4 mm edit becomes 65 mm, outside 7..61 mm.","suggested_fix":"State a separate edited-state range including 65 mm or choose an in-range signed edit."},
+      {"field":"setup/unresolved_questions","severity":"P2","issue":"The fixture labels ordinary assembly configurations as simplified but provides no differential observation to establish whether a distinct simplified representation exists or is preserved.","suggested_fix":"Keep semantics unresolved and specify matched full and candidate simplified configurations with identical unaffected controls plus an inspectable distinction; if none is measurable, report that limit."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: active configuration, component suppression and hiding and source links exact with tolerance 0; record a distinguishing simplified-state indicator if exposed.",
+      "Proposed: C1 box/translation in mm within 0.001 mm, orientation within 0.001 degree, and individual/total unsuppressed volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); calibrate on repeated healthy controls.",
+      "Proposed: center-of-mass coordinates in mm within 0.001 mm of a density-defined independent control; body count 9 minus excluded_count, error counts and restored states exact with tolerance 0 at each stage."
+    ]
+  },
+  "family:assemblyrepresentation:display-state": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"The candidate is a vendor-authored fixture; no offline converted bundle is produced or named and editing can occur on the source. Two healthy controls bracketing the output in fresh target processes are not prescribed.","suggested_fix":"Create separately hashed source, healthy controls and converted root/owned siblings. Open control-output-control in fresh target processes and run edit, recompute, restore and cold reopen on the converted bundle only."},
+      {"field":"examples/holdout","severity":"P2","issue":"Holdout excluded and hidden counts of 3 are direct linear extrapolations of example counts 0, 1, 2.","suggested_fix":"Increase the fixture and select unseen non-midpoint, non-extrapolated counts, preserving enough unsuppressed occurrences for hiding."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"No numeric tolerance is specified for geometry or mass, density is not defined for the mass comparison, center-of-mass and body-count tests are absent, and restore does not require a saved cold reopen.","suggested_fix":"Define proposed calibrated geometry and mass/center-of-mass tolerances, density and exact occurrence display/suppression comparisons before and after switching states; save and reopen restored output."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"C2..C8 and the base lack source/configuration identities. If they use C/A, changing C1's A height changes more than C1, invalidating the 442 mm³ total delta. The box assumes an unspecified local origin and orientation.","suggested_fix":"Pin unaffected converted source/configuration references for other components, define base geometry and aligned coordinates, and verify a C1-only response."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"The +4 mm edit to the 61 mm holdout results in 65 mm, outside 7..61 mm.","suggested_fix":"Declare a separate edited-state domain including 65 mm, or use a bounded signed change."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: display-state name and per-occurrence shown/hidden and suppressed flags exact with tolerance 0; switching display state preserves configuration and suppression exactly.",
+      "Proposed: C1 box/translation in mm within 0.001 mm, rotation within 0.001 degree; individual and total solid volume in mm³ within max(0.01 mm³, 1e-6 times expected volume). Calibrate on healthy controls.",
+      "Proposed: assign declared uniform density, compare mass in g within max(0.00001 g, 1e-6 times expected mass) and center-of-mass coordinates in mm within 0.001 mm; counts and errors exact with tolerance 0 before/after display switch, edit and restored cold reopen."
+    ]
+  },
+  "family:assemblyrepresentation:alternate-position": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup/saved_observations/reopened_observations/driving_edit","severity":"P1","issue":"The sequence only defines a vendor-authored fixture; it does not produce or identify a converted bundle. Position and driving edits may be inspected on input rather than converted output, without two fresh-process healthy controls bracketing the output.","suggested_fix":"Produce and hash distinct offline converted root and owned siblings; open control-output-control in fresh target processes and perform edit, rebuild, save, restore and cold reopen on converted output."},
+      {"field":"examples/holdout","severity":"P2","issue":"Excluded and hidden holdout counts 3 are linear extrapolations of example counts 0, 1, 2.","suggested_fix":"Expand the occurrence fixture and choose independent unseen counts that are neither midpoints nor extrapolations; keep suppression and hiding sets disjoint."},
+      {"field":"saved_observations/reopened_observations/recompute/restore","severity":"P2","issue":"Placement and volume have no numerical tolerances, center of mass and body count are not defined, and restored output need not be saved and cold-reopened.","suggested_fix":"Set proposed calibrated quantities and tolerances for both positions and exact configuration/diagnostic comparisons; save and cold-reopen restored output."},
+      {"field":"setup/driving_edit/recompute","severity":"P2","issue":"Source/configuration of the base and C2..C8 is unspecified. If they share C/A with C1, the height edit changes multiple solids and total +442 mm³ is incorrect. The placement formula depends on unspecified orientation and part origin.","suggested_fix":"Give other occurrences unaffected output-owned sources/configurations, fix coordinate frames and axes, and verify only C1 changes."},
+      {"field":"controls/driving_edit","severity":"P2","issue":"The +4 mm edit moves the 61 mm holdout beyond the maximum to 65 mm.","suggested_fix":"Define an edited-state domain including 65 mm or choose a signed edit within the initial domain."},
+      {"field":"setup/recompute","severity":"P2","issue":"P0..P3 vary source configuration, suppression and visibility together with travel, and the baseline is separately saved. They cannot isolate position change or prove two positions survive in the same converted assembly.","suggested_fix":"Create paired selectable positions inside one assembly with identical source links, suppression and visibility, differing only in mate position; compare both before and after save/reopen. Keep drawing overlay separately scoped."}
+    ],
+    "measurement_definitions": [
+      "Proposed, unmeasured: position A/B mate distances and C1 transform translation in mm within 0.001 mm of independent expectations; orientation within 0.001 degree; configuration and unchanged source/suppression/visibility exact with tolerance 0.",
+      "Proposed: C1 box in mm within 0.001 mm; individual and total unsuppressed volume in mm³ within max(0.01 mm³, 1e-6 times expected volume); calibrate against repeated healthy controls.",
+      "Proposed: center-of-mass x/y/z in mm within 0.001 mm of a density-defined independent control; body count 9 minus excluded_count and errors exact with tolerance 0 at both positions, after edit and restored cold reopen."
+    ]
+  }
+}

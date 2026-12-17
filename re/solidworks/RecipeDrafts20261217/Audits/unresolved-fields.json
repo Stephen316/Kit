@@ -1,0 +1,999 @@
+{
+  "_meta": {
+    "task": "evidence indexing and unresolved field inventory: document, properties, configuration, tables, state, drawing",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Read the pinned SOLIDWORKS catalogue, targeted research, changes, gotchas and adapter source; index direct citations and scan related research/documentation text for explicit uncertainty. Scanned 1651 Markdown files, with lexical hits in 75; includes reviewed seeds plus literal candidates. Candidate discovery is separate from manually interpreted records.",
+    "limitations": "Offline source audit only. Not a complete semantic census: lexical discovery misses implicit gaps, tables, wrapped or differently worded uncertainty; candidates require source review. No live CAD or independent native acceptance; historical replay and research writers are not portable production-writing proof. Empty evidence arrays mean no indexed item, not proof of absence. Automated candidates may describe resolved claims, generic processes or non-fields; all are unverified. Markdown table rows and fenced examples were not automatically inventoried. Candidate source lines are separate from reviewed records and may be irrelevant, truncated, stale, or not fields; they are not established unresolved fields. The 57-part source ledger has 21,244 individual unresolved observations; these are referenced and partly grouped here, not enumerated individually."
+  },
+  "records": [
+    {
+      "field": "moSkDimHandleValG2_c dimension selector",
+      "file": "re/solidworks/records/Equations.md",
+      "section": "4. What this does and does not license a writer to do",
+      "scope_blocked": "Minting a dimension-bound equation that resolves to the correct dimension.",
+      "status": "not decoded"
+    },
+    {
+      "field": "Contents/Config-0 relation insertions and subsequent map indices",
+      "file": "re/solidworks/records/Equations.md",
+      "section": "4. What this does and does not license a writer to do",
+      "scope_blocked": "Sound insertion and index renumbering for arbitrary configuration streams.",
+      "status": "unresolved"
+    },
+    {
+      "field": "Scattered duplicate equation strings and manager-list ownership",
+      "file": "re/solidworks/records/Equations.md",
+      "section": "5. Unresolved: the scattered duplicates in `Camshaft`",
+      "scope_blocked": "Assuming deduplicated scan order matches manager relation order; snapshot explanation is a hypothesis.",
+      "status": "hypothesis"
+    },
+    {
+      "field": "Feature-timeline definition and object_data/record_data",
+      "file": "re/solidworks/UnresolvedDecodes.md",
+      "section": "G1. Feature-definition records (2,886 + 2,775 entries)",
+      "scope_blocked": "Portable feature semantics for the documented 111 SOLIDWORKS receipt cases.",
+      "status": "native-only / retained bytes"
+    },
+    {
+      "field": "Operation/direction/frame triple",
+      "file": "re/solidworks/UnresolvedDecodes.md",
+      "section": "G1. Feature-definition records (2,886 + 2,775 entries)",
+      "scope_blocked": "Independent source qualification of operation, direction and frame in that receipt cohort.",
+      "status": "independent evidence unavailable"
+    },
+    {
+      "field": "Native byte accounting and undiscovered native records",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Evidence contract",
+      "scope_blocked": "A complete unresolved native-byte census from reader output alone.",
+      "status": "unavailable"
+    },
+    {
+      "field": "P04 sketch dimension ownership in configuration stream",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Discovery census",
+      "scope_blocked": "The inch-length check covering P04 sketch dimensions.",
+      "status": "unresolved"
+    },
+    {
+      "field": "Nonempty configuration-object list and non-null configured-relation pointer",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/ConfigurationObjectFraming.md",
+      "section": "Empty SOLIDWORKS configuration object streams contain a pointer",
+      "scope_blocked": "General configuration-object stream implementation and generation.",
+      "status": "not independently authorized"
+    },
+    {
+      "field": "ISolidWorksInformation.xml mass value and producer formatting",
+      "file": "Documentation/Changes/Research/Writers/SolidWorks/Metadata/SolidWorksConfigurationProperties.md",
+      "section": "Remaining SOLIDWORKS information metadata",
+      "scope_blocked": "Qualified configuration mass metadata; independent necessity and native acceptance remain open.",
+      "status": "open"
+    },
+    {
+      "field": "Config material uoModelData_c body",
+      "file": "re/solidworks/WriterResearch/ConfigMaterial.md",
+      "section": "Replay",
+      "scope_blocked": "Complete configuration material continuation and native acceptance.",
+      "status": "open"
+    },
+    {
+      "field": "Linked/evaluated and typed property values",
+      "file": "re/solidworks/CaptureBacklog.md",
+      "section": "Then: document state, assemblies and drawings",
+      "scope_blocked": "Property ownership, evaluated-vs-literal semantics, and multi-scope holdout verification.",
+      "status": "capture pending"
+    },
+    {
+      "field": "Drawing sheet/view model and associativity",
+      "file": "re/solidworks/LaterPhaseCoverage.md",
+      "section": "Inventory and coverage",
+      "scope_blocked": "SOLIDWORKS drawing decoding, semantic comparisons, and drawing route qualification in the cited audit.",
+      "status": "not established"
+    },
+    {
+      "field": "Native multi-configuration selection",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/ActiveConfigurationControl.md",
+      "section": "Selecting an already active configuration does not verify switching",
+      "scope_blocked": "Native switch and reopen qualification for active/inactive variants.",
+      "status": "unverified"
+    },
+    {
+      "field": "principal plane candidate class-reference ownership",
+      "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+      "section": "Implementation and unresolved proof",
+      "scope_blocked": "Qualifying scanned principal support candidates without walking the archive class map.",
+      "status": "unresolved"
+    },
+    {
+      "field": "selected representation and visual-state attribute scalar policy",
+      "file": "re/solidworks/WriterResearch/VisualStateWire.md",
+      "section": "Component owner and reference fields",
+      "scope_blocked": "Complete visual-state root policy and independently determined appearance allocation chronology.",
+      "status": "unresolved"
+    },
+    {
+      "field": "company or user slot outside measured owner table",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/RevisionUsersCanAccumulate.md",
+      "section": "Native saves can add a revision user",
+      "scope_blocked": "Identification of the saved revision actor from an unmatched roster slot.",
+      "status": "unresolved"
+    },
+    {
+      "field": "manager, empty property-owner, visual-state, history and Definition fields",
+      "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeCompositionVerification.md",
+      "section": "Verify combined SOLIDWORKS sketch and presentation",
+      "scope_blocked": "Complete ordinary source preservation for the three disclosed native composition archives.",
+      "status": "unresolved"
+    },
+    {
+      "field": "declared pattern-count native byte location",
+      "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+      "section": "SOLIDWORKS dimension provenance",
+      "scope_blocked": "Source provenance of a declared feature or sketch pattern count.",
+      "status": "unresolved"
+    },
+    {
+      "field": "missing or ambiguous equation references and targets",
+      "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+      "section": "SOLIDWORKS dimension references in equations",
+      "scope_blocked": "Public writing and conversion when any unresolved reference is present.",
+      "status": "unresolved per affected input"
+    },
+    {
+      "field": "native-only feature-timeline definitions: document/folder, sketch references, datums, lights, origins, user operations and sheet-metal contexts",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "SOLIDWORKS priorities",
+      "scope_blocked": "Source semantic and presentation preservation across the pinned 57-part replay; category labels are not proof of missing whole families.",
+      "status": "2,449 native-only timeline observations in pinned baseline; source-bound ledger contains individual paths"
+    },
+    {
+      "field": "four ambiguously bound inch dimensions; native-name and legacy-property-layout diagnostics",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "SOLIDWORKS priorities",
+      "scope_blocked": "Unique owner/role selection and reliable property interpretation in affected baseline inputs.",
+      "status": "unresolved in pinned baseline"
+    },
+    {
+      "field": "retained-byte semantic observations",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "SOLIDWORKS priorities",
+      "scope_blocked": "Portable interpretation and regeneration/preservation decisions for the pinned baseline; counts overlap rather than representing unique opaque bytes.",
+      "status": "12,010 retained-byte observations in pinned baseline"
+    }
+  ],
+  "unreviewed_candidates": [
+    {
+      "field": "Mirror, loft/cut-loft, sweep/cut-sweep, draft, helix, sheet metal, advanced holes, variable fillet and the many classifier-only families are not decoded completely by the above operation dispatch. `GroundTruth.md` enumerates real corpus prevalence; its old “support today” column is not a current status register. They require missing grammar work rather than an automatic unsupported label based on absent public projection. The planner catalogue's 68 families/585 subfeatures are explicitly all unverified and are a discovery list, not 68 decoded features.",
+      "file": "re/solidworks/DecodedPromotion20261127/Inventory.md",
+      "section": "Production support and decoded families",
+      "line": 37,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Production support and decoded families; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The independent diameter copy at 7863 is **unknown, varying** in purpose;",
+      "file": "re/solidworks/SketchDimensionByteMap.md",
+      "section": "P02: CircleSketch, Contents/Config-0-ResolvedFeatures",
+      "line": 119,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns P02: CircleSketch, Contents/Config-0-ResolvedFeatures; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "same 77-entry structural pattern, so the unresolved set is not feature-specific",
+      "file": "re/solidworks/UnresolvedDecodes.md",
+      "section": "Groups by feature family",
+      "line": 172,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Groups by feature family; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "original D19 values remain unresolved for source preservation.",
+      "file": "re/solidworks/WriterResearch/AnnularBoss/BossBase.md",
+      "section": "Signed end properties",
+      "line": 67,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Signed end properties; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "two ranges separated by the unresolved five-word end-property record.",
+      "file": "re/solidworks/WriterResearch/AnnularBoss/TerminalSequence.md",
+      "section": "Annular Boss partition bridge and terminal sequence",
+      "line": 9,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Annular Boss partition bridge and terminal sequence; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "composer never takes these five unknown source values as outputs.",
+      "file": "re/solidworks/WriterResearch/AnnularBoss/TerminalSequence.md",
+      "section": "Continuous spans and separate end properties",
+      "line": 65,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Continuous spans and separate end properties; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The view helper at `0x4c8262f0` writes `moDrViewTag_c` objects. An alternate archive-condition branch emits four literal null objects at `0x4c82866f` through `0x4c828690`. The empty branch has identical bytes and leaves condition selection unresolved by those four tags. The null at offset 121 skips the associated transform and optional name at `0x4c828714` through `0x4c82874c`. An archive-condition or drawing route that writes more fields needs its own evidence. These observations cover the plain part handle with absent component, views, references and transforms.",
+      "file": "re/solidworks/WriterResearch/DisplayHandle.md",
+      "section": "Reference fields and dimension ownership",
+      "line": 38,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Reference fields and dimension ownership; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The hosted P01 check replaces the footer after the captured profile and rereads the original profile with the packaged parser. The P03 check appends the constructed footer after the generated display and extrusion return, retaining the five unresolved end-specification properties for the readback comparison. Whole-stream authoring, nonempty MBSM data, other configurations and licensed native acceptance remain separate research boundaries. P01 hosted check · P03 hosted check",
+      "file": "re/solidworks/WriterResearch/Resolved/EndMap.md",
+      "section": "Archive controls",
+      "line": 32,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Archive controls; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Four contrasts refuse reordered roots, opaque extra data, a changed configured atom identity,",
+      "file": "re/solidworks/WriterResearch/SavedLineBoss/SavedLineResolved.md",
+      "section": "Saved Front straight-line Boss resolved feature writing",
+      "line": 35,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Saved Front straight-line Boss resolved feature writing; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Each row next writes its representation count, representation ID and attribute count before the two attribute pointers. The final attribute reference ends at 1781. The component unit, base and feature-reference fields are constructible for this bounded standalone branch from their typed defaults, the authored model and the feature's actual ID and creation time. The root still needs the independent appearance allocation chronology and complete policy for the selected representation and state-attribute scalars. Unresolved visual-state inputs",
+      "file": "re/solidworks/WriterResearch/VisualStateWire.md",
+      "section": "Component owner and reference fields",
+      "line": 39,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Component owner and reference fields; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "SOLIDWORKS. Claims marked PARTIAL or OPAQUE are called out as such.",
+      "file": "re/solidworks/archive/Grammar.md",
+      "section": "`Contents/Config-0-ResolvedFeatures` — serialization grammar",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns `Contents/Config-0-ResolvedFeatures` — serialization grammar; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "feature family, drawing semantics, legacy OLE2 support, or unresolved geometry.",
+      "file": "re/solidworks/container/OpenSourceCodec.md",
+      "section": "Candidates and limits",
+      "line": 45,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Candidates and limits; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "4. **Intra-sketch entity references are opaque**, so the centerline cannot be chosen, only inherited.",
+      "file": "re/solidworks/features/Revolve.md",
+      "section": "9. Limits of this work",
+      "line": 432,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns 9. Limits of this work; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "region's named opaque went from 15902 to 38. The 17 unit records of §7.1 contributed a further 1077.",
+      "file": "re/solidworks/records/ConfigZero.md",
+      "section": "7. Historical byte accounting, before and after (superseded)",
+      "line": 540,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns 7. Historical byte accounting, before and after (superseded); inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "`extract` verifies the source digest, actual version-19000 property graph and all three empty XML scopes. It emits only the tiny request and separate source evidence. It refuses absent keyed file ownership, populated/unknown owners or authored text. Its request is byte-identical to the independently authored present request, SHA-256 `45ba35ff0c0e7c501ad6f9620920c7491a14eb7157e3d2fe2e487f248c9d63a9`.",
+      "file": "re/solidworks/records/EmptyCutPropertyOwner.md",
+      "section": "Source to JSON to generated substreams",
+      "line": 25,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Source to JSON to generated substreams; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "callsites, with no gaps, overlaps, trailing bytes, donor blocks, or opaque spans. The generated",
+      "file": "re/solidworks/records/FeatureCorpus.md",
+      "section": "Top plane stepped pin revolution",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Top plane stepped pin revolution; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "A `\"*\"` slot binds nothing. An unknown below-base index in a polymorphic slot is still refused",
+      "file": "re/solidworks/records/LayoutSchema.md",
+      "section": "A concrete slot name binds an external class by identity",
+      "line": 119,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns A concrete slot name binds an external class by identity; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Parasolid payloads and unresolved sketch support. Each of their property",
+      "file": "re/solidworks/records/LiteralPartTextReaderSlice2026.md",
+      "section": "Reproduction",
+      "line": 50,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Reproduction; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "reference time, other inherited numbers and opaque retained spans stay in the",
+      "file": "re/solidworks/records/P03DatumRecordOwnership.md",
+      "section": "P03 datum and Origin record differences",
+      "line": 45,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns P03 datum and Origin record differences; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "selected as axis and additional unresolved axis relations.",
+      "file": "re/solidworks/records/P05TypedRevolveAxisBoundary.md",
+      "section": "Verified selected owner",
+      "line": 68,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verified selected owner; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The earlier resolved-feature finding records the corresponding 18000-generation layout, including the conditional 72-byte span. The native trace below resolves the modern ownership boundary between the plane record and the profile transform. Historical layout",
+      "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+      "section": "Layout observations",
+      "line": 25,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Layout observations; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "SolidworksSupportEvidence.py records matching 18000/19000 layouts in each existing native sketch span. It checks bounds, principal ids, the null token, the axis relation, basis availability, finite values, orthonormality and orientation. Each candidate carries a hashed native source span and the explicit status `unqualified_layout_candidate`. The scanner does not alter the production reader, infer an owner from nearby dimensions or silently accept unknown support.",
+      "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+      "section": "Implementation and unresolved proof",
+      "line": 68,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Implementation and unresolved proof; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The discovery report's `--check-support-evidence` boundary requires one measured principal-plane candidate for each of the 25 discovery rectangles, including the three YZ cases. Its candidates still carry unresolved class-reference status because the scanner does not traverse the archive class map.",
+      "file": "re/solidworks/records/PrincipalSupportCandidates.md",
+      "section": "Implementation and unresolved proof",
+      "line": 70,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Implementation and unresolved proof; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "291 more bytes to object framing and leaves 9362 invariant run bytes. Neither number is an opaque",
+      "file": "re/solidworks/records/Resolvedfeatures.md",
+      "section": "`Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns `Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "unknown block: 9876 bytes are typed archive reads, 1161 are class-name or CString text, and the",
+      "file": "re/solidworks/records/Resolvedfeatures.md",
+      "section": "`Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt",
+      "line": 12,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns `Contents/Config-0-ResolvedFeatures` — segmentation, header semantics, and the field-program debt; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "This single run blocked all 32 donors. The table recorded it as `opaque`: 42 bytes in 21 of the 22",
+      "file": "re/solidworks/records/Resolvedfeatures.md",
+      "section": "2. `moCompRefPlane_c` run 1 — a conditional basis block, not an opaque run",
+      "line": 76,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns 2. `moCompRefPlane_c` run 1 — a conditional basis block, not an opaque run; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "remaining opaque run and not a permissible constant table. The bytes now partition into native",
+      "file": "re/solidworks/records/Resolvedfeatures.md",
+      "section": "6.2 What the invariant statistic means",
+      "line": 307,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns 6.2 What the invariant statistic means; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "unresolved** — not recovered.",
+      "file": "re/solidworks/records/Serialize.md",
+      "section": "Per-class field layouts of `Contents/Config-0-ResolvedFeatures`, recovered from the code",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Per-class field layouts of `Contents/Config-0-ResolvedFeatures`, recovered from the code; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The existing legacy empty property profile consumes all four 138-byte managers and corresponding empty XML scopes. The production version-19000 property path still reports its incompatible-manager diagnostic. The same geometry with an independently authored literal custom property remains a separate refusal. The corpus does not justify removing unknown property state. Part text reader evidence",
+      "file": "re/solidworks/records/VendorBlindBossSourceAdmission.md",
+      "section": "Base reader and independent controls",
+      "line": 25,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Base reader and independent controls; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The bulk comparison tool reported four ambiguous comparisons, with 17 matched feature rows in each. It compared normalized document evidence, with no vendor session, and retained unresolved graph claims. Its result has SHA-256 `6c9f30ada8a2dba1494d6052d4b7e004d14ae4ac5e5aa8aacb8fd5b58f66e8b3`.",
+      "file": "re/solidworks/records/VendorBlindBossSourceAdmission.md",
+      "section": "Base reader and independent controls",
+      "line": 27,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Base reader and independent controls; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The Fusion source-proof ledger retains exact-source claims and unresolved entries.",
+      "file": "Documentation/Reference/Research/AutomationPlan.md",
+      "section": "Existing assets and revision boundaries",
+      "line": 59,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Existing assets and revision boundaries; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "`A05c-FusionSavedMaterialProperties20261126` is owned by the Fusion worker on `codex/fusion-saved-material-properties`, based on the saved configuration work in PR #331. The authored material delivery records source-free typed material mechanics, thermal and finish data with exact ownership and readback. Keep the saved aliases, textures and mappings explicitly unresolved until supported. Require independent authored edits and structural refusal controls. Native verification and public writer admission stay open.",
+      "file": "Documentation/Reference/Research/AutomationSteps.md",
+      "section": "A05 integration and semantic qualification",
+      "line": 863,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns A05 integration and semantic qualification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The A07 signed depth search replayed all eight P03 Fusion saves. Signed little-endian float64 centimetres matched both typed locations. The affected replay queued one A03 rescan when the signed hypothesis changed to magnitude-only. Seven save predictions stayed unchanged. Which copy controls rebuild remains open.",
+      "file": "Documentation/Reference/Research/AutomationSteps.md",
+      "section": "Reconciled remote evidence and current limits",
+      "line": 1336,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Reconciled remote evidence and current limits; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Its required information is source/document digests, native versions, decoder revision, options, profile, requirements, unresolved items and evidence links.",
+      "file": "Documentation/Reference/Research/NeutralContractAudit.md",
+      "section": "Artifact design",
+      "line": 29,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Artifact design; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The SOLIDWORKS ledger contains every unresolved receipt pointer and its source identity.",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "Scope and evidence",
+      "line": 10,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Scope and evidence; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "These ledgers describe the pinned baseline output, not universal vendor coverage or proven unknown format rules.",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "Scope and evidence",
+      "line": 12,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Scope and evidence; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The subsequent merged-decoder replay executed the same 79 pinned inputs at SDK `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`: all document bytes and unresolved inventories were identical.",
+      "file": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "section": "Scope and evidence",
+      "line": 15,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Scope and evidence; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "4. Keep unresolved entries and independent source requirements with the document.",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Procedure",
+      "line": 34,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Procedure; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The public write and conversion APIs reject parts that carry these unresolved equation references, including when exporting to interchange JSON. The research reader's evidence files remain available for inspecting those parts.",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Evidence contract",
+      "line": 82,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Evidence contract; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The inch-length check verifies seven named, feature-owned resolved dimensions and three blind depths in the inch variants. Display metadata identifies the source unit and its native property stream. P04's six sketch dimensions remain outside this check while their configuration-stream ownership is unresolved. Resolved-feature inch lengths",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Discovery census",
+      "line": 137,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Discovery census; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See retained semantic markers.",
+      "file": "Documentation/Reference/Research/SolidworksResearchReader.md",
+      "section": "Related information",
+      "line": 170,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Related information; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "8. Starting at one leaves the class reference unresolved.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/UnitTablesInheritClassSlots.md",
+      "section": "Configuration unit tables inherit class slots",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Configuration unit tables inherit class slots; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "owner table unresolved.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Archive/Properties/RevisionUsersCanAccumulate.md",
+      "section": "Native saves can add a revision user",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Native saves can add a revision user; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The CLI delegates only the actual SOLIDWORKS part writer plus typed cold-read identity to its complete regenerated-document comparison and exact measured-output gate. A cold identity marker alone does not authorize publication. Other writer routes retain generic opaque-record and retained-byte refusals; never strip the source state or weaken its writer comparison to obtain parity.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/ColdReadCliGuardDelegation.md",
+      "section": "Cold part qualification differs from generic portable qualification",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Cold part qualification differs from generic portable qualification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "An unrecognized origin reference should leave the sketch owner unknown and allow the existing support fallback.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+      "section": "Expectation",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Expectation; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "An exception from a sketch-only rule inside that parser can stop origin lookup before it can return an unknown owner.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+      "section": "Actual behavior",
+      "line": 10,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Actual behavior; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Keep the origin lookup's existing identity pose check. A mismatch leaves the owner unknown.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/OriginOwnerPoseFallback.md",
+      "section": "Required handling",
+      "line": 16,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Required handling; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The circular-support mutation test expected a returned document with an unresolved-sketch diagnostic.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/PrincipalSupportRefusalOrder.md",
+      "section": "Expectation",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Expectation; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Prove the selected configuration, complete closed history and exact native/public feature roster. Require one matching sketch, its real earlier datum and Origin, and no additional modeling owner or unresolved scope. Block body removal when the actual selected partition contains decoded solid geometry, including when B-rep publication is disabled.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+      "section": "Workaround",
+      "line": 15,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Workaround; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Retain unknown native payloads and original bytes, with an explicit unqualified-partition notice. An actual solid, extra history or unrecognized owner must retain the existing fallback or refuse the new semantic claim. Do not widen fingerprint bytes or manufacture a body for a proved standalone sketch.",
+      "file": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+      "section": "Workaround",
+      "line": 17,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Workaround; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Comparing a decoded document with itself can appear to guarantee equality or only an unresolved status.",
+      "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+      "section": "Expectation",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Expectation; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The graph retains that dangling target as an unresolved reference.",
+      "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+      "section": "Actual behavior",
+      "line": 10,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Actual behavior; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Reference comparison can consequently record differences even when both input documents contain the same unresolved target.",
+      "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+      "section": "Actual behavior",
+      "line": 11,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Actual behavior; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Do not rewrite source identities or suppress unresolved references merely to obtain equality.",
+      "file": "Documentation/Gotchas/Research/Comparison/SelfComparisonReferences.md",
+      "section": "Workaround",
+      "line": 18,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Workaround; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Retain the original typed JSON and digests. For this research case, preload the reader revision's document model and codec in an isolated process and run the unchanged comparator with the same arguments. This separate invocation keeps the newer field and its unresolved status. It reported graph differences on the two original files. The ordinary comparator continues to refuse the mixed-version inputs. Readback findings",
+      "file": "Documentation/Gotchas/Research/Readers/ConstrainedBoss/PinnedReaderJsonSchema.md",
+      "section": "Reader JSON belongs to its SDK revision",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Reader JSON belongs to its SDK revision; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The first neutral draft pilot expected that assigning the original neutral face and four source faces after InsertMultiFaceDraft would preserve the already selected references. The frozen 0f446939 pilot instead exhausted three owned attempts for each of four cases. Recorded timing stacks localize the primary RPC_E_SERVERFAULT to IDraftFeatureData2.set_FacesToDraft before ModifyDefinition or saving. The vendor server-internal mechanism remains unknown. An unsaved-document cleanup error is secondary and remains in the original receipts.",
+      "file": "Documentation/Gotchas/Research/Workers/SolidWorks/Draft/DraftFaceArraySetterFault.md",
+      "section": "Redundant draft face-array setter faults before saving",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Redundant draft face-array setter faults before saving; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "displayed a blocking SQLite database error. The missing-template hypothesis was",
+      "file": "Documentation/Gotchas/Research/Workers/SolidWorks/OwnedNativeAttachment.md",
+      "section": "Native profile inside a supervised worker",
+      "line": 45,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Native profile inside a supervised worker; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The summary for each application gives the totals, the areas that block the most files, unresolved reasons, strict refusals, diagnostics and the features seen.",
+      "file": "Documentation/Changes/Research/Automation/ReadScoreboard.md",
+      "section": "Behaviour",
+      "line": 20,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Behaviour; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "All four decodes remain unresolved. The separate narrow delivery retains its own CI/review gates.",
+      "file": "Documentation/Changes/Research/Builders/ScaleRollbackSourceIdentity.md",
+      "section": "Independent scale rollback source identity",
+      "line": 19,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Independent scale rollback source identity; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "All 79 outputs passed independent pin, provenance, fingerprint, neutral hash, typed reconstruction and recomputed evidence checks. All 79 document JSON files and unresolved inventories match the original baseline exactly. The full replay took 102.808 seconds with four workers and eight batches; all ten benchmark documents match the larger run. No new semantic output or rule is claimed.",
+      "file": "Documentation/Changes/Research/Decoding/MergedDecoderReplay.md",
+      "section": "Progress and verification",
+      "line": 28,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Progress and verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Direct adapter calls reject unqualified research documents, unresolved SOLIDWORKS inch dimensions, and unresolved SOLIDWORKS equation references or targets.",
+      "file": "Documentation/Changes/Research/DirectAdapterWriteSafeguards.md",
+      "section": "Direct adapter write safeguards",
+      "line": 4,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Direct adapter write safeguards; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The unmodified graph comparison, loaded with the exact reader's model, reported `different`. It matched 57 nodes and recorded 188 unresolved entries per side, including 25 native-only definitions and 25 retained native records per side. Four reference differences concern the unresolved `N_Axis` selection on the renumbered native identity of the rectangle sketch. Both typed resolved reports retained an unsupported `moSimpleSurfIdRep_c` schema 1 class. This read-only comparison leaves whole-source preservation, native edit and save/reopen, independent held-out qualification and public admission open. No CAD application or model calls ran.",
+      "file": "Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md",
+      "section": "Verification",
+      "line": 26,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "For an ASM stream the runner attempts the existing cylinder, prism and frustum model readers and records the typed result or refusal in `Input-raw-structure.json`. Model reconstruction does not independently qualify the whole file. For unrecognized data the same report enumerates length-prefixed record chains reaching the exact input end with at least three records and more than one observed length. It searches starting offsets zero through sixteen, word widths one, two, four and eight, both meaningful endian orders, two size conventions, and at most 16,384 records per chain. A chain is a hypothesis about boundaries.",
+      "file": "Documentation/Changes/Research/Inference/IdentifyResearchInput.md",
+      "section": "Identify a research input by content",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Identify a research input by content; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Use related saves of the same model. Matching names and IDs alone cannot establish model identity or prove correspondence if same-named records were reordered. Multiple changes, a different layout or an unreadable control leave ownership unresolved.",
+      "file": "Documentation/Changes/Research/Inference/PairedScalarChanges.md",
+      "section": "Comparing scalar records across a controlled edit",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Comparing scalar records across a controlled edit; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Run `kit decode PART --from solidworks.sldprt -o document.json` to inspect the strict reader. Feature and sketch pattern counts use an integer with an empty unit. A declared count can be known while its binary location remains unresolved. Sketch count parameters do not create distance constraints. An unbound angle retains its displayed degrees and has no native value or unit.",
+      "file": "Documentation/Changes/Research/Inference/SolidWorksDimensionProvenance.md",
+      "section": "SOLIDWORKS dimension provenance",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS dimension provenance; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Each candidate records its generation, plane id, opaque tag, axis code, basis and hashed source span.",
+      "file": "Documentation/Changes/Research/PrincipalSupportEvidence.md",
+      "section": "Principal sketch support evidence",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Principal sketch support evidence; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Interchange writes reject unresolved SOLIDWORKS equation and inch-dimension evidence even when the document source format is changed to `interchange.json` or another format. The checks walk root and embedded component documents and inspect the retained metadata and parameter attributes directly. Changing provenance does not establish the missing semantics.",
+      "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+      "section": "Retained semantic markers survive source relabeling",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Retained semantic markers survive source relabeling; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The review finding identified that equation and inch guards filtered on `source.format_id` while the support guard retained native-evidence checks. Source inspection confirmed that replacing the source format left unresolved markers intact but bypassed those filters.",
+      "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+      "section": "Verification and limits",
+      "line": 9,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification and limits; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Process integration cases read native input, persist and reopen relabeled neutral files, and exercise root and nested documents across seven direct writer spellings. Existing destinations and binary/text streams must remain unchanged; missing output directories must stay absent. Public API cases retain missing equation-reference and target checks after relabeling. A separate actual P04 inch input retains unresolved evidence through JSON persistence and must refuse both write and convert operations.",
+      "file": "Documentation/Changes/Research/Qualification/ReidentifiedWriteMarkers.md",
+      "section": "Verification and limits",
+      "line": 11,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification and limits; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Mixed-error cases retain later unresolved reports while requiring input-error exit precedence.",
+      "file": "Documentation/Changes/Research/Readers/Comparison/BulkDecodedComparison.md",
+      "section": "Verification",
+      "line": 36,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "A separate run used the exact #121 SDK codec and both strict design-only documents from PR #328. The source sealed feature 34 to sketch 26 at native span 11996 + 3037. The candidate sealed feature 71 to sketch 57 at native span 12036 + 3037. Both use Front plane 2. The report retained all 57 matches, four reference differences and 188 unresolved entries on each side. All previous report fields stayed equal after excluding the two new observations and the implementation hashes. The output SHA-256 is `f0438fa37ec223ba1ddc02c8b40f0f9ba8e4ec76db8f26bd98b138c04d1987f7`.",
+      "file": "Documentation/Changes/Research/Readers/Comparison/ConstrainedBossDirectionOwner.md",
+      "section": "Verification",
+      "line": 21,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The research probe derives the P03 baseline and three independent edit variants from SOLIDWORKS archives at capture revision `89c25945f5833ad9c3a1c6c683df510b5702dd54`. It joins each archive to its separately reopened measurement and uses the saved selected loop, signed depth and typed owner links. The input has one physical Boss operation responsible for the only solid. In that scope the first SOLIDWORKS Join maps to Fusion's New Body operation. The report retains the original source operation, IDs and unresolved native feature definitions. Neutral source mapping, paired Boss direction evidence",
+      "file": "Documentation/Changes/Research/Readers/Comparison/FusionSourceBossProbe.md",
+      "section": "Source-derived positive XY Fusion Boss candidates",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Source-derived positive XY Fusion Boss candidates; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Full native evidence remains unresolved when a downstream `semantic.compare` job consumes a `neutral-document` dependency artifact.",
+      "file": "Documentation/Changes/Research/Readers/Comparison/NeutralReaderWorker.md",
+      "section": "Retained artifacts and qualification",
+      "line": 58,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Retained artifacts and qualification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "A document compared with itself no longer has a false unresolved sketch-path mismatch. It remains `unresolved`, with no structural or reference differences and all 189 unresolved records, including 25 native-only records. This does not establish semantic or native CAD qualification.",
+      "file": "Documentation/Changes/Research/Readers/Comparison/Ownership/FirstBodyResearchCompatibility.md",
+      "section": "First-body research compatibility",
+      "line": 9,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns First-body research compatibility; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Document writers now refuse unresolved sketch geometry, constraint bindings and",
+      "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+      "section": "Native field write refusal",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Native field write refusal; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "infer semantics from attribute names, retained native values or opaque bytes.",
+      "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+      "section": "Native field write refusal",
+      "line": 21,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Native field write refusal; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Other cases persist explicitly unresolved termination values and missing bindings.",
+      "file": "Documentation/Changes/Research/Readers/NativeFieldWriteRefusal.md",
+      "section": "Verification",
+      "line": 35,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The metadata-only source-graph probe refuses all three original archives at `moFaceRefPlnData_c`. A separate partial walk locates the selected plane root and the unresolved child. Matching-build exports, RTTI and bounded static inspection identify the source offset-display and parent-wrapper members. These facts do not complete the source graph or qualify portable plane semantics.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksOffsetPlaneOwnershipInspection.md",
+      "section": "SOLIDWORKS offset-plane source ownership inspection",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS offset-plane source ownership inspection; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The campaign compared 120 independently authored, saved and reopened native inputs: 80 offset-start archives and 40 midplane archives. These include unchanged saves, driving edits, inch display, principal-plane changes and reverse-direction contrasts. All preserve the native forward depth, signed offset, symmetry, reverse flag and first-body operation. The broader deterministic comparison covers all 268 admitted archives and retains unresolved native records and conversion acceptance separately.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksSymmetricAndOffsetIntent.md",
+      "section": "Verification",
+      "line": 11,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The complete native rectangle cursor accepts the exercised combination of single-end word zero, two blind end codes, sketch-plane start and cap occurrence order `(1, 0)`. It cross-checks those fields before accepting the feature. Ordinary single-ended parts retain cap order `(0, 1)` and their existing caller defaults. Native file, feature, clock, cap alias, parameter identity, map and whole-stream closure checks remain active. Unknown combinations do not obtain this ownership proof.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/Intent/SolidWorksTwoDirectionExtentOwners.md",
+      "section": "SOLIDWORKS two-direction extrusion owners",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS two-direction extrusion owners; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The archive reader follows the typed configuration, resolved prefix and owning sketch. It reads the three point records, resolves the local arc and its seam and center, and binds the G1 value and owned length parameter to that arc. Its second G1 handle has the invalid placeholder state. The active G2 relation joins the circle center to the local proxy of the typed document Origin. The common radial display prefix also verifies. The report preserves the saved spans and identifies the unresolved radial display owner and value slot, circular region and profile return, and complete resolved boss graph.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+      "section": "SOLIDWORKS radial boss discovery readback",
+      "line": 20,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS radial boss discovery readback; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The single profile chain and right trim edge both identify the same native circle. The support reference agrees with the typed Origin datum and the independently observed licensed Front Plane. The saved profile returns at a typed schema-1 `moExtrusion_c` record. The report leaves the complete resolved boss graph unresolved. This check applies to the three positive blind-boss discovery captures on the measured build.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+      "section": "Circular profile return",
+      "line": 34,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Circular profile return; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "An inconsistent owner, support, chooser, extent or active partition leaves the compatibility result intact and records an unresolved circular projection. The packaged path verifies the three original licensed sources and the three separately restored copies. The private source captures and the existing archive digest checkpoints remain reproducible. This result covers reading the measured circular sketch and positive blind boss. Native output acceptance and the remaining A04c qualification gates are tracked separately.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksRadialDiscovery.md",
+      "section": "Packaged circular boss readback",
+      "line": 52,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Packaged circular boss readback; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The public SOLIDWORKS reader now projects the licensed two-body through-all layout into the existing `CadDocument` contract. It follows the original Boss sketches, typed plane and face support, signed Boss starts and depths, and the complete saved Cut scope. It joins both original body identities to the active partition before returning a new document. If a required join fails, the reader retains the fallback result with an unresolved diagnostic. Typed history, scope contract, active partition",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidWorksScopedNeutral.md",
+      "section": "Read both bodies and the saved Cut policy in SOLIDWORKS",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Read both bodies and the saved Cut policy in SOLIDWORKS; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "stable record IDs, typed source owners, and unresolved fields.",
+      "file": "Documentation/Changes/Research/Readers/SolidWorks/SolidworksAnnularDesignCandidate.md",
+      "section": "SOLIDWORKS annular design candidate",
+      "line": 6,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS annular design candidate; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The SOLIDWORKS part reader resolves quoted right-hand equation references to exact, unique `dimension@feature` parameters. It also resolves unqualified global variables as before. The reader keeps the original formula and records unresolved right-hand tokens when a reference has no unique match. It records missing or ambiguous left-hand targets with their original formula and native location for inspection.",
+      "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+      "section": "SOLIDWORKS dimension references in equations",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS dimension references in equations; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The public write and conversion APIs reject a SOLIDWORKS part with an unresolved equation reference before touching the destination. This check covers JSON exports and parts embedded in assemblies. The reader and research census still preserve the incomplete model for inspection. Remote integration coverage exercises rejection through both public APIs with an existing destination.",
+      "file": "Documentation/Changes/Research/SolidWorksEquationBindings.md",
+      "section": "SOLIDWORKS dimension references in equations",
+      "line": 9,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS dimension references in equations; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The SOLIDWORKS receipts retain 21,405 unresolved entries.",
+      "file": "Documentation/Changes/Research/Solidworks/BlindBossDecodeAudit.md",
+      "section": "Source and execution",
+      "line": 18,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Source and execution; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The compact evidence retains the full inventory hashes and summaries of 26 SDK rows, 19 API top-level rows, opaque closing geometry, unsupported properties and incomplete body ownership.",
+      "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeBossComparison.md",
+      "section": "Verification and limits",
+      "line": 42,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification and limits; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The named candidate still differs in unit formatting and allocated nested feature IDs. The source also has unresolved manager, empty property-owner, visual-state, history and Definition fields. The reopened named derivative preserved the measured presentation even though the narrow offline Definition parser refused its saved renderer profile. These are measurements of three disclosed generated files. Held-out generalization, complete ordinary source preservation and public SDK qualification remain open. Display comparison gotcha",
+      "file": "Documentation/Changes/Research/Solidworks/SolidworksNativeCompositionVerification.md",
+      "section": "Verify combined SOLIDWORKS sketch and presentation",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verify combined SOLIDWORKS sketch and presentation; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "remain open for this hypothesis.",
+      "file": "Documentation/Changes/Research/Supervisor/TwoPadCentroidPilot.md",
+      "section": "Observe a live pilot inference on two-pad mass data",
+      "line": 33,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Observe a live pilot inference on two-pad mass data; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Live probes confirmed the origin coordinates and types and the complete direction output tuple. The P03 native measurement sequence opened, rebuilt, edited, saved, restored, and reopened all three driving dimensions between healthy controls. Full SOLIDWORKS semantic comparison remains unresolved; these corrections do not qualify its complete decoder output.",
+      "file": "Documentation/Changes/Research/Verification/NativeReferenceContracts.md",
+      "section": "Collect native origin and empty direction references",
+      "line": 9,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Collect native origin and empty direction references; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "A12 can construct the V37 World class descriptor and payload, and the ghost attribute name and body binding for the pinned P01 layout. The kernel descriptor identifies the two previously unknown World counters as `highest_id` and `current_id`. The research codec accepts their interpreted values and caller-owned transport slots. The isolated vertex uses its own Shell reference. Native sources and independent archive controls",
+      "file": "Documentation/Changes/Research/Writers/Partition/SolidWorksGhostWorldRows.md",
+      "section": "SOLIDWORKS ghost World and attribute rows",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS ghost World and attribute rows; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The ordinary P03 research projector now applies the same sketch-support check as public export before it chooses a target datum. A retained stream-order fallback or unresolved support cannot qualify as an editable attachment even when the fallback plane has the expected Front or Right frame. The check follows the sketch's support attributes through a neutral source relabel. Portable boss projection Shared support guard",
+      "file": "Documentation/Changes/Research/Writers/SolidWorks/Boss/SolidWorksPortableBossSupport.md",
+      "section": "SOLIDWORKS portable boss support qualification",
+      "line": 3,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS portable boss support qualification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The hosted boss-input replay retains the independent neutral Front and Right cases. It checks that a qualified `plane-reference` produces the same projected Front geometry as the neutral case. It also refuses `stream-order`, `unresolved` and a nominal `plane-reference` with an unframed native ID, with each case exercised under SOLIDWORKS and neutral source labels. Hosted projection controls Replay entry",
+      "file": "Documentation/Changes/Research/Writers/SolidWorks/Boss/SolidWorksPortableBossSupport.md",
+      "section": "SOLIDWORKS portable boss support qualification",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS portable boss support qualification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Blind depth encodes the named `moLengthParameter_c` fragment from a requested depth and allocated class references. Two independently supplied depths decode through the existing typed reader. The enclosing display record still has unresolved fields.",
+      "file": "Documentation/Changes/Research/Writers/SolidWorksWriterResearch.md",
+      "section": "SOLIDWORKS writer research for a rectangular blind boss",
+      "line": 24,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS writer research for a rectangular blind boss; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "have to validate. Unknown concrete geometry classes refuse through the",
+      "file": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md",
+      "section": "SOLIDWORKS populated ghost configuration reads",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS populated ghost configuration reads; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "fields, explicit present-null geometry, truncation and unknown ownership.",
+      "file": "Documentation/Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md",
+      "section": "SOLIDWORKS populated ghost configuration reads",
+      "line": 16,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS populated ghost configuration reads; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "descriptors and unresolved inherited class slots. Current density rows",
+      "file": "Documentation/Changes/Solidworks/Archive/SolidworksConfigUnitTables.md",
+      "section": "SOLIDWORKS configuration unit tables",
+      "line": 11,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS configuration unit tables; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "This remains bounded, unqualified research inspection. Unknown ancillary meanings, mode 3, cap ends, bends, nonblind starts/ends, multiple-line profiles, independent D6 edits, same-family holdouts and native conversion acceptance remain unfinished. Remote corpus availability and suite registration for the private 40 files are unresolved. Zero features are marked fully decoded; no private CAD stream, vendor software, native job or writer output is included.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md",
+      "section": "Inspect source-owned SOLIDWORKS thin extrusion intent",
+      "line": 13,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Inspect source-owned SOLIDWORKS thin extrusion intent; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The current graph comparison still reports unresolved native record differences.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md",
+      "section": "SOLIDWORKS Origin support owner",
+      "line": 19,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns SOLIDWORKS Origin support owner; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The owned principal-reference guard rejects this contradiction before a document can return an unresolved-sketch diagnostic.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksPlanePlacement.md",
+      "section": "Verification",
+      "line": 63,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Verification; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "The new projection requires a complete selected zero-atom/no-region configuration, exact closed resolved history, one matching native/public sketch, and the complete typed source/public feature roster. Recognized operations, unresolved scope, extra history or an unrecognized modeling owner block the claim. Actual decoded solid geometry blocks removal in both full and design-only reads.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksStandaloneRectangleRoster.md",
+      "section": "Standalone SOLIDWORKS rectangle body roster",
+      "line": 5,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Standalone SOLIDWORKS rectangle body roster; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    },
+    {
+      "field": "Native payloads, original source bytes and unknown record state are preserved. The diagnostic `sldprt.rectangle_partition_unqualified` states that the body roster follows sketch history while retained partition state remains unqualified. No acceptance flag is promoted. The neutral model does not gain an invented fully-defined field.",
+      "file": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksStandaloneRectangleRoster.md",
+      "section": "Standalone SOLIDWORKS rectangle body roster",
+      "line": 7,
+      "scope_blocked": "Unverified interpretation: the cited statement concerns Standalone SOLIDWORKS rectangle body roster; inspect context for exact scope.",
+      "status": "explicit uncertainty; source wording"
+    }
+  ]
+}

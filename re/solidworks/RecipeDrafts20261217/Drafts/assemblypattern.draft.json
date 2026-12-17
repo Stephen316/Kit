@@ -1,0 +1,1200 @@
+{
+  "_meta": {
+    "family": "family:assemblypattern",
+    "scope_ids": [
+      "family:assemblypattern:linear-component-pattern",
+      "family:assemblypattern:circular-component-pattern",
+      "family:assemblypattern:curve-component-pattern",
+      "family:assemblypattern:sketch-component-pattern",
+      "family:assemblypattern:pattern-driven-component-pattern",
+      "family:assemblypattern:chain-component-pattern",
+      "family:assemblypattern:mirror-components"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "assemblypattern recipe drafter",
+    "notes": [
+      "Offline proposals only: no CAD capture, decoder or writer acceptance is claimed. Ranges, tolerances and geometry are hypotheses, not measured vendor limits.",
+      "Catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes, unresolved.",
+      "Catalogue options are exploratory axes, not a claim that each feature supports every axis or combination. The handoff draft schema is not the executable checked-in recipe registry schema.",
+      "Exact-scope recipe and planning-link absence are search results at the inspected revision, not proof about later changes. PR 644 and PR 236 scope is recorded in the assignment context; separately recheck all related PR states and overlap before execution."
+    ],
+    "revision_log": {
+      "family:assemblypattern:linear-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 spacing from 23 to 37 mm, compare all placement changes, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "holdout",
+          "disposition": "addressed",
+          "summary": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+        }
+      ],
+      "family:assemblypattern:circular-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 angular increment from 23 to 37 degrees, compare all angles and orientations, then restore 23 degrees; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "holdout",
+          "disposition": "addressed",
+          "summary": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+        },
+        {
+          "severity": "P2",
+          "field": "setup/saved_observations",
+          "disposition": "addressed",
+          "summary": "Record the selected spacing mode and positive rotation sense, define signed angles and marker orientations in the assembly frame, and record an unsupported mode instead of substituting it."
+        }
+      ],
+      "family:assemblypattern:curve-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 spacing from 23 to 37 mm, compare path-based placements, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "holdout",
+          "disposition": "addressed",
+          "summary": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+        }
+      ],
+      "family:assemblypattern:sketch-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 point spacing from 23 to 37 mm, compare all sketch points and occurrences, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "holdout",
+          "disposition": "addressed",
+          "summary": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+        },
+        {
+          "severity": "P2",
+          "field": "setup/driving_edit",
+          "disposition": "addressed",
+          "summary": "Specify a named driving dimension and explicit equal-spacing relationships, and verify every point and dependent occurrence moves and restores with stable identities."
+        }
+      ],
+      "family:assemblypattern:pattern-driven-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit the converted carrier's case 2 pitch from 23 to 37 mm, rebuild the assembly and restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "holdout",
+          "disposition": "addressed",
+          "summary": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+        },
+        {
+          "severity": "P2",
+          "field": "setup",
+          "disposition": "addressed",
+          "summary": "Specify a seed through-hole and a single linear feature pattern driven by the named count and pitch; record feature identity, hole diameter, coordinate frame and fastener associations."
+        }
+      ],
+      "family:assemblypattern:chain-component-pattern": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit both case 2 straight runs from 239 to 317 mm, compare link positions and closure, then restore 239 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "setup/controls/saved_observations",
+          "disposition": "addressed",
+          "summary": "Specify a reproducible mode, seed and connector dimensions and frames, endpoint rules and independent invariants; use healthy controls and explicitly record refusal if a proposed case is unsupported."
+        }
+      ],
+      "family:assemblypattern:mirror-components": [
+        {
+          "severity": "P1",
+          "field": "driving_edit/recompute/restore",
+          "disposition": "addressed",
+          "summary": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit the case 2 mirror plane from 23 to 43 mm, compare reflected geometry, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations/reopened_observations",
+          "disposition": "addressed",
+          "summary": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+        },
+        {
+          "severity": "P2",
+          "field": "invalid/expected_refusal",
+          "disposition": "addressed",
+          "summary": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+        },
+        {
+          "severity": "P2",
+          "field": "saved_observations",
+          "disposition": "addressed",
+          "summary": "Compare corresponding geometric markers in world coordinates using both recorded local frames; make insertion-origin reflection a separate hypothesis rather than a mandatory geometry criterion."
+        }
+      ]
+    }
+  },
+  "family:assemblypattern:linear-component-pattern": {
+    "status": "unverified",
+    "name": "Linear component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save one asymmetric solid part with a visible local orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly axis along +X through the origin. Create a one-direction linear component pattern using the seed and axis, the case count including the seed, case spacing, no skips and unchanged orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately probe reverse direction, a non-seed skip and each offered alignment; record selected instance IDs, transforms, suppression and diagnostics.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "linear-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "linear-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "linear-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "linear-component-pattern-holdout",
+      "values": {
+        "count": 5,
+        "spacing": 31
+      },
+      "why_independent": "Freeze count 5 and spacing 31 before analysis and capture separately. Each is unseen, lies between the example extremes, and is neither a pair midpoint nor a one-step linear extrapolation of the example values; do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "linear-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required straight assembly reference axis along +X is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "count-study-bound-negative",
+        "values": {
+          "count": 1,
+          "spacing": 23
+        },
+        "why_invalid": "Count 1 is below the proposed study range [2,10]; keep the case 2 seed, spacing, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: for N occurrences including the seed and no skips, occurrence i has insertion origin (i × spacing,0,0) mm for i=0..N−1, and retains the seed orientation. The span between first and last origins is (N−1) × spacing; compare all transforms, volume and centroid.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change case 2 pattern spacing from 23 to 37 mm, retaining its +X axis, four occurrences including seed, reference and configuration.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: for N occurrences including the seed and no skips, occurrence i has insertion origin (i × spacing,0,0) mm for i=0..N−1, and retains the seed orientation. The span between first and last origins is (N−1) × spacing; compare all transforms, volume and centroid.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:circular-component-pattern": {
+    "status": "unverified",
+    "name": "Circular component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save an asymmetric solid seed with a visible orientation marker; fix its insertion origin at (100,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly axis through the origin along +Z. Create a circular component pattern with this axis, the seed, the case count including the seed, the case angular increment, rotating orientation and no skips. For the baseline explicitly select per-instance angular-increment mode, not total-angle or equal-around-360 mode; define positive rotation counterclockwise looking from +Z towards the origin, with the seed at angle zero on +X. Record the signed marker direction in the assembly XY frame and the exact UI mode readback. If this mode is unavailable, record refusal and do not substitute another mode.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately probe reversed direction, a non-seed skip, fixed versus rotating alignment and opposite-hand configuration only if offered. Verify the orientation marker, not just the radius.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "degrees",
+        "min": 5,
+        "max": 45,
+        "default": 23,
+        "notes": "Proposed angular increment, not total sweep or vendor limit; only combinations with (count−1) × spacing < 360 degrees are selected."
+      }
+    ],
+    "examples": [
+      {
+        "id": "circular-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "circular-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "circular-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "circular-component-pattern-holdout",
+      "values": {
+        "count": 5,
+        "spacing": 31
+      },
+      "why_independent": "Freeze count 5 and spacing 31 before analysis and capture separately. Each is unseen, lies between the example extremes, and is neither a pair midpoint nor a one-step linear extrapolation of the example values; do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "circular-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required rotation axis through the origin parallel to +Z is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "count-study-bound-negative",
+        "values": {
+          "count": 1,
+          "spacing": 23
+        },
+        "why_invalid": "Count 1 is below the proposed study range [2,10]; keep the case 2 seed, spacing, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: occurrence origins lie on a 100 mm radius circle at angles i × spacing degrees for i=0..N−1; with rotating orientation each marker rotates by the same angle. Measure each transform, angle in degrees and radians, radius, assembly volume and centroid; selected cases do not wrap through 360 degrees.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent expected signed occurrence angles and orientation changes in degrees: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; all radii remain 100 mm. Compare world-frame positions and marker directions against these angles.",
+      "Measure signed world-frame polar and marker angles in degrees and native radians against i times the increment with the declared 0.001 degree wrapped tolerance; record the actual mode and sense as exact categorical values."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change case 2 angular increment from 23 to 37 degrees, retaining its +Z axis, increment mode, positive sense, rotating alignment and four occurrences including seed.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent expected signed occurrence angles and orientation changes in degrees: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; all radii remain 100 mm. Compare world-frame positions and marker directions against these angles."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent expected signed occurrence angles and orientation changes in degrees: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; all radii remain 100 mm. Compare world-frame positions and marker directions against these angles.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent expected signed occurrence angles and orientation changes in degrees: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; all radii remain 100 mm. Compare world-frame positions and marker directions against these angles.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: occurrence origins lie on a 100 mm radius circle at angles i × spacing degrees for i=0..N−1; with rotating orientation each marker rotates by the same angle. Measure each transform, angle in degrees and radians, radius, assembly volume and centroid; selected cases do not wrap through 360 degrees.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Does spacing mean incremental angle or total sweep in each mode, and how do rotating versus fixed orientation and native angle units behave?",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:curve-component-pattern": {
+    "status": "unverified",
+    "name": "Curve component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save one asymmetric solid seed with orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create an assembly sketch segment from (0,0,0) to (500,0,0) mm. Create a curve-driven component pattern selecting the seed and segment, the case count including the seed and case spacing, no skips and constant orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately repeat with a dimensioned non-self-intersecting arc, tangent-following versus constant alignment and a non-seed skip if offered. Measure curve parameters and orientations without assuming equal Cartesian spacing.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "curve-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "curve-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "curve-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "curve-component-pattern-holdout",
+      "values": {
+        "count": 5,
+        "spacing": 31
+      },
+      "why_independent": "Freeze count 5 and spacing 31 before analysis and capture separately. Each is unseen, lies between the example extremes, and is neither a pair midpoint nor a one-step linear extrapolation of the example values; do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "curve-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required straight 500 mm assembly-sketch segment beginning at the seed is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "count-study-bound-negative",
+        "values": {
+          "count": 1,
+          "spacing": 23
+        },
+        "why_invalid": "Count 1 is below the proposed study range [2,10]; keep the case 2 seed, spacing, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed for this straight-path baseline: insertion origins are (i × spacing,0,0) mm for i=0..N−1, within the segment; orientation remains constant. Compare reference, transforms, body count, volume and centroid. This baseline does not establish curved-path behavior.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change case 2 curve-pattern spacing from 23 to 37 mm, retaining its 500 mm straight path and four occurrences including seed.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent expected insertion-origin X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero and orientations unchanged.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed for this straight-path baseline: insertion origins are (i × spacing,0,0) mm for i=0..N−1, within the segment; orientation remains constant. Compare reference, transforms, body count, volume and centroid. This baseline does not establish curved-path behavior.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which curves, endpoints, arc-length rules and tangent-orientation policies are supported, and do straight and curved paths preserve the same ownership?",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:sketch-component-pattern": {
+    "status": "unverified",
+    "name": "Sketch component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and save an asymmetric solid seed with a visible orientation marker; fix its insertion origin at (0,0,0) mm in a new assembly. Record its source hash, configuration, volume and local centre of mass.",
+      "Create a fully constrained assembly sketch on XY containing N distinct points at (i × spacing,0,0) mm for i=0..N−1.",
+      "Anchor point 0 at the sketch origin; constrain all points to the positive X construction line. Make one named driving pitch dimension between points 0 and 1 and equalize every adjacent interval to it using explicit equal-length construction segments and coincident endpoints. Check the sketch is fully constrained and record every point identity, relationship and readback; if unavailable, record refusal rather than using independent dimensions.",
+      "Create a sketch-driven component pattern selecting the constrained points and seed at the origin, with no skipped points and constant orientation.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately move or delete a non-seed point, change point order, and try an offered skip or alignment mode; record placement references and suppression. Do not assume separate component-pattern spacing or count fields exist.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "sketch-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "sketch-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "sketch-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "sketch-component-pattern-holdout",
+      "values": {
+        "count": 5,
+        "spacing": 31
+      },
+      "why_independent": "Freeze count 5 and spacing 31 before analysis and capture separately. Each is unseen, lies between the example extremes, and is neither a pair midpoint nor a one-step linear extrapolation of the example values; do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "sketch-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required assembly sketch containing distinct points including the seed origin is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "count-study-bound-negative",
+        "values": {
+          "count": 1,
+          "spacing": 23
+        },
+        "why_invalid": "Count 1 is below the proposed study range [2,10]; keep the case 2 seed, spacing, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: each sketch point maps to one component origin including the seed at the origin, yielding N origins at (i × spacing,0,0) mm. Compare point references and instance transforms, orientation, volume and centroid; verify whether the application's seed-point convention actually includes the origin.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent expected sketch-point and occurrence X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero. Check every point and associated occurrence, not just the dimension."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change case 2 sketch driving pitch from 23 to 37 mm, keeping the converted sketch, point identities, seed and references.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent expected sketch-point and occurrence X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero. Check every point and associated occurrence, not just the dimension."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent expected sketch-point and occurrence X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero. Check every point and associated occurrence, not just the dimension.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent expected sketch-point and occurrence X coordinates in mm: baseline [0,23,46,69], edited [0,37,74,111], restored [0,23,46,69]; Y and Z remain zero. Check every point and associated occurrence, not just the dimension.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: each sketch point maps to one component origin including the seed at the origin, yielding N origins at (i × spacing,0,0) mm. Compare point references and instance transforms, orientation, volume and centroid; verify whether the application's seed-point convention actually includes the origin.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Does a sketch point at the seed location count as the original, and how do point identity, order and deletion map to instances?",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:pattern-driven-component-pattern": {
+    "status": "unverified",
+    "name": "Pattern driven component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Make and save a 500 × 40 × 6 mm carrier. Construct the carrier in an XY frame with a 6 mm diameter seed through-hole centered at (20,20) mm, then create one linear hole-feature pattern along +X with case count and named driving pitch; do not use independently authored holes. Use a 4 mm diameter fastener, record feature and every hole identity, and map each fastener axis to its associated through-hole. Confirm all proposed case holes lie inside the carrier.",
+      "In a new assembly fix the carrier and locate a separately saved asymmetric fastener at the first hole. Record both source hashes, configurations, the seed orientation, carrier hole identities and component transforms.",
+      "Create a pattern-driven component pattern by selecting the fastener seed and the carrier's upstream hole-pattern feature. Baseline has no component skip or alternate alignment. Count and spacing are controlled upstream.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Separately edit the upstream count, suppress an upstream hole instance and attempt a component skip if offered. Record whether each downstream instance follows, suppresses or errors.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "count",
+        "unit": "occurrences",
+        "min": 2,
+        "max": 10,
+        "default": 4,
+        "notes": "Proposed integer study range; count includes the seed only if confirmed. For sketch and pattern-driven cases this is upstream point or hole count."
+      },
+      {
+        "name": "spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed study range, not vendor limits. For sketch and pattern-driven cases this is upstream pitch, not necessarily a downstream parameter."
+      }
+    ],
+    "examples": [
+      {
+        "id": "pattern-driven-component-pattern-case-1",
+        "values": {
+          "count": 2,
+          "spacing": 13
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "pattern-driven-component-pattern-case-2",
+        "values": {
+          "count": 4,
+          "spacing": 23
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "pattern-driven-component-pattern-case-3",
+        "values": {
+          "count": 7,
+          "spacing": 41
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "pattern-driven-component-pattern-holdout",
+      "values": {
+        "count": 5,
+        "spacing": 31
+      },
+      "why_independent": "Freeze count 5 and spacing 31 before analysis and capture separately. Each is unseen, lies between the example extremes, and is neither a pair midpoint nor a one-step linear extrapolation of the example values; do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "pattern-driven-component-pattern-missing-reference",
+      "values": {
+        "count": 4,
+        "spacing": 23,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required upstream carrier-part linear hole-pattern feature is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "count-study-bound-negative",
+        "values": {
+          "count": 1,
+          "spacing": 23
+        },
+        "why_invalid": "Count 1 is below the proposed study range [2,10]; keep the case 2 seed, spacing, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: N fastener axes coincide with carrier hole axes at x=20+i × spacing mm and y=20 mm, including the seed. Measure all axes, fastener transforms and source identities; carrier contributes to assembly volume and centroid.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent expected hole and fastener-axis X coordinates in mm: baseline [20,43,66,89], edited [20,57,94,131], restored [20,43,66,89]; Y=20 mm. Compare each hole identity and corresponding fastener axis."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change case 2 pitch of the single upstream hole-pattern feature in the converted carrier from 23 to 37 mm; keep count four and the component-pattern reference.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent expected hole and fastener-axis X coordinates in mm: baseline [20,43,66,89], edited [20,57,94,131], restored [20,43,66,89]; Y=20 mm. Compare each hole identity and corresponding fastener axis."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent expected hole and fastener-axis X coordinates in mm: baseline [20,43,66,89], edited [20,57,94,131], restored [20,43,66,89]; Y=20 mm. Compare each hole identity and corresponding fastener axis.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent expected hole and fastener-axis X coordinates in mm: baseline [20,43,66,89], edited [20,57,94,131], restored [20,43,66,89]; Y=20 mm. Compare each hole identity and corresponding fastener axis.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: N fastener axes coincide with carrier hole axes at x=20+i × spacing mm and y=20 mm, including the seed. Measure all axes, fastener transforms and source identities; carrier contributes to assembly volume and centroid.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which upstream patterns are supported, and how are suppressed or missing upstream instances and seed-to-hole associations mapped downstream?",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:chain-component-pattern": {
+    "status": "unverified",
+    "name": "Chain component pattern",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create a fully constrained closed racetrack. Define the racetrack in XY with straight runs from (0,0) to (S,0) and (S,74) to (0,74), and 37 mm radius semicircles about (S,37) and (0,37); traverse from (0,0) along +X. The independent perimeter is 2S+74π mm.",
+      "For pitch P mm create a separately saved straight rectangular solid link of length P+4 mm, width 4 mm and thickness 2 mm in its local XY plane, with 1 mm through holes centered at (2,2) and (P+2,2) mm. The connector reference frame origins are these hole centers, local +X points from the first to the second and +Z is the thickness normal. Fix the first connector at the initial point on the first straight run with local +X along the path and +Z along the sketch normal. Record both local frames and the component hash.",
+      "Proposed baseline mode: select an offered closed-path chain component pattern with fixed connector pitch and tangent alignment, no skipped links and one repeated seed if supported; record exact selected mode and readback. If unavailable or two alternating seeds are required, record a refusal for this baseline rather than silently substituting another mode.",
+      "Capture connector world coordinates, tangents, neighbour gaps, first-to-last closure gap, count and readbacks. The two endpoints of each link are a rigid P apart, not necessarily arc-length P apart on a bend; never assume exact fit, count or zero gap.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Independently probe a curvature change, alternating seed mode, skip and alignment if available, and record failure or changed connector distances. Independent count and opposite-hand options remain unverified.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists.",
+      "For each case author a matched native control first. If its geometry, connector frames, pitch, path closure or supported mode is refused, capture the exact diagnostic and leave that case unverified; do not invent a count or geometry and do not substitute a different mode."
+    ],
+    "controls": [
+      {
+        "name": "link_pitch",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed connector spacing; interpretation and independent control depend on chain mode."
+      },
+      {
+        "name": "straight_run",
+        "unit": "mm",
+        "min": 100,
+        "max": 400,
+        "default": 239,
+        "notes": "Proposed length of each straight racetrack segment; end radius is fixed at 37 mm."
+      }
+    ],
+    "examples": [
+      {
+        "id": "chain-component-pattern-case-1",
+        "values": {
+          "link_pitch": 13,
+          "straight_run": 173
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "chain-component-pattern-case-2",
+        "values": {
+          "link_pitch": 23,
+          "straight_run": 239
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "chain-component-pattern-case-3",
+        "values": {
+          "link_pitch": 41,
+          "straight_run": 367
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "chain-component-pattern-holdout",
+      "values": {
+        "link_pitch": 31,
+        "straight_run": 283
+      },
+      "why_independent": "Freeze these unseen, in-range values before analysis and capture separately; neither value equals an example, a pair midpoint, or a one-step linear extrapolation of its examples. Do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "chain-component-pattern-missing-reference",
+      "values": {
+        "link_pitch": 23,
+        "straight_run": 239,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required closed planar racetrack path with two straight segments and semicircular ends is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "chain-study-bound-negative",
+        "values": {
+          "link_pitch": 0,
+          "straight_run": 239
+        },
+        "why_invalid": "Pitch 0 mm is below the proposed study range [5,50] mm; keep the case 2 path, seed, mode and references unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed: healthy instances follow the selected closed path and preserve connector and component identities. Measure path length, each connector transform, nearest-neighbour separation, closure residual, count, volume and centroid. Do not assume count equals path length divided by pitch: fit, closure, mates and permitted gaps are unverified.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: Independent path-length expectation in mm: baseline 478+74π, edited 634+74π, restored 478+74π; compare path, every connector position, adjacent gap, closure residual and count to independently authored matched native controls at each state. Count, exact fit and zero closure residual are not presumed; a refused case cannot pass as a converted edit.",
+      "Measure path length in mm against 2S+74π within 0.001 mm, and each actual link local connector separation against P within 0.001 mm. Compare actual world-space connector positions, tangent angles, neighbour gaps, closure residual and count to the matching native control with the declared tolerances; no count or zero closure is assumed."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change both case 2 racetrack straight-run dimensions together from 239 to 317 mm while retaining 37 mm end radii, seed references and 23 mm link pitch.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. Independent path-length expectation in mm: baseline 478+74π, edited 634+74π, restored 478+74π; compare path, every connector position, adjacent gap, closure residual and count to independently authored matched native controls at each state. Count, exact fit and zero closure residual are not presumed; a refused case cannot pass as a converted edit."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. Independent path-length expectation in mm: baseline 478+74π, edited 634+74π, restored 478+74π; compare path, every connector position, adjacent gap, closure residual and count to independently authored matched native controls at each state. Count, exact fit and zero closure residual are not presumed; a refused case cannot pass as a converted edit.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. Independent path-length expectation in mm: baseline 478+74π, edited 634+74π, restored 478+74π; compare path, every connector position, adjacent gap, closure residual and count to independently authored matched native controls at each state. Count, exact fit and zero closure residual are not presumed; a refused case cannot pass as a converted edit.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed: healthy instances follow the selected closed path and preserve connector and component identities. Measure path length, each connector transform, nearest-neighbour separation, closure residual, count, volume and centroid. Do not assume count equals path length divided by pitch: fit, closure, mates and permitted gaps are unverified.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "Which chain mode, path topology, number of seed components, connector references, closure rules and allowed gaps admit these racetrack values? Some proposals may be refused.",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  },
+  "family:assemblypattern:mirror-components": {
+    "status": "unverified",
+    "name": "Mirror components",
+    "prerequisites": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "setup": [
+      "All cases are proposals, not captures. Later use a licensed vendor environment with exclusive ownership, healthy before-and-after controls, documented build and locale, timeouts and fresh processes for risky cases.",
+      "Resolve and hash every dependent document. Record document ownership, configuration, placement, constraints and references. Use mm and degrees in the UI and record native metres and radians where reported.",
+      "Create and separately save an asymmetric chiral solid seed with a visible off-centre marker; fix its insertion origin at (seed_x,0,0) mm in a new assembly. Record the source hash, configuration, shape, marker, volume and local centre of mass.",
+      "Create a plane parallel to YZ at x=plane_x mm. Mirror the seed about this plane, requesting an opposite-hand version where offered; record whether the result is a new document or configuration and its owner. Use one seed and no deliberate suppression.",
+      "Record exact reference and seed selections, entered values and accepted readback. Rebuild and save a healthy baseline; if the application does not support an option or proposed example, record the refusal without silently substituting a mode.",
+      "Compare opposite-hand creation with same-hand reuse if offered, recording output document or configuration ownership and orientation. Independent spacing, count, skips, reference-pattern and alignment applicability are unverified.",
+      "For each baseline, edited and restored state, separately author and measure a matching native control using the same case values, geometry, selections and configurations. Record refused authoring, option availability or failed controls; do not claim the converted state passed if no valid comparator exists."
+    ],
+    "controls": [
+      {
+        "name": "plane_x",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 23,
+        "notes": "Proposed X offset of assembly mirror plane."
+      },
+      {
+        "name": "seed_x",
+        "unit": "mm",
+        "min": 60,
+        "max": 120,
+        "default": 79,
+        "notes": "Proposed fixed insertion-origin coordinate; every chosen seed lies strictly on positive-X side of the plane."
+      }
+    ],
+    "examples": [
+      {
+        "id": "mirror-components-case-1",
+        "values": {
+          "plane_x": 11,
+          "seed_x": 67
+        },
+        "why_distinctive": "Small count or size and non-round values expose seed and reference behavior."
+      },
+      {
+        "id": "mirror-components-case-2",
+        "values": {
+          "plane_x": 23,
+          "seed_x": 79
+        },
+        "why_distinctive": "Intermediate non-round values distinguish spacing or placement from the first case."
+      },
+      {
+        "id": "mirror-components-case-3",
+        "values": {
+          "plane_x": 37,
+          "seed_x": 101
+        },
+        "why_distinctive": "Larger count or size with non-round values stresses repetition or reflected ownership."
+      }
+    ],
+    "holdout": {
+      "id": "mirror-components-holdout",
+      "values": {
+        "plane_x": 31,
+        "seed_x": 89
+      },
+      "why_independent": "Freeze these unseen, in-range values before analysis and capture separately; neither value equals an example, a pair midpoint, or a one-step linear extrapolation of its examples. Do not fit rules to this case."
+    },
+    "invalid": {
+      "id": "mirror-components-missing-reference",
+      "values": {
+        "plane_x": 23,
+        "seed_x": 79,
+        "reference": null
+      },
+      "why_invalid": "Structurally impossible: the required assembly reference plane parallel to YZ at the case plane_x is absent, while numeric inputs match a healthy example.",
+      "study_bound_probe": {
+        "id": "mirror-study-bound-negative",
+        "values": {
+          "plane_x": 0,
+          "seed_x": 79
+        },
+        "why_invalid": "Plane offset 0 mm is below the proposed study range [5,50] mm; keep case 2 seed, mode and plane reference otherwise unchanged."
+      }
+    },
+    "expected_refusal": "For the original missing-reference fixture, create the case 2 assembly and dependencies exactly as the healthy comparator, remove only the required selected reference before committing the feature, then attempt authoring and rebuild. Record the actual refusal dialog, disabled action or failed feature diagnostic; if accepted, record acceptance as a counterexample rather than asserting refusal. The matched healthy case 2 must build, save and fresh-reopen without that diagnostic. Separately execute the study-bound probe in invalid.study_bound_probe with all other case 2 settings unchanged: record acceptance, normalization or observable refusal alongside the healthy control. Study bounds are experimental choices, not established vendor limits; exceeding them alone does not imply vendor refusal.",
+    "saved_observations": [
+      "Record tree node type and name, feature owner, parent/reference identities, seed document paths and hashes, configurations, all input and read-back values with units, instance identities, suppression and rebuild diagnostics. A missing feature, unresolved source or unexpected suppression is not healthy.",
+      "Measure every component transform and orientation marker, source resolution, solid/body counts, total assembly volume, centre of mass and bounding box. Compare with independent expectations and controls using declared tolerances. A cached display mesh does not prove its source resolved.",
+      "Save the assembly and every owned source; close all documents before hashing. Retain source and output hashes separately, exact implementation revision, version/build, measurements and any error dialogs.",
+      "Proposed for true opposite-hand geometric reflection: map each corresponding source geometric marker in world coordinates from (x,y,z) to (2 × plane_x − x,y,z), including the component centre of mass. Transform using each component recorded local frame; compare marker coordinates, bounds, handedness, volume and source/configuration identity. A reflected insertion origin is a separate unverified hypothesis, not a required geometric invariant.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "For exact categorical and scalar fields compare each expected case value and the independently authored native control with its captured source. For every state record actual numeric values and differences. Proposed case-specific edit predictions: For each corresponding source geometric marker at world x=79+a mm, independent reflected world x in mm is -33-a at baseline, 7-a after edit, and -33-a after restore; compare world y and z unchanged. Compare world-space geometry using both local frames, not an assumed reflected insertion origin."
+    ],
+    "reopened_observations": [
+      "Reopen the root assembly with its exact hashed dependent files in a fresh process. Check every external source resolves; read back the tree, reference ownership, case values and all component transforms.",
+      "Rebuild and compare suppression, diagnostics, counts, source configurations, volume, centre of mass and bounds with saved observations and independent expectations. A missing dependency, changed reference, rebuild error or shifted placement fails even if the display looks intact.",
+      "Proposed acceptance tolerances, for saved, fresh-reopened, edited and restored states: every world-space occurrence origin, corresponding geometric marker, centroid, bounding-box coordinate, path length, axis position, neighbour separation and closure residual in mm: absolute error <= 0.001 mm; wrapped orientation or tangent angle in degrees: <= 0.001 degree, also record radians; body and occurrence counts: 0 difference; identity, reference, configuration, suppression and diagnostics: exact categorical match. Record each solid body volume and sum component body volumes in mm^3 without boolean-unioning overlaps; compare to independent calculations or matched native control within max(0.001 mm^3, 0.000001 times control volume). Assign equal known density to compared solids and measure assembly centre of mass in mm; compare against the volume-weighted world-space body centroids within 0.001 mm. Record actual tolerances and measurements, not just pass/fail; a cached mesh without a resolved component is a failure. These are proposed, not measured.",
+      "After a fresh reopen remeasure every quantity and compare with the saved state, analytic predictions and matched native control using the same proposed tolerances. A missing source, failed rebuild, changed identity or mismatch is a failed observation."
+    ],
+    "driving_edit": [
+      "Using the case 2 healthy authored source bundle and all dependent files, record paths and hashes after closing. Convert that exact bundle offline without CAD runtime, network, donor bytes or vendor kernel; record converter revision, invocation, all output paths and separate output/dependency hashes. If conversion refuses or dependencies are missing, record the diagnostic and stop this candidate: do not substitute the authored file.",
+      "Measure a known healthy native control before the candidate; fresh-open the separately hashed converted root and its exact converted dependencies in the target application, rebuild and record errors, feature tree, readback, references, resolved sources and case 2 baseline against the matched native control. Close or discard the batch if either bracketing healthy control fails.",
+      "Change the case 2 mirror-plane offset from 23 to 43 mm while the seed remains fixed at x=79 mm.",
+      "Capture entered and read-back values, identity, reference and pre-edit measurements in the target application. For each corresponding source geometric marker at world x=79+a mm, independent reflected world x in mm is -33-a at baseline, 7-a after edit, and -33-a after restore; compare world y and z unchanged. Compare world-space geometry using both local frames, not an assumed reflected insertion origin."
+    ],
+    "recompute": [
+      "Rebuild the converted assembly and every affected converted dependency in the target application. Record actual driver values, tree, diagnostics, suppression, each occurrence and world-space measurement; compare the changed and unchanged elements to the independently authored edited native control and analytic predictions. For each corresponding source geometric marker at world x=79+a mm, independent reflected world x in mm is -33-a at baseline, 7-a after edit, and -33-a after restore; compare world y and z unchanged. Compare world-space geometry using both local frames, not an assumed reflected insertion origin.",
+      "Save the edited converted output and dependencies, close and hash separately, then fresh-reopen and remeasure using the declared tolerances. Record a refusal, broken source or rebuild error as failure; do not claim a live feature from cached geometry.",
+      "Separately suppress and unsuppress the converted pattern if supported; record actual instance visibility, exact identity, diagnostic and restored suppression state."
+    ],
+    "restore": [
+      "In the target application restore the converted case 2 driver to its original value, then rebuild the converted dependencies and assembly. For each corresponding source geometric marker at world x=79+a mm, independent reflected world x in mm is -33-a at baseline, 7-a after edit, and -33-a after restore; compare world y and z unchanged. Compare world-space geometry using both local frames, not an assumed reflected insertion origin.",
+      "Compare all driver readbacks, affected and unaffected geometry, references, identities, source resolution, count, suppression and diagnostics with the independently authored original control and converted pre-edit baseline using the declared tolerances.",
+      "Save restored converted root and dependencies, close and hash, fresh-reopen and repeat the comparisons. Measure a known healthy native control after the candidate; discard the entire batch if either before or after control fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Proposed for true opposite-hand geometry: compare corresponding world-space geometric markers under (x,y,z) to (2 × plane_x − x,y,z), applying both recorded local frames; reflected insertion origin is a separate unverified hypothesis.",
+        "Catalogue research axes, with applicability unverified: seed occurrences, reference pattern, spacing, count, skips, opposite hand configuration, alignment.",
+        "Catalogue acceptance to retain: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No checked-in scope-specific measurements found. re/Playbook/ShapeCatalog.md § Tier 5 — assemblies lists generic component patterns; Documentation/Changes/Research/Controller/FeatureRecipeSpecs.md § Scope excludes assembly recipes. Neither is a measurement of this scope.",
+        "No exact-scope link was found in the inspected revision planning links. The assignment context describes PR 644 as discovery tooling and PR 236 as bounded rigid assembly publication, not pattern acceptance; recheck current PR state and scope before execution.",
+        "Documentation/Gotchas/Conversion/UnboundPatternDimensions.md records angle-unit provenance risk; Documentation/Gotchas/Conversion/SolidworksAssemblyResolution.md explains why cached meshes do not prove source resolution. Neither measures this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exact vendor UI choices and API member names author and read back this feature on the target version? API member unresolved until supported by a checkout citation and controlled capture.",
+      "What legal ranges, units, normalization, seed inclusion and combinations apply, and what actual diagnostic results from the missing required reference?",
+      "Which catalogue axes—seed occurrences, reference pattern, spacing, count, skips, opposite-hand configuration and alignment—apply independently to this feature and in which modes?",
+      "What component IDs, owners, constraints, configurations, suppression, source-resolution state and topology references persist through save, fresh reopen, edit, recompute and restore?",
+      "How do PR 644 discovery, PR 236 assembly publication, and any related bounded assembly reads interact with this exact recipe? Verify current PR state and scope without implying pattern coverage or native acceptance.",
+      "Where are revision-bound controlled captures, held-out and invalid results, native geometry measurements, offline no-donor conversion evidence, and independent bounded-alpha versus strict-lossless qualification? None was found for this scope.",
+      "When is true opposite-hand geometry a separate file versus configuration, and how do reuse and reflection differ on reopen?",
+      "What are the measured diagnostic, readback and control outcomes for both the missing-reference fixture and the separate numeric study-bound probe? Study bounds do not establish vendor limits."
+    ]
+  }
+}

@@ -1,0 +1,945 @@
+{
+  "_meta": {
+    "family": "family:assembly",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (brief-reported prefix only)",
+    "generated_by": "Hoplite assembly recipe drafter",
+    "scope_ids": [
+      "family:assembly:component-instance",
+      "family:assembly:subassembly",
+      "family:assembly:virtual-component",
+      "family:assembly:flexible-subassembly",
+      "family:assembly:fixed-component",
+      "family:assembly:floating-component",
+      "family:assembly:referenced-configuration",
+      "family:assembly:component-transform",
+      "family:assembly:envelope-component"
+    ],
+    "notes": [
+      "The brief supplies only assignment hash prefix 05dec6e1; direct git show of the assignment revision in the available checkout produced 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1, identical to the inspected checkout. This discrepancy is unresolved; no missing hash was invented.",
+      "All numeric bounds and expectations are proposed research-domain bounds, not established vendor legal limits.",
+      "No checked-in FeatureRecipeSpecs.json recipe covers these exact IDs. Open PR 644 adds discovery/generation tooling rather than written recipes for these IDs; Links.json associates subassembly with PR 236. Open PRs 654, 665 and 242 have related bounded assembly work.",
+      "The supplied evidence-index and implementation-audit cover other families, not these nine. Coverage-audit covers the nine and dependency-map confirms the three distinct catalogue prerequisites.",
+      "Historical snapshot evidence is research data and does not supersede the current read-only instruction or prove production writer availability. No oracle, production conversion, capture or acceptance was run.",
+      "PR 236 includes writer-construction helpers named recipe; inspection shows assembly system/save input construction, not an authored capture recipe for an exact catalogue scope."
+    ]
+  },
+  "family:assembly:component-instance": {
+    "status": "unverified",
+    "name": "Component instance",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Create one asymmetric part with a distinctive editable boss. Insert the same part file the requested number of times in a new assembly, placing occurrence i at x = 20 × i mm. Explicitly float each occurrence. Record separate occurrence IDs and the shared physical definition and reference."
+    ],
+    "controls": [
+      {
+        "name": "instance_count",
+        "unit": "count",
+        "min": 1,
+        "max": 7,
+        "default": 1,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "component-instance-example-1",
+        "values": {
+          "instance_count": 1
+        },
+        "why_distinctive": "One instance establishes the parent and child baseline."
+      },
+      {
+        "id": "component-instance-example-2",
+        "values": {
+          "instance_count": 2
+        },
+        "why_distinctive": "Two instances distinguish occurrence identity from shared definition."
+      },
+      {
+        "id": "component-instance-example-3",
+        "values": {
+          "instance_count": 4
+        },
+        "why_distinctive": "Four instances exercise order and repeated references."
+      }
+    ],
+    "holdout": {
+      "id": "component-instance-holdout",
+      "values": {
+        "instance_count": 7
+      },
+      "why_independent": "Seven instances are different from 1, 2 and 4 and from all their pairwise midpoints; reserve this larger identity set before inferring any ordering rule."
+    },
+    "invalid": {
+      "id": "component-instance-invalid",
+      "values": {
+        "instance_count": 0
+      },
+      "why_invalid": "0 count is outside this recipe's proposed 1–7 count corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "The tree must show separately selectable instances with distinct IDs and placements while the same child reference resolves for each; a missing instance, collapsed identity or wrong path is a failure.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Move the last floating occurrence +7 mm in x without altering its siblings.",
+      "Suppress and unsuppress that occurrence and record its identity and reference at each transition."
+    ],
+    "recompute": [
+      "Rebuild and record the selected occurrence's changed pose, unchanged siblings, shared source, state and diagnostics."
+    ],
+    "restore": [
+      "Restore the original position and unsuppressed state; rebuild, save, close and reopen, then compare each occurrence with its original snapshot."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Live vendor validation",
+          "claim": "Historical SOLIDWORKS 2025 SP5.0 research reports four resolved, unsuppressed references and matching placements, including two nonidentity bases, in one generated mixed assembly. This is not general or current production writer qualification."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "How are repeated occurrence identities allocated and retained through suppression and reorder, and do the pinned-reader changes distinguish instances from shared definitions?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:subassembly": {
+    "status": "unverified",
+    "name": "Subassembly",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Build a chain of the requested number of nested assembly files beneath a root, ending in an asymmetric leaf part with an editable boss; give each child a nonzero local x placement. Keep the baseline rigid, resolved and unsuppressed without mates. Record each sibling path and hash, ordered owner chain and both local and composed world transforms."
+    ],
+    "controls": [
+      {
+        "name": "nested_depth",
+        "unit": "count",
+        "min": 1,
+        "max": 7,
+        "default": 1,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "subassembly-example-1",
+        "values": {
+          "nested_depth": 1
+        },
+        "why_distinctive": "One level establishes direct ownership."
+      },
+      {
+        "id": "subassembly-example-2",
+        "values": {
+          "nested_depth": 2
+        },
+        "why_distinctive": "Two levels distinguish local from composed world placement."
+      },
+      {
+        "id": "subassembly-example-3",
+        "values": {
+          "nested_depth": 4
+        },
+        "why_distinctive": "Four levels exercise recursive owners and complete bundle discovery."
+      }
+    ],
+    "holdout": {
+      "id": "subassembly-holdout",
+      "values": {
+        "nested_depth": 7
+      },
+      "why_independent": "Seven levels differ from 1, 2 and 4 and all pairwise midpoints; the deeper hierarchy is withheld before inferring a recursive rule."
+    },
+    "invalid": {
+      "id": "subassembly-invalid",
+      "values": {
+        "nested_depth": 0
+      },
+      "why_invalid": "0 count is outside this recipe's proposed 1–7 count corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "The tree must show every assembly and leaf in the correct owner chain, resolving every sibling and composing the recorded placements; flattening, missing siblings or incorrect world placement fails.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Edit the deepest leaf boss depth +7 mm without changing placements.",
+      "Suppress then unsuppress the level-one nested occurrence, recording whether the leaf disappears and returns under the same owner."
+    ],
+    "recompute": [
+      "Rebuild the leaf and every ancestor and record changed leaf geometry, composed placement, hierarchy and any errors."
+    ],
+    "restore": [
+      "Restore the leaf depth and unsuppressed state, rebuild and save every affected file, and reopen the root to compare the full chain and geometry."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Live vendor validation",
+          "claim": "Historical SOLIDWORKS 2025 SP5.0 research reports four resolved, unsuppressed references and matching placements, including two nonidentity bases, in one generated mixed assembly. This is not general or current production writer qualification."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "How will this draft coordinate with open PR 236's receipt-gated rigid nested bundle without duplicating its exact measured subset or claiming flexible, suppressed, mated or arbitrary-locator support?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:virtual-component": {
+    "status": "unverified",
+    "name": "Virtual component",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Use the assembly UI to create an internally stored virtual part with an asymmetric boss and place it at the requested x. Record the parent document, occurrence identity, internal owner, displayed reference and actual resolution state without assuming an external filename. Separately author an external part as a healthy comparison."
+    ],
+    "controls": [
+      {
+        "name": "initial_x_mm",
+        "unit": "mm",
+        "min": -80,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "virtual-component-example-1",
+        "values": {
+          "initial_x_mm": 11
+        },
+        "why_distinctive": "11 mm checks internal ownership at a small nonzero offset."
+      },
+      {
+        "id": "virtual-component-example-2",
+        "values": {
+          "initial_x_mm": 23
+        },
+        "why_distinctive": "23 mm changes position while retaining the virtual owner."
+      },
+      {
+        "id": "virtual-component-example-3",
+        "values": {
+          "initial_x_mm": 47
+        },
+        "why_distinctive": "47 mm checks a distinct placement and extent."
+      }
+    ],
+    "holdout": {
+      "id": "virtual-component-holdout",
+      "values": {
+        "initial_x_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; it is withheld before inference."
+    },
+    "invalid": {
+      "id": "virtual-component-invalid",
+      "values": {
+        "initial_x_mm": 121
+      },
+      "why_invalid": "121 mm is outside this recipe's proposed -80–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Read the virtual marker or equivalent property, internal owner, occurrence reference, body and placement; an externalized path, missing part or error absent from the control fails.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Edit the virtual part boss depth +7 mm inside its parent, recording geometry and owner.",
+      "Suppress and unsuppress the occurrence and record its state and reference."
+    ],
+    "recompute": [
+      "Rebuild parent and child and record the changed bounding box, tree, internal ownership and any reference or rebuild diagnostic."
+    ],
+    "restore": [
+      "Restore the boss depth and unsuppressed state, rebuild and save the parent, then close and reopen and compare the internal owner, marker, body and placement."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance.",
+        "No checked-in measured evidence specifically establishing this scope was identified in the inspected files."
+      ]
+    },
+    "unresolved_questions": [
+      "Which saved structure owns a virtual child, and how do renaming, externalization and suppression affect identity and resolution?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:flexible-subassembly": {
+    "status": "unverified",
+    "name": "Flexible subassembly",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Author a subassembly with an asymmetric slider guided over at least the proposed 1–80 mm range. Insert the same subassembly twice and set both occurrences flexible in the UI; drive the first slider to the requested position and leave the second at a recorded baseline. Add a separately inserted rigid occurrence of the same subassembly as comparison. Record owner paths, local and world transforms and actual mate diagnostics."
+    ],
+    "controls": [
+      {
+        "name": "slide_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "flexible-subassembly-example-1",
+        "values": {
+          "slide_mm": 11
+        },
+        "why_distinctive": "11 mm tests independent internal motion."
+      },
+      {
+        "id": "flexible-subassembly-example-2",
+        "values": {
+          "slide_mm": 23
+        },
+        "why_distinctive": "23 mm changes one internal position while the second occurrence remains at baseline."
+      },
+      {
+        "id": "flexible-subassembly-example-3",
+        "values": {
+          "slide_mm": 47
+        },
+        "why_distinctive": "47 mm exercises larger travel without changing the source definition."
+      }
+    ],
+    "holdout": {
+      "id": "flexible-subassembly-holdout",
+      "values": {
+        "slide_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and pairwise midpoints 17, 29 and 35; it is independently held out."
+    },
+    "invalid": {
+      "id": "flexible-subassembly-invalid",
+      "values": {
+        "slide_mm": 0
+      },
+      "why_invalid": "0 mm is outside this recipe's proposed 1–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Read each flexible marker, slider position, parent occurrence identity and tree; unexpectedly shared motion, a rigid lock or a mate error differs from the healthy control.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Move the first occurrence's slider +7 mm along its guide, without moving the second; record both internal transforms.",
+      "Suppress and unsuppress the first occurrence and observe whether its flexible marker and references return."
+    ],
+    "recompute": [
+      "Rebuild and record both slider positions, parent transforms and mate diagnostics; compare actual motion with the rigid control without presuming its permitted behavior."
+    ],
+    "restore": [
+      "Return the first slider to its original position and unsuppress it; rebuild, save, close and reopen the complete bundle, then compare both occurrence-specific poses and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance.",
+        "No checked-in measured evidence specifically establishing this scope was identified in the inspected files."
+      ]
+    },
+    "unresolved_questions": [
+      "How are occurrence-specific flexible states serialized and reopened? Open PR 236 explicitly rejects flexible components, so this is outside its rigid receipt boundary.",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:fixed-component": {
+    "status": "unverified",
+    "name": "Fixed component",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Insert an asymmetric external part with an editable boss, set x to the requested placement and explicitly fix the occurrence using the UI. Separately insert a floating control with no mates and a distinct identity; record both poses and states."
+    ],
+    "controls": [
+      {
+        "name": "initial_x_mm",
+        "unit": "mm",
+        "min": -80,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "fixed-component-example-1",
+        "values": {
+          "initial_x_mm": 11
+        },
+        "why_distinctive": "11 mm checks a fixed part away from the origin."
+      },
+      {
+        "id": "fixed-component-example-2",
+        "values": {
+          "initial_x_mm": 23
+        },
+        "why_distinctive": "23 mm separates fixed state from a fixed-origin placement."
+      },
+      {
+        "id": "fixed-component-example-3",
+        "values": {
+          "initial_x_mm": 47
+        },
+        "why_distinctive": "47 mm tests another location with the same fixed property."
+      }
+    ],
+    "holdout": {
+      "id": "fixed-component-holdout",
+      "values": {
+        "initial_x_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; it is reserved before inference."
+    },
+    "invalid": {
+      "id": "fixed-component-invalid",
+      "values": {
+        "initial_x_mm": 121
+      },
+      "why_invalid": "121 mm is outside this recipe's proposed -80–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Read the fixed marker or property and position; compare an attempted drag with the movement of the separate floating control. Record the actual UI response and diagnostic.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Attempt to drag the fixed occurrence +7 mm and record its pose; move the floating control +7 mm.",
+      "Edit the fixed child's boss depth +7 mm, then suppress and unsuppress the target."
+    ],
+    "recompute": [
+      "Rebuild and record the fixed target's pose, changed child geometry, restored suppression state, control movement and any diagnostics."
+    ],
+    "restore": [
+      "Restore the child depth and floating control position, leave the target fixed and unsuppressed, rebuild, save and reopen, then compare marker, pose and geometry."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Representability gate",
+          "claim": "The research report says its bounded controlled author and generated validation occurrences were floating; it limits the observed state set and does not establish general fixed or floating qualification."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "How is fixed state distinguished from occurrence IDs and transforms across configurations and reopen? Open PR 242 describes only one fixed occurrence.",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:floating-component": {
+    "status": "unverified",
+    "name": "Floating component",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Insert an asymmetric part into the parent, explicitly make it floating with no mates and place it at the requested x. Insert a separate fixed occurrence as a control; record both identities and states."
+    ],
+    "controls": [
+      {
+        "name": "initial_x_mm",
+        "unit": "mm",
+        "min": -80,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "floating-component-example-1",
+        "values": {
+          "initial_x_mm": 11
+        },
+        "why_distinctive": "11 mm establishes mobility away from the origin."
+      },
+      {
+        "id": "floating-component-example-2",
+        "values": {
+          "initial_x_mm": 23
+        },
+        "why_distinctive": "23 mm varies initial placement without changing floating state."
+      },
+      {
+        "id": "floating-component-example-3",
+        "values": {
+          "initial_x_mm": 47
+        },
+        "why_distinctive": "47 mm exercises a distinct initial extent."
+      }
+    ],
+    "holdout": {
+      "id": "floating-component-holdout",
+      "values": {
+        "initial_x_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; reserve it before rule inference."
+    },
+    "invalid": {
+      "id": "floating-component-invalid",
+      "values": {
+        "initial_x_mm": 121
+      },
+      "why_invalid": "121 mm is outside this recipe's proposed -80–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Record the floating property and pose; compare its drag response with the separate fixed control and record actual errors.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Drag the floating occurrence +7 mm in x and attempt the same move on the fixed control; record both poses.",
+      "Suppress and unsuppress the floating occurrence, recording its state and identity."
+    ],
+    "recompute": [
+      "Rebuild and record the changed floating pose, fixed control pose, identities, resolution, bounding boxes and diagnostics."
+    ],
+    "restore": [
+      "Return the floating occurrence to its original pose and unsuppressed state, rebuild, save and reopen; compare both poses and state markers with baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Representability gate",
+          "claim": "The research report says its bounded controlled author and generated validation occurrences were floating; it limits the observed state set and does not establish general fixed or floating qualification."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "Which mobility state and pose survive dragging, rebuild, suppression and fresh reopen, and how does the historical bounded observation generalize?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:referenced-configuration": {
+    "status": "unverified",
+    "name": "Referenced configuration",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Author one asymmetric part with two named configurations: baseline has 5 mm boss depth and alternate has the requested depth. Insert the same file twice, selecting baseline on the first and alternate on the second; record both IDs, selected names, shared source path and actual dimensions."
+    ],
+    "controls": [
+      {
+        "name": "alternate_boss_depth_mm",
+        "unit": "mm",
+        "min": 1,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "referenced-configuration-example-1",
+        "values": {
+          "alternate_boss_depth_mm": 11
+        },
+        "why_distinctive": "11 mm distinguishes the alternate geometry from the 5 mm baseline."
+      },
+      {
+        "id": "referenced-configuration-example-2",
+        "values": {
+          "alternate_boss_depth_mm": 23
+        },
+        "why_distinctive": "23 mm varies the selected configuration without changing its shared path."
+      },
+      {
+        "id": "referenced-configuration-example-3",
+        "values": {
+          "alternate_boss_depth_mm": 47
+        },
+        "why_distinctive": "47 mm creates a larger geometry contrast between instances."
+      }
+    ],
+    "holdout": {
+      "id": "referenced-configuration-holdout",
+      "values": {
+        "alternate_boss_depth_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; reserve the part before deriving configuration rules."
+    },
+    "invalid": {
+      "id": "referenced-configuration-invalid",
+      "values": {
+        "alternate_boss_depth_mm": 0
+      },
+      "why_invalid": "0 mm is outside this recipe's proposed 1–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "The occurrences must display the intended configuration names and differing boss dimensions or bounding boxes while referring to one child file; a swapped selection, missing configuration or unchanged geometry is a failure.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Switch the second occurrence from alternate to baseline and back, recording both selections.",
+      "Edit only the alternate boss depth +7 mm; suppress and unsuppress the second occurrence."
+    ],
+    "recompute": [
+      "Rebuild and compare each occurrence's selected configuration, boss dimension, bounding box and errors; record whether only the alternate geometry changes after its edit."
+    ],
+    "restore": [
+      "Restore alternate boss depth and unsuppressed state, rebuild and save parent and child, then close and reopen and compare both names, geometry and source path."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance.",
+        "No checked-in measured evidence specifically establishing this scope was identified in the inspected files."
+      ]
+    },
+    "unresolved_questions": [
+      "How are per-occurrence configuration selections and dimensions bound to a shared source, and what happens when a selected configuration is missing? PR 236 is limited to receipt-matched selections.",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:component-transform": {
+    "status": "unverified",
+    "name": "Component transform",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Insert a floating asymmetric part with no mates; set local translation to (x, -13, 19) mm and a 37-degree rotation about the parent z axis. Use a nested parent with recorded nonidentity pose so composition is observable. Record the actual matrices, coordinate convention and units. Create an independently authored identity-orientation assembly as comparison."
+    ],
+    "controls": [
+      {
+        "name": "translation_x_mm",
+        "unit": "mm",
+        "min": -80,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "component-transform-example-1",
+        "values": {
+          "translation_x_mm": 11
+        },
+        "why_distinctive": "11 mm combines small x with signed y and rotation."
+      },
+      {
+        "id": "component-transform-example-2",
+        "values": {
+          "translation_x_mm": 23
+        },
+        "why_distinctive": "23 mm varies one translation while retaining the nonidentity basis."
+      },
+      {
+        "id": "component-transform-example-3",
+        "values": {
+          "translation_x_mm": 47
+        },
+        "why_distinctive": "47 mm exercises a larger displacement and bounding-box shift."
+      }
+    ],
+    "holdout": {
+      "id": "component-transform-holdout",
+      "values": {
+        "translation_x_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; withhold it before inferring transforms."
+    },
+    "invalid": {
+      "id": "component-transform-invalid",
+      "values": {
+        "translation_x_mm": 121
+      },
+      "why_invalid": "121 mm is outside this recipe's proposed -80–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Read local and world matrices, transformed asymmetric landmarks, bounding box and centre of mass; a transposed or absent rotation, wrong sign or wrong parent composition differs from the control.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Move the occurrence +7 mm along parent x while leaving the rotation and parent transform unchanged.",
+      "Suppress and unsuppress the occurrence and record local and world transformations."
+    ],
+    "recompute": [
+      "Rebuild and compare matrices and at least two asymmetric geometry landmarks; distinguish a correct translated result from unchanged, mirrored or incorrectly rotated geometry."
+    ],
+    "restore": [
+      "Restore the original x and unsuppressed state, rebuild, save and reopen, then compare matrices, landmarks and geometry with baseline."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/AssemblyClosure.md",
+          "section": "Live vendor validation",
+          "claim": "Historical SOLIDWORKS 2025 SP5.0 research reports four resolved, unsuppressed references and matching placements, including two nonidentity bases, in one generated mixed assembly. This is not general or current production writer qualification."
+        }
+      ],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance."
+      ]
+    },
+    "unresolved_questions": [
+      "What are native matrix convention, precision, units, parent composition and tolerances across rotations and versions beyond the historical bounded observation?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  },
+  "family:assembly:envelope-component": {
+    "status": "unverified",
+    "name": "Envelope component",
+    "prerequisites": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "setup": [
+      "Proposed research only: reserve one licensed native oracle; create independently authored source models and measure a known-good control before and after each batch. No native capture is performed by this draft.",
+      "Use millimetres and record vendor build, locale, project revision, exact scope, source and every companion file SHA-256 after close, requested inputs and native readback. Use isolated absolute paths and healthy control pairs.",
+      "For every sample record instance identity, complete parent occurrence chain, path or internal owner, local and world transforms, selected configuration, suppression and resolution; also record tree, diagnostics, body count, bounds and meaningful mass or volume and centre of mass.",
+      "For strict qualification separately generate from a neutral model without CAD runtime, vendor kernel, network or donor bytes; record source, output and companion hashes and compare in fresh target processes. A bounded alpha receipt is not strict lossless acceptance.",
+      "Insert an asymmetric part, mark its occurrence as an envelope, explicitly float it through the UI and place it at the requested x. Insert a separately identifiable ordinary occurrence as control. Record owner, path, selection and configuration and actual mass or bill-of-materials inclusion settings rather than assuming defaults."
+    ],
+    "controls": [
+      {
+        "name": "initial_x_mm",
+        "unit": "mm",
+        "min": -80,
+        "max": 80,
+        "default": 11,
+        "notes": "Proposed corpus bound only, not a measured vendor limit. All other settings are fixed by setup except the explicit edit and state transitions."
+      }
+    ],
+    "examples": [
+      {
+        "id": "envelope-component-example-1",
+        "values": {
+          "initial_x_mm": 11
+        },
+        "why_distinctive": "11 mm locates the envelope separately from the ordinary occurrence."
+      },
+      {
+        "id": "envelope-component-example-2",
+        "values": {
+          "initial_x_mm": 23
+        },
+        "why_distinctive": "23 mm varies placement without changing identity or reference."
+      },
+      {
+        "id": "envelope-component-example-3",
+        "values": {
+          "initial_x_mm": 47
+        },
+        "why_distinctive": "47 mm changes the potential spatial influence on bounds."
+      }
+    ],
+    "holdout": {
+      "id": "envelope-component-holdout",
+      "values": {
+        "initial_x_mm": 31
+      },
+      "why_independent": "31 mm differs from 11, 23 and 47 and their pairwise midpoints 17, 29 and 35; it is withheld before inference."
+    },
+    "invalid": {
+      "id": "envelope-component-invalid",
+      "values": {
+        "initial_x_mm": 121
+      },
+      "why_invalid": "121 mm is outside this recipe's proposed -80–80 mm corpus bounds; no vendor-global illegality is asserted."
+    },
+    "expected_refusal": "The proposed recipe harness must reject the out-of-bound request before output creation or mutation, with a bound diagnostic. The healthy in-range control remains eligible for authoring. Record native rejection, normalization, clamp, hang or crash separately rather than asserting the application must refuse.",
+    "saved_observations": [
+      "Record envelope marker, owner, display and selection behavior, actual inclusion settings and resulting mass or bill-of-materials values beside the ordinary occurrence; a lost marker or contradictory setting fails.",
+      "Record the ordered tree, full parent chain, path or internal owner, configuration, suppression and resolution, local/world placement and diagnostics. A missing node, incorrect owner, pose or unresolved reference differs from the healthy control.",
+      "Compare body count, bounding box and meaningful mass or volume and centre of mass against the matching healthy control; geometric mismatches or new diagnostics are failures to investigate."
+    ],
+    "reopened_observations": [
+      "Close every document and reopen the entire saved bundle in a fresh native process at its recorded locator. Compare the same tree, identity, owner, path, configuration, state, transforms, geometry and diagnostics with saved and independently authored healthy-control observations.",
+      "Compare source and generated output in separate fresh processes once an eligible offline writer exists; absence of a writer is not an output pass."
+    ],
+    "driving_edit": [
+      "Move the floating envelope +7 mm in x, leaving the ordinary occurrence unchanged, and record pose and envelope property.",
+      "Suppress and unsuppress the envelope and record tree, inclusion settings and measured values."
+    ],
+    "recompute": [
+      "Rebuild and compare the envelope marker, placement, ordinary occurrence and recorded inclusion settings and values; investigate unexpected differences or diagnostics."
+    ],
+    "restore": [
+      "Return the envelope to its original placement and unsuppressed state, rebuild, save and reopen, and compare marker, body, placement and inclusion settings."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All setup, numeric bounds, cases, observations and acceptance expectations here are unverified proposals.",
+        "Use healthy controls around native batches and independently authored held-out cases. Offline output must be generated without donor bytes, CAD runtime, vendor kernel or network; require fresh native open, edit, rebuild, save and reopen and revision-bound source/output/companion hashes.",
+        "Planning Links.json#ScopeLinks links only subassembly to open PR 236's receipt-gated writer. PR 236's proposed baseline excludes mates, flexible or suppressed components, extra native semantics and assembly stream output; exact namespace, ordered members, configurations, links, sizes and digests must match before staging. PR 242 proposes a separate exact-receipt planar mate pair with one fixed occurrence. PRs 654 and 665 are bounded research readers, not native acceptance.",
+        "No checked-in measured evidence specifically establishing this scope was identified in the inspected files."
+      ]
+    },
+    "unresolved_questions": [
+      "Which envelope, display, mass and bill-of-materials semantics persist or are derived, and do they vary by configuration or native version?",
+      "Which native authoring and readback API members apply? API member unresolved; the UI actions are proposed.",
+      "What are actual vendor-valid domains, version-specific suppression and resolution transitions, and measurement tolerances for the proposed controls?",
+      "How will independently authored held-out sources and a donor-free offline output be accepted without confusing research receipts, the current read-only boundary, bounded alpha and strict lossless qualification?",
+      "How do the bounded pinned assembly reader and component-link work in open PRs 654 and 665 affect source identity and missing-reference handling without implying native acceptance?"
+    ]
+  }
+}

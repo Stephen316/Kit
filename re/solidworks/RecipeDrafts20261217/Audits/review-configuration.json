@@ -1,0 +1,446 @@
+{
+  "_meta": {
+    "reviewed_file": "/tmp/recipe-drafts/configuration.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "review_method": "Read every scope and cited measured source section; checked named API members, controls, cases and observation/edit order. No CAD session or native measurement was performed; all proposed thresholds are unverified.",
+    "evidence_audit": "All four measured entries are supported at their cited source sections. The configuration gotcha demonstrates neutral inactive-to-active dispatch and expressly leaves native multi-configuration evidence open. No named SOLIDWORKS API members were found. All ten statuses are unverified and each has three distinct examples.",
+    "findings": [
+      {
+        "field": "catalogue_sha256_assignment",
+        "severity": "high",
+        "issue": "The draft asserts a complete assignment catalogue SHA-256 although the supplied brief gives only 05dec6e1... and the draft's own notes say the full digest was not supplied. Its suffix is unsupported by the reviewed inputs.",
+        "suggested_fix": "Recover and cite the original assignment catalogue or record only the supplied prefix with an explicit full-digest-unavailable marker."
+      }
+    ],
+    "tolerance_note": "Proposed thresholds below are starting values, not measured vendor tolerances. Calibrate against repeated healthy native controls before treating them as acceptance criteria."
+  },
+  "family:configuration:configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "invalid",
+        "severity": "high",
+        "issue": "variant_reference is not a declared control or connected to an authored active-reference input; the missing configuration fixture is not defined.",
+        "suggested_fix": "Construct or inject an unresolved active reference into a concrete input, or use a stated out-of-range control and identify which layer refuses it."
+      },
+      {
+        "field": "controls",
+        "severity": "medium",
+        "issue": "variant_width is described as distinct from base_width, but the ranges overlap and the inequality is not enforced.",
+        "suggested_fix": "Declare and validate base_width != variant_width for valid cases and edits."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record active marker and width in mm for Base and Variant; switch Base → inactive Variant → Base. With D=11 mm and the cut suppressed, volume is 209W mm³, center is (W/2,9.5,5.5) mm; after a Variant-only +5 mm edit its volume increases by 1045 mm³ and Base is unchanged.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:derived-configuration": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "driving_edit/recompute",
+        "severity": "high",
+        "issue": "Inheritance and override indicators are unspecified, and the generic cut probe requires other configurations to remain unchanged despite possible inherited suppression.",
+        "suggested_fix": "Capture the native parent/override indicators; edit parent depth and child width separately, rebuild and compare source and output in each configuration. Test inherited cut propagation separately rather than assuming isolation."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record the parent-child relation and native width-override/depth-inheritance indicators exactly. Before and after the parent edit measure Base and Child width and depth in mm: expected edited Base (base_width+5,13), Child (variant_width,13), with volume 19×width×depth mm³; baseline D=11 mm.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:design-table": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "A missing workbook is not established as an intrinsically invalid native part; cached values may still open. Fixture removal order and a converter live-link preservation contract are absent.",
+        "suggested_fix": "Save and hash a valid linked part/workbook; create healthy and negative copies and remove only the required workbook from the latter. Define and check the converter missing-dependency refusal separately from native application behavior."
+      },
+      {
+        "field": "driving_edit/restore",
+        "severity": "medium",
+        "issue": "The workbook edited after reopening is not explicitly an output-side copy; editing the sole source workbook compromises comparison.",
+        "suggested_fix": "Use separate source and output workbooks, record hashes and resolved links, edit the output copy only, restore its cell, and verify the original source is unchanged."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record workbook identity/hash, exact relative link, configuration-row/width-column bindings and values in mm. After output Variant cell +5 mm and refresh, require Variant volume 209×(variant_width+5) mm³ and Base volume 209×base_width mm³; record update and link diagnostics.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:configuration-table": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "medium",
+        "issue": "Visible table rows alone do not distinguish a separately persisted table object from a reconstructed editing view, although the draft asks which exists.",
+        "suggested_fix": "Test the visible mapping and live edit, and leave separate-object persistence unresolved unless a specific native observation can prove it."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Compare exact configuration-row and width-dimension owner mappings, row values in mm and active marker at save and reopen. Change only Variant's cell by +5 mm; compare Variant volume 209×(variant_width+5) and Base volume 209×base_width mm³.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:global-variable": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "reopened_observations",
+        "severity": "medium",
+        "issue": "The variable owner and binding are not tied to a concrete native inspection surface or exact expression/unit comparisons.",
+        "suggested_fix": "Record the variable editor row, expression text and unit, dependent dimension expression and their identities before/after reopen, then edit the variable and rebuild."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Read Span and dependent width expression in the native variable/equation editor; compare names, expressions, units and target exactly, and evaluated lengths in mm to proposed tolerance. Span=width gives 209×width mm³; Span+5 gives width+5 and 209×(width+5) mm³.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:equation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "holdout",
+        "severity": "medium",
+        "issue": "Holdout divisor 7 is a half-step extrapolation beyond examples 2, 4, 6.",
+        "suggested_fix": "Choose an independently selected legal integer distinct from the examples and their pairwise midpoints, or revise examples/domain."
+      },
+      {
+        "field": "controls",
+        "severity": "medium",
+        "issue": "The divisor is described as integer, but min/max do not alone enforce integrality.",
+        "suggested_fix": "Explicitly validate an integer divisor in {2,3,4,5,6,7,8}."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record equation text, dimension owner references and driving/dependent roles exactly in the native editor at save and reopen. Measure W and D=W/K in mm and volume 19W²/K mm³; after width+5 compare D=(W+5)/K and volume 19(W+5)²/K mm³.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:dimension-link": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "reopened_observations",
+        "severity": "medium",
+        "issue": "The draft does not name a native observation that distinguishes a linked group from two independently equal dimensions.",
+        "suggested_fix": "Capture the group name and member names in the native link editor or available equivalent and edit each member separately to verify the other follows."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record link-group identity and its two dimension-member names exactly. Measure width and depth in mm: at W, volume is 19W² mm³; after editing to W+5, both dimensions are W+5 and volume is 19(W+5)² mm³.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:configuration-specific-parameter": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "high",
+        "issue": "The negative case adds a malformed reference or graph to values, but setup never constructs that invalid source or converter input. Therefore the stated rejection and unchanged output are not exercisable as written.",
+        "suggested_fix": "Define the actual input schema, injection or fixture construction, operation expected to refuse, failure status and diagnostic; compare an otherwise identical valid input and verify the destination is unchanged. Distinguish authoring refusal from converter refusal."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "A +5 mm driving edit can exceed the declared maximum for a legal initial width; the allowed edited-state domain is unspecified.",
+        "suggested_fix": "Require initial values to leave 5 mm headroom, explicitly extend the edited-state domain, or select a bounded signed edit."
+      },
+      {
+        "field": "controls",
+        "severity": "medium",
+        "issue": "The width ranges overlap although the notes require distinct values, potentially hiding an incorrect global edit.",
+        "suggested_fix": "Enforce base_width != variant_width for every valid case and ensure the edited values stay observably distinct."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record exact configuration names, one width-dimension owner, edit scopes and per-configuration values in mm. Initial volumes are 209×base_width and 209×variant_width mm³; after Variant-only +5, Base remains unchanged and Variant is 209×(variant_width+5) mm³.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:configuration-specific-suppression": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "controls/invalid/expected_refusal",
+        "severity": "high",
+        "issue": "Mask 4 is outside 0–3, but suppression_mask is an abstract recipe parameter, not an identified native or converter input, so the layer expected to reject it is unclear.",
+        "suggested_fix": "Validate integer mask 4 at the generator input before authoring, record status/diagnostic and unchanged destination against a healthy mask. Test converter refusal only with a concrete invalid native or neutral representation."
+      },
+      {
+        "field": "controls",
+        "severity": "medium",
+        "issue": "Bitmask min/max alone also allow noninteger values.",
+        "suggested_fix": "Declare and validate exactly the integer domain {0,1,2,3}, with bit meanings."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "For each named configuration record the cut feature state exactly against its mask bit. Volume is 209W mm³ suppressed and (19W−4π)×11 mm³ active. Variant-only toggling changes Variant volume by signed 44π mm³; Base state and volume remain unchanged.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  },
+  "family:configuration:design-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "Width 49 mm is a simple half-step extrapolation from examples: 49 = 43 + (43 − 31)/2; it is beyond every example. Different and not a midpoint does not establish the requested nontrivial independence.",
+        "suggested_fix": "Choose a seeded legal width inside the example span, different from every example and pairwise midpoint, and reserve the whole case from inference."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "high",
+        "issue": "The recipe requests recorded geometry tolerances but supplies no numerical tolerance or comparison rule, so the proposed observations are not reproducible pass/fail checks.",
+        "suggested_fix": "Specify native quantities, units and explicit absolute/relative tolerances, calibrated against repeated healthy controls, and exact comparisons for discrete state."
+      },
+      {
+        "field": "holdout",
+        "severity": "high",
+        "issue": "sample_count 5 trivially continues example counts 2, 3, 4, and lower_width 49 is a half-step extrapolation.",
+        "suggested_fix": "Select independently seeded legal values not equal to an example, pairwise midpoint or trivial continuation; change examples/domain if required."
+      },
+      {
+        "field": "driving_edit/recompute",
+        "severity": "high",
+        "issue": "The driving edit runs the study immediately, yet recompute asks to observe stale results before that run. Baseline sample results are also requested without first running a baseline study.",
+        "suggested_fix": "Run and record a baseline; edit the bound; capture stale status before rerunning; run and compare all samples and optimum; restore and rerun or explicitly record stale state."
+      },
+      {
+        "field": "controls/driving_edit",
+        "severity": "medium",
+        "issue": "sample_count lacks an enforced integer domain and lower_width+2 can exceed the maximum 60 mm.",
+        "suggested_fix": "Validate integer count 2–10 and leave 2 mm edit headroom or declare the edited-state domain."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "medium",
+        "issue": "The inverted interval also violates both independent width bounds, so a generic out-of-range diagnostic does not demonstrate the ordering check.",
+        "suggested_fix": "Use separate overlapping individual ranges and lower>upper to isolate interval ordering, or explicitly accept and identify individual-bound rejection."
+      }
+    ],
+    "measurement_definitions": [
+      "Proposed, subject to healthy-control calibration: body count exactly 1; bounding-box min/max and center-of-mass components in mm within max(0.000001 mm, 1e-8 × relevant magnitude); volume in mm³ within max(0.00001 mm³, 1e-8 × expected magnitude). Record application build, read-back internal metres/m³, display units and diagnostics.",
+      "At baseline, after edit/rebuild, and after restore/save/reopen compare feature name/type/order, owner references, active and suppressed states, load/rebuild errors and body count exactly. Measure healthy controls before and after and discard the batch if either fails.",
+      "Record native study owner, integer count, bound values in mm, objective and freshness/run status exactly. For i=0…N−1 measure each width lower+i(upper−lower)/(N−1) mm and volume 209×width mm³; compare minimum to 209×lower mm³, and repeat after bound+2 and rerun.",
+      "For a centered 2 mm radius through-cut use (19W−4π)D mm³ active versus 19WD mm³ suppressed, a signed difference of 4πD mm³. Bounding box is (0,0,0)–(W,19,D) mm and center is (W/2,9.5,D/2) mm, provided the proposed axes and centered feature are actually authored. Use the current state's D."
+    ]
+  }
+}

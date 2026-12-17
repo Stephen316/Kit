@@ -1,0 +1,1052 @@
+{
+  "_meta": {
+    "family": "family:assemblyrefs",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite recipe-drafting subagent",
+    "notes": [
+      "Catalogue file re/solidworks/PlannerCatalog/Sources/FeaturePlan.json is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55; sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes; the discrepancy is unresolved.",
+      "All bounds, geometry, behaviors, state combinations, formulas and tolerances are proposed hypotheses, not vendor measurements or established legal domains. Record unavailable operations and combinations; do not substitute different features or claim verification.",
+      "The catalogue lists owner, context path, update policy, lock break state, virtual storage and cycle detection as research axes. Record applicability and offered combinations; cycle and irreversible break attempts use separate disposable copies.",
+      "The supplied planning-links snapshot has no exact assemblyrefs scope claims. The supplied PR 236 and PR 644 descriptions concern bounded rigid assemblies and offline recipe discovery, respectively, not native verification of these recipes. Other cited PR interactions are leads requiring current evidence, not verified scope claims.",
+      "For future capture use exclusive oracle ownership and healthy controls before and after each batch; discard the batch if either fails. Record native version, locale, units, manifests, source/output and referenced-document SHA-256 hashes, selected entities, occurrence paths, transforms, suppression, errors and domain measurements. Convert offline without CAD runtime, vendor kernel, network or donor bytes; open the converted bundle in a fresh target-application process and measure edit/rebuild/restore. Bounded coverage is not strict lossless qualification; no native run was performed."
+    ],
+    "scope_ids": [
+      "family:assemblyrefs:in-context-feature",
+      "family:assemblyrefs:external-reference",
+      "family:assemblyrefs:assembly-layout",
+      "family:assemblyrefs:layout-sketch",
+      "family:assemblyrefs:smart-component",
+      "family:assemblyrefs:mate-reference",
+      "family:assemblyrefs:derived-assembly"
+    ],
+    "revision_log": {
+      "family:assemblyrefs:in-context-feature": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:external-reference": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:assembly-layout": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:layout-sketch": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:smart-component": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance.",
+          "Keep the post-insertion smart-hole driver unresolved; unavailable driver fails the check rather than substituting another feature."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:mate-reference": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance."
+        ],
+        "findings_rejected": []
+      },
+      "family:assemblyrefs:derived-assembly": {
+        "findings_addressed": [
+          "Make geometry and context/storage/lock factors explicit per example; reserve a non-midpoint/non-extrapolated holdout before analysis.",
+          "Define an executable invalid fixture, observable recipe refusal and separate native behavior from validator expectations.",
+          "Quantify saved and reopened geometry, placement, mass properties, counts, references and diagnostics with provisional numeric tolerances.",
+          "Sequence converted-output target-application before/edit/rebuild/restore/reopen measurements; bounded ±5 mm driver edit replaces out-of-range +7 mm.",
+          "Keep measured evidence empty and status unverified; mark PR boundaries as leads, not native acceptance.",
+          "Keep the catalogue meaning of derived assembly unresolved before capture."
+        ],
+        "findings_rejected": []
+      }
+    }
+  },
+  "family:assemblyrefs:in-context-feature": {
+    "status": "unverified",
+    "name": "In context feature",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create a source plate with a stable straight edge of length W and a separate owner block 60 x 20 x 4 mm in an assembly; locate the source edge over the block with a recorded occurrence transform.",
+      "Edit the owner in assembly context and create a 3 mm high boss from a W x 6 mm rectangle on the block top face driven by the source edge. Keep it entirely inside the face and record the owner, edge identity and feature history.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "source_edge_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "in-context-feature-root",
+        "values": {
+          "source_edge_width": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "in-context-feature-virtual",
+        "values": {
+          "source_edge_width": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "in-context-feature-locked",
+        "values": {
+          "source_edge_width": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "in-context-feature-holdout",
+      "values": {
+        "source_edge_width": 11,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 11 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "in-context-feature-invalid",
+      "values": {
+        "source_edge_width": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive-width domain and cannot form the intended rectangle."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the source plate edge width to 0 mm before creating the linked boss; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming source_edge_width and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record the owning occurrence path, referenced edge identity, dependency status, feature tree node, selected update/lock state, component storage, body count, volume and bounding box. Proposed owner volume is 4800 + 18W mm3; missing geometry, unresolved references or a different volume fail against the healthy control.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure boss width W mm and owner volume 4800 + 18W mm³; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen the complete assembly bundle and compare owner, edge identity, feature definition, reference state, body count and volume; a missing or silently rebound edge differs from the saved control.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: boss width W mm and owner volume 4800 + 18W mm³; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: boss width W mm and owner volume 4800 + 18W mm³, reference identities and errors. Let W be the saved source_edge_width in mm.",
+      "On the converted output edit the source edge driving dimension in the converted source component from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: boss width W + Δ mm and owner volume 4800 + 18(W + Δ) mm³.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: boss width W mm and owner volume 4800 + 18W mm³. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PR 654 and PR 665 cover pinned assembly/component reads, while PR 236 covers bounded rigid assembly writing; none establishes in-context feature semantics."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions and API members create and interrogate this exact in-context edge dependency? API member unresolved.",
+      "Which owner paths, update policies, locks, breaks, virtual storage and cycle responses are supported together?",
+      "Can PR 654/665 preserve the dependent feature and can PR 236 represent it without flattening or donor data?"
+    ]
+  },
+  "family:assemblyrefs:external-reference": {
+    "status": "unverified",
+    "name": "External reference",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an external source plate with a straight edge W mm long and an owner part containing a 60 x 20 x 4 mm block; place both in an assembly and record their transforms.",
+      "Create a 3 mm high owner boss from a W x 6 mm rectangle linked to the source edge, wholly within the block. Record source document identity, path, occurrence path, selected edge, owning feature and update policy.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "source_edge_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "external-reference-root",
+        "values": {
+          "source_edge_width": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "external-reference-virtual",
+        "values": {
+          "source_edge_width": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "external-reference-locked",
+        "values": {
+          "source_edge_width": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "external-reference-holdout",
+      "values": {
+        "source_edge_width": 19,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 19 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "external-reference-invalid",
+      "values": {
+        "source_edge_width": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside this proposed domain and degenerates the dependent rectangle."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the external source plate edge width to 0 mm before creating the linked boss; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming source_edge_width and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record exact source and owner identities, source path, selected edge, external-reference state, update policy, lock/break state, storage, tree and volume. Proposed owner volume is 4800 + 18W mm3; missing or rebound links differ from the healthy control.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure boss width W mm and owner volume 4800 + 18W mm³; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen all documents and compare resolved source identity, paths, link state, boss definition and volume. Explicitly diagnose a missing or wrongly resolved source instead of counting cached geometry as success.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: boss width W mm and owner volume 4800 + 18W mm³; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: boss width W mm and owner volume 4800 + 18W mm³, reference identities and errors. Let W be the saved source_edge_width in mm.",
+      "On the converted output edit the source edge driving dimension in the converted source component from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: boss width W + Δ mm and owner volume 4800 + 18(W + Δ) mm³.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: boss width W mm and owner volume 4800 + 18W mm³. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PR 665 links pinned part documents but leaves full component semantics and native acceptance unqualified; PR 654 records missing nested-source refusal. Neither proves a feature-level external reference."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions and API members create and interrogate the exact feature-level external reference? API member unresolved.",
+      "How do moved or missing source files, lock/break, virtual storage, update policy and cycles interact?",
+      "Do PR 654/665 preserve feature-level source references rather than only component-document links?"
+    ]
+  },
+  "family:assemblyrefs:assembly-layout": {
+    "status": "unverified",
+    "name": "Assembly layout",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an assembly layout with two named anchor points constrained horizontally W mm apart and one fixed at the layout origin.",
+      "Associate distinguishable 10 x 10 x 5 mm components with those anchors if the layout workflow allows it; retain selected identities and full occurrence paths. Do not substitute ordinary placement if layout association is unavailable.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "anchor_spacing",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-layout-root",
+        "values": {
+          "anchor_spacing": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "assembly-layout-virtual",
+        "values": {
+          "anchor_spacing": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "assembly-layout-locked",
+        "values": {
+          "anchor_spacing": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-layout-holdout",
+      "values": {
+        "anchor_spacing": 22,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 22 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "assembly-layout-invalid",
+      "values": {
+        "anchor_spacing": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive-separation domain."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the two-anchor separation to 0 mm; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming anchor_spacing and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record the layout tree node, owner, occurrence and reference paths, anchor coordinates, association endpoints, lock state and rebuild errors. Proposed horizontal anchor separation is W mm; collapsed anchors or a missing layout differ from the control.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure anchor separation W mm and associated component positions; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen the complete bundle and compare layout identity, anchor coordinates, component associations and transforms. An unresolved or frozen association is not a live layout.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: anchor separation W mm and associated component positions; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: anchor separation W mm and associated component positions, reference identities and errors. Let W be the saved anchor_spacing in mm.",
+      "On the converted output edit the anchor-spacing driving dimension in the converted layout from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: anchor separation W + Δ mm and associated movable component displacement Δ mm.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: anchor separation W mm and associated component positions. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PR 236 addresses rigid nested placement and excludes extra native semantics; PR 644 provides discovery tooling rather than an authored layout recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "What native layout workflow associates anchors with components, and what API members expose it? API member unresolved.",
+      "Which layout owners, nested paths, virtual storage, locking and cyclic-reference operations are actually supported?",
+      "Can the layout association remain editable through offline conversion despite PR 236's rigid-assembly boundary?"
+    ]
+  },
+  "family:assemblyrefs:layout-sketch": {
+    "status": "unverified",
+    "name": "Layout sketch",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create a layout sketch in an assembly with a closed horizontal W x 8 mm rectangle, its lower-left corner constrained to the layout origin. Dimension both sides and record its four endpoint constraints.",
+      "Associate a component reference to a designated corner if supported and record sketch owner, full occurrence path and entity identities. An ordinary detached assembly sketch is not an equivalent substitute.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "rectangle_width",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "layout-sketch-root",
+        "values": {
+          "rectangle_width": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "layout-sketch-virtual",
+        "values": {
+          "rectangle_width": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "layout-sketch-locked",
+        "values": {
+          "rectangle_width": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "layout-sketch-holdout",
+      "values": {
+        "rectangle_width": 31,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 31 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "layout-sketch-invalid",
+      "values": {
+        "rectangle_width": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside the proposed domain and collapses two rectangle sides."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the rectangle width to 0 mm while retaining its 8 mm height; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming rectangle_width and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record layout sketch node, owner and path, four endpoints, width, height, constraints, any component association and diagnostics. Proposed perimeter is 2(W + 8) mm; an open profile or lost constraint differs from the control.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure rectangle width W mm, height 8 mm and perimeter 2(W + 8) mm; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen the bundle and compare sketch owner, entity count, coordinates, dimensions, constraints and component association; a detached ordinary sketch does not satisfy this check.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: rectangle width W mm, height 8 mm and perimeter 2(W + 8) mm; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: rectangle width W mm, height 8 mm and perimeter 2(W + 8) mm, reference identities and errors. Let W be the saved rectangle_width in mm.",
+      "On the converted output edit the rectangle-width driving dimension in the converted layout sketch from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: rectangle width W + Δ mm and perimeter 2(W + Δ + 8) mm.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: rectangle width W mm, height 8 mm and perimeter 2(W + 8) mm. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PR 644 is recipe discovery tooling and PR 236 covers rigid assembly placement, not layout sketch semantics."
+      ]
+    },
+    "unresolved_questions": [
+      "How is a layout sketch distinguished from a plain assembly sketch, and which API members expose it? API member unresolved.",
+      "Are sketch-component links, nested layouts, locking, virtual storage and cycle tests supported together?",
+      "Can constraints and layout association survive offline conversion and native reopen?"
+    ]
+  },
+  "family:assemblyrefs:smart-component": {
+    "status": "unverified",
+    "name": "Smart component",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Propose a smart component definition adding one 5 mm diameter through-hole to a separate 60 x 20 x 4 mm receiver; place its center W mm from the left edge and 10 mm from the long edge.",
+      "Insert the component, activate its associated feature and record owner, occurrence, target face, selected references and smart definition. If this workflow or placement driver is unavailable, record the failure rather than inserting an ordinary hole.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "hole_center_offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "smart-component-root",
+        "values": {
+          "hole_center_offset": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "smart-component-virtual",
+        "values": {
+          "hole_center_offset": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "smart-component-locked",
+        "values": {
+          "hole_center_offset": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "smart-component-holdout",
+      "values": {
+        "hole_center_offset": 34,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 34 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "smart-component-invalid",
+      "values": {
+        "hole_center_offset": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside the proposed range and places the hole center on the block edge rather than inside the receiver."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and place the 5 mm hole center 0 mm from the left edge of the 60 x 20 x 4 mm receiver; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming hole_center_offset and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record smart definition, occurrence, target owner and face, associated hole node, center, diameter, through-depth, source references and diagnostics. Proposed receiver volume is 4800 - 25π mm3; a missing hole or wrong target differs from the control.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure hole center offset W mm, diameter 5 mm and receiver volume 4800 - 25π mm³; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen all referenced documents and compare smart definition, owner, selections, hole center and volume. An inert copied hole with lost smart association is not equivalent.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: hole center offset W mm, diameter 5 mm and receiver volume 4800 - 25π mm³; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: hole center offset W mm, diameter 5 mm and receiver volume 4800 - 25π mm³, reference identities and errors. Let W be the saved hole_center_offset in mm.",
+      "On the converted output edit the converted smart component placement or reference point only if confirmed to drive the associated hole from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: hole center offset W + Δ mm, diameter 5 mm and receiver volume 4800 - 25π mm³.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: hole center offset W mm, diameter 5 mm and receiver volume 4800 - 25π mm³. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PRs 654/665 read pinned assemblies and PR 236 covers rigid nested placement; none establishes authoring or propagation of smart features."
+      ]
+    },
+    "unresolved_questions": [
+      "Which native actions define and place a smart component with the proposed dependent hole? API member unresolved.",
+      "Can the hole be driven after insertion, and do nested, virtual, locked, broken and cyclic cases apply?",
+      "Can the pinned readers or bounded assembly writer retain the smart definition and dependent feature without flattening?"
+    ]
+  },
+  "family:assemblyrefs:mate-reference": {
+    "status": "unverified",
+    "name": "Mate reference",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create an external 10 x 10 x 5 mm component with a named primary planar mate reference on its bottom face. Create a receiver plane offset W mm from the assembly origin and record its transform.",
+      "Use mate-reference-assisted insertion and record the proposed coincident relationship, alignment, selected face and generated mate endpoints. If the reference is not used automatically, report the outcome rather than substituting an ordinary mate.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "receiver_plane_offset",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "mate-reference-root",
+        "values": {
+          "receiver_plane_offset": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "mate-reference-virtual",
+        "values": {
+          "receiver_plane_offset": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "mate-reference-locked",
+        "values": {
+          "receiver_plane_offset": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "mate-reference-holdout",
+      "values": {
+        "receiver_plane_offset": 37,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 37 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "mate-reference-invalid",
+      "values": {
+        "receiver_plane_offset": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero lies outside this recipe's positive offset domain, although the application may allow coincident origin planes."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the receiver plane offset to 0 mm, outside this recipe domain even if natively valid; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming receiver_plane_offset and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record the named reference definition, owner, primary face identity, generated mate endpoints, alignment, occurrence transforms and rebuild state. Proposed mating plane position is W mm from the origin; a normal mate without the retained definition is not equivalent.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure receiver plane offset W mm and mating-plane separation 0 mm; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen and compare the reference definition, selected face, generated mate, occurrence paths and plane separation. A missing definition or a mate rebound to another occurrence fails against the control.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: receiver plane offset W mm and mating-plane separation 0 mm; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: receiver plane offset W mm and mating-plane separation 0 mm, reference identities and errors. Let W be the saved receiver_plane_offset in mm.",
+      "On the converted output edit the receiver-plane offset driving dimension in the converted assembly from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: receiver plane offset W + Δ mm, component displacement Δ mm and mating-plane separation 0 mm.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: receiver plane offset W mm and mating-plane separation 0 mm. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: The checked-in re/automation/FeatureRecipeSpecs.json recipe ref-mate-reference covers family:reference:mate-reference, not this exact assembly-context ID. PR 242 covers a planar mate pair and PR 261 a cold mate-group read, not reference-assisted insertion."
+      ]
+    },
+    "unresolved_questions": [
+      "Is family:assemblyrefs:mate-reference distinct from or an alias of family:reference:mate-reference? Coordinate the existing part-face recipe without treating equal names as exact coverage.",
+      "What native insertion workflow, face selection and API members expose the reference and generated mate? API member unresolved.",
+      "Which nested, virtual, locked, broken and cyclic cases apply, and do PRs 242/261 retain the reference definition rather than only mates?"
+    ]
+  },
+  "family:assemblyrefs:derived-assembly": {
+    "status": "unverified",
+    "name": "Derived assembly",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Propose an assembly-derived part formed by inserting an assembly containing one 20 x 10 x W mm source block into a new part as a live derived reference; confirm this interpretation matches the catalogue before capture.",
+      "Record source assembly identity, block occurrence path and transform, destination owner, body selection, update policy and reference state. Preserve a live assembly-to-part relationship rather than treating a static export as equivalent.",
+      "Use root/external/unlocked, nested/virtual/unlocked and nested/external/locked contexts for the three example cases, respectively; use a distinct nested external/unlocked occurrence for the holdout. Record update policy and whether each option combination is offered; do not invent unsupported states.",
+      "In separate disposable copies inspect lock/unlock and break behavior, virtual storage and a cyclic dependency attempt. Record the observed diagnostics or mark the axis not applicable.",
+      "Numeric scenario codes: owner_context 0/1 = root/nested, storage_mode 0/1 = external/virtual, reference_lock 0/1 = unlocked/locked. Record unsupported or inapplicable combinations as unavailable, not replaced or passing."
+    ],
+    "controls": [
+      {
+        "name": "source_block_depth",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed closed recipe range, not a vendor limit. Scenario descriptions vary the other catalogue axes; unsupported combinations remain unresolved."
+      },
+      {
+        "name": "owner_context",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = root; 1 = nested; proposed scenarios if natively offered."
+      },
+      {
+        "name": "storage_mode",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = external; 1 = virtual; proposed scenarios if applicable and offered."
+      },
+      {
+        "name": "reference_lock",
+        "unit": "enum code",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "notes": "0 = unlocked; 1 = locked; proposed scenarios if applicable and offered."
+      }
+    ],
+    "examples": [
+      {
+        "id": "derived-assembly-root",
+        "values": {
+          "source_block_depth": 17,
+          "owner_context": 0,
+          "storage_mode": 0,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Root context, external storage and unlocked reference provide the baseline. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "derived-assembly-virtual",
+        "values": {
+          "source_block_depth": 29,
+          "owner_context": 1,
+          "storage_mode": 1,
+          "reference_lock": 0
+        },
+        "why_distinctive": "Nested context with virtual storage tests ownership and path, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      },
+      {
+        "id": "derived-assembly-locked",
+        "values": {
+          "source_block_depth": 43,
+          "owner_context": 1,
+          "storage_mode": 0,
+          "reference_lock": 1
+        },
+        "why_distinctive": "Nested external context with the selected reference locked tests update state, if offered. Geometry and explicitly encoded context, storage and lock are jointly varied; each proposed state requires native support."
+      }
+    ],
+    "holdout": {
+      "id": "derived-assembly-holdout",
+      "values": {
+        "source_block_depth": 47,
+        "owner_context": 1,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_independent": "Reserve W = 47 mm and the nested/external/unlocked bundle for this scope before rule fitting; choose a separate source and occurrence identities. The value differs from all examples, their pairwise midpoints and one-step linear extrapolations. Binary state values necessarily recur, but the state combination is unseen."
+    },
+    "invalid": {
+      "id": "derived-assembly-invalid",
+      "values": {
+        "source_block_depth": 0,
+        "owner_context": 0,
+        "storage_mode": 0,
+        "reference_lock": 0
+      },
+      "why_invalid": "Zero is outside the proposed positive solid-depth domain and degenerates the source block."
+    },
+    "expected_refusal": "Executable proposed invalid fixture: clone the root/external/unlocked 17 mm healthy setup and set the 20 x 10 mm source block depth to 0 mm before deriving the body; keep its other geometry, references and options unchanged. Submit to the recipe validator before publication. Expect an explicit diagnostic naming source_block_depth and the allowed 5–50 mm range, non-success and no published output; the otherwise identical 17 mm control is expected to pass validation. Separately record the native application's actual reject, clamp or accept behavior without assuming it rejects.",
+    "saved_observations": [
+      "Record source assembly and occurrence identities, selected body, destination feature, update/lock state, placement, body count and volume. Proposed volume is 200W mm3; a static copy or missing source is not evidence of a live relationship.",
+      "Proposed measurement protocol: calibrate against healthy controls and record noise; if noise exceeds these limits the batch is inconclusive, not a pass. Compare lengths, positions, bounding-box coordinates and center-of-mass coordinates in mm with absolute tolerance 0.001 mm; volumes in mm³ with absolute tolerance 0.01 mm³; angular transform components in degrees with absolute tolerance 0.001°. Compare counts (bodies, entities, constraints, nodes and errors) in count with tolerance 0; identities, paths, resolved/lock/suppression and tree states as exact categorical matches (0 mismatches). Record expected and observed values and diagnostics; missing values, silent rebinds or unexplained errors fail.",
+      "Measure source block depth W mm and destination body volume 200W mm³; also record body count (count, tolerance 0), each coordinate of center of mass and bounding box (mm, tolerance 0.001 mm), and tree/reference states (0 mismatches). Compare with the matched healthy native control; a formula alone is not observed evidence."
+    ],
+    "reopened_observations": [
+      "Reopen the destination with its source bundle and compare feature identity, source path, body selection, placement and volume. A cached body alone does not prove a resolved source.",
+      "In a fresh target-application process reopen the saved complete bundle and repeat: source block depth W mm and destination body volume 200W mm³; lengths, positions, bounding-box and center-of-mass coordinates in mm within 0.001 mm; volume in mm³ within 0.01 mm³; angles in degrees within 0.001°; body, entity, constraint, tree-node and error counts within 0 counts; reference identities and states with 0 mismatches. Compare to saved values and matched native control. Missing or changed items, unexplained errors or absent measurements fail."
+    ],
+    "driving_edit": [
+      "After offline conversion, open the converted complete bundle in a fresh target-application process, not the original native source. Measure and record before values: source block depth W mm and destination body volume 200W mm³, reference identities and errors. Let W be the saved source_block_depth in mm.",
+      "On the converted output edit the source block depth driving dimension in the converted source assembly from W to W + Δ mm, with Δ = +5 mm when W ≤ 45 mm and Δ = −5 mm otherwise. This stays within the proposed 5–50 mm domain for every valid input, including both endpoints. Record before, requested and read-back values. If this driver or workflow does not exist, record it as unresolved and fail this edit check rather than substituting a detached feature.",
+      "If a reference lock is offered and set, first record its unchanged or diagnostic behavior on the edited converted output; then unlock and rebuild for the live-dependency check. Preserve the original lock state for restoration. Cached geometry is not a successful dependency."
+    ],
+    "recompute": [
+      "In the target application rebuild the converted source/driver, dependent owner and assembly as applicable in dependency order; record actual read-back, identities, reference state and errors. Proposed unlocked after-state: source block depth W + Δ mm and destination body volume 200(W + Δ) mm³.",
+      "Compare changed and unchanged quantities to the matched native healthy control: lengths and positions 0.001 mm absolute, volume 0.01 mm³ absolute, angles 0.001° absolute, counts exact and identity/state 0 mismatches. Record unsupported operation, broken association or rebuild error as failure; suppress and unsuppress only if offered, then restore the pre-suppression state."
+    ],
+    "restore": [
+      "In the target application set the converted output's same driver back from W + Δ to the original W mm, restore the original lock/reference state, rebuild in dependency order, save the complete converted bundle and reopen it in a fresh process.",
+      "Measure the restored driver and dependent geometry, body count, volume, center of mass, bounding box, reference identities and diagnostics; compare against the before state: source block depth W mm and destination body volume 200W mm³. Use absolute tolerances of 0.001 mm for lengths/positions, 0.01 mm³ for volumes, 0.001° for angles, 0 counts for counts and 0 mismatches for identity/state. A missing link, changed geometry outside tolerance or rebuild error fails."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in measurement was located for this exact scope; the setup, domain and all expected observations are proposed and unverified.",
+        "Unverified overlap lead, not native acceptance or a current PR-state assertion: PR 236 generates a limited rigid nested assembly while PRs 654/665 concern pinned reads; none demonstrates a live assembly-derived part."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the catalogue mean an assembly-derived part, a derived assembly document, or another feature? Resolve the command and owner before implementation; API member unresolved.",
+      "Are nested and virtual sources, lock/break states, update modes and cycle prevention supported in this workflow?",
+      "Can PR 236 and PR 654/665 boundaries retain the derived relationship without donor data or flattening?"
+    ]
+  }
+}

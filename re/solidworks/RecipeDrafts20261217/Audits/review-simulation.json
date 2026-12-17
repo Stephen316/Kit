@@ -1,0 +1,1090 @@
+{
+  "_meta": {
+    "family": "family:simulation",
+    "reviewed_file": "/tmp/recipe-drafts/simulation.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent simulation reviewer"
+  },
+  "family:simulation:static-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "force_N=10 N is within 1–100 N; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "applied axial force",
+        "unit": "N",
+        "tolerance": "Proposed: 0.000001 N"
+      },
+      {
+        "quantity": "maximum displacement magnitude",
+        "unit": "mm",
+        "tolerance": "Proposed: max(0.000001 mm, 1% of matched control)"
+      },
+      {
+        "quantity": "maximum von Mises stress",
+        "unit": "MPa",
+        "tolerance": "Proposed: max(0.000001 MPa, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:frequency-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "7 modes extrapolates 1, 3, 5 (2×5−3=7).",
+        "suggested_fix": "Reserve an in-range value that is neither an example nor a midpoint or linear extrapolation of an example pair; expand the control domain or add another independently unseen control if necessary."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "requested and available mode count",
+        "unit": "modes",
+        "tolerance": "Proposed: 0 modes"
+      },
+      {
+        "quantity": "ordered eigenfrequency for each mode",
+        "unit": "Hz",
+        "tolerance": "Proposed: max(0.001 Hz, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:buckling-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "compressive_force_N=10 N is within 1–100 N; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "compressive force",
+        "unit": "N",
+        "tolerance": "Proposed: 0.000001 N"
+      },
+      {
+        "quantity": "first buckling load factor",
+        "unit": "dimensionless",
+        "tolerance": "Proposed: max(0.000001, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:thermal-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "hot_temperature_C=40 °C is within 30–120 °C; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "hot and cold boundary temperatures",
+        "unit": "°C",
+        "tolerance": "Proposed: 0.001 °C"
+      },
+      {
+        "quantity": "minimum and maximum field temperature",
+        "unit": "°C",
+        "tolerance": "Proposed: max(0.001 °C, 1% of the matched-control temperature difference)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:nonlinear-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "final_displacement_mm=0.5 mm is within 0.1–4 mm; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "The nonlinear material law and numerical parameters and solver/time-increment policy are unspecified, so separate cases need not exercise the same nonlinear response.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "final imposed displacement",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.000001 mm"
+      },
+      {
+        "quantity": "ramp endpoint time",
+        "unit": "s",
+        "tolerance": "Proposed: 0.000001 s"
+      },
+      {
+        "quantity": "final-time reaction force",
+        "unit": "N",
+        "tolerance": "Proposed: max(0.001 N, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:dynamic-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "peak_force_N=10 N is within 1–100 N; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "Damping, integration time step, sampling times, density and material properties are only to be recorded, not prescribed, so the time response is not reproducible.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "force at 0, 0.1 and 0.2 s",
+        "unit": "N",
+        "tolerance": "Proposed: 0.000001 N"
+      },
+      {
+        "quantity": "time at each fixed response sample",
+        "unit": "s",
+        "tolerance": "Proposed: 0.000001 s"
+      },
+      {
+        "quantity": "loaded-end displacement at fixed sample times",
+        "unit": "mm",
+        "tolerance": "Proposed: max(0.000001 mm, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:fatigue-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "cycles=1000 is within 1000–100000; a missing parent violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "The fatigue curve, load ratio, stress location and damage metric lack concrete definitions; 100 N may not produce a finite damage signal for an arbitrary curve.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "event cycle count",
+        "unit": "cycles",
+        "tolerance": "Proposed: 0 cycles"
+      },
+      {
+        "quantity": "damage at a named location",
+        "unit": "dimensionless",
+        "tolerance": "Proposed: max(0.000001, 1% of matched control)"
+      },
+      {
+        "quantity": "predicted life at the same location",
+        "unit": "cycles",
+        "tolerance": "Proposed: max(1 cycle, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:drop-test-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "Gravity magnitude, material and density, target contact behavior, solver and time-sampling policy are unspecified, so the impact response cannot be reproduced.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "drop height",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm"
+      },
+      {
+        "quantity": "impact velocity magnitude",
+        "unit": "mm/s",
+        "tolerance": "Proposed: max(0.001 mm/s, 1% of matched control)"
+      },
+      {
+        "quantity": "impact time",
+        "unit": "s",
+        "tolerance": "Proposed: max(0.000001 s, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:design-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "The three evaluated sample values or selection rule, density, and sensor identity are unspecified; the expected evaluated rows cannot be checked.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "width lower and upper bounds",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm"
+      },
+      {
+        "quantity": "evaluated sample widths",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm"
+      },
+      {
+        "quantity": "mass per evaluated width",
+        "unit": "g",
+        "tolerance": "Proposed: max(0.000001 g, 0.1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:topology-study": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "Protected-region extent, density threshold for retained material, optimizer convergence settings and material properties are unspecified; retained representation and response are not measurable as written.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "retained-volume target",
+        "unit": "percent",
+        "tolerance": "Proposed: 0.001 percentage points"
+      },
+      {
+        "quantity": "retained-material volume fraction",
+        "unit": "percent",
+        "tolerance": "Proposed: max(0.1 percentage points, 1% of matched control)"
+      },
+      {
+        "quantity": "optimized compliance",
+        "unit": "N·mm",
+        "tolerance": "Proposed: max(0.001 N·mm, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:mesh-definition": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "The blanket expectation of changed counts on edit is not assured; meshing policies or versions may differ. Compare to a matched native run and pin mesher settings.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "global element size",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm"
+      },
+      {
+        "quantity": "mesh node count",
+        "unit": "nodes",
+        "tolerance": "Proposed: 0 nodes"
+      },
+      {
+        "quantity": "mesh element count",
+        "unit": "elements",
+        "tolerance": "Proposed: 0 elements"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:fixture": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "4 faces extrapolates 1, 2, 3 (2×3−2=4).",
+        "suggested_fix": "Reserve an in-range value that is neither an example nor a midpoint or linear extrapolation of an example pair; expand the control domain or add another independently unseen control if necessary."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "selected fixed-face count",
+        "unit": "faces",
+        "tolerance": "Proposed: 0 faces"
+      },
+      {
+        "quantity": "loaded-end displacement magnitude",
+        "unit": "mm",
+        "tolerance": "Proposed: max(0.000001 mm, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:load": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "force_N=10 N is within 1–100 N; an empty face violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "load magnitude",
+        "unit": "N",
+        "tolerance": "Proposed: 0.000001 N"
+      },
+      {
+        "quantity": "maximum displacement magnitude",
+        "unit": "mm",
+        "tolerance": "Proposed: max(0.000001 mm, 1% of matched control)"
+      },
+      {
+        "quantity": "maximum von Mises stress",
+        "unit": "MPa",
+        "tolerance": "Proposed: max(0.000001 MPa, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:contact-set": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "invalid / controls",
+        "severity": "P1",
+        "issue": "friction_coefficient=0.1 is within 0.05–0.8; an empty second face set violates no stated bound. This review requires a violation of a stated bound.",
+        "suggested_fix": "Use an explicitly out-of-range control value for the required invalid case, or add an explicit required nonempty-selection/parent bound and an independently observable violation; retain the structural case separately if useful."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "Contact response is unnamed, and the 10 N tangential/100 N normal load is at the nominal friction threshold for coefficient 0.1; define a reproducible mesh, solver and observable without assuming slip changes.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "friction coefficient",
+        "unit": "dimensionless",
+        "tolerance": "Proposed: 0.000001"
+      },
+      {
+        "quantity": "interface normal contact force",
+        "unit": "N",
+        "tolerance": "Proposed: max(0.001 N, 1% of matched control)"
+      },
+      {
+        "quantity": "relative tangential displacement at a specified interface point",
+        "unit": "mm",
+        "tolerance": "Proposed: max(0.000001 mm, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:connector": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "holdout",
+        "severity": "P1",
+        "issue": "11 mm extrapolates 5 and 8 mm (2×8−5=11).",
+        "suggested_fix": "Reserve an in-range value that is neither an example nor a midpoint or linear extrapolation of an example pair; expand the control domain or add another independently unseen control if necessary."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "Bolt material, preload, plate restraint, load direction and contact conditions are unspecified; the proposed 3–11 mm bolts in 14 mm holes need native viability checks before expecting a healthy solve.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "bolt diameter",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm"
+      },
+      {
+        "quantity": "bolt preload",
+        "unit": "N",
+        "tolerance": "Proposed: 0.001 N"
+      },
+      {
+        "quantity": "connector axial force",
+        "unit": "N",
+        "tolerance": "Proposed: max(0.001 N, 1% of matched control)"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  },
+  "family:simulation:result-plot": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "saved_observations / reopened_observations",
+        "severity": "P1",
+        "issue": "Observations are qualitative and omit numeric tolerances, so matching, change and restoration cannot be judged reproducibly.",
+        "suggested_fix": "Specify measured quantities, units, locations or times and numeric tolerances for saved, reopened, edited and restored output; starting definitions below are proposals to calibrate against healthy native controls."
+      },
+      {
+        "field": "setup / driving_edit / recompute / restore",
+        "severity": "P1",
+        "issue": "The fixed edit equals the middle example's starting value and the fixed restore is the low example's value, not the starting value for other cases; the reopened target is not explicitly identified as the converted output.",
+        "suggested_fix": "Record each case's original values; explicitly edit its reopened converted output to a different in-bound value, capture before/after after recompute, then restore that case's own original values and compare after fresh reopen."
+      },
+      {
+        "field": "setup / evidence.proposed",
+        "severity": "P1",
+        "issue": "The recipe pairs output with a healthy source control but does not require a control measured before and after the candidate in a fresh target-application process, nor discard the batch if either fails.",
+        "suggested_fix": "Add the C7 oracle sequence: healthy native control before, freshly opened converted candidate and measurements, healthy control after; discard results if either control fails and record source/output hashes."
+      },
+      {
+        "field": "expected_refusal",
+        "severity": "P2",
+        "issue": "The bounds are experimental, not proven native limits, yet the draft expects the native application to refuse an out-of-range value; it does not define which component refuses or a concrete observable artifact.",
+        "suggested_fix": "Distinguish the offline recipe/converter's proposed bounded-scope rejection from native acceptance: require a non-success result plus diagnostic and no successful converted artifact for the invalid case, compare with a healthy control, and record native behavior without assuming unsupported product limits."
+      },
+      {
+        "field": "setup / observations",
+        "severity": "P2",
+        "issue": "A 100 N axial force over a 200 mm² end face gives nominal 0.5 MPa stress; the 10–25 MPa legend edit may not visibly change discretized colors. Require numeric legend change and compare colors only where a native control shows a difference.",
+        "suggested_fix": "Specify a reproducible native control with exact settings and quantitative observations; treat behavior as proposed until independently measured."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "legend minimum and maximum",
+        "unit": "MPa",
+        "tolerance": "Proposed: 0.001 MPa"
+      },
+      {
+        "quantity": "maximum plotted von Mises stress",
+        "unit": "MPa",
+        "tolerance": "Proposed: max(0.001 MPa, 1% of matched control)"
+      },
+      {
+        "quantity": "plot result step index",
+        "unit": "steps",
+        "tolerance": "Proposed: 0 steps"
+      },
+      {
+        "quantity": "body count",
+        "unit": "bodies",
+        "tolerance": "Proposed: 0 bodies"
+      },
+      {
+        "quantity": "body volume",
+        "unit": "mm³",
+        "tolerance": "Proposed: max(0.001 mm³, 0.1% of matched source)"
+      },
+      {
+        "quantity": "center-of-mass coordinates",
+        "unit": "mm",
+        "tolerance": "Proposed: 0.001 mm per coordinate"
+      }
+    ]
+  }
+}

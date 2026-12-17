@@ -1,0 +1,1077 @@
+{
+  "_meta": {
+    "family": "family:mold",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite mold recipe drafter",
+    "scope_ids": [
+      "family:mold:parting-line",
+      "family:mold:shut-off-surface",
+      "family:mold:parting-surface",
+      "family:mold:tooling-split",
+      "family:mold:core",
+      "family:mold:cavity",
+      "family:mold:interlock-surface",
+      "family:mold:mold-folders"
+    ],
+    "notes": [
+      "Offline draft only; no CAD capture, conversion or acceptance run.",
+      "The catalogue file is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1; the assignment quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "Family and subfeature prerequisite arrays repeat the same entries and are deduplicated.",
+      "The evidence index covers other families, not mold; missing index entries do not prove absence of evidence.",
+      "Planning links and PR title/body searches are point-in-time checks, not a project ownership lock.",
+      "Examples, holdouts, fixture geometry, tolerances, operations and outcomes are proposals, not confirmed vendor-legal or measured cases."
+    ],
+    "revision_log": {
+      "family:mold:parting-line": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested edge lengths, face orientation, solid volume and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:shut-off-surface": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested patch area, boundary size and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:parting-surface": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested extension width, area, direction, placement and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:tooling-split": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested side depths, volume, centres of mass, bounding boxes and non-overlap lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:core": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested core depth, volume, bounding box and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          },
+          {
+            "severity": "P2",
+            "field": "setup",
+            "issue": "The recessed cylindrical pocket has no specified depth and the core direction relative to it is not fixed, so the examples lack a reproducible common fixture.",
+            "resolution": "Specify an 8 mm pocket depth and -Z core direction, and record unsupported native creation as refusal."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:cavity": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested scale, volume, placement, bounding box and centre of mass lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          },
+          {
+            "severity": "P2",
+            "field": "setup / reopened_observations",
+            "issue": "The fixture has an assembly and two external parts but describes a single source/output hash and document; it does not specify a complete isolated converted dependency set or prevent resolving original source parts.",
+            "resolution": "Manifest and hash assembly and components on both sides; isolate and validate converted-only dependency resolution for baseline, edited and restored states."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:interlock-surface": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested surface area, extent, placement and unchanged solid volume lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          }
+        ],
+        "rejected": []
+      },
+      "family:mold:mold-folders": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "driving_edit / recompute / restore",
+            "issue": "The edited healthy example is not identified as the converted output, and the edited document is saved before the stated rebuild. Source-only behavior could therefore be mistaken for an editable converted feature.",
+            "resolution": "Edit a hashed converted output copy in the target application; rebuild and measure before saving, restore the original value and compare each state against an independently edited source."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations / reopened_observations",
+            "issue": "The requested individual sheet areas, unchanged solid volume, folder and sheet counts lack numerical comparison tolerances and observation units; the reference to stated tolerances does not supply any.",
+            "resolution": "Define provisional quantity-specific units and numeric tolerances for saved, reopened, edited and restored source/output comparisons, with a healthy-control noise-floor check."
+          },
+          {
+            "severity": "P2",
+            "field": "examples / setup",
+            "issue": "All three examples vary only the upstream hole diameter while retaining the same prescribed folder membership and order. They are geometrically distinct but do not exercise preservation of different folder contents.",
+            "resolution": "Add a separate proposed empty, populated and membership/order sweep at fixed diameter, with explicit refusal for unsupported states."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:mold:parting-line": {
+    "status": "unverified",
+    "name": "Parting line",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "In a new millimetre part, sketch a centered 40 by 30 rectangle and create a 20 mm tall solid with an outward draft driven by draft_angle; fix the pull reference to the +Z axis. Identify the perimeter edges as named boundary references.",
+      "Run the mold parting-line operation on the drafted solid, select the +Z pull reference, and accept the perimeter selection only if the application reports a closed boundary; otherwise retain the diagnostic and refine the fixture rather than asserting success.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field."
+    ],
+    "controls": [
+      {
+        "name": "draft_angle",
+        "unit": "degrees",
+        "min": 0.5,
+        "max": 8,
+        "default": 2.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "draft_angle": 2.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "draft_angle": 4.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "draft_angle": 7.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "draft_angle": 5.8
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "draft_angle": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [0.5, 8] degrees; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only draft_angle from 2.3 to -1 degrees; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming draft_angle and its out-of-domain value -1 degrees, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record the parting-line node, pull reference, original body owner, selected perimeter edges, boundary closure and edge lengths; compare the original solid's body count, volume and centre of mass.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: edge lengths and centre-of-mass coordinates in mm, tolerance 0.001; solid volume in mm^3, tolerance 0.01; draft angle and face-normal angular difference in degrees, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record the parting-line node, pull reference, original body owner, selected perimeter edges, boundary closure and edge lengths; compare the original solid's body count, volume and centre of mass.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: edge lengths and centre-of-mass coordinates in mm, tolerance 0.001; solid volume in mm^3, tolerance 0.01; draft angle and face-normal angular difference in degrees, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline draft_angle = 2.3 degrees, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver draft_angle from 2.3 to 6.2 degrees; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual draft_angle, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 6.2 degrees using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The drafted face normals and selected boundary references should follow the driving angle, with closure and body ownership retained.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore draft_angle from 6.2 to 2.3 degrees and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:parting-line.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the drafted prism yield a closed parting line for each proposed angle, and how are its edge identities and pull reference persisted?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:shut-off-surface": {
+    "status": "unverified",
+    "name": "Shut off surface",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Make a centered 40 by 30 by 20 mm drafted solid with an independently dimensioned vertical through-hole of opening_diameter; construct the +Z pull reference and an upstream closed parting line, if available.",
+      "Select the hole's closed edge loop and use the mold shut-off-surface operation to patch it, with a separate resulting surface owner; record the selected loop and any tangency or contact options shown.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field."
+    ],
+    "controls": [
+      {
+        "name": "opening_diameter",
+        "unit": "mm",
+        "min": 4,
+        "max": 14,
+        "default": 5.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "opening_diameter": 5.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "opening_diameter": 9.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "opening_diameter": 13.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "opening_diameter": 11.2
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "opening_diameter": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [4, 14] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only opening_diameter from 5.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming opening_diameter and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record the shut-off node, hole boundary edge identities, patch owner, surface count, patch area and boundary closure; distinguish the unchanged solid volume from an accidental hole fill.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: hole diameter, boundary lengths and centre-of-mass coordinates in mm, tolerance 0.001; shut-off patch area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record the shut-off node, hole boundary edge identities, patch owner, surface count, patch area and boundary closure; distinguish the unchanged solid volume from an accidental hole fill.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: hole diameter, boundary lengths and centre-of-mass coordinates in mm, tolerance 0.001; shut-off patch area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline opening_diameter = 5.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver opening_diameter from 5.3 to 7.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual opening_diameter, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 7.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The hole loop and its patch area should change with the diameter while the patch remains associated with the hole and the solid's void remains open.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore opening_diameter from 7.2 to 5.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:shut-off-surface.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Which shut-off mode and edge-loop selection work for this through-hole, and is patch ownership separate or merged in the supported version?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:parting-surface": {
+    "status": "unverified",
+    "name": "Parting surface",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Create a 40 by 30 by 20 mm drafted solid with a closed perimeter parting line and +Z pull reference; leave ample surrounding space for an external extension.",
+      "Use the mold parting-surface operation on that perimeter, set its outward extension to extension_width and use a perpendicular-to-pull direction if offered; record actual direction and boundary selections.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field."
+    ],
+    "controls": [
+      {
+        "name": "extension_width",
+        "unit": "mm",
+        "min": 2,
+        "max": 18,
+        "default": 3.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "extension_width": 3.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "extension_width": 8.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "extension_width": 16.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "extension_width": 12.7
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "extension_width": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [2, 18] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only extension_width from 3.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming extension_width and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record the parting-surface node, parent parting-line references, resulting sheet owner, boundary edge count, area, extension width and direction; confirm unchanged solid volume and placement.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: extension width, boundary positions and centre-of-mass coordinates in mm, tolerance 0.001; parting sheet area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; extension direction angular difference in degrees, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record the parting-surface node, parent parting-line references, resulting sheet owner, boundary edge count, area, extension width and direction; confirm unchanged solid volume and placement.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: extension width, boundary positions and centre-of-mass coordinates in mm, tolerance 0.001; parting sheet area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; extension direction angular difference in degrees, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline extension_width = 3.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver extension_width from 3.3 to 6.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual extension_width, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 6.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The outer sheet boundary and surface area should follow extension_width while the attached inner boundary and original body remain referenced.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore extension_width from 6.2 to 3.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:parting-surface.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the mold operation accept the proposed closed perimeter and width, and how does it differ semantically from the existing surface-edit recipe surface-parting?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:tooling-split": {
+    "status": "unverified",
+    "name": "Tooling split",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Prepare a 40 by 30 by 12 mm drafted solid, a closed parting line, required shut-off surfaces and a parting sheet extending beyond a 70 by 60 mm rectangular tooling boundary; fix pull along +Z.",
+      "Sketch the tooling boundary and invoke tooling split using the completed surfaces; set a symmetric total block depth of block_depth if the dialog supports it, otherwise record the actual two-sided interpretation before capture. Confirm the stock encloses the solid.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field."
+    ],
+    "controls": [
+      {
+        "name": "block_depth",
+        "unit": "mm",
+        "min": 12,
+        "max": 38,
+        "default": 15.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "block_depth": 15.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "block_depth": 24.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "block_depth": 35.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "block_depth": 29.4
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "block_depth": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [12, 38] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only block_depth from 15.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming block_depth and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record split feature references, sheet owners, actual depth on each side, distinct core-side and cavity-side solid owners, body counts, individual volumes, centres of mass and bounding boxes; compare non-overlap and stock extent.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: side depths, bounding-box and per-body centre-of-mass coordinates in mm, tolerance 0.001; individual body volumes and pairwise intersection volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record split feature references, sheet owners, actual depth on each side, distinct core-side and cavity-side solid owners, body counts, individual volumes, centres of mass and bounding boxes; compare non-overlap and stock extent.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: side depths, bounding-box and per-body centre-of-mass coordinates in mm, tolerance 0.001; individual body volumes and pairwise intersection volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline block_depth = 15.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver block_depth from 15.3 to 19.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual block_depth, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 19.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The two stock halves and their bounding boxes should follow the edited depth while retaining distinct owner identities and a shared split boundary.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore block_depth from 19.2 to 15.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:tooling-split.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Is block depth a total dimension or two independent directional dimensions, and do all proposed values enclose the model and yield two valid split bodies?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:core": {
+    "status": "unverified",
+    "name": "Core",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Build a 60 by 50 by 30 mm mold stock and a recessed, non-through cylindrical pocket of 8 mm diameter on its top face; provide an axial pull reference and surrounding parting surface.",
+      "Use the mold core feature on the pocket opening, selecting the pull reference and a closed 10 mm circular core boundary; set core_depth and record selected region and support faces. If the installed release instead treats core only as a tooling-split body, retain that distinction and do not substitute a generic extrusion.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field.",
+      "Proposed reproducible core fixture: set the 8 mm diameter pocket depth to 8 mm below the stock top face, place the top at Z=30 mm and pocket floor at Z=22 mm, with the core direction along -Z into the pocket. For every depth candidate check whether the installed native operation can use this selection and direction; log any refusal and stop that case rather than substituting another feature or asserting success."
+    ],
+    "controls": [
+      {
+        "name": "core_depth",
+        "unit": "mm",
+        "min": 4,
+        "max": 16,
+        "default": 5.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "core_depth": 5.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "core_depth": 9.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "core_depth": 14.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "core_depth": 12.4
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "core_depth": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [4, 16] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only core_depth from 5.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming core_depth and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record the core feature or explicit refusal, selected region, pull direction, support faces, core body ownership, depth, body count, volume, bounding box and centre of mass.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: core depth, bounding-box and centre-of-mass coordinates in mm, tolerance 0.001; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record the core feature or explicit refusal, selected region, pull direction, support faces, core body ownership, depth, body count, volume, bounding box and centre of mass.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: core depth, bounding-box and centre-of-mass coordinates in mm, tolerance 0.001; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline core_depth = 5.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver core_depth from 5.3 to 7.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual core_depth, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 7.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The core-side extent and volume should change with core_depth without detaching the selected pocket and support references.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore core_depth from 7.2 to 5.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:core.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this catalogue ID mean a standalone mold Core feature, a split core body, or both, and what valid selection and depth direction does the installed version require?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:cavity": {
+    "status": "unverified",
+    "name": "Cavity",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Create and save separate 60 by 50 by 30 mm mold-stock and centered 20 by 14 by 10 mm design-component parts. Place both in an assembly with the design component fully intersecting the stock and with fixed, recorded transforms.",
+      "Edit the stock component in assembly context, invoke the mold cavity operation, select the design component and apply uniform shrink_percent if the dialog exposes it; record the actual scale convention and referenced component before closing the edit.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field.",
+      "Create separate source and converted manifests listing assembly, stock component and design component paths, identities and hashes after close, including every external dependency. Copy the converted assembly and all converted dependencies into an isolated output-only search location; make original source paths unavailable to the target process without modifying source originals. Open only the converted assembly in a fresh process, and record resolved paths, transforms, stock/design ownership and editable cavity feature; any missing dependency or resolution to a source file fails the case."
+    ],
+    "controls": [
+      {
+        "name": "shrink_percent",
+        "unit": "percent",
+        "min": 0.5,
+        "max": 8,
+        "default": 1.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "shrink_percent": 1.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "shrink_percent": 3.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "shrink_percent": 7.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "shrink_percent": 5.6
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "shrink_percent": -101
+      },
+      "why_invalid": "Outside the explicitly proposed domain [0.5, 8] percent; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only shrink_percent from 1.3 to -101 percent; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming shrink_percent and its out-of-domain value -101 percent, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record cavity feature, target and design-component identities, occurrence transforms, scale setting, stock and resulting body counts, bounding boxes, stock volume and centre of mass; record the external reference rather than treating a missing component as a valid cavity.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: bounding-box, occurrence-translation and centre-of-mass coordinates in mm, tolerance 0.001; remaining and removed stock volume in mm^3, tolerance 0.01; occurrence rotation angular difference in degrees, tolerance 0.001; shrink setting in percent, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record cavity feature, target and design-component identities, occurrence transforms, scale setting, stock and resulting body counts, bounding boxes, stock volume and centre of mass; record the external reference rather than treating a missing component as a valid cavity.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: bounding-box, occurrence-translation and centre-of-mass coordinates in mm, tolerance 0.001; remaining and removed stock volume in mm^3, tolerance 0.01; occurrence rotation angular difference in degrees, tolerance 0.001; shrink setting in percent, tolerance 0.001; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results.",
+      "For each reopened baseline, edited and restored converted assembly, resolve the manifest against actual opened document paths and hashes; require all assembly, stock and design references to resolve only to the corresponding converted dependency set, and compare transforms, ownership and cavity editability to the independently opened source assembly. Record and reject any source-path resolution or missing component."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline shrink_percent = 1.3 percent, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source. Include the complete converted assembly and both converted component files in the isolated output-only copy; verify all resolved paths and never resolve source originals.",
+      "On that converted output, change the actual owning feature or upstream driver shrink_percent from 1.3 to 2.2 percent; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual shrink_percent, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 2.2 percent using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure. Recheck assembly and component paths, transforms, ownership and cavity editability for the edited output against the converted manifest.",
+      "The cavity's removed volume and retained target geometry should change with uniform shrink_percent, while selected component identity and assembly placement remain stable.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore shrink_percent from 2.2 to 1.3 percent and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration. Reopen the complete converted dependency set in output-only isolation, verify resolved paths and hash each assembly and component in the restored manifest."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:cavity.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Is this scope the assembly-context cavity operation or a tooling-split cavity body, and what sign and unit convention does its shrink control use? Independently recheck whether the historic PR 250 scope is related before relying on it.",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:interlock-surface": {
+    "status": "unverified",
+    "name": "Interlock surface",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Create a drafted 40 by 30 by 12 mm part, closed parting line and planar parting sheet extending to a 70 by 60 mm tool boundary, with +Z pull; sketch a 12 by 8 mm closed rectangle across the sheet away from the modeled solid.",
+      "Create an interlock surface using the closed sketch and parting sheet, with interlock_depth along the selected pull if the installed command supports a depth input; capture its actual support and adjoining surfaces without replacing it with a generic extrude.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field."
+    ],
+    "controls": [
+      {
+        "name": "interlock_depth",
+        "unit": "mm",
+        "min": 2,
+        "max": 12,
+        "default": 3.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "interlock_depth": 3.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "interlock_depth": 6.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "interlock_depth": 10.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "interlock_depth": 8.6
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "interlock_depth": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [2, 12] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only interlock_depth from 3.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming interlock_depth and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record the interlock surface node or refusal, sheet and sketch ownership, selected boundary and direction, surface body count, area, boundary adjacency and bounding box; confirm the existing part remains unchanged.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: interlock depth, bounding-box and centre-of-mass coordinates in mm, tolerance 0.001; interlock sheet area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record the interlock surface node or refusal, sheet and sketch ownership, selected boundary and direction, surface body count, area, boundary adjacency and bounding box; confirm the existing part remains unchanged.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: interlock depth, bounding-box and centre-of-mass coordinates in mm, tolerance 0.001; interlock sheet area in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline interlock_depth = 3.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver interlock_depth from 3.3 to 4.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual interlock_depth, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 4.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The interlock sheet's out-of-plane extent should follow interlock_depth and remain connected to its sketch and parting-sheet support.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore interlock_depth from 4.2 to 3.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:interlock-surface.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Is there a distinct interlock-surface command and numeric depth for this release, or must the surface be built through a different mold workflow?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  },
+  "family:mold:mold-folders": {
+    "status": "unverified",
+    "name": "Mold folders",
+    "prerequisites": [
+      "family:bodyboolean",
+      "family:reference",
+      "family:surfaces"
+    ],
+    "setup": [
+      "Proposed controlled research only: use a licensed isolated vendor oracle and record release, service pack, locale, length units, stable owner identities and exact creation steps. No CAD runtime participates in conversion.",
+      "Before and after each batch open an independent known-good mold control in fresh processes; log rebuilds, dialogs, errors and timeouts, and discard batches with unhealthy controls.",
+      "Create a 40 by 30 by 20 mm drafted solid with a vertical through-hole of opening_diameter, a +Z pull reference, a parting line, an exterior parting sheet and a hole shut-off sheet; construct named surface owners separately.",
+      "Expand the mold-related folders in the feature tree; where supported, assign parting and shut-off sheets to their appropriate mold surface folders and record exact membership and order, including empty and auto-created folders. Do not infer folders from visual color.",
+      "Keep the fixture and other settings fixed while sweeping the one named control. Save twice from fresh sessions as a noise control; hash each source after close and record requested and read-back values and references.",
+      "Prepare and seal the held-out source separately from all examples before interpretation; when an offline conversion exists, hash source and output and run without CAD, vendor kernels, network or donor bytes, then compare in the isolated target application.",
+      "The catalogue lists pull direction, draft, shrink scale, surface ownership, block depth and parting boundaries as family-wide research axes, not established controls for every operation; record their actual input or upstream-owner values and mark inapplicable or unresolved rather than inventing a field.",
+      "Run a separate proposed folder-state sweep at the fixed baseline opening diameter of 5.3 mm; keep it distinct from the one-factor diameter examples and reserved holdout. Candidate A: capture an available empty mold surface folder before adding sheets. Candidate B: capture the same folder after adding one sheet. Candidate C: if the native UI permits, add a second distinct sheet and reverse the supported membership order, or record the supported order. Save, reopen and convert each supported state; compare exact folder identities, order, parent-child memberships and sheet owners. Record an unavailable empty folder, forbidden membership or immutable ordering as an explicit refusal, not as a successful state or an invented capability."
+    ],
+    "controls": [
+      {
+        "name": "opening_diameter",
+        "unit": "mm",
+        "min": 4,
+        "max": 14,
+        "default": 5.3,
+        "notes": "Proposed sweep bounds and baseline, not measured vendor limits or defaults. The named value is an upstream driver where the operation has no direct matching input. Capture actual read-back and validate geometry and availability before accepting a case."
+      }
+    ],
+    "examples": [
+      {
+        "id": "example-1",
+        "values": {
+          "opening_diameter": 5.3
+        },
+        "why_distinctive": "low non-round proposed value"
+      },
+      {
+        "id": "example-2",
+        "values": {
+          "opening_diameter": 9.7
+        },
+        "why_distinctive": "interior non-round proposed value"
+      },
+      {
+        "id": "example-3",
+        "values": {
+          "opening_diameter": 13.1
+        },
+        "why_distinctive": "high non-round proposed value"
+      }
+    ],
+    "holdout": {
+      "id": "holdout-independent",
+      "values": {
+        "opening_diameter": 11.2
+      },
+      "why_independent": "Reserve this independently chosen value before interpreting future corpus evidence or fitting a rule; it differs from every example and is neither a pair midpoint nor a one-step linear extrapolation of any example pair. Measure it only after freezing the rule."
+    },
+    "invalid": {
+      "id": "invalid-outside-proposed-domain",
+      "values": {
+        "opening_diameter": -1
+      },
+      "why_invalid": "Outside the explicitly proposed domain [4, 14] mm; this is a recipe-admission test, not a claim of the vendor's legal range.",
+      "fixture": "Proposed executable negative fixture: clone the same healthy example-1 setup and manifest, change only opening_diameter from 5.3 to -1 mm; retain every other setup selection and setting. Before invoking the future recipe admission/authoring entry point, create and hash a sentinel destination. Run the unchanged healthy example-1 fixture separately in the same harness as the positive control. The entry point is not implemented or verified by this draft."
+    },
+    "expected_refusal": "Proposed behavior: the future recipe admission/authoring entry point must return a non-success status and diagnostic naming opening_diameter and its out-of-domain value -1 mm, create no partial source or converted output, and leave the sentinel destination hash unchanged. Run the otherwise identical healthy example-1 fixture in the same harness; it should succeed, create and reopen the expected feature and report no rejection. If the entry point is unavailable or the vendor clamps or accepts the invalid value, record that separately; do not claim a refusal was demonstrated or that the proposed bound is a vendor limit.",
+    "saved_observations": [
+      "Record folder labels, tree order, parent-child membership, each sheet's identity and owner, suppression and visibility state, surface count and individual areas; compare unchanged solid volume.",
+      "Record the ordered feature tree, selections, reference owners and units, suppression, rebuild diagnostics and source hash; missing nodes or unresolved references are failures, not valid zero-geometry controls.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: hole diameter and centre-of-mass coordinates in mm, tolerance 0.001; individual sheet areas in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "In the source oracle and the converted target, record measured values, units, tree, owners, references and diagnostics separately; compare corresponding source and converted values to the proposed tolerances. Missing nodes, references, or zero solids are failures, not successful observations."
+    ],
+    "reopened_observations": [
+      "Close and reopen in a fresh target application process; compare the same tree, owners, references, dimensions, suppression and diagnostics to the saved source and to an independent healthy control.",
+      "Record folder labels, tree order, parent-child membership, each sheet's identity and owner, suppression and visibility state, surface count and individual areas; compare unchanged solid volume.",
+      "Compare corresponding geometry or surface semantics and placement with stated tolerances; an absent sheet, stale geometry or changed owner is a failure even when the file opens.",
+      "Proposed absolute comparison tolerances for saved, reopened, baseline, edited and restored source/output measurements: hole diameter and centre-of-mass coordinates in mm, tolerance 0.001; individual sheet areas in mm^2, tolerance 0.01; solid volume in mm^3, tolerance 0.01; relevant solid bodies, sheets, boundary edges and folder counts as applicable in count, tolerance 0; reference and owner resolution, closure, adjacency, folder membership and order as applicable in boolean, tolerance 0. Also compare driving value in its declared unit within 0.001, all direction angles within 0.001 degrees, and all positions and lengths within 0.001 mm. Compare node identities, ordered membership, references, suppression, visibility and diagnostic state exactly (boolean match, tolerance 0). Establish noise floor with healthy controls first; if above a tolerance, investigate and do not silently relax it. These are proposed, not measured vendor guarantees.",
+      "Reopen source and output separately in fresh application processes and compare the same quantities, owner identities, resolved references, full tree and diagnostics to their saved states and each other. Reject repaired, missing, stale or empty results."
+    ],
+    "driving_edit": [
+      "When an offline converter exists, independently save, close and hash the healthy example-1 source and converted output. Open a copy of that hashed converted output in a fresh target-application process; record baseline opening_diameter = 5.3 mm, actual read-back, relevant geometry, full tree, owner/reference resolution, suppression and rebuild diagnostics. Confirm this is the converted output, not the source.",
+      "On that converted output, change the actual owning feature or upstream driver opening_diameter from 5.3 to 7.2 mm; read back the value, then rebuild and measure before saving. In a separate source-application process, make the identical edit on an independent copy of the matching original source as an oracle; never substitute its success for output editability."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and the independently edited source. Record actual opening_diameter, before/after geometry and all defined measurements, owner and reference resolution, suppression, feature tree and diagnostics; compare output against the source at 7.2 mm using the proposed observation tolerances. Missing references, failure to rebuild or an unchanged dependent geometry when a change is expected is a failure.",
+      "The shut-off surface area should follow the hole diameter and the same sheet identity should remain in its recorded folder after rebuild.",
+      "Where supported, suppress the scope feature on the converted output, rebuild and record dependent diagnostics; unsuppress it and rebuild before proceeding. If folder suppression is inapplicable, suppress a contained feature and report the distinction. Record actual outcomes rather than assuming support.",
+      "Only after the edited rebuild and measurements, save a separate edited converted output and independently edited source; close and hash each without overwriting baseline files."
+    ],
+    "restore": [
+      "In the converted output restore opening_diameter from 7.2 to 5.3 mm and restore original suppression; independently restore the source copy to the same value and state. Rebuild both and record read-back, geometry, tree, owners, references and diagnostics before saving.",
+      "Compare restored output to restored source and to the untouched baseline using the proposed observation tolerances; require the baseline geometry and dependencies to return. Save restored copies separately, close and hash them, then reopen in fresh processes and repeat the measurements. A missing or unresolved reference, stale geometry or failed rebuild is not restoration."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No scope-specific measured evidence was found in the checked-in search; cases, bounds, operations and expected results are proposed and unverified.",
+        "Catalogue research axes, not validated option combinations: pull direction, draft, shrink scale, surface ownership, block depth, parting boundaries. Source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:mold / family:mold:mold-folders.",
+        "Catalogue acceptance: Revision-bound source and output hashes and explicit scope. Preserve owners, references, units, placement, constraints and live dependencies. Three distinctive cases plus held-out and invalid cases where meaningful. Offline conversion without CAD runtime, vendor kernel, network or donor bytes. Target application checks with healthy controls, feature tree and geometry or domain semantics. Driving edit, recompute and restore, including suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "The same-named surface-parting recipe in re/automation/FeatureRecipeSpecs.json / recipes maps explicitly to family:surfaceedit:parting-surface, not any family:mold ID; it does not establish mold coverage.",
+        "PR 644 context describes generic offline recipe-discovery tooling; its current state and scope-specific ownership must be rechecked before execution. A separate historic PR 250 reference requires independent revalidation and is not evidence for this mold scope.",
+        "The separate empty, one-sheet and two-sheet/order folder-state sweep is a research proposal; whether these states and manual ordering are actually supported is unresolved."
+      ]
+    },
+    "unresolved_questions": [
+      "Are mold folders persistent native objects, dynamically generated views, or both, and can surface memberships be independently edited and suppressed?",
+      "API member unresolved: establish supported authoring and read-back members by a recorded UI workflow and a checkout-cited source before naming them.",
+      "Which of the six catalogue axes are direct options, upstream dependencies, or inapplicable to this feature, and what are their actual accepted domains, units, defaults, owner mappings and version/licence requirements?",
+      "No scope-specific measurement or native acceptance is established; verify healthy controls, independent holdout, save/reopen, edit/recompute/restore, invalid behavior, suppression and full source/output ownership before claiming support.",
+      "Check current ownership and native project state before execution: no exact ID appeared in the checked-in planning links or live open-PR title/body search, which does not prove the scope is unclaimed. Coordinate generic PR 644 tooling without duplicating its boundary."
+    ]
+  }
+}

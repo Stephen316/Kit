@@ -1,0 +1,1151 @@
+{
+  "_meta": {
+    "family": "family:extended",
+    "scope_ids": [
+      "family:extended:flow-simulation",
+      "family:extended:plastics",
+      "family:extended:circuitworks",
+      "family:extended:toolbox",
+      "family:extended:inspection",
+      "family:extended:design-checker",
+      "family:extended:utilities",
+      "family:extended:costing",
+      "family:extended:sustainability",
+      "family:extended:pdm-integration",
+      "family:extended:render-tooling"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied; full digest unresolved)",
+    "generated_by": "extended family recipe drafter",
+    "notes": [
+      "All values, bounds, legal combinations, workflows, expected refusals and observations are proposed, not measured; no CAD capture or native acceptance was performed.",
+      "Catalogue source: re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, family:extended; each scope repeats the family:document prerequisite, deduplicated here.",
+      "Catalogue research axes: installation, license, API availability, external data, study schema and application version. Record each for every case and vary them in controlled separate environment contrasts; legal combinations are unresolved.",
+      "Bind source and output hashes to source/implementation revisions; record units, process, manifest and explicit scope. Compare full tree, owners, references, geometry and domain semantics with healthy controls before and after each fresh-process batch.",
+      "Bounded alpha is not strict lossless qualification; conversion runs without CAD runtime, vendor kernel, network or donor bytes and refuses unsupported or unresolvable semantics rather than emitting partial success.",
+      "Local and current remote Links.json had no exact extended scope links; open PR titles/bodies had no exact extended IDs. Absence is not a live project ownership clearance.",
+      "The evidence index does not cover this family; empty measured arrays do not prove that evidence is absent. The assignment full catalogue digest was not supplied.",
+      "PR 644 adds discovery tooling, not extended recipes. The word inspection in PRs 225, 232, 236, 238, 244, 247, 261, 513, 600, 650 and 652 means generic inspection rather than the Inspection add-in; their diffs did not identify an exact-scope recipe."
+    ],
+    "catalogue_options": [
+      "installation",
+      "license",
+      "API availability",
+      "external data",
+      "study schema",
+      "application version"
+    ],
+    "catalogue_acceptance": [
+      "Revision-bound source and output hashes and explicit scope.",
+      "Preserve owners, references, units, placement, constraints and live dependencies.",
+      "Three distinctive cases plus held-out and invalid cases where meaningful.",
+      "Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+      "Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+      "Driving edit, recompute and restore, including suppression and diagnostics.",
+      "Bounded alpha and strict lossless qualification remain separate."
+    ]
+  },
+  "family:extended:flow-simulation": {
+    "status": "unverified",
+    "name": "Flow Simulation",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a 40 × 20 × 10 mm block with a through-channel, closed walls and open inlet and outlet; record selected faces and the connected fluid domain.",
+      "Create an internal-flow study with fixed fluid, outlet pressure and mesh; set the inlet velocity.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "inlet_velocity",
+        "unit": "m/s",
+        "min": 0.001,
+        "max": 1,
+        "default": 0.017,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "flow-simulation-example-a",
+        "values": {
+          "inlet_velocity": 0.017
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "flow-simulation-example-b",
+        "values": {
+          "inlet_velocity": 0.029
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "flow-simulation-example-c",
+        "values": {
+          "inlet_velocity": 0.043
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "flow-simulation-holdout",
+      "values": {
+        "inlet_velocity": 0.061
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "flow-simulation-invalid",
+      "values": {
+        "inlet_velocity": -1
+      },
+      "why_invalid": "Negative m/s is outside the proposed lower bound 0.001; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject inlet_velocity = -1 m/s before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record inlet boundary value and unit, inlet/outlet face owners, fluid, mesh and solver status; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record inlet boundary value and unit, inlet/outlet face owners, fluid, mesh and solver status; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the inlet velocity. Change inlet_velocity from 0.017 to 0.029 m/s.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file.",
+      "Separately edit a driving channel dimension, rebuild and record geometry and whether inlet and outlet references still resolve; restore the original dimension after the measurement."
+    ],
+    "recompute": [
+      "update the study, remesh and solve if supported; compare boundary value, face owners and solver status.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore inlet_velocity to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Flow Simulation workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Are study definitions, mesh, result and face references embedded or external, and can the result be recomputed without proprietary services?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:plastics": {
+    "status": "unverified",
+    "name": "Plastics",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular 40 × 20 mm plate with driving extrusion thickness equal to the case value.",
+      "Create one filling study with a fixed polymer, injection location on the same named face and fixed process settings.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "wall_thickness",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 8,
+        "default": 1.7,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "plastics-example-a",
+        "values": {
+          "wall_thickness": 1.7
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "plastics-example-b",
+        "values": {
+          "wall_thickness": 2.9
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "plastics-example-c",
+        "values": {
+          "wall_thickness": 4.3
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "plastics-holdout",
+      "values": {
+        "wall_thickness": 6.1
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "plastics-invalid",
+      "values": {
+        "wall_thickness": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 0.5; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject wall_thickness = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record plate thickness, injection-face owner, polymer, process settings, mesh and study status; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record plate thickness, injection-face owner, polymer, process settings, mesh and study status; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the plate extrusion thickness. Change wall_thickness from 1.7 to 2.9 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild the plate, update the study and remesh/solve if supported; compare thickness, injection-face resolution and fill-result status.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore wall_thickness to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Plastics workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which polymer, mesh, injection location and result records are embedded or external, and what geometry change invalidates the mesh?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:circuitworks": {
+    "status": "unverified",
+    "name": "CircuitWorks",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Prepare a synthetic rectangular 40 × 20 mm board outline with one footprint at a fixed coordinate and rotation; set board thickness to the case value.",
+      "Use the add-in to create a board assembly from the synthetic electronic design input; retain input and assembly as separate research artefacts.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "board_thickness",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 3,
+        "default": 0.71,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "circuitworks-example-a",
+        "values": {
+          "board_thickness": 0.71
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "circuitworks-example-b",
+        "values": {
+          "board_thickness": 1.13
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "circuitworks-example-c",
+        "values": {
+          "board_thickness": 1.87
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "circuitworks-holdout",
+      "values": {
+        "board_thickness": 2.41
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "circuitworks-invalid",
+      "values": {
+        "board_thickness": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 0.5; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject board_thickness = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record board thickness, outline, component identity, placement and rotation, input reference and assembly tree; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record board thickness, outline, component identity, placement and rotation, input reference and assembly tree; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit board thickness in the originating board definition. Change board_thickness from 0.71 to 1.13 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "update or reimport the board and rebuild; compare thickness, component placement and any conflict dialog.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore board_thickness to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The CircuitWorks workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which exchange formats and thickness update paths are supported, and are component identities, placements and external links preserved?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:toolbox": {
+    "status": "unverified",
+    "name": "Toolbox",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a 40 × 20 × 10 mm plate in an assembly with a clearance hole sized for the proposed nominal fastener diameter.",
+      "Insert a same-style standard fastener from an isolated authorized local library, selecting the case diameter and a suitable available length.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "nominal_diameter",
+        "unit": "mm",
+        "min": 3,
+        "max": 12,
+        "default": 3,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified. Proposed discrete nominal sizes: 3, 5, 8 and 12 mm, not a continuous range; use the same available standard throughout."
+      }
+    ],
+    "examples": [
+      {
+        "id": "toolbox-example-a",
+        "values": {
+          "nominal_diameter": 3
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "toolbox-example-b",
+        "values": {
+          "nominal_diameter": 5
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "toolbox-example-c",
+        "values": {
+          "nominal_diameter": 8
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "toolbox-holdout",
+      "values": {
+        "nominal_diameter": 12
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "toolbox-invalid",
+      "values": {
+        "nominal_diameter": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 3; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject nominal_diameter = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record fastener family, nominal diameter, length, library reference, placement and mate state; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record fastener family, nominal diameter, length, library reference, placement and mate state; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, replace the fastener with the next proposed diameter and resize its clearance hole. Change nominal_diameter from 3 to 5 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild the assembly and update the configuration; compare selected size, resolved component and mate state.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore nominal_diameter to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Toolbox workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Are all proposed metric sizes available for one supported fastener family, and how are library ownership and generated parts represented?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:inspection": {
+    "status": "unverified",
+    "name": "Inspection",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm; create a drawing view with a width dimension.",
+      "Create an inspection project from the drawing and mark its width dimension as one characteristic with proposed ±0.1 mm tolerance.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "nominal_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "inspection-example-a",
+        "values": {
+          "nominal_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "inspection-example-b",
+        "values": {
+          "nominal_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "inspection-example-c",
+        "values": {
+          "nominal_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "inspection-holdout",
+      "values": {
+        "nominal_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "inspection-invalid",
+      "values": {
+        "nominal_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject nominal_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record drawing view and dimension, characteristic number, nominal width, tolerance and source-dimension reference; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record drawing view and dimension, characteristic number, nominal width, tolerance and source-dimension reference; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the driving part width. Change nominal_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild part and drawing, then refresh the inspection project/report if supported; compare nominal and characteristic link.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore nominal_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Inspection workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "PRs 225, 232, 236, 238, 244, 247, 261, 513, 600, 650 and 652 mention generic inspection, not this add-in; recheck live heads and ownership."
+      ]
+    },
+    "unresolved_questions": [
+      "Does a drawing edit update its characteristic automatically, require a refresh or break the reference, and where is the project stored?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "PRs 225, 232, 236, 238, 244, 247, 261, 513, 600, 650 and 652 mention generic inspection, not this add-in; recheck live heads and ownership."
+    ]
+  },
+  "family:extended:design-checker": {
+    "status": "unverified",
+    "name": "Design Checker",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm.",
+      "Create a synthetic rule intended to accept widths at most 35 mm and evaluate it; if this rule type is unavailable, record the boundary and stop the case.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "part_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "design-checker-example-a",
+        "values": {
+          "part_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "design-checker-example-b",
+        "values": {
+          "part_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "design-checker-example-c",
+        "values": {
+          "part_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "design-checker-holdout",
+      "values": {
+        "part_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "design-checker-invalid",
+      "values": {
+        "part_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject part_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record rule identity, 35 mm threshold, target reference and pass/finding; widths over 35 mm should produce a rule finding, not an application failure; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record rule identity, 35 mm threshold, target reference and pass/finding; widths over 35 mm should produce a rule finding, not an application failure; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the driving width across the 35 mm rule threshold. Change part_width from 29 to 43 mm, crossing the proposed 35 mm threshold.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild the part and rerun the check; record the pass or rule finding separately from application errors.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore part_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Design Checker workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Can a rule bind to the chosen dimension, and are rules and results stored in the document, a standards file or both?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:utilities": {
+    "status": "unverified",
+    "name": "Utilities",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Create two separate rectangular parts, both 20 mm deep and 10 mm thick; fix reference width at 29 mm and set target width to the case.",
+      "Compare the two saved bodies using the comparison utility, recording both owners and options.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "target_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "utilities-example-a",
+        "values": {
+          "target_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "utilities-example-b",
+        "values": {
+          "target_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "utilities-example-c",
+        "values": {
+          "target_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "utilities-holdout",
+      "values": {
+        "target_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "utilities-invalid",
+      "values": {
+        "target_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject target_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record source identities, options and reported equivalence at 29 mm or geometric difference otherwise, with diagnostics; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record source identities, options and reported equivalence at 29 mm or geometric difference otherwise, with diagnostics; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the target width. Change target_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild the target and rerun comparison; record the changed difference or equivalence.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore target_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Utilities workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which comparison settings and results persist, and can references be recovered without the utility or the second source file?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:costing": {
+    "status": "unverified",
+    "name": "Costing",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm.",
+      "Assign fixed material and a synthetic local cost template and create an estimate with fixed process settings; record currency and template revision.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "part_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "costing-example-a",
+        "values": {
+          "part_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "costing-example-b",
+        "values": {
+          "part_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "costing-example-c",
+        "values": {
+          "part_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "costing-holdout",
+      "values": {
+        "part_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "costing-invalid",
+      "values": {
+        "part_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject part_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record width, material, template identity, selected process, currency, itemized estimate and calculation status; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record width, material, template identity, selected process, currency, itemized estimate and calculation status; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the driving part width. Change part_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild and recalculate; record dimensions and itemized cost or an explicit stale/error status.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore part_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Costing workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which inputs and costs are embedded versus external templates/services, and can a template revision be identified without distributing proprietary data?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:sustainability": {
+    "status": "unverified",
+    "name": "Sustainability",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm.",
+      "Assign one fixed material and region and create an assessment using the same declared database version and assumptions.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "part_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "sustainability-example-a",
+        "values": {
+          "part_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "sustainability-example-b",
+        "values": {
+          "part_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "sustainability-example-c",
+        "values": {
+          "part_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "sustainability-holdout",
+      "values": {
+        "part_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "sustainability-invalid",
+      "values": {
+        "part_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject part_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record width, material, region, mass, database identity, impact values and units and calculation status; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record width, material, region, mass, database identity, impact values and units and calculation status; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the driving part width. Change part_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild and recalculate; record mass and impact values or a stale/unavailable diagnostic.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore part_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Sustainability workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "What database, version and region dependencies determine impacts, and can inputs be preserved without an external service?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:pdm-integration": {
+    "status": "unverified",
+    "name": "PDM integration",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a synthetic rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm.",
+      "Only with separate authorization, use a disposable isolated test vault and local working copy; associate a synthetic card property without publishing or checking in.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "part_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "pdm-integration-example-a",
+        "values": {
+          "part_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "pdm-integration-example-b",
+        "values": {
+          "part_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "pdm-integration-example-c",
+        "values": {
+          "part_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "pdm-integration-holdout",
+      "values": {
+        "part_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "pdm-integration-invalid",
+      "values": {
+        "part_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject part_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record local document owner, checked-out/read-only state, synthetic card property, revision indicator and broken-reference diagnostics; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record local document owner, checked-out/read-only state, synthetic card property, revision indicator and broken-reference diagnostics; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, in an authorized writable local test copy edit the driving width without checking in. Change part_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild and save the working copy; refresh the local card view if supported and record dimension, property and lock state.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore part_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The PDM integration workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which vault/card/revision metadata lives inside the file versus local cache or server, and what refusal applies when vault access is unavailable?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  },
+  "family:extended:render-tooling": {
+    "status": "unverified",
+    "name": "Render tooling",
+    "prerequisites": [
+      "family:document"
+    ],
+    "setup": [
+      "Before any future authorized capture, recheck live ownership and use an isolated research environment, a compatible licensed installation and known-good controls; record application/build, locale and OS.",
+      "Record installation, license, API availability, external data provenance, schema and application version; do not bypass entitlement checks or fetch external resources during conversion.",
+      "Build a rectangular part with driving width equal to the case, depth 20 mm and thickness 10 mm.",
+      "Assign a fixed plain appearance, camera and light and create a render scene at fixed resolution; retain synthetic inputs and external-reference identities.",
+      "For each case save and close all owned documents and research-only sidecars; record input and output SHA-256 hashes, source revision, units, scope, UI values and diagnostics. Reopen in a fresh process; measure healthy controls before and after and discard a batch if either control fails."
+    ],
+    "controls": [
+      {
+        "name": "part_width",
+        "unit": "mm",
+        "min": 10,
+        "max": 70,
+        "default": 17,
+        "notes": "Proposed research range and default only; vendor legality, limits and compatibility are unverified."
+      }
+    ],
+    "examples": [
+      {
+        "id": "render-tooling-example-a",
+        "values": {
+          "part_width": 17
+        },
+        "why_distinctive": "Lower proposed baseline for owner and native readback."
+      },
+      {
+        "id": "render-tooling-example-b",
+        "values": {
+          "part_width": 29
+        },
+        "why_distinctive": "Second value contrasts the baseline while keeping other setup inputs fixed."
+      },
+      {
+        "id": "render-tooling-example-c",
+        "values": {
+          "part_width": 43
+        },
+        "why_distinctive": "A third nonidentical value probes the response with the same environment."
+      }
+    ],
+    "holdout": {
+      "id": "render-tooling-holdout",
+      "values": {
+        "part_width": 61
+      },
+      "why_independent": "Reserve before rule derivation; differs from every example and is not a midpoint of any example pair. Evaluate only after freezing the rule."
+    },
+    "invalid": {
+      "id": "render-tooling-invalid",
+      "values": {
+        "part_width": -1
+      },
+      "why_invalid": "Negative mm is outside the proposed lower bound 10; vendor behavior remains unverified."
+    },
+    "expected_refusal": "Future recipe preflight must reject part_width = -1 mm before creating or replacing output, identifying the invalid value; a healthy in-range control should proceed. Record vendor clamp, crash, modal diagnostic or unexpected acceptance as divergence, not a pass.",
+    "saved_observations": [
+      "Record part width, appearance owner, camera, light, scene references, render settings and status; compare with requested input and note missing owners, stale states and dialogs rather than calling them success.",
+      "Record hashes after close, body count, volume, center of mass, feature tree including suppression/errors and external-file identities where applicable; compare with healthy control."
+    ],
+    "reopened_observations": [
+      "In a fresh process reopen and record part width, appearance owner, camera, light, scene references, render settings and status; a missing owner, changed value, lost reference or repair dialog differs from the healthy saved control.",
+      "Compare source and output tree, geometry, units and scope; report missing external data or unavailable add-in as unverified/refused, not acceptance."
+    ],
+    "driving_edit": [
+      "On the reopened candidate, edit the driving part width. Change part_width from 17 to 29 mm.",
+      "Record original and edited value, units, references and any modal or rebuild diagnostics; retain the original file."
+    ],
+    "recompute": [
+      "rebuild, refresh the scene and render at the same settings; compare width, scene references and visible geometry.",
+      "Record tree, suppression state, geometry and domain readback; a stale value, wrong owner, missing object or rebuild error is not a healthy control.",
+      "Where supported suppress the relevant owning feature or component, rebuild and record inactive state, then unsuppress and rebuild; otherwise record the explicit unsupported diagnostic, not a pass."
+    ],
+    "restore": [
+      "Restore part_width to its original value and any changed associated setup (including the original fastener and hole when applicable).",
+      "Rebuild and refresh the study, report, comparison or scene as applicable, save and reopen in a fresh process; compare original values, references, geometry and diagnostics with original and healthy controls."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The Render tooling workflow, ranges, persistence, responses and observations are unverified proposals, not measured captures.",
+        "The catalogue re/solidworks/PlannerCatalog/Sources/FeaturePlan.json#family:extended marks authoring, decoding, writing and verification unverified and lists family:document as a dependency.",
+        "The planning links and open-PR check found no exact extended ID; PR 644 adds discovery tooling, not a verified per-scope recipe. Recheck before ownership.",
+        "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+      ]
+    },
+    "unresolved_questions": [
+      "Which camera, light, appearance and scene settings are embedded versus external, and are rendered images deterministic across builds?",
+      "Which installed add-in, licensed entitlement, supported application/build and study/schema version make this scenario authorable, and is the API member unresolved for each action?",
+      "Which external assets, owner/reference links, units and placement must be preserved, and can conversion refuse safely offline without CAD runtime, network, license service, vendor kernel or donor bytes?",
+      "Do original, converted and restored files pass fresh-process native readback, driving edit and rebuild between healthy controls, including suppression/unsuppression or a recorded unsupported diagnostic? No such evidence is yet available.",
+      "Does the family:document prerequisite and its bounded part-document decode interact with this specific add-in owner, and how should unsupported fields be diagnosed rather than dropped?",
+      "No exact ID or product-name scope found in checked open PR titles/bodies; recheck live claims and PR heads before capture."
+    ]
+  }
+}

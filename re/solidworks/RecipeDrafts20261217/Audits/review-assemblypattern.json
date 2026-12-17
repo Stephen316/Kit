@@ -1,0 +1,383 @@
+{
+  "_meta": {
+    "family": "assemblypattern",
+    "reviewed_file": "/tmp/recipe-drafts/assemblypattern.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent assemblypattern reviewer"
+  },
+  "family:assemblypattern:linear-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 spacing from 23 to 37 mm, compare all placement changes, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "Count 9 exceeds all example counts 2, 4 and 7, so it is an extrapolation under the review holdout criterion.",
+        "suggested_fix": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each insertion origin, centroid and bounding-box coordinate against analytic positions",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:circular-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 angular increment from 23 to 37 degrees, compare all angles and orientations, then restore 23 degrees; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "Count 9 exceeds all example counts 2, 4 and 7, so it is an extrapolation under the review holdout criterion.",
+        "suggested_fix": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+      },
+      {
+        "field": "setup/saved_observations",
+        "severity": "P2",
+        "issue": "The proposed angular increment and rotation direction are not distinguished from equal-spacing or total-angle modes by a specified mode selection and signed convention.",
+        "suggested_fix": "Record the selected spacing mode and positive rotation sense, define signed angles and marker orientations in the assembly frame, and record an unsupported mode instead of substituting it."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each origin, radius, centroid and bounding-box coordinate against the analytic circle",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:curve-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 spacing from 23 to 37 mm, compare path-based placements, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "Count 9 exceeds all example counts 2, 4 and 7, so it is an extrapolation under the review holdout criterion.",
+        "suggested_fix": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each origin, path coordinate, centroid and bounding-box coordinate against the independent curve",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:sketch-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit case 2 point spacing from 23 to 37 mm, compare all sketch points and occurrences, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "Count 9 exceeds all example counts 2, 4 and 7, so it is an extrapolation under the review holdout criterion.",
+        "suggested_fix": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+      },
+      {
+        "field": "setup/driving_edit",
+        "severity": "P2",
+        "issue": "The fully constrained equal-spaced points have no specified driving dimension or constraint chain, so changing one spacing dimension need not move every point.",
+        "suggested_fix": "Specify a named driving dimension and explicit equal-spacing relationships, and verify every point and dependent occurrence moves and restores with stable identities."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each sketch point and occurrence origin, centroid and bounding-box coordinate against expected points",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:pattern-driven-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit the converted carrier's case 2 pitch from 23 to 37 mm, rebuild the assembly and restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "holdout",
+        "severity": "P2",
+        "issue": "Count 9 exceeds all example counts 2, 4 and 7, so it is an extrapolation under the review holdout criterion.",
+        "suggested_fix": "Freeze an unseen in-range count such as 5, which is neither an example, midpoint nor one-step linear extrapolation; retain an independent unseen spacing and revise the rationale."
+      },
+      {
+        "field": "setup",
+        "severity": "P2",
+        "issue": "The carrier is specified as N identical holes without requiring a single upstream linear hole-pattern feature with a driving pitch; independent holes cannot supply the stated pattern reference and edit.",
+        "suggested_fix": "Specify a seed through-hole and a single linear feature pattern driven by the named count and pitch; record feature identity, hole diameter, coordinate frame and fastener associations."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Each hole-axis/fastener-axis offset, origin, centroid and bounding-box coordinate against the independent carrier model",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:chain-component-pattern": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit both case 2 straight runs from 239 to 317 mm, compare link positions and closure, then restore 239 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "setup/controls/saved_observations",
+        "severity": "P2",
+        "issue": "Seed geometry, connectors and chain mode are not concrete, and no independent expected count or geometry establishes that the proposed path and pitch combinations are viable.",
+        "suggested_fix": "Specify a reproducible mode, seed and connector dimensions and frames, endpoint rules and independent invariants; use healthy controls and explicitly record refusal if a proposed case is unsupported."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Path length, connector positions, neighbour spacing, closure residual, centroid and bounds against analytic length or matched healthy controls; do not assume zero closure residual",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  },
+  "family:assemblypattern:mirror-components": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The edited artifact is a reopened authored example, not an explicitly identified offline-converted output opened in the target application; this does not establish a live converted feature.",
+        "suggested_fix": "Convert the hashed source bundle offline, identify and fresh-open the separately hashed output and dependencies in the target application between healthy controls; edit the case 2 mirror plane from 23 to 43 mm, compare reflected geometry, then restore 23 mm; save and fresh-reopen. Record unsupported conversion as refusal."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "Placements, orientation, volume, centroid and bounds have no declared numeric tolerances and incomplete measurement units, preventing reproducible acceptance comparisons.",
+        "suggested_fix": "Declare proposed numeric tolerances and units, independent expected measurements, and exact count, reference and diagnostic comparisons for saved, reopened, edited and restored states."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The null reference is a structural negative but does not violate a stated numeric control bound as required by the review. Proposed study ranges are not established vendor limits.",
+        "suggested_fix": "Add a numeric case outside a stated study bound with an otherwise identical healthy comparator, and record actual acceptance or refusal. Do not assert that exceeding a study range implies vendor refusal; retain the missing-reference contrast separately."
+      },
+      {
+        "field": "saved_observations",
+        "severity": "P2",
+        "issue": "The proposed formula assumes the opposite-hand component insertion origin is the reflected source origin, although a new document may use a different local frame.",
+        "suggested_fix": "Compare corresponding geometric markers in world coordinates using both recorded local frames; make insertion-origin reflection a separate hypothesis rather than a mandatory geometry criterion."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "Reflected world-space marker points, centroid and bounds against independently reflected geometry",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.001 mm"
+      },
+      {
+        "quantity": "Component orientation and relevant reference-axis or tangent angle",
+        "unit": "degrees (also record native radians)",
+        "tolerance": "proposed absolute 0.001 degree, accounting for angle wrap"
+      },
+      {
+        "quantity": "Assembly volume",
+        "unit": "mm^3",
+        "tolerance": "proposed max(0.001 mm^3, 0.000001 times control volume); define solids, density and overlap treatment"
+      },
+      {
+        "quantity": "Counts, source and reference identities, suppression and diagnostic state",
+        "unit": "count or exact categorical value",
+        "tolerance": "0 count difference; exact expected identity and state"
+      }
+    ]
+  }
+}

@@ -1,0 +1,959 @@
+{
+  "_meta": {
+    "family": "family:symbols",
+    "scope_ids": [
+      "family:symbols:geometric-tolerance",
+      "family:symbols:datum-feature-symbol",
+      "family:symbols:datum-target",
+      "family:symbols:surface-finish",
+      "family:symbols:weld-symbol",
+      "family:symbols:area-hatch",
+      "family:symbols:revision-cloud",
+      "family:symbols:dowel-symbol",
+      "family:symbols:location-label"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "generated_by": "Hoplite symbols recipe drafter",
+    "notes": [
+      "All recipes are independent proposals, not measurements, native qualification, evidence of support, or permission to use a vendor session.",
+      "Family and subfeature arrays repeat family:annotation; prerequisites are deduplicated. Catalogue options are research axes, not verified legal combinations.",
+      "No exact symbols scope appears in checked-in recipes, planning links or open PR titles/bodies; no open PR was listed as modifying FeatureRecipeSpecs.json. This is not proof of no owner; the live project board was not checked.",
+      "Open PR 644 covers offline recipe discovery, not a symbols recipe. Its retained evidence contains aggregate rather than per-ID statuses; recheck integration and ownership before native execution.",
+      "GitHub returned the assignment revision catalogue with the same Git blob and byte-for-byte SHA-256 as the inspected checkout; this conflicts with the brief’s 05dec6e1... assignment-hash prefix and needs coordinator reconciliation."
+    ]
+  },
+  "family:symbols:geometric-tolerance": {
+    "status": "unverified",
+    "name": "Geometric tolerance",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Add datum feature A to a block edge. Attach a position tolerance frame for the hole to its visible circular edge, with a diameter tolerance zone, datum reference A and leader. Keep standard, style, attachment and placement fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "position_tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.12,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "geometric-tolerance-example-1",
+        "values": {
+          "position_tolerance": 0.05
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "geometric-tolerance-example-2",
+        "values": {
+          "position_tolerance": 0.12
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "geometric-tolerance-example-3",
+        "values": {
+          "position_tolerance": 0.4
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "geometric-tolerance-holdout",
+      "values": {
+        "position_tolerance": 0.73
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "geometric-tolerance-invalid",
+      "values": {
+        "position_tolerance": -0.1
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The frame displays the case tolerance in mm and datum A, with its leader on the hole edge.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Edit the frame tolerance to 0.91 mm; rebuild and observe the new value on the same owner and leader.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/records/ConfigAnnotationFrames2026.md",
+          "section": "Verification and boundary",
+          "claim": "Two bounded part-configuration annotation owner intervals have guarded replay evidence; populated tolerance references and datum branches remain unqualified, not proof of a drawing frame."
+        }
+      ],
+      "proposed": [
+        "All catalogue axes—tolerance, datum references, standard, leader, style and geometry—are relevant; only tolerance varies in this slice.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Is this datum and position-frame combination legal in the chosen standard and version, and what are its legal tolerances?",
+      "How are the frame, datum and geometric references owned and persisted?",
+      "Do part-configuration default frame records apply to populated drawing frames?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:datum-feature-symbol": {
+    "status": "unverified",
+    "name": "Datum feature symbol",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Attach a datum feature symbol by leader to the visible top edge of the front view. Set its case identifier, keeping the standard, edge, style and position fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "datum_identifier",
+        "unit": "uppercase letter",
+        "min": 1,
+        "max": 1,
+        "default": "B",
+        "notes": "The numeric bounds describe identifier length. Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "datum-feature-symbol-example-1",
+        "values": {
+          "datum_identifier": "A"
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "datum-feature-symbol-example-2",
+        "values": {
+          "datum_identifier": "B"
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "datum-feature-symbol-example-3",
+        "values": {
+          "datum_identifier": "C"
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "datum-feature-symbol-holdout",
+      "values": {
+        "datum_identifier": "H"
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "datum-feature-symbol-invalid",
+      "values": {
+        "datum_identifier": ""
+      },
+      "why_invalid": "The empty identifier has length zero, outside the proposed length range 1–1."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The datum feature symbol shows the selected identifier on the same edge with its leader and position intact.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Edit the identifier to K; rebuild and observe K on the same edge with the same placement.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Datum identifier, standard, leader, style and referenced geometry apply; tolerance and datum references are catalogue-wide axes not exercised for this symbol.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Which identifiers and attachment types are valid for the selected standard and version, including an empty identifier?",
+      "Is the attachment retained by edge identity or another owner on a model edit?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:datum-target": {
+    "status": "unverified",
+    "name": "Datum target",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Place a point datum target on the visible front planar face, with datum letter A, a leader and the case target number. Keep point location, face, datum letter, style and standard fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "target_number",
+        "unit": "integer",
+        "min": 1,
+        "max": 20,
+        "default": 3,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "datum-target-example-1",
+        "values": {
+          "target_number": 1
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "datum-target-example-2",
+        "values": {
+          "target_number": 3
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "datum-target-example-3",
+        "values": {
+          "target_number": 7
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "datum-target-holdout",
+      "values": {
+        "target_number": 12
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "datum-target-invalid",
+      "values": {
+        "target_number": 0
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "Datum target A and the selected number remain on the same face with the point marker and leader.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Change the target number to 17; rebuild and check the same face, datum letter, point marker and leader.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Datum/target identifier, standard, leader, style and geometry apply; tolerance is not exercised in this point-target slice.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Are numbered point targets supported on the selected drawing face, and what are the legal target-number and datum-label domains?",
+      "Are point coordinates and face associations preserved on edit?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:surface-finish": {
+    "status": "unverified",
+    "name": "Surface finish",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Attach a surface finish symbol by leader to the top block edge; choose the Ra roughness field, set its case value in micrometres and keep standard, attachment, placement and other fields fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "roughness_ra",
+        "unit": "µm",
+        "min": 0.1,
+        "max": 10,
+        "default": 0.8,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "surface-finish-example-1",
+        "values": {
+          "roughness_ra": 0.2
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "surface-finish-example-2",
+        "values": {
+          "roughness_ra": 0.8
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "surface-finish-example-3",
+        "values": {
+          "roughness_ra": 3.2
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "surface-finish-holdout",
+      "values": {
+        "roughness_ra": 6.3
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "surface-finish-invalid",
+      "values": {
+        "roughness_ra": -1
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The finish symbol shows the case Ra value in µm and retains its edge attachment, leader and style.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Change Ra to 8.1 µm; rebuild and verify the new value with the same attachment and leader.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigFinishNote.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen pinned part-configuration saves share a default surface-finish helper interval; these are defaults, not populated drawing finish symbols."
+        }
+      ],
+      "proposed": [
+        "Surface roughness, standard, leader, style and geometry apply; catalogue tolerance and datum references are not exercised in this finish-only slice.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Does the selected version expose numerical Ra in µm and accept the proposed values without normalization?",
+      "How are units, precision and edge association represented?",
+      "Do part-configuration finish defaults apply to populated drawing symbols?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:weld-symbol": {
+    "status": "unverified",
+    "name": "Weld symbol",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Additionally author two 50 × 25 × 6 mm plates meeting in a T-joint, make a drawing view and retain a suppressible plate feature as selected edge owner. Attach an arrow-side fillet weld symbol to the joint edge and set the case leg size; keep the standard, side, leader and placement fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "fillet_leg",
+        "unit": "mm",
+        "min": 1,
+        "max": 15,
+        "default": 4,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "weld-symbol-example-1",
+        "values": {
+          "fillet_leg": 2
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "weld-symbol-example-2",
+        "values": {
+          "fillet_leg": 4
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "weld-symbol-example-3",
+        "values": {
+          "fillet_leg": 8
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "weld-symbol-holdout",
+      "values": {
+        "fillet_leg": 11
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "weld-symbol-invalid",
+      "values": {
+        "fillet_leg": -1
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "A fillet weld symbol displays the case leg size on the arrow side, retaining its joint-edge leader and style.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Change the fillet leg size to 13 mm; rebuild and observe the revised value on the same joint edge.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "re/solidworks/WriterResearch/ConfigWeldTolerance.md",
+          "section": "Pinned comparison",
+          "claim": "Fourteen pinned part-configuration saves share a weld helper interval; this default does not establish populated drawing weld symbols."
+        }
+      ],
+      "proposed": [
+        "Weld size, standard, leader, style and joint geometry apply; catalogue tolerance and datum references are not exercised in this weld-only slice.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Which fillet size values and joint-edge attachments are legal for the chosen standard?",
+      "How are weld side, leader ownership and units represented?",
+      "Do part-configuration weld defaults apply to populated drawing weld symbols?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:area-hatch": {
+    "status": "unverified",
+    "name": "Area hatch",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Make a section view through the block and hole and select one closed material region for area hatch. Set the case angle with fixed pattern and 3 mm spacing; keep section line, region and view scale fixed.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "hatch_angle",
+        "unit": "degree",
+        "min": 0,
+        "max": 179,
+        "default": 30,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "area-hatch-example-1",
+        "values": {
+          "hatch_angle": 0
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "area-hatch-example-2",
+        "values": {
+          "hatch_angle": 30
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "area-hatch-example-3",
+        "values": {
+          "hatch_angle": 90
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "area-hatch-holdout",
+      "values": {
+        "hatch_angle": 63
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "area-hatch-invalid",
+      "values": {
+        "hatch_angle": 181
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The selected material region is hatched at the case angle and fixed spacing, clipped at its boundary with the hole unhatched.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Change hatch angle to 117 degrees; rebuild and observe rotated lines clipped to the same region.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Region geometry, hatch angle and style apply; standard may select the pattern; tolerance, datum references and leader are not exercised.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Can the selected section region be edited independently, and what angle normalization and units apply?",
+      "Is region identity and clipping retained after a section or source edit?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:revision-cloud": {
+    "status": "unverified",
+    "name": "Revision cloud",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "On the A3 drawing sheet place a rectangular revision cloud around a small annotation, with lower-left at (30,100) mm, height 30 mm and case width. Keep cloud style and origin fixed; if sketch-based retain the defining rectangle and record its bounding box and segment count.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "cloud_width",
+        "unit": "mm on sheet",
+        "min": 10,
+        "max": 120,
+        "default": 42,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "revision-cloud-example-1",
+        "values": {
+          "cloud_width": 20
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "revision-cloud-example-2",
+        "values": {
+          "cloud_width": 42
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "revision-cloud-example-3",
+        "values": {
+          "cloud_width": 70
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "revision-cloud-holdout",
+      "values": {
+        "cloud_width": 83
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "revision-cloud-invalid",
+      "values": {
+        "cloud_width": -5
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "A closed cloud surrounds the annotation and its defining rectangle has the case width; separately record any arc protrusion.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Edit the defining rectangle width to 101 mm if editable; rebuild and observe changed width and closure without moving its origin.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Cloud geometry and style apply; standard is fixed; tolerance, datum references and leader are not exercised.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this version support an editable rectangular cloud and measurable input width, and how far do arcs protrude?",
+      "Is the cloud attached to geometry or only a sheet sketch, and what meaningful suppression probe is possible?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:dowel-symbol": {
+    "status": "unverified",
+    "name": "Dowel symbol",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Vary the block hole diameter via its driving sketch before placing the drawing view; retain the same center. Insert a dowel symbol associated with the circular hole edge and record its style, orientation, position and reference.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "hole_diameter",
+        "unit": "mm",
+        "min": 2,
+        "max": 20,
+        "default": 8,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "dowel-symbol-example-1",
+        "values": {
+          "hole_diameter": 4
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "dowel-symbol-example-2",
+        "values": {
+          "hole_diameter": 8
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "dowel-symbol-example-3",
+        "values": {
+          "hole_diameter": 16
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "dowel-symbol-holdout",
+      "values": {
+        "hole_diameter": 13
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "dowel-symbol-invalid",
+      "values": {
+        "hole_diameter": -2
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The dowel symbol remains centered or attached as authored to the circle, the hole reads the case diameter and no reference is stale or dangling.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Edit the model hole diameter to 18 mm; rebuild part and drawing and observe the new diameter and retained symbol association.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Referenced hole geometry and style apply; standard is fixed; tolerance, datum references and leader are not exercised unless the target symbol requires them.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Can a dowel symbol attach to a circular hole edge in this version, and what placement and orientation semantics apply?",
+      "Which hole changes preserve edge identity and which diameters are legal?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  },
+  "family:symbols:location-label": {
+    "status": "unverified",
+    "name": "Location label",
+    "prerequisites": [
+      "family:annotation",
+      "Independently authored drawing and source part with stable references, plus an independent healthy control"
+    ],
+    "setup": [
+      "Use independently authored millimetre documents; record the vendor version, drawing standard, view scale, sheet size, fixture dimensions, exact case values and source hash in a manifest.",
+      "Create a 60 × 40 × 12 mm rectangular block with an 8 mm through-hole at (20,20) mm controlled by a suppressible hole feature, and a front view on an A3 drawing sheet.",
+      "Enable a recorded A3 zone border, add a detail or section view with its center at case x and y=180 mm, and create a location label in the parent drawing referring to that view. Record zone grid, target-view identity, source view, label text and placement; first confirm that this UI permits the association.",
+      "Capture three examples separately, reserve the holdout from inference, and run the invalid case separately as preflight without publishing output."
+    ],
+    "controls": [
+      {
+        "name": "target_view_x",
+        "unit": "mm on sheet",
+        "min": 20,
+        "max": 350,
+        "default": 55,
+        "notes": "Bounds and units are proposed corpus controls, not measured vendor limits; hold all other fixture attributes fixed."
+      }
+    ],
+    "examples": [
+      {
+        "id": "location-label-example-1",
+        "values": {
+          "target_view_x": 25
+        },
+        "why_distinctive": "First low case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "location-label-example-2",
+        "values": {
+          "target_view_x": 55
+        },
+        "why_distinctive": "Second baseline case of this single-axis sweep with other attributes fixed."
+      },
+      {
+        "id": "location-label-example-3",
+        "values": {
+          "target_view_x": 95
+        },
+        "why_distinctive": "Third high case of this single-axis sweep with other attributes fixed."
+      }
+    ],
+    "holdout": {
+      "id": "location-label-holdout",
+      "values": {
+        "target_view_x": 127
+      },
+      "why_independent": "This separately reserved value is absent from every example and is not the midpoint of any pair; run after rule inference."
+    },
+    "invalid": {
+      "id": "location-label-invalid",
+      "values": {
+        "target_view_x": 500
+      },
+      "why_invalid": "The value is outside the proposed corpus range, not necessarily the vendor's legal range."
+    },
+    "expected_refusal": "The proposed recipe validator should reject this invalid input before publication, with a diagnostic and unchanged output; record actual behavior rather than assuming vendor refusal. An in-range healthy control should create, save and reopen normally.",
+    "saved_observations": [
+      "The label identifies the intended view and, if zone-linked, displays the zone determined by its current position; source/target associations and placement survive reopen.",
+      "Record source/output hashes, document versions, case values, owner and view, object identity, references, units, placement, style and rebuild diagnostics.",
+      "Compare saved source and offline-converted output with an independent healthy control; conversion must not use CAD runtime, vendor kernel, network or donor bytes."
+    ],
+    "reopened_observations": [
+      "Close and freshly reopen source and converted drawing with referenced part. Compare the visible object, owner/view, reference, placement, style, displayed value and rebuild diagnostics against the healthy control.",
+      "Record source/output hashes and actual application/version. A missing, detached, misplaced, stale or differently rendered object is failure, not equivalence."
+    ],
+    "driving_edit": [
+      "Move the target-view center to sheet x=245 mm at the same y; rebuild and compare its label and displayed zone to the independently read border.",
+      "Record before/after editable value, model/view and object identity, references, placement, visible rendering and diagnostics."
+    ],
+    "recompute": [
+      "Rebuild the changed model and drawing; compare the object, attachment, value and geometry against an independently rebuilt healthy control.",
+      "In a separate fault probe, suppress the selected reference's owning feature where supported, rebuild and record dangling reference, disappearance, stale state or diagnostics without assuming which occurs. If no such owner exists, record the suppression limitation."
+    ],
+    "restore": [
+      "Unsuppress the owning feature if applicable, restore the original case value and view position, rebuild and save.",
+      "Freshly reopen part and drawing; compare object, reference, style, placement and rebuild state with the baseline healthy control and record differences."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Referenced view geometry/location, standard and label style apply; catalogue tolerance, datum references and leader are not exercised unless required by the chosen label.",
+        "Proposed unverified acceptance: preserve revision-bound source/output hashes, explicit scope, owners, references, units, placement, constraints and live dependencies.",
+        "Proposed unverified acceptance: three cases, an independent holdout and invalid input; offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Proposed unverified acceptance: target-application comparison with healthy controls, tree/domain semantics, edit/recompute/restore, suppression and diagnostics. Bounded alpha and strict lossless qualification remain separate.",
+        "No populated drawing-symbol native measurement is claimed. All UI, geometry, boundaries and expected behavior require authorized controlled capture.",
+        "Open PR 644 is general recipe-discovery tooling; its aggregate counts do not establish a retained result for this individual scope."
+      ]
+    },
+    "unresolved_questions": [
+      "Which target view types, zone borders and parent/target associations are accepted?",
+      "Does moving a view update a linked zone label automatically, and which view or location determines the zone?",
+      "Can the target view be suppressed for a useful fault probe?",
+      "Which symbol-specific API members, actual legal ranges, invalid-input diagnostics and UI actions apply?",
+      "How can offline conversion preserve this object's owner, dependencies and live editing without donor bytes?",
+      "How should the recipe integrate with open PR 644 without treating aggregate discovery results as per-scope evidence?"
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "_meta": {
+    "family": "extended",
+    "reviewed_file": "/tmp/recipe-drafts/extended.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "independent extended-family reviewer"
+  },
+  "family:extended:flow-simulation": {
+    "verdict": "needs_fix",
+    "findings": [
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"No step explicitly converts the saved document/study or opens the converted output in the target application; the edited candidate may be the source.","suggested_fix":"Hash source and owned sidecars, convert offline, identify the output and associated study, open the output in a fresh target process, and edit, solve and restore that output between healthy controls."},
+      {"field":"saved_observations; reopened_observations; driving_edit; restore","severity":"P2","issue":"Velocity, geometry and solution observations have no numerical tolerances or explicit phase comparisons. The separate channel edit names neither a dimension nor before/after values.","suggested_fix":"Apply the proposed measurement definitions and specify the edited channel dimension and original, changed and restored values; compare owners and status at every phase."},
+      {"field":"setup; controls","severity":"P2","issue":"Channel diameter and position, fluid, outlet pressure and mesh are unspecified, preventing reproduction and meaningful study comparison.","suggested_fix":"Propose concrete values and units for geometry and settings, record actual readbacks and distinguish unsupported study behavior from a pass."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"inlet velocity","unit":"m/s","tolerance":"absolute 0.000001 m/s","notes":"Proposed; compare 0.017, 0.029 and restored 0.017."},
+      {"quantity":"channel dimension and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; declare dimension, values and coordinate frame."},
+      {"quantity":"solid volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; compare like-for-like source/output phases."},
+      {"quantity":"body count and lost boundary-owner count","unit":"count","tolerance":"0","notes":"Proposed; compare exactly and separately record solver errors."}
+    ]
+  },
+  "family:extended:plastics": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"No explicit offline conversion, converted-output path or fresh target-application open precedes the edit; candidate may be the authored source.","suggested_fix":"Hash the source and study dependencies, convert offline, open the converted plate and associated study in a fresh target process, then edit, solve and restore that output between healthy controls."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Thickness, geometry and filling-result comparisons have no numeric tolerances or phase-specific expectations.","suggested_fix":"Use the proposed definitions at each phase, identify a result quantity and unit, and treat a lost injection-face reference or uncomputed result as a distinct non-pass."},
+      {"field":"setup; controls","severity":"P2","issue":"Polymer, process settings and injection location are unspecified; thickness-only cases do not isolate study fields or references.","suggested_fix":"Specify synthetic polymer identity, settings and injection location, then propose a separately controlled study-input or reference contrast and independent holdout; do not assume vendor legality."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"wall thickness and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; thickness 1.7, 2.9, restored 1.7; declare frame."},
+      {"quantity":"plate solid volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; 1360, 2320 and restored 1360 for the stated rectangular plate."},
+      {"quantity":"body count and lost injection-face references","unit":"count","tolerance":"0","notes":"Proposed; compare exact counts and result status."},
+      {"quantity":"fill time","unit":"s","tolerance":"relative 0.1% with absolute floor 0.001 s","notes":"Proposed only if exposed with fixed solver settings; otherwise record unavailable, not a pass."}
+    ]
+  },
+  "family:extended:circuitworks": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Converted assembly and output-side board definition are not identified. Editing the originating board and reimporting may modify or regenerate the source rather than exercise converted output.","suggested_fix":"Hash the authored board input and assembly, convert the supported ownership set offline, open the converted assembly and definition in a fresh target process, and edit/restore the output owner. Prove reimport does not substitute the source; otherwise record unsupported."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Board thickness, footprint placement and rotation lack numeric tolerances and before/after/restored comparisons.","suggested_fix":"Record thickness, XYZ and rotation against healthy controls at all phases using the proposed definitions; compare component identity and references exactly."},
+      {"field":"setup; controls","severity":"P2","issue":"Electronic input format, footprint identity, coordinates and rotation are unspecified; thickness-only cases do not isolate placement or external-reference serialization.","suggested_fix":"Specify a synthetic input, component identity, coordinate frame, placement and rotation, and propose a separate placement/reference contrast and holdout without assuming import support."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"board thickness and footprint XYZ position","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; thickness 0.71, 1.13, restored 0.71; use a declared frame."},
+      {"quantity":"footprint rotation","unit":"degree","tolerance":"absolute 0.000001 degree","notes":"Proposed; compare a declared fixed rotation modulo a full turn."},
+      {"quantity":"board volume and assembly center of mass","unit":"mm^3 and mm","tolerance":"0.001 mm^3 and 0.000001 mm per coordinate","notes":"Proposed; compare matched body selection and frame."},
+      {"quantity":"component and broken-reference counts","unit":"count","tolerance":"0","notes":"Proposed; compare counts, identity and owner exactly."}
+    ]
+  },
+  "family:extended:toolbox": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Assembly, fastener and library ownership are not explicitly converted or bound to the reopened candidate; replacement and restoration may exercise source files.","suggested_fix":"Hash source owners, convert offline with explicit library-reference handling, open the converted assembly and output-owned fastener in the target application, then replace, rebuild and restore that output between healthy controls."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Size, length, hole geometry, placement and mate readbacks lack tolerances and phase-specific expectations.","suggested_fix":"Use the proposed definitions for both component and hole; state fastener identity, length and mates for each phase, and distinguish missing library or unsupported size from a healthy resolved component."},
+      {"field":"setup; controls; invalid","severity":"P2","issue":"Same-style fastener, suitable length and clearance are not concrete; no standard, hole size, mate scheme or missing-library case is specified.","suggested_fix":"Propose one standard and length available at all four sizes, each hole diameter and mate, plus a separately observed missing-library refusal. Treat availability as unverified."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"nominal fastener diameter, length and clearance-hole diameter","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; nominal 3, 5, restored 3; declare length and clearance values."},
+      {"quantity":"placement and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per coordinate","notes":"Proposed; declare assembly frame."},
+      {"quantity":"component volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; compare matched component and control."},
+      {"quantity":"components, unresolved mates and missing library references","unit":"count","tolerance":"0","notes":"Proposed; record exact identity and suppression state."}
+    ]
+  },
+  "family:extended:inspection": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Part, drawing and inspection project are not explicitly converted and rebound. Refreshing a source project can recreate a characteristic without preserving the converted link.","suggested_fix":"Hash each source owner, convert offline, open the converted part/drawing and inspection project in the target application, and edit, refresh and restore output artifacts only; record unsupported persistence as refusal."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"The ±0.1 mm design tolerance is not a measurement comparison tolerance; dimensions, geometry and link equality lack acceptance tolerances.","suggested_fix":"Compare 17/29/17 mm nominal, preserved ±0.1 mm design tolerance and exact characteristic-to-dimension link using independent numerical tolerances and phase records."},
+      {"field":"setup; controls","severity":"P2","issue":"Only part width varies; the characteristic, tolerance and source link remain constant, so examples do not isolate inspection fields or reference selection.","suggested_fix":"Propose a separate bounded characteristic-tolerance or source-reference contrast with independent holdout, retaining width as a geometry baseline."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"drawing and characteristic nominal width; inspection tolerance","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; nominal 17, 29, restored 17; design tolerance remains ±0.1 mm."},
+      {"quantity":"part volume and center of mass","unit":"mm^3 and mm","tolerance":"0.001 mm^3 and 0.000001 mm per coordinate","notes":"Proposed; volumes 3400, 5800, restored 3400 mm^3; declare frame."},
+      {"quantity":"characteristics and broken source links","unit":"count","tolerance":"0","notes":"Proposed; compare exact ID and owner, not nominal alone."}
+    ]
+  },
+  "family:extended:design-checker": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"No conversion or fresh-process opening of the output and its rule set is described; the check may run against the original part or a recreated rule.","suggested_fix":"Hash source part and rule assets, convert offline, open the converted output and preserved rule owner in a fresh target process, then perform the 29-to-43-to-29 mm edit/rerun/restore between healthy controls."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"The rule threshold and geometry have no comparison tolerances; the restored result is not tied explicitly to the original 29 mm pass state.","suggested_fix":"Record width, 35 mm threshold, rule identity, finding count and application error state at 29, 43 and restored 29 mm using proposed tolerances."},
+      {"field":"setup; controls","severity":"P2","issue":"The 35 mm rule lacks an explicit comparator and persisted ruleset owner/target; no contrast varies a checker-specific rule.","suggested_fix":"Define the proposed greater-than comparator, ruleset owner and target dimension, then add separately controlled threshold or rule-reference cases and an independent holdout."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"part width and checker threshold","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; width 29, 43, restored 29; threshold 35 throughout."},
+      {"quantity":"part volume and center of mass","unit":"mm^3 and mm","tolerance":"0.001 mm^3 and 0.000001 mm per coordinate","notes":"Proposed; volumes 5800, 8600, restored 5800 mm^3; declare frame."},
+      {"quantity":"rule findings and application errors","unit":"count","tolerance":"0","notes":"Proposed; findings 0, 1, 0 for one supported greater-than rule; application errors zero."}
+    ]
+  },
+  "family:extended:utilities": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Target and reference are not identified as source versus converted files, and no conversion or output reopen is specified; comparing originals cannot establish output preservation.","suggested_fix":"Hash both source parts, convert the target offline, keep a clearly identified healthy reference, open the converted target in a fresh target process and compare, edit, recompute and restore that target."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Equivalence and difference are not tied to numeric geometry tolerances or before/after/restored values.","suggested_fix":"Specify comparison options and alignment; measure width, volume and center of mass plus exact report classification at each phase using proposed tolerances."},
+      {"field":"setup; controls","severity":"P2","issue":"The comparison operation, configuration and report ownership are not concrete, and width-only cases do not establish persistence of utility state.","suggested_fix":"Name the operation, options, inputs, saved report and owner; add an option/reference contrast and record unsupported persistence if no report is stored."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"target and reference width","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; target 17, 29, restored 17; reference 29 throughout."},
+      {"quantity":"target volume and center of mass","unit":"mm^3 and mm","tolerance":"0.001 mm^3 and 0.000001 mm per coordinate","notes":"Proposed; target volumes 3400, 5800, restored 3400 mm^3; declare frame."},
+      {"quantity":"reported geometric difference count","unit":"count","tolerance":"0","notes":"Proposed if exposed; compare exact equivalent/different classification and separately record unavailable counts."}
+    ]
+  },
+  "family:extended:costing": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"No offline conversion or fresh target-application open of converted part and estimate is described; recalculation may use the source or a newly created estimate.","suggested_fix":"Hash the source part and synthetic template, convert offline with explicit template ownership, open the converted output and persisted estimate in a fresh target process, then edit/recalculate/restore between controls."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Itemized costs and geometry have no specified currency precision, numerical tolerances or phase comparisons.","suggested_fix":"Define currency, item selection and template revision; compare calculated prices and geometry using proposed tolerances and record stale/unavailable results as non-passes."},
+      {"field":"setup; controls","severity":"P2","issue":"Material, synthetic template rates, process and currency are unspecified and only ordinary width varies, not a costing input.","suggested_fix":"Specify a reproducible non-proprietary template, material, process and currency; propose independent rate/template-reference contrasts and holdout, without shipping captured template data."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"part width and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; width 17, 29, restored 17; declare frame."},
+      {"quantity":"part volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; 3400, 5800, restored 3400 mm^3."},
+      {"quantity":"itemized and total cost","unit":"declared currency unit","tolerance":"absolute 0.01 currency unit","notes":"Proposed for a fixed two-decimal currency and template; compare matched source/output and restored values."},
+      {"quantity":"estimate items and unresolved template references","unit":"count","tolerance":"0","notes":"Proposed; compare identity and status exactly."}
+    ]
+  },
+  "family:extended:sustainability": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Assessment is not explicitly converted and rebound to converted output before editing and recalculating; regenerating a source assessment would not demonstrate preservation.","suggested_fix":"Hash the source part and assessment dependencies, convert offline, open the converted output and associated assessment in a fresh target process, then edit, recalculate and restore that output between healthy controls."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Mass, impact and geometry are recorded without numerical tolerances, named impact metrics or phase comparisons.","suggested_fix":"Select a specific impact quantity and unit, measure baseline, edit and restore, and apply proposed tolerances to matched source/output; missing database or calculation is not a pass."},
+      {"field":"setup; controls","severity":"P2","issue":"Material, region, database and assumptions are unspecified and only geometry varies, leaving assessment fields and external-data ownership unexercised.","suggested_fix":"Specify proposed material, region, database revision and assumptions, then separately vary an assessment input/reference with an independent holdout; record missing data as unsupported."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"part width and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; width 17, 29, restored 17; declare frame."},
+      {"quantity":"part volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; volumes 3400, 5800, restored 3400 mm^3."},
+      {"quantity":"part mass","unit":"kg","tolerance":"relative 0.1% with absolute floor 0.000001 kg","notes":"Proposed; fixed material/database, matched source/output phase."},
+      {"quantity":"selected carbon impact","unit":"kg CO2e","tolerance":"relative 0.1% with absolute floor 0.000001 kg CO2e","notes":"Proposed if exposed; otherwise record unavailable without claiming acceptance."}
+    ]
+  },
+  "family:extended:pdm-integration": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"A local working copy is identified but never converted or distinguished from the reopened candidate; editing the vault source copy does not test converted output.","suggested_fix":"With separate vault authorization hash the synthetic source, convert offline without vault access, open the converted local output in a fresh target process and edit/rebuild/restore that output only; never check in without authorization."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Width, volume and center of mass lack numeric tolerances and phase expectations; property and lock observations lack expected identities and states.","suggested_fix":"Use proposed measurements for 17/29/17 mm, specify synthetic property name/value and expected owner/lock state, and distinguish unsupported external state from preservation."},
+      {"field":"setup; controls; expected_refusal","severity":"P2","issue":"Negative-width refusal does not exercise the PDM boundary, and card, revision or lock fields may belong to the vault rather than the offline file.","suggested_fix":"Define embedded versus vault-owned data and add an unavailable-vault metadata case that refuses or reports unsupported without network or output replacement; contrast a healthy local-only conversion."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"part width and center of mass coordinates","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; width 17, 29, restored 17; declare frame."},
+      {"quantity":"part volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; volumes 3400, 5800, restored 3400 mm^3."},
+      {"quantity":"property mismatches and broken local references","unit":"count","tolerance":"0","notes":"Proposed; compare exact synthetic value and identity; record lock/read-only state separately."}
+    ]
+  },
+  "family:extended:render-tooling": {
+    "verdict":"needs_fix",
+    "findings":[
+      {"field":"setup; driving_edit; recompute; restore","severity":"P1","issue":"Scene and part are never explicitly converted and reopened from output; rendering an original or newly reconstructed scene does not demonstrate output preservation.","suggested_fix":"Hash source part and scene dependencies, convert offline, open the converted part and scene owner in a fresh target process, then edit, render and restore that output between healthy controls; record unsupported persistence as refusal."},
+      {"field":"saved_observations; reopened_observations; recompute; restore","severity":"P2","issue":"Scene, camera, light, geometry and render comparisons lack numeric units and tolerances; visible geometry has no reproducible criterion.","suggested_fix":"Define camera position/target, resolution, numeric tolerances, exact scene-reference identities and phase geometry; use image comparison only if determinism is established."},
+      {"field":"setup; controls","severity":"P2","issue":"Appearance, camera, light and resolution are unspecified; varying only width does not isolate scene or rendering fields.","suggested_fix":"Declare synthetic appearance and camera/light values and pixel resolution, then add separately controlled camera or light contrasts and an independent holdout with asset-provenance checks."}
+    ],
+    "measurement_definitions":[
+      {"quantity":"part width, center of mass and camera position","unit":"mm","tolerance":"absolute 0.000001 mm per value","notes":"Proposed; width 17, 29, restored 17; declare frame and camera values."},
+      {"quantity":"part volume","unit":"mm^3","tolerance":"absolute 0.001 mm^3","notes":"Proposed; volumes 3400, 5800, restored 3400 mm^3."},
+      {"quantity":"render image width and height","unit":"pixel","tolerance":"0","notes":"Proposed; choose an explicit fixed resolution and compare exactly."},
+      {"quantity":"scene-reference mismatches","unit":"count","tolerance":"0","notes":"Proposed; compare camera, appearance and light owners and status exactly; do not assume pixel-level determinism."}
+    ]
+  }
+}

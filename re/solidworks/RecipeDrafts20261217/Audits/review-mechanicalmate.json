@@ -1,0 +1,416 @@
+{
+  "_meta": {
+    "family": "mechanicalmate",
+    "reviewed_file": "/tmp/recipe-drafts/mechanicalmate.draft.json",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "reviewer": "Hoplite independent mechanicalmate reviewer"
+  },
+  "family:mechanicalmate:cam-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The follower formula assumes the external +Y branch and a pivot at the world origin, but neither is explicitly fixed or checked.",
+        "suggested_fix": "Define the pivot as world (0,0), roller axis and positive contact branch; independently measure centre and contact gap. Mark native acceptance and branch stability as unverified."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "roller centre Y versus e cos(theta) + sqrt(25² - (e sin(theta))²), and cam/roller contact gap",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm each"
+      },
+      {
+        "quantity": "signed input angle about fixed pivot",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:slot-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The draft assumes an absolute-distance slot mode from the left arc centre but neither identifies a supported native mode nor the parameter to edit.",
+        "suggested_fix": "Resolve the native mode and selection flow or explicitly block capture; define the left-to-right frame, set and read back the distance, and measure the pin axis independently after the 2 mm edit."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "pin-axis signed distance from left arc centre and lateral centreline offset",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm per coordinate"
+      },
+      {
+        "quantity": "angle between pin axis and plate normal",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:gear-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The predicted sign and ratio depend on unresolved native ratio orientation and reversal; the indexed baseline and world-axis direction are insufficiently explicit.",
+        "suggested_fix": "Record both zero markers and shaft axis directions, determine the native ratio/reversal convention, then independently compare signed angle deltas to the proposed relation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "signed input and output angle deltas and residual versus -10/driven_radius times input",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg each"
+      },
+      {
+        "quantity": "shaft-axis centre separation against 10 + driven radius",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:rack-and-pinion-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "Initial zero and signed direction of rack travel and pinion rotation are not fixed in one frame, and the native radius/travel convention is unresolved.",
+        "suggested_fix": "Define the signed world translation axis and indexed zero, establish the native ratio and direction, then compare measured travel and rotation deltas to the proposed relation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "signed rack displacement and residual against radius * input_angle * pi/180",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm"
+      },
+      {
+        "quantity": "pinion angular displacement about indexed axis",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:screw-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The proposed lead relation requires a fixed axial sign, indexed zero, and confirmed native lead and handedness convention, which remain unresolved.",
+        "suggested_fix": "Define the frame and baseline markers; establish the native turns-per-length or length-per-turn and handedness, then independently measure signed translation and rotation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "signed axial displacement and residual against lead * angular displacement/360",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm"
+      },
+      {
+        "quantity": "signed shaft angular displacement",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:universal-joint-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The formula depends on yoke phase and angular orientation not geometrically established by the markers; the draft acknowledges that the reciprocal relation might apply.",
+        "suggested_fix": "Define axis directions, yoke phase, signed reference vectors and quadrant; determine the native convention using independent controls before testing the appropriate proposed relation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "input, output and shaft-bend angles and output residual versus the confirmed phase convention",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg each"
+      },
+      {
+        "quantity": "intersection error of shaft axes at pivot",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:hinge-mate": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "Leaf rotation is a free component degree of freedom, but the recipe does not identify a repeatable driver or placement action that avoids permanent overconstraint.",
+        "suggested_fix": "Specify a reversible angular driver or supported component placement action, record its ownership and value, and verify allowed rotation and constrained lateral/axial translation."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "coaxial lateral separation and axial locating-face gap",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm each"
+      },
+      {
+        "quantity": "axis alignment and signed moving-leaf marker angle",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg each"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  },
+  "family:mechanicalmate:belt-chain-feature": {
+    "verdict": "needs_fix",
+    "findings": [
+      {
+        "field": "driving_edit/recompute/restore",
+        "severity": "P1",
+        "issue": "The ordered edit and restore do not identify the converted output as the target: the explicit reopen names the original, and offline conversion is conditional. Candidate measurement is not explicitly bracketed by healthy controls.",
+        "suggested_fix": "Require offline conversion, fresh-process reopening of the identified output, healthy controls immediately before and after, and edit/rebuild/save/reopen/restore on the output with independent actual and predicted before/edited/restored values. An unavailable converter blocks acceptance."
+      },
+      {
+        "field": "saved_observations/reopened_observations",
+        "severity": "P2",
+        "issue": "The feature-specific motion and geometry observations lack numeric tolerances, and body count, volume and centre of mass are not explicitly measured.",
+        "suggested_fix": "Apply the proposed definitions below to both original and converted output, compare exact tree, reference, suppression and diagnostic state, and calibrate thresholds with independent healthy controls."
+      },
+      {
+        "field": "invalid/expected_refusal",
+        "severity": "P2",
+        "issue": "The invalid example's numeric values satisfy every declared control bound; its invalid reference selection or count is not a stated bound and native rejection has not been established.",
+        "suggested_fix": "Add a value outside a proposed bound and specify observable recipe-preflight refusal with an unchanged destination. Retain the structural selection as a separate unverified native probe with actual diagnostics compared against a healthy control; do not claim proposed bounds are vendor-enforced."
+      },
+      {
+        "field": "setup/driving_edit/saved_observations",
+        "severity": "P2",
+        "issue": "The setup says enable coupling only if available, but the expected motion and driving edit require enabled no-slip coupling without verifying that it exists.",
+        "suggested_fix": "Make verified enabled coupling a prerequisite and independently measure the motion; if unavailable, mark the coupled-motion case blocked and test path-only behavior separately."
+      }
+    ],
+    "measurement_definitions": [
+      {
+        "quantity": "signed input/output angular deltas and residual against 10/driven_radius times input",
+        "unit": "deg",
+        "tolerance": "proposed absolute 0.01 deg each"
+      },
+      {
+        "quantity": "open-belt path length against the stated tangent-arc formula and pulley centre separation",
+        "unit": "mm",
+        "tolerance": "proposed absolute 0.01 mm each"
+      },
+      {
+        "quantity": "per-component body count and tree/reference/suppression/diagnostic state",
+        "unit": "count or exact identity/state",
+        "tolerance": "zero difference from corresponding healthy control"
+      },
+      {
+        "quantity": "per-body volume and centre-of-mass coordinates",
+        "unit": "mm^3 and mm",
+        "tolerance": "proposed volume max(0.001 mm^3, 1e-6 relative); centre components 0.01 mm absolute"
+      }
+    ]
+  }
+}

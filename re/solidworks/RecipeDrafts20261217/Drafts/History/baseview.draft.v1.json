@@ -1,0 +1,1359 @@
+{
+  "_meta": {
+    "family": "family:baseview",
+    "scope_ids": [
+      "family:baseview:model-view",
+      "family:baseview:standard-three-view",
+      "family:baseview:relative-view",
+      "family:baseview:predefined-view",
+      "family:baseview:empty-view",
+      "family:baseview:flat-pattern-view",
+      "family:baseview:named-orientation-view"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix supplied)",
+    "generated_by": "Hoplite delegated recipe drafter",
+    "notes": [
+      "Seven exact subfeature IDs at the pinned revision; all entries unverified and no live CAD used.",
+      "Catalogue drawing and assembly prerequisites are repeated at family and subfeature level and deduplicated here. The assembly catalogue prerequisite does not assert that part-fixture cases require an assembly.",
+      "Exact scope links and checked-in recipe entries and the open PR inventory were checked; no match is not proof of unclaimed ownership. PRs 644, 656 and 661 overlap only in tooling. Live project-board ownership was not verified.",
+      "All numeric ranges and expected native outcomes are proposed and require controlled capture."
+    ]
+  },
+  "family:baseview:model-view": {
+    "status": "unverified",
+    "name": "Model view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "Insert a model view of the chosen fixture and configuration; choose its proposed orthogonal orientation, scale and position.",
+      "Show only the named main body and retain its source-model reference; determine whether per-view body filtering is supported before treating the case as valid.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "Front",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Width of the main-body envelope before projection."
+      }
+    ],
+    "examples": [
+      {
+        "id": "model-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "Front",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "model-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "Top",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "model-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "Right",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "model-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "Back",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "model-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "Front",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "One sheet view node resolves the requested part/configuration and main body; its orientation, position and scale match the request and the separate witness body is hidden. A missing node, wrong owner, stale geometry or unresolved reference fails.",
+      "For a front view, the proposed main-body envelope is span_mm × scale by 13 × scale mm. For other orientations compare each measured envelope against the independent orthogonal source projection and scale; use the notch to detect reversals.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving main-body span by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Confirm availability and persistence of per-view body filtering and the proposed standard orientations.",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:standard-three-view": {
+    "status": "unverified",
+    "name": "Standard three view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "Set the drawing projection convention to third-angle and insert the standard three-view group from the chosen source.",
+      "Use the requested starting orientation if exposed by that workflow; set base scale and position and record the projected-view positions and alignment relationships.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "Front",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Width of the main-body envelope before projection."
+      }
+    ],
+    "examples": [
+      {
+        "id": "standard-three-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "Front",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "standard-three-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "Top",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "standard-three-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "Right",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "standard-three-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "Back",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "standard-three-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "Front",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "Three distinct view nodes resolve the same source and configuration; their projection alignment, relative orientation, body visibility and inherited or explicit scales are recorded. Missing, wrongly aligned or broken projections fail.",
+      "For a front view, the proposed main-body envelope is span_mm × scale by 13 × scale mm. For other orientations compare each measured envelope against the independent orthogonal source projection and scale; use the notch to detect reversals.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving main-body span by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Does this command accept all four proposed starting orientations, and which node owns scale, projection and alignment?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:relative-view": {
+    "status": "unverified",
+    "name": "Relative view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "Create a relative drawing view by selecting the two specified perpendicular planar source faces; use the first for viewing direction and the second for up direction only if the UI accepts that ordering.",
+      "Apply the proposed scale, position and visible main body; retain each face reference and its owning source document.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "front-face/top-face",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Width of the main-body envelope before projection."
+      }
+    ],
+    "examples": [
+      {
+        "id": "relative-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "front-face/top-face",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "relative-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "right-face/top-face",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "relative-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "top-face/back-face",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "relative-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "back-face/bottom-face",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "relative-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "front-face/top-face",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "A relative view resolves both selected faces and source configuration with the proposed orientation, scale, position and visible body; replaced or missing face references, reversed orientation or rebuild errors fail.",
+      "Measure the visible-body sheet-space bounding rectangle and compare with independent source geometry projected under the recorded basis and scale; use the notch to detect orientation reversals.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving main-body span by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "What source types and face-order combinations are accepted, and do face references and body filtering persist?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:predefined-view": {
+    "status": "unverified",
+    "name": "Predefined view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "Create a predefined view placeholder at the requested sheet position with proposed orientation and scale; save, close and reopen it before assigning a model, and record the unbound state.",
+      "Bind the placeholder to the case fixture and configuration via the UI, then apply the selected body if supported; record the before-binding and after-binding states separately.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "Front",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Width of the main-body envelope before projection."
+      }
+    ],
+    "examples": [
+      {
+        "id": "predefined-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "Front",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "predefined-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "Top",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "predefined-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "Right",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "predefined-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "Back",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "predefined-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "Front",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "Before binding, a placeholder exists without a source configuration or body visibility; after binding, the populated view records the selected reference, orientation, scale and body state. A falsely populated placeholder or incorrect binding fails.",
+      "For a front view, the proposed main-body envelope is span_mm × scale by 13 × scale mm. For other orientations compare each measured envelope against the independent orthogonal source projection and scale; use the notch to detect reversals.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving main-body span by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Which orientation and scale settings can be stored before binding, and does binding preserve view identity and per-view body selection?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:empty-view": {
+    "status": "unverified",
+    "name": "Empty view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Create an empty 420 by 297 mm drawing sheet with millimetre units and origin at its lower left; assign no source model.",
+      "Create an empty drawing view at the proposed sheet point, then add one horizontal dimensioned sketch line of the specified length if view-owned sketch geometry is supported.",
+      "Record the empty view before sketching, then record view/sketch ownership and geometry separately. The values are proposals, not proven legal native values.",
+      "Source configuration, model orientation, body visibility and source-model reference ownership are not applicable while the view is empty; determine whether scale is inherited or meaningful rather than assigning fictitious model settings. The sheet owns the view and the view is the proposed sketch owner.",
+      "For eventual captures record revision, application build, units, inputs, source/output hashes after close, tree and diagnostics. Bracket fresh-process measurement with healthy controls and discard batches if either fails."
+    ],
+    "controls": [
+      {
+        "name": "segment_length_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed length of a line in the empty view's sketch, not a model body."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of the view reference."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of the view reference."
+      }
+    ],
+    "examples": [
+      {
+        "id": "empty-view-a",
+        "values": {
+          "segment_length_mm": 17,
+          "position_x_mm": 80,
+          "position_y_mm": 70
+        },
+        "why_distinctive": "Short line and lower-left location"
+      },
+      {
+        "id": "empty-view-b",
+        "values": {
+          "segment_length_mm": 23,
+          "position_x_mm": 155,
+          "position_y_mm": 110
+        },
+        "why_distinctive": "Intermediate line at a different sheet location"
+      },
+      {
+        "id": "empty-view-c",
+        "values": {
+          "segment_length_mm": 31,
+          "position_x_mm": 240,
+          "position_y_mm": 165
+        },
+        "why_distinctive": "Longest exposed line near the opposite sheet region"
+      }
+    ],
+    "holdout": {
+      "id": "empty-view-holdout",
+      "values": {
+        "segment_length_mm": 41,
+        "position_x_mm": 307,
+        "position_y_mm": 207
+      },
+      "why_independent": "The 41 mm segment at (307,207) mm differs for every control from every example and is not a pairwise midpoint; it uses a separate drawing sample."
+    },
+    "invalid": {
+      "id": "empty-view-missing-sheet",
+      "values": {
+        "segment_length_mm": 17,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "sheet_id": "nonexistent-sheet"
+      },
+      "why_invalid": "The requested owning sheet does not exist, so the view cannot be attached to it."
+    },
+    "expected_refusal": "Reject the nonexistent sheet owner with a diagnostic and do not publish a successful or orphaned view; the healthy control attaches to an existing sheet. Native UI behavior remains unmeasured.",
+    "saved_observations": [
+      "Before sketching, record an empty view node attached to the intended sheet and explicitly no source-model reference; a missing node or spurious source link fails.",
+      "After sketching record the entity under the view, its requested case length (17/23/31 mm or 41 mm holdout) and view position; missing ownership, altered geometry or rebuild warning fails."
+    ],
+    "reopened_observations": [
+      "Reopen in a fresh target process and compare sheet tree, view identity, absence of model reference, location, sketch ownership and measured line length against the saved record.",
+      "A detached sketch, source reference, changed length, missing view, error or repair prompt fails against the healthy control."
+    ],
+    "driving_edit": [
+      "Edit the line's driving dimension to increase segment_length_mm by 7 mm without changing view location or ownership.",
+      "Save the drawing and record the parameter and hash before and after."
+    ],
+    "recompute": [
+      "Rebuild and measure the line: its length should be the original plus 7 mm while node and sheet position remain stable.",
+      "Where supported suppress the view-owned sketch or entity and record its visible suppression state; unexpected orphan, stale segment or diagnostic fails."
+    ],
+    "restore": [
+      "Unsuppress the sketch or entity if applicable, restore the initial dimension and rebuild.",
+      "Reopen and confirm original length, position, sheet ownership and absence of model reference without errors; record final hash."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Can an empty view own a dimensioned sketch, how is its sheet position stored, and can its sketch be suppressed independently?",
+      "Which catalogue axes apply before a model is assigned; is scale or orientation meaningful without ceasing to be empty?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:flat-pattern-view": {
+    "status": "unverified",
+    "name": "Flat pattern view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved sheet-metal source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H. Each contains its corresponding configuration Cfg_A/B/C/H and body Main_A/B/C/H and uses that case's span_mm.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "Use a single-main-body sheet-metal fixture of width span_mm, 1 mm thickness, a 17 mm base flange, a perpendicular 13 mm edge flange and 2 mm inside bend radius; add a separate witness body only if a multibody flat view is accepted.",
+      "Create a flat-pattern drawing view for the matching main-body flat configuration; choose the proposed facing or in-plane rotation, scale, position and body where available. Record bend information and the actual selected flat configuration.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "flat-front",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Proposed sheet-metal width perpendicular to the bend."
+      }
+    ],
+    "examples": [
+      {
+        "id": "flat-pattern-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "flat-front",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "flat-pattern-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "flat-back",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "flat-pattern-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "flat-rotated-90",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "flat-pattern-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "flat-rotated-180",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "flat-pattern-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "flat-front",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "The view resolves the intended sheet-metal body and flat configuration, remains flat, and records width, unfolded length, bend marks, rotation, scale and placement. Missing, folded, wrong-body or unresolved output fails.",
+      "Measure flat-pattern width against span_mm × scale; compare unfolded length and bend position against an independently measured source flat pattern at the same scale, not a guessed bend-allowance formula.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving sheet-metal width by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "What flat-view facing and rotation controls exist; are separate body filters legal; how are flattened configurations and bend allowances owned?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  },
+  "family:baseview:named-orientation-view": {
+    "status": "unverified",
+    "name": "Named orientation view",
+    "prerequisites": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "setup": [
+      "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+      "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+      "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+      "In each source save the matching Survey_A, Survey_B, Survey_C or Survey_H orientation, respectively 13, 29, 47 or 83 degrees in-plane from Front. Record the resulting camera basis because sign conventions are unverified.",
+      "Create a drawing model view using that saved orientation; set scale, position and visible body and record the source-model reference.",
+      "Record the source-model owner, drawing-sheet owner, configuration, body selection, view node and any alignment or face dependencies; mark inapplicable axes instead of inventing values."
+    ],
+    "controls": [
+      {
+        "name": "source_configuration",
+        "unit": "name",
+        "min": null,
+        "max": null,
+        "default": "Cfg_A",
+        "notes": "Each fixture-specific configuration exists before view creation; for predefined views it applies only after binding."
+      },
+      {
+        "name": "orientation",
+        "unit": "name or face pair",
+        "min": null,
+        "max": null,
+        "default": "Survey_A",
+        "notes": "Example orientations are unverified research proposals."
+      },
+      {
+        "name": "scale",
+        "unit": "sheet length / model length",
+        "min": 0.1,
+        "max": 1,
+        "default": 0.25,
+        "notes": "Proposed inclusive custom-view scale range, not sheet scale."
+      },
+      {
+        "name": "position_x_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 330,
+        "default": 80,
+        "notes": "Proposed sheet X coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "position_y_mm",
+        "unit": "mm",
+        "min": 60,
+        "max": 220,
+        "default": 70,
+        "notes": "Proposed sheet Y coordinate of base view reference point; origin bottom left."
+      },
+      {
+        "name": "body_visibility",
+        "unit": "set of body names",
+        "min": null,
+        "max": null,
+        "default": "Main_A only",
+        "notes": "Intended visible body set; not applicable to an unbound predefined placeholder; source-type support is unverified."
+      },
+      {
+        "name": "reference_ownership",
+        "unit": "source document",
+        "min": null,
+        "max": null,
+        "default": "Fixture_A.SLDPRT",
+        "notes": "Model owns its bodies and configurations; drawing sheet owns its view. An unbound placeholder has no model reference."
+      },
+      {
+        "name": "span_mm",
+        "unit": "mm",
+        "min": 10,
+        "max": 50,
+        "default": 17,
+        "notes": "Width of the main-body envelope before projection."
+      }
+    ],
+    "examples": [
+      {
+        "id": "named-orientation-view-a",
+        "values": {
+          "source_configuration": "Cfg_A",
+          "orientation": "Survey_A",
+          "scale": 0.25,
+          "position_x_mm": 80,
+          "position_y_mm": 70,
+          "body_visibility": "Main_A only",
+          "reference_ownership": "Fixture_A.SLDPRT",
+          "span_mm": 17
+        },
+        "why_distinctive": "Small span, reduced scale and initial source/orientation"
+      },
+      {
+        "id": "named-orientation-view-b",
+        "values": {
+          "source_configuration": "Cfg_B",
+          "orientation": "Survey_B",
+          "scale": 0.5,
+          "position_x_mm": 155,
+          "position_y_mm": 110,
+          "body_visibility": "Main_B only",
+          "reference_ownership": "Fixture_B.SLDPRT",
+          "span_mm": 23
+        },
+        "why_distinctive": "Different source/configuration, intermediate size and alternate orientation"
+      },
+      {
+        "id": "named-orientation-view-c",
+        "values": {
+          "source_configuration": "Cfg_C",
+          "orientation": "Survey_C",
+          "scale": 1,
+          "position_x_mm": 240,
+          "position_y_mm": 165,
+          "body_visibility": "Main_C only",
+          "reference_ownership": "Fixture_C.SLDPRT",
+          "span_mm": 31
+        },
+        "why_distinctive": "Largest exposed span, unit scale and third source/orientation"
+      }
+    ],
+    "holdout": {
+      "id": "named-orientation-view-holdout",
+      "values": {
+        "source_configuration": "Cfg_H",
+        "orientation": "Survey_H",
+        "scale": 0.37,
+        "position_x_mm": 307,
+        "position_y_mm": 207,
+        "body_visibility": "Main_H only",
+        "reference_ownership": "Fixture_H.SLDPRT",
+        "span_mm": 41
+      },
+      "why_independent": "A separate source and configuration, previously unseen orientation, body and owner, 41 mm span, 0.37 scale and (307,207) mm position differ on every control from each example; numeric inputs are not pairwise example midpoints."
+    },
+    "invalid": {
+      "id": "named-orientation-view-zero-scale",
+      "values": {
+        "source_configuration": "Cfg_A",
+        "orientation": "Survey_A",
+        "scale": 0,
+        "position_x_mm": 80,
+        "position_y_mm": 70,
+        "body_visibility": "Main_A only",
+        "reference_ownership": "Fixture_A.SLDPRT",
+        "span_mm": 17
+      },
+      "why_invalid": "Zero scale is outside the proposed inclusive range 0.1–1 and cannot represent a positive-size drawing view."
+    },
+    "expected_refusal": "The authoring/validation boundary should explicitly reject zero scale without publishing a successful view or partial converted document; unlike the healthy positive-scale control it must produce a diagnostic. Native UI rejection versus clamping is unmeasured.",
+    "saved_observations": [
+      "The drawing view references the intended source and named orientation; its measured view basis, scale, position and visible body match the source camera. A default standard view, missing name or broken reference fails.",
+      "Measure the visible-body sheet-space bounding rectangle and compare with independent source geometry projected under the recorded basis and scale; use the notch to detect orientation reversals.",
+      "Record source and drawing hashes after close, model reference path, configuration, view properties, suppression status and rebuild warnings; compare against an independently authored healthy control. Wrong owner, missing body, wrong dimensions or warnings fail."
+    ],
+    "reopened_observations": [
+      "In a fresh target process reopen the drawing and its intended source, without resolving to a substitute fixture; compare sheet/view tree, reference owner, configuration, visible body set, orientation, position and scale with the saved record.",
+      "Re-measure the same envelope and view relations; changed measurements, missing children, unresolved references, warnings or unexpected repair differ from the healthy control."
+    ],
+    "driving_edit": [
+      "Open the referenced source in its selected configuration and increase the driving main-body span by 7 mm without deliberately changing topology or view references.",
+      "Save the source while keeping drawing-view settings and ownership unchanged. Record pre-edit and post-edit source hashes and the changed parameter."
+    ],
+    "recompute": [
+      "Rebuild the source then update/rebuild the drawing in the target application and record warnings or diagnostics.",
+      "Re-measure against a fresh source-model projection at the same scale. The horizontal extent should grow by 7 × scale mm only if the width axis is parallel to the sheet horizontal and remains the bounding extremum; otherwise compare the full projected envelope with the independent source projection. Missing propagation or broken references fail.",
+      "Where supported suppress the driving source feature or chosen body and capture the view's suppression state or diagnostic; do not silently treat a blank view as a successful rebuild."
+    ],
+    "restore": [
+      "Unsuppress the feature or body if necessary, restore the original dimension and rebuild source and drawing.",
+      "Reopen and confirm original owner, view roster, properties and measured geometry are restored without errors; compare with the original healthy control and record final hashes."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "No checked-in native drawing-view measurement for this exact scope was found; all controls, ranges, procedures and expected observations here are unverified proposals.",
+        "FeaturePlan.json family family:baseview lists these unverified planning axes, not guaranteed legal combinations: source configuration, orientation, scale, position, body visibility, reference ownership.",
+        "Acceptance requirement to verify: Revision-bound source and output hashes and explicit scope.",
+        "Acceptance requirement to verify: Preserve owners, references, units, placement, constraints and live dependencies.",
+        "Acceptance requirement to verify: Three distinctive cases plus held-out and invalid cases where meaningful.",
+        "Acceptance requirement to verify: Offline conversion without CAD runtime, vendor kernel, network or donor bytes.",
+        "Acceptance requirement to verify: Target application checks with healthy controls, feature tree and geometry or domain semantics.",
+        "Acceptance requirement to verify: Driving edit, recompute and restore, including suppression and diagnostics.",
+        "Acceptance requirement to verify: Bounded alpha and strict lossless qualification remain separate.",
+        "Catalogue-wide recipe discovery PR 644 and refill PRs 656/661 overlap in tooling only; their listed changes do not identify an exact scope-specific recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "Is the named orientation retained by name, copied transform or both; do changing and renaming the source view propagate?",
+      "API member unresolved: which version-specific authoring and read-back members implement each step?",
+      "Are proposed ranges and combinations valid in the target release, and does the native UI reject, clamp or repair invalid requests?",
+      "Which fields own references, transforms, scale, position, visibility and caches, and how do edits, suppression and reopen affect them?",
+      "How do catalogue-wide discovery PR 644 and refill follow-ups PRs 656 and 661 interact with these still-unwritten scope-specific recipes? Their tooling is not native drawing-capture evidence.",
+      "Which tolerances and independent measurements qualify source-to-output fidelity, offline no-runtime/no-donor conversion and strict lossless versus bounded alpha?"
+    ]
+  }
+}

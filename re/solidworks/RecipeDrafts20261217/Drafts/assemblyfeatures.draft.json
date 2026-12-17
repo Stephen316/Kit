@@ -1,0 +1,1343 @@
+{
+  "_meta": {
+    "family": "family:assemblyfeatures",
+    "scope_ids": [
+      "family:assemblyfeatures:assembly-cut",
+      "family:assemblyfeatures:assembly-hole",
+      "family:assemblyfeatures:assembly-hole-series",
+      "family:assemblyfeatures:assembly-fillet",
+      "family:assemblyfeatures:assembly-chamfer",
+      "family:assemblyfeatures:assembly-weld-bead",
+      "family:assemblyfeatures:exploded-view",
+      "family:assemblyfeatures:explode-line-sketch",
+      "family:assemblyfeatures:interference-detection",
+      "family:assemblyfeatures:clearance-verification"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a",
+    "generated_by": "Hoplite assemblyfeatures recipe drafter",
+    "notes": [
+      "Catalogue file re/solidworks/PlannerCatalog/Sources/FeaturePlan.json is byte-identical at assignment revision 24c199271b374723ea1ac8c442b90b725a9340ca and inspected revision 218701b09e38ac8832d59273a0183dc17b3a5c55, sha256 4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1. The assignment's quoted digest 05dec6e1bb0fd57097ed8fb051831a7989c2b5d891ea833e212cbdf85dadf83a does not match the file bytes (unresolved).",
+      "All recipes, bounds, examples, tolerances, expected results, UI behavior and acceptance procedures are proposed and unverified; no CAD session, conversion, capture or acceptance measurement was run.",
+      "Catalogue research axes, not established legal combinations: scope, propagate to parts, component references, explosion steps, measured volume, minimum distance. Inapplicable axes remain open questions.",
+      "Acceptance requires revision-bound source and output hashes, offline conversion without CAD runtime, vendor kernel, network or donor input, and fresh target processes with healthy controls before and after candidate measurements. Preserve identities, dependencies, units, placements, constraints and scope. Vendor loadability and application usability require independently measured evidence; strict lossless qualification is separate.",
+      "The supplied Links.json excerpt has no exact assemblyfeatures scope claim. PR 236 and PR 644 snapshots in /tmp/recipe-context are contextual leads only, not proof of recipe coverage or current PR state. Verify current status and scope of all PR interactions before relying on them.",
+      "Numeric tolerances are proposed targets, not established oracle precision. Measure repeatability and noise floor first; document any evidence-based adjustment without accepting a geometry mismatch."
+    ],
+    "revision_log": {
+      "family:assemblyfeatures:assembly-cut": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:assembly-hole": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:assembly-hole-series": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "controls, examples, driving_edit",
+            "finding": "Examples assume arbitrary common diameters and simple through holes although setup makes them conditional. Changing an unspecified standard-size field is not a reproducible 6.1 mm edit or an independent volume oracle.",
+            "resolution": "Specified exact member geometry and blocked unsupported cases without asserting native capability."
+          },
+          {
+            "severity": "P3",
+            "field": "unresolved_questions",
+            "finding": "The other hole-series recipe is mentioned but its existing two-part fixture and catalogue ID are not cited.",
+            "resolution": "Cited separate two-part authoring recipe and retained non-equivalence as open."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:assembly-fillet": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "setup, examples",
+            "finding": "The third case depends on multi-component assembly filleting, while the setup leaves native availability of the feature itself unresolved; three executable cases are not established.",
+            "resolution": "Blocked unconfirmed assembly-level or multi-component cases."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:assembly-chamfer": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "setup, examples",
+            "finding": "Assembly-level chamfer and the third multi-component case are explicitly conditional, so three executable cases are not established.",
+            "resolution": "Blocked unconfirmed assembly-level or multi-component cases."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:assembly-weld-bead": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "examples, setup",
+            "finding": "The third example requests the opposite side of the seam, but the fixture only has the exposed right-angle seam at y=10. At y=0 the two outer faces are coplanar and there is no corresponding exposed top face.",
+            "resolution": "Use the defined exposed seam for the third size."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations",
+            "finding": "Whether the bead adds physical volume, cosmetic metadata, or both remains unresolved, so a numerical bead-volume change cannot yet be asserted.",
+            "resolution": "Avoided assuming physical weld volume; compare independent measurements."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:exploded-view": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "evidence.measured",
+            "finding": "The cited Offline receipt replay table reports 111 Exploded Views native-record findings across 111 recovery parts; it does not demonstrate that each individual part had one such row. Its caveat that a row does not establish an exploded state is supported.",
+            "resolution": "Corrected aggregate claim against cited section."
+          },
+          {
+            "severity": "P2",
+            "field": "setup, holdout",
+            "finding": "The holdout moves A but the fixture does not identify the fixed occurrence; moving a fixed occurrence is explicitly unresolved.",
+            "resolution": "Specified different fixed occurrence and blocked if native move unsupported."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:explode-line-sketch": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit, recompute",
+            "finding": "The result after changing explode-step distance is described generically even though whether the line remains associative is unresolved.",
+            "resolution": "Compared baseline, proposed edited and restored values and treated stale association as failure."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:interference-detection": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "driving_edit, expected_refusal",
+            "finding": "The separate 1 mm gap fixture corresponds to negative overlap, outside the declared positive-overlap recipe bounds; treating it as a valid recipe input would contradict the invalid-case preflight.",
+            "resolution": "Separated gap oracle from recipe-domain input."
+          }
+        ],
+        "rejected": []
+      },
+      "family:assemblyfeatures:clearance-verification": {
+        "addressed": [
+          {
+            "severity": "P1",
+            "field": "setup, driving_edit, recompute, restore",
+            "finding": "The sequence saves and reopens the authored assembly, but never explicitly converts it offline or edits the converted output. The separate healthy control is not measured before and after the candidate.",
+            "resolution": "Specified offline conversion, fresh target process, control sandwich and converted-output edit/rebuild/restore."
+          },
+          {
+            "severity": "P2",
+            "field": "saved_observations, reopened_observations",
+            "finding": "The observations do not specify numeric comparison tolerances for the scope's lengths, volumes or placements, nor enough independent positional measurements to catch displaced or mirrored geometry.",
+            "resolution": "Added scope-specific numeric measurement definitions, comparisons and noise-floor requirement."
+          },
+          {
+            "severity": "P2",
+            "field": "recompute",
+            "finding": "Two edits are requested but the sequence does not explicitly require separate measured results for each before restoration.",
+            "resolution": "Required separate saved measurements for both threshold edits."
+          }
+        ],
+        "rejected": []
+      }
+    }
+  },
+  "family:assemblyfeatures:assembly-cut": {
+    "status": "unverified",
+    "name": "Assembly cut",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct part files A and B as 40 x 30 x 10 mm blocks; place A at z=0..10 and B at z=10..20, aligned in x and y; fully constrain their placements. Each uncut block has volume 12000 mm3.",
+      "On the top face sketch a centered width-by-6 mm rectangle and create an assembly through-all cut normal to the blocks, using the case-specific affected component selection and propagation choice.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "width",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-cut-example-1",
+        "values": {
+          "width": 2
+        },
+        "why_distinctive": "Select A only and leave propagation off; B is an uncut control."
+      },
+      {
+        "id": "assembly-cut-example-2",
+        "values": {
+          "width": 4
+        },
+        "why_distinctive": "Select A and B with propagation off; both assembly occurrences are cut."
+      },
+      {
+        "id": "assembly-cut-example-3",
+        "values": {
+          "width": 7
+        },
+        "why_distinctive": "Select A and B and enable propagation to the distinct part files if offered; compare with the no-propagation case."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-cut-holdout",
+      "values": {
+        "width": 5.3
+      },
+      "why_independent": "Select B only with propagation off, reversing the selected occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-cut-invalid",
+      "values": {
+        "width": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting width to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with width=-1 mm; require a non-success result identifying width and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the feature node, sketch width, selected occurrence identities and propagation option; compare both occurrence and separately reopened part volumes with the analytical control.",
+      "Proposed numerical or semantic control: For each selected block, assembly-context volume is proposed as 12000 - 60*width mm3; an unselected block stays 12000 mm3. Measure separately reopened part files rather than inferring their geometry from assembly display.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: sketch width: mm, ±0.0001; proposed; selected occurrence volume 12000 − 60 × width; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the feature node, sketch width, selected occurrence identities and propagation option; compare both occurrence and separately reopened part volumes with the analytical control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: sketch width: mm, ±0.0001; proposed; selected occurrence volume 12000 − 60 × width; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline width from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change rectangle width to 6.1 mm, retaining scope and propagation. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: selected volume 12000 − 60w mm³ at baseline width w, 11634 mm³ at edited width 6.1, and baseline formula after restoration; unselected volume 12000 mm³. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline width and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected block, assembly-context volume is proposed as 12000 - 60*width mm3; an unselected block stays 12000 mm3. Measure separately reopened part files rather than inferring their geometry from assembly display.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does the target version offer propagation for this cut, and how are standalone part features owned?",
+      "How are selection references and end conditions serialized for per-occurrence scope?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole": {
+    "status": "unverified",
+    "name": "Assembly hole",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 40 x 30 x 10 mm part blocks A and B. Stack them at z=0..10 and 10..20 with aligned xy origins and fully constrained placements.",
+      "Create a single centered, straight through-all assembly hole along z, selecting the case-specific components and propagation mode; choose a simple cylindrical hole mode if available.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "diameter",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-hole-example-1",
+        "values": {
+          "diameter": 2
+        },
+        "why_distinctive": "Select A only, propagation off; B is the untouched control."
+      },
+      {
+        "id": "assembly-hole-example-2",
+        "values": {
+          "diameter": 4
+        },
+        "why_distinctive": "Select both occurrences, propagation off."
+      },
+      {
+        "id": "assembly-hole-example-3",
+        "values": {
+          "diameter": 7
+        },
+        "why_distinctive": "Select both occurrences with propagation on if offered; independently compare standalone parts."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-hole-holdout",
+      "values": {
+        "diameter": 5.3
+      },
+      "why_independent": "Select B only with propagation off, reversing the scope. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-hole-invalid",
+      "values": {
+        "diameter": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting diameter to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with diameter=-1 mm; require a non-success result identifying diameter and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the hole type, diameter, axis, selected component identities, and per-occurrence and standalone part volumes.",
+      "Proposed numerical or semantic control: A selected 10 mm thick block should have assembly-context volume 12000 - 2.5*pi*diameter^2 mm3; an unselected block remains 12000 mm3. Measure each standalone part independently.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: hole diameter and center coordinates in assembly frame: mm, ±0.0001; proposed; selected occurrence volume 12000 − 2.5π × diameter²; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the hole type, diameter, axis, selected component identities, and per-occurrence and standalone part volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: hole diameter and center coordinates in assembly frame: mm, ±0.0001; proposed; selected occurrence volume 12000 − 2.5π × diameter²; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline diameter from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change hole diameter to 6.1 mm, retaining scope and propagation. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: selected volume 12000 − 2.5πd² mm³ at baseline d, 12000 − 2.5π(6.1)² mm³ after edit, and baseline formula after restoration; unselected volume 12000 mm³. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline diameter and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "A selected 10 mm thick block should have assembly-context volume 12000 - 2.5*pi*diameter^2 mm3; an unselected block remains 12000 mm3. Measure each standalone part independently.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Which hole mode permits explicit component scope and propagation in this version?",
+      "How are axis references and per-component results represented after reopening?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-hole-series": {
+    "status": "unverified",
+    "name": "Assembly Hole Series",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create three distinct 40 x 30 x 10 mm blocks A, B, C at z=0..10, 10..20 and 20..30 respectively; align them and fully constrain the placements.",
+      "Proposed mode for every case: centered axis at x=20, y=15 mm normal to the stack; each ordered participating member must be a straight cylindrical through hole of exactly the case nominal diameter and 10 mm depth, with no countersink, counterbore or thread. If the installed version cannot select exact mode, diameter, depth and participant set, mark that case blocked and retain diagnostics; do not substitute a different standard size or assert capture.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "nominal_diameter",
+        "unit": "mm",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "notes": "Proposed inclusive research bounds, not vendor legal range. Every participating member must have exactly the nominal diameter and 10 mm straight through depth; a case is blocked unless native capture confirms those options."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-hole-series-example-1",
+        "values": {
+          "nominal_diameter": 2
+        },
+        "why_distinctive": "Use A then B as series participants; C is the control. Exact common diameter is the value shown and each selected member depth is 10 mm; otherwise blocked."
+      },
+      {
+        "id": "assembly-hole-series-example-2",
+        "values": {
+          "nominal_diameter": 4
+        },
+        "why_distinctive": "Use A then B then C and record each member hole type and size. Exact common diameter is the value shown and each selected member depth is 10 mm; otherwise blocked."
+      },
+      {
+        "id": "assembly-hole-series-example-3",
+        "values": {
+          "nominal_diameter": 7
+        },
+        "why_distinctive": "Use B then C, leaving A as control; record whether each participant gets a part-level child. Exact common diameter is the value shown and each selected member depth is 10 mm; otherwise blocked."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-hole-series-holdout",
+      "values": {
+        "nominal_diameter": 5.3
+      },
+      "why_independent": "Use all three ordered participants and inspect each saved member independently. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint. The three members must each be straight 10 mm through holes of exactly 5.3 mm diameter; otherwise blocked."
+    },
+    "invalid": {
+      "id": "assembly-hole-series-invalid",
+      "values": {
+        "nominal_diameter": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting nominal_diameter to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with nominal_diameter=-1 mm; require a non-success result identifying nominal_diameter and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the series node, ordered component references, each member hole definition, actual diameters and depths, and per-part volumes.",
+      "Proposed numerical control for the required simple through-cylinder mode: each participating block volume is 12000 − 2.5πd² mm³ and a nonparticipating block is 12000 mm³; each member diameter d and depth 10 mm must be independently measured. If the exact mode or dimensions are unavailable, mark the case blocked instead of substituting a different geometry.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: each member diameter, depth and common-axis location: mm, ±0.0001; proposed; each member solid volume from its actual documented geometry: mm³, ±0.01; proposed; ordered member count and component references: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the series node, ordered component references, each member hole definition, actual diameters and depths, and per-part volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: each member diameter, depth and common-axis location: mm, ±0.0001; proposed; each member solid volume from its actual documented geometry: mm³, ±0.01; proposed; ordered member count and component references: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline nominal_diameter from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change common straight-through diameter to exactly 6.1 mm for each participating member; if exact mode and dimensions are unavailable, mark blocked without substituting a standard size. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: for specified straight 10 mm through cylinders only, each participating volume 12000 − 2.5πd² mm³ at baseline d, 12000 − 2.5π(6.1)² mm³ after edit, and baseline formula after restoration; nonparticipants 12000 mm³; otherwise blocked. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline nominal_diameter and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For proposed straight 10 mm through cylinders only, each participating block volume is 12000 − 2.5πd² mm³, with d the exact nominal diameter; a nonparticipant remains 12000 mm³. Any unsupported size, geometry, participant selection or 6.1 mm edit blocks the case rather than substituting another form.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Can arbitrary common diameters and equal simple through holes be selected, or are standard sizes and different member forms required?",
+      "Is this scope distinct from the existing family:holes:hole-series recipe, and how should duplicate fixture work be shared?",
+      "What are the series propagation, ownership and end-member rules?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?",
+      "The separate unverified authoring recipe hole-series in re/automation/FeatureRecipeSpecs.json maps to family:holes:hole-series and proposes two stacked parts. Determine how to share that fixture while distinguishing this proposal's three-part selection and ownership cases; scope equivalence is not established."
+    ]
+  },
+  "family:assemblyfeatures:assembly-fillet": {
+    "status": "unverified",
+    "name": "Assembly fillet",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two distinct 40 × 30 × 10 mm blocks A at x=0..40, y=0..30, z=0..10 and B at x=60..100, y=0..30, z=0..10; fully constrain them. Identify their convex 40 mm outer edges from (0,0,10) to (40,0,10) and (60,0,10) to (100,0,10), respectively, in the assembly frame.",
+      "Create a constant-radius assembly fillet on the specified outer edge selection; inspect whether the selected edges and component scope can be set in the installed version. If requested assembly-level operation, equal-distance mode where applicable, or selected component scope is unavailable, mark affected case blocked with native diagnostics; do not substitute a part-level feature.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "radius",
+        "unit": "mm",
+        "min": 0.25,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-fillet-example-1",
+        "values": {
+          "radius": 0.5
+        },
+        "why_distinctive": "Select A edge only."
+      },
+      {
+        "id": "assembly-fillet-example-2",
+        "values": {
+          "radius": 1.5
+        },
+        "why_distinctive": "Select B edge only, reversing the referenced occurrence."
+      },
+      {
+        "id": "assembly-fillet-example-3",
+        "values": {
+          "radius": 3
+        },
+        "why_distinctive": "Select corresponding outer edges on both A and B if multi-component selection is supported. This third case is blocked unless the installed version supports the assembly-level multi-component operation; no capture is claimed."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-fillet-holdout",
+      "values": {
+        "radius": 2.3
+      },
+      "why_independent": "Select A edge and inspect the opposite untouched occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-fillet-invalid",
+      "values": {
+        "radius": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting radius to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with radius=-1 mm; require a non-success result identifying radius and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the fillet node, radius, selected edge and occurrence references, per-block volume and topology versus the analytical control.",
+      "Proposed numerical or semantic control: For each selected rectangular outer edge the proposed volume is 12000 - (1-pi/4)*radius^2*40 mm3; the other block is unchanged. Confirm the fillet never meets another edge.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: fillet radius and selected-edge endpoints: mm, ±0.0001; proposed; selected occurrence volume 12000 − (1 − π/4) × radius² × 40; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the fillet node, radius, selected edge and occurrence references, per-block volume and topology versus the analytical control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: fillet radius and selected-edge endpoints: mm, ±0.0001; proposed; selected occurrence volume 12000 − (1 − π/4) × radius² × 40; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline radius from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change fillet radius to 2.7 mm without changing edge selection. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: selected volume 12000 − 40(1 − π/4)r² mm³ at baseline r, 12000 − 40(1 − π/4)(2.7)² mm³ after edit, and baseline formula after restoration; unselected volume 12000 mm³. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline radius and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected rectangular outer edge the proposed volume is 12000 - (1-pi/4)*radius^2*40 mm3; the other block is unchanged. Confirm the fillet never meets another edge.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Is fillet an assembly-level feature in this version, and which selection and propagation modes are supported?",
+      "How are edge references stabilized under topology changes?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-chamfer": {
+    "status": "unverified",
+    "name": "Assembly chamfer",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two distinct 40 × 30 × 10 mm blocks A at x=0..40, y=0..30, z=0..10 and B at x=60..100, y=0..30, z=0..10; fully constrain them. Identify their convex 40 mm outer edges from (0,0,10) to (40,0,10) and (60,0,10) to (100,0,10), respectively, in the assembly frame.",
+      "Create an equal-distance assembly chamfer on the specified edge selection; record whether equal-distance mode and multi-component edge selection are offered. If requested assembly-level operation, equal-distance mode where applicable, or selected component scope is unavailable, mark affected case blocked with native diagnostics; do not substitute a part-level feature.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "distance",
+        "unit": "mm",
+        "min": 0.25,
+        "max": 4,
+        "default": 1,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-chamfer-example-1",
+        "values": {
+          "distance": 0.5
+        },
+        "why_distinctive": "Select A edge only."
+      },
+      {
+        "id": "assembly-chamfer-example-2",
+        "values": {
+          "distance": 1.5
+        },
+        "why_distinctive": "Select B edge only, reversing the referenced occurrence."
+      },
+      {
+        "id": "assembly-chamfer-example-3",
+        "values": {
+          "distance": 3
+        },
+        "why_distinctive": "Select matching edges on both components if multi-component selection is supported. This third case is blocked unless the installed version supports the assembly-level multi-component operation; no capture is claimed."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-chamfer-holdout",
+      "values": {
+        "distance": 2.3
+      },
+      "why_independent": "Select A edge and inspect the untouched B control. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-chamfer-invalid",
+      "values": {
+        "distance": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting distance to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with distance=-1 mm; require a non-success result identifying distance and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the chamfer node, equal distances, selected component-edge references, volume and planar chamfer face.",
+      "Proposed numerical or semantic control: For each selected outer edge proposed volume is 12000 - 20*distance^2 mm3, derived from a 40 mm long right-triangle removal; untouched components remain 12000 mm3.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: both chamfer distances and selected-edge endpoints: mm, ±0.0001; proposed; selected occurrence volume 12000 − 20 × distance²; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the chamfer node, equal distances, selected component-edge references, volume and planar chamfer face.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: both chamfer distances and selected-edge endpoints: mm, ±0.0001; proposed; selected occurrence volume 12000 − 20 × distance²; unselected volume 12000: mm³, ±0.01 per occurrence; proposed; body count and selected component or reference identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline distance from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change both equal chamfer distances to 2.7 mm without changing edge selection. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: selected volume 12000 − 20s² mm³ at baseline s, 12000 − 20(2.7)² mm³ after edit, and baseline formula after restoration; unselected volume 12000 mm³. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline distance and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "For each selected outer edge proposed volume is 12000 - 20*distance^2 mm3, derived from a 40 mm long right-triangle removal; untouched components remain 12000 mm3.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does assembly-level equal-distance chamfer exist in this version and support the selected scope?",
+      "How does this differ from PR 240, which is scoped to part-level chamfers?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:assembly-weld-bead": {
+    "status": "unverified",
+    "name": "Assembly weld bead",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two separate rectangular blocks: A at x=0..40, y=0..20, z=0..10 mm and B at x=0..40, y=0..10, z=10..30 mm. Fully constrain them. Their shared seam is the 40 mm edge at y=10, z=10 where the exposed top face of A meets the vertical outer face of B.",
+      "Use the assembly weld bead command to select the two intended components and touching faces, choose a continuous straight bead and set the proposed bead size.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "bead_size",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 5,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "assembly-weld-bead-example-1",
+        "values": {
+          "bead_size": 1
+        },
+        "why_distinctive": "Select the seam at size 1 mm."
+      },
+      {
+        "id": "assembly-weld-bead-example-2",
+        "values": {
+          "bead_size": 2
+        },
+        "why_distinctive": "Reverse the order of the two face selections at size 2 mm."
+      },
+      {
+        "id": "assembly-weld-bead-example-3",
+        "values": {
+          "bead_size": 4
+        },
+        "why_distinctive": "Select the same exposed seam at y=10, z=10 and its defined two face owners at size 4 mm."
+      }
+    ],
+    "holdout": {
+      "id": "assembly-weld-bead-holdout",
+      "values": {
+        "bead_size": 3.3
+      },
+      "why_independent": "Use the original side and selection order. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "assembly-weld-bead-invalid",
+      "values": {
+        "bead_size": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting bead_size to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with bead_size=-1 mm; require a non-success result identifying bead_size and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the weld bead node, selected face owners, path and size; independently compare part and assembly volumes before and after.",
+      "Proposed numerical or semantic control: The bead feature, two face owners, path and size should persist. Determine whether this representation adds physical volume, a cosmetic annotation, or both before specifying a volume formula.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: bead size and seam endpoints; nominal seam length 40: mm, ±0.0001; proposed; each part and assembly solid volume: mm³, ±0.01; proposed; expected added volume unresolved until representation is captured; bead feature count and face-owner identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the weld bead node, selected face owners, path and size; independently compare part and assembly volumes before and after.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: bead size and seam endpoints; nominal seam length 40: mm, ±0.0001; proposed; each part and assembly solid volume: mm³, ±0.01; proposed; expected added volume unresolved until representation is captured; bead feature count and face-owner identities: count / identity, 0 / exact; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline bead_size from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change bead size to 2.7 mm without changing seam or face owners. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: bead size b mm before, 2.7 mm after, and b mm restored, same 40 mm seam and face owners; compare part and assembly volumes against independent native measurements without assuming bead adds physical volume. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline bead_size and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The bead feature, two face owners, path and size should persist. Determine whether this representation adds physical volume, a cosmetic annotation, or both before specifying a volume formula.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Is the bead represented as geometry, cosmetic metadata, or both for this version and mode?",
+      "Which face-pair and propagation choices are allowed, and how do they respond to suppression?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:exploded-view": {
+    "status": "unverified",
+    "name": "Exploded view",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create three distinct 20 × 20 × 10 mm blocks A, B, C, stacked at z=0..10, 10..20 and 20..30. For examples fix A and constrain B and C relative to A; for the A-move holdout instead fix B and fully constrain A and C relative to B while preserving the same collapsed placements.",
+      "Create one named exploded view with one linear step moving the specified occurrence along positive z by the stated distance; do not alter the collapsed mates or part documents.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "distance",
+        "unit": "mm",
+        "min": 1,
+        "max": 40,
+        "default": 10,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "exploded-view-example-1",
+        "values": {
+          "distance": 5
+        },
+        "why_distinctive": "Move B by 5 mm."
+      },
+      {
+        "id": "exploded-view-example-2",
+        "values": {
+          "distance": 14
+        },
+        "why_distinctive": "Move C by 14 mm."
+      },
+      {
+        "id": "exploded-view-example-3",
+        "values": {
+          "distance": 28
+        },
+        "why_distinctive": "Move B and C together by 28 mm if grouped movement is supported."
+      }
+    ],
+    "holdout": {
+      "id": "exploded-view-holdout",
+      "values": {
+        "distance": 22.3
+      },
+      "why_independent": "Move A by 22.3 mm along positive z, selecting a different occurrence. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint. Fix B rather than A and constrain A/C to B in the collapsed state; record whether target version permits moving mated A in an exploded step. If not, mark this holdout blocked rather than accepting a different occurrence."
+    },
+    "invalid": {
+      "id": "exploded-view-invalid",
+      "values": {
+        "distance": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting distance to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with distance=-1 mm; require a non-success result identifying distance and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the named exploded view, ordered step count, selected occurrence identities, axis and displacement; compare expanded and collapsed transforms and component volumes.",
+      "Proposed numerical or semantic control: Expanded translations differ from collapsed translations by the requested z distance for selected occurrences only; collapsed transforms, part volumes, references and mates remain unchanged.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: expanded-minus-collapsed translation: selected (0,0,distance), others (0,0,0): mm, ±0.0001 per coordinate; proposed; occurrence orientation difference: degrees, ±0.001; proposed; view count, step count and ordered selected occurrence identities: count / identity, 0 / exact; individual component solid volumes: mm³, ±0.01 per occurrence; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the named exploded view, ordered step count, selected occurrence identities, axis and displacement; compare expanded and collapsed transforms and component volumes.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: expanded-minus-collapsed translation: selected (0,0,distance), others (0,0,0): mm, ±0.0001 per coordinate; proposed; occurrence orientation difference: degrees, ±0.001; proposed; view count, step count and ordered selected occurrence identities: count / identity, 0 / exact; individual component solid volumes: mm³, ±0.01 per occurrence; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline distance from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change existing step distance to 18.7 mm without changing selected occurrences. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: selected displacement (0,0,d) mm before, (0,0,18.7) mm after, and (0,0,d) mm restored; unselected displacement (0,0,0) mm throughout, with unchanged collapsed transforms. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline distance and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [
+        {
+          "file": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksFeatureDefinitionEvidence.md",
+          "section": "Offline receipt replay",
+          "claim": "The 111-part offline replay reports 111 aggregate Exploded Views native-record findings; the cited section says such a row does not establish an exploded state. No per-part distribution is asserted."
+        }
+      ],
+      "proposed": [
+        "Expanded translations differ from collapsed translations by the requested z distance for selected occurrences only; collapsed transforms, part volumes, references and mates remain unchanged.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Which saved view and step fields persist per configuration, and can a fixed occurrence participate?",
+      "Does grouping preserve separate component references?",
+      "A generic Exploded Views folder does not establish an actual exploded state; how will an independent saved-view witness be captured?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:explode-line-sketch": {
+    "status": "unverified",
+    "name": "Explode line sketch",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create two 20 x 20 x 10 mm blocks A and B in a z stack with identified corresponding face centers; create an exploded view that moves B along +z by the case line length while A remains fixed.",
+      "In the exploded state create one straight explode line from A top-face center to B bottom-face center; the exploded gap equals the step distance.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "line_length",
+        "unit": "mm",
+        "min": 1,
+        "max": 40,
+        "default": 10,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "explode-line-sketch-example-1",
+        "values": {
+          "line_length": 5
+        },
+        "why_distinctive": "Use a 5 mm exploded gap and the center-to-center line."
+      },
+      {
+        "id": "explode-line-sketch-example-2",
+        "values": {
+          "line_length": 14
+        },
+        "why_distinctive": "Use a 14 mm gap, selecting B then A to reverse endpoint selection."
+      },
+      {
+        "id": "explode-line-sketch-example-3",
+        "values": {
+          "line_length": 28
+        },
+        "why_distinctive": "Use a 28 mm gap with endpoints selected in the original order."
+      }
+    ],
+    "holdout": {
+      "id": "explode-line-sketch-holdout",
+      "values": {
+        "line_length": 22.3
+      },
+      "why_independent": "Use a separately created held-out assembly with the same measured face-center relation. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "explode-line-sketch-invalid",
+      "values": {
+        "line_length": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting line_length to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with line_length=-1 mm; require a non-success result identifying line_length and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the explode-line sketch node, line endpoints, length and referenced component identities; compare against the independent transform-based control.",
+      "Proposed numerical or semantic control: The sketch owns one nonzero line of the chosen length, attached to the two specified component faces; expansion and collapse should preserve endpoint references, while collapse display behavior is to be observed.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: exploded gap and line length; edited expected length 18.7 if association is confirmed: mm, ±0.0001; proposed; line endpoint coordinates relative to the two face centers in expanded assembly frame: mm, ±0.0001 per coordinate; proposed; line count and referenced occurrence/face identities: count / identity, 0 / exact; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the explode-line sketch node, line endpoints, length and referenced component identities; compare against the independent transform-based control.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: exploded gap and line length; edited expected length 18.7 if association is confirmed: mm, ±0.0001; proposed; line endpoint coordinates relative to the two face centers in expanded assembly frame: mm, ±0.0001 per coordinate; proposed; line count and referenced occurrence/face identities: count / identity, 0 / exact; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record numeric baseline explode-step distance, line length, endpoint coordinates, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change B explode-step distance to 18.7 mm, not merely displayed sketch line. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: exploded gap d mm and line length d mm before, 18.7 mm gap after and 18.7 mm line length only if association is confirmed, then d mm for both on restore; a stale line is failure or limitation. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore the recorded numeric baseline B explode-step distance and original scope, references and options; rebuild, re-expand, measure gap and line, and compare with baseline and independent control. If restored line association fails, record the limitation.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "The sketch owns one nonzero line of the chosen length, attached to the two specified component faces; expansion and collapse should preserve endpoint references, while collapse display behavior is to be observed.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does the line remain associative when the explode step is edited?",
+      "Is the sketch preserved per configuration and hidden or transformed when the view collapses?",
+      "Is direct face-center selection available or are reference points needed?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:interference-detection": {
+    "status": "unverified",
+    "name": "Interference detection",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 20 x 20 x 10 mm blocks A and B with A at x=0..20, y=0..20, z=0..10 and B at x=(20-overlap)..(40-overlap), y=0..20, z=0..10; constrain using a driving placement dimension.",
+      "Run assembly interference detection on exactly the A and B occurrences, excluding touching-only pairs if offered; record evaluated selection and options.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable.",
+      "The 1 mm A/B gap is a separately authored healthy oracle fixture, not a valid negative-overlap recipe input. Run and record successful evaluation yielding zero pairs separately from evaluation failure."
+    ],
+    "controls": [
+      {
+        "name": "overlap",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 8,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "interference-detection-example-1",
+        "values": {
+          "overlap": 0.5
+        },
+        "why_distinctive": "Use a shallow 0.5 mm overlap."
+      },
+      {
+        "id": "interference-detection-example-2",
+        "values": {
+          "overlap": 2
+        },
+        "why_distinctive": "Use a 2 mm overlap."
+      },
+      {
+        "id": "interference-detection-example-3",
+        "values": {
+          "overlap": 6
+        },
+        "why_distinctive": "Use a 6 mm overlap."
+      }
+    ],
+    "holdout": {
+      "id": "interference-detection-holdout",
+      "values": {
+        "overlap": 3.7
+      },
+      "why_independent": "Use a freshly created pair of part documents and rerun evaluation. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "interference-detection-invalid",
+      "values": {
+        "overlap": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting overlap to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with overlap=-1 mm; require a non-success result identifying overlap and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the selected pair, detection settings, reported pair count and overlap volume; distinguish a real zero-pair result from an unevaluated or failed command.",
+      "Proposed numerical or semantic control: One A/B pair should have intersection volume 200*overlap mm3. A separately positioned non-overlap control should yield no interference; compare numerical volume and occurrence identities rather than display color alone.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: placement overlap; edited overlap 4.3; separate non-overlap control gap 1: mm, ±0.0001; proposed; intersection volume 200 × overlap; edited expected 860: mm³, ±0.01; proposed; reported interference pair count and evaluated occurrence identities: count / identity, 0 / exact; expect one for overlap and zero for gap after successful evaluation; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the selected pair, detection settings, reported pair count and overlap volume; distinguish a real zero-pair result from an unevaluated or failed command.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: placement overlap; edited overlap 4.3; separate non-overlap control gap 1: mm, ±0.0001; proposed; intersection volume 200 × overlap; edited expected 860: mm³, ±0.01; proposed; reported interference pair count and evaluated occurrence identities: count / identity, 0 / exact; expect one for overlap and zero for gap after successful evaluation; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline overlap from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change driving overlap to 4.3 mm without changing A/B selection. Record actual values and save the edited output without overwriting baseline.",
+      "Separately evaluate the independently authored 1 mm gap oracle fixture; it is outside the positive-overlap recipe domain and must not be submitted as a valid recipe input."
+    ],
+    "recompute": [
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: one A/B pair and intersection volume 200o mm³ at baseline overlap o, one pair and 860 mm³ at 4.3 mm overlap, and one pair with 200o mm³ after restoration; report successful evaluation separately from empty results. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline overlap and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "One A/B pair should have intersection volume 200*overlap mm3. A separately positioned non-overlap control should yield no interference; compare numerical volume and occurrence identities rather than display color alone.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Are detection settings and results persistent after save, or must evaluation be rerun?",
+      "What tolerance and touching-only policy apply, and is overlap volume independently exposed?",
+      "What diagnostic occurs when a selected occurrence is missing or suppressed?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  },
+  "family:assemblyfeatures:clearance-verification": {
+    "status": "unverified",
+    "name": "Clearance verification",
+    "prerequisites": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "setup": [
+      "Create distinct 20 x 20 x 10 mm blocks A and B with A at x=0..20, y=0..20, z=0..10 and B at x=(20+gap)..(40+gap), y=0..20, z=0..10; constrain their placement with a driving dimension.",
+      "Run clearance verification on occurrences A and B with a 3 mm threshold, if available; record selection, comparison operator, tolerance and threshold.",
+      "Save the root assembly and every referenced part in a new case directory; capture source revision, hashes, configuration, units, occurrence identities, placement, mates, explicit scope and all parameters. Capture a separate healthy control under the same application version.",
+      "For each case retain a revision-bound source manifest with root and part paths, configuration, scope, input values and SHA-256 hashes. Save and independently measure a native reference fixture with the definitions below.",
+      "On a clean offline converter machine without CAD runtime, vendor kernel, network or donor input, convert the source into a distinct output file set; record output paths, hashes and diagnostics. If conversion or prerequisites are unavailable, mark the case blocked, not successful.",
+      "In a fresh target application process measure the same healthy vendor control immediately before and after measuring each converted candidate, including edited and restored outputs. Record measurements and diagnostics; discard the batch if either control fails or either comparison is unavailable."
+    ],
+    "controls": [
+      {
+        "name": "gap",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 8,
+        "default": 2,
+        "notes": "Proposed inclusive research bounds, not a claim about vendor legal range. Case-specific occurrence selection and mode are in each example description; confirm availability before use."
+      }
+    ],
+    "examples": [
+      {
+        "id": "clearance-verification-example-1",
+        "values": {
+          "gap": 0.5
+        },
+        "why_distinctive": "Use 0.5 mm gap, below threshold."
+      },
+      {
+        "id": "clearance-verification-example-2",
+        "values": {
+          "gap": 2
+        },
+        "why_distinctive": "Use 2 mm gap, below threshold."
+      },
+      {
+        "id": "clearance-verification-example-3",
+        "values": {
+          "gap": 6
+        },
+        "why_distinctive": "Use 6 mm gap, above threshold."
+      }
+    ],
+    "holdout": {
+      "id": "clearance-verification-holdout",
+      "values": {
+        "gap": 3.7
+      },
+      "why_independent": "Use fresh part documents and a gap above threshold. Hold out native artifacts from derivation; this control value is neither any example value nor a pairwise midpoint."
+    },
+    "invalid": {
+      "id": "clearance-verification-invalid",
+      "values": {
+        "gap": -1
+      },
+      "why_invalid": "-1 mm is outside the proposed positive recipe bounds; this is a recipe-domain refusal, not a claim that the vendor itself rejects this value. Construct the case manifest by copying example 1 and setting gap to -1 mm; leave all other fixture data unchanged."
+    },
+    "expected_refusal": "Proposed future preflight: submit the invalid manifest with gap=-1 mm; require a non-success result identifying gap and no candidate output files in a previously empty output directory. Submit example 1 unchanged to a separate empty directory: valid preflight must proceed to capture/conversion or explicitly report an unrelated blocker, not this bounds error. This is recipe-domain refusal, not an asserted native-app rejection.",
+    "saved_observations": [
+      "Proposed: inspect the selected occurrence pair, threshold, comparison rule, nearest distance and flagged pair count; distinguish an empty valid result from unevaluated or failed verification.",
+      "Proposed numerical or semantic control: Independent nearest distance is gap mm. Under a strict less-than 3 mm rule the first two cases fail clearance and the third and held-out case pass; confirm actual threshold semantics rather than assume them.",
+      "Record save/rebuild status and diagnostics; a missing expected node where applicable, unresolved reference, unexpected count or measurement, or save error differs from a healthy control.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: nearest pair distance and threshold; edits 1.3 and 4.3; threshold 3: mm, ±0.0001; proposed; flagged pair count under confirmed strict less-than rule: count, 0; expect one at 1.3 and zero at 4.3 after successful evaluation; evaluated occurrence identities and comparison rule: identity / enum, exact; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "reopened_observations": [
+      "Close and reopen the root and all referenced part files in a fresh application process, then recheck the selected occurrence pair, threshold, comparison rule, nearest distance and flagged pair count; distinguish an empty valid result from unevaluated or failed verification.",
+      "Rerun evaluation commands if their result is not demonstrably persisted; distinguish a valid empty result from failure or not-run state. Compare source/output hashes and all owned links against recorded controls.",
+      "Proposed measurements for saved, reopened, edited and restored converted output: nearest pair distance and threshold; edits 1.3 and 4.3; threshold 3: mm, ±0.0001; proposed; flagged pair count under confirmed strict less-than rule: count, 0; expect one at 1.3 and zero at 4.3 after successful evaluation; evaluated occurrence identities and comparison rule: identity / enum, exact; individual component solid volumes: mm³, ±0.01; proposed; component centroid coordinates in the recorded assembly frame: mm, ±0.0001 per coordinate; proposed. Compare with independently measured native reference in the same assembly frame and analytical expectations; measure oracle noise floor before finalizing tolerances. Exact identities/counts must match; record warnings or missing nodes as failures, not measurements."
+    ],
+    "driving_edit": [
+      "Open the converted output in the target application, not the authored source. Record the numeric baseline gap from the case manifest and observed quantities, identities, transforms and diagnostics using the measurement definitions.",
+      "On a separate copy of the converted output, change driving gap to 1.3 mm, rebuild, evaluate and save result before separately changing gap to 4.3 mm. Record actual values and save the edited output without overwriting baseline."
+    ],
+    "recompute": [
+      "After the 1.3 mm edit, rebuild, run clearance verification, measure distance and record whether evaluation succeeded and flagged pair count; save this first edited result before changing converted output to 4.3 mm. Rebuild, rerun, measure and save the second result independently. Record actual threshold operator.",
+      "Rebuild the edited converted output and affected parts in the target application; rerun any evaluation, record success separately from empty output, warnings and errors, and measure every defined quantity against independent control.",
+      "Proposed before/after/restore comparison: distance g mm at baseline, 1.3 mm then 4.3 mm, and g mm restored; with confirmed strict less-than 3 mm rule expect one flagged pair at 1.3 and zero at 4.3, otherwise record actual semantics without assuming counts. Compare with the saved baseline; stale geometry, changed ownership or an unavailable feature is a failure or explicit blocker, not a pass.",
+      "Save the edited set, measured values and output hashes separately."
+    ],
+    "restore": [
+      "In the converted output restore recorded numeric baseline gap and original scope, references and options; rebuild, rerun evaluation where needed, and measure against baseline and independent control.",
+      "Where suppression is available, suppress and unsuppress the output feature, record dependent state and diagnostics, then rebuild; otherwise record the actual UI outcome, not an invented feature node.",
+      "Save the restored output, close it, and cold-reopen in a fresh target process; remeasure quantities and references, compare numeric restored values with baseline under proposed tolerances, and retain hashes and diagnostics."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "Independent nearest distance is gap mm. Under a strict less-than 3 mm rule the first two cases fail clearance and the third and held-out case pass; confirm actual threshold semantics rather than assume them.",
+        "All bounds, sample legality, output expectations, UI actions and refusal behavior require independent native capture and are not supported by measured evidence for this exact scope.",
+        "Potential interactions with PR 236, PR 654 and PR 644 require current status and scope verification; these are not evidence this recipe works.",
+        "Potential interactions with PR 665 and PR 242 require current status and scope verification; neither is evidence for this recipe."
+      ]
+    },
+    "unresolved_questions": [
+      "API member unresolved; establish exact supported calls only after cited repository evidence or documented capture work.",
+      "Does this version persist clearance settings or results, or require recalculation on reopen?",
+      "Is the threshold strict or inclusive and how does tolerance affect comparison?",
+      "How are missing or suppressed occurrence references reported?",
+      "How does this interact with PR 236 rigid-assembly writing, PR 654 pinned assembly reads, and PR 644 recipe discovery without extending their claimed boundaries?",
+      "Which catalogue axes scope, propagation to parts, component references, explosion steps, measured volume and minimum distance apply to this operation, and how should inapplicable axes be recorded?",
+      "How should the component-linking work in PR 665 and planar-mate assembly subset in PR 242 be reused without assuming feature support?"
+    ]
+  }
+}

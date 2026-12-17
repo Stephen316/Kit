@@ -1,0 +1,813 @@
+{
+  "_meta": {
+    "family": "family:scantothree",
+    "scope_ids": [
+      "family:scantothree:scanto3d-mesh-preparation",
+      "family:scantothree:scanto3d-curve-generation",
+      "family:scantothree:scanto3d-surface-generation",
+      "family:scantothree:featureworks-recognition",
+      "family:scantothree:recognition-diagnostics"
+    ],
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "assignment_revision": "24c199271b374723ea1ac8c442b90b725a9340ca",
+    "catalogue_sha256_live": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "catalogue_sha256_assignment": "05dec6e1... (only prefix provided in assignment brief)",
+    "generated_by": "Hoplite recipe drafter",
+    "notes": [
+      "All fixture shapes, modes, bounds, values and anticipated behavior are research proposals, not native evidence or verified legal combinations.",
+      "Each case uses a distinct named available-license test profile; profiles are test identities, not claims of different vendor license types.",
+      "Generated planning boards in open PRs 616 and 656 mention these IDs but do not constitute recipes; open PR 644 provides discovery tooling, not recipes for these scopes.",
+      "Inputs and outputs should be authored and hashed later in a separately authorized oracle session; no live CAD was used in this draft."
+    ]
+  },
+  "family:scantothree:scanto3d-mesh-preparation": {
+    "status": "unverified",
+    "name": "ScanTo3D mesh preparation",
+    "prerequisites": [
+      "family:mesh",
+      "family:surfaces",
+      "An independently generated, manifest-described source fixture and healthy matched control. Authoring requires identification of the applicable licensed native application, version and entitlement.",
+      "An offline conversion candidate is separately required for evaluation: no CAD runtime, vendor kernel, network or donor bytes; a draft is not such a candidate."
+    ],
+    "setup": [
+      "Record source revision, application version, units, environment, exact add-in availability and license profile; hash the independently authored source before changes.",
+      "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+      "Use a distinct source mesh for each case, retaining coordinates, face/vertex counts, mesh-to-document placement, units and source hash.",
+      "Use case values as candidate actions and selection intent, not asserted UI labels or guaranteed supported modes. Attempt the proposed preparation action and record whether it creates a separate output or modifies the input.",
+      "Run an independently authored healthy control alongside each case; record selection identities, owners, constraints, topology, measurements, tree, rebuild state and diagnostics. Capture requested and actual values and any refusal.",
+      "Save, close and hash native source and any output; later compare offline conversion hashes and fresh native reopen, with explicit stage and scope.",
+      "Proposed tessellation: A a 1 mm rectangular grid with one named central triangle omitted; B 5-degree circumferential samples and 1 mm axial samples; C a 1 mm grid plus an x=14.5 mm column for the crease and detached triangle at (40,0,0), (41,0,0), (40,1,0) mm; H 5-degree polar and azimuth samples. Fix triangle winding and record all vertices and faces. For the H oblique section use plane z+0.1x=25 mm.",
+      "Independently measure source landmarks and bound tessellation approximation error before comparing the fitted output with the analytic shape."
+    ],
+    "controls": [
+      {
+        "name": "mesh source",
+        "unit": "fixture id",
+        "min": null,
+        "max": null,
+        "default": "A",
+        "notes": "Proposed IDs A, B, C, H; definitions in setup. For recognition they describe provenance and the corresponding separate imported solid, not a claim of direct mesh support."
+      },
+      {
+        "name": "mode",
+        "unit": "candidate action",
+        "min": null,
+        "max": null,
+        "default": "close small openings",
+        "notes": "Proposed candidate actions: close small openings; reduce mesh density; remove isolated component; smooth mesh. Actual existence and combinability are unresolved."
+      },
+      {
+        "name": "selection",
+        "unit": "selection intent",
+        "min": null,
+        "max": null,
+        "default": "opening perimeter",
+        "notes": "Candidate geometric selections; preserve stable geometric identities and validate compatibility with the selected action."
+      },
+      {
+        "name": "fit tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.1,
+        "notes": "Proposed inclusive experiment range, not vendor limits; apply only if exposed for this action and record actual units, normalized value and measured effect; otherwise mark the case blocked."
+      },
+      {
+        "name": "license dependency",
+        "unit": "test profile",
+        "min": null,
+        "max": null,
+        "default": "available-profile-a",
+        "notes": "Proposed distinct execution profiles a, b, c and h each with the same independently verified entitlement; names identify environments, not vendor SKUs. Probe an unavailable entitlement separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "mesh source": "A",
+          "mode": "close small openings",
+          "selection": "opening perimeter",
+          "fit tolerance": 0.05,
+          "license dependency": "available-profile-a"
+        },
+        "why_distinctive": "Planar baseline and first candidate action/region."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "mesh source": "B",
+          "mode": "reduce mesh density",
+          "selection": "all triangles",
+          "fit tolerance": 0.2,
+          "license dependency": "available-profile-b"
+        },
+        "why_distinctive": "Curved cylindrical source with a different selection and mode."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "mesh source": "C",
+          "mode": "remove isolated component",
+          "selection": "detached component",
+          "fit tolerance": 0.75,
+          "license dependency": "available-profile-c"
+        },
+        "why_distinctive": "Folded or bored source probes changed topology and a third action."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-h",
+      "values": {
+        "mesh source": "H",
+        "mode": "smooth mesh",
+        "selection": "central patch",
+        "fit tolerance": 0.38,
+        "license dependency": "available-profile-h"
+      },
+      "why_independent": "Different source, action, selection and independently identified license profile from every example; 0.38 mm is neither an example value nor any pairwise midpoint (0.125, 0.4 or 0.475 mm). Seal source and case before deriving any rule."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "mesh source": "A",
+        "mode": "close small openings",
+        "selection": "opening perimeter",
+        "fit tolerance": -0.1,
+        "license dependency": "available-profile-a"
+      },
+      "why_invalid": "Negative fit tolerance is outside the proposed inclusive 0.01..1 mm experiment range. This tests draft validation, not an asserted vendor limit."
+    },
+    "expected_refusal": "The proposed input validator must reject the negative tolerance before any output is created or overwritten, with a named diagnostic. A healthy case must pass this range check; separately record whether the native application rejects, normalizes, or cannot expose the value rather than claiming its behavior.",
+    "saved_observations": [
+      "Compare triangle/component counts and selected-region change against the original; measure landmark displacement and bounding box in mm. Unaffected landmarks should stay within an independently agreed bound; refusal or unrelated-region displacement differs from the healthy control.",
+      "Record native feature-tree order and node type, source and output identities, selected references, placement, units, suppression and rebuild state, requested versus reported values and diagnostic text. A missing or stale node/reference versus the healthy control is a failure or explicitly blocked observation.",
+      "Hash closed source and output files and record revision and intended scope; report no output or differences in geometry, body count or owner rather than substituting a successful save for acceptance."
+    ],
+    "reopened_observations": [
+      "Close the application, reopen saved case and healthy control in a fresh process, and repeat tree, selection/owner, units, suppression, diagnostic and geometry measurements. Mark a missing reference, changed measurement or diagnostic absent relative to the recorded control as a distinct mismatch.",
+      "Compare offline output with its independently authored native source at the same lifecycle boundary; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "driving_edit": [
+      "On a copy edit the appropriate analytic master: A plane x extent 31→34 mm, B radius 13→14 mm, C peak fold height 2.9→3.4 mm, or H sphere radius 37→39 mm. Regenerate the independently authored mesh and retain its edited hash.",
+      "Relink or edit the actual source through the supported mechanism, if any; record exact identities, whether the relationship is live, and pre-edit tree and measurements. If no editable relationship exists, mark live-dependency acceptance blocked rather than inventing a mechanism."
+    ],
+    "recompute": [
+      "Rebuild the changed document; record rebuild state, diagnostic, feature-tree identities and sampled geometry versus the edited master and a healthy control.",
+      "Suppress then unsuppress the scoped operation when the native workflow supports suppression; record dependent changes and diagnostics. If unsupported, record the observed limitation and keep the suppression requirement unresolved."
+    ],
+    "restore": [
+      "Restore the original master dimension and original source reference, rebuild and repeat the same tree, reference, diagnostics and geometry measurements against the original baseline and healthy control.",
+      "Save, close, hash and reopen the restored document in a fresh process; record any residual mismatch or failure to restore."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All stated expected results, candidate modes, dimensions and ranges are proposed and unverified; no scope-specific checked-in native measurement was found.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families family:scantothree: catalogue lists five axes, two prerequisites and acceptance obligations with all stages unverified; these are planning entries, not measured native evidence.",
+        "re/automation/FeatureRecipeSpecs.json, scope.solidworks: this family is outside written recipe scope; re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json, family:scantothree: five scopes outside written recipe scope with no registered modes.",
+        "Live open PR 644 is bounded recipe-discovery tooling rather than these recipes. Open PRs 616 and 656 mention these IDs in regenerated planning boards and address refill/scheduling, not the present recipe drafts."
+      ]
+    },
+    "unresolved_questions": [
+      "Which product version, add-in and license entitlements support each candidate mode and expose a fit tolerance, and what are the actual legal ranges, units, selections and defaults? The catalogue lists research axes, not legal combinations.",
+      "API member unresolved: which supported authoring, readback, diagnostic and edit interfaces implement this exact scope and version?",
+      "Does the source relationship remain live through edits, suppression, save and reopen, or is the operation one-shot? How are missing references and license failures reported?",
+      "How should open PR 644 discovery and PRs 616 and 656 refill/scheduling integrate these drafts without duplicating ownership or treating discovery as native evidence?",
+      "Which preparation actions and selections exist, and does each one expose the proposed fit tolerance?",
+      "What acceptance bound distinguishes intended simplification, hole repair or smoothing from topology loss, and which output ownership is retained?"
+    ]
+  },
+  "family:scantothree:scanto3d-curve-generation": {
+    "status": "unverified",
+    "name": "ScanTo3D curve generation",
+    "prerequisites": [
+      "family:mesh",
+      "family:surfaces",
+      "An independently generated, manifest-described source fixture and healthy matched control. Authoring requires identification of the applicable licensed native application, version and entitlement.",
+      "An offline conversion candidate is separately required for evaluation: no CAD runtime, vendor kernel, network or donor bytes; a draft is not such a candidate."
+    ],
+    "setup": [
+      "Record source revision, application version, units, environment, exact add-in availability and license profile; hash the independently authored source before changes.",
+      "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+      "Use a distinct source mesh for each case, retaining coordinates, face/vertex counts, mesh-to-document placement, units and source hash.",
+      "Use case values as candidate actions and selection intent, not asserted UI labels or guaranteed supported modes. Attempt the proposed curve creation and record actual curve type, support and feature-tree owner.",
+      "Run an independently authored healthy control alongside each case; record selection identities, owners, constraints, topology, measurements, tree, rebuild state and diagnostics. Capture requested and actual values and any refusal.",
+      "Save, close and hash native source and any output; later compare offline conversion hashes and fresh native reopen, with explicit stage and scope.",
+      "Proposed tessellation: A a 1 mm rectangular grid with one named central triangle omitted; B 5-degree circumferential samples and 1 mm axial samples; C a 1 mm grid plus an x=14.5 mm column for the crease and detached triangle at (40,0,0), (41,0,0), (40,1,0) mm; H 5-degree polar and azimuth samples. Fix triangle winding and record all vertices and faces. For the H oblique section use plane z+0.1x=25 mm.",
+      "Independently measure source landmarks and bound tessellation approximation error before comparing the fitted output with the analytic shape."
+    ],
+    "controls": [
+      {
+        "name": "mesh source",
+        "unit": "fixture id",
+        "min": null,
+        "max": null,
+        "default": "A",
+        "notes": "Proposed IDs A, B, C, H; definitions in setup. For recognition they describe provenance and the corresponding separate imported solid, not a claim of direct mesh support."
+      },
+      {
+        "name": "mode",
+        "unit": "candidate action",
+        "min": null,
+        "max": null,
+        "default": "boundary curve",
+        "notes": "Proposed candidate actions: boundary curve; planar section curve; ridge curve; intersection curve. Actual existence and combinability are unresolved."
+      },
+      {
+        "name": "selection",
+        "unit": "selection intent",
+        "min": null,
+        "max": null,
+        "default": "outer boundary",
+        "notes": "Candidate geometric selections; preserve stable geometric identities and validate compatibility with the selected action."
+      },
+      {
+        "name": "fit tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.1,
+        "notes": "Proposed inclusive experiment range, not vendor limits; apply only if exposed for this action and record actual units, normalized value and measured effect; otherwise mark the case blocked."
+      },
+      {
+        "name": "license dependency",
+        "unit": "test profile",
+        "min": null,
+        "max": null,
+        "default": "available-profile-a",
+        "notes": "Proposed distinct execution profiles a, b, c and h each with the same independently verified entitlement; names identify environments, not vendor SKUs. Probe an unavailable entitlement separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "mesh source": "A",
+          "mode": "boundary curve",
+          "selection": "outer boundary",
+          "fit tolerance": 0.05,
+          "license dependency": "available-profile-a"
+        },
+        "why_distinctive": "Planar baseline and first candidate action/region."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "mesh source": "B",
+          "mode": "planar section curve",
+          "selection": "mid-plane section",
+          "fit tolerance": 0.2,
+          "license dependency": "available-profile-b"
+        },
+        "why_distinctive": "Curved cylindrical source with a different selection and mode."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "mesh source": "C",
+          "mode": "ridge curve",
+          "selection": "marked crease",
+          "fit tolerance": 0.75,
+          "license dependency": "available-profile-c"
+        },
+        "why_distinctive": "Folded or bored source probes changed topology and a third action."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-h",
+      "values": {
+        "mesh source": "H",
+        "mode": "intersection curve",
+        "selection": "oblique section",
+        "fit tolerance": 0.38,
+        "license dependency": "available-profile-h"
+      },
+      "why_independent": "Different source, action, selection and independently identified license profile from every example; 0.38 mm is neither an example value nor any pairwise midpoint (0.125, 0.4 or 0.475 mm). Seal source and case before deriving any rule."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "mesh source": "A",
+        "mode": "boundary curve",
+        "selection": "outer boundary",
+        "fit tolerance": -0.1,
+        "license dependency": "available-profile-a"
+      },
+      "why_invalid": "Negative fit tolerance is outside the proposed inclusive 0.01..1 mm experiment range. This tests draft validation, not an asserted vendor limit."
+    },
+    "expected_refusal": "The proposed input validator must reject the negative tolerance before any output is created or overwritten, with a named diagnostic. A healthy case must pass this range check; separately record whether the native application rejects, normalizes, or cannot expose the value rather than claiming its behavior.",
+    "saved_observations": [
+      "For fixture A compare a proposed outer boundary curve's four corners to the known 31 by 19 mm rectangle; for curved fixtures compare sampled curve points to the analytic surface and record curve count and endpoints. Curve absence, unrelated support or residual outside the agreed bound differs from the healthy control.",
+      "Record native feature-tree order and node type, source and output identities, selected references, placement, units, suppression and rebuild state, requested versus reported values and diagnostic text. A missing or stale node/reference versus the healthy control is a failure or explicitly blocked observation.",
+      "Hash closed source and output files and record revision and intended scope; report no output or differences in geometry, body count or owner rather than substituting a successful save for acceptance."
+    ],
+    "reopened_observations": [
+      "Close the application, reopen saved case and healthy control in a fresh process, and repeat tree, selection/owner, units, suppression, diagnostic and geometry measurements. Mark a missing reference, changed measurement or diagnostic absent relative to the recorded control as a distinct mismatch.",
+      "Compare offline output with its independently authored native source at the same lifecycle boundary; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "driving_edit": [
+      "On a copy edit the appropriate analytic master: A plane x extent 31→34 mm, B radius 13→14 mm, C peak fold height 2.9→3.4 mm, or H sphere radius 37→39 mm. Regenerate the independently authored mesh and retain its edited hash.",
+      "Relink or edit the actual source through the supported mechanism, if any; record exact identities, whether the relationship is live, and pre-edit tree and measurements. If no editable relationship exists, mark live-dependency acceptance blocked rather than inventing a mechanism."
+    ],
+    "recompute": [
+      "Rebuild the changed document; record rebuild state, diagnostic, feature-tree identities and sampled geometry versus the edited master and a healthy control.",
+      "Suppress then unsuppress the scoped operation when the native workflow supports suppression; record dependent changes and diagnostics. If unsupported, record the observed limitation and keep the suppression requirement unresolved."
+    ],
+    "restore": [
+      "Restore the original master dimension and original source reference, rebuild and repeat the same tree, reference, diagnostics and geometry measurements against the original baseline and healthy control.",
+      "Save, close, hash and reopen the restored document in a fresh process; record any residual mismatch or failure to restore."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All stated expected results, candidate modes, dimensions and ranges are proposed and unverified; no scope-specific checked-in native measurement was found.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families family:scantothree: catalogue lists five axes, two prerequisites and acceptance obligations with all stages unverified; these are planning entries, not measured native evidence.",
+        "re/automation/FeatureRecipeSpecs.json, scope.solidworks: this family is outside written recipe scope; re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json, family:scantothree: five scopes outside written recipe scope with no registered modes.",
+        "Live open PR 644 is bounded recipe-discovery tooling rather than these recipes. Open PRs 616 and 656 mention these IDs in regenerated planning boards and address refill/scheduling, not the present recipe drafts."
+      ]
+    },
+    "unresolved_questions": [
+      "Which product version, add-in and license entitlements support each candidate mode and expose a fit tolerance, and what are the actual legal ranges, units, selections and defaults? The catalogue lists research axes, not legal combinations.",
+      "API member unresolved: which supported authoring, readback, diagnostic and edit interfaces implement this exact scope and version?",
+      "Does the source relationship remain live through edits, suppression, save and reopen, or is the operation one-shot? How are missing references and license failures reported?",
+      "How should open PR 644 discovery and PRs 616 and 656 refill/scheduling integrate these drafts without duplicating ownership or treating discovery as native evidence?",
+      "Which curve-generation modes and selection types are supported, and can an analytic curve be recovered from each proposed mesh?",
+      "What geometric sampling and symmetric-distance criterion measures curve fit independently of the mesh tessellation?"
+    ]
+  },
+  "family:scantothree:scanto3d-surface-generation": {
+    "status": "unverified",
+    "name": "ScanTo3D surface generation",
+    "prerequisites": [
+      "family:mesh",
+      "family:surfaces",
+      "An independently generated, manifest-described source fixture and healthy matched control. Authoring requires identification of the applicable licensed native application, version and entitlement.",
+      "An offline conversion candidate is separately required for evaluation: no CAD runtime, vendor kernel, network or donor bytes; a draft is not such a candidate."
+    ],
+    "setup": [
+      "Record source revision, application version, units, environment, exact add-in availability and license profile; hash the independently authored source before changes.",
+      "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+      "Use a distinct source mesh for each case, retaining coordinates, face/vertex counts, mesh-to-document placement, units and source hash.",
+      "Use case values as candidate actions and selection intent, not asserted UI labels or guaranteed supported modes. Attempt the proposed surface fit and record the resulting face count, surface type, support and feature-tree owner.",
+      "Run an independently authored healthy control alongside each case; record selection identities, owners, constraints, topology, measurements, tree, rebuild state and diagnostics. Capture requested and actual values and any refusal.",
+      "Save, close and hash native source and any output; later compare offline conversion hashes and fresh native reopen, with explicit stage and scope.",
+      "Proposed tessellation: A a 1 mm rectangular grid with one named central triangle omitted; B 5-degree circumferential samples and 1 mm axial samples; C a 1 mm grid plus an x=14.5 mm column for the crease and detached triangle at (40,0,0), (41,0,0), (40,1,0) mm; H 5-degree polar and azimuth samples. Fix triangle winding and record all vertices and faces. For the H oblique section use plane z+0.1x=25 mm.",
+      "Independently measure source landmarks and bound tessellation approximation error before comparing the fitted output with the analytic shape."
+    ],
+    "controls": [
+      {
+        "name": "mesh source",
+        "unit": "fixture id",
+        "min": null,
+        "max": null,
+        "default": "A",
+        "notes": "Proposed IDs A, B, C, H; definitions in setup. For recognition they describe provenance and the corresponding separate imported solid, not a claim of direct mesh support."
+      },
+      {
+        "name": "mode",
+        "unit": "candidate action",
+        "min": null,
+        "max": null,
+        "default": "planar fit",
+        "notes": "Proposed candidate actions: planar fit; cylindrical fit; freeform patch; segmented fit. Actual existence and combinability are unresolved."
+      },
+      {
+        "name": "selection",
+        "unit": "selection intent",
+        "min": null,
+        "max": null,
+        "default": "whole planar patch",
+        "notes": "Candidate geometric selections; preserve stable geometric identities and validate compatibility with the selected action."
+      },
+      {
+        "name": "fit tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.1,
+        "notes": "Proposed inclusive experiment range, not vendor limits; apply only if exposed for this action and record actual units, normalized value and measured effect; otherwise mark the case blocked."
+      },
+      {
+        "name": "license dependency",
+        "unit": "test profile",
+        "min": null,
+        "max": null,
+        "default": "available-profile-a",
+        "notes": "Proposed distinct execution profiles a, b, c and h each with the same independently verified entitlement; names identify environments, not vendor SKUs. Probe an unavailable entitlement separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "mesh source": "A",
+          "mode": "planar fit",
+          "selection": "whole planar patch",
+          "fit tolerance": 0.05,
+          "license dependency": "available-profile-a"
+        },
+        "why_distinctive": "Planar baseline and first candidate action/region."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "mesh source": "B",
+          "mode": "cylindrical fit",
+          "selection": "cylindrical patch",
+          "fit tolerance": 0.2,
+          "license dependency": "available-profile-b"
+        },
+        "why_distinctive": "Curved cylindrical source with a different selection and mode."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "mesh source": "C",
+          "mode": "freeform patch",
+          "selection": "marked sloped patch",
+          "fit tolerance": 0.75,
+          "license dependency": "available-profile-c"
+        },
+        "why_distinctive": "Folded or bored source probes changed topology and a third action."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-h",
+      "values": {
+        "mesh source": "H",
+        "mode": "segmented fit",
+        "selection": "spherical patch",
+        "fit tolerance": 0.38,
+        "license dependency": "available-profile-h"
+      },
+      "why_independent": "Different source, action, selection and independently identified license profile from every example; 0.38 mm is neither an example value nor any pairwise midpoint (0.125, 0.4 or 0.475 mm). Seal source and case before deriving any rule."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "mesh source": "A",
+        "mode": "planar fit",
+        "selection": "whole planar patch",
+        "fit tolerance": -0.1,
+        "license dependency": "available-profile-a"
+      },
+      "why_invalid": "Negative fit tolerance is outside the proposed inclusive 0.01..1 mm experiment range. This tests draft validation, not an asserted vendor limit."
+    },
+    "expected_refusal": "The proposed input validator must reject the negative tolerance before any output is created or overwritten, with a named diagnostic. A healthy case must pass this range check; separately record whether the native application rejects, normalizes, or cannot expose the value rather than claiming its behavior.",
+    "saved_observations": [
+      "For the 31 by 19 mm plane measure normal, extents and sampled distance to z=0; for the cylindrical fixture test radial distances against 13 mm. Compare selected-domain residuals to the agreed tolerance and report gaps or topology differences rather than assuming exact fit.",
+      "Record native feature-tree order and node type, source and output identities, selected references, placement, units, suppression and rebuild state, requested versus reported values and diagnostic text. A missing or stale node/reference versus the healthy control is a failure or explicitly blocked observation.",
+      "Hash closed source and output files and record revision and intended scope; report no output or differences in geometry, body count or owner rather than substituting a successful save for acceptance."
+    ],
+    "reopened_observations": [
+      "Close the application, reopen saved case and healthy control in a fresh process, and repeat tree, selection/owner, units, suppression, diagnostic and geometry measurements. Mark a missing reference, changed measurement or diagnostic absent relative to the recorded control as a distinct mismatch.",
+      "Compare offline output with its independently authored native source at the same lifecycle boundary; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "driving_edit": [
+      "On a copy edit the appropriate analytic master: A plane x extent 31→34 mm, B radius 13→14 mm, C peak fold height 2.9→3.4 mm, or H sphere radius 37→39 mm. Regenerate the independently authored mesh and retain its edited hash.",
+      "Relink or edit the actual source through the supported mechanism, if any; record exact identities, whether the relationship is live, and pre-edit tree and measurements. If no editable relationship exists, mark live-dependency acceptance blocked rather than inventing a mechanism."
+    ],
+    "recompute": [
+      "Rebuild the changed document; record rebuild state, diagnostic, feature-tree identities and sampled geometry versus the edited master and a healthy control.",
+      "Suppress then unsuppress the scoped operation when the native workflow supports suppression; record dependent changes and diagnostics. If unsupported, record the observed limitation and keep the suppression requirement unresolved."
+    ],
+    "restore": [
+      "Restore the original master dimension and original source reference, rebuild and repeat the same tree, reference, diagnostics and geometry measurements against the original baseline and healthy control.",
+      "Save, close, hash and reopen the restored document in a fresh process; record any residual mismatch or failure to restore."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All stated expected results, candidate modes, dimensions and ranges are proposed and unverified; no scope-specific checked-in native measurement was found.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families family:scantothree: catalogue lists five axes, two prerequisites and acceptance obligations with all stages unverified; these are planning entries, not measured native evidence.",
+        "re/automation/FeatureRecipeSpecs.json, scope.solidworks: this family is outside written recipe scope; re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json, family:scantothree: five scopes outside written recipe scope with no registered modes.",
+        "Live open PR 644 is bounded recipe-discovery tooling rather than these recipes. Open PRs 616 and 656 mention these IDs in regenerated planning boards and address refill/scheduling, not the present recipe drafts."
+      ]
+    },
+    "unresolved_questions": [
+      "Which product version, add-in and license entitlements support each candidate mode and expose a fit tolerance, and what are the actual legal ranges, units, selections and defaults? The catalogue lists research axes, not legal combinations.",
+      "API member unresolved: which supported authoring, readback, diagnostic and edit interfaces implement this exact scope and version?",
+      "Does the source relationship remain live through edits, suppression, save and reopen, or is the operation one-shot? How are missing references and license failures reported?",
+      "How should open PR 644 discovery and PRs 616 and 656 refill/scheduling integrate these drafts without duplicating ownership or treating discovery as native evidence?",
+      "Which surface-generation modes, topology and tolerance controls actually exist for these patches?",
+      "How are fitting residual, trimmed boundary, orientation and surface ownership measured independently of tessellation?"
+    ]
+  },
+  "family:scantothree:featureworks-recognition": {
+    "status": "unverified",
+    "name": "FeatureWorks recognition",
+    "prerequisites": [
+      "family:mesh",
+      "family:surfaces",
+      "An independently generated, manifest-described source fixture and healthy matched control. Authoring requires identification of the applicable licensed native application, version and entitlement.",
+      "An offline conversion candidate is separately required for evaluation: no CAD runtime, vendor kernel, network or donor bytes; a draft is not such a candidate."
+    ],
+    "setup": [
+      "Record source revision, application version, units, environment, exact add-in availability and license profile; hash the independently authored source before changes.",
+      "Build the case fixture from these proposed definitions: A: independently authored imported solid block 31 by 19 by 11 mm, aligned to coordinate axes; volume 6479 mm^3; B: independently authored imported solid cylinder radius 13 mm and length 23 mm; C: independently authored imported 29 by 17 by 11 mm block with a centered radius 5 mm cylindrical through-hole normal to its 29 by 17 mm faces; H: independently authored imported stepped block, union of a 37 by 23 by 9 mm base and a 13 by 7 by 5 mm upper pad at (3,4,9) mm.",
+      "For each named source retain a mesh provenance fixture and create the matching independently authored imported solid in a controlled separate step; record hashes, units, transform and conversion lineage. A missing valid route is a blocker, not proof raw meshes are supported.",
+      "Use case values as candidate actions and selection intent, not asserted UI labels or guaranteed supported modes. Attempt recognition on the corresponding independently authored imported solid and record recognized features and any remaining imported body.",
+      "Run an independently authored healthy control alongside each case; record selection identities, owners, constraints, topology, measurements, tree, rebuild state and diagnostics. Capture requested and actual values and any refusal.",
+      "Save, close and hash native source and any output; later compare offline conversion hashes and fresh native reopen, with explicit stage and scope.",
+      "For mesh provenance, generate a deterministic tessellation of each matching analytic solid; record tessellator, settings, all vertices and triangle indices, units and mesh hash. Keep the imported solid independently authored and hash it separately.",
+      "Additional analytic solid controls: B volume 3887π mm^3; C volume (29×17−25π)×11 mm^3; H volume 8114 mm^3. These are fixture definitions, not measurements."
+    ],
+    "controls": [
+      {
+        "name": "mesh source",
+        "unit": "fixture id",
+        "min": null,
+        "max": null,
+        "default": "A",
+        "notes": "Proposed IDs A, B, C, H; definitions in setup. For recognition they describe provenance and the corresponding separate imported solid, not a claim of direct mesh support."
+      },
+      {
+        "name": "mode",
+        "unit": "candidate action",
+        "min": null,
+        "max": null,
+        "default": "automatic recognition",
+        "notes": "Proposed candidate actions: automatic recognition; interactive planar recognition; interactive cylindrical recognition; interactive stepped recognition. Actual existence and combinability are unresolved."
+      },
+      {
+        "name": "selection",
+        "unit": "selection intent",
+        "min": null,
+        "max": null,
+        "default": "entire imported block",
+        "notes": "Candidate geometric selections; preserve stable geometric identities and validate compatibility with the selected action."
+      },
+      {
+        "name": "fit tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.1,
+        "notes": "Proposed inclusive experiment range, not vendor limits; apply only if exposed for this action and record actual units, normalized value and measured effect; otherwise mark the case blocked."
+      },
+      {
+        "name": "license dependency",
+        "unit": "test profile",
+        "min": null,
+        "max": null,
+        "default": "available-profile-a",
+        "notes": "Proposed distinct execution profiles a, b, c and h each with the same independently verified entitlement; names identify environments, not vendor SKUs. Probe an unavailable entitlement separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "mesh source": "A",
+          "mode": "automatic recognition",
+          "selection": "entire imported block",
+          "fit tolerance": 0.05,
+          "license dependency": "available-profile-a"
+        },
+        "why_distinctive": "Planar baseline and first candidate action/region."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "mesh source": "B",
+          "mode": "interactive planar recognition",
+          "selection": "one planar face",
+          "fit tolerance": 0.2,
+          "license dependency": "available-profile-b"
+        },
+        "why_distinctive": "Curved cylindrical source with a different selection and mode."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "mesh source": "C",
+          "mode": "interactive cylindrical recognition",
+          "selection": "cylindrical bore face",
+          "fit tolerance": 0.75,
+          "license dependency": "available-profile-c"
+        },
+        "why_distinctive": "Folded or bored source probes changed topology and a third action."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-h",
+      "values": {
+        "mesh source": "H",
+        "mode": "interactive stepped recognition",
+        "selection": "step faces",
+        "fit tolerance": 0.38,
+        "license dependency": "available-profile-h"
+      },
+      "why_independent": "Different source, action, selection and independently identified license profile from every example; 0.38 mm is neither an example value nor any pairwise midpoint (0.125, 0.4 or 0.475 mm). Seal source and case before deriving any rule."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "mesh source": "A",
+        "mode": "automatic recognition",
+        "selection": "entire imported block",
+        "fit tolerance": -0.1,
+        "license dependency": "available-profile-a"
+      },
+      "why_invalid": "Negative fit tolerance is outside the proposed inclusive 0.01..1 mm experiment range. This tests draft validation, not an asserted vendor limit."
+    },
+    "expected_refusal": "The proposed input validator must reject the negative tolerance before any output is created or overwritten, with a named diagnostic. A healthy case must pass this range check; separately record whether the native application rejects, normalizes, or cannot expose the value rather than claiming its behavior.",
+    "saved_observations": [
+      "For the rectangular solid compare bounding dimensions 31 by 19 by 11 mm and volume 6479 mm^3; for the bored block compare cylindrical radius 5 mm and through-depth 11 mm. Record tree nodes, feature dimensions and volume; missing editable recognition or changed volume differs from the healthy control.",
+      "Record native feature-tree order and node type, source and output identities, selected references, placement, units, suppression and rebuild state, requested versus reported values and diagnostic text. A missing or stale node/reference versus the healthy control is a failure or explicitly blocked observation.",
+      "Hash closed source and output files and record revision and intended scope; report no output or differences in geometry, body count or owner rather than substituting a successful save for acceptance."
+    ],
+    "reopened_observations": [
+      "Close the application, reopen saved case and healthy control in a fresh process, and repeat tree, selection/owner, units, suppression, diagnostic and geometry measurements. Mark a missing reference, changed measurement or diagnostic absent relative to the recorded control as a distinct mismatch.",
+      "Compare offline output with its independently authored native source at the same lifecycle boundary; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "driving_edit": [
+      "On a copy edit the appropriate analytic master: A block length 31→34 mm, B radius 13→14 mm, C bore radius 5→6 mm, or H upper pad height 5→6 mm. Regenerate the independently authored imported solid and mesh provenance and retain both edited hashes.",
+      "Relink or edit the actual source through the supported mechanism, if any; record exact identities, whether the relationship is live, and pre-edit tree and measurements. If no editable relationship exists, mark live-dependency acceptance blocked rather than inventing a mechanism."
+    ],
+    "recompute": [
+      "Rebuild the changed document; record rebuild state, diagnostic, feature-tree identities and sampled geometry versus the edited master and a healthy control.",
+      "Suppress then unsuppress the scoped operation when the native workflow supports suppression; record dependent changes and diagnostics. If unsupported, record the observed limitation and keep the suppression requirement unresolved."
+    ],
+    "restore": [
+      "Restore the original master dimension and original source reference, rebuild and repeat the same tree, reference, diagnostics and geometry measurements against the original baseline and healthy control.",
+      "Save, close, hash and reopen the restored document in a fresh process; record any residual mismatch or failure to restore."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All stated expected results, candidate modes, dimensions and ranges are proposed and unverified; no scope-specific checked-in native measurement was found.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families family:scantothree: catalogue lists five axes, two prerequisites and acceptance obligations with all stages unverified; these are planning entries, not measured native evidence.",
+        "re/automation/FeatureRecipeSpecs.json, scope.solidworks: this family is outside written recipe scope; re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json, family:scantothree: five scopes outside written recipe scope with no registered modes.",
+        "Live open PR 644 is bounded recipe-discovery tooling rather than these recipes. Open PRs 616 and 656 mention these IDs in regenerated planning boards and address refill/scheduling, not the present recipe drafts."
+      ]
+    },
+    "unresolved_questions": [
+      "Which product version, add-in and license entitlements support each candidate mode and expose a fit tolerance, and what are the actual legal ranges, units, selections and defaults? The catalogue lists research axes, not legal combinations.",
+      "API member unresolved: which supported authoring, readback, diagnostic and edit interfaces implement this exact scope and version?",
+      "Does the source relationship remain live through edits, suppression, save and reopen, or is the operation one-shot? How are missing references and license failures reported?",
+      "How should open PR 644 discovery and PRs 616 and 656 refill/scheduling integrate these drafts without duplicating ownership or treating discovery as native evidence?",
+      "Does recognition accept a mesh, a converted solid, or only another body type, and is its relation to the source retained or one-shot?",
+      "Which interactive and automatic recognition modes, selectable faces and fit controls apply to these fixtures, and which recognized dimensions are editable?"
+    ]
+  },
+  "family:scantothree:recognition-diagnostics": {
+    "status": "unverified",
+    "name": "Recognition diagnostics",
+    "prerequisites": [
+      "family:mesh",
+      "family:surfaces",
+      "An independently generated, manifest-described source fixture and healthy matched control. Authoring requires identification of the applicable licensed native application, version and entitlement.",
+      "An offline conversion candidate is separately required for evaluation: no CAD runtime, vendor kernel, network or donor bytes; a draft is not such a candidate."
+    ],
+    "setup": [
+      "Record source revision, application version, units, environment, exact add-in availability and license profile; hash the independently authored source before changes.",
+      "Build the case fixture from these proposed definitions: A: independently authored imported solid block 31 by 19 by 11 mm, aligned to coordinate axes; volume 6479 mm^3; B: independently authored imported solid cylinder radius 13 mm and length 23 mm; C: independently authored imported 29 by 17 by 11 mm block with a centered radius 5 mm cylindrical through-hole normal to its 29 by 17 mm faces; H: independently authored imported stepped block, union of a 37 by 23 by 9 mm base and a 13 by 7 by 5 mm upper pad at (3,4,9) mm.",
+      "For each named source retain a mesh provenance fixture and create the matching independently authored imported solid in a controlled separate step; record hashes, units, transform and conversion lineage. A missing valid route is a blocker, not proof raw meshes are supported.",
+      "Use case values as candidate actions and selection intent, not asserted UI labels or guaranteed supported modes. Attempt recognition on the corresponding independently authored imported solid; capture diagnostics, tree and body state even when no warning appears. Ambiguity and unsupported inputs are hypotheses, not guaranteed failures.",
+      "Run an independently authored healthy control alongside each case; record selection identities, owners, constraints, topology, measurements, tree, rebuild state and diagnostics. Capture requested and actual values and any refusal.",
+      "Save, close and hash native source and any output; later compare offline conversion hashes and fresh native reopen, with explicit stage and scope.",
+      "For mesh provenance, generate a deterministic tessellation of each matching analytic solid; record tessellator, settings, all vertices and triangle indices, units and mesh hash. Keep the imported solid independently authored and hash it separately.",
+      "Additional analytic solid controls: B volume 3887π mm^3; C volume (29×17−25π)×11 mm^3; H volume 8114 mm^3. These are fixture definitions, not measurements."
+    ],
+    "controls": [
+      {
+        "name": "mesh source",
+        "unit": "fixture id",
+        "min": null,
+        "max": null,
+        "default": "A",
+        "notes": "Proposed IDs A, B, C, H; definitions in setup. For recognition they describe provenance and the corresponding separate imported solid, not a claim of direct mesh support."
+      },
+      {
+        "name": "mode",
+        "unit": "candidate action",
+        "min": null,
+        "max": null,
+        "default": "healthy recognition",
+        "notes": "Proposed candidate actions: healthy recognition; ambiguous recognition; partial recognition; unsupported geometry recognition. Actual existence and combinability are unresolved."
+      },
+      {
+        "name": "selection",
+        "unit": "selection intent",
+        "min": null,
+        "max": null,
+        "default": "entire imported block",
+        "notes": "Candidate geometric selections; preserve stable geometric identities and validate compatibility with the selected action."
+      },
+      {
+        "name": "fit tolerance",
+        "unit": "mm",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.1,
+        "notes": "Proposed inclusive experiment range, not vendor limits; apply only if exposed for this action and record actual units, normalized value and measured effect; otherwise mark the case blocked."
+      },
+      {
+        "name": "license dependency",
+        "unit": "test profile",
+        "min": null,
+        "max": null,
+        "default": "available-profile-a",
+        "notes": "Proposed distinct execution profiles a, b, c and h each with the same independently verified entitlement; names identify environments, not vendor SKUs. Probe an unavailable entitlement separately."
+      }
+    ],
+    "examples": [
+      {
+        "id": "case-a",
+        "values": {
+          "mesh source": "A",
+          "mode": "healthy recognition",
+          "selection": "entire imported block",
+          "fit tolerance": 0.05,
+          "license dependency": "available-profile-a"
+        },
+        "why_distinctive": "Planar baseline and first candidate action/region."
+      },
+      {
+        "id": "case-b",
+        "values": {
+          "mesh source": "B",
+          "mode": "ambiguous recognition",
+          "selection": "one planar face",
+          "fit tolerance": 0.2,
+          "license dependency": "available-profile-b"
+        },
+        "why_distinctive": "Curved cylindrical source with a different selection and mode."
+      },
+      {
+        "id": "case-c",
+        "values": {
+          "mesh source": "C",
+          "mode": "partial recognition",
+          "selection": "cylindrical bore face",
+          "fit tolerance": 0.75,
+          "license dependency": "available-profile-c"
+        },
+        "why_distinctive": "Folded or bored source probes changed topology and a third action."
+      }
+    ],
+    "holdout": {
+      "id": "holdout-h",
+      "values": {
+        "mesh source": "H",
+        "mode": "unsupported geometry recognition",
+        "selection": "step faces",
+        "fit tolerance": 0.38,
+        "license dependency": "available-profile-h"
+      },
+      "why_independent": "Different source, action, selection and independently identified license profile from every example; 0.38 mm is neither an example value nor any pairwise midpoint (0.125, 0.4 or 0.475 mm). Seal source and case before deriving any rule."
+    },
+    "invalid": {
+      "id": "invalid-negative-tolerance",
+      "values": {
+        "mesh source": "A",
+        "mode": "healthy recognition",
+        "selection": "entire imported block",
+        "fit tolerance": -0.1,
+        "license dependency": "available-profile-a"
+      },
+      "why_invalid": "Negative fit tolerance is outside the proposed inclusive 0.01..1 mm experiment range. This tests draft validation, not an asserted vendor limit."
+    },
+    "expected_refusal": "The proposed input validator must reject the negative tolerance before any output is created or overwritten, with a named diagnostic. A healthy case must pass this range check; separately record whether the native application rejects, normalizes, or cannot expose the value rather than claiming its behavior.",
+    "saved_observations": [
+      "Record diagnostic text, severity, associated selection and recognized-versus-unrecognized body count beside a healthy simple-block control. Report errors, missing diagnostics, broken references or altered geometry separately; do not assume diagnostic persistence unless observed.",
+      "Record native feature-tree order and node type, source and output identities, selected references, placement, units, suppression and rebuild state, requested versus reported values and diagnostic text. A missing or stale node/reference versus the healthy control is a failure or explicitly blocked observation.",
+      "Hash closed source and output files and record revision and intended scope; report no output or differences in geometry, body count or owner rather than substituting a successful save for acceptance."
+    ],
+    "reopened_observations": [
+      "Close the application, reopen saved case and healthy control in a fresh process, and repeat tree, selection/owner, units, suppression, diagnostic and geometry measurements. Mark a missing reference, changed measurement or diagnostic absent relative to the recorded control as a distinct mismatch.",
+      "Compare offline output with its independently authored native source at the same lifecycle boundary; keep bounded alpha separate from strict lossless qualification."
+    ],
+    "driving_edit": [
+      "On a copy edit the appropriate analytic master: A block length 31→34 mm, B radius 13→14 mm, C bore radius 5→6 mm, or H upper pad height 5→6 mm. Regenerate the independently authored imported solid and mesh provenance and retain both edited hashes.",
+      "Relink or edit the actual source through the supported mechanism, if any; record exact identities, whether the relationship is live, and pre-edit tree and measurements. If no editable relationship exists, mark live-dependency acceptance blocked rather than inventing a mechanism."
+    ],
+    "recompute": [
+      "Rebuild the changed document; record rebuild state, diagnostic, feature-tree identities and sampled geometry versus the edited master and a healthy control.",
+      "Suppress then unsuppress the scoped operation when the native workflow supports suppression; record dependent changes and diagnostics. If unsupported, record the observed limitation and keep the suppression requirement unresolved."
+    ],
+    "restore": [
+      "Restore the original master dimension and original source reference, rebuild and repeat the same tree, reference, diagnostics and geometry measurements against the original baseline and healthy control.",
+      "Save, close, hash and reopen the restored document in a fresh process; record any residual mismatch or failure to restore."
+    ],
+    "evidence": {
+      "measured": [],
+      "proposed": [
+        "All stated expected results, candidate modes, dimensions and ranges are proposed and unverified; no scope-specific checked-in native measurement was found.",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json, families family:scantothree: catalogue lists five axes, two prerequisites and acceptance obligations with all stages unverified; these are planning entries, not measured native evidence.",
+        "re/automation/FeatureRecipeSpecs.json, scope.solidworks: this family is outside written recipe scope; re/automation/Acceptance/CatalogueSemanticClusters/RecipePrerequisites.json, family:scantothree: five scopes outside written recipe scope with no registered modes.",
+        "Live open PR 644 is bounded recipe-discovery tooling rather than these recipes. Open PRs 616 and 656 mention these IDs in regenerated planning boards and address refill/scheduling, not the present recipe drafts."
+      ]
+    },
+    "unresolved_questions": [
+      "Which product version, add-in and license entitlements support each candidate mode and expose a fit tolerance, and what are the actual legal ranges, units, selections and defaults? The catalogue lists research axes, not legal combinations.",
+      "API member unresolved: which supported authoring, readback, diagnostic and edit interfaces implement this exact scope and version?",
+      "Does the source relationship remain live through edits, suppression, save and reopen, or is the operation one-shot? How are missing references and license failures reported?",
+      "How should open PR 644 discovery and PRs 616 and 656 refill/scheduling integrate these drafts without duplicating ownership or treating discovery as native evidence?",
+      "Which inputs reliably trigger ambiguity, partial recognition and unsupported-geometry diagnostics, and which diagnostic objects persist on save and reopen?",
+      "Can a suppression, source edit and restoration reproduce and then clear a diagnostic without losing recognized features?"
+    ]
+  }
+}
