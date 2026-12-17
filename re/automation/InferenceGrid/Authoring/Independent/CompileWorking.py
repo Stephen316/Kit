@@ -51,13 +51,14 @@ def Compile(spec, requests, db):
     output = {}
     targets=requests.pop("mass_cache",{})
     if targets:
-        from LearnMass import LearnMass,ApplyMass
+        from LearnMass import LearnMass,ApplyMass,SourceCases
         sys.path.insert(0,str(Path(record["reader"])/"src"))
         mass=output["mass_cache"]=dict(cases=[],status="held")
         try:
-            proof=LearnMass(groups,targets,spec["build"],baseline)
+            matched=SourceCases(groups,targets)
+            proof=LearnMass(groups,targets,spec["build"],baseline,matched)
             mass.update(status="retained_checks_passed",reason="native cache comparisons passed",
-                        proof=dict(proof,revision=revision,snapshot=snapshot),results=ApplyMass(proof,targets))
+                        proof=dict(proof,revision=revision,snapshot=snapshot),results=ApplyMass(proof,targets,matched))
         except (ValueError,KeyError,TypeError,OSError,SyntaxError) as exc:
             mass["reason"]=str(exc)[:240]
     for recipe, findings in sorted(requests.items()):

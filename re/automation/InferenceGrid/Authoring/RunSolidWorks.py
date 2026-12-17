@@ -55,7 +55,7 @@ for source, item in data["documents"].items():
     if item.get("property_read"):
         rows.append("  property inspection " + item["property_read"]["status"])
     if "mass_cache" in item:
-        rows.append("  saved mass cache " + json.dumps(item["mass_cache"]["fields"]))
+        rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
     if "sweep_candidate" in item:

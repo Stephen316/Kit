@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Infer SI cache columns by comparing disjoint geometric edits to native reopens."""
+import json
+from ReplayRetained import ReadBytes
 from math import isclose,isfinite
 from CaseEvidence import CaseEvidence
 from OperationFields import Require
@@ -25,10 +27,38 @@ def Agrees(value,expected):
     return isfinite(value) and isfinite(expected) and isclose(value,expected,rel_tol=1e-12,abs_tol=5.1e-17)
 
 
-def LearnMass(groups,targets,build,baseline):
+def SourceCases(groups,targets):
+    roster={}
+    for group in groups.values():
+        for row in group:
+            roster.setdefault(row[0],{})[row[1]]=row
+    matched={}
+    for run,cases in roster.items():
+        for path in run.glob("NativeCheckpoints/*/*.json"):
+            checkpoint=json.loads(ReadBytes(path))
+            pins=targets.keys() & set(checkpoint["files"].values())
+            if not pins:
+                continue
+            Require(path.stem==digest(checkpoint) and checkpoint["exhausted"] is None
+                    and len(checkpoint["outcomes"])==1,"invalid mass source checkpoint")
+            key,outcome=next(iter(checkpoint["outcomes"].items()))
+            row=cases.get("solidworks:"+key[:16])
+            if row is None:
+                continue
+            Require(outcome is None and matched.keys().isdisjoint(pins),"ambiguous mass input")
+            case=CaseEvidence(row)
+            for pin in pins:
+                sample,=[t for t in case["samples"] if t["source"]==pin and t["checkpoint"]==path.stem]
+                matched[pin]=(case["tokens"],sample)
+    return matched
+
+
+def LearnMass(groups,targets,build,baseline,matched):
     excluded={"archive:"+p for p in targets}
     for target in targets.values():
         excluded.add("resolved:"+target["resolved"])
+    for tokens,_ in matched.values():
+        excluded.update(tokens)
     training,validation=[],[]
     for recipe in ("revolve-two-direction","revolve-midplane"):
         chosen=[]
@@ -69,8 +99,23 @@ def LearnMass(groups,targets,build,baseline):
     return proof
 
 
-def ApplyMass(proof,targets):
+def ApplyMass(proof,targets,matched):
     fields=proof["rule"]["columns"]
-    return {pin:dict(rule=proof["sha256"],fields={k:float(info["mass_record"][i]) for k,i in fields.items()},
-                     status="cache_projection",unassigned=sorted(set(range(14))-set(fields.values())),
-                     native_acceptance="not_established") for pin,info in targets.items()}
+    results={}
+    for pin,info in targets.items():
+        projection={k:float(info["mass_record"][i]) for k,i in fields.items()}
+        result=results[pin]=dict(rule=proof["sha256"],fields=projection,status="cache_projection",
+            unassigned=sorted(set(range(14))-set(fields.values())),native_acceptance="not_established")
+        if pin not in matched:
+            continue
+        _,sample=matched[pin]
+        native=sample["native"]
+        result.update(native=digest(native),checkpoint=sample["checkpoint"],build=sample["build"])
+        if (sample["build"]!=proof["rule"]["build"] or native["configuration"]!=info["configuration"]
+                or native["body_count"]!=1):
+            result.update(status="held",reason="native mass scope differs")
+            continue
+        truth=dict(volume_m3=native["volume_mm3"]/1e9,
+            **{"center_"+k+"_m":v/1000 for k,v in zip("xyz",native["center_of_mass_mm"],strict=True)})
+        result["status"]="native_field_match" if all(Agrees(projection[k],v) for k,v in truth.items()) else "native_field_conflict"
+    return results
