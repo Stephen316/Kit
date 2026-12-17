@@ -5,6 +5,7 @@
 Use this command to inspect a pinned SLDPRT through the existing SDK reader.
 It writes the existing `CadDocument` JSON and a separate research receipt.
 Use the [step register](AutomationSteps.md) for current implementation and qualification status.
+For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
 
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.

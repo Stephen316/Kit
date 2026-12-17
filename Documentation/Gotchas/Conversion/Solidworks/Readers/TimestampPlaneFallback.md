@@ -12,6 +12,8 @@ The typed `PrincipalRef` layout identifies those bytes as `TimeValue`.
 The sampler rejects that reference and falls back to the first framed plane, even though the correct top or right frame is present.
 The typed rectangular-part reader separately rejects the captured scene-state branch and leaves the fallback model in use.
 
+The principal-support research scanner still calls this word `opaque_reference_tag_u32` for compatibility. Build-specific loader evidence identifies it as the feature-reference `su_CTime`, which can vary with source history. The scanner does not itself traverse the archive class map; that separate qualification remains open despite the four traced plane classes. [Timestamp and ownership evidence](../../../../../re/solidworks/records/PrincipalSupportCandidates.md#feature-reference-timestamp)
+
 The recovered corpus records fifteen correct front-plane centroids and 96 incorrect top/right centroids.
 All 111 files still return strict neutral documents.
 The [source-bound finding](../../../../../re/solidworks/FeatureLadderRecovery/SolidWorksPlacementRootCause.json) records sample hashes, fields and code locations.
