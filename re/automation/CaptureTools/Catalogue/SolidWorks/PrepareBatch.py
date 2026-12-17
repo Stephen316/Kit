@@ -81,6 +81,12 @@ def PreparePrerequisites(Cases, OutputPath, Sources):
                     raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} kind mismatch")
                 Edges[Index].add(Parent)
             Source = Sources.get(Identity, Dependency.get("file"))
+            Scheduled = isinstance(Source, dict)
+            if Scheduled:
+                if set(Source) != {"path", "sha256"}:
+                    raise ValueError("invalid scheduled prerequisite")
+                ExpectedPin = Source["sha256"]
+                Source = Source["path"]
             if not isinstance(Source, (str, Path)) or not Path(Source).is_absolute():
                 raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} requires an existing absolute source file")
             Source = Path(Source)
@@ -88,7 +94,7 @@ def PreparePrerequisites(Cases, OutputPath, Sources):
                 raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} missing or wrong {KExtensions[Kind]} extension")
             Content = Source.read_bytes()
             Pin = sha256(Content).hexdigest()
-            if "sha256" in Dependency and Dependency["sha256"] != Pin:
+            if (Scheduled and ExpectedPin != Pin) or ("sha256" in Dependency and Dependency["sha256"] != Pin):
                 raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} sha256 mismatch")
             CheckPrerequisiteSource(Source, Content, Recipe, CaseId, Kind)
             Relative = Path("Prerequisites") / Pin / Source.name

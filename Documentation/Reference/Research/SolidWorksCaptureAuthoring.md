@@ -63,3 +63,5 @@ refused. These demonstrators have no autonomous catalogue assignment.
 See [document verification](../../Changes/Research/Workers/SolidWorks/Documents/DocumentVerification.md).
 
 For assembly and drawing prerequisites, use a [verified baseline save](../../Changes/Research/Workers/SolidWorks/Documents/BaselinePrerequisites.md) from the earlier capture. Edited archives share the receipt and are ineligible.
+
+Use [document stage selection](../../Changes/Research/Workers/SolidWorks/Documents/DocumentStages.md) to plan shared prerequisites and resume dependent cases from the same verified capture history.

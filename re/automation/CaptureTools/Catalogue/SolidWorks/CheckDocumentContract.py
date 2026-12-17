@@ -207,6 +207,46 @@ if __name__ == "__main__":
                 return
             raise AssertionError("unexpected acceptance")
 
+        from CaptureTools.Catalogue.SolidWorks.DocumentStages import NextDocumentBatch
+
+        stage = NextDocumentBatch(docs, [])
+        assert stage["state"] == "ready" and len(stage["cases"]) == 3 and not stage["sources"]
+        first = PrepareBatch(stage["cases"], root / "parts")
+        reports = []
+        for case in first["cases"]:
+            source = sources[(case["recipe"], digest(case)[:16])]
+            reports.append(dict(case=case, verification_mode="fresh_process", application="solidworks",
+                                archives=[dict(file=source.name, path=str(source), sha256=sha(source.read_bytes()))]))
+        assert NextDocumentBatch(docs, [], limit=1)["cases"] == stage["cases"][:1]
+        assert NextDocumentBatch(docs, reports[:1])["cases"] == stage["cases"][1:]
+        second = NextDocumentBatch(docs, reports)
+        assert second == NextDocumentBatch(docs[::-1], reports[::-1])
+        assert len(second["cases"]) == 2 and len(second["sources"]) == 3
+        prepared = PrepareBatch(second["cases"], root / "documents", PrerequisiteFiles=second["sources"])
+        complete = reports + [
+            dict(case=c, verification_mode="fresh_process", application="solidworks",
+                 measurements={"configured_case": configured})
+            for c, configured in zip(second["cases"], prepared["cases"], strict=True)
+        ]
+        refused(lambda: NextDocumentBatch(docs, reports + [
+            dict(complete[-1], measurements=complete[-2]["measurements"])
+        ]))
+        assert NextDocumentBatch(docs, complete)["state"] == "drained"
+        rejected = [dict(case=r["case"], native_rejection="held")
+                    if r["case"]["recipe"] == "extrude-thin" else r for r in reports]
+        partial = NextDocumentBatch(docs, rejected)
+        assert [c["document_kind"] for c in partial["cases"]] == ["drawing"]
+        assert NextDocumentBatch(docs, rejected + [complete[-1]])["state"] == "held"
+        refused(lambda: NextDocumentBatch(docs, reports * 2))
+        refused(lambda: NextDocumentBatch(docs, complete[-1:]))
+        refused(lambda: NextDocumentBatch(docs, [dict(reports[0], verification_mode="document_reopen")]))
+        refused(lambda: NextDocumentBatch(docs, reports, limit=0))
+        changed = dict(second["sources"])
+        key = next(iter(changed))
+        changed[key] = dict(changed[key], sha256="0" * 64)
+        refused(lambda: PrepareBatch(second["cases"], root / "stale", PrerequisiteFiles=changed))
+        assert not (root / "stale").exists()
+
         for config in configs[-2:]:
             verify(config)
         for config in configs[-2:]:
