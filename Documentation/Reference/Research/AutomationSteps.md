@@ -2098,3 +2098,11 @@ In Progress under the pipeline owner on codex/sw-mixed-supervision above
 covers five assembly documents and four part projections. Exit requires
 the missing turbo source, complete semantics, independent evidence and
 full catalogue acceptance.
+
+## SW-AUTO-PIPELINE part discovery
+
+In Progress under the pipeline owner on codex/sw-part-discovery above
+#669 with the #665 offline reader. The [measured roster](../../Changes/Research/Supervisor/Catalogue/Scheduling/PinnedPartDiscovery.md)
+covers all 58 pinned parts and 65 references from five assemblies.
+Exit still requires complete feature semantics, independent native
+qualification, missing dependencies and whole-document acceptance.

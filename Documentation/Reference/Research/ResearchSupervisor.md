@@ -385,3 +385,9 @@ The supervisor requires both reader identity and revision.
 Use [mixed research supervision](../../Changes/Research/Supervisor/Catalogue/Scheduling/MixedAssemblyReads.md)
 for independent offline assembly reads alongside qualified part fields.
 A settled queue may include missing dependencies and unresolved data.
+
+## Pinned part discovery
+
+Use [paired part reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/PinnedPartDiscovery.md)
+to read the native part manifest and compare standalone documents with
+the components of verified research assemblies. Preserve both receipts.
