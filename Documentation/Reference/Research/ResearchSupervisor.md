@@ -606,3 +606,5 @@ For missing written scopes, [compile the fork draft cases](../../Changes/Researc
 [Shared route refill](../../Changes/Research/Inference/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
 
 [Working revolve profiles](../../Changes/Research/Inference/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
+
+To [resume a working read](../../Changes/Research/Inference/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.

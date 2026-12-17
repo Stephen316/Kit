@@ -1,0 +1,7 @@
+# Strict working read recovery
+
+Use the original configuration and checkout with RunSolidWorks.py --config AutoLearning.json --resume RUN_DIRECTORY. The working command locks that run until summary publication. An interrupted process releases its SQLite transaction. Starting a new run does not reuse that lock or its checkpoints.
+
+StrictRead.json seals the initial reader metadata before scalar learning. On restart a matching part source, document, runner, reader and search context reuse the strict read, including original findings. The working receipt records read_reused. Changed sources, damaged checkpoints and changed documents trigger fresh reads. Assemblies and partial reads always run again. Learning, current admission and independent qualification are rechecked. The checkpoint is a corruption check for trusted local output and provides no authentication or capture authority.
+
+At 3714d030b91c12d7acb2da484bb0362a0e6019ec a read-only working-command process used P01 and P02 with learning disabled. Removing the completed receipt and summary simulated interruption. Resume recovered the strict read. A concurrent owner was refused. A corrupted document, truncated checkpoint and source replacement each forced a new read. A final unchanged resume reused P02. Existing property holds remained. Seven separate registry, compiler and installed-interop checks passed for the new fixed fillet routes.
