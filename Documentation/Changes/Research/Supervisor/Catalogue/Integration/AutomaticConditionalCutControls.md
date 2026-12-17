@@ -43,3 +43,5 @@ proposal. The separate top-level `--prepare-only` attempt timed out.
 No native calls or ledger writes occurred.
 
 See the [through-all depth alias](../../../../../Gotchas/Research/Supervisor/CaptureGuard/P04ThroughAllDepthAlias.md).
+
+See [working cut routing](../../../Workers/SolidWorks/Extrusions/WorkingConditionalCutRoute.md) for the batch entry point.
