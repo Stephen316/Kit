@@ -160,12 +160,10 @@
     "fixed": {
       "origin": [
         0,
-        0,
         0
       ],
       "height_mm": 11,
-      "depth_mm": 13,
-      "frame": "right-handed XYZ"
+      "frame": "XY sketch"
     },
     "variation_controls": [
       "width_mm"
