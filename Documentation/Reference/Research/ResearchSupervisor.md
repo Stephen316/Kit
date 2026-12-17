@@ -437,3 +437,37 @@ and collect document and receipt paths with per-source holds in Documents.json.
 [Spatial sketch points](../../Changes/Research/Supervisor/Catalogue/Integration/SpatialPoints.md)
 adds paired part coordinates and matching native reference locations to the
 document index without qualifying the source sketches.
+## Independently checked field reads
+
+Use [qualified field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldReads.md)
+with the frozen evidence ledger. A held or withdrawn slot cannot publish
+fields through this entry point.
+
+For a standalone read without a known recipe, use
+[automatic rule selection](../../Changes/Research/Supervisor/Catalogue/Integration/SelectQualifiedRule.md).
+Keep the exposure store. For frozen training archives the reader can
+[resolve the native build](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredSourceBuild.md)
+and compare projected values against the original reopened observations.
+
+## Frozen field coverage
+
+Use the [field roster command](../../Changes/Research/Supervisor/Catalogue/Integration/FieldRoster.md)
+to select retained sources, supervise automatic rule and build selection, and
+reconcile each receipt with native measurements. Inspect both held requests
+and unqualified rules before interpreting the result.
+
+After the default supervised run, use [paired field replay](../../Changes/Research/Supervisor/Catalogue/Integration/PairedFieldBatch.md)
+to check every retained training save against the same independently validated
+rules. Preserve the original coverage hash and field receipts together.
+
+For held rules with no independent cases, [prepare disjoint challenges](../../Changes/Research/Supervisor/Catalogue/Integration/DisjointChallenges.md)
+to check native variation and replay proposed inputs offline. A successful
+plan leaves capture holds, exposure and budgets unchanged.
+
+Use [conditional cut replay](../../Changes/Research/Supervisor/Catalogue/Integration/ConditionalCut.md)
+for P04 bundles with both blind and through-all terminations. The research
+comparison keeps the original registry admission unchanged.
+
+Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
+to test new P04 inputs against the measured conditional contract while keeping
+the frozen blind-depth rule held.

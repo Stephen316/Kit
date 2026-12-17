@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "diameter_mm": 5.26674889
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "diameter_mm": 5.22033227
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:move-bodies",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "dx_mm": 10.24259817
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:move-bodies",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "dx_mm": 10.8274163
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "factor": 1.74851352
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "variant": "baseline"
+      },
+      "parameters": {
+        "factor": 1.82481248
+      }
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,231 @@
+{
+  "projection": {
+    "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+    "build": "34.4.1",
+    "fields": {
+      "diameter_m": {
+        "offsets": [
+          16237,
+          17545,
+          17803
+        ],
+        "owner": "sldprt:feature:43",
+        "stream": "Contents/Config-0-ResolvedFeatures",
+        "unit": "m",
+        "value": 0.007800000000000001
+      }
+    },
+    "independent_cases": 2,
+    "native_acceptance": "not_established",
+    "portable_complete": false,
+    "revision": "a3872e01c8b8a1290204f97a325f6752bfcba9c5",
+    "rule": "4563b173ed2c08d1993feba647468381cda717f5d1bed99a0f20acaddd47a183",
+    "scope": "registered_fields_only",
+    "slot": "hole-simple",
+    "source": "8081be70f97ceda22a39d93a9a974cf12c7d73ab8632fecd76e580df93cccf55",
+    "validation_sha256": "318f745fe02c839dedbc8bdb652ef3f01af9d6b5dd7cfe25c19904621b7ee29f"
+  },
+  "validation_cases": [
+    {
+      "case": "case:31cf807ef933a0b80feca287f6abfd060e27d752271ec4b21cbb1179949f6493",
+      "files": [
+        {
+          "checkpoint": "94fb1ef5c9614929de8023ee6a900b94fc09151cbde3e613c068804bc278aef1",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005266748889999999
+            }
+          },
+          "native": "5e0d605cea069d0a8cf1523db59e26ee4a3042ca975a7dd2b4d64d236c138ad9",
+          "source": "cb4e3380a5fffcb5bed3dc6caa0f0477051f47f1010e7aa47eaac93bc5c2f07a"
+        },
+        {
+          "checkpoint": "94fb1ef5c9614929de8023ee6a900b94fc09151cbde3e613c068804bc278aef1",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16627,
+                17935,
+                18193
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005266748889999999
+            }
+          },
+          "native": "bd4841fca4c9cf6f664601c0fbbcb76aae9124a7863bb426cb563c4be0647c20",
+          "source": "f1997cef40547f11d22243209c11a863553d327025dc860d7cf2c6e503109f3b"
+        },
+        {
+          "checkpoint": "94fb1ef5c9614929de8023ee6a900b94fc09151cbde3e613c068804bc278aef1",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16627,
+                17935,
+                18193
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.0055300863345
+            }
+          },
+          "native": "66ec542bf017d9d4d4d6252d4754534e146469c1be74a2ffc411ebcf9b212209",
+          "source": "8c5d184d533c71c85dc8677fea2ee2707b92e024473cfb11be36cae5d1ac42e6"
+        },
+        {
+          "checkpoint": "94fb1ef5c9614929de8023ee6a900b94fc09151cbde3e613c068804bc278aef1",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005266748889999999
+            }
+          },
+          "native": "5f3ed5efb1ed0eefe351243ccbe0850b28156bdd87fe06a6eea036dfbdafbda0",
+          "source": "6f99447903f8339804ae8e5721e4a956de022bb284330a07faafbd26c6391023"
+        },
+        {
+          "checkpoint": "94fb1ef5c9614929de8023ee6a900b94fc09151cbde3e613c068804bc278aef1",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005266748889999999
+            }
+          },
+          "native": "bfa41576c0eb0d3c554bb2cdd936d9b9e4bced3fa2ef0496beb31ce07f0769e5",
+          "source": "bf2203931ddbf9d1e236c27e08197a94e6da6fc84e71c5989d94ce1cd65eb990"
+        }
+      ],
+      "source": [
+        "solidworks:8ea4624b6c02efde",
+        "96d8bd9fcb0756a232553135c31922d43aa851b16df3134eb5c1d142efaf710b",
+        "36b8606ecbb35e9d27b76ce909acc6997ca3163994710b19982e7f09884a874c"
+      ]
+    },
+    {
+      "case": "case:c523ee19efd60901be2ac5749942ec13eb08fbfc7c7b6e7d628f373eee339950",
+      "files": [
+        {
+          "checkpoint": "7a819c7b7f63bf1c2e3ffcec94436cf38c359ddb472b5a0979d6601ff7b79bcb",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005220332269999999
+            }
+          },
+          "native": "89c623e5b7464be982ab97fd4889e8cb5a71b27ff09a23d3faa665462f6d05f6",
+          "source": "45798a157438f0ea66a863c80966097049945a91c131d7d1761d83c316f4a1e3"
+        },
+        {
+          "checkpoint": "7a819c7b7f63bf1c2e3ffcec94436cf38c359ddb472b5a0979d6601ff7b79bcb",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16627,
+                17935,
+                18193
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005220332269999999
+            }
+          },
+          "native": "8a3a0662b8b88d78ab49286af855b060f0504aa23f2be947c1c742d86b3fa603",
+          "source": "3d3592afc95443ddd6d1f29818cc85800f7948da291a7066e3d5f5ece73f062b"
+        },
+        {
+          "checkpoint": "7a819c7b7f63bf1c2e3ffcec94436cf38c359ddb472b5a0979d6601ff7b79bcb",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16627,
+                17935,
+                18193
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.0054813488835
+            }
+          },
+          "native": "d4481328497a0eafe2f83007be977fc767f4e3ac5198e57c5a6c6e6548a686c0",
+          "source": "32018d0e5664c6bf01b82e279404f5707f044793d6181cbe51a16252d5653e17"
+        },
+        {
+          "checkpoint": "7a819c7b7f63bf1c2e3ffcec94436cf38c359ddb472b5a0979d6601ff7b79bcb",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005220332269999999
+            }
+          },
+          "native": "98df9674fedd0821c31b722311bb994a2103824fdf6b7f78d23d9a64849e17cc",
+          "source": "ca5df21657e035548aed3b2ce072ee557485903605d2e8a753ffcf5e191aa674"
+        },
+        {
+          "checkpoint": "7a819c7b7f63bf1c2e3ffcec94436cf38c359ddb472b5a0979d6601ff7b79bcb",
+          "fields": {
+            "diameter_m": {
+              "offsets": [
+                16237,
+                17545,
+                17803
+              ],
+              "owner": "sldprt:feature:43",
+              "stream": "Contents/Config-0-ResolvedFeatures",
+              "unit": "m",
+              "value": 0.005220332269999999
+            }
+          },
+          "native": "190be657e2d15c1b9398b615bcec4c1562f2706b1fc37e74de0d1428e2860966",
+          "source": "cfd19344793038ffe5ae59c2ea9d4af6761a535a2cc4065316bc5445e008c729"
+        }
+      ],
+      "source": [
+        "solidworks:d9d7287752e1e6cd",
+        "96d8bd9fcb0756a232553135c31922d43aa851b16df3134eb5c1d142efaf710b",
+        "a4615a048ccba336d68af04826586c8d3c489eef4b6d8c461b41c9a115d68026"
+      ]
+    }
+  ],
+  "verified_native_diameter_m": 0.007800000000000001
+}

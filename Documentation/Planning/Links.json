@@ -1048,6 +1048,23 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "A08b-DisjointValidation",
+      "Name": "Frozen exposure gate for independent registered decoder validation",
+      "Status": "checking",
+      "Owner": "Codex isolated validation worker",
+      "Agent": "T3 Code Codex disjoint validation child",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sw-disjoint-validation",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/650",
+      "Exit": "Revision-bound gate verification, two disjoint native cases per qualified rule, current-head CI and actual configured approval",
+      "Blocker": "Depends on PR643 registry and pinned controller evidence. All 12 retained rule cohorts are exposed and require new disjoint native cases; native capture remains under its existing owner. Queue and production qualification remain open.",
+      "Evidence": "re/automation/Acceptance/IndependentRules/RetainedEvidence.json",
+      "VerificationRevision": "0c82684583ad94d314fac02e926a44120f4116fa"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",

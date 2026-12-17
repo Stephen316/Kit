@@ -2106,3 +2106,39 @@ In Progress under the pipeline owner on codex/sw-part-discovery above
 covers all 58 pinned parts and 65 references from five assemblies.
 Exit still requires complete feature semantics, independent native
 qualification, missing dependencies and whole-document acceptance.
+## A08b-DisjointValidation
+
+### A08b-IndependentRefill
+
+Codex owns the offline integration child on `codex/sw-auto-independent-refill`
+above PR #650, including PR #644's recipe discovery implementation.
+`SW-AUTO-PIPELINE` item `PVTI_lADOFJcHKs4BtfoKzhSOnoE` was verified In Progress.
+Scope: select new disjoint executable authoring inputs for frozen learned rules,
+preserving exposure, failed validation slots, parked cohorts and existing allowances.
+Dependencies: #644, #650, the pinned native owner snapshot and its persistent exposure database.
+No vendor session or live guard is owned or changed by this child.
+Delivery: [PR #656](https://github.com/TryUniCAD/Kit/pull/656), targeting PR #650.
+Exit: replayable case files, repeated process equivalence, finite reservation exhaustion,
+failed-slot refusal, unchanged live inputs, current-head CI and actual configured approval.
+The [change entry](../../Changes/Research/Recipes/IndependentEvidenceRefill.md)
+records eight selected cases for four rules, eight held rules and a zero-case stop after 64 reserved cases.
+Fresh native capture, independent rule qualification and production conversion remain open.
+
+### Frozen validation scope
+
+Codex owns `codex/sw-disjoint-validation` above PR #643 for
+`SW-AUTO-PIPELINE`, whose native project status remains In Progress.
+Scope: freeze registered decoder rules and all prior exposure, then compare
+disjoint retained native cases with complete field and edit coverage.
+Dependencies: #643's registry, pinned clean worker/reader checkouts and
+accepted controller captures with fresh-process native measurements.
+No vendor session or live supervisor is owned by this child.
+Delivery: [PR #650](https://github.com/TryUniCAD/Kit/pull/650). Exit: revision-bound process verification,
+two disjoint native cases per qualified rule, current-head CI and actual
+configured approval. Missing independent evidence remains held; broader
+native conversion and programme completion remain open.
+See [disjoint rule validation](../../Changes/Research/Supervisor/Catalogue/Scheduling/DisjointRuleValidation.md).
+The [retained evidence](../../../re/automation/Acceptance/IndependentRules/RetainedEvidence.md)
+records 38,811 identities per worker and identical code-3 verifier outcomes.
+All 12 registered projections matched exposed native baselines; zero rules
+qualified independently. Two disjoint native cases per rule remain required.
