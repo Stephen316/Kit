@@ -49,6 +49,17 @@ def Compile(spec, requests, db):
     Require(sha256(plans).hexdigest()==spec["plans_sha256"],"changed experiment plans")
     allowed = {p["recipe"] for p in json.loads(plans)}
     output = {}
+    targets=requests.pop("mass_cache",{})
+    if targets:
+        from LearnMass import LearnMass,ApplyMass
+        sys.path.insert(0,str(Path(record["reader"])/"src"))
+        mass=output["mass_cache"]=dict(cases=[],status="held")
+        try:
+            proof=LearnMass(groups,targets,spec["build"],baseline)
+            mass.update(status="retained_checks_passed",reason="native cache comparisons passed",
+                        proof=dict(proof,revision=revision,snapshot=snapshot),results=ApplyMass(proof,targets))
+        except (ValueError,KeyError,TypeError,OSError,SyntaxError) as exc:
+            mass["reason"]=str(exc)[:240]
     for recipe, findings in sorted(requests.items()):
         Require(recipe in allowed, "unplanned recipe")
         entry = output[recipe] = dict(findings=findings, cases=[], status="held")

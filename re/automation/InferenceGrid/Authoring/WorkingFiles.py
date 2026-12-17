@@ -31,7 +31,15 @@ def ReadOne(source, search, target, strict, expected):
                 findings.append(dict(code="missing_component", message=item.source_path, severity="warning"))
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
-    print(json.dumps({"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    properties=None
+    if strict and doc.metadata.get("solidworks.part_text_properties",{}).get("native_manager")=="empty_key_zero_file_and_cut_list":
+        sys.path.append(str(Path(__file__).parent))
+        from Independent.WorkingProperties import Properties
+        try:
+            properties=Properties(doc,source,expected)
+        except (ValueError,TypeError,SyntaxError,KeyError,OSError) as exc:
+            properties=dict(status="held",reason=str(exc)[:240])
+    print(json.dumps({"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
@@ -113,6 +121,9 @@ def Run(inputs, run, reader, learning=None):
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                properties=entry.get("property_read") or {}
+                if learning and properties.get("mass_record"):
+                    requests.setdefault("mass_cache",{})[pin]=properties
                 if learning and strict and path.suffix.lower() == ".sldprt":
                     try:
                         entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
@@ -178,6 +189,23 @@ def Run(inputs, run, reader, learning=None):
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
+            mass=batch["experiments"].get("mass_cache",{})
+            if mass.get("status")=="retained_checks_passed":
+                rules=run.parent.parent/"Rules"/"Mass"
+                rules.mkdir(parents=True,exist_ok=True)
+                proof=mass["proof"]
+                from hashlib import sha256
+                name=sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
+                path=rules/(name+".json")
+                if not path.exists():
+                    Save(path,proof)
+                if json.loads(path.read_bytes())!=proof:
+                    raise ValueError("mass publication changed")
+                for doc in documents.values():
+                    projection=mass["results"].get(doc["sha256"])
+                    if projection and Hash(Path(doc["source"]))==doc["sha256"]:
+                        doc["mass_cache"]=dict(projection,publication=name)
+                        Save(output / doc["directory"] / "receipt.json",doc)
             sweep=batch["experiments"].get("revolve-midplane",{}).get("inference",{})
             if sweep.get("status")=="qualified_field":
                 for doc in documents.values():

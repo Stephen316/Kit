@@ -52,6 +52,10 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("property_read"):
+        rows.append("  property inspection " + item["property_read"]["status"])
+    if "mass_cache" in item:
+        rows.append("  saved mass cache " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
     if "sweep_candidate" in item:
