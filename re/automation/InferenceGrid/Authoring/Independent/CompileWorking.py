@@ -45,12 +45,15 @@ def Compile(spec, requests, db):
     claimed = [json.loads(data)["normalized"] for data in prior.values()]
     for case in claimed:
         used.update(ControlTokens(case))
+    planned_blind=[]
     for cohort in state["cohorts"]:
         plan = ReadBytes(Path(cohort["run"])/"AuthoringPlan.json")
         Require(sha256(plan).hexdigest()==cohort["hashes"]["AuthoringPlan.json"],"changed cohort")
         for sample in json.loads(plan)["samples"].values():
             if sample["application"]=="solidworks":
                 used.update(ControlTokens(sample["case"]))
+                if sample["case"]["recipe"]=="P03":
+                    planned_blind.append(sample["case"])
     exclusions=frozenset(used)
     plans = ReadBytes(Path(spec["plans"]))
     Require(sha256(plans).hexdigest()==spec["plans_sha256"],"changed experiment plans")
@@ -173,8 +176,17 @@ def Compile(spec, requests, db):
             if len(roster)>5:
                 followups[recipe]=roster[5]
         reserved_sources={"source:"+digest(list(SourceKey(r))) for r in followups.values()}
-        report=SelectCounterexamples(groups,comparisons,models,spec["build"],exposed,
-                                     excluded_tokens=used_tokens|reserved_sources)
+        options=dict(excluded_tokens=used_tokens|reserved_sources)
+        selector=SelectCounterexamples
+        if spec.get("extrusion_intents"):
+            from ExtrusionCounterexampleCache import CachedSelectCounterexamples
+            selector=CachedSelectCounterexamples
+            cache=Path(spec["extrusion_intents"])
+            Require(cache.is_absolute() and cache.resolve()==cache,"redirected extrusion rules")
+            cache.parent.mkdir(parents=True,exist_ok=True)
+            options.update(directory=cache,revision=revision,snapshot=snapshot,
+                           reader_revision=spec["working_reader"]["revision"])
+        report=selector(groups,comparisons,models,spec["build"],exposed,**options)
         refined=report.pop("training")
         if report["progress"]:
             report["initial_models"]=models
@@ -203,6 +215,16 @@ def Compile(spec, requests, db):
                 targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
+        shapes=[v["shape"] for items in targets.values() for v in items
+                if v.get("shape")==[320,0,0,["D1"]]]
+        if shapes:
+            from BlindControlPair import SelectPair
+            try:
+                base=next(r for r in blind_rows if json.loads(ReadBytes(r[0]/"AuthoringPlan.json"))["mode"]=="discovery")
+                blind["next_pair"]=SelectPair(base,shapes[0],used,claimed+planned_blind,revision)
+                blind["next_pair"]["revision"]=revision
+            except (StopIteration,ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+                blind["next_pair"]=dict(status="held",reason=str(exc)[:240] or "no discovery row")
         extrusions=dict(counterexamples=report,blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
@@ -242,6 +264,18 @@ def Compile(spec, requests, db):
                     Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
                     claim=ledger.reserve(path,receipt["sha256"])
                     receipt["frozen_revision"]=frozen_revision
+                    profile=spec.get("extrusion_owner")
+                    if profile:
+                        from IngestExtrusion import Ingest
+                        from QualifyExtrusion import QualifyCases
+                        try:
+                            pin=receipt["sha256"]
+                            evidence=Ingest(path,pin,profile["config"],profile["sha256"])
+                            for index,case in enumerate(evidence):
+                                ledger.admit(pin,index,set(case["tokens"]))
+                            receipt["validation"]=QualifyCases(path,pin,evidence,ledger.check_owner)
+                        except (ValueError,KeyError,TypeError,RuntimeError,OSError,sqlite3.Error) as exc:
+                            receipt["validation"]=dict(status="held",reason=str(exc)[:240])
                 intents[recipe]=dict(receipt,**claim)
             except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
                 intents[recipe]=dict(status="held",reason=str(exc)[:240])
