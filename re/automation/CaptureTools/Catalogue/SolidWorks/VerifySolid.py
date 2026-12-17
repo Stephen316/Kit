@@ -13,7 +13,7 @@ from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.CheckSolidReads import CheckSolidReads
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
-from CaptureTools.Catalogue.SolidWorks.PrepareBatch import KExtensions
+from CaptureTools.Catalogue.SolidWorks.PrepareBatch import IsBaseline, KExtensions
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
 
 
@@ -26,7 +26,7 @@ def VerifyPrerequisites(CaseValue, BatchPath):
         if not isinstance(FileName, str) or Kind not in ("part", "assembly"):
             raise ValueError("recipe input refused: invalid pinned prerequisite")
         Relative = Path(FileName)
-        if Relative.is_absolute() or ".." in Relative.parts or "\\" in FileName or Relative.suffix != KExtensions[Kind]:
+        if Relative.is_absolute() or ".." in Relative.parts or "\\" in FileName or not IsBaseline(Relative.name, Entry.get("recipe"), Kind):
             raise ValueError("recipe input refused: prerequisite path or extension is invalid")
         PathValue = BatchPath / Relative
         try:

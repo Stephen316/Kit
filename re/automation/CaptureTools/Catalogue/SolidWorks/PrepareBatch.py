@@ -17,7 +17,15 @@ from Records import digest
 KExtensions = {"part": ".SLDPRT", "assembly": ".SLDASM", "drawing": ".SLDDRW"}
 
 
+def IsBaseline(Name, Recipe, Kind):
+    return isinstance(Recipe, str) and bool(Recipe) and Name in {
+        f"{Recipe}-solidworks-baseline-{letter}{KExtensions[Kind]}" for letter in ("a", "b")
+    }
+
+
 def CheckPrerequisiteSource(Source, Content, Recipe, CaseId, Kind):
+    if not IsBaseline(Source.name, Recipe, Kind):
+        raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} requires a baseline save")
     ConfigPath = Source.parent.parent / "ConfiguredCase.json"
     InputPath = Source.parent.parent / "InputCase.json"
     ReceiptPath = Source.parent / "receipt.json"

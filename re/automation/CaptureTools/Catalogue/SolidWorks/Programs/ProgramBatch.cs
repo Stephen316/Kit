@@ -51,6 +51,10 @@ public sealed partial class SolidWorksCapture
             string Full=PinnedInputPath(ConfigurationPath,Relative);
             Check((Kind=="part" && String.Equals(Path.GetExtension(Full),".SLDPRT",StringComparison.OrdinalIgnoreCase)) ||
                 (Kind=="assembly" && String.Equals(Path.GetExtension(Full),".SLDASM",StringComparison.OrdinalIgnoreCase)),"Invalid prerequisite kind or extension");
+            string Stem=TextValue(Entry,"recipe")+"-solidworks-baseline-";
+            string Extension=Kind=="part"?".SLDPRT":".SLDASM";
+            string ArchiveName=Path.GetFileName(Full);
+            Check(ArchiveName==Stem+"a"+Extension || ArchiveName==Stem+"b"+Extension,"Prerequisite is not a baseline save");
             Check(File.Exists(Full) && Hash(Full)==Pin,"Prerequisite bytes differ from their pin");
         }
     }

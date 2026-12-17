@@ -162,7 +162,7 @@ if __name__ == "__main__":
                 content = ("offline synthetic input " + recipe).encode()
                 target = root / recipe / recipe
                 target.mkdir(parents=True)
-                source = target / "fixture.SLDPRT"
+                source = target / (recipe + "-solidworks-baseline-a.SLDPRT")
                 source.write_bytes(content)
                 (target.parent / "ConfiguredCase.json").write_bytes(cfg)
                 row = dict(
@@ -209,6 +209,13 @@ if __name__ == "__main__":
 
         for config in configs[-2:]:
             verify(config)
+        for config in configs[-2:]:
+            entry = config["prerequisites"][0]
+            original = root / "batch" / entry["file"]
+            variant = original.with_name(entry["recipe"] + "-solidworks-edit-width-changed.SLDPRT")
+            variant.write_bytes(original.read_bytes())
+            altered = {**entry, "file": variant.relative_to(root / "batch").as_posix()}
+            refused(lambda: VerifyPrerequisites({**config, "prerequisites": [altered]}, root / "batch"))
         copied = root / "batch" / configs[-1]["prerequisites"][0]["file"]
         copied.write_bytes(b"changed")
         refused(lambda: VerifyPrerequisites(configs[-1], root / "batch"))
@@ -216,6 +223,23 @@ if __name__ == "__main__":
         swapped = dict(sources)
         swapped[next(iter(swapped))] = list(sources.values())[1]
         refused(lambda: PrepareBatch(inputs, root / "swap", PrerequisiteFiles=swapped))
+        key = next(iter(sources))
+        baseline = sources[key]
+        receipt = baseline.parent / "receipt.json"
+        evidence = json.loads(receipt.read_bytes())
+        alternate = baseline.with_name(key[0] + "-solidworks-baseline-b.SLDPRT")
+        edited = baseline.with_name(key[0] + "-solidworks-edit-width-changed.SLDPRT")
+        for path in (alternate, edited):
+            data = path.name.encode()
+            path.write_bytes(data)
+            evidence["native_files"].append(
+                dict(file=path.name, size_bytes=len(data), sha256=sha(data),
+                     save_errors=0, save_warnings=0)
+            )
+        receipt.write_text(json.dumps(evidence))
+        PrepareBatch(inputs, root / "alternate", PrerequisiteFiles={**sources, key: alternate})
+        refused(lambda: PrepareBatch(inputs, root / "edited", PrerequisiteFiles={**sources, key: edited}))
+        assert not (root / "edited").exists()
         next(iter(sources.values())).write_bytes(b"changed")
         refused(
             lambda: PrepareBatch(inputs, root / "tampered", PrerequisiteFiles=sources)
