@@ -237,7 +237,13 @@ def Compile(spec, requests, db):
                 Require(folder.resolve()==folder,"redirected blind reservation")
                 folder.mkdir(exist_ok=True)
                 name=digest([revision,snapshot,spec["build"],shapes[0],TokenDigest(used),digest(base[2])])
+                blind_profile=spec.get("blind_owner",{"capture_budget":0})
                 frozen_path=folder/(name+".json")
+                if blind_profile["capture_budget"]:
+                    owner_root=Path(blind_profile["directory"])
+                    Require(owner_root.is_absolute() and owner_root.resolve(strict=True)==owner_root,
+                            "redirected blind owner directory")
+                    frozen_path=owner_root/"Frozen.json"
                 record_pair=FreezePair(base,shapes[0],used,claimed+planned_blind,revision,spec["build"],frozen_path)
                 from BlindCaptureRequests import Prepare
                 requests_blind=Prepare(record_pair,record_pair["freeze_sha256"],snapshot,
@@ -331,6 +337,7 @@ if __name__=="__main__":
     if spec.get("extrusion_owner") and batch["extrusions"].get("intents"):
         try:
             subset={k:spec[k] for k in ("working_reader","extrusion_owner","extrusion_intents")}
+            subset["blind_owner"]=spec.get("blind_owner",{"capture_budget":0})
             task={k:batch[k] for k in ("extrusions","capture_root","experiments")}
             task["experiments"]={k:{"findings":v["findings"]} for k,v in batch["experiments"].items()
                                  if v.get("mode")=="competing_controls"}

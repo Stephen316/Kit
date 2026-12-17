@@ -23,5 +23,7 @@ if __name__=="__main__":
         raise ValueError("wrong working SDK")
     from WorkingExtrusionCapture import RunPairs
     RunPairs(spec,batch,registry)
+    from WorkingBlind import ProcessBlind
+    ProcessBlind(spec,batch,registry)
     Worktree(root,reader["revision"])
     print(json.dumps(batch["extrusions"],allow_nan=False))
