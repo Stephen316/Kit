@@ -146,10 +146,27 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     if (
         not CaseValue["parameters"]
-        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate")
+        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror")
         and Types.count(17) != len(Expected["entities"])
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
+    if CaseValue["recipe"] in ("sk-mirror", "sk-dynamic-mirror"):
+        Axis = next(E for E in Sketch["entities"] if E["construction"])
+        Points = {}
+        for Entity in Sketch["entities"]:
+            if not Entity["construction"]:
+                for Side in ("start", "end"):
+                    Position = Entity[Side+"_mm"]
+                    Points[tuple(Position)] = dumps(Entity[Side+"_id"], sort_keys=True)
+        AxisId = dumps(Axis["id"], sort_keys=True)
+        for First, Second in (((5,0,0),(-5,0,0)), ((15,10,0),(-15,10,0))):
+            ExpectedIds = sorted((Points[First], Points[Second]))
+            Matches = [R for R in Sketch["relations"] if R["type"] == 11
+                and sorted(dumps(E["id"], sort_keys=True) for E in R["entities"] if "point_local_mm" in E) == ExpectedIds
+                and [dumps(E["id"], sort_keys=True) for E in R["entities"] if "segment_type" in E] == [AxisId]
+                and len(R["entities"]) == 3]
+            if len(Matches) != 1:
+                raise ValueError("mirror relation does not bind the exact endpoints and axis")
     if CaseValue["recipe"] == "tangent-arc":
         SegmentIds = [Entity["id"] for Entity in Sketch["entities"]]
         Tangencies = [

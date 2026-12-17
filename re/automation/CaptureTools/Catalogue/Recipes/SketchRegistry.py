@@ -7,6 +7,20 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sk-mirror": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009",
+    },
+    "sk-dynamic-mirror": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d",
+    },
     "sk-path": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

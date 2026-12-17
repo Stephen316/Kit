@@ -1,0 +1,3 @@
+﻿# Sketch mirror selection marks
+
+The ordinary sketch mirror call uses different selection marks for the entity being mirrored and the centerline. The [native API documentation](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~SketchMirror.html) specifies mark 1 for the source sketch segment and mark 2 for the centerline. Selecting both without those marks does not supply the documented roles. The qualification builder uses the distinct marks and checks reopened geometry and symmetric relations; it has not yet been verified in a native capture.

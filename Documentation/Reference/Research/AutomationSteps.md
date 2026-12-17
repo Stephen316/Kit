@@ -3091,3 +3091,5 @@ The [fixed solid fillet catalogue](../../Changes/Research/Inference/FixedSolidFi
 The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.
 
 Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/SketchCornerAndPathCatalogue.md).
+
+Qualification-only sketch mirror builders and their current evidence are described in [Sketch mirror catalogue](../../Changes/Research/Inference/SketchMirrorCatalogue.md).

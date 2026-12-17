@@ -42,7 +42,10 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "sk-path":
+    if Recipe in ("sk-mirror", "sk-dynamic-mirror"):
+        Line((0,-10),(0,20),True)
+        Line((5,0),(15,10)); Line((-5,0),(-15,10))
+    elif Recipe == "sk-path":
         Chain([(0,0),(30,0),(30,20),(0,20)],True)
         Area, Regions = 600, 1
     elif Recipe == "sk-chamfer":

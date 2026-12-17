@@ -66,7 +66,25 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="sk-path" || Recipe=="sk-chamfer" || Recipe=="sk-fillet") {
+            if(Recipe=="sk-mirror" || Recipe=="sk-dynamic-mirror") {
+                Manager.AddToDB=false;
+                var Axis=SketchLine(Document,0,-10,0,20,true);
+                ISketchSegment Source;
+                if(Recipe=="sk-dynamic-mirror") {
+                    Document.ClearSelection2(true); Select(Axis);
+                    Check(Manager.SetDynamicMirror(true),"Enable dynamic sketch mirror");
+                    try { Source=SketchLine(Document,5,0,15,10); }
+                    finally { Check(Manager.SetDynamicMirror(false),"Disable dynamic sketch mirror"); }
+                } else {
+                    Source=SketchLine(Document,5,0,15,10);
+                    Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.010,.005,0,false,1,null,0),"Select mirror source");
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",0,-.005,0,true,2,null,0),"Select mirror axis");
+                    Document.SketchMirror();
+                }
+                SketchRelation(Document,"sgFIXED",Axis);
+                SketchRelation(Document,"sgFIXED",Source);
+            } else if(Recipe=="sk-path" || Recipe=="sk-chamfer" || Recipe=="sk-fillet") {
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
                 if(Recipe=="sk-path") {
