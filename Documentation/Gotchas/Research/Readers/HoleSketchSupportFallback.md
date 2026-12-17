@@ -32,3 +32,8 @@ interrupted charges held for recovery.
 The [working cycle attachment](../../../Changes/Research/WorkingHoleSupportCycle.md)
 uses the pinned capture checkout and stops on repeated progress; it does not
 change qualification authorization.
+
+A [qualified support transfer candidate](../../../Changes/Research/QualifiedHoleSupportTransfer.md)
+can replay frozen training and validation evidence before applying a restricted
+typed graph to a build-attested working source. It holds until qualification
+exists and does not identify a particular historical face occurrence.
