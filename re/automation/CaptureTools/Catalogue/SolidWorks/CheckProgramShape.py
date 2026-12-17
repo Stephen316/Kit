@@ -20,6 +20,10 @@ def CheckProgramShape(CaseValue, Observed):
         from CaptureTools.Catalogue.SolidWorks.Reference.CheckReference import CheckReference
 
         return CheckReference(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sketch_relation":
+        from CaptureTools.Catalogue.SolidWorks.CheckRelation import CheckRelation
+
+        return CheckRelation(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sketch":
         from CaptureTools.Catalogue.SolidWorks.CheckSketch import CheckSketch
 

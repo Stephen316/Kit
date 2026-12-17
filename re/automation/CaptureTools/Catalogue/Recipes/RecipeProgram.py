@@ -13,6 +13,10 @@ def RecipeProgram(CaseValue, Descriptor):
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceProgram
 
         return ReferenceProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "sketch_relation":
+        from CaptureTools.Catalogue.Recipes.RelationProgram import RelationProgram
+
+        return RelationProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "sketch":
         from CaptureTools.Catalogue.Recipes.SketchProgram import SketchProgram
 

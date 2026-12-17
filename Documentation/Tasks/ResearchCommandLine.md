@@ -680,3 +680,10 @@ Use the [retained mirror decoder](../Changes/Research/Readers/SolidWorks/Mirror/
 Its research callable follows the source body's atom ownership and the actual datum reference.
 The separate verifier compares all 18 retained cases through the existing receipt and bundle checks.
 Native conversion acceptance remains unestablished.
+
+## Qualification-only sketch relations
+
+Select the [16 written relation cases](../../re/automation/Acceptance/RelationCapture/Cases.json) through `--authoring-cases` with `--capture-mode qualification --authoring-grid baseline`.
+Use `--prepare-only` for offline planning. Native execution requires the existing owner's authorized host.
+The [relation capture entry](../Changes/Research/Builders/SolidWorksRelationCapture.md) describes native operand and solved-geometry verification.
+These fixtures have no exposed driving parameters. Native authoring and reopened observations remain unqualified until controlled capture completes.
