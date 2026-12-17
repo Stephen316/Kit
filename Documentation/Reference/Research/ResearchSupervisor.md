@@ -568,3 +568,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
 
 [Working extrusion reservations](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingExtrusionReservations.md) explains inactive ownership, restart and sealed evidence intake.
+
+[Guarded working cycle](../../Changes/Research/Workers/SolidWorks/Extrusions/GuardedWorkingCycle.md) describes the two owner profiles, working SDK isolation and current holds.
