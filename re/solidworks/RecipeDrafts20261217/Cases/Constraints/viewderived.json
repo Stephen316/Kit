@@ -1,0 +1,232 @@
+{
+  "_meta": {
+    "family": "family:viewderived",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite case constraints group 2"
+  },
+  "family:viewderived:projected-view": {
+    "controls": {
+      "offset": {
+        "type": "real",
+        "min": 90,
+        "max": 160,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset": 120
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm. Orient the 80 x 50 face toward the base view at sheet (100,100) mm.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Project a right-hand child view from the base view at 1:1, horizontally aligned; set the parent-centre to child-centre horizontal distance to the control."
+      ]
+    },
+    "variation_controls": [
+      "offset"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:auxiliary-view": {
+    "controls": {
+      "edge_angle": {
+        "type": "real",
+        "min": 11,
+        "max": 43,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "edge_angle": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "In the XY plane define A=(20,10) mm and B=(20+30*cos(edge_angle),10+30*sin(edge_angle)) mm; close the profile through (0,0), (60,0), (60,45), B, A, (0,30), and back to (0,0). Extrude 20 mm in +Z. The unique B-to-A edge is the selected 30 mm edge and the asymmetric indentation fixes orientation. Constrain its angle from +X and its length as driving dimensions.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Show the XY profile looking along -Z with +X right and +Y up; locate the parent centre at sheet (160,100) mm. Select the unique A-B edge and request an aligned 1:1 auxiliary view on its positive normal (-sin(angle),cos(angle)), with child centre 100 mm from the parent along that normal; record actual view placement and orientation."
+      ]
+    },
+    "variation_controls": [
+      "edge_angle"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:detail-view": {
+    "controls": {
+      "radius": {
+        "type": "real",
+        "min": 8,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm and an asymmetric corner notch.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "On the 1:1 base view draw a circle centred on the hole with the control radius in model-plane mm, then create a separate 2:1 detail view."
+      ]
+    },
+    "variation_controls": [
+      "radius"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:crop-view": {
+    "controls": {
+      "radius": {
+        "type": "real",
+        "min": 8,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm; retain a separate uncropped 1:1 view as control.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "On a duplicate 1:1 view draw a closed circle centred on the hole with the control radius, then crop that view to the sketch."
+      ]
+    },
+    "variation_controls": [
+      "radius"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:section-view": {
+    "controls": {
+      "cut_x": {
+        "type": "real",
+        "min": 13,
+        "max": 37,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "cut_x": 23
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 50 x 20 mm plate with a 10 mm through-hole centred at (20,15) mm; show the 80 x 50 face at 1:1.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Draw a full straight section line parallel to the 50 mm edge at x equal to the control, extending beyond both edges; place a full section at 1:1."
+      ]
+    },
+    "variation_controls": [
+      "cut_x"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:aligned-section-view": {
+    "controls": {
+      "bend_angle": {
+        "type": "real",
+        "min": 11,
+        "max": 43,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "bend_angle": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a circular plate 100 mm diameter and 20 mm thick, with an asymmetric 6 mm diameter through-hole at polar radius 25 mm and angle 20 degrees; show its face at 1:1.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "In model-plane coordinates draw the section path from (-60,0) mm to (0,0) mm, then to (60*cos(bend_angle),60*sin(bend_angle)) mm; create an aligned section at 1:1, keeping both leg references. The hole is at (25*cos(20 degrees),25*sin(20 degrees)) mm."
+      ]
+    },
+    "variation_controls": [
+      "bend_angle"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:broken-out-section": {
+    "controls": {
+      "depth": {
+        "type": "real",
+        "min": 4,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "depth": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 50 x 20 mm plate with a 6 mm blind hole centred at (40,25) mm drilled 10 mm from the back; show the front face at 1:1.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Draw a closed circular boundary of radius 12 mm centred at (40,25) on the view and apply a broken-out section to the control depth from the front."
+      ]
+    },
+    "variation_controls": [
+      "depth"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:break-view": {
+    "controls": {
+      "removed_length": {
+        "type": "real",
+        "min": 7,
+        "max": 29,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "removed_length": 13
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use an 80 x 20 x 10 mm bar with a small hole at x=10 mm as an orientation marker; display its 80 mm axis at 1:1.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Place vertical break lines at x=30 mm and x=30 plus the control; request a 2 mm displayed gap and show a physical 80 mm model dimension."
+      ]
+    },
+    "variation_controls": [
+      "removed_length"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  },
+  "family:viewderived:alternate-position-view": {
+    "controls": {
+      "angle": {
+        "type": "real",
+        "min": 11,
+        "max": 43,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "angle": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Construct a 4 mm thick rectangular bar with planar vertices (0,-3), (60,-3), (60,3), (0,3) mm; its identifiable tip is the midpoint (60,0) of the far edge. Hinge it at (0,0) about +Z to a fixed base that does not occlude the tip. View the XY hinge plane along -Z with +X right and +Y up; positive rotation is counterclockwise about +Z. In primary and alternate configurations set the bar to 0 degrees and the control respectively at 1:1.",
+        "Create and save the model or assembly and a 420 x 297 mm landscape sheet with a healthy parent view at 1:1; place views clear of the sheet border and record parent and model/configuration identities.",
+        "Create a base view of the primary assembly configuration, then an alternate-position overlay referencing the alternate configuration at the same placement and scale."
+      ]
+    },
+    "variation_controls": [
+      "angle"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. References, alignment, placement and derived geometry require fixture validation."
+  }
+}
