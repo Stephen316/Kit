@@ -20,6 +20,11 @@ Receipt attachment writes a separate bound receipt; the format's measured SDK pu
 
 ## Before you start
 
+For bounded standalone SOLIDWORKS sketches, use the
+[sketch capture builders](../Changes/Research/Builders/SolidWorksSketchCapture.md)
+through the existing feature catalogue planner in qualification mode.
+These builders require native authoring and reopen measurements before qualification.
+
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
 The launcher uses the interpreter running `kit` and does not silently select another environment.

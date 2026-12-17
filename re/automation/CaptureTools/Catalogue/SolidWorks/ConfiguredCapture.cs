@@ -39,6 +39,11 @@ public sealed partial class SolidWorksCapture
         object programValue;
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
+            if(IsReferenceProgram(MapValue(programValue))) { CheckReferenceCase(value); return value; }
+            if(IsSketchProgram(MapValue(programValue))) {
+                CheckSketchCase(value);
+                return value;
+            }
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
                 "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
             Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")

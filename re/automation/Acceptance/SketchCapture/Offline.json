@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "task": "SW-AUTO-PIPELINE-SketchCapture",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/657",
+  "source_revision": "8f5ae6a7dc5a8484e719552065d0bd6dd4ac61b1",
+  "base_revision": "9b85cab40aee21cc0565127e44352662ab29ae31",
+  "python_version": "3.14.6",
+  "native_executed": false,
+  "native_qualification": "not_established",
+  "conversion_qualified": false,
+  "supervisor_changed": false,
+  "ledger_changed": false,
+  "subagents_used": false,
+  "project_status_readback": "In Progress",
+  "catalogue_sha256": "743ca08f7e3c49531dca90b51c48814fc9067364be941e9b93467d7eb574e4f8",
+  "recipes": [
+    {
+      "feature": "family:sketch:closed-contour",
+      "recipe": "sketch-closed",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketch:open-contour",
+      "recipe": "sketch-open",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketch:multiple-contours",
+      "recipe": "sketch-multi",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketch:construction-geometry",
+      "recipe": "sketch-construction",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:line",
+      "recipe": "line",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:centerline",
+      "recipe": "centerline",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:midpoint-line",
+      "recipe": "midpoint-line",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:point",
+      "recipe": "sketch-point",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:three-point-corner-rectangle",
+      "recipe": "three-point-corner-rectangle",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:three-point-center-rectangle",
+      "recipe": "three-point-center-rectangle",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchlines:parallelogram",
+      "recipe": "parallelogram",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchconics:perimeter-circle",
+      "recipe": "perimeter-circle",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchconics:centerpoint-arc",
+      "recipe": "centerpoint-arc",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchconics:tangent-arc",
+      "recipe": "tangent-arc",
+      "action": "implement_capture"
+    },
+    {
+      "feature": "family:sketchconics:three-point-arc",
+      "recipe": "three-point-arc",
+      "action": "implement_capture"
+    }
+  ],
+  "verification": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 148.802,
+    "report": "ProcessReport.xml",
+    "sha256": "6744d5d74cf8ee2f6a2dfe0e2e33552ff96792b85346cea64419929fd1b1cc1e"
+  },
+  "source_pins": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "0de36ef91c9be5dc269f892d381afe2dd0646456b0db40406b1ffe9197de2915"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "58a38793a49d06727dfb9cba5ac4aa00647b07f8a3ee8fdf9e70c208c42a2635"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "83522d63322053a00fbf57203b7871fba4afabdc80f685df166ae49979f01411"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/SketchGeometry.py",
+      "sha256": "9fff30db5b28964c5e2863d08136c78a3410b30be8b264c9ca33ab21651919ed"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/SketchProgram.py",
+      "sha256": "32513a8707350fd3d87d848dbf94f425b3f65376508da4eee33d999130f59dc6"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/SketchRegistry.py",
+      "sha256": "7d6234389ab338603cb5d92655e7171362f0dcf8ca98a5db163b81fe93b60d96"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "afe6fa90094d58ad083b8d06debe9bc82c01256f79b19617a1833ec578e20b61"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSketch.py",
+      "sha256": "0b5d304325e39ebbbed908b943e45f24e789fea9eeb037eeca40d7687b98d635"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "c26f213a936b94802d99000c04e1075ec8df1e8662828841715b1661593a6dff"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "41c566a2bd1a7d6f713d0cfa7c809d55e002a705543613ef1867bffa341c5b97"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "b3935bb6c4239fb8d44a3807f7781d6d59df3732b5c04550a58b88e37258e457"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "c76b44549bb9e191b4f7cd77c125681327ba90ed9c9b3c715bd87e6792c32280"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "b3e5b525dcf94fc4b50dfcd9f2a1df7fba814531f1434d1318d0c8fd7298ae03"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchBuild.cs",
+      "sha256": "49582a512f1aad37009507aa4295ef82a10c27d807c48563ddc5e9b226d2d255"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchContract.cs",
+      "sha256": "a20f8b5b737444afd266e2ee16ed036b25e9416146d7c5c764e13679d88cf3f3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchMeasure.cs",
+      "sha256": "63c1e8c289d524638b2d5ebc4ea27dd805a30449ef9c2c897c77857043ca66ae"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py",
+      "sha256": "6eceecaec78b01f2d692fd5336998434dc7af31c9a6286b564e476e704c70583"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/SketchHostTests.py",
+      "sha256": "bd6a1ccb0bf80dde7ddfb5ee1259a1129d0401a9761a30931f18d6733ddf6910"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/SketchPlanTests.py",
+      "sha256": "f2e879621e36d7d2439c900da32c7178830d5abe4546e3b5c187c91fec28059c"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/SketchTargets.py",
+      "sha256": "6ba8f0aab4b63807c038931be9debdeeffb9bba842c4fbb616272b322bb7ddf3"
+    }
+  ]
+}

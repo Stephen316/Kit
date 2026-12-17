@@ -193,6 +193,6 @@ public sealed partial class SolidWorksCapture
             if(Recipe=="plane-angle") FeatureDimension(Target,"angle_deg",NumberValue(Params,"angle_deg")*Math.PI/180);
             Document.ClearSelection2(true); Rebuild(Document);
             return Document;
-        } catch { Close(Document); throw; }
+        } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 }

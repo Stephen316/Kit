@@ -34,6 +34,26 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "reference":
+        from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceCase
+        from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceExpect import ReferenceExpect
+
+        return ReferenceExpect(ReferenceCase(Normal))
+    if Operation["kind"] == "sketch":
+        from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
+
+        return {
+            "body_count": 0,
+            "volume_mm3": None,
+            "center_of_mass_mm": None,
+            "bounds_mm": [],
+            "sketch": SketchGeometry(Normal["recipe"], Normal["parameters"]),
+            "semantic": {
+                "operation_kind": "sketch",
+                "effect": "none",
+                "basis": Options["basis"],
+            },
+        }
     if Operation["kind"] == "mirror_body":
         Expected = ExpectedMirror(Program)
     elif Operation["kind"] == "draft_neutral":

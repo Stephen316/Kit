@@ -1,0 +1,1535 @@
+{
+  "fixture_only": true,
+  "native_executed": false,
+  "case": {
+    "recipe": "plane-offset"
+  },
+  "observed": {
+    "baseline": {
+      "body_count": 1,
+      "surface_body_count": 0,
+      "volume_mm3": 8000,
+      "center_of_mass_mm": [
+        20,
+        10,
+        5
+      ],
+      "bounds_mm": [
+        0,
+        0,
+        0,
+        40,
+        20,
+        10
+      ],
+      "units_code": 5,
+      "feature_tree": [
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "SeedProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "SeedFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        }
+      ],
+      "sketches": [
+        {
+          "name": "SeedProfile"
+        }
+      ],
+      "parameter_bindings": [
+        {
+          "name": "seed_width_mm",
+          "system_value": 0.04,
+          "driven_state": 2,
+          "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+        },
+        {
+          "name": "seed_depth_mm",
+          "system_value": 0.02,
+          "driven_state": 2,
+          "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+        },
+        {
+          "name": "seed_height_mm",
+          "system_value": 0.01,
+          "driven_state": 2,
+          "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+        },
+        {
+          "name": "offset_mm",
+          "system_value": 0.015,
+          "driven_state": 2,
+          "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+        }
+      ],
+      "reference": {
+        "name": "RecipeFeature",
+        "type": "RefPlane",
+        "origin_mm": [
+          0,
+          0,
+          15
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ],
+        "y_axis": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "definition": {
+          "selection_count": 1,
+          "constraints": [
+            8
+          ],
+          "references": [
+            {
+              "kind": "feature",
+              "type": "RefPlane",
+              "name": "Front Plane",
+              "origin_mm": [
+                0,
+                0,
+                0
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "persistent_reference": "synthetic-only-reference"
+            }
+          ]
+        }
+      }
+    },
+    "fresh_reopen": {
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "measurements": {
+        "body_count": 1,
+        "surface_body_count": 0,
+        "volume_mm3": 8000,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          20,
+          10
+        ],
+        "units_code": 5,
+        "feature_tree": [
+          {
+            "name": "Front Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Top Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Right Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Origin",
+            "type": "OriginProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedProfile",
+            "type": "ProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedFeature",
+            "type": "Extrusion",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          }
+        ],
+        "sketches": [
+          {
+            "name": "SeedProfile"
+          }
+        ],
+        "parameter_bindings": [
+          {
+            "name": "seed_width_mm",
+            "system_value": 0.04,
+            "driven_state": 2,
+            "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_depth_mm",
+            "system_value": 0.02,
+            "driven_state": 2,
+            "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_height_mm",
+            "system_value": 0.01,
+            "driven_state": 2,
+            "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+          },
+          {
+            "name": "offset_mm",
+            "system_value": 0.015,
+            "driven_state": 2,
+            "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+          }
+        ],
+        "reference": {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "origin_mm": [
+            0,
+            0,
+            15
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ],
+          "y_axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "definition": {
+            "selection_count": 1,
+            "constraints": [
+              8
+            ],
+            "references": [
+              {
+                "kind": "feature",
+                "type": "RefPlane",
+                "name": "Front Plane",
+                "origin_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "persistent_reference": "synthetic-only-reference"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "unchanged_rebuild": {
+      "body_count": 1,
+      "surface_body_count": 0,
+      "volume_mm3": 8000,
+      "center_of_mass_mm": [
+        20,
+        10,
+        5
+      ],
+      "bounds_mm": [
+        0,
+        0,
+        0,
+        40,
+        20,
+        10
+      ],
+      "units_code": 5,
+      "feature_tree": [
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "SeedProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "SeedFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "error_code": 0,
+          "warning": false,
+          "suppressed": false
+        }
+      ],
+      "sketches": [
+        {
+          "name": "SeedProfile"
+        }
+      ],
+      "parameter_bindings": [
+        {
+          "name": "seed_width_mm",
+          "system_value": 0.04,
+          "driven_state": 2,
+          "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+        },
+        {
+          "name": "seed_depth_mm",
+          "system_value": 0.02,
+          "driven_state": 2,
+          "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+        },
+        {
+          "name": "seed_height_mm",
+          "system_value": 0.01,
+          "driven_state": 2,
+          "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+        },
+        {
+          "name": "offset_mm",
+          "system_value": 0.015,
+          "driven_state": 2,
+          "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+        }
+      ],
+      "reference": {
+        "name": "RecipeFeature",
+        "type": "RefPlane",
+        "origin_mm": [
+          0,
+          0,
+          15
+        ],
+        "x_axis": [
+          1,
+          0,
+          0
+        ],
+        "y_axis": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "definition": {
+          "selection_count": 1,
+          "constraints": [
+            8
+          ],
+          "references": [
+            {
+              "kind": "feature",
+              "type": "RefPlane",
+              "name": "Front Plane",
+              "origin_mm": [
+                0,
+                0,
+                0
+              ],
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "persistent_reference": "synthetic-only-reference"
+            }
+          ]
+        }
+      }
+    },
+    "edits": [
+      {
+        "parameter": "offset_mm",
+        "value": 25.0,
+        "saved_file": "plane-offset-solidworks-edit-offset_mm-25.SLDPRT",
+        "edited": {
+          "body_count": 1,
+          "surface_body_count": 0,
+          "volume_mm3": 8000,
+          "center_of_mass_mm": [
+            20,
+            10,
+            5
+          ],
+          "bounds_mm": [
+            0,
+            0,
+            0,
+            40,
+            20,
+            10
+          ],
+          "units_code": 5,
+          "feature_tree": [
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedProfile",
+              "type": "ProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedFeature",
+              "type": "Extrusion",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "RecipeFeature",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            }
+          ],
+          "sketches": [
+            {
+              "name": "SeedProfile"
+            }
+          ],
+          "parameter_bindings": [
+            {
+              "name": "seed_width_mm",
+              "system_value": 0.04,
+              "driven_state": 2,
+              "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_depth_mm",
+              "system_value": 0.02,
+              "driven_state": 2,
+              "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_height_mm",
+              "system_value": 0.01,
+              "driven_state": 2,
+              "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+            },
+            {
+              "name": "offset_mm",
+              "system_value": 0.025,
+              "driven_state": 2,
+              "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+            }
+          ],
+          "reference": {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "origin_mm": [
+              0,
+              0,
+              25
+            ],
+            "x_axis": [
+              1,
+              0,
+              0
+            ],
+            "y_axis": [
+              0,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "definition": {
+              "selection_count": 1,
+              "constraints": [
+                8
+              ],
+              "references": [
+                {
+                  "kind": "feature",
+                  "type": "RefPlane",
+                  "name": "Front Plane",
+                  "origin_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "persistent_reference": "synthetic-only-reference"
+                }
+              ]
+            }
+          }
+        },
+        "restored": {
+          "body_count": 1,
+          "surface_body_count": 0,
+          "volume_mm3": 8000,
+          "center_of_mass_mm": [
+            20,
+            10,
+            5
+          ],
+          "bounds_mm": [
+            0,
+            0,
+            0,
+            40,
+            20,
+            10
+          ],
+          "units_code": 5,
+          "feature_tree": [
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedProfile",
+              "type": "ProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedFeature",
+              "type": "Extrusion",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "RecipeFeature",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            }
+          ],
+          "sketches": [
+            {
+              "name": "SeedProfile"
+            }
+          ],
+          "parameter_bindings": [
+            {
+              "name": "seed_width_mm",
+              "system_value": 0.04,
+              "driven_state": 2,
+              "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_depth_mm",
+              "system_value": 0.02,
+              "driven_state": 2,
+              "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_height_mm",
+              "system_value": 0.01,
+              "driven_state": 2,
+              "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+            },
+            {
+              "name": "offset_mm",
+              "system_value": 0.015,
+              "driven_state": 2,
+              "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+            }
+          ],
+          "reference": {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "origin_mm": [
+              0,
+              0,
+              15
+            ],
+            "x_axis": [
+              1,
+              0,
+              0
+            ],
+            "y_axis": [
+              0,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "definition": {
+              "selection_count": 1,
+              "constraints": [
+                8
+              ],
+              "references": [
+                {
+                  "kind": "feature",
+                  "type": "RefPlane",
+                  "name": "Front Plane",
+                  "origin_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "persistent_reference": "synthetic-only-reference"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "variants": [
+      {
+        "variant": "units-inch",
+        "reading": {
+          "body_count": 1,
+          "surface_body_count": 0,
+          "volume_mm3": 8000,
+          "center_of_mass_mm": [
+            20,
+            10,
+            5
+          ],
+          "bounds_mm": [
+            0,
+            0,
+            0,
+            40,
+            20,
+            10
+          ],
+          "units_code": 3,
+          "feature_tree": [
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedProfile",
+              "type": "ProfileFeature",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "SeedFeature",
+              "type": "Extrusion",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            },
+            {
+              "name": "RecipeFeature",
+              "type": "RefPlane",
+              "error_code": 0,
+              "warning": false,
+              "suppressed": false
+            }
+          ],
+          "sketches": [
+            {
+              "name": "SeedProfile"
+            }
+          ],
+          "parameter_bindings": [
+            {
+              "name": "seed_width_mm",
+              "system_value": 0.04,
+              "driven_state": 2,
+              "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_depth_mm",
+              "system_value": 0.02,
+              "driven_state": 2,
+              "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+            },
+            {
+              "name": "seed_height_mm",
+              "system_value": 0.01,
+              "driven_state": 2,
+              "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+            },
+            {
+              "name": "offset_mm",
+              "system_value": 0.015,
+              "driven_state": 2,
+              "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+            }
+          ],
+          "reference": {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "origin_mm": [
+              0,
+              0,
+              15
+            ],
+            "x_axis": [
+              1,
+              0,
+              0
+            ],
+            "y_axis": [
+              0,
+              1,
+              0
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "definition": {
+              "selection_count": 1,
+              "constraints": [
+                8
+              ],
+              "references": [
+                {
+                  "kind": "feature",
+                  "type": "RefPlane",
+                  "name": "Front Plane",
+                  "origin_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "persistent_reference": "synthetic-only-reference"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "reopened_files": {
+      "plane-offset-solidworks-baseline-a.SLDPRT": {
+        "body_count": 1,
+        "surface_body_count": 0,
+        "volume_mm3": 8000,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          20,
+          10
+        ],
+        "units_code": 5,
+        "feature_tree": [
+          {
+            "name": "Front Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Top Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Right Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Origin",
+            "type": "OriginProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedProfile",
+            "type": "ProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedFeature",
+            "type": "Extrusion",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          }
+        ],
+        "sketches": [
+          {
+            "name": "SeedProfile"
+          }
+        ],
+        "parameter_bindings": [
+          {
+            "name": "seed_width_mm",
+            "system_value": 0.04,
+            "driven_state": 2,
+            "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_depth_mm",
+            "system_value": 0.02,
+            "driven_state": 2,
+            "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_height_mm",
+            "system_value": 0.01,
+            "driven_state": 2,
+            "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+          },
+          {
+            "name": "offset_mm",
+            "system_value": 0.015,
+            "driven_state": 2,
+            "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+          }
+        ],
+        "reference": {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "origin_mm": [
+            0,
+            0,
+            15
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ],
+          "y_axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "definition": {
+            "selection_count": 1,
+            "constraints": [
+              8
+            ],
+            "references": [
+              {
+                "kind": "feature",
+                "type": "RefPlane",
+                "name": "Front Plane",
+                "origin_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "persistent_reference": "synthetic-only-reference"
+              }
+            ]
+          }
+        },
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "plane-offset-solidworks-baseline-b.SLDPRT": {
+        "body_count": 1,
+        "surface_body_count": 0,
+        "volume_mm3": 8000,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          20,
+          10
+        ],
+        "units_code": 5,
+        "feature_tree": [
+          {
+            "name": "Front Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Top Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Right Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Origin",
+            "type": "OriginProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedProfile",
+            "type": "ProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedFeature",
+            "type": "Extrusion",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          }
+        ],
+        "sketches": [
+          {
+            "name": "SeedProfile"
+          }
+        ],
+        "parameter_bindings": [
+          {
+            "name": "seed_width_mm",
+            "system_value": 0.04,
+            "driven_state": 2,
+            "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_depth_mm",
+            "system_value": 0.02,
+            "driven_state": 2,
+            "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_height_mm",
+            "system_value": 0.01,
+            "driven_state": 2,
+            "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+          },
+          {
+            "name": "offset_mm",
+            "system_value": 0.015,
+            "driven_state": 2,
+            "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+          }
+        ],
+        "reference": {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "origin_mm": [
+            0,
+            0,
+            15
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ],
+          "y_axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "definition": {
+            "selection_count": 1,
+            "constraints": [
+              8
+            ],
+            "references": [
+              {
+                "kind": "feature",
+                "type": "RefPlane",
+                "name": "Front Plane",
+                "origin_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "persistent_reference": "synthetic-only-reference"
+              }
+            ]
+          }
+        },
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "plane-offset-solidworks-edit-offset_mm-25.SLDPRT": {
+        "body_count": 1,
+        "surface_body_count": 0,
+        "volume_mm3": 8000,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          20,
+          10
+        ],
+        "units_code": 5,
+        "feature_tree": [
+          {
+            "name": "Front Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Top Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Right Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Origin",
+            "type": "OriginProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedProfile",
+            "type": "ProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedFeature",
+            "type": "Extrusion",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          }
+        ],
+        "sketches": [
+          {
+            "name": "SeedProfile"
+          }
+        ],
+        "parameter_bindings": [
+          {
+            "name": "seed_width_mm",
+            "system_value": 0.04,
+            "driven_state": 2,
+            "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_depth_mm",
+            "system_value": 0.02,
+            "driven_state": 2,
+            "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_height_mm",
+            "system_value": 0.01,
+            "driven_state": 2,
+            "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+          },
+          {
+            "name": "offset_mm",
+            "system_value": 0.025,
+            "driven_state": 2,
+            "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+          }
+        ],
+        "reference": {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "origin_mm": [
+            0,
+            0,
+            25
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ],
+          "y_axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "definition": {
+            "selection_count": 1,
+            "constraints": [
+              8
+            ],
+            "references": [
+              {
+                "kind": "feature",
+                "type": "RefPlane",
+                "name": "Front Plane",
+                "origin_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "persistent_reference": "synthetic-only-reference"
+              }
+            ]
+          }
+        },
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "plane-offset-solidworks-units-inch.SLDPRT": {
+        "body_count": 1,
+        "surface_body_count": 0,
+        "volume_mm3": 8000,
+        "center_of_mass_mm": [
+          20,
+          10,
+          5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          20,
+          10
+        ],
+        "units_code": 3,
+        "feature_tree": [
+          {
+            "name": "Front Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Top Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Right Plane",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "Origin",
+            "type": "OriginProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedProfile",
+            "type": "ProfileFeature",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "SeedFeature",
+            "type": "Extrusion",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          },
+          {
+            "name": "RecipeFeature",
+            "type": "RefPlane",
+            "error_code": 0,
+            "warning": false,
+            "suppressed": false
+          }
+        ],
+        "sketches": [
+          {
+            "name": "SeedProfile"
+          }
+        ],
+        "parameter_bindings": [
+          {
+            "name": "seed_width_mm",
+            "system_value": 0.04,
+            "driven_state": 2,
+            "full_name": "seed_width_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_depth_mm",
+            "system_value": 0.02,
+            "driven_state": 2,
+            "full_name": "seed_depth_mm@SeedProfile@Corpus.SLDPRT"
+          },
+          {
+            "name": "seed_height_mm",
+            "system_value": 0.01,
+            "driven_state": 2,
+            "full_name": "seed_height_mm@SeedFeature@Corpus.SLDPRT"
+          },
+          {
+            "name": "offset_mm",
+            "system_value": 0.015,
+            "driven_state": 2,
+            "full_name": "offset_mm@RecipeFeature@Corpus.SLDPRT"
+          }
+        ],
+        "reference": {
+          "name": "RecipeFeature",
+          "type": "RefPlane",
+          "origin_mm": [
+            0,
+            0,
+            15
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ],
+          "y_axis": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "definition": {
+            "selection_count": 1,
+            "constraints": [
+              8
+            ],
+            "references": [
+              {
+                "kind": "feature",
+                "type": "RefPlane",
+                "name": "Front Plane",
+                "origin_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "persistent_reference": "synthetic-only-reference"
+              }
+            ]
+          }
+        },
+        "open_status": {
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    }
+  }
+}

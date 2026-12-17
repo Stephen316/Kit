@@ -7,7 +7,13 @@
 # to you under it immediately and permanently.
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
+from CaptureTools.Catalogue.Recipes.SketchRegistry import KSketchBuilders
+
+from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
+
 KRecipeBuilders = {
+    **KReferenceBuilders,
+    **KSketchBuilders,
     "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('merge-result', 'feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
 
     "draft-neutral": {'applications': ('solidworks',),
