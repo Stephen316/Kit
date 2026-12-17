@@ -1,0 +1,1796 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+  "source_hashes": {
+    "/family:assembly:component-instance/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:component-instance/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:component-instance/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:component-instance/restore/0": "5bee65df6e73ba6bd5431a03a56f3c7d88348fa48ed56abac353f5054faa237f",
+    "/family:assembly:component-instance/driving_edit/1": "a81ec42516f2c34dddf80166603431245ef6dbc06808636a18346d71ef8d87c1",
+    "/family:assembly:component-instance/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:subassembly/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:subassembly/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:subassembly/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:subassembly/restore/0": "46597af56516f4f08137384c43cac27312d6bfe1e8d2ef9e625cf9489017cb1b",
+    "/family:assembly:subassembly/driving_edit/1": "ac17e55c9dc2c1302f6a4191a6a6f97ba3e12c204c7edd57b190ecbdddb091cc",
+    "/family:assembly:subassembly/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:virtual-component/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:virtual-component/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:virtual-component/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:virtual-component/restore/0": "e6f05fa33349fefa546534f382084a3b7c183f6d4b3be3348ccbad2d94c55b12",
+    "/family:assembly:virtual-component/driving_edit/1": "d092f80b466e05b5eb52a8b770a96ac5149d3aa16337e8699c699392ac9e3e13",
+    "/family:assembly:virtual-component/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:flexible-subassembly/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:flexible-subassembly/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:flexible-subassembly/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:flexible-subassembly/restore/0": "1eb0f6b7e924d6f21514c61acc62728edb213623bf9c66f98584da06b5b2d24f",
+    "/family:assembly:flexible-subassembly/driving_edit/1": "fb873d565181ff896f08fc910d5034da67912725d1b61680d9626d6a796f8bc0",
+    "/family:assembly:flexible-subassembly/driving_edit/0": "dfb98335dd08268721ffb1809bd8d9c6e17c819b8ce8075e6f08d2dd1c39b24a",
+    "/family:assembly:flexible-subassembly/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:fixed-component/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:fixed-component/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:fixed-component/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:fixed-component/restore/0": "3f2f4bf66086206173eb1e118eecff59b5daf53e4b199efc6fb9c3e92cba5cdb",
+    "/family:assembly:fixed-component/driving_edit/2": "cab435fc1db1ffb1f9da48fe5809813da6c2d1324cdb3ad1ddced497835387d8",
+    "/family:assembly:fixed-component/driving_edit/1": "1021d991382ab40977075328d2d76025789213a26b8198a19391cd4b2abfefa6",
+    "/family:assembly:fixed-component/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:floating-component/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:floating-component/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:floating-component/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:floating-component/restore/0": "2ad6c612bc1dde180663ef4d3b03e23f5ade0f5834b1b1d553a81f5237d68525",
+    "/family:assembly:floating-component/driving_edit/1": "bdd9a6ed1944424166d2ca5fd786ad7dae44f5fd2a8ed106471589da0daa14bb",
+    "/family:assembly:floating-component/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:referenced-configuration/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:referenced-configuration/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:referenced-configuration/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:referenced-configuration/restore/0": "9e85f004291463c5e76873ff1ff2e42271650bf56dbe17b6f3547841a642b1ec",
+    "/family:assembly:referenced-configuration/saved_observations/0": "c91d2a21f73d0fcb308c3a2c0a712c6a72a5c24d61926adcd41e5eab3dca201e",
+    "/family:assembly:referenced-configuration/driving_edit/2": "582768926a0c4768589a805d155a3739beac4b6ffbae3aebe6e4695b8cefe54d",
+    "/family:assembly:referenced-configuration/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:referenced-configuration/driving_edit/1": "41463fa0570a0733317949d1fefe6b3cc32e9b629f7ff294fbc8e692586abbe7",
+    "/family:assembly:component-transform/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:component-transform/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:component-transform/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:component-transform/restore/0": "0ff115aec5e4074411b0415d1b2ce5287536ac8d3824d57e6e1717b66d8b2f04",
+    "/family:assembly:component-transform/driving_edit/1": "53509e36524c0964fd8af13b339f4e1845360fe3dc49517f0600105f8248c77f",
+    "/family:assembly:component-transform/setup/4": "a0815ef098271454ed0dd663c941c6292d753a5c423fdd6711622f62e0077bcb",
+    "/family:assembly:component-transform/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c",
+    "/family:assembly:envelope-component/saved_observations/4": "b127a3e48c8a699a8c5e04b7dc378281da579e03c54e2890a357cacbf492812e",
+    "/family:assembly:envelope-component/reopened_observations/2": "465652c45b17236de7d9b7c361f2e79380e6fc068fad0a3b1b3a831739941c75",
+    "/family:assembly:envelope-component/recompute/0": "7504b05cd49d106993036dd9f9f893f148b23cc04b555848456b75399428d6f6",
+    "/family:assembly:envelope-component/restore/0": "253d8262b38c09bf6e4d74458b9d3455979540292f3c7bc47ae78170b845cd1c",
+    "/family:assembly:envelope-component/saved_observations/0": "f39b7bb9b831f6fe509517c77cc50c99d9c80cf8c882ee156398f00dac9f1548",
+    "/family:assembly:envelope-component/driving_edit/1": "f1daf3bf2c3c4442093d92a0c62c5f2d8d83a05ab59fad34c995fa72b158740f",
+    "/family:assembly:envelope-component/saved_observations/3": "2905439bf0da19b16e43a4a32e951f165bdcb2228ca1a6298615ce831d1f7e7c"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-edited-last_occurrence_parent_x",
+      "phase": "edited",
+      "quantity": "last_occurrence_parent_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "20*instance_count+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-restored-last_occurrence_parent_x",
+      "phase": "restored",
+      "quantity": "last_occurrence_parent_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "20*instance_count"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "observation_id": "normalised-recomputed-last_occurrence_parent_x",
+      "phase": "recomputed",
+      "quantity": "last_occurrence_parent_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "20*instance_count+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-edited-boss_depth",
+      "phase": "edited",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-restored-boss_depth",
+      "phase": "restored",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "observation_id": "normalised-recomputed-boss_depth",
+      "phase": "recomputed",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-edited-boss_depth",
+      "phase": "edited",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-restored-boss_depth",
+      "phase": "restored",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "observation_id": "normalised-recomputed-boss_depth",
+      "phase": "recomputed",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-edited-first_slider_position",
+      "phase": "edited",
+      "quantity": "first_slider_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "slide_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-edited-second_slider_position",
+      "phase": "edited",
+      "quantity": "second_slider_position",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-restored-first_slider_position",
+      "phase": "restored",
+      "quantity": "first_slider_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "slide_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-restored-second_slider_position",
+      "phase": "restored",
+      "quantity": "second_slider_position",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-recomputed-first_slider_position",
+      "phase": "recomputed",
+      "quantity": "first_slider_position",
+      "unit": "mm",
+      "expected": {
+        "expression": "slide_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "observation_id": "normalised-recomputed-second_slider_position",
+      "phase": "recomputed",
+      "quantity": "second_slider_position",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-edited-boss_depth",
+      "phase": "edited",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-restored-boss_depth",
+      "phase": "restored",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-edited-fixed_x",
+      "phase": "edited",
+      "quantity": "fixed_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-restored-fixed_x",
+      "phase": "restored",
+      "quantity": "fixed_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-recomputed-boss_depth",
+      "phase": "recomputed",
+      "quantity": "boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "observation_id": "normalised-recomputed-fixed_x",
+      "phase": "recomputed",
+      "quantity": "fixed_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-edited-floating_x",
+      "phase": "edited",
+      "quantity": "floating_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-restored-floating_x",
+      "phase": "restored",
+      "quantity": "floating_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "observation_id": "normalised-recomputed-floating_x",
+      "phase": "recomputed",
+      "quantity": "floating_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-saved-first_boss_depth",
+      "phase": "saved",
+      "quantity": "first_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-saved-second_boss_depth",
+      "phase": "saved",
+      "quantity": "second_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "alternate_boss_depth_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-reopened-first_boss_depth",
+      "phase": "reopened",
+      "quantity": "first_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-reopened-second_boss_depth",
+      "phase": "reopened",
+      "quantity": "second_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "alternate_boss_depth_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-edited-first_boss_depth",
+      "phase": "edited",
+      "quantity": "first_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-edited-second_boss_depth",
+      "phase": "edited",
+      "quantity": "second_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "alternate_boss_depth_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/driving_edit/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-restored-first_boss_depth",
+      "phase": "restored",
+      "quantity": "first_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-restored-second_boss_depth",
+      "phase": "restored",
+      "quantity": "second_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "alternate_boss_depth_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-recomputed-first_boss_depth",
+      "phase": "recomputed",
+      "quantity": "first_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "observation_id": "normalised-recomputed-second_boss_depth",
+      "phase": "recomputed",
+      "quantity": "second_boss_depth",
+      "unit": "mm",
+      "expected": {
+        "expression": "alternate_boss_depth_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-edited-child_local_translation",
+      "phase": "edited",
+      "quantity": "child_local_translation",
+      "unit": "mm",
+      "expected": {
+        "expression": "[translation_x_mm+7,-13,19]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-restored-child_local_translation",
+      "phase": "restored",
+      "quantity": "child_local_translation",
+      "unit": "mm",
+      "expected": {
+        "expression": "[translation_x_mm,-13,19]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "observation_id": "normalised-recomputed-child_local_translation",
+      "phase": "recomputed",
+      "quantity": "child_local_translation",
+      "unit": "mm",
+      "expected": {
+        "expression": "[translation_x_mm+7,-13,19]"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-saved-discrete_mismatch_count",
+      "phase": "saved",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-reopened-discrete_mismatch_count",
+      "phase": "reopened",
+      "quantity": "discrete_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-recomputed-unexpected_diagnostic_count",
+      "phase": "recomputed",
+      "quantity": "unexpected_diagnostic_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-restored-state_mismatch_count",
+      "phase": "restored",
+      "quantity": "state_mismatch_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-saved-assembly_mass",
+      "phase": "saved",
+      "quantity": "assembly_mass",
+      "unit": "g",
+      "expected": {
+        "value": 2.58
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-saved-ordinary_bom_count",
+      "phase": "saved",
+      "quantity": "ordinary_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-saved-envelope_bom_count",
+      "phase": "saved",
+      "quantity": "envelope_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-reopened-assembly_mass",
+      "phase": "reopened",
+      "quantity": "assembly_mass",
+      "unit": "g",
+      "expected": {
+        "value": 2.58
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-reopened-ordinary_bom_count",
+      "phase": "reopened",
+      "quantity": "ordinary_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-reopened-envelope_bom_count",
+      "phase": "reopened",
+      "quantity": "envelope_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-edited-assembly_mass",
+      "phase": "edited",
+      "quantity": "assembly_mass",
+      "unit": "g",
+      "expected": {
+        "value": 2.58
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-edited-ordinary_bom_count",
+      "phase": "edited",
+      "quantity": "ordinary_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-edited-envelope_bom_count",
+      "phase": "edited",
+      "quantity": "envelope_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-restored-assembly_mass",
+      "phase": "restored",
+      "quantity": "assembly_mass",
+      "unit": "g",
+      "expected": {
+        "value": 2.58
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-restored-ordinary_bom_count",
+      "phase": "restored",
+      "quantity": "ordinary_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-restored-envelope_bom_count",
+      "phase": "restored",
+      "quantity": "envelope_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-edited-envelope_x",
+      "phase": "edited",
+      "quantity": "envelope_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-restored-envelope_x",
+      "phase": "restored",
+      "quantity": "envelope_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-recomputed-assembly_mass",
+      "phase": "recomputed",
+      "quantity": "assembly_mass",
+      "unit": "g",
+      "expected": {
+        "value": 2.58
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-recomputed-ordinary_bom_count",
+      "phase": "recomputed",
+      "quantity": "ordinary_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-recomputed-envelope_bom_count",
+      "phase": "recomputed",
+      "quantity": "envelope_bom_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "observation_id": "normalised-recomputed-envelope_x",
+      "phase": "recomputed",
+      "quantity": "envelope_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "initial_x_mm+7"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.000001,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/recompute/0"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:assembly:component-instance",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:component-instance",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-instance/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:subassembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:subassembly/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:virtual-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:virtual-component/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:flexible-subassembly",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:flexible-subassembly/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:fixed-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:fixed-component/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:floating-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:floating-component/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:referenced-configuration",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:referenced-configuration/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:component-transform",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:component-transform/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/saved_observations/3"
+      },
+      "reasons": [
+        "Matching-control geometry, rotations, per-object identities and max-based volume/area tolerances require independently measured values or a comparison not supported by the expression evaluator."
+      ]
+    },
+    {
+      "scope_id": "family:assembly:envelope-component",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json",
+        "pointer": "/family:assembly:envelope-component/driving_edit/1"
+      },
+      "reasons": [
+        "Additional pose, semantic and matched-control checks are not fully represented by these scalar checks; phase edited follows the specified measurement after the edit."
+      ]
+    }
+  ]
+}
