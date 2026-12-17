@@ -1,0 +1,408 @@
+{
+  "cases": 58,
+  "discovery_files": 10,
+  "displays": 1160,
+  "field_cycle": "f776fb8ec30c137003f5270a8db72ece423f3257cc2c9d1235b679827f077231",
+  "files": 580,
+  "implementations": {
+    "re\\automation\\Acceptance\\DepthCache\\Replay.py": "5f4581599190f3c9334f72e8a0db1f762c14eb308872b5e887255f84dce9c96c",
+    "re\\automation\\Acceptance\\DepthCache\\TraceDepth.py": "9435cd5ec2c1a104e0b5509745f18acec460bb23ab85741b4d0d96b13ae3e71a",
+    "re\\automation\\InferenceGrid\\Authoring\\OperationFields.py": "b9a26649e3172df05323c9faa2e7c7c0428406f20b36b5d851c8a2cb5f6cc45a",
+    "re\\automation\\InferenceGrid\\Authoring\\ReplayRetained.py": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+  },
+  "independent_files": 570,
+  "native_acceptance": "not_established",
+  "native_calls": 0,
+  "nonexact_caches": 505,
+  "previous_sha256": "93d4019a536fbb7e1ce54b36de740829ebc621292023db9b43ca182ec1ecf647",
+  "previously_refused": {
+    "build": "34.4.1",
+    "checkpoint": "7d592e2b01488ac3f6de4f5b2ab1d07e62571b8dc2d7c6480085dcd0f0ae1471",
+    "expected": {
+      "both_directions": false,
+      "depth1_m": 0.0011875,
+      "depth2_m": 0,
+      "end1": 0,
+      "end2": 0,
+      "end_reference_name": null,
+      "end_reference_type": 0,
+      "from_type": 3,
+      "kind": "extrude",
+      "merge": false,
+      "offset_m": 0.008,
+      "offset_reverse": false,
+      "reverse_direction": false,
+      "selected_profile_topology": null,
+      "thickness1_m": 0,
+      "thickness2_m": 0,
+      "thin": false,
+      "thin_type": -1
+    },
+    "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+    "native": {
+      "body_count": 1,
+      "center_of_mass_mm": [
+        20,
+        10,
+        8.593749999999998
+      ],
+      "volume_mm3": 949.9999999999994
+    },
+    "source": "a4f45fe99d0352cd046550db97b2156a92579f5eedb8accb01b123fd77a4e38b",
+    "status": "verified",
+    "trace": {
+      "boss": {
+        "atom_end": 13428,
+        "body_atom_id": 101,
+        "choosers": {
+          "cap_aliases": [
+            {
+              "body": 13152,
+              "cap_object": 265,
+              "classifier": 0,
+              "edge_objects": [
+                268,
+                270,
+                272,
+                274
+              ],
+              "end": 13222,
+              "object_index": 290,
+              "offset": 13150
+            },
+            {
+              "body": 13224,
+              "cap_object": 277,
+              "classifier": 0,
+              "edge_objects": [
+                279,
+                281,
+                283,
+                285
+              ],
+              "end": 13294,
+              "object_index": 291,
+              "offset": 13222
+            }
+          ],
+          "caps": [
+            {
+              "body": 12665,
+              "classifier": 0,
+              "edges": [
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12798,
+                  "feature_id": 34,
+                  "feature_ref_object": 269,
+                  "file_ref_object": 243,
+                  "object_index": 268,
+                  "occurrence": 4,
+                  "offset": 12751,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12818,
+                  "feature_id": 34,
+                  "feature_ref_object": 271,
+                  "file_ref_object": 243,
+                  "object_index": 270,
+                  "occurrence": 3,
+                  "offset": 12798,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12838,
+                  "feature_id": 34,
+                  "feature_ref_object": 273,
+                  "file_ref_object": 243,
+                  "object_index": 272,
+                  "occurrence": 2,
+                  "offset": 12818,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12858,
+                  "feature_id": 34,
+                  "feature_ref_object": 275,
+                  "file_ref_object": 243,
+                  "object_index": 274,
+                  "occurrence": 1,
+                  "offset": 12838,
+                  "time_word": 1796864193
+                }
+              ],
+              "end": 12880,
+              "object_index": 263,
+              "offset": 12648,
+              "primary": {
+                "class": "moEndFaceSurfIdRep_c",
+                "end": 12751,
+                "feature_id": 34,
+                "feature_ref_object": 266,
+                "file_ref_object": 243,
+                "object_index": 265,
+                "occurrence": 0,
+                "offset": 12703,
+                "time_word": 1796864193
+              }
+            },
+            {
+              "body": 12882,
+              "classifier": 0,
+              "edges": [
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12964,
+                  "feature_id": 34,
+                  "feature_ref_object": 280,
+                  "file_ref_object": 243,
+                  "object_index": 279,
+                  "occurrence": 4,
+                  "offset": 12944,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 12984,
+                  "feature_id": 34,
+                  "feature_ref_object": 282,
+                  "file_ref_object": 243,
+                  "object_index": 281,
+                  "occurrence": 1,
+                  "offset": 12964,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 13004,
+                  "feature_id": 34,
+                  "feature_ref_object": 284,
+                  "file_ref_object": 243,
+                  "object_index": 283,
+                  "occurrence": 2,
+                  "offset": 12984,
+                  "time_word": 1796864193
+                },
+                {
+                  "class": "moFromSktEntSurfIdRep_c",
+                  "end": 13024,
+                  "feature_id": 34,
+                  "feature_ref_object": 286,
+                  "file_ref_object": 243,
+                  "object_index": 285,
+                  "occurrence": 3,
+                  "offset": 13004,
+                  "time_word": 1796864193
+                }
+              ],
+              "end": 13046,
+              "object_index": 276,
+              "offset": 12880,
+              "primary": {
+                "class": "moEndFaceSurfIdRep_c",
+                "end": 12944,
+                "feature_id": 34,
+                "feature_ref_object": 278,
+                "file_ref_object": 243,
+                "object_index": 277,
+                "occurrence": 1,
+                "offset": 12920,
+                "time_word": 1796864193
+              }
+            }
+          ],
+          "centre": {
+            "centre_and_scale": [
+              0.02,
+              0.01,
+              0.00559375,
+              0.04473712279807453
+            ],
+            "centre_object": 288
+          },
+          "end": 13356,
+          "primary_object": 261,
+          "repeated_centre_object": 292,
+          "repeated_object": 289
+        },
+        "depth_display": {
+          "cached_metres": [
+            0.0011874999999999993,
+            0.0011875
+          ],
+          "dimension": {
+            "end": 14744,
+            "metres": 0.0011875,
+            "native_dimension_id": 29,
+            "object_index": 300,
+            "offset": 14170,
+            "parameter_name": "D1",
+            "parameter_object": 301,
+            "value_offset": 14240
+          },
+          "end": 15274,
+          "favorite_object": 303,
+          "handle": {
+            "object_index": 298,
+            "offset": 14037
+          },
+          "object_index": 296,
+          "offset": 13479
+        },
+        "end": 17154,
+        "end_specification": {
+          "conditions": [
+            0,
+            0
+          ],
+          "depth_dimension_class": 217,
+          "depth_dimension_offset": 13479,
+          "direction": 0,
+          "flip": 0,
+          "object_index": 295,
+          "offset": 13438,
+          "single_end": 1
+        },
+        "file_ref_object": 243,
+        "from_end_object": 305,
+        "name": "RecipeFeature",
+        "native_feature_id": 34,
+        "next_map_index": 312,
+        "object_index": 258,
+        "offset": 12374,
+        "partition_object": 293,
+        "partition_state": 29,
+        "profile_object": 176,
+        "profile_ref_offset": 12453,
+        "second_depth_display": null,
+        "start_display": {
+          "cached_metres": [
+            0.008,
+            0.008
+          ],
+          "dimension": {
+            "end": 16588,
+            "metres": 0.008,
+            "native_dimension_id": 33,
+            "object_index": 308,
+            "offset": 16042,
+            "parameter_name": "D19",
+            "parameter_object": 309,
+            "value_offset": 16084
+          },
+          "end": 17118,
+          "favorite_object": 311,
+          "handle": {
+            "object_index": 307,
+            "offset": 15933
+          },
+          "object_index": 306,
+          "offset": 15375
+        },
+        "start_mode": 5,
+        "start_reversed": false,
+        "stream_end": 17158,
+        "transfer_object": 58
+      },
+      "displays": [
+        {
+          "cache_end": 14836,
+          "cache_offset": 14744,
+          "copies": [
+            0.0011874999999999993,
+            0.0011875
+          ],
+          "parameter": {
+            "end": 14744,
+            "metres": 0.0011875,
+            "native_dimension_id": 29,
+            "object_index": 300,
+            "offset": 14170,
+            "parameter_name": "D1",
+            "parameter_object": 301,
+            "value_offset": 14240
+          },
+          "reference": {
+            "points_metres": [
+              0.04,
+              0.02,
+              0.008,
+              0.04,
+              0.02,
+              0.0091875,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "points_offset": 14272,
+            "vectors": [
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "cache_end": 16680,
+          "cache_offset": 16588,
+          "copies": [
+            0.008,
+            0.008
+          ],
+          "parameter": {
+            "end": 16588,
+            "metres": 0.008,
+            "native_dimension_id": 33,
+            "object_index": 308,
+            "offset": 16042,
+            "parameter_name": "D19",
+            "parameter_object": 309,
+            "value_offset": 16084
+          },
+          "reference": {
+            "points_metres": [
+              0.04,
+              0.02,
+              0.0,
+              0.04,
+              0.02,
+              0.008,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "points_offset": 16116,
+            "vectors": [
+              0.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "resolved_sha256": "f6ec1ccb73fd1c4c31ada3fbba231c10041e7865a80cc8ee3c2fde84ffd50834"
+    }
+  },
+  "reader": "23832bf9c99507955dd5d20430c35df98cfc8b34",
+  "report_sha256": "79ac1af2ae64a2dd1e8cd2d59be770a92399481c8cd7b0d3b222bc307ac73c19",
+  "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
+  "summarizer_sha256": "c0995de6a26724d4192b10251db6e878adddcebc71e7a03e52de8908795bff26",
+  "task": "A08b-AutoResolve-DepthCache",
+  "ulps": {
+    "-1.0": 436,
+    "-3.0": 1,
+    "0.0": 655,
+    "1.0": 68
+  },
+  "verified": 580
+}

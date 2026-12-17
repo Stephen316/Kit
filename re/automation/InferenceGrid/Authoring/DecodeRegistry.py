@@ -7,9 +7,10 @@
 # to you under it immediately and permanently.
 
 import sys
+import argparse
 import json
 import sqlite3
-from contextlib import closing
+from contextlib import closing, ExitStack
 from concurrent.futures import ProcessPoolExecutor
 from itertools import batched
 import DimensionPass
@@ -78,6 +79,9 @@ def Operation(rule, row):
 
 
 def Decode(worker, rule, row):
+    if worker == "typed-offset":
+        from TypedOffset import Decode as DecodeOffset
+        return DecodeOffset(row)
     if worker == "mirror":
         from InferenceGrid.Authoring.Mirror.VerifyRetained import Observe
         return [dict(source=sample["source"], checkpoint=sample["checkpoint"], fields=sample["decoded"])
@@ -135,7 +139,7 @@ def Compare(task):
     return digest(identity), record
 
 
-def Prepare(config):
+def Prepare(config, typed_offset=None):
     revision = Pin(ROOT)
     Clean(ROOT, revision)
     settings = Load(config)
@@ -184,6 +188,13 @@ def Prepare(config):
     unsupported = sorted(set(recipes) - {key.split("/")[-1] for key, _, _, _ in plans})
     identity = dict(revision=revision, reader=sdk, registry=digest(registry), sources=pins,
                     operations=digest(operations), unsupported=unsupported)
+    if typed_offset is not None:
+        typed_reader, typed_revision = typed_offset
+        Clean(typed_reader, typed_revision)
+        rule = dict(reader=typed_revision, revision=revision, owner="moFromEndSpec_c.f20",
+                    parameter="moLengthParameter_c.f58", cache="exact_or_axial_endpoint_subtraction")
+        plans.append(("typed/extrude-offset-start", "typed-offset", rule, recipes["extrude-offset-start"]))
+        identity["typed_offset"] = dict(reader=typed_revision, path=str(typed_reader), rule=digest(rule))
     return identity, plans, reader, settings, registry, operations
 
 
@@ -228,27 +239,37 @@ def Restore(output, identity, plans):
     return tasks, receipts, counts, coverage
 
 
-def Run(config, output, resume=False):
+def Run(config, output, resume=False, typed_offset=None, typed_only=False):
     output.mkdir(exist_ok=resume)
     Require(output.resolve() == output.absolute(), "redirected replay directory")
     with closing(sqlite3.connect(output / "Owner.sqlite3", timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
-        return Execute(config, output)
+        return Execute(config, output, typed_offset, typed_only)
 
 
-def Execute(config, output):
-    identity, plans, reader, settings, registry, operations = Prepare(config)
+def Execute(config, output, typed_offset=None, typed_only=False):
+    identity, plans, reader, settings, registry, operations = Prepare(config, typed_offset)
+    if typed_only:
+        Require(typed_offset is not None, "typed-only scope requires pinned reader")
+        plans = [p for p in plans if p[1] == "typed-offset"]
+        identity["scope"] = "typed-offset-only"
     guard = config.parent
     index = Path(settings["output"]) / "Rules.json"
     revision, sdk, pins, unsupported = (identity[k] for k in ("revision","reader","sources","unsupported"))
     tasks, receipts, counts, coverage = Restore(output, identity, plans)
     summary = dict(**identity, native_acceptance="not_established", coverage=coverage,
                    counts=counts, status="running")
-    with ProcessPoolExecutor(max_workers=4, initializer=Start, initargs=(reader,)) as pool:
+    with ExitStack() as stack:
+        pool = stack.enter_context(ProcessPoolExecutor(max_workers=4, initializer=Start, initargs=(reader,)))
+        typed_pool = (stack.enter_context(ProcessPoolExecutor(max_workers=1, initializer=Start,
+                      initargs=(typed_offset[0],))) if typed_offset is not None else None)
         for batch in batched(tasks, 16):
             Require(not (guard / "Stop.json").exists() and Load(config) == settings
                     and Load(index) == registry == Index(settings, guard), "guard or registry changed")
-            for token, record in pool.map(Compare, batch):
+            futures = [(typed_pool if task[1] == "typed-offset" else pool).submit(Compare, task)
+                       for task in batch]
+            for future in futures:
+                token, record = future.result()
                 Account(record, counts, coverage)
                 path = output / (token + ".json")
                 Require(path.name not in receipts, "duplicate rule and source")
@@ -260,6 +281,8 @@ def Execute(config, output):
             Publish(output / "Progress.json", summary)
     Clean(ROOT, revision)
     Clean(reader, sdk)
+    if typed_offset is not None:
+        Clean(*typed_offset)
     Require(Load(config) == settings and Load(index) == registry == Index(settings, guard)
             and Operations(settings, guard, pins, sdk) == operations
             and Candidates(Load(guard / "Status.json"), None)[2] == pins, "evidence changed")
@@ -272,5 +295,15 @@ def Execute(config, output):
 
 
 if __name__ == "__main__":
-    Require(len(sys.argv) == 3 or sys.argv[3:] == ["--resume"], "invalid replay arguments")
-    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]), len(sys.argv) == 4))
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--typed-offset-reader", type=Path)
+    parser.add_argument("--typed-offset-revision")
+    parser.add_argument("--typed-offset-only", action="store_true")
+    args = parser.parse_args()
+    Require(bool(args.typed_offset_reader) == bool(args.typed_offset_revision), "typed reader requires exact revision")
+    typed = ((args.typed_offset_reader.resolve(strict=True), args.typed_offset_revision)
+             if args.typed_offset_reader else None)
+    sys.exit(Run(args.config.resolve(strict=True), args.output, args.resume, typed, args.typed_offset_only))
