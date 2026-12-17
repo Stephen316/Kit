@@ -12,7 +12,12 @@ def reconcile(folder,entry,assets):
     raw=ReadBytes(folder/"document.json",256*1024*1024)
     receipt=json.loads(ReadBytes(folder/"receipt.json",256*1024*1024))
     Require(sha256(raw).hexdigest()==receipt["neutral_sha256"],"changed document")
-    definitions=json.loads(raw)["assembly"]["definitions"]["$tuple"]
+    assembly=json.loads(raw)["assembly"]
+    definitions=assembly["definitions"]["$tuple"]
+    for name,expected in entry["root_constraints"].items():
+        rows=[x for x in assembly[name]["$tuple"] if x["owner_definition_id"]==assembly["root_definition_id"]]
+        Require(rows==expected,"changed root "+name)
+    entry["root_constraint_counts"]={k:len(v) for k,v in entry.pop("root_constraints").items()}
     published={d["attributes"]["native_object_id"]:d for d in definitions}
     native=entry["definitions"]
     Require(len(published)==len(definitions)==len(native)+1 and

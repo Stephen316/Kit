@@ -31,6 +31,35 @@ def placements(model):
             suppressed=item.suppressed,hidden=item.hidden,order=item.order,transform_mm=matrix))
     return rows
 
+def constraints(model,archive):
+    from convert.adapters.solidworks.Core.Adapter import AsmMates,AsmDefinitionId
+    from interchange.serialization.EncodeData import ToData
+    definitions={x.object_id:x.object_id for x in model.definitions}
+    items={x.object_id:x.object_id for x in model.occurrences}
+    if len(definitions)!=len(model.definitions) or len(items)!=len(model.occurrences):
+        raise ValueError("duplicate native owner")
+    owner=AsmDefinitionId(model.root_definition_id)
+    if any(x.owner_definition_id!=model.root_definition_id for x in model.mate_lists):
+        raise ValueError("unexpected nested mate stream")
+    _,entities,rules,groups=AsmMates(model,((model,archive,definitions,items,"<memory>"),))
+    paths={"sldasm:instance:"+str(x.object_id):x for x in model.occurrences}
+    for entity in entities:
+        current=model.root_definition_id
+        for key in entity.instance_path:
+            item=paths[key]
+            if item.owner_definition_id!=current:
+                raise ValueError("broken mate occurrence chain")
+            current=item.definition_id
+    refs=[key for rule in rules for key in rule.entity_ids]
+    if sorted(refs)!=sorted(x.id for x in entities):
+        raise ValueError("unowned mate entity")
+    result={}
+    for name,rows in (("mate_entities",entities),("mates",rules),("mate_groups",groups)):
+        if len({x.id for x in rows})!=len(rows) or any(x.owner_definition_id!=owner for x in rows):
+            raise ValueError("ambiguous root mate ownership")
+        result[name]=[ToData(x) for x in rows]
+    return result
+
 def scan():
     spec=json.load(sys.stdin)
     manifest,raw=load_manifest(root/"re/automation/Corpus.json")
@@ -44,7 +73,8 @@ def scan():
             asset=pinned_asset(manifest,entries,path)
             content=read_pinned_blob(process,asset)
             try:
-                model=DecodeNativeAsm(SldprtArchive.from_bytes(content),include_tessellation=False)
+                archive=SldprtArchive.from_bytes(content)
+                model=DecodeNativeAsm(archive,include_tessellation=False)
                 definitions=[]
                 with tempfile.TemporaryDirectory() as work:
                     folder=Path(work).resolve()
@@ -59,7 +89,7 @@ def scan():
                         definitions.append(dict(id=d.object_id,kind=d.document_type,
                             configuration=d.configuration_name,name=PureWindowsPath(d.source_path).name,
                             source=logical))
-                entry=dict(root=model.root_definition_id,definitions=definitions)
+                entry=dict(root=model.root_definition_id,definitions=definitions,root_constraints=constraints(model,archive))
                 if path in spec.get("recover",[]):
                     entry["occurrences"]=placements(model)
                     entry["sdk"]=sha256(json.dumps(before[0],sort_keys=True,separators=(",",":")).encode()).hexdigest()
