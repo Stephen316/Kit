@@ -590,3 +590,5 @@ See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusio
 See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingOwnerTransfer.md) for per-file sketch, mirror and extrusion results.
 
 For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/WorkingComponentLibraries.md).
+
+For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
