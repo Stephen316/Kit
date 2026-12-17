@@ -2875,3 +2875,44 @@ See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/A
 
 Status: active. Owner: Codex. Project item: `PVTI_lADOFJcHKs4BtfoKzhSB1dE`, In Progress. Scope: deterministic grouping of unresolved reader findings from retained catalogue attempts, with one traced exemplar per finding and decoder revision. Dependencies: a retained authoring plan, submission roster, SQLite ledger and content-addressed receipt and result objects. Delivery: [PR #614](https://github.com/TryUniCAD/Kit/pull/614).
 Exit: show exact-path groups and qualification blockers on retained runs, verify content mismatches fail at the command boundary, and pass the normal PR and queue gates. Follow the [command and verification record](../../Changes/Research/Automation/CatalogueDecodeFindings.md). Decoder-rule repair, independent native acceptance and portable qualification remain separate open work.
+## A08-LocalLoaderEvidence
+
+Owner: Codex implementation child on `codex/local-loader-evidence`.
+Status: checking. Scope: a local, pinned REA 6.7.0/Ghidra loader-query capability and sanitized evidence contract.
+Base: main `218701b09`. Original delivery: [PR #542](https://github.com/TryUniCAD/Kit/pull/542). Consolidated delivery: [PR #608](https://github.com/TryUniCAD/Kit/pull/608) on `codex/loader-serializer-consolidated`; the original source tip remains an ancestor.
+Dependencies: licensed external SOLIDWORKS modules, verified local Ghidra 12.1.2 and Java 21, existing research evidence machinery.
+PR #541 remains open at `f8501360633bddacdc78becd75e7ef5b77941d0a`, targeting its own parent branch.
+This task does not inherit that branch or edit its investigator checkout.
+The parent owns native application capture. This child owns static analysis only.
+Exit: real target-bound REA query, retained local snapshot and project, guarded adapter process checks, independent P1/P2 source review and scoped publication.
+Remote CI, configured approval and native project synchronization remain unavailable as recorded by the parent.
+Decoder field rules, dynamic traces, model spending, new capture and CAD acceptance are outside this exit.
+The [source-bound proof](../../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records ten real process scenarios and two target-bound loader queries.
+The persistent project was saved separately because REA's Windows analysis database is ephemeral.
+The parent independently checked implementation head `d93a9cac1aea9bae3049fce33275473b60334792` and reported no P1/P2 issue within the bounded static-query contract.
+The subsequent per-query snapshot-retention repair has refreshed source-bound process evidence.
+The capability proof records exact source hashes. Formal configured approval and remote acceptance remain pending.
+
+## A08c-OwnerTrace
+
+Current PR 608 repair: two Java CodeQL findings prompted explicit row-arity and function-null guards. Existing source-bound configurations must be re-prepared. Earlier analyzer and process evidence retains its original source hashes; fresh Ghidra execution and current-head CI remain pending. See the [repair entry](../../Changes/Research/Loader/OwnerTraceCodeqlGuards.md).
+
+Status: checking. Owner: Codex serializer owner-chain implementation session, originally on `codex/serializer-owner-chain`. Consolidated delivery: [PR #608](https://github.com/TryUniCAD/Kit/pull/608) on `codex/loader-serializer-consolidated`; original [PR #544](https://github.com/TryUniCAD/Kit/pull/544) and its source tip remain recorded.
+Scope: authenticate five current model RTTI roots and expose fixed, budgeted local graph and field queries.
+Dependencies: PR 542 exact source `445c6db570163d7211cd3ececd5dbc35f7c5063c`, verified current model binding and a private exact-target project copy.
+PR 542 and PR 543 were refreshed on 2026-12-09; the original observation is retained. PR 542 and PR 544 remain open while consolidated delivery transfers; PR 543 remains separate and retains its exact source pin.
+This child does not change those checkouts or the parent journal of 131 model charges.
+Resource: static model analysis only; the parent owns native CAD and the separate archive-module analysis.
+Original delivery: [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery: [PR 608](https://github.com/TryUniCAD/Kit/pull/608); [change entry](../../Changes/Research/Loader/SerializerOwnerTracing.md).
+Exit: source-bound real-process scope, tamper, stale-handle and budget refusals, plus current-target field evidence and the exact unresolved owner edge.
+The [local acceptance record](../../../re/automation/OwnerTrace/Acceptance.json) retains source hashes and sanitized provenance.
+The 17-scenario baseline process proof passed at its recorded source hashes.
+The final five-action source delta passed for the current end specification, typed data references and unqualified predicates.
+The conservative complete attempt stopped at 24 actions; the registered process test and UTF-8 planning check also passed.
+The [findings](../../../re/automation/OwnerTrace/Findings.md) retain the exact unresolved active-display-to-driving-parameter join.
+Retained-control replay, runtime owner/cursor confirmation, decoder qualification and every CAD acceptance condition remain open.
+Native project synchronization and formal remote review/Actions are unavailable under the supplied operator constraints.
+Pending project updates are the child claim, native In Progress status, agent/runner, delivery link and evidence readback.
+Remote readback at source commit `ec5a33bcbae015770f3434f0bf08c3cb705567cc` found a mergeable PR but no qualifying CI or configured approval.
+The external code-owner report failed; its accompanying review was skipped because the integration had no remaining credits.
+This child is not formally merge-ready, and no merge, queue enrollment or watch was requested.

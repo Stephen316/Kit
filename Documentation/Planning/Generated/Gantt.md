@@ -269,6 +269,7 @@ flowchart LR
   A08 --> A08-OwnedAttachRecovery
   A08-StartupRetryProfile["A08-StartupRetryProfile: Startup retry policy and profile"]
   A08 --> A08-StartupRetryProfile
+  A08c-OwnerTrace["A08c-OwnerTrace: Bounded local serializer owner tracing"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

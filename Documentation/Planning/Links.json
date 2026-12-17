@@ -1073,6 +1073,18 @@
       "TaskId": "A08-OwnedAttachRecovery",
       "Boundary": "Owned catalogue infrastructure recovery only; no native or conversion acceptance",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A08c-OwnerTrace",
+      "Boundary": "Bounded static owner-chain evidence only; retained replay, runtime semantics and CAD acceptance remain unqualified",
+      "Stages": {
+        "semantics": {
+          "Status": "checking",
+          "Evidence": "re/automation/OwnerTrace/Acceptance.json",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3078,8 +3090,8 @@
       "Area": "Infrastructure",
       "Dependencies": [],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
-      "Branch": "codex/local-loader-evidence",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/542",
+      "Branch": "codex/loader-serializer-consolidated",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608",
       "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR",
       "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"
     },
@@ -3174,6 +3186,21 @@
       "Exit": "Process evidence, review and scheduled native acceptance",
       "Blocker": "Configured approval, dedicated account and drained migration",
       "Details": "Documentation/Changes/Research/Capture/CaptureRecoveryClaimHistory.md"
+    },
+    {
+      "Id": "A08c-OwnerTrace",
+      "Name": "Bounded local serializer owner tracing",
+      "Status": "checking",
+      "Owner": "Codex serializer owner-chain implementation session",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/loader-serializer-consolidated",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608",
+      "Exit": "Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge",
+      "Blocker": "Native project synchronization and formal remote review or Actions unavailable under supplied operator constraints; runtime and retained-control qualification remain parent work"
     }
   ],
   "Dependencies": {

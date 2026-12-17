@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5135" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5171" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="5135" fill="#faf9f6"/>
+<rect width="1200" height="5171" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V5135" stroke="#dedbd5"/>
+<path d="M610.0 80V5171" stroke="#dedbd5"/>
 <text x="672.2" y="70">Tier 1</text>
-<path d="M672.2 80V5135" stroke="#dedbd5"/>
+<path d="M672.2 80V5171" stroke="#dedbd5"/>
 <text x="734.4" y="70">Tier 2</text>
-<path d="M734.4 80V5135" stroke="#dedbd5"/>
+<path d="M734.4 80V5171" stroke="#dedbd5"/>
 <text x="796.7" y="70">Tier 3</text>
-<path d="M796.7 80V5135" stroke="#dedbd5"/>
+<path d="M796.7 80V5171" stroke="#dedbd5"/>
 <text x="858.9" y="70">Tier 4</text>
-<path d="M858.9 80V5135" stroke="#dedbd5"/>
+<path d="M858.9 80V5171" stroke="#dedbd5"/>
 <text x="921.1" y="70">Tier 5</text>
-<path d="M921.1 80V5135" stroke="#dedbd5"/>
+<path d="M921.1 80V5171" stroke="#dedbd5"/>
 <text x="983.3" y="70">Tier 6</text>
-<path d="M983.3 80V5135" stroke="#dedbd5"/>
+<path d="M983.3 80V5171" stroke="#dedbd5"/>
 <text x="1045.6" y="70">Tier 7</text>
-<path d="M1045.6 80V5135" stroke="#dedbd5"/>
+<path d="M1045.6 80V5171" stroke="#dedbd5"/>
 <text x="1107.8" y="70">Tier 8</text>
-<path d="M1107.8 80V5135" stroke="#dedbd5"/>
+<path d="M1107.8 80V5171" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="54.2" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -443,4 +443,7 @@
 <text x="16" y="5104">A08-StartupRetryProfile · Startup retry policy and profile</text>
 <text x="16" y="5118" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="672.2" y="5093" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-StartupRetryProfile: Process evidence, review and scheduled native acceptance</title></rect>
+<text x="16" y="5140">A08c-OwnerTrace · Bounded local serializer owner tracing</text>
+<text x="16" y="5154" fill="#66615b" font-size="10">checking · Codex serializer owner-chain implementation session</text>
+<rect x="610.0" y="5129" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-OwnerTrace: Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge</title></rect>
 </g></svg>

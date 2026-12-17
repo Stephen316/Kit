@@ -1232,6 +1232,18 @@
       "TaskId": "A08-OwnedAttachRecovery",
       "Boundary": "Owned catalogue infrastructure recovery only; no native or conversion acceptance",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A08c-OwnerTrace",
+      "Boundary": "Bounded static owner-chain evidence only; retained replay, runtime semantics and CAD acceptance remain unqualified",
+      "Stages": {
+        "semantics": {
+          "Status": "checking",
+          "Evidence": "re/automation/OwnerTrace/Acceptance.json",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

@@ -67,6 +67,12 @@ Scope covers explicit typed revolution axis selection, the five-to-three host fa
 Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
 The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
 Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
+`A08-LocalLoaderEvidence` supplies a bounded local static-analysis capability under the
+[automation register](../Reference/Research/AutomationSteps.md#a08-localloaderevidence).
+It remains separate from PR #541 and the parent-owned native oracle.
+Original delivery is [PR #542](https://github.com/TryUniCAD/Kit/pull/542); consolidated delivery is [PR #608](https://github.com/TryUniCAD/Kit/pull/608), with current-head review and remote acceptance pending.
+The [source-bound proof](../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records real loader queries and ten process scenarios.
+This changes research tooling only. Production support and B02–B05 acceptance remain unchanged.
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
@@ -222,6 +228,15 @@ Model repair is not configured, and general native failure classification remain
 This delivery does not change the production snapshot or complete B13.
 
 ## Important gap boundaries
+
+### B03-SW-OWNER-TRACE
+
+`A08c-OwnerTrace` owns the bounded static model owner-chain tool on `codex/serializer-owner-chain`.
+Its original delivery is [PR 544](https://github.com/TryUniCAD/Kit/pull/544); consolidated delivery is [PR 608](https://github.com/TryUniCAD/Kit/pull/608).
+It depends on the exact PR 542 identity source and a verified current-target project copy.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-ownertrace) records resource ownership, delivery and exit evidence.
+It leaves parent native ownership, retained controls, decoder qualification and the B03 product boundary open.
+The [change entry](../Changes/Research/Loader/SerializerOwnerTracing.md) describes the standalone operator contract.
 
 ### B08-SW-ASSEMBLY-TESSELLATION
 
