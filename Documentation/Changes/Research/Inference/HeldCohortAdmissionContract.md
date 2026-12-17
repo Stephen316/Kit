@@ -1,0 +1,7 @@
+﻿# Held-cohort supervisor admission contract
+
+`HeldCohortAdmission.Admit` is an opt-in precharge contract for an existing supervisor. It requires the supervisor's pinned deployment to bind one policy, persistent ledger, guard, transition, overlap receipt and evidence report. It requires the entire original runnable capture set to have fresh cases and independently verified case bindings, since the current resume path cannot restrict claims to selected jobs. It checks stop, pause and active attempts and precharges the complete cohort atomically before handing control back to the existing supervisor launch gates. It does not launch a process. Missing or already charged ledgers hold, rather than resetting the allowance.
+
+The current transition producer does not provide independently verified bindings for every case, and the original Run37 jobs allow three attempts rather than one. The contract therefore cannot admit Run37; a controller-enforced single-attempt fence and a supported evidence-binding contract are still required. If a launch gate stops after precharge, the charges remain consumed for owner recovery. The persistent owner deployment and allowance directory must be protected against replacement.
+
+A fresh-process scratch check used the real Run37 roster and an explicit scratch allowance. The current pinned deployment did not bind that allowance, so admission held and the ledger retained zero charges. No native calls or shared writes occurred. A successful admission and completed launch were not tested.
