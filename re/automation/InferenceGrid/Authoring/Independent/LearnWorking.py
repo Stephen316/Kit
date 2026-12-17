@@ -64,17 +64,30 @@ def Apply(spec, source, pin, home):
                 rule = result["rule"]
                 state = "learned"
             Require(digest(rule)==item["rule"] and rule["build"]==build, "candidate needs fresh independent evidence")
-            if not db.execute("SELECT 1 FROM exposure WHERE token=? AND owner='training' LIMIT 1",
-                              ("archive:"+pin,)).fetchone():
+            matches = [(case, file) for case in report["qualified"][slot]["evidence"]
+                       for file in case["files"] if file["source"] == pin]
+            if matches:
+                Require(len(matches)==1, "ambiguous validation source")
+                case, file = matches[0]
+                args.build = build
+                # Project reopens each checkpoint, verifies ownership and checks the measured build.
+                projection = Project(args,db)
+                Require(projection["fields"] == file["fields"], "different validation projection")
+                projection["measured_source"] = dict(checkpoint=file["checkpoint"],source=case["source"],
+                    native=file["native"],build=build,archive=pin,fields=sorted(projection["fields"]),
+                    exposure="validation_replay")
+            elif db.execute("SELECT 1 FROM exposure WHERE worker=? AND token=? AND owner='training'",
+                            (item["worker"],"archive:"+pin)).fetchone():
+                retained = FrozenSource(args,db)
+                args.build = retained[-1]["build"]
+                projection = Project(args,db)
+                ConfirmSource(args,db,retained,projection)
+            else:
                 candidate = Decode(rule, raw, build)
                 Publish(folder/(pin+".proposal.json"), dict(source=pin, assumed_build=build,
                         fields=candidate, status="held", reason="independent build identity required"))
                 raise ValueError("unverified source build, candidate retained for investigation")
-            retained = FrozenSource(args,db)
-            args.build = retained[-1]["build"]
-            projection = Project(args,db)
             Require(Decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
-            ConfirmSource(args,db,retained,projection)
             Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
             if not cache.exists():
                 Publish(cache,rule)
