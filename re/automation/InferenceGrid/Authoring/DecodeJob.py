@@ -49,7 +49,10 @@ def collect(settings,workers,output):
             value=Hash(folder/name)
             Require(value==proof[key]==Hash(peer/name),"changed paired output")
             files[name]=value
-        documents[source]=dict(directory=folder.relative_to(output).as_posix(),sha256=files)
+        count=proof["unresolved"] if "unresolved" in proof else proof["counts"]["unresolved"]
+        Require(type(count) is int and count>=0,"invalid unresolved count")
+        if count:holds[source]=f"{count} unresolved reader findings"
+        documents[source]=dict(directory=folder.relative_to(output).as_posix(),sha256=files,unresolved=count)
     if "Parts.json" in reports:
         rows=Load(output/"Parts.json")["entries"]
         for source in settings["part_reads"]["assets"]:
@@ -74,7 +77,8 @@ def collect(settings,workers,output):
             if source not in documents:holds.setdefault(source,"missing paired publication")
     Require(all(Hash(output/n)==h for n,h in reports.items()),"changed evidence during indexing")
     return dict(config=digest(settings),state="held" if holds else "research",documents=documents,
-        reports=reports,holds=holds,portable_complete=False,native_acceptance="not_established")
+        reports=reports,holds=holds,revision=settings["revision"],snapshot=settings["snapshot"],
+        reader={k:v for k,v in (settings.get("assembly_reads") or settings["part_reads"]).items() if k!="assets"},portable_complete=False,native_acceptance="not_established")
 
 def main():
     from SuperviseResearch import Supervise
