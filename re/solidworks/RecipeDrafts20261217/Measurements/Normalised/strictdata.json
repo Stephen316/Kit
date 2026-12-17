@@ -230,7 +230,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/saved_observations/0"
@@ -298,7 +298,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/saved_observations/0"
@@ -336,7 +336,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/saved_observations/0"
@@ -353,7 +353,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/saved_observations/0"
@@ -370,7 +370,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
@@ -438,7 +438,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
@@ -476,7 +476,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
@@ -493,7 +493,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
@@ -510,7 +510,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/driving_edit/1"
@@ -527,7 +527,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/recompute/1"
@@ -595,7 +595,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/recompute/1"
@@ -633,7 +633,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/recompute/1"
@@ -650,7 +650,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/recompute/1"
@@ -667,7 +667,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/restore/1"
@@ -735,7 +735,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/restore/1"
@@ -773,7 +773,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/restore/1"
@@ -790,7 +790,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:native-metadata/restore/1"
@@ -807,7 +807,7 @@
         "expression": "alternate_width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/saved_observations/0"
@@ -875,7 +875,7 @@
         "expression": "[(alternate_width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/saved_observations/0"
@@ -913,7 +913,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/saved_observations/0"
@@ -930,7 +930,7 @@
         "expression": "[alternate_width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/saved_observations/0"
@@ -964,7 +964,7 @@
         "expression": "alternate_width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/reopened_observations/0"
@@ -1032,7 +1032,7 @@
         "expression": "[(alternate_width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/reopened_observations/0"
@@ -1070,7 +1070,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/reopened_observations/0"
@@ -1087,7 +1087,7 @@
         "expression": "[alternate_width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/reopened_observations/0"
@@ -1121,7 +1121,7 @@
         "expression": "(alternate_width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/driving_edit/1"
@@ -1138,7 +1138,7 @@
         "expression": "(alternate_width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/recompute/1"
@@ -1206,7 +1206,7 @@
         "expression": "[((alternate_width_mm)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/recompute/1"
@@ -1244,7 +1244,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/recompute/1"
@@ -1261,7 +1261,7 @@
         "expression": "[(alternate_width_mm)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/recompute/1"
@@ -1295,7 +1295,7 @@
         "expression": "alternate_width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/restore/1"
@@ -1363,7 +1363,7 @@
         "expression": "[(alternate_width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/restore/1"
@@ -1401,7 +1401,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/restore/1"
@@ -1418,7 +1418,7 @@
         "expression": "[alternate_width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:alternate-configuration-cache/restore/1"
@@ -1452,7 +1452,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/saved_observations/0"
@@ -1520,7 +1520,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/saved_observations/0"
@@ -1558,7 +1558,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/saved_observations/0"
@@ -1575,7 +1575,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/saved_observations/0"
@@ -1592,7 +1592,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/reopened_observations/0"
@@ -1660,7 +1660,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/reopened_observations/0"
@@ -1698,7 +1698,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/reopened_observations/0"
@@ -1715,7 +1715,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/reopened_observations/0"
@@ -1732,7 +1732,7 @@
         "expression": "(width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/driving_edit/1"
@@ -1749,7 +1749,7 @@
         "expression": "(width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/recompute/1"
@@ -1817,7 +1817,7 @@
         "expression": "[((width_mm)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/recompute/1"
@@ -1855,7 +1855,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/recompute/1"
@@ -1872,7 +1872,7 @@
         "expression": "[(width_mm)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/recompute/1"
@@ -1889,7 +1889,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/restore/1"
@@ -1957,7 +1957,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/restore/1"
@@ -1995,7 +1995,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/restore/1"
@@ -2012,7 +2012,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:display-tessellation/restore/1"
@@ -2029,7 +2029,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/saved_observations/0"
@@ -2097,7 +2097,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/saved_observations/0"
@@ -2135,7 +2135,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/saved_observations/0"
@@ -2152,7 +2152,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/saved_observations/0"
@@ -2169,7 +2169,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/reopened_observations/0"
@@ -2237,7 +2237,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/reopened_observations/0"
@@ -2275,7 +2275,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/reopened_observations/0"
@@ -2292,7 +2292,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/reopened_observations/0"
@@ -2309,7 +2309,7 @@
         "expression": "(width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/driving_edit/1"
@@ -2326,7 +2326,7 @@
         "expression": "(width_mm)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/recompute/1"
@@ -2394,7 +2394,7 @@
         "expression": "[((width_mm)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/recompute/1"
@@ -2432,7 +2432,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/recompute/1"
@@ -2449,7 +2449,7 @@
         "expression": "[(width_mm)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/recompute/1"
@@ -2466,7 +2466,7 @@
         "expression": "width_mm"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/restore/1"
@@ -2534,7 +2534,7 @@
         "expression": "[(width_mm)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/restore/1"
@@ -2572,7 +2572,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/restore/1"
@@ -2589,7 +2589,7 @@
         "expression": "[width_mm,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:thumbnail/restore/1"
@@ -2606,7 +2606,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/saved_observations/0"
@@ -2674,7 +2674,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/saved_observations/0"
@@ -2712,7 +2712,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/saved_observations/0"
@@ -2729,7 +2729,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/saved_observations/0"
@@ -2763,7 +2763,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/reopened_observations/0"
@@ -2831,7 +2831,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/reopened_observations/0"
@@ -2869,7 +2869,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/reopened_observations/0"
@@ -2886,7 +2886,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/reopened_observations/0"
@@ -2920,7 +2920,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/driving_edit/1"
@@ -2954,7 +2954,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/recompute/1"
@@ -3022,7 +3022,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/recompute/1"
@@ -3060,7 +3060,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/recompute/1"
@@ -3077,7 +3077,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/recompute/1"
@@ -3111,7 +3111,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/restore/1"
@@ -3179,7 +3179,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/restore/1"
@@ -3217,7 +3217,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/restore/1"
@@ -3234,7 +3234,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:annotation-layout/restore/1"
@@ -3268,7 +3268,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/saved_observations/0"
@@ -3336,7 +3336,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/saved_observations/0"
@@ -3374,7 +3374,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/saved_observations/0"
@@ -3391,7 +3391,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/saved_observations/0"
@@ -3442,7 +3442,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/reopened_observations/0"
@@ -3510,7 +3510,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/reopened_observations/0"
@@ -3548,7 +3548,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/reopened_observations/0"
@@ -3565,7 +3565,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/reopened_observations/0"
@@ -3616,7 +3616,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/driving_edit/1"
@@ -3667,7 +3667,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/recompute/1"
@@ -3735,7 +3735,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/recompute/1"
@@ -3773,7 +3773,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/recompute/1"
@@ -3790,7 +3790,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/recompute/1"
@@ -3841,7 +3841,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/restore/1"
@@ -3909,7 +3909,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/restore/1"
@@ -3947,7 +3947,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/restore/1"
@@ -3964,7 +3964,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:font-and-arrow-settings/restore/1"
@@ -4015,7 +4015,7 @@
         "expression": "40.125"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/saved_observations/0"
@@ -4083,7 +4083,7 @@
         "expression": "[(40.125)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/saved_observations/0"
@@ -4121,7 +4121,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/saved_observations/0"
@@ -4138,7 +4138,7 @@
         "expression": "[40.125,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/saved_observations/0"
@@ -4172,7 +4172,7 @@
         "expression": "40.125"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/reopened_observations/0"
@@ -4240,7 +4240,7 @@
         "expression": "[(40.125)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/reopened_observations/0"
@@ -4278,7 +4278,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/reopened_observations/0"
@@ -4295,7 +4295,7 @@
         "expression": "[40.125,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/reopened_observations/0"
@@ -4329,7 +4329,7 @@
         "expression": "(40.125)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/driving_edit/1"
@@ -4363,7 +4363,7 @@
         "expression": "(40.125)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/recompute/1"
@@ -4431,7 +4431,7 @@
         "expression": "[((40.125)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/recompute/1"
@@ -4469,7 +4469,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/recompute/1"
@@ -4486,7 +4486,7 @@
         "expression": "[(40.125)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/recompute/1"
@@ -4520,7 +4520,7 @@
         "expression": "40.125"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/restore/1"
@@ -4588,7 +4588,7 @@
         "expression": "[(40.125)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/restore/1"
@@ -4626,7 +4626,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/restore/1"
@@ -4643,7 +4643,7 @@
         "expression": "[40.125,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:precision-and-formatting/restore/1"
@@ -4677,7 +4677,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/saved_observations/0"
@@ -4745,7 +4745,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/saved_observations/0"
@@ -4783,7 +4783,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/saved_observations/0"
@@ -4800,7 +4800,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/saved_observations/0"
@@ -4817,7 +4817,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/reopened_observations/0"
@@ -4885,7 +4885,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/reopened_observations/0"
@@ -4923,7 +4923,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/reopened_observations/0"
@@ -4940,7 +4940,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/reopened_observations/0"
@@ -4957,7 +4957,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/driving_edit/1"
@@ -4974,7 +4974,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/recompute/1"
@@ -5042,7 +5042,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/recompute/1"
@@ -5080,7 +5080,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/recompute/1"
@@ -5097,7 +5097,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/recompute/1"
@@ -5114,7 +5114,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/restore/1"
@@ -5182,7 +5182,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/restore/1"
@@ -5220,7 +5220,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/restore/1"
@@ -5237,7 +5237,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:save-history/restore/1"
@@ -5254,7 +5254,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/saved_observations/0"
@@ -5322,7 +5322,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/saved_observations/0"
@@ -5360,7 +5360,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/saved_observations/0"
@@ -5377,7 +5377,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/saved_observations/0"
@@ -5411,7 +5411,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/reopened_observations/0"
@@ -5479,7 +5479,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/reopened_observations/0"
@@ -5517,7 +5517,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/reopened_observations/0"
@@ -5534,7 +5534,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/reopened_observations/0"
@@ -5568,7 +5568,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/driving_edit/1"
@@ -5602,7 +5602,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/recompute/1"
@@ -5670,7 +5670,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/recompute/1"
@@ -5708,7 +5708,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/recompute/1"
@@ -5725,7 +5725,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/recompute/1"
@@ -5759,7 +5759,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/restore/1"
@@ -5827,7 +5827,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/restore/1"
@@ -5865,7 +5865,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/restore/1"
@@ -5882,7 +5882,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:unknown-record-retention/restore/1"
@@ -5916,7 +5916,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/saved_observations/0"
@@ -5984,7 +5984,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/saved_observations/0"
@@ -6022,7 +6022,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/saved_observations/0"
@@ -6039,7 +6039,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/saved_observations/0"
@@ -6073,7 +6073,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/reopened_observations/0"
@@ -6141,7 +6141,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/reopened_observations/0"
@@ -6179,7 +6179,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/reopened_observations/0"
@@ -6196,7 +6196,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/reopened_observations/0"
@@ -6230,7 +6230,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/driving_edit/1"
@@ -6264,7 +6264,7 @@
         "expression": "(40)+4"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/recompute/1"
@@ -6332,7 +6332,7 @@
         "expression": "[((40)+4)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/recompute/1"
@@ -6370,7 +6370,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/recompute/1"
@@ -6387,7 +6387,7 @@
         "expression": "[(40)+4,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/recompute/1"
@@ -6421,7 +6421,7 @@
         "expression": "40"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/restore/1"
@@ -6489,7 +6489,7 @@
         "expression": "[(40)/2,10,5]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/restore/1"
@@ -6527,7 +6527,7 @@
         ]
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/restore/1"
@@ -6544,7 +6544,7 @@
         "expression": "[40,20,10]"
       },
       "comparison": "absolute",
-      "tolerance": 1e-06,
+      "tolerance": 0.000001,
       "source": {
         "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
         "pointer": "/family:strictdata:external-embedded-data/restore/1"
@@ -6559,6 +6559,261 @@
       "unit": "characters",
       "expected": {
         "expression": "payload_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:external-embedded-data/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-saved-configuration_A_tag_length",
+      "phase": "saved",
+      "quantity": "configuration_A_tag_length",
+      "unit": "characters",
+      "expected": {
+        "expression": "property_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-reopened-configuration_A_tag_length",
+      "phase": "reopened",
+      "quantity": "configuration_A_tag_length",
+      "unit": "characters",
+      "expected": {
+        "expression": "property_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-edited-configuration_A_tag_length",
+      "phase": "edited",
+      "quantity": "configuration_A_tag_length",
+      "unit": "characters",
+      "expected": {
+        "expression": "property_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-recomputed-configuration_A_tag_length",
+      "phase": "recomputed",
+      "quantity": "configuration_A_tag_length",
+      "unit": "characters",
+      "expected": {
+        "expression": "property_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-restored-configuration_A_tag_length",
+      "phase": "restored",
+      "quantity": "configuration_A_tag_length",
+      "unit": "characters",
+      "expected": {
+        "expression": "property_length"
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-saved-non_X_content_character_count",
+      "phase": "saved",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-reopened-non_X_content_character_count",
+      "phase": "reopened",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-edited-non_Y_content_character_count",
+      "phase": "edited",
+      "quantity": "non_Y_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-recomputed-non_Y_content_character_count",
+      "phase": "recomputed",
+      "quantity": "non_Y_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:native-metadata",
+      "observation_id": "normalised-restored-non_X_content_character_count",
+      "phase": "restored",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:native-metadata/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:external-embedded-data",
+      "observation_id": "normalised-saved-non_X_content_character_count",
+      "phase": "saved",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:external-embedded-data/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:external-embedded-data",
+      "observation_id": "normalised-reopened-non_X_content_character_count",
+      "phase": "reopened",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:external-embedded-data/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:external-embedded-data",
+      "observation_id": "normalised-edited-non_Y_content_character_count",
+      "phase": "edited",
+      "quantity": "non_Y_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:external-embedded-data/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:external-embedded-data",
+      "observation_id": "normalised-recomputed-non_Y_content_character_count",
+      "phase": "recomputed",
+      "quantity": "non_Y_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/strictdata.draft.json",
+        "pointer": "/family:strictdata:external-embedded-data/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:strictdata:external-embedded-data",
+      "observation_id": "normalised-restored-non_X_content_character_count",
+      "phase": "restored",
+      "quantity": "non_X_content_character_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
       },
       "comparison": "absolute",
       "tolerance": 0,

@@ -7068,6 +7068,176 @@
         "pointer": "/family:custom:third-party-storage/restore/0"
       },
       "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-saved-payload_non_A_byte_count",
+      "phase": "saved",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-reopened-payload_non_A_byte_count",
+      "phase": "reopened",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-edited-payload_non_A_byte_count",
+      "phase": "edited",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-recomputed-payload_non_A_byte_count",
+      "phase": "recomputed",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:embedded-object",
+      "observation_id": "normalised-restored-payload_non_A_byte_count",
+      "phase": "restored",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:embedded-object/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-saved-payload_non_A_byte_count",
+      "phase": "saved",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/saved_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-reopened-payload_non_A_byte_count",
+      "phase": "reopened",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/reopened_observations/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-edited-payload_non_A_byte_count",
+      "phase": "edited",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-recomputed-payload_non_A_byte_count",
+      "phase": "recomputed",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:custom:third-party-storage",
+      "observation_id": "normalised-restored-payload_non_A_byte_count",
+      "phase": "restored",
+      "quantity": "payload_non_A_byte_count",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/custom.draft.json",
+        "pointer": "/family:custom:third-party-storage/restore/0"
+      },
+      "status": "unverified"
     }
   ],
   "gaps": [
