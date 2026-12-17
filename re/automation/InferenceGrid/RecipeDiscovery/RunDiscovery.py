@@ -23,6 +23,7 @@ def RunDiscovery():
     Parser.add_argument("--exclude", action="append", default=[])
     Parser.add_argument("--limit", type=int, default=128)
     Parser.add_argument("--output", type=Path, required=True)
+    Parser.add_argument("--draft-cases",action="store_true",help="also compile offline proposals for unwritten scopes")
     Args = Parser.parse_args()
     try:
         Catalogue = ReadCatalogue(Args.catalogue, Args.catalogue_sha256)
@@ -33,6 +34,11 @@ def RunDiscovery():
         else:
             Report = GenerateRecipes(Catalogue, Args.revision, Args.mode, Args.grid,
                                      Args.seen, Args.exclude, Args.limit)
+        if Args.draft_cases:
+            if Args.revision is not None:
+                raise ValueError("offline drafts cannot be mixed with authoring cases")
+            from InferenceGrid.RecipeDiscovery.DraftCases import CompileDrafts
+            Report["draft_cases"]=CompileDrafts(Report)
         Raw = dumps(Report, sort_keys=True, indent=2, allow_nan=False) + "\n"
         Args.output.parent.mkdir(parents=True, exist_ok=True)
         with Args.output.open("x", encoding="utf-8", newline="\n") as Stream:
