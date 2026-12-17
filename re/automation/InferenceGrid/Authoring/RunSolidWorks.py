@@ -69,6 +69,8 @@ for source, item in data["documents"].items():
     if "timeline_candidates" in item:
         labels=item["timeline_candidates"]
         rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "sketch_candidates" in item:
+        rows.append("  sketch candidate " + json.dumps(item["sketch_candidates"]))
     if "sketch_lengths" in item:
         lengths=item["sketch_lengths"]
         rows.append("  sketch lengths " + lengths["status"] + " " + lengths.get("reason",""))

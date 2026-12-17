@@ -243,6 +243,9 @@ def Run(inputs, run, reader, learning=None):
                     labels=batch.get("timeline_learning",{}).get("results",{}).get(doc["sha256"])
                     if labels:
                         doc["timeline_candidates"]=labels
+                    sketch=batch.get("sketch_transfer",{}).get("targets",{}).get(doc["sha256"])
+                    if sketch:
+                        doc["sketch_candidates"]=sketch
                     lengths=batch.get("sketch_lengths",{}).get(doc["sha256"])
                     if lengths:
                         doc["sketch_lengths"]=lengths

@@ -21,7 +21,9 @@ def TrainingOnly(db, tokens):
                for token in tokens)
 
 
-def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None):
+def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None, *, training=None):
+    def exclusive(tokens):
+        return TrainingOnly(db,tokens) if training is None else tokens<=training
     from convert.adapters.solidworks import SldprtArchive
     run,identity,sample,history=row
     result=Result(run/"Store",history["jobs"][0],"capture.catalogue.solidworks.batch")
@@ -32,7 +34,7 @@ def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None):
             "wrong retained control")
     tokens=set(ControlTokens(sample["case"])) | {"source:"+digest(list(SourceKey(row)))}
     tokens.update("archive:"+item["sha256"] for item in proof["archives"].values())
-    Require(TrainingOnly(db,tokens), "control contains non-training or unrecorded evidence")
+    Require(exclusive(tokens), "control contains non-training or unrecorded evidence")
     if checkpoint_index is None:
         checkpoint_index={}
     if run not in checkpoint_index:
@@ -47,7 +49,7 @@ def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None):
                 index.setdefault(identity,[]).append(path.stem)
         checkpoint_index[run]=index
     checkpoints=checkpoint_index[run].get(key,[])
-    Require(len(checkpoints)==1 and TrainingOnly(db,{"checkpoint:"+checkpoints[0]}), "checkpoint not exclusively training")
+    Require(len(checkpoints)==1 and exclusive({"checkpoint:"+checkpoints[0]}), "checkpoint not exclusively training")
     tokens.add("checkpoint:"+checkpoints[0])
     role=proof["bundle_artifact"]
     data=Object(run/"Store",result["output_artifacts"][role]["sha256"],256*1024*1024)
@@ -55,10 +57,10 @@ def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None):
     for raw in sources.values():
         stream=SldprtArchive.from_bytes(raw).streams["Contents/Config-0-ResolvedFeatures"]
         resolved="resolved:"+sha256(stream).hexdigest()
-        Require(TrainingOnly(db,{resolved}), "resolved stream not exclusively training")
+        Require(exclusive({resolved}), "resolved stream not exclusively training")
         tokens.add(resolved)
     case=observe(row)
-    Require(set(case["tokens"])==tokens and TrainingOnly(db,tokens), "control exposure changed during preflight")
+    Require(set(case["tokens"])==tokens and exclusive(tokens), "control exposure changed during preflight")
     return case
 
 
@@ -157,6 +159,9 @@ def Learn(store_path, baseline, build):
         raw=ReadBytes(guard)
         Require(sha256(raw).hexdigest()==record["pins"][str(guard.resolve())], "native roster changed")
         groups,_,_=Candidates(json.loads(raw),None)
+        training=frozenset(r[0] for r in db.execute(
+            "select token from exposure group by token having min(owner)='training' and max(owner)='training'"))
+        checkpoints={}
         seen=set();cohorts={};held={}
         for recipe in ("P03","P04"):
             selected=[];held[recipe]=0
@@ -164,7 +169,7 @@ def Learn(store_path, baseline, build):
                         key=lambda r:tuple(SourceKey(r)))
             for row in rows:
                 try:
-                    case=Preflight(db,row)
+                    case=Preflight(db,row,checkpoint_index=checkpoints,training=training)
                     Require(seen.isdisjoint(case["tokens"]), "overlapping retained evidence")
                     seen.update(case["tokens"])
                     selected.append(case)

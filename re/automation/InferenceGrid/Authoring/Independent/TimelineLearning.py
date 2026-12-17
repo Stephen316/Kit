@@ -51,7 +51,7 @@ def Fit(groups,training,build,db):
         count=0
         for key,row in sorted(rows[recipe],key=lambda pair:pair[0])[:8]:
             try:
-                case=Preflight(db,row,TimelineCase,checkpoints)
+                case=Preflight(db,row,TimelineCase,checkpoints,training=training)
                 tokens=set(case["tokens"])
                 Require(tokens<=training and used.isdisjoint(tokens),"unexposed or overlapping control")
                 baseline,=[s for s in case["samples"] if s["file"].lower().endswith("-baseline-a.sldprt")]

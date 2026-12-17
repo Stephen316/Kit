@@ -85,12 +85,27 @@ def Compile(spec, requests, db):
         from MeasuredSketchLengths import ProjectBatch as MeasureSketch
         sketches=MeasureSketch(sketch_paths,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])["results"]
     sketch_transfer={}
-    if sketch_paths:
+    if inputs:
         from SketchLengthTransfer import Learn as LearnSketch
         try:
             sketch_transfer=LearnSketch(Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
             sketch_transfer=dict(status="held",reason=str(exc)[:240])
+    if sketch_transfer.get("transfer"):
+        from SketchLengthProjection import FreezeCandidate
+        frozen=FreezeCandidate(sketch_transfer)
+        targets={pin:dict(path=inputs[pin]["path"],build=result["build"]) for pin,result in timelines.items()
+                 if result.get("status")=="measured_subset" and result.get("build")==spec["build"]}
+        sketch_transfer["program"]=frozen
+        if targets:
+            try:
+                result=subprocess.run([sys.executable,"-I","-B",here/"RunSketchProjection.py"],
+                    input=json.dumps([frozen,targets,spec["working_reader"]]).encode(),
+                    capture_output=True,timeout=120)
+                Require(result.returncode==0,result.stderr.decode(errors="replace")[-400:])
+                sketch_transfer["targets"]=json.loads(result.stdout)
+            except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+                sketch_transfer["projection_hold"]=str(exc)[:240]
     measured_targets=requests.pop("measured_boss",{})
     measured_boss={}
     if measured_targets:

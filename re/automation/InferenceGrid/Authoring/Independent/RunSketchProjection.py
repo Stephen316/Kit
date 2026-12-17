@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+"""Project transferred sketch bindings with the pinned working reader only."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+here=Path(__file__).resolve().parent
+sys.path[:0]=[str(here),str(here.parent),str(here.parents[2])]
+from SketchLengthProjection import Project
+
+if __name__=="__main__":
+    frozen,targets,reader=json.load(sys.stdin)
+    results={}
+    for pin,target in targets.items():
+        try:
+            results[pin]=Project(target["path"],pin,frozen["program"],frozen["sha256"],target["build"],reader)
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            results[pin]=dict(status="held",reason=str(exc)[:240],publication=False)
+    print(json.dumps(results,allow_nan=False))
