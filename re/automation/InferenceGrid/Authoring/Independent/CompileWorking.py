@@ -279,7 +279,7 @@ def Compile(spec, requests, db):
                         from DiscoverExtrusion import Discover
                         found=Discover(directory,Path(spec["store"])/"Exposure.sqlite3",profile["config"],
                                        profile["sha256"],model,state["source_pin"],snapshot,spec["working_reader"])
-                        if found and found["status"]=="requires_evidence_revalidation":
+                        if found:
                             frozen_path=Path(found["intent_path"])
                             frozen=json.loads(ReadBytes(frozen_path))
                             Require(sha256(ReadBytes(frozen_path)).hexdigest()==found["intent_sha256"],
@@ -288,10 +288,19 @@ def Compile(spec, requests, db):
                                     and frozen["pins"]["plans_sha256"]==spec["plans_sha256"]
                                     and all(frozen["source_pins"][k]==pins[k] for k in pins if k!="inputs"),
                                     "different recovered validation evidence")
+                            frozen_tokens={token for item in frozen["cases"] for token in item["tokens"]}
+                            if found["status"]=="reserved_inactive":
+                                Require(frozen_tokens.isdisjoint(exclusions)
+                                        and set(frozen["exclusion_tokens"])==exclusions
+                                        and output[recipe]["cases"]==frozen["cases"],
+                                        "inactive controls or exposure changed")
+                            Require(all(sha256(ReadBytes(Path(file))).hexdigest()==source
+                                        for source,file in paths.items()),"working inputs changed during recovery")
                             output[recipe]["cases"]=frozen["cases"]
                             claim=ledger.reserve(frozen_path,found["intent_sha256"])
                             intents[recipe]=dict(claim,path=str(frozen_path),sha256=found["intent_sha256"],
-                                frozen_revision=frozen["pins"]["revision"],resumed=True,owner_cases=found["cases"])
+                                frozen_revision=frozen["pins"]["revision"],resumed=True,owner_cases=found["cases"],
+                                original_inputs=frozen["source_pins"]["inputs"],current_inputs=pins["inputs"])
                             continue
                     cases=output[recipe]["cases"]
                     existing=ledger.prior_revision(cases)
