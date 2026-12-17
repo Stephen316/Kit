@@ -104,3 +104,33 @@ def Properties(doc,source,pin):
         Check("mass_record" not in info,"unexpected mass cache on file-only property scope")
         result.update(proof,status="decoded_file_and_configuration_only")
     return dict(result,**info)
+
+
+def AttachScopes(doc, evidence):
+    from dataclasses import replace
+    from interchange.Core.Common import FreezeMapping
+    Check(evidence["source"]==doc.source.sha256 and
+          evidence["status"] in ("decoded_empty_scopes","decoded_file_and_configuration_only"),
+          "unbound working property evidence")
+    owner=evidence["owner"]
+    config,=doc.configurations
+    native=config.attributes.get("native_configuration_id")
+    Check(type(native) is int and native==owner["native_configuration_id"]==0 and
+          config.id==owner["configuration_id"] and config.name==owner["name"],
+          "configuration owner differs from working property evidence")
+    metadata=dict(doc.metadata)
+    attributes=dict(config.attributes)
+    Check(metadata["solidworks.part_text_properties"]["status"]=="unsupported" and
+          "solidworks.research_property_scopes" not in metadata and
+          "custom_properties" not in attributes and
+          not {"custom_properties","document_summary"}.intersection(metadata),
+          "refusing to overwrite existing property fields")
+    Check(all(evidence[key]=={} for key in ("summary","custom","configuration_custom")),
+          "nonempty fields require a literal property reader")
+    metadata["document_summary"]=evidence["summary"]
+    metadata["custom_properties"]=evidence["custom"]
+    attributes["custom_properties"]=evidence["configuration_custom"]
+    metadata["solidworks.research_property_scopes"]={key:evidence[key] for key in
+        ("status","owner","source","manager","resolved","native_acceptance")}
+    return replace(doc,metadata=FreezeMapping(metadata),
+                   configurations=(replace(config,attributes=FreezeMapping(attributes)),))

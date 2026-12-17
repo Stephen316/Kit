@@ -22,8 +22,6 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     doc = SldprtAdapter().read(source, options)
     if doc.source.sha256 != expected or Hash(source) != expected:
         raise ValueError("input changed during decoding")
-    raw = doc.to_json(indent=None)
-    target.write_text(raw, encoding="utf-8")
     findings = [dict(code=d.code, message=d.message, severity=d.severity.value) for d in doc.diagnostics]
     components=[]
     if doc.assembly:
@@ -40,11 +38,19 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     properties=None
     if strict and source.suffix.lower()==".sldprt" and doc.metadata.get("solidworks.part_text_properties",{}).get("status")=="unsupported":
         sys.path.append(str(Path(__file__).parent))
-        from Independent.WorkingProperties import Properties
+        from Independent.WorkingProperties import Properties, AttachScopes
         try:
             properties=Properties(doc,source,expected)
         except (ValueError,TypeError,SyntaxError,KeyError,OSError) as exc:
             properties=dict(status="held",reason=str(exc)[:240])
+        else:
+            try:
+                doc=AttachScopes(doc,properties)
+                properties["attached"]=True
+            except (ValueError,TypeError,KeyError) as exc:
+                properties.update(attached=False,attachment_hold=str(exc)[:240])
+                findings.append(dict(code="property_attachment_held",message=str(exc)[:240],severity="warning"))
+    target.write_text(doc.to_json(indent=None),encoding="utf-8")
     cut=None
     if strict and any(s.attributes.get("family_code")==458 and s.attributes.get("operation_code")==2
                       for s in doc.feature_timeline):
