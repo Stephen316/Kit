@@ -80,3 +80,28 @@ def BindControls(status, guard, proposal):
             experiments={"P04":dict(cases=list(unique.values()),findings=[p["finding"] for p in plans])},
             tests=plans,evidence_sha256=digest(plans))
     return result
+
+def Transitions(directory,guard,snapshot,plans):
+    from ClassifyCompletedOverlap import Classify
+    from PrepareHeldTransition import Prepare
+    from WorkingExtrusionCapture import SaveProof
+    directory.mkdir(parents=True,exist_ok=True)
+    def save(value):
+        return SaveProof(directory,json.dumps(value,sort_keys=True,allow_nan=False).encode())
+    status=guard/"Status.json"
+    result={}
+    for name,evidence in plans.items():
+        proof=Classify(status,snapshot,name)
+        fresh={c["identity"] for c in proof["cases"] if c["semantic_fresh_in_registered_scope"]}
+        selected={c["identity"] for c in evidence["experiments"]["P04"]["cases"]}
+        if not selected or not selected<=fresh:
+            result[name]=dict(status="held",reason="no disjoint parked pair",capture_authorized=False)
+            continue
+        overlap,pin=save(proof)
+        source,key=save(evidence)
+        receipt=Prepare(status,snapshot,overlap,pin,source,key,name)
+        if set(receipt["exact_case_evidence"])!=selected:
+            raise ValueError("unbound original discovery case")
+        result[name]=dict(receipt,overlap_path=str(overlap),overlap_sha256=pin,
+                          evidence_path=str(source),evidence_sha256=key)
+    return result

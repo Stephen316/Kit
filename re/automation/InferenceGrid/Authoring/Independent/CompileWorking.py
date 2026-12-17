@@ -78,9 +78,11 @@ def Compile(spec, requests, db):
                                     used=used,claimed=claimed)
             proposal["requests"]=[BuildP04Request(c,snapshot) for c in proposal["cases"]]
             output["P04"]=proposal
-            from BindHeldCuts import BindControls
+            from BindHeldCuts import BindControls, Transitions
             try:
                 proposal["parked_discovery"]=BindControls(state,guard,proposal)
+                proposal["held_transitions"]=Transitions(Path(spec["p04_replay_cache"])/"Held",
+                    guard,snapshot,proposal["parked_discovery"])
             except (ValueError,TypeError,KeyError,OSError) as exc:
                 proposal["parked_hold"]=str(exc)[:240]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
@@ -348,6 +350,16 @@ if __name__=="__main__":
     Require(path.resolve(strict=True)==path,"redirected evidence store")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
         batch=Compile(spec,requests,db)
+    cut=batch["experiments"].get("P04",{})
+    if spec.get("cut_owner") and cut.get("contract")=="conditional-cut":
+        try:
+            result=subprocess.run([sys.executable,"-I","-B",here/"RunCutPair.py"],
+                input=json.dumps([spec["cut_owner"],cut,str(path),spec["build"]]).encode(),
+                capture_output=True,timeout=420)
+            Require(result.returncode==0,result.stderr.decode(errors="replace")[-400:])
+            cut["validation"]=json.loads(result.stdout)
+        except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+            cut["validation_hold"]=str(exc)[:400]
     if spec.get("extrusion_owner") and batch["extrusions"].get("intents"):
         try:
             subset={k:spec[k] for k in ("working_reader","extrusion_owner","extrusion_intents")}
