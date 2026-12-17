@@ -1,0 +1,7 @@
+﻿# Held-cohort cumulative case allowance
+
+`HeldCohortAllowance.CreatePolicy` creates a scratch policy for an explicit, nonnegative case budget and a specific held cohort, original supervisor snapshot, source, host and complete capture-job roster. There is no nonzero default. `HeldCohortAllowance` binds the policy to one persistent allowance directory. `start(job)` atomically charges the original whole batch by its case count before dispatch and refuses previously attempted or interrupted jobs. `seal(job)` requires a single completed original controller attempt and validates every case through the existing independent capture-evidence path. A sealed charge can be reused without another native call.
+
+This component neither changes the supervisor nor authorizes launch. The owner must retain the bound allowance directory, enforce all live guards and admission checks, and prevent creation of replacement policies from resetting an existing allowance. Destroying the entire directory destroys local accounting. Interrupted charges require owner recovery and remain consumed.
+
+Fresh-process scratch checks used the actual Run37 roster. A zero-case policy refused a batch. An explicitly configured 12-case test policy charged one original 12-case batch, refused a second batch, held restart of the unsealed charge, and refused sealing without a completed native attempt. No native calls or shared writes occurred; a successful seal was not tested.
