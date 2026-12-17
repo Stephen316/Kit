@@ -255,6 +255,57 @@ def Replay(config, settings, output, children, attempts):
     return dict(state="starting", summary="comparing retained archives")
 
 
+def Qualification(config, settings, output, children, attempts):
+    name = "independent_cohort"
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="checking independent native evidence")
+    spec = settings[name]
+    source = Path(spec["config"]).resolve(strict=True)
+    raw = ReadBytes(source)
+    Require(sha256(raw).hexdigest() == spec["sha256"], "cohort settings changed")
+    policy = json.loads(raw)
+    Require(policy["snapshot"] == settings["snapshot"] and policy["revision"] == settings["revision"]
+            and Path(policy["supervisor"]).resolve(strict=True).parent == config.parent,
+            "different native guard or runner")
+    mode = spec["mode"]
+    Require(mode in ("prepare","capture","resume"), "invalid independent capture mode")
+    path = Path(spec["output"])
+    Require(path.is_absolute() and path.parent.resolve(strict=True) == path.parent,
+            "invalid independent evidence directory")
+    result = path / "Validation.json"
+    if result.exists():
+        verdict = Load(result)
+        Require(verdict["baseline"] == policy["baseline"]
+                and verdict["snapshot_sha256"] == sha256(ReadBytes(path / "Snapshot.json")).hexdigest()
+                and Path(verdict["snapshot"]).resolve(strict=True) == path / "Snapshot.json",
+                "different qualification evidence")
+        passed = sorted(verdict["qualified"])
+        held = sorted(verdict["held"])
+        Require(not set(passed).intersection(held) and (passed or held), "invalid qualification roster")
+        return dict(state="held" if held else "research", summary=f"validation reports {len(passed)} qualified rules, {len(held)} held",
+                    qualified=passed, held=held, detail=str(result))
+    snapshot = path / "Snapshot.json"
+    if mode == "prepare" and snapshot.exists():
+        prior = Load(snapshot)
+        Require(prior["baseline"] == policy["baseline"] and prior["status"] == "prepared", "incomplete preparation")
+        return dict(state="research", summary="independent cases prepared", detail=str(snapshot))
+    if Busy(config.parent / "ProgressCapture" / "Owner.sqlite3"):
+        return dict(state="waiting for native owner", summary="independent capture owner busy")
+    marker = digest(dict(spec=spec, snapshot=settings["snapshot"]))
+    if attempts.get(name) == marker or (path.exists() and mode != "resume"):
+        return dict(state="held", summary="inspect previous independent admission", detail=str(path))
+    Require(mode != "resume" or snapshot.is_file(), "missing recovery checkpoint")
+    attempts[name] = marker
+    Publish(output / "Attempts.json", attempts)
+    with (output / "Qualification.log").open("ab") as log:
+        children[name] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("IndependentCohort.py"), source, path, "--"+mode,spec["sha256"]],
+            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="checking independent native evidence")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -329,6 +380,14 @@ def Supervise(config):
                         workers["retained_replay"] = Replay(config, settings, output, children, attempts)
                     except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                         workers["retained_replay"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("independent_cohort"):
+                workers = state["workers"]
+                if not any(workers[k]["state"] in ("running", "starting", "waiting for native owner")
+                           for k in settings["workers"]):
+                    try:
+                        workers["independent_cohort"] = Qualification(config, settings, output, children, attempts)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
+                        workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():

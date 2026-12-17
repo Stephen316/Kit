@@ -31,8 +31,9 @@ def Execute(command, root, path):
                               stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT).returncode
 
 
-def Run(config, output, live, resume=False):
+def Run(config, output, live, resume=False, expected=None):
     config_hash = Hash(config)
+    Require(expected is None or expected==config_hash, "supervisor authorization changed")
     settings = Read(config,config_hash)
     Worktree(ROOT, settings["revision"])
     supervisor = Path(settings["supervisor"])
@@ -68,6 +69,37 @@ def Run(config, output, live, resume=False):
         selection = output / "Selection"
         select = selector / "re/automation/InferenceGrid/Authoring/Independent/RunRefill.py"
         command = [select, "--supervisor", supervisor, "--store",settings["store"], "--baseline",settings["baseline"]]
+        previous_runs = []
+        requested = set()
+        qualified = set()
+        for prior_output in settings.get("prior_outputs", []):
+            root = Path(prior_output["path"])
+            prior_report = Read(root/"Validation.json",prior_output["validation_sha256"])
+            prior_selection = root/"Selection/Selection.json"
+            saved_selection = Read(prior_selection, prior_output["selection_sha256"])
+            prior_snapshot = Read(root/"Snapshot.json",prior_report["snapshot_sha256"])
+            Require(prior_snapshot["baseline"] == prior_report["baseline"] == saved_selection["baseline"]
+                    == settings["baseline"] and prior_snapshot["status"]=="returned",
+                    "different previous qualification")
+            command.extend(["--reserved",prior_selection])
+            requested.update(slot for slot in saved_selection["assigned"]
+                             if prior_report["held"].get(slot,{}).get("reason")=="new disjoint native validation cases required")
+            qualified.update(prior_report["qualified"])
+            requested.difference_update(qualified)
+            for entry in prior_snapshot["cohorts"]:
+                directory = Path(entry["run"])
+                if entry in previous_runs:
+                    continue
+                Require(directory.parent == root and entry["status"]=="returned"
+                        and entry["completed"]==Completed(entry)>0
+                        and Hash(directory/"CatalogueResult.json")==entry["result_sha256"]
+                        and all(Hash(directory/key)==value for key,value in entry["hashes"].items()),
+                        "prior admission or capture result changed")
+                previous_runs.append(entry)
+        if previous_runs:
+            Require(requested,"no eligible independent refill")
+            for slot in sorted(requested):
+                command.extend(["--slot",slot])
         import tempfile
         if resume:
             snapshot = Read(output/"Snapshot.json")
@@ -87,14 +119,18 @@ def Run(config, output, live, resume=False):
         Require(report["baseline"] == settings["baseline"] and report["snapshot_sha256"] == settings["snapshot"]
                 and report["source_revision"] == settings["selector_revision"]
                 and report["status"] == "ready_for_owner", "wrong selection")
+        Require(not previous_runs or set(report["assigned"]) <= requested, "unexpected refill slot")
         sample_count = sum(len(v) for v in report["batches"].values())
         Require(0 < sample_count <= settings["case_limit"] and
                 0 < len(report["batches"]) <= settings["batch_limit"] and
                 set(report["batches"]) <= {"qualification","holdout"}, "capture allowance exceeded")
-        entries = list(state["cohorts"])
-        last = state["last_refill_completed"]
+        entries = [*state["cohorts"],*previous_runs]
+        last = previous_runs[-1]["before"] if previous_runs else state["last_refill_completed"]
         if not resume:
             snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
+        if resume and snapshot["status"]=="returned":
+            Require(snapshot["cohorts"][:len(previous_runs)]==previous_runs,"different qualification history")
+            snapshot["cohorts"]=snapshot["cohorts"][len(previous_runs):]
         prior = {e["mode"]:e for e in snapshot["cohorts"]}
         Require(len(prior)==len(snapshot["cohorts"]) and set(prior)<=set(report["batches"]), "unexpected saved cohort")
         def Check(samples):
@@ -117,7 +153,7 @@ def Run(config, output, live, resume=False):
             if not samples:
                 continue
             previous = prior.get(mode)
-            folder = output / mode
+            folder = output / (mode+"-"+output.name if previous_runs else mode)
             if previous:
                 Require(previous["run"]==str(folder) and previous["source_pin"]==state["source_pin"]
                         and folder.resolve(strict=True)==folder
@@ -137,7 +173,6 @@ def Run(config, output, live, resume=False):
             policy = ParallelHost(deployment["generated_host_policy"], recovery/"State")
             host, receipt = policy.select(free_memory_bytes=Free(),budget=deployment["memory_admission"])
             Require(host and Hash(host)==receipt["sha256"], "no eligible host")
-            folder = output / mode
             run = capture/"re/automation/InferenceGrid/RunFeatureCatalogue.py"
             common = [run,"--directory",folder,"--batch-format","solidworks"]
             args = [*common,"--catalogue",capture/"re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
@@ -204,7 +239,12 @@ def Run(config, output, live, resume=False):
                     "native result roster changed")
             entry["verified"] = sum(x["native_verified"] is True for x in result["samples"].values())
             entry["result_sha256"] = Hash(folder/"CatalogueResult.json")
-        snapshot["status"]=("held" if any(e["status"]=="held" for e in entries[len(state["cohorts"]):]) else "returned") if live else "prepared"
+            Publish(output/"Snapshot.json",snapshot)
+        snapshot["status"]=("held" if any(e["status"]=="held" for e in snapshot["cohorts"]) else "returned") if live else "prepared"
+        if live:
+            snapshot["cohorts"] = previous_runs + snapshot["cohorts"]
+            Require(len(set(Path(e["run"]).name for e in snapshot["cohorts"]))==len(snapshot["cohorts"]),
+                    "duplicate native run name")
         Publish(output/"Snapshot.json",snapshot)
 
         if live:
@@ -234,5 +274,7 @@ def Verify(settings, output):
 
 
 if __name__ == "__main__":
-    Require(len(sys.argv)==4 and sys.argv[3] in ("--prepare","--capture","--resume"), "CONFIG OUTPUT --prepare or --capture")
-    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]!="--prepare",sys.argv[3]=="--resume"))
+    Require(len(sys.argv) in (4,5) and sys.argv[3] in ("--prepare","--capture","--resume"), "CONFIG OUTPUT --prepare or --capture")
+    if len(sys.argv)==5:
+        Read(Path(sys.argv[1]),sys.argv[4])
+    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]!="--prepare",sys.argv[3]=="--resume",sys.argv[4] if len(sys.argv)==5 else None))
