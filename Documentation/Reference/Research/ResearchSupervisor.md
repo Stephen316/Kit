@@ -572,3 +572,5 @@ Omit the comparison report to enable [automatic radius evidence selection](../..
 [Guarded working cycle](../../Changes/Research/Workers/SolidWorks/Extrusions/GuardedWorkingCycle.md) describes the two owner profiles, working SDK isolation and current holds.
 
 For parked P04 cases, follow [measured cut recovery](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredCutRecovery.md) before resuming the owner.
+
+For source build attribution see [working build receipts](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingBuildReceipts.md).
