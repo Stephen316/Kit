@@ -1,34 +1,22 @@
 {
   "family_counts": {
-    "configuration": {
-      "blocked": 0,
-      "provisional": 2,
-      "total": 10,
-      "unresolved": 8
-    },
-    "document": {
-      "blocked": 0,
-      "provisional": 5,
-      "total": 8,
-      "unresolved": 3
-    },
     "family:advancedmate": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 7,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:annotation": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 12,
       "total": 12,
-      "unresolved": 12
+      "unresolved": 0
     },
     "family:appearance": {
-      "blocked": 0,
-      "provisional": 0,
+      "blocked": 2,
+      "provisional": 8,
       "total": 10,
-      "unresolved": 10
+      "unresolved": 0
     },
     "family:assembly": {
       "blocked": 2,
@@ -44,27 +32,33 @@
     },
     "family:assemblypattern": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 7,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:assemblyrefs": {
-      "blocked": 0,
+      "blocked": 7,
       "provisional": 0,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:assemblyrepresentation": {
-      "blocked": 0,
+      "blocked": 7,
       "provisional": 0,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:baseview": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 7,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
+    },
+    "family:configuration": {
+      "blocked": 1,
+      "provisional": 9,
+      "total": 10,
+      "unresolved": 0
     },
     "family:custom": {
       "blocked": 0,
@@ -74,21 +68,27 @@
     },
     "family:cutlist": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 6,
       "total": 6,
-      "unresolved": 6
+      "unresolved": 0
+    },
+    "family:document": {
+      "blocked": 0,
+      "provisional": 8,
+      "total": 8,
+      "unresolved": 0
     },
     "family:drawing": {
       "blocked": 0,
-      "provisional": 3,
+      "provisional": 10,
       "total": 10,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:extended": {
-      "blocked": 0,
-      "provisional": 1,
+      "blocked": 1,
+      "provisional": 10,
       "total": 11,
-      "unresolved": 10
+      "unresolved": 0
     },
     "family:interchange": {
       "blocked": 0,
@@ -98,21 +98,21 @@
     },
     "family:mbd": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 10,
       "total": 10,
-      "unresolved": 10
+      "unresolved": 0
     },
     "family:mechanicalmate": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 8,
       "total": 8,
-      "unresolved": 8
+      "unresolved": 0
     },
     "family:mesh": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 10,
       "total": 10,
-      "unresolved": 10
+      "unresolved": 0
     },
     "family:mold": {
       "blocked": 0,
@@ -122,63 +122,75 @@
     },
     "family:motion": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 12,
       "total": 12,
-      "unresolved": 12
+      "unresolved": 0
+    },
+    "family:properties": {
+      "blocked": 2,
+      "provisional": 7,
+      "total": 9,
+      "unresolved": 0
     },
     "family:routing": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 15,
       "total": 15,
-      "unresolved": 15
+      "unresolved": 0
     },
     "family:scantothree": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 5,
       "total": 5,
-      "unresolved": 5
+      "unresolved": 0
     },
     "family:selection": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 8,
       "total": 8,
-      "unresolved": 8
+      "unresolved": 0
     },
     "family:simulation": {
-      "blocked": 0,
-      "provisional": 14,
+      "blocked": 1,
+      "provisional": 15,
       "total": 16,
-      "unresolved": 2
+      "unresolved": 0
     },
     "family:standardmate": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 8,
       "total": 8,
-      "unresolved": 8
+      "unresolved": 0
     },
     "family:state": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 8,
       "total": 8,
-      "unresolved": 8
+      "unresolved": 0
     },
     "family:strictdata": {
       "blocked": 0,
-      "provisional": 4,
+      "provisional": 10,
       "total": 10,
-      "unresolved": 6
+      "unresolved": 0
     },
     "family:structure": {
       "blocked": 0,
-      "provisional": 0,
+      "provisional": 7,
       "total": 7,
-      "unresolved": 7
+      "unresolved": 0
     },
     "family:symbols": {
-      "blocked": 0,
+      "blocked": 1,
       "provisional": 8,
       "total": 9,
-      "unresolved": 1
+      "unresolved": 0
+    },
+    "family:tables": {
+      "blocked": 0,
+      "provisional": 10,
+      "total": 10,
+      "unresolved": 0
     },
     "family:viewderived": {
       "blocked": 0,
@@ -194,24 +206,47 @@
     },
     "family:weldment": {
       "blocked": 3,
-      "provisional": 0,
+      "provisional": 6,
       "total": 9,
-      "unresolved": 6
-    },
-    "properties": {
-      "blocked": 0,
-      "provisional": 5,
-      "total": 9,
-      "unresolved": 4
-    },
-    "tables": {
-      "blocked": 0,
-      "provisional": 0,
-      "total": 10,
-      "unresolved": 10
+      "unresolved": 0
     }
   },
   "input_sha256": {
+    "Constraints/advancedmate.json": "551983a8e205dcc234d86a3ed401324b7592fc02a685cf78b81f7d929d321a22",
+    "Constraints/annotation.json": "ecd1e35d170b334d8064ba6e981f1132b8a8437ca7d2f3552956e1d4bb39c033",
+    "Constraints/appearance.json": "d2419b7ebbfb1dd737a1e574cc2638d0cc3d58ebff054d4d5c9ea9358e3e3829",
+    "Constraints/assembly.json": "0a00fde2d975772f05501c6cd2bffc17991c846ab2c0f7c1f797340337d78d15",
+    "Constraints/assemblyfeatures.json": "967ba3a54b3e70fe25ca8dd8c33af2be2f67cb8be7894ef3121e11ac2d229eb9",
+    "Constraints/assemblypattern.json": "ce8ac059b58e6c79cd82c0c57eb6cd6784835192b6f0acfb6e9c715aa24e212c",
+    "Constraints/assemblyrefs.json": "e0eb40b8f4fb75b58834f696f06329ce03cba5564ee5c27f09f866d6af8481ae",
+    "Constraints/assemblyrepresentation.json": "c1e99a5e37d2671eaa3d23f4d34cf6fd4c53e87e9e7ea93d759dfb963aca43ad",
+    "Constraints/baseview.json": "2b761decedafec00ff7c9e217b5d0e3b0d91ca77e85b0a503c560435eb45a78d",
+    "Constraints/configuration.json": "ebcaf804e9b59e274ce55dfabf5dc346275932b07eb5be72c8a75ab2e39f7b4f",
+    "Constraints/custom.json": "c7fc3175736f800b4fcac701ef42cfd9846f42107ed880f5769b27e6dd0dc726",
+    "Constraints/cutlist.json": "efe9a0d1415040e5437a89ca8427a9724a089337ee4bc9e64a85b432dc472f23",
+    "Constraints/document.json": "fc3f1abf7204f5be353a77ae0bde6677e4d385f6714a051d52dc34e30be52d26",
+    "Constraints/drawing.json": "d99bcc8456fab2e5398786464be166532ced42bd73e04962a194edfa15d1b1a5",
+    "Constraints/extended.json": "b68151260feb6bb69bd145b83aa94105d19894328d758463f9ad2fc47c5e1a92",
+    "Constraints/interchange.json": "5a73de80540c03eb91ad7657b05d81df9076833a130827b9d267730a57a5f701",
+    "Constraints/mbd.json": "391390c5ea7697b3d80599d5f78bb68b159cb7ef0893ab5b7e94145204b42213",
+    "Constraints/mechanicalmate.json": "3b7927e5671a04bb7d38b6bba3a87b6f7ab9e5f3c338b4f56f9ebc57f4130e45",
+    "Constraints/mesh.json": "e4eebf2b127b961bf931abf84a7fab389e05489172e6db3ecf0c6aa21563e03f",
+    "Constraints/mold.json": "72f7ca142f9c1e4c4ca1118abcfa3b597ae19f8357f603e619ae0bddaab9bd1a",
+    "Constraints/motion.json": "e97bb7f3236d8fc9ca7ed3507ea1077661e027f74a712c707c7ae914bee51518",
+    "Constraints/properties.json": "dc27d66dfa9d11ca8fe06fae2ad394b793fc6700069cde1f2b363010da7047be",
+    "Constraints/routing.json": "42378ad2a7bf7676c4a0dda61c6a915ebc572081062540ce1939927ae2c307d9",
+    "Constraints/scantothree.json": "f45ca61bb46ef440f2a37bcd95b676465d896b65851ea2f57e028515307b5935",
+    "Constraints/selection.json": "6d00e218444049a262c3c0f6743b930e1439736bdd2c31abff75c86b5ffdce3b",
+    "Constraints/simulation.json": "d5a62049c2564c88896330751a47e2a2401161710525553d8fec8eebc4a35f46",
+    "Constraints/standardmate.json": "a9418e1a8da9d8350e5b08db5bf5bf56221f835eccbec16c63b2fb53afab3569",
+    "Constraints/state.json": "379414c3d5610435b07aa1103c362ef2cdab33d9a3e871b4dec2d11f899bcf6e",
+    "Constraints/strictdata.json": "78dfa2244dd2cdf4d6eb4954993b24672851993cd6f61c27f3781085c349144c",
+    "Constraints/structure.json": "198441ebc7fbf53c26e74b78d44fe33b57ff0d859d89ab7b71f36636979e9721",
+    "Constraints/symbols.json": "6da61d94191ec6ae1d24292ef861b4aaccb63dd36476a072ff000831132ff5ee",
+    "Constraints/tables.json": "3fc257c14d2ada2d84d887b46e9715b74298809960949f9d45bd1483a5ef2161",
+    "Constraints/viewderived.json": "3416ea5e47473c9751779c0a23486ed49337aa31772f563906ed1645a578b451",
+    "Constraints/viewdisplay.json": "36df959a31d7333c0c64cf14289301a41317e4e36989c81148ee773678272da2",
+    "Constraints/weldment.json": "17a236dc49924f244d51495a0c7d0dea793e4b8d76ca7a716012ec69ff56222d",
     "advancedmate.draft.json": "82e21f3d62e166912d4ee5083cb8d22f1920ae895f5774621ab498a85e98726b",
     "annotation.draft.json": "c823d1f3d96c1a62955aa342cbe89f3d9e3473a5744796e43b0dfd7aa13065f4",
     "appearance.draft.json": "5fa93d152fe6d479939a5ed812cbeb1d482237423dc8afb905bd87b3dc40b210",
@@ -250,141 +285,555 @@
   },
   "schema": "kit-offline-draft-cases/partial-1",
   "scopes": {
+    "family:appearance:appearance": {
+      "proof": {
+        "control": "owner_scope",
+        "kind": "single-discrete-coverage",
+        "values": [
+          "part",
+          "body",
+          "face",
+          "feature"
+        ]
+      },
+      "scope": "family:appearance:appearance"
+    },
+    "family:appearance:display-mode": {
+      "proof": {
+        "control": "mode",
+        "kind": "single-discrete-coverage",
+        "values": [
+          "wireframe",
+          "hidden lines removed",
+          "shaded",
+          "shaded with edges"
+        ]
+      },
+      "scope": "family:appearance:display-mode"
+    },
     "family:assembly:component-instance": {
-      "controls": [
-        {
-          "control": "instance_count",
-          "eligible_count_upper_bound": 1,
-          "examples": [
-            1,
-            3,
-            7
-          ],
-          "excluded_in_domain": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            7
-          ],
-          "maximum": 7,
-          "minimum": 1,
-          "unit": "count"
-        }
-      ],
-      "draft": "Drafts/assembly.draft.json",
-      "pointer": "/family:assembly:component-instance",
-      "reasons": [
-        "domain cannot contain distinct variations and two disjoint held-out cases",
-        "fewer than two distinct held-out cases remain"
-      ],
+      "proof": {
+        "control": "instance_count",
+        "eligible_count": 1,
+        "excluded_in_domain": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 7,
+        "minimum": 1,
+        "required_count": 2,
+        "seen": [
+          1,
+          1,
+          3,
+          7
+        ]
+      },
       "scope": "family:assembly:component-instance"
     },
     "family:assembly:subassembly": {
-      "controls": [
-        {
-          "control": "nested_depth",
-          "eligible_count_upper_bound": 1,
-          "examples": [
-            1,
-            3,
-            7
-          ],
-          "excluded_in_domain": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            7
-          ],
-          "maximum": 7,
-          "minimum": 1,
-          "unit": "count"
-        }
-      ],
-      "draft": "Drafts/assembly.draft.json",
-      "pointer": "/family:assembly:subassembly",
-      "reasons": [
-        "domain cannot contain distinct variations and two disjoint held-out cases",
-        "fewer than two distinct held-out cases remain"
-      ],
+      "proof": {
+        "control": "nested_depth",
+        "eligible_count": 1,
+        "excluded_in_domain": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 7,
+        "minimum": 1,
+        "required_count": 2,
+        "seen": [
+          1,
+          1,
+          3,
+          7
+        ]
+      },
       "scope": "family:assembly:subassembly"
     },
+    "family:assemblyrefs:assembly-layout": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:assembly-layout"
+    },
+    "family:assemblyrefs:derived-assembly": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:derived-assembly"
+    },
+    "family:assemblyrefs:external-reference": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:external-reference"
+    },
+    "family:assemblyrefs:in-context-feature": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:in-context-feature"
+    },
+    "family:assemblyrefs:layout-sketch": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:layout-sketch"
+    },
+    "family:assemblyrefs:mate-reference": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:mate-reference"
+    },
+    "family:assemblyrefs:smart-component": {
+      "proof": {
+        "control": "owner_context",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "scope": "family:assemblyrefs:smart-component"
+    },
+    "family:assemblyrepresentation:alternate-position": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:alternate-position"
+    },
+    "family:assemblyrepresentation:display-state": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:display-state"
+    },
+    "family:assemblyrepresentation:large-design-review": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:large-design-review"
+    },
+    "family:assemblyrepresentation:lightweight-component": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:lightweight-component"
+    },
+    "family:assemblyrepresentation:resolved-component": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:resolved-component"
+    },
+    "family:assemblyrepresentation:simplified-configuration": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:simplified-configuration"
+    },
+    "family:assemblyrepresentation:speedpak": {
+      "proof": {
+        "control": "config_index",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:assemblyrepresentation:speedpak"
+    },
+    "family:configuration:configuration-specific-suppression": {
+      "proof": {
+        "control": "suppression_mask",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 3,
+        "minimum": 0,
+        "required_count": 1,
+        "seen": [
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "scope": "family:configuration:configuration-specific-suppression"
+    },
+    "family:extended:toolbox": {
+      "proof": {
+        "control": "nominal_diameter",
+        "kind": "single-discrete-coverage",
+        "values": [
+          3,
+          5,
+          8,
+          12
+        ]
+      },
+      "scope": "family:extended:toolbox"
+    },
+    "family:properties:configuration-property": {
+      "proof": {
+        "kind": "no-varied-controls"
+      },
+      "scope": "family:properties:configuration-property"
+    },
+    "family:properties:custom-property": {
+      "proof": {
+        "kind": "no-varied-controls"
+      },
+      "scope": "family:properties:custom-property"
+    },
+    "family:simulation:fixture": {
+      "proof": {
+        "control": "fixed_face_count",
+        "eligible_count": 1,
+        "excluded_in_domain": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 6,
+        "minimum": 1,
+        "required_count": 2,
+        "seen": [
+          1,
+          1,
+          2,
+          3
+        ]
+      },
+      "scope": "family:simulation:fixture"
+    },
+    "family:symbols:datum-feature-symbol": {
+      "proof": {
+        "control": "datum_identifier",
+        "kind": "single-discrete-coverage",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      "scope": "family:symbols:datum-feature-symbol"
+    },
     "family:weldment:groove-bead": {
-      "controls": [
-        {
-          "control": "groove_face_selection_count",
-          "eligible_count_upper_bound": 0,
-          "examples": [
-            2,
-            2,
-            2
-          ],
-          "excluded_in_domain": [
-            2
-          ],
-          "maximum": 2,
-          "minimum": 2,
-          "unit": "count"
-        }
-      ],
-      "draft": "Drafts/weldment.draft.json",
-      "pointer": "/family:weldment:groove-bead",
-      "reasons": [
-        "no numeric value remains after example exclusions"
-      ],
+      "proof": {
+        "control": "groove_face_selection_count",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          2
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 2,
+        "minimum": 2,
+        "required_count": 1,
+        "seen": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
       "scope": "family:weldment:groove-bead"
     },
     "family:weldment:trim-extend": {
-      "controls": [
-        {
-          "control": "boundary_selection_count",
-          "eligible_count_upper_bound": 0,
-          "examples": [
-            1,
-            1,
-            1
-          ],
-          "excluded_in_domain": [
-            1
-          ],
-          "maximum": 1,
-          "minimum": 1,
-          "unit": "count"
-        }
-      ],
-      "draft": "Drafts/weldment.draft.json",
-      "pointer": "/family:weldment:trim-extend",
-      "reasons": [
-        "no numeric value remains after example exclusions"
-      ],
+      "proof": {
+        "control": "boundary_selection_count",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 1,
+        "required_count": 1,
+        "seen": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "scope": "family:weldment:trim-extend"
     },
     "family:weldment:weld-bead": {
-      "controls": [
-        {
-          "control": "seam_selection_count",
-          "eligible_count_upper_bound": 0,
-          "examples": [
-            1,
-            1,
-            1
-          ],
-          "excluded_in_domain": [
-            1
-          ],
-          "maximum": 1,
-          "minimum": 1,
-          "unit": "count"
-        }
-      ],
-      "draft": "Drafts/weldment.draft.json",
-      "pointer": "/family:weldment:weld-bead",
-      "reasons": [
-        "no numeric value remains after example exclusions"
-      ],
+      "proof": {
+        "control": "seam_selection_count",
+        "eligible_count": 0,
+        "excluded_in_domain": [
+          1
+        ],
+        "kind": "integer-example-exclusion",
+        "maximum": 1,
+        "minimum": 1,
+        "required_count": 1,
+        "seen": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
       "scope": "family:weldment:weld-bead"
     }
   },

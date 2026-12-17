@@ -111,10 +111,11 @@ def generate(seed, revision, constraints_dir=HERE / 'Constraints'):
             raise ValueError(f'draft differs from source revision: {repo_path}')
         inputs[path.name] = hashlib.sha256(raw).hexdigest()
         family = json.loads(raw)
-        all_entries.extend((name, entry, family['_meta']['family'], path.name) for name, entry in sorted(family.items()) if name != '_meta')
+        family_name = 'family:' + family['_meta']['family'].removeprefix('family:')
+        all_entries.extend((name, entry, family_name, path.name) for name, entry in sorted(family.items()) if name != '_meta')
     constraint_entries, constraint_hashes = ConstraintCases.load(constraints_dir, {scope: (entry, family) for scope, entry, family, _ in all_entries})
     inputs.update(constraint_hashes)
-    audit = build_report(revision, 8)
+    audit = build_report(revision, 0)
     blocked = {item['scope']: item for item in audit['blocked']}
     variations, heldout, invalid, unparsed = {}, {}, {}, {}
     status = {}
@@ -127,17 +128,22 @@ def generate(seed, revision, constraints_dir=HERE / 'Constraints'):
         if scope in constraint_entries:
             blocked.pop(scope, None)
             spec, trees = constraint_entries[scope]
-            try:
-                points, reserved, outside, variation_counts, enum_limited = ConstraintCases.generate(scope, spec, trees, entry['examples'], seed)
-            except ValueError as error:
-                state = 'unresolved'
-                search_error = str(error)
+            proof = ConstraintCases.integer_block(spec, entry['examples'], trees) or ConstraintCases.discrete_block(spec, trees)
+            if proof:
+                state = 'blocked'
+                blocked[scope] = {'scope': scope, 'proof': proof}
             else:
-                state = 'provisional'
-                variations[scope] = {'controls': spec['controls'], 'variation_controls': spec['variation_controls'], 'fixed': spec.get('fixed', {}), 'variation_counts': variation_counts, 'cases': points}
-                payload = {'cases': reserved, 'enum-limited': enum_limited}
-                heldout[scope] = {**payload, 'sha256': digest(payload)}
-                invalid[scope] = {'cases': outside}
+                try:
+                    points, reserved, outside, variation_counts, enum_limited = ConstraintCases.generate(scope, spec, trees, entry['examples'], seed)
+                except ValueError as error:
+                    state = 'unresolved'
+                    search_error = str(error)
+                else:
+                    state = 'provisional'
+                    variations[scope] = {'controls': spec['controls'], 'variation_controls': spec['variation_controls'], 'fixed': spec.get('fixed', {}), 'variation_counts': variation_counts, 'cases': points}
+                    payload = {'cases': reserved, 'enum-limited': enum_limited}
+                    heldout[scope] = {**payload, 'sha256': digest(payload)}
+                    invalid[scope] = {'cases': outside}
         elif scope in blocked:
             state = 'blocked'
         elif len(controls) != 1:
@@ -170,6 +176,7 @@ def generate(seed, revision, constraints_dir=HERE / 'Constraints'):
         unparsed[scope] = {'status': state, 'setup': entry['setup'], 'control_notes': {c['name']: c.get('notes', '') for c in controls}, 'unresolved_questions': entry.get('unresolved_questions', []), 'limitation': 'Prose constraints, applicability, discrete domains and native legality are not evaluated.'}
         if scope in constraint_entries:
             unparsed[scope]['limitation'] = 'Only encoded constraints are evaluated; other prose and native legality remain unverified.'
+            unparsed[scope]['constraint_notes'] = constraint_entries[scope][0].get('notes', '')
         if search_error:
             unparsed[scope]['constraint_search'] = search_error
     metadata = {'schema': 'kit-offline-draft-cases/partial-1', 'source_revision': revision, 'seed': seed, 'input_sha256': inputs, 'family_counts': counts}

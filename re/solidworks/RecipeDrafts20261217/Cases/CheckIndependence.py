@@ -9,6 +9,7 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 import ConstraintCases
+from CheckFeasibility import build_report
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -47,16 +48,30 @@ def check(directory, constraints_dir=HERE / 'Constraints'):
             if scope != '_meta':
                 require(scope not in entries, f'duplicate scope: {scope}')
                 entries[scope] = entry
-                families[scope] = family['_meta']['family']
+                families[scope] = 'family:' + family['_meta']['family'].removeprefix('family:')
     constraints, hashes = ConstraintCases.load(constraints_dir, {scope: (entry, families[scope]) for scope, entry in entries.items()})
     require(all(v['input_sha256'].get(name) == value for name, value in hashes.items()), 'constraint input hash mismatch')
     require(set(v['input_sha256']) == {path.name for path in (ROOT / 'Drafts').glob('*.draft.json')} | set(hashes), 'input inventory mismatch')
     require(set(u['scopes']) == set(entries), 'scope inventory mismatch')
     statuses = {scope: item['status'] for scope, item in u['scopes'].items()}
     require(set(statuses.values()) <= {'blocked', 'provisional', 'unresolved'}, 'invalid scope status')
+    family_counts = {}
+    for scope, status in statuses.items():
+        counts = family_counts.setdefault(families[scope], {'total': 0, 'provisional': 0, 'blocked': 0, 'unresolved': 0})
+        counts['total'] += 1
+        counts[status] += 1
+    require(family_counts == v['family_counts'], 'family counts mismatch')
     selected = {s for s, status in statuses.items() if status == 'provisional'}
     require(selected == set(v['scopes']) == set(h['scopes']) == set(bad['scopes']), 'partial case inventory mismatch')
     require({s for s, status in statuses.items() if status == 'blocked'} == set(blocked['scopes']), 'blocked inventory mismatch')
+    fallback_proofs = {item['scope']: item for item in build_report(v['source_revision'], 0)['blocked']}
+    for scope in blocked['scopes']:
+        if scope in constraints:
+            spec, trees = constraints[scope]
+            proof = ConstraintCases.integer_block(spec, entries[scope]['examples'], trees) or ConstraintCases.discrete_block(spec, trees)
+            require(proof is not None and blocked['scopes'][scope] == {'scope': scope, 'proof': proof}, f'{scope}: invalid blocked proof')
+        else:
+            require(blocked['scopes'][scope] == fallback_proofs.get(scope), f'{scope}: invalid fallback blocked proof')
     for scope in sorted(selected):
         entry = entries[scope]
         if scope in constraints:
@@ -68,6 +83,7 @@ def check(directory, constraints_dir=HERE / 'Constraints'):
             controls, varied = spec['controls'], spec['variation_controls']
             examples = [case['values'] for case in entry['examples']]
             require(all(set(point) == set(controls) for point in points + reserved), f'{scope}: control set mismatch')
+            require(all(point[name] == spec['base'][name] for point in points + reserved for name in controls if name not in varied), f'{scope}: fixed control changed')
             require(len({canonical(point) for point in points}) == len(points) and len({canonical(point) for point in reserved}) == len(reserved), f'{scope}: duplicate points')
             require(all(all(ConstraintCases.valid_value(control, point[name]) for name, control in controls.items()) and all(ConstraintCases.evaluate(tree, point) for tree in trees) for point in points + reserved), f'{scope}: invalid valid-case point')
             numeric = [name for name in varied if controls[name]['type'] in ('integer', 'real')]
@@ -78,7 +94,8 @@ def check(directory, constraints_dir=HERE / 'Constraints'):
                 for values in itertools.product(*([controls[name]['min'], controls[name]['max']] for name in numeric)):
                     corner = {**spec['base'], **dict(zip(numeric, values))}
                     if all(ConstraintCases.evaluate(tree, corner) for tree in trees):
-                        require(corner in points, f'{scope}: valid corner missing')
+                        if corner not in points:
+                            require(any(q(point[name]) in ConstraintCases.excluded_values([p[name] for p in points + examples + [corner] if name in p]) for point in reserved for name in numeric), f'{scope}: valid corner omitted without independence conflict')
             for name in varied:
                 sweep = [point for point in points if all(point[other] == spec['base'][other] for other in controls if other != name)]
                 require(len({canonical(point[name]) for point in sweep}) == variations['variation_counts'][name], f'{scope}: variation count mismatch for {name}')
@@ -91,16 +108,22 @@ def check(directory, constraints_dir=HERE / 'Constraints'):
                     seen = {q(p[name]) for p in points + examples if name in p and type(p[name]) in (int, float)}
                     candidate = q(point[name])
                     require(candidate not in seen and all(candidate != (a+b)/2 and candidate != 2*a-b for a in seen for b in seen if a != b), f'{scope}: held-out numeric coordinate is not independent: {name}')
-            require(len(reserved) >= 2 or (holdout['enum-limited'] and not numeric), f'{scope}: insufficient held-out cases')
+            require(len(reserved) >= 2, f'{scope}: insufficient held-out cases')
             if discrete:
                 domains = [controls[name].get('values', [False, True]) for name in discrete]
                 seen = {tuple(point[name] for name in discrete) for point in points + examples if all(name in point and point[name] in values for name, values in zip(discrete, domains))}
-                total = math.prod(map(len, domains))
                 if holdout['enum-limited']:
-                    require(len(seen) == total, f'{scope}: enum-limited is not established')
+                    feasible = ConstraintCases.feasible_discrete(spec, trees, discrete, domains)
+                    require(feasible and set(feasible) <= seen, f'{scope}: enum-limited is not established')
                 else:
                     require(all(tuple(point[name] for name in discrete) not in seen for point in reserved), f'{scope}: held-out enum combination already seen')
             for name, control in controls.items():
+                if control['type'] in ('enum', 'boolean', 'text'):
+                    matches = [item for item in invalid['cases'] if item['rule'] == f'{name} outside_domain']
+                    require(len(matches) == 1, f'{scope}: invalid domain case missing: {name}')
+                    point = matches[0]['values']
+                    require(set(point) == set(controls) and not ConstraintCases.valid_value(control, point[name]) and all(ConstraintCases.valid_value(other, point[key]) for key, other in controls.items() if key != name), f'{scope}: invalid domain case changes other domains')
+                    continue
                 if control['type'] not in ('integer', 'real'):
                     continue
                 for side, compare in (('below_minimum', lambda value: value < control['min']), ('above_maximum', lambda value: value > control['max'])):
@@ -112,6 +135,10 @@ def check(directory, constraints_dir=HERE / 'Constraints'):
                         require(type(point[name]) is int and point[name] == control['min' if side == 'below_minimum' else 'max'] + (-1 if side == 'below_minimum' else 1), f'{scope}: integer invalid value is not adjacent')
             for index, rule in enumerate(spec['constraints']):
                 matches = [item for item in invalid['cases'] if item['rule'] == rule['expr'] and item.get('source') == rule['source']]
+                if len(matches) == 1 and 'proof' in matches[0]:
+                    proof = ConstraintCases.domain_entailment(trees[index], controls) or ConstraintCases.equivalent_rule(index, trees) or ConstraintCases.stronger_rule(index, trees)
+                    require(proof is not None and matches[0]['proof'] == proof, f'{scope}: invalid entailment proof: {rule["expr"]}')
+                    continue
                 require(len(matches) == 1 and not ConstraintCases.evaluate(trees[index], matches[0]['values']) and all(ConstraintCases.evaluate(tree, matches[0]['values']) for j, tree in enumerate(trees) if j != index), f'{scope}: constraint violation missing: {rule["expr"]}')
                 point = matches[0]['values']
                 require(set(point) == set(controls) and all(ConstraintCases.valid_value(control, point[name]) for name, control in controls.items()), f'{scope}: constraint violation outside a control domain')

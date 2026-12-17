@@ -1,7 +1,7 @@
 # Case split cardinality and independence
 
-A small integer domain may contain enough values for the requested number of variations and held-outs, but not an independent split of that size.
+A small integer domain can contain six variations and two held-outs but not an independent split of that size.
 
-The drawing-sheet draft has domain 1 through 8 and example values 1, 2, and 4. With midpoint and one-step-extrapolation exclusions, only 5 and 8 are eligible held-out values before variations. Six distinct variations would have to use every other value: 1, 2, 3, 4, 6, and 7. Then 5 is the midpoint of 4 and 6, and 8 is `2*7-6`. Neither held-out value remains independent.
+The drawing-sheet draft has domain 1 through 8 and examples 1, 2 and 4. Only 5 and 8 remain eligible before variations. Adding 3 excludes 5 because `5 = 2*3-1`. Adding 6 excludes 5 because `5 = (4+6)/2`. The only additional value is 7. Thus four variations, 1, 2, 4 and 7, leave held-outs 5 and 8. No five-variation split exists under these rules.
 
-Three variations using 1, 2, and 4 leave 5 and 8 independent. Thus the requested six-variation count and the independence rule conflict, although a smaller independent split exists. The [case generator](../../../re/solidworks/RecipeDrafts20261217/Cases/README.md) leaves an unsuccessful bounded search unresolved rather than claiming that the scope is blocked. Choose an explicitly smaller count or a different independence rule before treating this example as complete.
+The [case generator](../../../re/solidworks/RecipeDrafts20261217/Cases/README.md) searches small integer domains for a smaller split. It does not treat the requested six-variation count as a proof that no independent split exists.
