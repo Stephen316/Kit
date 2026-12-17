@@ -69,7 +69,7 @@ def run(args,db):
             held.append(dict(source=case["source"],reason=str(error)))
             print(i,str(error),flush=True)
             continue
-        if i==0:
+        if i in (0,59):
             for j in (0,1,len(values)-1):
                 probes[values[j]["source"]]=challenge(case["samples"][j]["raw"],values[j])
         results.append(dict(case=case["source"],saves=values))

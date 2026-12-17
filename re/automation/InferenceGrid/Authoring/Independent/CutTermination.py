@@ -4,7 +4,7 @@ from math import isfinite
 from struct import unpack_from
 from convert.adapters.solidworks import SldprtArchive
 from convert.adapters.solidworks.Core.Adapter import KInformationStream, ParseDisplay
-from convert.adapters.solidworks.Core.Native import DecodeNative, EndSpec
+from convert.adapters.solidworks.Core.Native import DecodeNative, EndSpec, ParseNames, ParseScalars, DepthCopies
 
 STREAM="Contents/Config-0-ResolvedFeatures"
 
@@ -36,21 +36,31 @@ def streams(words,data,display):
         "missing boss termination")
     token,flags,count,mode=unpack_from("<HHII",data,end.offset)
     require(0x8000<token<0xffff and flags==mode==0 and count==1,"unsupported compact end specification")
+    scalars=[s for s in ParseScalars(data,ParseNames(data)) if feature.native_offset<s.name_offset<feature.native_end]
     depth=None
     offset=None
     if end.termination_code==1:
-        require(not feature.dimensions and not cut.depth_copies and cut.length_mm is None
+        require(not scalars and not feature.dimensions and not cut.depth_copies and cut.length_mm is None
             and unpack_from("<IIII",data,end.offset+26)==(0,0x01000001,0,0),
             "through-all has depth or inconsistent tail")
     else:
         dim,=feature.dimensions
-        depth=dim.native_value
-        offset=dim.native_offset
-        require(dim.kind=="length" and dim.native_role=="native" and depth is not None and isfinite(depth)
+        scalar,=[s for s in scalars if s.name==dim.name]
+        depth=scalar.value
+        offset=scalar.value_offset
+        require(scalar.role=="native" and scalar.object_id is not None and scalar.name_offset<offset and
+            dim.kind=="length" and depth is not None and isfinite(depth)
             and depth>0 and offset is not None and end.offset+42<=offset<feature.native_end
             and data[end.offset+26:end.offset+42]==data[parent.offset+26:parent.offset+42],
             "unsupported blind depth")
-        copies=cut.depth_copies
+        if dim.native_offset is None:
+            require(dim.native_role is None and dim.native_value is None and display.UnitName=="mm"
+                and display.Decimals==2 and dim.value_mm==float(dim.source_text)
+                and abs(depth*1000-dim.value_mm)<=0.005+1e-12,"inconsistent metric label")
+        else:
+            require(dim.native_role=="native" and dim.native_offset==offset and dim.native_value==depth,
+                "conflicting depth owner")
+        copies=DepthCopies(data,offset)
         require(len(copies)==6 and copies[0].offset==offset and copies[-1].offset+8<=feature.native_end
             and all(unpack_from("<d",data,c.offset)[0]==depth for c in (copies[0],*copies[-2:])),
             "inconsistent blind scalar")
