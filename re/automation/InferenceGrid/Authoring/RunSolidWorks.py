@@ -87,6 +87,12 @@ for source, item in data["documents"].items():
     if "timeline_candidates" in item:
         labels=item["timeline_candidates"]
         rows.append("  inferred feature types " + labels["status"] + " " + str(len(labels.get("candidates",{}))))
+    if "revolve_rectangle" in item:
+        radial=item["revolve_rectangle"]
+        rows.append("  revolve profile " + radial["status"] + " " + radial.get("reason",""))
+        if radial.get("fields"):
+            profile=radial["fields"]
+            rows.append(f"    {profile['owner']} {profile['area_mm2']} mm? on {profile['support']}")
     if "feature_rectangles" in item:
         rectangles=item["feature_rectangles"]
         rows.append("  feature rectangles " + rectangles["status"] + " " + rectangles.get("reason",""))

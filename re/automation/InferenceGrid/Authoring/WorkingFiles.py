@@ -251,7 +251,7 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                 if learning and strict and path.suffix.lower() == ".sldprt":
                     try:
                         requests.setdefault("working_timeline",{})[pin]=dict(path=key,document=str(target),
-                            document_sha256=entry["document"],revision=revision)
+                            document_sha256=entry["document"],revision=revision,revolve_owners=entry["revolve_owners"])
                         entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
                         print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
@@ -347,7 +347,10 @@ def Run(inputs, run, reader, learning=None, libraries=()):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             for doc in documents.values():
-                from WorkingRectangles import Bind as BindRectangles
+                from WorkingRectangles import Bind as BindRectangles, BindRadial
+                if doc["strict"] and doc.get("revolve_owners"):
+                    doc["revolve_rectangle"]=BindRadial(doc,output/doc["directory"],batch.get("revolve_rectangles",{}))
+                    Save(output/doc["directory"]/"receipt.json",doc)
                 rectangles=BindRectangles(doc,output/doc["directory"],batch.get("feature_rectangles",{}))
                 if rectangles:
                     doc["feature_rectangles"]=rectangles
