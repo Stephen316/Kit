@@ -1,0 +1,241 @@
+{
+  "_meta": {
+    "family": "family:viewdisplay",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite case constraints group 2"
+  },
+  "family:viewdisplay:hidden-lines-removed-view": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Use the orthographic X-Z view, looking along +Y from -Y. Set the target to hidden lines removed and the matching healthy native control to hidden lines visible. Verify that the bore is behind the near face and identify its two projected side boundaries in the native control."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:hidden-lines-visible-view": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Use the orthographic X-Z view, looking along +Y from -Y. Set the target to hidden lines visible and the matching healthy native control to hidden lines removed. Verify that the bore is behind the near face and identify its two projected side boundaries."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:shaded-view": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Use the orthographic X-Z view looking along +Y from -Y. Set the target to shaded without edges if available; record the actual variant and use a matching hidden-lines-removed view as control."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:tangent-edges": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Create two same-orientation isometric drawing views of the part, in hidden-lines-removed mode, in addition to the orthographic reference: select tangent edges visible in the target and removed in the control. Select an exposed boundary of the X-parallel fillet in the native reference; confirm it projects to a line before comparing the two views."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:view-alignment": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Place the orthographic parent at (90,120) mm; create its right projected child with horizontal alignment at (170,120) mm, plus a separately placed unaligned front control at (90,65) mm. Record actual center and alignment values in mm and constrain the comparison to a native control with the same setup."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:view-focus": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Activate or focus the orthographic target view and select a known edge; keep the other view as a focus-transfer control. Record the actual UI cue, selection and whether focus survives save; persistence versus transient state is unresolved."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:view-lock": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "Attempt to lock the orthographic target view position; keep the second view unlocked. Record the exact lock mode and both actual centers; its relation to focus/update locks remains unresolved."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:view-labels": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "In the orthographic target view create a literal label VIEW A if supported, recording label type, actual anchor and position; retain an unlabeled matching control. If the application only permits automatic label text for this view, mark this variant unresolved, not passed."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  },
+  "family:viewdisplay:model-break-view": {
+    "controls": {
+      "block_length_mm": {
+        "type": "real",
+        "min": 40,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "block_length_mm": 67
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "All bounds, UI behavior, comparisons and tolerances here are proposed and unverified. Independently author a native source fixture and matching native healthy controls; reserve the holdout before examining candidate or derived format behavior, and retain application version, units, revision, manifest and hashes. A healthy native control is a separately authored, known-good part and drawing with the same settings and cases; the paired target/control views within each drawing are distinct from that document-level oracle control.",
+        "Use millimetres. Construct one block spanning X=0..L, Y=0..20, Z=0..30; cut an 8 mm diameter through bore along Z at X=L/2, Y=10. Fillet the X-parallel outer edge at Y=0, Z=30 by 3 mm. Retain named driving length, bore placement, fillet and feature history.",
+        "Create a drawing with an orthographic X-Z projection looking along +Y from -Y, at 1:2. Put target and matching control centers at (90,120) and (170,120) sheet mm. Keep the selected view center fixed during length edits, and record actual centers, scale and model references.",
+        "In the native part, attempt the 3D model-break-view workflow on its configuration, not the separate drawing break-view command: select an X-normal alignment, place break planes at X=0.25L and X=0.40L and request a 2 mm gap, recording actual values and break-step/configuration ownership. Keep the underlying unbroken configuration and make an optional drawing view that explicitly references the broken model configuration. If unavailable, refuse this variant and record the reason."
+      ]
+    },
+    "variation_controls": [
+      "block_length_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. View modes, references and geometry require fixture validation."
+  }
+}
