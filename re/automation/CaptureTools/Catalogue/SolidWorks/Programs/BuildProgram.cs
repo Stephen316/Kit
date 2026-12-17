@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsCombineProgram(Program)) { CombineBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSketchProgram(Program)) {
                 SketchBuild(Document,Program);

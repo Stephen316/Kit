@@ -3079,3 +3079,5 @@ The [driven, linked and tolerance dimension builders](../../Changes/Research/Inf
 The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
 
 The [seedless sketch edit catalogue](../../Changes/Research/Inference/SeedlessSketchEditCatalogue.md) covers seven written operations with reopened geometry checks; native capture remains pending.
+
+The [two-block combine catalogue](../../Changes/Research/Inference/TwoBlockCombineCatalogue.md) binds add, subtract and common to separately pinned seed and recipe rows with native source and result checks; native capture remains pending.

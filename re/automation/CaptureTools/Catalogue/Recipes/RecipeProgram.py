@@ -11,6 +11,9 @@
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "combine":
+        from CaptureTools.Catalogue.Recipes.CombineProgram import CombineProgram
+        return CombineProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "reference":
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceProgram
 

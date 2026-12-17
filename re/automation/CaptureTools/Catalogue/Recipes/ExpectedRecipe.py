@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "combine":
+        from CaptureTools.Catalogue.Recipes.ExpectedCombine import ExpectedCombine
+        return ExpectedCombine(Normal)
     if Operation["kind"] == "reference":
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceCase
         from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceExpect import ReferenceExpect
