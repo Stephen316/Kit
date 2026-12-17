@@ -580,3 +580,5 @@ For source build attribution see [working build receipts](../../Changes/Research
 For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
 
 See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredTimelineOwners.md) for per-source feature type comparisons and [cut admission](../../Changes/Research/Workers/SolidWorks/Extrusions/DisjointCutAdmission.md) for validation holds.
+
+See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusions/TimelineClassLearning.md) for the training split, candidate fields and sketch-only checks.
