@@ -159,7 +159,7 @@ def Learn(store_path, baseline, build):
         raw=ReadBytes(guard)
         Require(sha256(raw).hexdigest()==record["pins"][str(guard.resolve())], "native roster changed")
         groups,_,_=Candidates(json.loads(raw),None)
-        training=frozenset(r[0] for r in db.execute(
+        exposure_tokens=frozenset(r[0] for r in db.execute(
             "select token from exposure group by token having min(owner)='training' and max(owner)='training'"))
         checkpoints={}
         seen=set();cohorts={};held={}
@@ -169,7 +169,7 @@ def Learn(store_path, baseline, build):
                         key=lambda r:tuple(SourceKey(r)))
             for row in rows:
                 try:
-                    case=Preflight(db,row,checkpoint_index=checkpoints,training=training)
+                    case=Preflight(db,row,checkpoint_index=checkpoints,training=exposure_tokens)
                     Require(seen.isdisjoint(case["tokens"]), "overlapping retained evidence")
                     seen.update(case["tokens"])
                     selected.append(case)
