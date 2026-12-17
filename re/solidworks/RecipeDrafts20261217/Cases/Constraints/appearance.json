@@ -1,0 +1,652 @@
+{
+  "_meta": {
+    "family": "family:appearance",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraint group 3"
+  },
+  "family:appearance:appearance": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "owner_scope": {
+        "type": "enum",
+        "values": [
+          "part",
+          "body",
+          "face",
+          "feature"
+        ]
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "owner_scope": "part",
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "plain_rgb": [
+        180,
+        90,
+        45
+      ]
+    },
+    "variation_controls": [
+      "owner_scope"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:decal": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "rotation_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "rotation_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "face_frame_origin_xy_mm": [
+        0,
+        0
+      ],
+      "unrotated_footprint_mm": [
+        12,
+        8
+      ],
+      "rotation_center_mm": [
+        10,
+        8
+      ],
+      "face": "left top face",
+      "mapping": "planar",
+      "unrotated_lower_left_mm": [
+        4,
+        4
+      ],
+      "arrow_tail_mm": [
+        6,
+        8
+      ],
+      "arrow_tip_mm": [
+        14,
+        8
+      ]
+    },
+    "variation_controls": [
+      "rotation_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here. Rotated image/texture placement and application-dependent visibility are not expressible as linear constraints and need an independent fixture check."
+  },
+  "family:appearance:texture": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "rotation_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "rotation_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "texture_origin_mm": [
+        4,
+        4
+      ],
+      "tile_pitch_mm": [
+        8,
+        6
+      ],
+      "face": "left top face",
+      "mapping": "planar",
+      "asset": "independently authored non-square checker with arrow"
+    },
+    "variation_controls": [
+      "rotation_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here. Rotated image/texture placement and application-dependent visibility are not expressible as linear constraints and need an independent fixture check."
+  },
+  "family:appearance:scene": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "environment_rotation_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "environment_rotation_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "projection": "orthographic",
+      "camera_target_mm": [
+        45,
+        10,
+        5
+      ],
+      "camera_azimuth_deg": 45,
+      "camera_elevation_deg": 30,
+      "camera_distance_mm": 200,
+      "light_azimuth_deg": 45,
+      "light_elevation_deg": 30,
+      "light_intensity_percent": 50
+    },
+    "variation_controls": [
+      "environment_rotation_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:light": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "azimuth_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "azimuth_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "light_kind": "directional",
+      "light_elevation_deg": 30,
+      "light_intensity_percent": 50,
+      "ambient_percent": 20,
+      "other_lights": "disabled"
+    },
+    "variation_controls": [
+      "azimuth_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:camera": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "azimuth_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "azimuth_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "name": "Camera_A",
+      "projection": "orthographic",
+      "target_mm": [
+        45,
+        10,
+        5
+      ],
+      "distance_mm": 200,
+      "elevation_deg": 30
+    },
+    "variation_controls": [
+      "azimuth_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:display-mode": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "wireframe",
+          "hidden lines removed",
+          "shaded",
+          "shaded with edges"
+        ]
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "mode": "wireframe",
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "projection": "orthographic",
+      "target_mm": [
+        45,
+        10,
+        5
+      ],
+      "distance_mm": 200,
+      "azimuth_deg": 45,
+      "elevation_deg": 30
+    },
+    "variation_controls": [
+      "mode"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:color": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "red_channel": {
+        "type": "integer",
+        "min": 0,
+        "max": 255,
+        "unit": "8-bit channel"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "red_channel": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "body_rgb": [
+        180,
+        140,
+        90
+      ],
+      "green_channel": 29,
+      "blue_channel": 61,
+      "face": "left top face"
+    },
+    "variation_controls": [
+      "red_channel"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:transparency": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "transparency_percent": {
+        "type": "real",
+        "min": 0,
+        "max": 100,
+        "unit": "percent"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "transparency_percent": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "body_rgb": [
+        180,
+        140,
+        90
+      ],
+      "right_body": "opaque",
+      "projection": "orthographic",
+      "target_mm": [
+        45,
+        10,
+        5
+      ],
+      "distance_mm": 200,
+      "azimuth_deg": 45,
+      "elevation_deg": 30
+    },
+    "variation_controls": [
+      "transparency_percent"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  },
+  "family:appearance:named-view": {
+    "controls": {
+      "configuration": {
+        "type": "enum",
+        "values": [
+          "Case_A",
+          "Case_B",
+          "Case_H"
+        ]
+      },
+      "azimuth_deg": {
+        "type": "real",
+        "min": 0,
+        "max": 360,
+        "unit": "deg"
+      },
+      "source_integrity": {
+        "type": "enum",
+        "values": [
+          "complete"
+        ]
+      }
+    },
+    "base": {
+      "configuration": "Case_A",
+      "azimuth_deg": 0,
+      "source_integrity": "complete"
+    },
+    "constraints": [],
+    "fixed": {
+      "left_rectangle_mm": [
+        40,
+        20
+      ],
+      "left_origin_mm": [
+        0,
+        0
+      ],
+      "right_rectangle_mm": [
+        30,
+        20
+      ],
+      "right_origin_mm": [
+        60,
+        0
+      ],
+      "extrusion_depth_mm": 10,
+      "name": "View_A",
+      "projection": "orthographic",
+      "target_mm": [
+        45,
+        10,
+        5
+      ],
+      "distance_mm": 200,
+      "elevation_deg": 30
+    },
+    "variation_controls": [
+      "azimuth_deg"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Keep Case_A for primary variations; separately author the Case_B-only contrast and reserve Case_H for independently authored holdout. Empty source is a separate malformed-input probe; only complete sources are admissible here."
+  }
+}
