@@ -402,3 +402,8 @@ in Parts.log. Preserve the output directory and Attempts.json on resume.
 Omit the slot in a pinned field request to use
 [automatic selection](../../Changes/Research/Supervisor/Catalogue/Integration/AutomaticFieldSelection.md).
 A file with no unique eligible match stays held. Other requests continue.
+
+For a retained input, [measured field supervision](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredFieldSupervision.md)
+also permits omitting the application build. The receipt must bind the
+source hash to native capture evidence. Preserve the original output
+and ledger when investigating a refusal.
