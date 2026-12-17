@@ -160,10 +160,14 @@ def Run(config, expected):
                 sdk = ready[0]["sdk_sources_sha256"]
                 Require(report.get("sdk",sdk)==sdk, "changed part SDK")
                 report["sdk"]=sdk
-            Require(not path.exists() and not path.is_symlink(), "unowned part output")
+            try:
+                path.mkdir()
+            except FileExistsError:
+                rows[source]=dict(state="held",token=token,reason="unowned part output")
+                Publish(index,report)
+                continue
             rows[source]=dict(state="reading",token=token)
             Publish(index,report)
-            path.mkdir()
             try:
                 errors = ReadPair(processes,ready,path,source,token)
             except (OSError,ValueError,TypeError,KeyError,RuntimeError) as exc:
