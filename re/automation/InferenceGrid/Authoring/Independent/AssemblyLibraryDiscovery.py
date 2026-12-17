@@ -25,7 +25,7 @@ def _parts(value, *, absolute):
 
 
 def Discover(receipt_path, receipt_sha256, document_path, document_sha256, libraries,
-             reader, control_revision, *, challenge=False):
+             reader, control_revision, *, challenge=False, isolate=False):
     receipt_path, receipt_raw = _pinned(receipt_path,receipt_sha256)
     document_path, document_raw = _pinned(document_path,document_sha256)
     receipt, document = json.loads(receipt_raw),json.loads(document_raw)
@@ -67,46 +67,51 @@ def Discover(receipt_path, receipt_sha256, document_path, document_sha256, libra
             continue
         if definition.get('document_id') or definition.get('source_sha256'):
             continue
-        native = definition['source_path']
-        native_parts = _parts(native,absolute=True)
-        options = []
-        for prefix,root,files in mappings:
-            if native_parts[:len(prefix)] != prefix or len(native_parts)<=len(prefix):
-                continue
-            relative = native_parts[len(prefix):]
-            if relative in files:
-                options.append((root,relative,files[relative]))
-        if len(options)>1:
-            raise ValueError('conflicting explicit library mappings')
-        item = dict(definition=identity,native_reference=native,configuration=definition['configuration_name'],
+        item = dict(definition=identity,native_reference=definition["source_path"],configuration=definition['configuration_name'],
                     status='held',reason='no explicit pinned relative-path mapping')
-        if not options:
-            results.append(item)
-            continue
-        root,relative,pin = options[0]
-        native_components = PureWindowsPath(native).parts[-len(relative):]
-        path = root
-        for component in native_components:
-            path = path/component
-            if path.is_symlink() or getattr(path,'is_junction',lambda:False)():
-                raise ValueError('component path contains a redirect')
-        if not path.exists():
-            item['reason'] = 'explicitly pinned component file is absent'
-            results.append(item)
-            continue
-        if path.resolve(strict=True) != path or not path.is_relative_to(root) or not path.is_file():
-            raise ValueError('component escaped or redirected from library root')
-        if sha256(path.read_bytes()).hexdigest()!=pin:
-            raise ValueError('pinned component file changed')
-        expected = {'part':'.sldprt','assembly':'.sldasm'}.get(definition['kind']['value'])
-        if expected is None or path.suffix.casefold()!=expected:
-            raise ValueError('component file type differs from definition')
-        item.update(status='candidate',reason='explicit path and file pin matched; native identity unverified',
-                    path=str(path),sha256=pin)
-        key = str(path)
-        if key in challenge_candidates and challenge_candidates[key] != pin:
-            raise ValueError('conflicting candidate pins')
-        challenge_candidates[key] = pin
+        try:
+            native = definition['source_path']
+            native_parts = _parts(native,absolute=True)
+            options = []
+            for prefix,root,files in mappings:
+                if native_parts[:len(prefix)] != prefix or len(native_parts)<=len(prefix):
+                    continue
+                relative = native_parts[len(prefix):]
+                if relative in files:
+                    options.append((root,relative,files[relative]))
+            if len(options)>1:
+                raise ValueError('conflicting explicit library mappings')
+            if not options:
+                results.append(item)
+                continue
+            root,relative,pin = options[0]
+            native_components = PureWindowsPath(native).parts[-len(relative):]
+            path = root
+            for component in native_components:
+                path = path/component
+                if path.is_symlink() or getattr(path,'is_junction',lambda:False)():
+                    raise ValueError('component path contains a redirect')
+            if not path.exists():
+                item['reason'] = 'explicitly pinned component file is absent'
+                results.append(item)
+                continue
+            if path.resolve(strict=True) != path or not path.is_relative_to(root) or not path.is_file():
+                raise ValueError('component escaped or redirected from library root')
+            if sha256(path.read_bytes()).hexdigest()!=pin:
+                raise ValueError('pinned component file changed')
+            expected = {'part':'.sldprt','assembly':'.sldasm'}.get(definition['kind']['value'])
+            if expected is None or path.suffix.casefold()!=expected:
+                raise ValueError('component file type differs from definition')
+            item.update(status='candidate',reason='explicit path and file pin matched; native identity unverified',
+                        path=str(path),sha256=pin)
+            key = str(path)
+            if key in challenge_candidates and challenge_candidates[key] != pin:
+                raise ValueError('conflicting candidate pins')
+            challenge_candidates[key] = pin
+        except (ValueError,OSError,RuntimeError) as exc:
+            if not isolate or challenge:
+                raise
+            item.update(status="held",reason=str(exc)[:240])
         results.append(item)
     experiment = None
     if challenge and challenge_candidates:

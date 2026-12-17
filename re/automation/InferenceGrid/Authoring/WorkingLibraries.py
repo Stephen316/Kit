@@ -61,4 +61,4 @@ if __name__=="__main__":
     here=Path(__file__).resolve().parent
     sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
     from AssemblyLibraryDiscovery import Discover
-    print(json.dumps(Discover(*json.load(sys.stdin),control_revision=None),allow_nan=False))
+    print(json.dumps(Discover(*json.load(sys.stdin),control_revision=None,isolate=True),allow_nan=False))
