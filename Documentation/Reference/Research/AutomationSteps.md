@@ -3085,3 +3085,5 @@ The [two-block combine catalogue](../../Changes/Research/Inference/TwoBlockCombi
 The [delete and copy body catalogue](../../Changes/Research/Inference/DeleteCopyBodyCatalogue.md) binds native feature, source and individual result checks; the cut-dialog keep-body recipe remains held.
 
 The [fixed solid chamfer catalogue](../../Changes/Research/Inference/FixedSolidChamferCatalogue.md) covers four written chamfer definitions with source topology and result checks; native capture remains pending.
+
+The [fixed solid fillet catalogue](../../Changes/Research/Inference/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
