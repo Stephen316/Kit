@@ -425,3 +425,7 @@ occurrence evidence in Dependencies.json.
 [Historical mate ownership](../../Changes/Research/Supervisor/Catalogue/Integration/VisualOwners.md)
 adds visual state evidence for renamed root occurrences without replacing
 direct instance paths or releasing missing sources.
+
+[Anonymous mate placements](../../Changes/Research/Supervisor/Catalogue/Integration/MatePlacements.md)
+records duplicated endpoint transforms and paired ownership separately from
+native component paths.
