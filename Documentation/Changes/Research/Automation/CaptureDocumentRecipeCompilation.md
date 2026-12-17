@@ -20,8 +20,8 @@ and its SHA-256 digest.
 The assembly fixture inserts two existing part cases and gives the second an
 explicit offset. The drawing fixture uses one part, one sheet, and three views.
 Their parameter edits include document references. They are research fixtures,
-not catalogue routes. Their native programs need matching assembly and drawing
-consumers before capture. Invalid recipe input raises `recipe input refused:`.
+not catalogue routes. The [configured phases](../Workers/SolidWorks/Documents/ConfiguredDocumentCaptureDispatch.md)
+consume both demonstrators. Invalid recipe input raises `recipe input refused:`.
 Parts omit `document_kind` and retain their previous canonical representation.
 
 To compare against a snapshot captured before compiler changes, run:

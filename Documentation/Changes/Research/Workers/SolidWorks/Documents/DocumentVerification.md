@@ -12,3 +12,7 @@ batch passed installed-interop compilation and configuration preflight.
 All 22 existing default part recipes compiled to unchanged canonical bytes.
 Input files and observations in this check are synthetic. No live save,
 edit, reopen or application acceptance is established.
+
+At 6f389c71c070acbba21db8edd89a72ab0acbe4b6 the native batch preflight
+also rejected a modified synthetic prerequisite before activation. The
+source compilation and process checks used no live vendor session.
