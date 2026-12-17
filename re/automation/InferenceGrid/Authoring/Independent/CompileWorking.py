@@ -192,6 +192,10 @@ def Compile(spec, requests, db):
                 except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
                     comparisons[recipe]["challenge_hold"]=str(exc)[:180]
             Challenge(models,tests)
+            for model in models:
+                for prior_model in report["initial_models"]:
+                    if prior_model["counterexamples"] and all(model[k]==prior_model[k] for k in ("recipe","shape","fields")):
+                        model.update(status="held",prior_failures=prior_model["counterexamples"])
         shared=Shared(models,training,tests)
         targets={}
         for pin,path in paths.items():
@@ -216,20 +220,28 @@ def Compile(spec, requests, db):
         pins=dict(registry_exposure=TokenDigest(registry_tokens),reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
                   training=digest(training), blind=digest(blind), inputs=digest(sorted(paths)),guard=snapshot,
                   reader_revision=digest(spec["working_reader"]))
-        scope=digest(dict(revision=revision,pins=pins,baseline=baseline,plans=spec["plans_sha256"],
-                          build=spec["build"],exclusions=TokenDigest(exclusions)))
+        scope=dict(pins=pins,baseline=baseline,plans=spec["plans_sha256"],
+                   build=spec["build"],exclusions=TokenDigest(exclusions))
         for model in models:
             if model["status"]!="retained_candidate":
                 continue
             recipe=model["recipe"]
             try:
-                path=directory/(digest([scope,model,output[recipe]["cases"]])+".json")
-                receipt=Freeze(path,batch,recipe,exclusions,pins,resume=True)
-                Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
                 from ExtrusionReservations import ExtrusionReservations
                 with closing(ExtrusionReservations(directory/"Reservations.sqlite3",
                              Path(spec["store"])/"Exposure.sqlite3")) as ledger:
+                    cases=output[recipe]["cases"]
+                    existing=ledger.prior_revision(cases)
+                    frozen_revision=existing[0] if existing else revision
+                    key=digest(dict(scope,revision=frozen_revision))
+                    path=directory/(digest([key,model,cases])+".json")
+                    if existing:
+                        Require(path.is_file() and sha256(ReadBytes(path)).hexdigest()==existing[1],
+                                "reserved validation belongs to another evidence set")
+                    receipt=Freeze(path,dict(batch,revision=frozen_revision),recipe,exclusions,pins,resume=True)
+                    Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
                     claim=ledger.reserve(path,receipt["sha256"])
+                    receipt["frozen_revision"]=frozen_revision
                 intents[recipe]=dict(receipt,**claim)
             except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
                 intents[recipe]=dict(status="held",reason=str(exc)[:240])

@@ -37,6 +37,28 @@ class ExtrusionReservations:
             return set(intent["exclusion_tokens"])
         return current
 
+    def prior_revision(self, cases):
+        owners=set()
+        for index,item in enumerate(cases):
+            for token in ControlTokens(item["selection"]["case"]):
+                row=self.db.execute("SELECT intent,case_index FROM claims WHERE token=?",(token,)).fetchone()
+                if row is not None:
+                    if row[1]!=index:
+                        raise ValueError("different reserved case position")
+                    owners.add(row[0])
+        if not owners:
+            return None
+        if len(owners)!=1:
+            raise ValueError("mixed validation reservations")
+        pin,=owners
+        row=self.db.execute("SELECT payload FROM intents WHERE id=?",(pin,)).fetchone()
+        if row is None or sha256(row[0]).hexdigest()!=pin:
+            raise ValueError("damaged prior validation intent")
+        intent=json.loads(row[0])
+        if intent["cases"]!=cases:
+            raise ValueError("different prior validation controls")
+        return intent["pins"]["revision"],pin
+
     def reserve(self, path, pin):
         raw = Path(path).read_bytes()
         if sha256(raw).hexdigest() != pin:
