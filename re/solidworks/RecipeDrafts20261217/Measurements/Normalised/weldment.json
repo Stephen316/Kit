@@ -1,0 +1,2322 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+  "source_hashes": {
+    "/family:weldment:weldment-feature/saved_observations/0": "1bebb3e8f4bfdb5bbe59160bf76c44742002875b1f430ab5de0eb5c8191609f9",
+    "/family:weldment:weldment-feature/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:weldment-feature/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:weldment-feature/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:weldment-feature/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:weldment-feature/saved_observations/5": "a5a3828e6d544115040d03616c3f6c8a0b0cbd9a975e2a857f782fd230f38d7e",
+    "/family:weldment:weldment-feature/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:weldment-feature/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:weldment-feature/reopened_observations/2": "d984b0787757774de5e0b1450b9c20804fdf1fd83066373cc9668be5d64aa2a5",
+    "/family:weldment:weldment-feature/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:weldment-feature/driving_edit/1": "c602146eade898006c1823bd0fd8c6ed8639413856414cc6db686600e12fd494",
+    "/family:weldment:weldment-feature/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:weldment-feature/recompute/0": "79af1d1d62c63467288d4dc632ed26daeea6590ef1160e1b6e87cd77e21e3e8d",
+    "/family:weldment:weldment-feature/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:weldment-feature/restore/0": "1c8baedd66112ac08ec2cdb936ac9ee0e43cedaedeecfbf6669bfb5f3d9f82a6",
+    "/family:weldment:weldment-feature/restore/1": "4a6602470b8a42d041ab7ccec25fc62a3a87282d9d617d820e192996d563efee",
+    "/family:weldment:structural-member/saved_observations/0": "d32b73e70bdcbff02c624e6b0083032f8306d89125edc4b235f0ea54987fcc61",
+    "/family:weldment:structural-member/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:structural-member/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:structural-member/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:structural-member/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:structural-member/saved_observations/5": "5d0b2410d8f72cb40e2a594c1e6c107cb943c182b561d1732319c55da31480c0",
+    "/family:weldment:structural-member/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:structural-member/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:structural-member/reopened_observations/2": "c660bb6857d443e6a67bef1e3f61a85f6df3ee7a27ada046aa35d949608d4070",
+    "/family:weldment:structural-member/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:structural-member/driving_edit/1": "2f7b2a3b1250aa62982cee8ed16b2126cb275f552cb8506c9e53dd91f0f46c30",
+    "/family:weldment:structural-member/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:structural-member/recompute/0": "9c630a11996f8bdd163a3640ced6ae8392368963554deb5794901a7146e333ca",
+    "/family:weldment:structural-member/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:structural-member/restore/0": "1c8baedd66112ac08ec2cdb936ac9ee0e43cedaedeecfbf6669bfb5f3d9f82a6",
+    "/family:weldment:structural-member/restore/1": "db73d561c902c7744d065b89d4e0c88fc1c49c2489b97f82caae027bd1066963",
+    "/family:weldment:structural-member-group/saved_observations/0": "125a10d0308d6fadd73d205a75518d694c6a8897096bca000e719100f25eb08c",
+    "/family:weldment:structural-member-group/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:structural-member-group/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:structural-member-group/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:structural-member-group/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:structural-member-group/saved_observations/5": "6742bdda71e6dd52896ae9c982cd529deabe33068e8afa6db14410be77c40223",
+    "/family:weldment:structural-member-group/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:structural-member-group/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:structural-member-group/reopened_observations/2": "6649776b495c8dedd9e13e499980ceef3dd78e55959cb7b6b771646eeaaa30a8",
+    "/family:weldment:structural-member-group/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:structural-member-group/driving_edit/1": "4ef189346d8c3ef049ebc291b5b2a409f9bd695de1556a0a3f7c049d35cbe457",
+    "/family:weldment:structural-member-group/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:structural-member-group/recompute/0": "832753fbc382f43f09856a900bab16b05145765fea5c7d116aee7685cc990157",
+    "/family:weldment:structural-member-group/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:structural-member-group/restore/0": "1c8baedd66112ac08ec2cdb936ac9ee0e43cedaedeecfbf6669bfb5f3d9f82a6",
+    "/family:weldment:structural-member-group/restore/1": "898f6c15785f285ae711127a014b8cfcdeb5a5132e85e556c580715b4f0757dd",
+    "/family:weldment:trim-extend/saved_observations/0": "8d86f1d2eaab7a6f2f02078bc1bde8ac57f0074a1fbdffbef24f1d087815e20a",
+    "/family:weldment:trim-extend/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:trim-extend/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:trim-extend/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:trim-extend/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:trim-extend/saved_observations/5": "0891a851174228c1f0841b2ba75f4c23c76a6d345979209abde3f6523a3f943a",
+    "/family:weldment:trim-extend/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:trim-extend/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:trim-extend/reopened_observations/2": "d68cda1f737f5fc72d8c3db5a2fd936e514aaa30b555cbf9792faad58aa6ae1b",
+    "/family:weldment:trim-extend/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:trim-extend/driving_edit/1": "e70180109156af1406bab1b023df94bd331cf29c65e203e09cdf6e7c97ebb350",
+    "/family:weldment:trim-extend/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:trim-extend/recompute/0": "52ac47f2163e4a7f2ea6ffd8a94f95ff9b083a815e1305afecd1609d849275d8",
+    "/family:weldment:trim-extend/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:trim-extend/restore/0": "cf493661b9b952afe3971461ce1c7e61ea92442246555bcf181a72ae6a2524db",
+    "/family:weldment:trim-extend/restore/1": "9e86dd894de4e1c1802c1775df8278984a19443f789ee4789df84225a9e36ec2",
+    "/family:weldment:gusset/saved_observations/0": "129c6f42f196c5e0f6362f8e3713eb6bb0004fbfc410e061b6518fb6bbe5ae24",
+    "/family:weldment:gusset/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:gusset/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:gusset/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:gusset/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:gusset/saved_observations/5": "fff3e3fb918a254295bd043cba733fd1f1fe6cf1103ce9ced5a4514d636b5ca4",
+    "/family:weldment:gusset/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:gusset/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:gusset/reopened_observations/2": "acd29f0d405bf5518ab0281e024dee205f90872732287dd1d8b731d3430d32e1",
+    "/family:weldment:gusset/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:gusset/driving_edit/1": "53a62d9642df4af3f1108d5d3911235955c9c96e37c3a1a1739a911bffb84750",
+    "/family:weldment:gusset/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:gusset/recompute/0": "5a2116a48431529211cf5fc753da3c21ef3c3cd177322831679b4bb407768454",
+    "/family:weldment:gusset/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:gusset/restore/0": "2ab30edabaa7301ecda0e519a42085daeb366ca443e5230532a9a5583d147722",
+    "/family:weldment:gusset/restore/1": "39ba6f202dc140a71276e09394f3d63050f8f3e6f4fd3d4182fcb00decc0ee55",
+    "/family:weldment:end-cap/saved_observations/0": "32ffd816f71c29c650ced4074088acb35b9b8a3f0b31b3c935a8107f64141856",
+    "/family:weldment:end-cap/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:end-cap/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:end-cap/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:end-cap/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:end-cap/saved_observations/5": "483a43b921004dd4b30b2d555b26008804d100559726879cd1362e11445c86a0",
+    "/family:weldment:end-cap/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:end-cap/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:end-cap/reopened_observations/2": "4f7dc075daa708e5ed6293b0eb491261b8e84d8c6356ce1c462e6df5fdc7c312",
+    "/family:weldment:end-cap/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:end-cap/driving_edit/1": "f32dd10098d5eef901136a96ebf84e762a01c43d7eb33d20c5b97fdc59fdc902",
+    "/family:weldment:end-cap/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:end-cap/recompute/0": "e34a247fd1d12b4aba85b725cb4a6348aa6fe06a40bed08edfa74b286feebf0f",
+    "/family:weldment:end-cap/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:end-cap/restore/0": "2ab30edabaa7301ecda0e519a42085daeb366ca443e5230532a9a5583d147722",
+    "/family:weldment:end-cap/restore/1": "8df566fabe3e628e399a615d529224d3d269e9033693115af5ff90391fe4700a",
+    "/family:weldment:fillet-bead/saved_observations/0": "9d2cda0120bde93d6cf26d60168c5f1ba03e5be9cd4e057f54b55350cdb08f75",
+    "/family:weldment:fillet-bead/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:fillet-bead/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:fillet-bead/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:fillet-bead/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:fillet-bead/saved_observations/5": "27f6e94c302a124205bed68920fe36ac07db1460add3137606f84a45a835c080",
+    "/family:weldment:fillet-bead/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:fillet-bead/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:fillet-bead/reopened_observations/2": "c2f8b46c9a110733171a241f26372ef8346c294f5eba20d1295a0fc9f4e94113",
+    "/family:weldment:fillet-bead/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:fillet-bead/driving_edit/1": "f660d71cdc93c53afdc6a730b21b045ed80e18a74ef57bd0fd2ca56f45fb6d00",
+    "/family:weldment:fillet-bead/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:fillet-bead/recompute/0": "a706201b2a1a46124cbd32e647e7d9cc0707717866a26a5e870b4196aef733c7",
+    "/family:weldment:fillet-bead/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:fillet-bead/restore/0": "2ab30edabaa7301ecda0e519a42085daeb366ca443e5230532a9a5583d147722",
+    "/family:weldment:fillet-bead/restore/1": "a1e29e765f2384a652710ee0148c086453fe7e42a25ecd1f526f5b85ce9f3737",
+    "/family:weldment:weld-bead/saved_observations/0": "5e7dca30f8f2c75553ec7e9af0bcd6da942e32d249298f17b4f1fae732818452",
+    "/family:weldment:weld-bead/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:weld-bead/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:weld-bead/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:weld-bead/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:weld-bead/saved_observations/5": "2facf731237e0a019feecbe3015a93e050addcae909ea6019e97203b34a99bac",
+    "/family:weldment:weld-bead/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:weld-bead/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:weld-bead/reopened_observations/2": "3ba478d01b7bbf8f957e1652b7ecfeb76a4ee02c7ca761ce68e6d14beda9fc3a",
+    "/family:weldment:weld-bead/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:weld-bead/driving_edit/1": "24f38f84954a7a8e79289844f907510b5a441b9c87ece5b5ff88027f655a6b4f",
+    "/family:weldment:weld-bead/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:weld-bead/recompute/0": "fefd555ff8a7e7a9eb7d708a33279d6532cb3a93a2411bebe856606e5c47678f",
+    "/family:weldment:weld-bead/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:weld-bead/restore/0": "2ab30edabaa7301ecda0e519a42085daeb366ca443e5230532a9a5583d147722",
+    "/family:weldment:weld-bead/restore/1": "2fa0fa9828e86033cdcf145a231ebd438a1725f6fe44d95181bed4a82f3de9de",
+    "/family:weldment:groove-bead/saved_observations/0": "64af59164009202ba46ba64f1b4aa4bce32f5417bb94cfcb22f20929bc0ee672",
+    "/family:weldment:groove-bead/saved_observations/1": "26010fabde7ff173b8eb5242f7682f7e4c210ce5717687ed7a2c11bcb4db3d12",
+    "/family:weldment:groove-bead/saved_observations/2": "c707a9dfd705e16069e53dc10f2962b074965aac9d5be3b9b8dfc63d0f4b0743",
+    "/family:weldment:groove-bead/saved_observations/3": "2cc78336ea457103373439489862d3443b24b5857b37e58ecbc2a94a79c79301",
+    "/family:weldment:groove-bead/saved_observations/4": "6522bed4074b7de44f33d5fb28f9aa27635fc059470f1581a858be81515eca2c",
+    "/family:weldment:groove-bead/saved_observations/5": "e83ac3a558addd2c483fa9f4a159e1c17955dae80d668f6de8c786846d61c4f9",
+    "/family:weldment:groove-bead/reopened_observations/0": "db65cce3b25be93639c2f796270c6c5a006e6141a289a74ab13820ee083c7f77",
+    "/family:weldment:groove-bead/reopened_observations/1": "18a1ceb74870b62b811b370bdfd8aa0972b5ab17f862995b1be6e2aa89613b05",
+    "/family:weldment:groove-bead/reopened_observations/2": "587b3cae9884fe489d92b4d523f59fe769d7e118bb8d61a932fe196d4fd4fd07",
+    "/family:weldment:groove-bead/driving_edit/0": "4f38404a562cfc00be71248e8ec76a18acbdbaac99f26dccd759300180859a35",
+    "/family:weldment:groove-bead/driving_edit/1": "e37a81a73eb8ed4776c2db09b9ab8efe98be2a4583c367a7a59d5c8fd8122e78",
+    "/family:weldment:groove-bead/driving_edit/2": "fab089d330d969e10a489ed32ff29773ee292b6f39baf6917ee81314763546e4",
+    "/family:weldment:groove-bead/recompute/0": "ab52e981eef29127a9afe7d4a284ac3a2fa0c21f372b66d0a0b3edf6156d24ed",
+    "/family:weldment:groove-bead/recompute/1": "13304d5de5c2300dfc540c382c616a21dfe959046ac385176dfa5a45a6c58f0f",
+    "/family:weldment:groove-bead/restore/0": "2ab30edabaa7301ecda0e519a42085daeb366ca443e5230532a9a5583d147722",
+    "/family:weldment:groove-bead/restore/1": "b07b467b92ed3a90680eb9c9fd369f01cf0a2bba92078ea56496ae99105e9698"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-saved-example_path_length",
+      "phase": "saved",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-reopened-example_path_length",
+      "phase": "reopened",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-edited-example_path_length",
+      "phase": "edited",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-recomputed-example_path_length",
+      "phase": "recomputed",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-restored-example_path_length",
+      "phase": "restored",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-saved-example_path_length",
+      "phase": "saved",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-reopened-example_path_length",
+      "phase": "reopened",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-edited-example_path_length",
+      "phase": "edited",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-recomputed-example_path_length",
+      "phase": "recomputed",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-restored-example_path_length",
+      "phase": "restored",
+      "quantity": "example_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-saved-example_first_path_length",
+      "phase": "saved",
+      "quantity": "example_first_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-reopened-example_first_path_length",
+      "phase": "reopened",
+      "quantity": "example_first_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-edited-example_first_path_length",
+      "phase": "edited",
+      "quantity": "example_first_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-recomputed-example_first_path_length",
+      "phase": "recomputed",
+      "quantity": "example_first_path_length",
+      "unit": "mm",
+      "expected": {
+        "value": 217
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-restored-example_first_path_length",
+      "phase": "restored",
+      "quantity": "example_first_path_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "run_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-saved-example_gap",
+      "phase": "saved",
+      "quantity": "example_gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-reopened-example_gap",
+      "phase": "reopened",
+      "quantity": "example_gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-edited-example_gap",
+      "phase": "edited",
+      "quantity": "example_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 1.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-recomputed-example_gap",
+      "phase": "recomputed",
+      "quantity": "example_gap",
+      "unit": "mm",
+      "expected": {
+        "value": 1.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-restored-example_gap",
+      "phase": "restored",
+      "quantity": "example_gap",
+      "unit": "mm",
+      "expected": {
+        "expression": "gap_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-saved-example_gusset_thickness",
+      "phase": "saved",
+      "quantity": "example_gusset_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-reopened-example_gusset_thickness",
+      "phase": "reopened",
+      "quantity": "example_gusset_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-edited-example_gusset_thickness",
+      "phase": "edited",
+      "quantity": "example_gusset_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-recomputed-example_gusset_thickness",
+      "phase": "recomputed",
+      "quantity": "example_gusset_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-restored-example_gusset_thickness",
+      "phase": "restored",
+      "quantity": "example_gusset_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-saved-example_cap_thickness",
+      "phase": "saved",
+      "quantity": "example_cap_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-reopened-example_cap_thickness",
+      "phase": "reopened",
+      "quantity": "example_cap_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-edited-example_cap_thickness",
+      "phase": "edited",
+      "quantity": "example_cap_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-recomputed-example_cap_thickness",
+      "phase": "recomputed",
+      "quantity": "example_cap_thickness",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-restored-example_cap_thickness",
+      "phase": "restored",
+      "quantity": "example_cap_thickness",
+      "unit": "mm",
+      "expected": {
+        "expression": "thickness_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-saved-example_fillet_leg_size",
+      "phase": "saved",
+      "quantity": "example_fillet_leg_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "leg_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-reopened-example_fillet_leg_size",
+      "phase": "reopened",
+      "quantity": "example_fillet_leg_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "leg_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-edited-example_fillet_leg_size",
+      "phase": "edited",
+      "quantity": "example_fillet_leg_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-recomputed-example_fillet_leg_size",
+      "phase": "recomputed",
+      "quantity": "example_fillet_leg_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-restored-example_fillet_leg_size",
+      "phase": "restored",
+      "quantity": "example_fillet_leg_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "leg_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-saved-example_bead_size",
+      "phase": "saved",
+      "quantity": "example_bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-reopened-example_bead_size",
+      "phase": "reopened",
+      "quantity": "example_bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-edited-example_bead_size",
+      "phase": "edited",
+      "quantity": "example_bead_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-recomputed-example_bead_size",
+      "phase": "recomputed",
+      "quantity": "example_bead_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-restored-example_bead_size",
+      "phase": "restored",
+      "quantity": "example_bead_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "bead_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-saved-example_groove_weld_size",
+      "phase": "saved",
+      "quantity": "example_groove_weld_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/saved_observations/5"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-reopened-example_groove_weld_size",
+      "phase": "reopened",
+      "quantity": "example_groove_weld_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-edited-example_groove_weld_size",
+      "phase": "edited",
+      "quantity": "example_groove_weld_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/driving_edit/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-recomputed-example_groove_weld_size",
+      "phase": "recomputed",
+      "quantity": "example_groove_weld_size",
+      "unit": "mm",
+      "expected": {
+        "value": 2.5
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-restored-example_groove_weld_size",
+      "phase": "restored",
+      "quantity": "example_groove_weld_size",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_size_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-saved-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "saved",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-saved-body_count_difference_vs_matching_native",
+      "phase": "saved",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/saved_observations/4"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-reopened-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-reopened-body_count_difference_vs_matching_native",
+      "phase": "reopened",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-recomputed-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-recomputed-body_count_difference_vs_matching_native",
+      "phase": "recomputed",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/recompute/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-restored-semantic_attribute_mismatch_count_vs_matching_native",
+      "phase": "restored",
+      "quantity": "semantic_attribute_mismatch_count_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/restore/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "observation_id": "normalised-restored-body_count_difference_vs_matching_native",
+      "phase": "restored",
+      "quantity": "body_count_difference_vs_matching_native",
+      "unit": "count",
+      "expected": {
+        "value": 0
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/restore/1"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:weldment-feature",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weldment-feature/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:structural-member",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:structural-member-group",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:structural-member-group/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:trim-extend",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:trim-extend/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:gusset",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:gusset/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:end-cap",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:end-cap/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:fillet-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:fillet-bead/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:weld-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:weld-bead/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/saved_observations/4"
+      },
+      "reasons": [
+        "Individual physical solid geometry and topology require identified solids and matched native measurements; cosmetic welds may have no weld solid."
+      ]
+    },
+    {
+      "scope_id": "family:weldment:groove-bead",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/weldment.draft.json",
+        "pointer": "/family:weldment:groove-bead/driving_edit/1"
+      },
+      "reasons": [
+        "Driver values apply only to the explicitly described baseline example; other cases need their own edit targets."
+      ]
+    }
+  ]
+}
