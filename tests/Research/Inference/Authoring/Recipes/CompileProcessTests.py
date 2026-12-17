@@ -49,6 +49,8 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
         "scale-body": "scale_body",
         "move-body": "move_body",
         "mirror-body": "mirror_body",
+        "copy-body": "body_operation",
+        "delete-body": "body_operation",
     }.get(RecipeKey, RecipeKey.split("-", 1)[0])
     if RecipeKey == "shell":
         assert Program["operation"]["thin"] is None

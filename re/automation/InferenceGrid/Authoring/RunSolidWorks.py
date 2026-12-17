@@ -92,6 +92,9 @@ for source, item in data["documents"].items():
         rows.append("  revolve profile " + radial["status"] + " " + radial.get("reason",""))
         if radial.get("fields"):
             profile=radial["fields"]
+            for field in radial["detail"]["dimensions"]:
+                rows.append(f"    {field['name']} {field['value_m']} m")
+            rows.append("    axis link " + radial["axis_link_status"])
             rows.append(f"    {profile['owner']} {profile['area_mm2']} mm? on {profile['support']}")
     if "feature_rectangles" in item:
         rectangles=item["feature_rectangles"]
@@ -127,6 +130,8 @@ for source, item in data["documents"].items():
         rows.append("  mirror " + json.dumps(item["mirror"]))
     if item.get("mirror_comparison"):
         rows.append("  mirror comparison " + item["mirror_comparison"]["status"])
+    for offset in item.get("offset_switches",[]):
+        rows.append("  start offset reversal " + json.dumps(offset))
     for switch in item.get("tangent_switches",[]):
         rows.append("  fillet tangent propagation " + json.dumps(switch))
     for direction in item.get("directions",[]):

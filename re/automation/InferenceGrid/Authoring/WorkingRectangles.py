@@ -76,6 +76,19 @@ def BindRadial(entry,folder,transfer):
               sketch["support_plane_id"]==fields["support"] and
               [e["id"] for e in sketch["entities"]["$tuple"] if not e["construction"] and e["kind"]["value"]=="line"]==
               [e["id"] for e in fields["entities"]],"revolve profile ownership differs")
+        Check(step["sketch_id"]==sketch["id"],"revolve sketch reference changed")
+        line=result["detail"].get("construction")
+        if line:
+            construction,=[e for e in sketch["entities"]["$tuple"] if e["construction"] and e["kind"]["value"]=="line"]
+            Check(line["id"]==construction["id"],"construction line identity changed")
+        dimensions=result["detail"]["dimensions"]
+        Check(result["dimensions_status"]=="provisional" and len(dimensions)==3 and
+              {field["parameter"] for field in dimensions}==set(sketch["parameter_ids"]["$tuple"]),
+              "revolve dimension roster differs")
+        for field in dimensions:
+            param,=[p for p in doc["parameters"]["$tuple"] if p["id"]==field["parameter"]]
+            Check(param["name"]==field["name"] and field["driving"] is True and
+                  param["role"]["value"]=="driving","revolve driving dimension changed")
         return dict(result,document=entry["document"])
     except (TypeError,KeyError,ValueError,OSError) as exc:
         return dict(status="held",reason=str(exc)[:240])

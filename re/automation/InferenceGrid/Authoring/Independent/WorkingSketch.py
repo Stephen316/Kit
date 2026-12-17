@@ -46,7 +46,7 @@ def SketchTargets(inputs,timelines,spec,snapshot):
 
 def Transfer(kind,spec,targets,held):
     if kind=="revolve_rectangle":
-        from SketchRevolveRectangle import Learn,FreezeCandidate
+        from SketchRevolveConstruction import Learn,FreezeCandidate
     elif kind=="feature_rectangles":
         from SketchFeatureRectangles import Learn,FreezeCandidate
     elif kind=="rectangle_geometry":
@@ -61,7 +61,8 @@ def Transfer(kind,spec,targets,held):
         from SketchLengthProjection import FreezeCandidate
     result={}
     try:
-        result=Learn(Path(spec["store"])/"Exposure.sqlite3",spec["baseline"],spec["build"])
+        extra=(spec["working_reader"],) if kind=="revolve_rectangle" else ()
+        result=Learn(Path(spec["store"])/"Exposure.sqlite3",spec["baseline"],spec["build"],*extra)
         frozen=FreezeCandidate(result)
         result["program"]=frozen
         result["targets"]=dict(held)

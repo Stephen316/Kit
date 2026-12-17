@@ -36,6 +36,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         | set(KRefTargets)
         | set(KRelationTargets)
         | {"combine-add", "combine-subtract", "combine-common"}
+        | {"copy-body", "delete-body"}
     )
     Written = DecodeJson(
         (KRepoRoot / "re/automation/FeatureRecipeSpecs.json").read_bytes()
@@ -61,6 +62,8 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 "combine-add",
                 "combine-subtract",
                 "combine-common",
+                "copy-body",
+                "delete-body",
                 "fillet-constant",
                 "chamfer-angle-distance",
                 "hole-simple",

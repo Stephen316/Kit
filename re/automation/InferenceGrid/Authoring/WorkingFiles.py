@@ -65,12 +65,19 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             cut=dict(status="held",reason=str(exc)[:240])
     planes=[]
     merges=[]
+    offset_switches=[]
     tangent_switches=[]
     directions=[]
     mirror=None
     if strict and source.suffix.lower()==".sldprt":
         here=Path(__file__).resolve().parent
         sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
+        if any(s.attributes.get("start_condition")=="offset" for s in doc.feature_timeline):
+            try:
+                from WorkingOffset import Project as Offset
+                offset_switches=Offset(doc,source,expected)
+            except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+                offset_switches=[dict(status="held",reason=str(exc)[:240])]
         for step in doc.feature_timeline:
             attrs=step.attributes
             if attrs.get("native_type")=="Fillet":
@@ -106,7 +113,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
+    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps}))
 
 
 def Save(path, value):
