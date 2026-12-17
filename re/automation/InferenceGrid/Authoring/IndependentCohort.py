@@ -31,7 +31,7 @@ def Execute(command, root, path):
                               stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT).returncode
 
 
-def Run(config, output, live):
+def Run(config, output, live, resume=False):
     config_hash = Hash(config)
     settings = Read(config,config_hash)
     Worktree(ROOT, settings["revision"])
@@ -59,13 +59,29 @@ def Run(config, output, live):
     claims = guard / "ProgressCapture"
     lock = claims / "Owner.sqlite3"
     Require(lock.resolve(strict=True) == lock, "invalid owner")
-    output.mkdir(exist_ok=False)
+    if resume:
+        Require(output.resolve(strict=True)==output and live,"invalid recovery directory")
+    else:
+        output.mkdir(exist_ok=False)
     with closing(sqlite3.connect(lock, timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
         selection = output / "Selection"
         select = selector / "re/automation/InferenceGrid/Authoring/Independent/RunRefill.py"
         command = [select, "--supervisor", supervisor, "--store",settings["store"], "--baseline",settings["baseline"]]
-        code = Execute([*command,"--output",selection],selector,output/"Selector.log")
+        import tempfile
+        if resume:
+            snapshot = Read(output/"Snapshot.json")
+            Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned"),
+                    "unrecoverable cohort")
+            with tempfile.TemporaryDirectory(dir=output) as temp:
+                fresh = Path(temp)/"Selection"
+                code = Execute([*command,"--output",fresh],selector,Path(temp)/"Selector.log")
+                Require(code == 0 and Read(fresh/"Selection.json") == Read(selection/"Selection.json"),
+                        "refill selection changed before recovery")
+                for path in fresh.glob("*Cases.json"):
+                    Require(Hash(path)==Hash(selection/path.name),"refill cases changed")
+        else:
+            code = Execute([*command,"--output",selection],selector,output/"Selector.log")
         Require(code == 0, "selection exhausted or invalid")
         report = Read(selection/"Selection.json")
         Require(report["baseline"] == settings["baseline"] and report["snapshot_sha256"] == settings["snapshot"]
@@ -77,7 +93,10 @@ def Run(config, output, live):
                 set(report["batches"]) <= {"qualification","holdout"}, "capture allowance exceeded")
         entries = list(state["cohorts"])
         last = state["last_refill_completed"]
-        snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
+        if not resume:
+            snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
+        prior = {e["mode"]:e for e in snapshot["cohorts"]}
+        Require(len(prior)==len(snapshot["cohorts"]) and set(prior)<=set(report["batches"]), "unexpected saved cohort")
         def Check(samples):
             Read(config,config_hash)
             Read(supervisor,report["supervisor_sha256"])
@@ -97,6 +116,21 @@ def Run(config, output, live):
             samples = report["batches"].get(mode)
             if not samples:
                 continue
+            previous = prior.get(mode)
+            folder = output / mode
+            if previous:
+                Require(previous["run"]==str(folder) and previous["source_pin"]==state["source_pin"]
+                        and folder.resolve(strict=True)==folder
+                        and all(Hash(folder/name)==h for name,h in previous["hashes"].items()),
+                        "saved cohort changed")
+                if previous["status"]=="returned":
+                    Require(previous["completed"]==Completed(previous)>0
+                            and Hash(folder/"CatalogueResult.json")==previous["result_sha256"],
+                            "prior return changed")
+                    entries.append(previous)
+                    last=previous["before"]
+                    continue
+                Require(previous["status"]=="prepared", "prior admission requires owner review")
             Check(samples)
             completed = sum(Completed(e) for e in entries)
             Require(completed > last, "no completed-job progress since refill")
@@ -110,8 +144,9 @@ def Run(config, output, live):
                     "--author-samples","--capture-mode",mode,"--authoring-grid","baseline",
                     "--authoring-cases",selection/(mode+"Cases.json"),"--solidworks-host",host,
                     "--workers","2","--reserved-memory-mib","5120","--max-seconds","1"]
-            code = Execute(args,capture,output/(mode+".prepare.log"))
-            Require(code in (0,1,2), "cohort preparation failed")
+            if not previous:
+                code = Execute(args,capture,output/(mode+".prepare.log"))
+                Require(code in (0,1,2), "cohort preparation failed")
             plan = Read(folder/"AuthoringPlan.json")
             Require(plan["source_revision"] == state["source_pin"] and plan["mode"] == mode and
                     plan["samples"] == {k:v["selection"] for k,v in samples.items()}, "native plan changed")
@@ -124,7 +159,13 @@ def Run(config, output, live):
             entry = dict(run=str(folder),name=mode,mode=mode,source_pin=state["source_pin"],
                          hashes={name:Hash(folder/name) for name in files}, memory_admission=policy.last_admission,
                          before=completed,cases=len(samples),status="prepared")
-            snapshot["cohorts"].append(entry)
+            if previous:
+                Require(entry["hashes"]==previous["hashes"] and previous["memory_admission"]["selected"]==receipt,
+                        "sealed host or configuration changed")
+                entry=previous
+                entry["before"]=completed
+            else:
+                snapshot["cohorts"].append(entry)
             Publish(output/"Snapshot.json",snapshot)
             if not live:
                 continue
@@ -193,5 +234,5 @@ def Verify(settings, output):
 
 
 if __name__ == "__main__":
-    Require(len(sys.argv)==4 and sys.argv[3] in ("--prepare","--capture"), "CONFIG OUTPUT --prepare or --capture")
-    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]=="--capture"))
+    Require(len(sys.argv)==4 and sys.argv[3] in ("--prepare","--capture","--resume"), "CONFIG OUTPUT --prepare or --capture")
+    sys.exit(Run(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).absolute(), sys.argv[3]!="--prepare",sys.argv[3]=="--resume"))
