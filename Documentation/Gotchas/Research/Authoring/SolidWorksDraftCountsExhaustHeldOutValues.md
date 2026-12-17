@@ -6,7 +6,7 @@ Each draft can supply eight distinct in-bounds variations and two distinct held-
 
 ## Actual behavior
 
-The [`component-instance` draft](../../../../re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json) has only `instance_count` in 1–7 and examples 1, 3, 7. Example exclusions, midpoints and one-step extrapolations leave only 6. `subassembly` has the same problem. The [feasibility report](../../../../re/solidworks/RecipeDrafts20261217/Cases/Feasibility.json) identifies three further scopes with fixed numeric count controls already used by their examples. Thus IDs or duplicated cases cannot provide the requested independence.
+The [`component-instance` draft](../../../../re/solidworks/RecipeDrafts20261217/Drafts/assembly.draft.json) has only `instance_count` in 1–7 and examples 1, 3, 7. Example exclusions, midpoints and one-step extrapolations leave only 6. `subassembly` has the same problem. The [feasibility audit](../../../../re/solidworks/RecipeDrafts20261217/Cases/CheckFeasibility.py) identifies three further scopes with fixed numeric count controls already used by their examples. Thus IDs or duplicated cases cannot provide the requested independence.
 
 ## Workaround
 
