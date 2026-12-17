@@ -184,7 +184,7 @@ def Run(inputs, run, reader, learning=None):
         try:
             script = Path(__file__).parent / "Independent/CompileWorking.py"
             process = subprocess.run([sys.executable, "-I", "-B", script], capture_output=True,
-                                     input=json.dumps([learning,requests]).encode(), timeout=600)
+                                     input=json.dumps([dict(learning,mass_rules=str(run.parent.parent/"Rules"/"Mass")),requests]).encode(), timeout=600)
             if process.returncode:
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
@@ -201,10 +201,16 @@ def Run(inputs, run, reader, learning=None):
                     Save(path,proof)
                 if json.loads(path.read_bytes())!=proof:
                     raise ValueError("mass publication changed")
+                index_path=rules/(proof["scope"]+".json")
+                if not index_path.exists():
+                    with index_path.open("x",encoding="utf-8") as stream:
+                        json.dump(dict(publication=name),stream)
+                if json.loads(index_path.read_bytes())!={"publication":name}:
+                    raise ValueError("conflicting mass publication")
                 for doc in documents.values():
                     projection=mass["results"].get(doc["sha256"])
                     if projection and Hash(Path(doc["source"]))==doc["sha256"]:
-                        doc["mass_cache"]=dict(projection,publication=name)
+                        doc["mass_cache"]=dict(projection,publication=name,learning=mass["learning"])
                         Save(output / doc["directory"] / "receipt.json",doc)
             sweep=batch["experiments"].get("revolve-midplane",{}).get("inference",{})
             if sweep.get("status")=="qualified_field":

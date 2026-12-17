@@ -88,7 +88,7 @@ def LearnMass(groups,targets,build,baseline,matched):
     Require(len(set(columns.values()))==4,"ambiguous mass binding")
     rule=dict(columns=columns,build=build,member="docProps/ISolidWorksInformation.xml",
               property="SW-MassProp-Config-0",baseline=baseline)
-    proof=dict(rule=rule,sha256=digest(rule),training=[digest(c["tokens"]) for c in training],
+    proof=dict(rule=rule,sha256=digest(rule),controls=[c["source"] for c in training+validation],training=[digest(c["tokens"]) for c in training],
                training_saves=len(rows),validation=[])
     for case in validation:
         checks=list(Examples(case,build))
