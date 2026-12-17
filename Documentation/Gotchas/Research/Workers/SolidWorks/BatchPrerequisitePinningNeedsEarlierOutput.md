@@ -10,4 +10,4 @@ A case earlier in a native batch can supply a later case's pinned input.
 
 ## Workaround
 
-Capture the prerequisite separately first. Supply its existing absolute file path to batch preparation, keyed by recipe and case identity, or in the prerequisite entry. Preparation copies the file and pins its bytes. It refuses a missing file or a supplied hash mismatch. The caller must establish which accepted capture belongs to that recipe and case; the path and hash alone do not prove that identity. Cross-job prerequisite scheduling and native acceptance remain separate work.
+Capture the prerequisite separately first. Supply its existing absolute file path to batch preparation, keyed by recipe and case identity, or in the prerequisite entry. Preparation checks the neighboring configuration and receipt against that identity and the file hash, then copies and pins the bytes. A path and hash alone do not prove case identity. This check does not independently establish native acceptance; cross-job scheduling and acceptance remain separate work.

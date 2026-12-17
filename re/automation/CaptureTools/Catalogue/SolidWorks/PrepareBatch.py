@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from hashlib import sha256
-from json import dumps
+from json import dumps, loads
 from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
@@ -15,6 +15,35 @@ from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 from Records import digest
 
 KExtensions = {"part": ".SLDPRT", "assembly": ".SLDASM", "drawing": ".SLDDRW"}
+
+
+def CheckPrerequisiteSource(Source, Content, Recipe, CaseId, Kind):
+    ConfigPath = Source.parent.parent / "ConfiguredCase.json"
+    InputPath = Source.parent.parent / "InputCase.json"
+    ReceiptPath = Source.parent / "receipt.json"
+    try:
+        ConfigBytes = ConfigPath.read_bytes()
+        Config = loads(ConfigBytes)
+        Input = loads(InputPath.read_bytes()) if InputPath.exists() else Config
+        Receipt = loads(ReceiptPath.read_bytes())
+        Fields = ("recipe", "case", "role", "kind")
+        InputDeps = [{Key: Row.get(Key) for Key in Fields} for Row in Input.get("prerequisites", [])]
+        ConfigDeps = [{Key: Row.get(Key) for Key in Fields} for Row in Config.get("prerequisites", [])]
+        Files = Receipt["native_files"]
+        Matches = [Row for Row in Files if Row.get("file") == Source.name]
+        if (Source.parent.name != Recipe or Config["recipe"] != Recipe
+            or Config.get("document_kind", "part") != Kind
+            or Input.keys() != Config.keys()
+            or any(Input[Key] != Config[Key] for Key in Input if Key != "prerequisites")
+            or InputDeps != ConfigDeps or digest(Input)[:16] != CaseId
+            or Receipt["recipe_id"] != Recipe or Receipt["errors"] != 0
+            or Receipt["configuration_sha256"] != sha256(ConfigBytes).hexdigest()
+            or len(Matches) != 1 or Matches[0]["size_bytes"] != len(Content)
+            or Matches[0]["sha256"] != sha256(Content).hexdigest()
+            or Matches[0]["save_errors"] != 0 or Matches[0]["save_warnings"] != 0):
+            raise ValueError("source receipt or case identity mismatch")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as Error:
+        raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} source receipt or case identity mismatch") from Error
 
 
 def PreparePrerequisites(Cases, OutputPath, Sources):
@@ -53,6 +82,7 @@ def PreparePrerequisites(Cases, OutputPath, Sources):
             Pin = sha256(Content).hexdigest()
             if "sha256" in Dependency and Dependency["sha256"] != Pin:
                 raise ValueError(f"recipe input refused: prerequisite {Recipe}/{CaseId} sha256 mismatch")
+            CheckPrerequisiteSource(Source, Content, Recipe, CaseId, Kind)
             Relative = Path("Prerequisites") / Pin / Source.name
             Copies[str(Relative)] = Content
             Resolved.append({**Dependency, "file": Relative.as_posix(), "sha256": Pin})
@@ -112,6 +142,7 @@ def PrepareBatch(Cases, OutputDirectory, *, PrerequisiteFiles=None):
         raise ValueError(
             "SOLIDWORKS native batch requires a fresh directory outside the checkout"
         )
+    Inputs = Normal
     Normal, Order, Copies = PreparePrerequisites(Normal, OutputPath, PrerequisiteFiles)
     Configurations = [
         dumps(CaseValue, sort_keys=True, allow_nan=False) + "\n" for CaseValue in Normal
@@ -137,6 +168,9 @@ def PrepareBatch(Cases, OutputDirectory, *, PrerequisiteFiles=None):
         CasePath = CaseOutput / "ConfiguredCase.json"
         with CasePath.open("x", encoding="utf-8", newline="\n") as ConfigFile:
             ConfigFile.write(Content)
+        if Normal[Index].get("prerequisites"):
+            with (CaseOutput / "InputCase.json").open("x", encoding="utf-8", newline="\n") as InputFile:
+                InputFile.write(dumps(Inputs[Index], sort_keys=True, allow_nan=False) + "\n")
         Manifest["cases"].append(
             {"configuration": str(CasePath), "output": str(CaseOutput)}
         )
