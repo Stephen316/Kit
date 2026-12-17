@@ -1,0 +1,364 @@
+{
+  "_meta": {
+    "task": "unresolved SOLIDWORKS sheet-metal subfeature fields and acceptance",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Static inventory of catalogue options/statuses, relevant reader restrictions, and missing family-specific decode/write/verification evidence, supplemented with parent-supplied metadata for open proposals #225 and #200. No tests, conversions, CAD process, or native output.",
+    "limitations": [
+      "Shared option axes are recorded once and block all six IDs; they are not asserted as six independent legal fields.",
+      "Recipes are proposals, not measured captures.",
+      "The live upstream open-PR list was checked; #225 and #200 are related proposals, not pinned implementation.",
+      "The verified `git diff origin/upstream-main HEAD` comparison contains recipe-draft deliverables and one recipe-drafts change document; there are no changed paths under `src/`, `re/solidworks/PlannerCatalog/`, `re/solidworks/records/`, or `re/automation/FeatureRecipeSpecs.json`. These inspected source/catalogue/record/spec paths therefore match the pinned source scope; the earlier revision-mismatch caveat is withdrawn.",
+      "Parent-supplied live metadata identifies open PRs #225 and #200 as proposals, not pinned implementation. PR #225 covers a bounded empty master with provisional populated research; native edit/rebuild and populated production admission remain open."
+    ],
+    "family": "family:sheetbase"
+  },
+  "records": [
+    {
+      "item": "thickness option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "bend radius option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "bend allowance option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "K factor option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "bend table option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "relief option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "fixed face option/field ownership and source encoding across family:sheetbase. Catalogue calls this an unverified research axis, not a legal value combination; native field owner, encoding, units/domain and relation to each feature remain unqualified.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].options and option_domain_status",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Base flange native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:base-flange].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Base flange generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:base-flange].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Base flange target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:base-flange].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Tab native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:tab].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:tab"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Tab generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:tab].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:tab"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Tab target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:tab].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:tab"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Convert to sheet metal native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:convert-to-sheet-metal].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:convert-to-sheet-metal"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Convert to sheet metal generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:convert-to-sheet-metal].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:convert-to-sheet-metal"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Convert to sheet metal target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:convert-to-sheet-metal].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:convert-to-sheet-metal"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Insert bends native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:insert-bends].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:insert-bends"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Insert bends generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:insert-bends].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:insert-bends"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Insert bends target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:insert-bends].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:insert-bends"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Rip native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:rip].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:rip"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Rip generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:rip].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:rip"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Rip target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:rip].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:rip"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Sheet metal parameters native definition, parameters and owner/reference bindings. No complete feature-definition grammar or independently bound field/selection map is recorded; generic type classification and proposed recipe do not establish decoding.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:sheet-metal-parameters].status.decoding and acceptance",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Sheet metal parameters generative native output schema. Catalogue writing is unverified and no sheet-metal feature output receipt is cited; do not infer support from the unrelated bounded blind-boss writer.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:sheet-metal-parameters].status.writing",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Sheet metal parameters target-application feature-tree, semantics, edit/recompute and restore evidence. Acceptance requires native healthy controls, held-out/invalid cases and driving edits; only recipe expectations are present, with no subfeature-specific native acceptance receipt.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[id=family:sheetbase:sheet-metal-parameters].status.verification and acceptance",
+      "kind": "independent evidence unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "moSheetMetalMaster_c body list beyond the empty case. Rule explicitly fails a nonempty sheet-metal master body list; decoding is limited to the empty profile.",
+      "file": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Config/Part/PartFeatureRules.py",
+      "section": "KPartFeatureRules[moSheetMetalMaster_c]",
+      "kind": "opaque",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "ordinary part sheet-metal extension array. Parser requires count zero, so populated extension-array records have no accepted grammar.",
+      "file": "src/convert/adapters/solidworks/Config/Regions.py",
+      "section": "ReadPartReturn",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "feature-specific API anchors and exact native aliases. Each listed subfeature has an empty api_anchors array; generic type classifiers do not establish complete API identity or semantics.",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "families[id=family:sheetbase].subfeatures[].api_anchors",
+      "kind": "unresolved",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:base-flange",
+        "family:sheetbase:tab",
+        "family:sheetbase:convert-to-sheet-metal",
+        "family:sheetbase:insert-bends",
+        "family:sheetbase:rip",
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Populated sheet-metal master production grammar and acceptance proposed in PR #225. Open proposal only: bounded empty master is in scope, while populated-master findings remain provisional research; native edit/rebuild and populated production admission are still open. Do not count this PR as pinned decoder or acceptance evidence.",
+      "file": "https://github.com/TryUniCAD/Kit/pull/225",
+      "section": "Model the bounded SOLIDWORKS configuration sheet metal master; re/solidworks/records/ConfigSheetMetalMaster2026.md, re/solidworks/records/SheetMetalCapture2026.md, re/solidworks/records/SheetMetalLegacyLinked2026.md, re/solidworks/records/SheetMetalManagerPair2026.md, re/solidworks/records/SheetMetalPerBodyStatic2026.md",
+      "kind": "open proposal; acceptance unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Selected configuration master bridge proposed in PR #200. Open proposal only and not present in the pinned implementation. A selected-master bridge would not by itself establish feature-level sheet-metal parameter semantics, populated production admission, or native edit/rebuild acceptance.",
+      "file": "https://github.com/TryUniCAD/Kit/pull/200",
+      "section": "Read bounded SOLIDWORKS configuration master bridge; src/convert/adapters/solidworks/Archive/Config/SheetMetal/ReadCfgMaster.py",
+      "kind": "open proposal; acceptance unavailable",
+      "blocking_subfeature_ids": [
+        "family:sheetbase:sheet-metal-parameters"
+      ],
+      "stage": "decode"
+    }
+  ],
+  "unreviewed_candidates": []
+}

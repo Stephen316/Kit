@@ -1,0 +1,464 @@
+{
+  "_meta": {
+    "family": "family:sheetcorner",
+    "inspected_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "method": "Collected explicitly unverified catalogue option axes and family-level tree-only/no-sample/no-writer boundaries, then matched them to the inspected native generic-fallback path and recipe expectations. No tests or CAD runs.",
+    "limitations": [
+      "Revision caveat resolved: checked-out HEAD aeccd708818bce5b566d24926e7d8e5df073d6c1 is the audit branch. Parent verified that git diff origin/upstream-main HEAD contains only recipe-draft files and one recipe change document; a local diff check returned clean for src/, PlannerCatalog, re/solidworks/records and re/automation/FeatureRecipeSpecs.json against origin/upstream-main at pinned revision 218701b09e38ac8832d59273a0183dc17b3a5c55. The catalogue SHA-256 also matches the pinned value.",
+      "Parent queried the live open upstream PR list. #225 (bounded Sheet-Metal Master research) and #200 (configuration master bridge) concern master/base/flat-pattern, not corner semantics; no relevant corner PRs were found. The inventory includes explicit sheetcorner uncertainty found in opened sources, not every possible implicit unknown."
+    ]
+  },
+  "records": [
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:closed-corner",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:closed-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Closed corner authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:closed-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Closed corner and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:closed-corner"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Closed corner",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:closed-corner / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:closed-corner"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:welded-corner",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:welded-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Welded corner authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:welded-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Welded corner and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:welded-corner"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Welded corner",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:welded-corner / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:welded-corner"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:break-corner",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:break-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Break corner authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:break-corner"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Break corner and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:break-corner"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Break corner",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:break-corner / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:break-corner"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:corner-trim",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-trim"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Corner trim authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-trim"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Corner trim and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-trim"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Corner trim",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:corner-trim / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-trim"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:corner-relief",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-relief"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Corner relief authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-relief"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Corner relief and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-relief"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Corner relief",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:corner-relief / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:corner-relief"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:bend-notch",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:bend-notch"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Bend notch authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:bend-notch"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Bend notch and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:bend-notch"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Bend notch",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:bend-notch / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:bend-notch"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:sheet-metal-gusset",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:sheet-metal-gusset"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Sheet metal gusset authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:sheet-metal-gusset"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Sheet metal gusset and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:sheet-metal-gusset"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Sheet metal gusset",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:sheet-metal-gusset / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:sheet-metal-gusset"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:forming-tool",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:forming-tool"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Forming tool authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:forming-tool"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Forming tool and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:forming-tool"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Forming tool",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:forming-tool / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:forming-tool"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:tab-and-slot",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:tab-and-slot"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Tab and slot authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:tab-and-slot"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Tab and slot and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:tab-and-slot"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Tab and slot",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:tab-and-slot / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:tab-and-slot"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:normal-cut",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:normal-cut"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Normal cut authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:normal-cut"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Normal cut and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:normal-cut"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Normal cut",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:normal-cut / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:normal-cut"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "Unverified option domains and native meanings for: corner type, gap, overlap, relief, tool instance, position, thickness applicability",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:stamp",
+      "kind": "hypothesis",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:stamp"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Stamp authored definition: native record layout, field encodings, owner/reference bindings, units, defaults, topology semantics, and derived-record relationships",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "opaque / not typed",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:stamp"
+      ],
+      "stage": "decode"
+    },
+    {
+      "item": "Donor-free serialization rules for Stamp and its required related records",
+      "file": "re/solidworks/CorpusCoverage.md",
+      "section": "Feature family x SOLIDWORKS version coverage — Table",
+      "kind": "unsupported writer",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:stamp"
+      ],
+      "stage": "write"
+    },
+    {
+      "item": "Measured source/output comparisons, held-out and invalid cases, native reopen/rebuild, and driving-edit evidence for Stamp",
+      "file": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "section": "family:sheetcorner / subfeatures / family:sheetcorner:stamp / acceptance and status",
+      "kind": "unverified",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:stamp"
+      ],
+      "stage": "verify"
+    },
+    {
+      "item": "moEndSpec_c.getNormalCut at +0x12c: nonzero legal values, meaning, and linkage to the catalogue normal-cut feature",
+      "file": "re/solidworks/records/Answers.md",
+      "section": "Q2 — Merge result",
+      "kind": "partial / nonzero semantics not found",
+      "blocking_subfeature_ids": [
+        "family:sheetcorner:normal-cut"
+      ],
+      "stage": "decode"
+    }
+  ]
+}
