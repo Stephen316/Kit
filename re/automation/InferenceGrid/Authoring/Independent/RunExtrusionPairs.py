@@ -24,6 +24,6 @@ if __name__=="__main__":
     from WorkingExtrusionCapture import RunPairs
     RunPairs(spec,batch,registry)
     from WorkingBlind import ProcessBlind
-    ProcessBlind(spec,batch,registry)
+    ProcessBlind(spec,batch,registry,working_root=root)
     Worktree(root,reader["revision"])
     print(json.dumps(batch["extrusions"],allow_nan=False))
