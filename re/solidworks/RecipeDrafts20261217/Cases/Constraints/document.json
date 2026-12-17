@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "family": "family:document",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:document:part-document": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 29
+    },
+    "constraints": [],
+    "fixed": {
+      "rectangle_height_mm": 20,
+      "extrusion_depth_mm": 10,
+      "RecipeMarker": "PART-ANCHOR-29",
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:assembly-document": {
+    "controls": {
+      "offset_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 200,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset_mm": 53
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        40,
+        20,
+        10
+      ],
+      "occurrences": 2,
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "offset_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:drawing-document": {
+    "controls": {
+      "view_scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 2,
+        "unit": "ratio"
+      }
+    },
+    "base": {
+      "view_scale": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        40,
+        20,
+        10
+      ],
+      "sheet_dimensions_mm": [
+        297,
+        210
+      ],
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "view_scale"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:document-units": {
+    "controls": {
+      "unit": {
+        "type": "enum",
+        "values": [
+          "mm",
+          "in",
+          "m",
+          "cm"
+        ]
+      },
+      "precision": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "decimal places"
+      }
+    },
+    "base": {
+      "unit": "mm",
+      "precision": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        25.4,
+        20,
+        10
+      ],
+      "angle_unit": "degrees",
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "unit",
+      "precision"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:origin-and-primary-planes": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "plane": {
+        "type": "enum",
+        "values": [
+          "front",
+          "top",
+          "right"
+        ]
+      }
+    },
+    "base": {
+      "width_mm": 29,
+      "plane": "front"
+    },
+    "constraints": [],
+    "fixed": {
+      "rectangle_height_mm": 20,
+      "extrusion_depth_mm": 10,
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "width_mm",
+      "plane"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:document-tolerances": {
+    "controls": {
+      "tolerance_mm": {
+        "type": "real",
+        "min": 0.001,
+        "max": 1,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tolerance_mm": 0.037
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        40,
+        20,
+        10
+      ],
+      "precision": 3,
+      "height_tolerance_mm": 1.234,
+      "length_display_unit": "mm"
+    },
+    "variation_controls": [
+      "tolerance_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:persistent-identity": {
+    "controls": {
+      "occurrences": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "unit": "count"
+      },
+      "placement_pattern": {
+        "type": "enum",
+        "values": [
+          "linear",
+          "alternating"
+        ]
+      }
+    },
+    "base": {
+      "occurrences": 2,
+      "placement_pattern": "linear"
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        40,
+        20,
+        10
+      ],
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "occurrences",
+      "placement_pattern"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  },
+  "family:document:document-properties": {
+    "controls": {
+      "revision_number": {
+        "type": "integer",
+        "min": 1,
+        "max": 999,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "revision_number": 29
+    },
+    "constraints": [],
+    "fixed": {
+      "part_dimensions_mm": [
+        40,
+        20,
+        10
+      ],
+      "configuration": "RecipeConfig",
+      "length_display_unit": "mm",
+      "precision": 3,
+      "default_dimension_tolerance_mm": 0.05
+    },
+    "variation_controls": [
+      "revision_number"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/2–5; owner/reference graph and native support cannot be expressed in this grammar."
+  }
+}

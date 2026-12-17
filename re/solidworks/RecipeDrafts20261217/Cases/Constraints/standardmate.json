@@ -1,0 +1,279 @@
+{
+  "_meta": {
+    "family": "family:standardmate",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:standardmate:coincident-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B bottom planar face",
+          "A front datum plane / B rear planar face",
+          "A right planar face / B vertical datum plane",
+          "A offset datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B bottom planar face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently offset datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build each selected A face on an independently dimensioned extrusion, or each selected A datum as an offset plane. Provide an explicit normal-offset driver set to 0 mm initially, +3.7 mm after edit, and 0 mm after restore; preserve reference identity and normal. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:coincident-mate/controls; fixture description traces to /family:standardmate:coincident-mate/setup."
+  },
+  "family:standardmate:parallel-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B bottom planar face",
+          "A front datum plane / B rear planar face",
+          "A right planar face / B vertical datum plane",
+          "A offset datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B bottom planar face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Provide three orthogonal datum planes, planar top/bottom/front/rear/right faces and an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build every selected A face on a separate boss supported on an angle-driven plane. Use an auxiliary angle-driven plane coincident at baseline with the named front or offset datum, never an immutable default plane. Hinge the selected reference about an in-plane axis, with angular driver 0 -> 7 -> 0 degrees relative to its nominal orientation. Reject and do not qualify combinations that cannot be constructed. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:parallel-mate/controls; fixture description traces to /family:standardmate:parallel-mate/setup."
+  },
+  "family:standardmate:perpendicular-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B front planar face",
+          "A front datum plane / B top planar face",
+          "A right planar face / B horizontal datum plane",
+          "A rotated datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B front planar face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Provide top/front/right planar faces and three orthogonal datum planes plus an independently rotatable datum plane on each cuboid. Set each component fixture dimension to fixture_size_mm. Create the case-specific reference geometries explicitly and identify each A/B owner, entity and local-to-assembly placement. Build every selected A face on a separate boss supported on an angle-driven plane. Use an auxiliary angle-driven plane coincident at baseline with the named front or rotated datum, never an immutable default plane. Hinge the selected reference about an in-plane axis, with angular driver 0 -> 7 -> 0 degrees relative to its nominal orientation. Reject and do not qualify combinations that cannot be constructed. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:perpendicular-mate/controls; fixture description traces to /family:standardmate:perpendicular-mate/setup."
+  },
+  "family:standardmate:tangent-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A planar top face / B outer cylindrical face",
+          "A outer cylindrical face / B planar front face",
+          "A planar top face / B spherical face",
+          "A outer cylindrical face / B outer cylindrical face"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A planar top face / B outer cylindrical face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Construct editable working cylinders on both parts, a working sphere on B, and the necessary A/B planar faces. Initial working radius is s/2, where s=fixture_size_mm. Dimension A cylinder radius independently so it can increase 3.7 mm without breaking its boss; each selected A planar face has an independent normal-offset driver initially 0 mm. Put bosses on sufficiently large attached pads, record body counts, and preserve selected references. Contact-side options and acceptance remain unverified. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:tangent-mate/controls; fixture description traces to /family:standardmate:tangent-mate/setup."
+  },
+  "family:standardmate:concentric-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A bore cylindrical face / B shaft cylindrical face",
+          "A shaft cylindrical face / B bore cylindrical face",
+          "A reference axis / B bore cylindrical face",
+          "A reference axis / B reference axis"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A bore cylindrical face / B shaft cylindrical face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Let s=fixture_size_mm. On each part construct a single 4s by 4s by s block. Drill a z-directed through bore of diameter s at nominal (x,y)=(-s,0), and add a separate attached z-directed shaft of diameter 0.8s and length s at nominal (x,y)=(+s,0). They do not intersect or close the bore; initial bore web is at least 0.5s and radial clearance to the opposing part's shaft is 0.1s. Create reference axes through the appropriate cylindrical feature. Drive the selected A bore, shaft or associated reference axis with its own transverse x-offset, initially 0 mm from its feature's nominal center; edit to +3.7 mm then restore to 0 mm. At the minimum s=8 mm the shifted shaft edge retains 1.1 mm margin to the block boundary and bore retains at least 4 mm web. Check each remains one connected solid and record axes and reference identities; rejected or broken fixtures do not qualify. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:concentric-mate/controls; fixture description traces to /family:standardmate:concentric-mate/setup."
+  },
+  "family:standardmate:distance-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B bottom planar face",
+          "A front datum plane / B rear planar face",
+          "A right planar face / B vertical datum plane",
+          "A offset datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      },
+      "distance_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 60,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B bottom planar face",
+      "fixture_size_mm": 17,
+      "distance_mm": 11.3
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. undefined Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm",
+      "distance_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:distance-mate/controls; fixture description traces to /family:standardmate:distance-mate/setup."
+  },
+  "family:standardmate:angle-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B front planar face",
+          "A front datum plane / B top planar face",
+          "A right planar face / B horizontal datum plane",
+          "A rotated datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      },
+      "angle_deg": {
+        "type": "real",
+        "min": 10,
+        "max": 170,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B front planar face",
+      "fixture_size_mm": 17,
+      "angle_deg": 23.7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. undefined Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm",
+      "angle_deg"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:angle-mate/controls; fixture description traces to /family:standardmate:angle-mate/setup."
+  },
+  "family:standardmate:lock-mate": {
+    "controls": {
+      "entities": {
+        "type": "enum",
+        "values": [
+          "A top planar face / B bottom planar face",
+          "A front datum plane / B rear planar face",
+          "A right planar face / B vertical datum plane",
+          "A offset datum plane / B datum plane"
+        ]
+      },
+      "fixture_size_mm": {
+        "type": "real",
+        "min": 8,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "entities": "A top planar face / B bottom planar face",
+      "fixture_size_mm": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "In a fresh licensed vendor research session create a new assembly in millimetres and degrees with two independently authored, named part files; insert occurrence A fixed and occurrence B floating, with no other mates. Resolve and record both file and occurrence identities. Place A origin at (10,20,30) mm and B at (20,25,37) mm, both initially unrotated. Read back relative transform A^-1 B as translation (10,5,7) mm and identity rotation after mating; if solver moves an occurrence so this does not hold, record it and do not qualify this numeric fixture. Choose the two entities named in the case, invoke the named mate in the UI, enter the case value if applicable, and accept the mate. Record every offered and selected alignment, flip, rotation-lock and value option; record unavailable options as not applicable rather than inventing a value."
+    },
+    "variation_controls": [
+      "entities",
+      "fixture_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Entity-choice min/max describe reference cardinality, not numeric choice values: each listed pair uses exactly two distinct A/B owners; entity validity and supported combinations remain unverified. Reference ownership, constructibility, branch and mate-option compatibility are structural or native checks outside this linear grammar. Controls trace to /family:standardmate:lock-mate/controls; fixture description traces to /family:standardmate:lock-mate/setup."
+  }
+}

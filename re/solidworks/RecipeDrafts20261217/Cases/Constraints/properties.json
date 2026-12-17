@@ -1,0 +1,295 @@
+{
+  "_meta": {
+    "family": "family:properties",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:properties:part-material": {
+    "controls": {
+      "material_id": {
+        "type": "text",
+        "examples": [
+          "RecipeAlloy-A",
+          "RecipeAlloy-B",
+          "RecipeAlloy-C"
+        ],
+        "min": 1,
+        "max": 64,
+        "unit": "Unicode code points"
+      },
+      "density_kg_m3": {
+        "type": "real",
+        "min": 100,
+        "max": 20000,
+        "unit": "kg/m³"
+      }
+    },
+    "base": {
+      "material_id": "RecipeAlloy-A",
+      "density_kg_m3": 2700
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "body_material_override": false
+    },
+    "variation_controls": [
+      "density_kg_m3"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. material_id: proposed 1–64 NFC Unicode code points, not enforced by the text-control grammar. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:body-material": {
+    "controls": {
+      "body_material_id": {
+        "type": "text",
+        "examples": [
+          "BodyAlloy-A",
+          "BodyAlloy-B",
+          "BodyAlloy-C"
+        ],
+        "min": 1,
+        "max": 64,
+        "unit": "Unicode code points"
+      },
+      "body_density_kg_m3": {
+        "type": "real",
+        "min": 100,
+        "max": 20000,
+        "unit": "kg/m³"
+      }
+    },
+    "base": {
+      "body_material_id": "BodyAlloy-A",
+      "body_density_kg_m3": 3200
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "part_density_kg_m3": 1000,
+      "second_body_dimensions_mm": [
+        20,
+        30,
+        10
+      ],
+      "second_body_origin_mm": [
+        60,
+        0,
+        0
+      ]
+    },
+    "variation_controls": [
+      "body_density_kg_m3"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. body_material_id: proposed 1–64 NFC Unicode code points, not enforced by the text-control grammar. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:density": {
+    "controls": {
+      "density_kg_m3": {
+        "type": "real",
+        "min": 100,
+        "max": 20000,
+        "unit": "kg/m³"
+      }
+    },
+    "base": {
+      "density_kg_m3": 1200
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "material_identity": "RecipeDensity"
+    },
+    "variation_controls": [
+      "density_kg_m3"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:mass-override": {
+    "controls": {
+      "override_mass_kg": {
+        "type": "real",
+        "min": 0.001,
+        "max": 10,
+        "unit": "kg"
+      }
+    },
+    "base": {
+      "override_mass_kg": 0.123
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "density_kg_m3": 7800,
+      "whole_part_mass_override": true
+    },
+    "variation_controls": [
+      "override_mass_kg"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:custom-property": {
+    "controls": {
+      "property_type": {
+        "type": "enum",
+        "values": [
+          "text",
+          "number",
+          "yes/no",
+          "date"
+        ]
+      },
+      "literal": {
+        "type": "text",
+        "examples": [
+          "Alfa-17",
+          "29.375",
+          "yes"
+        ]
+      }
+    },
+    "base": {
+      "property_type": "text",
+      "literal": "Alfa-17"
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "property_name": "RecipeValue",
+      "scope": "file"
+    },
+    "variation_controls": [],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar. The type-dependent literal syntax and range cannot be expressed; type is not varied independently because the base literal is valid only for text. Provide a compatible literal before varying type; text needs 1–64 NFC code points, number is finite dot-decimal in [-1000000,1000000], yes/no is yes or no, and date is Gregorian ISO 2000-01-01 through 2099-12-31."
+  },
+  "family:properties:configuration-property": {
+    "controls": {
+      "variant_value": {
+        "type": "text",
+        "examples": [
+          "Alpha-17",
+          "Béta-29",
+          "Case-43"
+        ],
+        "min": 1,
+        "max": 64,
+        "unit": "Unicode code points"
+      }
+    },
+    "base": {
+      "variant_value": "Alpha-17"
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "property_name": "RecipeValue",
+      "configurations": [
+        "A",
+        "B"
+      ],
+      "file_value": "File-11",
+      "A_value": "A-13"
+    },
+    "variation_controls": [],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. variant_value: proposed 1–64 NFC Unicode code points, not enforced by the text-control grammar. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:linked-property": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 100,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 29
+    },
+    "constraints": [],
+    "fixed": {
+      "height_mm": 30,
+      "extrusion_depth_mm": 10
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:attribute": {
+    "controls": {
+      "integer_value": {
+        "type": "integer",
+        "min": 1,
+        "max": 10000,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "integer_value": 17
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "attribute_name": "RecipeTag",
+      "owner": "boss top planar face"
+    },
+    "variation_controls": [
+      "integer_value"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  },
+  "family:properties:sensor": {
+    "controls": {
+      "threshold_g": {
+        "type": "real",
+        "min": 1,
+        "max": 1000,
+        "unit": "g"
+      }
+    },
+    "base": {
+      "threshold_g": 90
+    },
+    "constraints": [],
+    "fixed": {
+      "baseline_dimensions_mm": [
+        40,
+        30,
+        10
+      ],
+      "density_kg_m3": 7800,
+      "sensor_quantity": "whole-part mass",
+      "comparison": "above"
+    },
+    "variation_controls": [
+      "threshold_g"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed fixture settings are specified in setup/0–3; identity, ownership, normalization and native availability are not expressible in this grammar."
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "_meta": {
+    "family": "family:assemblyfeatures",
+    "source_revision": "ddce20e475d8ab5e8ac26a227211acb5f09fd1c5",
+    "author": "Hoplite"
+  },
+  "family:assemblyfeatures:assembly-cut": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 1,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        30,
+        10
+      ],
+      "block_count": 2,
+      "cut_rectangle_other_side_mm": 6,
+      "cut": "centered through-all"
+    },
+    "variation_controls": [
+      "width"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:assembly-hole": {
+    "controls": {
+      "diameter": {
+        "type": "real",
+        "min": 1,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "diameter": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        30,
+        10
+      ],
+      "block_count": 2,
+      "hole": "centered straight through-all"
+    },
+    "variation_controls": [
+      "diameter"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:assembly-hole-series": {
+    "controls": {
+      "nominal_diameter": {
+        "type": "real",
+        "min": 1,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "nominal_diameter": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        30,
+        10
+      ],
+      "block_count": 3,
+      "hole_center_mm": [
+        20,
+        15
+      ],
+      "hole_depth_mm": 10,
+      "hole_mode": "straight through; no countersink, counterbore or thread"
+    },
+    "variation_controls": [
+      "nominal_diameter"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:assembly-fillet": {
+    "controls": {
+      "radius": {
+        "type": "real",
+        "min": 0.25,
+        "max": 4,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        30,
+        10
+      ],
+      "block_count": 2,
+      "block_origins_mm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0
+        ]
+      ],
+      "edge": "convex 40 mm top outer edge"
+    },
+    "variation_controls": [
+      "radius"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:assembly-chamfer": {
+    "controls": {
+      "distance": {
+        "type": "real",
+        "min": 0.25,
+        "max": 4,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "distance": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        30,
+        10
+      ],
+      "block_count": 2,
+      "block_origins_mm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          60,
+          0,
+          0
+        ]
+      ],
+      "edge": "convex 40 mm top outer edge",
+      "mode": "equal-distance"
+    },
+    "variation_controls": [
+      "distance"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:assembly-weld-bead": {
+    "controls": {
+      "bead_size": {
+        "type": "real",
+        "min": 0.5,
+        "max": 5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "bead_size": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "block_a_mm": [
+        40,
+        20,
+        10
+      ],
+      "block_b_mm": [
+        40,
+        10,
+        20
+      ],
+      "seam": "40 mm at y=10, z=10",
+      "bead": "continuous straight"
+    },
+    "variation_controls": [
+      "bead_size"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:exploded-view": {
+    "controls": {
+      "distance": {
+        "type": "real",
+        "min": 1,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "distance": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        20,
+        10
+      ],
+      "block_count": 3,
+      "direction": "+z",
+      "steps": 1
+    },
+    "variation_controls": [
+      "distance"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:explode-line-sketch": {
+    "controls": {
+      "line_length": {
+        "type": "real",
+        "min": 1,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "line_length": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        20,
+        10
+      ],
+      "block_count": 2,
+      "direction": "+z",
+      "line": "one straight line between face centers"
+    },
+    "variation_controls": [
+      "line_length"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:interference-detection": {
+    "controls": {
+      "overlap": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "overlap": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        20,
+        10
+      ],
+      "block_count": 2,
+      "selection": "A and B"
+    },
+    "variation_controls": [
+      "overlap"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  },
+  "family:assemblyfeatures:clearance-verification": {
+    "controls": {
+      "gap": {
+        "type": "real",
+        "min": 0.5,
+        "max": 8,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "gap": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        20,
+        20,
+        10
+      ],
+      "block_count": 2,
+      "selection": "A and B",
+      "threshold_mm": 3
+    },
+    "variation_controls": [
+      "gap"
+    ],
+    "notes": "Proposed research-domain bounds, not verified vendor limits. Fixture settings and additional authoring requirements are in the draft setup. Affected components and propagation or mode vary in example descriptions rather than controls; preserve those case-specific choices and record unsupported native modes instead of substituting."
+  }
+}

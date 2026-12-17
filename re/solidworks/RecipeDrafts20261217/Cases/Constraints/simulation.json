@@ -1,0 +1,358 @@
+{
+  "_meta": {
+    "family": "family:simulation",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:simulation:static-study": {
+    "controls": {
+      "force_N": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "force_N": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a linear static study; fix the x=0 face and apply a normal tensile force at x=100; generate a 5 mm solid mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use the stated load or boundary directions and named selections; pin remaining solver settings to the matched native control."
+    },
+    "variation_controls": [
+      "force_N"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:static-study/controls; fixture description traces to /family:simulation:static-study/setup."
+  },
+  "family:simulation:frequency-study": {
+    "controls": {
+      "mode_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 8,
+        "unit": "modes"
+      }
+    },
+    "base": {
+      "mode_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a frequency study, fix x=0, omit external loads, generate a 5 mm solid mesh and request natural modes. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Reserve 8 modes; a native control must solve all eight before capture."
+    },
+    "variation_controls": [
+      "mode_count"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:frequency-study/controls; fixture description traces to /family:simulation:frequency-study/setup."
+  },
+  "family:simulation:buckling-study": {
+    "controls": {
+      "compressive_force_N": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "compressive_force_N": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a buckling study; fix x=0 and apply an axial force at x=100 pointing toward x=0; request the first buckling factor and generate a 5 mm solid mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use the stated load or boundary directions and named selections; pin remaining solver settings to the matched native control."
+    },
+    "variation_controls": [
+      "compressive_force_N"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:buckling-study/controls; fixture description traces to /family:simulation:buckling-study/setup."
+  },
+  "family:simulation:thermal-study": {
+    "controls": {
+      "hot_temperature_C": {
+        "type": "real",
+        "min": 30,
+        "max": 120,
+        "unit": "°C"
+      }
+    },
+    "base": {
+      "hot_temperature_C": 40
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a steady thermal study with explicit isotropic thermal conductivity, prescribed 20 °C at x=0 and the case temperature at x=100; generate a 5 mm solid mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use the stated load or boundary directions and named selections; pin remaining solver settings to the matched native control."
+    },
+    "variation_controls": [
+      "hot_temperature_C"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:thermal-study/controls; fixture description traces to /family:simulation:thermal-study/setup."
+  },
+  "family:simulation:nonlinear-study": {
+    "controls": {
+      "final_displacement_mm": {
+        "type": "real",
+        "min": 0.1,
+        "max": 4,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "final_displacement_mm": 0.5
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a nonlinear static study, fix x=0, prescribe axial displacement at x=100 with a linear ramp from zero at 0 s to the case value at 1 s, specify the material law and generate a 5 mm solid mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use isotropic bilinear elastic-plastic material E=210000 MPa, Poisson ratio 0.3, yield stress 250 MPa, tangent modulus 1000 MPa. Enable large displacement; propose fixed 0.01 s increments from 0 to 1 s, 25 iterations per increment and 0.001 relative force-residual tolerance. Mark unsupported settings or nonconvergence blocked."
+    },
+    "variation_controls": [
+      "final_displacement_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:nonlinear-study/controls; fixture description traces to /family:simulation:nonlinear-study/setup."
+  },
+  "family:simulation:dynamic-study": {
+    "controls": {
+      "peak_force_N": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "peak_force_N": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a linear transient dynamic study, fix x=0 and apply a triangular axial force at x=100: 0 N at 0 s, the case peak at 0.1 s, and 0 N at 0.2 s. Record damping, time step and the 5 mm solid mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³, direct linear transient integration with zero damping, 0.001 s time step and 0.2 s end time. Sample +X displacement at the center of x=100 at 0, 0.05, 0.1, 0.15 and 0.2 s, using the same documented interpolation in control and candidate."
+    },
+    "variation_controls": [
+      "peak_force_N"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:dynamic-study/controls; fixture description traces to /family:simulation:dynamic-study/setup."
+  },
+  "family:simulation:fatigue-study": {
+    "controls": {
+      "cycles": {
+        "type": "integer",
+        "min": 1000,
+        "max": 100000,
+        "unit": "cycles"
+      }
+    },
+    "base": {
+      "cycles": 1000
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Solve a parent static study of the fixed bar under a 100 N axial end force with explicit material fatigue data. Create a fatigue study with one constant-amplitude event linked to this parent and set its cycle count. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use one constant-amplitude event with stress ratio R=0, no mean-stress correction and a linearly interpolated stress-amplitude S–N curve: (0.1 MPa, 1000000 cycles), (0.5 MPa, 100000 cycles), (1 MPa, 10000 cycles). Record local stress, dimensionless cumulative damage and life in cycles at the center of the x=0 face. Do not assume finite life or damage; record an unsupported curve or failed native solve as blocked."
+    },
+    "variation_controls": [
+      "cycles"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:fatigue-study/controls; fixture description traces to /family:simulation:fatigue-study/setup."
+  },
+  "family:simulation:drop-test-study": {
+    "controls": {
+      "drop_height_mm": {
+        "type": "real",
+        "min": 50,
+        "max": 1000,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "drop_height_mm": 100
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a drop test study of a free bar with explicit density and gravity, a horizontal rigid target, and a specified face facing the target. Measure height from the lowest point to the target and hold orientation fixed. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use density 7850 kg/m³, E=210000 MPa, Poisson ratio 0.3, gravity 9810 mm/s² in -Z and the 100 × 20 mm bottom face parallel to a rigid horizontal target. Start at rest with frictionless nonpenetration contact, explicit transient integration, 5 mm linear tetrahedral mesh and output every 0.0001 s for 0.6 s; record the solver-selected stable integration step. Measure time to first contact and center-of-mass velocity immediately before it; mark unavailable settings or sampling blocked."
+    },
+    "variation_controls": [
+      "drop_height_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:drop-test-study/controls; fixture description traces to /family:simulation:drop-test-study/setup."
+  },
+  "family:simulation:design-study": {
+    "controls": {
+      "upper_width_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 45,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "upper_width_mm": 18
+    },
+    "constraints": [
+      {
+        "expr": "upper_width_mm > 10",
+        "source": "/family:simulation:design-study/setup/2"
+      }
+    ],
+    "fixed": {
+      "lower_width_mm": 10,
+      "evaluated_sample_count": 3,
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a design study of the bar's width, using a 10 mm lower bound and the case upper bound, with three proposed evaluated samples. Use an explicit mass sensor as output and hold length and material fixed. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use density 7850 kg/m³ and a named whole-body mass sensor in grams. Explicitly evaluate widths 10 mm, (10 + upper bound)/2 mm and upper bound mm, holding length 100 mm and thickness 10 mm fixed. Record each row; if exact samples cannot be selected, mark capture blocked."
+    },
+    "variation_controls": [
+      "upper_width_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:design-study/controls; fixture description traces to /family:simulation:design-study/setup."
+  },
+  "family:simulation:topology-study": {
+    "controls": {
+      "target_volume_percent": {
+        "type": "real",
+        "min": 10,
+        "max": 80,
+        "unit": "%"
+      }
+    },
+    "base": {
+      "target_volume_percent": 25
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a topology study, fix x=0, apply a 100 N axial load at x=100, preserve both end-face regions and minimize compliance subject to the retained-volume target; use explicit material and a 5 mm mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and a 5 mm linear tetrahedral mesh. Minimize compliance with 100 N axial load, preserving full 5 mm-thick slabs x=0–5 and x=95–100 mm. Propose density threshold 0.5 for retained volume, at most 100 iterations and 0.001 relative objective-change convergence. Record actual convergence, threshold and compliance; unsupported settings or incompatible targets are blocked cases."
+    },
+    "variation_controls": [
+      "target_volume_percent"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:topology-study/controls; fixture description traces to /family:simulation:topology-study/setup."
+  },
+  "family:simulation:mesh-definition": {
+    "controls": {
+      "element_size_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 12,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "element_size_mm": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a static study with x=0 fixed and a 100 N load at x=100. Define and generate a global solid mesh with the case element size; record order, quality and tolerance. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Pin the native product build, standard linear tetrahedral mesher, 0.25 mm mesh tolerance, no adaptive refinement and identical geometry in control and candidate. Compare counts to the matched native run; changed size need not change counts."
+    },
+    "variation_controls": [
+      "element_size_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:mesh-definition/controls; fixture description traces to /family:simulation:mesh-definition/setup."
+  },
+  "family:simulation:fixture": {
+    "controls": {
+      "fixed_face_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 6,
+        "unit": "faces"
+      }
+    },
+    "base": {
+      "fixed_face_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "partitioned_face_count": 6,
+      "load_N": 100,
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Partition x=0 into six named coplanar regions; create a static study with a 100 N x=100 load. Fix the first N regions in stable order; generate a 5 mm mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Partition x=0 into six coplanar equal-width strips along y=0–20 mm, numbered in increasing y; select the first N strips. Verify native controls solve at every selection count, including the reserved six-face holdout."
+    },
+    "variation_controls": [
+      "fixed_face_count"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:fixture/controls; fixture description traces to /family:simulation:fixture/setup."
+  },
+  "family:simulation:load": {
+    "controls": {
+      "force_N": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "N"
+      }
+    },
+    "base": {
+      "force_N": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create a static study, fix x=0 and apply one normal force on x=100; make the force direction and units explicit and generate a 5 mm mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use the stated load or boundary directions and named selections; pin remaining solver settings to the matched native control."
+    },
+    "variation_controls": [
+      "force_N"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:load/controls; fixture description traces to /family:simulation:load/setup."
+  },
+  "family:simulation:contact-set": {
+    "controls": {
+      "friction_coefficient": {
+        "type": "real",
+        "min": 0.05,
+        "max": 0.8,
+        "unit": "dimensionless"
+      }
+    },
+    "base": {
+      "friction_coefficient": 0.1
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create an assembly with two 50 × 20 × 10 mm blocks touching at 20 × 10 mm end faces. Fix the outer x=0 face; apply 100 N compression and 10 N tangential force to the other outer face; define one no-penetration frictional contact pair on the interface faces. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use two 50 × 20 × 10 mm blocks along X, touching at x=50, with cross-section centered at y=z=0. Fix x=0; apply 100 N in -X and 10 N in +Y at x=100, using frictional nonpenetration contact, 5 mm linear tetrahedra and geometrically nonlinear contact solver with 0.001 relative force tolerance and 25 iterations per step. Measure total interface normal force and relative +Y displacement at interface center (50,0,0) using identical interpolation. Slip need not change; the 0.1 case is at nominal friction threshold."
+    },
+    "variation_controls": [
+      "friction_coefficient"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:contact-set/controls; fixture description traces to /family:simulation:contact-set/setup."
+  },
+  "family:simulation:connector": {
+    "controls": {
+      "bolt_diameter_mm": {
+        "type": "real",
+        "min": 2,
+        "max": 12,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "bolt_diameter_mm": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "hole_diameter_mm": 14,
+      "bolt_preload_N": 100,
+      "load_N": 100,
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Create two overlapping 50 × 20 × 5 mm plates with aligned 14 mm through holes. In a static assembly study fix one plate, load the other at 100 N, and add a bolt connector between the circular hole faces; record bolt material and preload. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Use plates x=0–50 and x=25–75, y=0–20, z=0–5 and z=5–10 mm, with aligned 14 mm holes centered at (37.5,10) through Z. Fix x=0 of the first plate, apply 100 N in +X to x=75 of the second, use frictionless nonpenetration at mating faces, steel bolt E=210000 MPa, Poisson ratio 0.3 and preload 100 N, with 5 mm linear tetrahedra. Each bolt/hole combination must first solve in a native control; mark illegal combinations blocked."
+    },
+    "variation_controls": [
+      "bolt_diameter_mm"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:connector/controls; fixture description traces to /family:simulation:connector/setup."
+  },
+  "family:simulation:result-plot": {
+    "controls": {
+      "legend_max_MPa": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "MPa"
+      }
+    },
+    "base": {
+      "legend_max_MPa": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "legend_min_MPa": 0,
+      "load_N": 100,
+      "stress_plot": "von Mises",
+      "fixture_setup": "For future capture independently author a 100 × 20 × 10 mm bar with long axis X and named faces at x=0 and x=100 unless the case specifies another model. Assign explicit material properties and law; record product version and license, document and study units, owner/configuration, placement, mesh element type, solver, boundary conditions and load time history. Record not applicable when an axis does not apply. Solve a static study on the fixed bar with a 100 N axial end force. Add a von Mises stress plot with an explicit manual legend from 0 MPa to the case maximum; record configuration and mesh. Proposed common baseline unless superseded below: independently author the bar with x=0–100, y=0–20, z=0–10 mm; isotropic linear elastic E=210000 MPa, Poisson ratio 0.3, density 7850 kg/m³ and thermal conductivity 45 W/(m·K). Use identical recorded native product build, configuration and solver in matched control and candidate; use 5 mm linear tetrahedra and 0.25 mm mesh tolerance unless the scope varies size. Verify settings are supported; never substitute silently. Require numeric manual legend endpoints and stress maximum; colors need not change because nominal axial stress is about 0.5 MPa and 10–40 MPa ranges may render identically. Compare colors only where the matched native control shows a difference."
+    },
+    "variation_controls": [
+      "legend_max_MPa"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Solver availability, native convergence, references and any topology or contact feasibility require separate verification. Controls trace to /family:simulation:result-plot/controls; fixture description traces to /family:simulation:result-plot/setup."
+  }
+}

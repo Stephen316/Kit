@@ -1,0 +1,439 @@
+{
+  "_meta": {
+    "family": "family:annotation",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite case constraints group 2"
+  },
+  "family:annotation:model-items": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "width, document defaults",
+          "height, document defaults",
+          "hole diameter, document defaults",
+          "depth, document defaults"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "width, document defaults"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a centred through hole in a block. Width variant: driver × 300 × 300 mm with 5 mm hole; height: 300 × driver × 300 mm with 5 mm hole; diameter: 300 mm cube; depth: 300 × 300 × driver mm with 5 mm hole. At minimum 10 mm fixed-hole clearance is 2.5 mm. Use a view normal to the hole for width, height and diameter, and an orthogonal side view exposing depth for depth; verify view ownership and healthy geometry.",
+        "Set selected model dimension to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Import the chosen model dimension into its view as a model item."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:linear-drawing-dimension": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "millimetres, default text",
+          "millimetres, prefix CHECK",
+          "inches, default text",
+          "millimetres, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "millimetres, default text"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a 300 × 300 × 10 mm plate and a centred rectangular through-slot 5 mm wide. The driver is its overall distance between two planar end faces, 10–100 mm. Select those faces; the measured length is driver mm or driver/25.4 inches before display rounding.",
+        "Set slot length to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the two planar slot end faces and place a horizontal linear dimension between them."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:angular-drawing-dimension": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 160,
+        "unit": "degree"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "degree display, default text",
+          "degree display, prefix CHECK",
+          "degree display, symmetric tolerance",
+          "degree display, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "degree display, default text"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a closed wedge with 300 mm rays and 10 mm extrusion; select the included-angle sector and identify both visible edges, not the supplementary angle.",
+        "Set included angle to the case value in degree; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the two visible wedge edges and place an angular dimension in the included-angle sector."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:ordinate-dimension": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "millimetres, aligned labels",
+          "millimetres, staggered labels",
+          "inches, aligned labels",
+          "millimetres, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "millimetres, aligned labels"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use 5 mm through holes at y=150 mm in a 300 × 300 × 10 mm plate. Constrain all three x positions to the same driver plus offsets 0, 13 and 31 mm from datum x=0, including on the converted model. At driver 10 mm the nearest hole has 7.5 mm edge clearance; at 100 mm the furthest centre is x=131 mm.",
+        "Set first hole x offset to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Set the datum corner as horizontal ordinate origin and dimension the three hole centres as a group."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:chamfer-dimension": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "millimetres, default text",
+          "millimetres, prefix CHECK",
+          "inches, default text",
+          "millimetres, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "millimetres, default text"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a 400 × 400 × 400 mm block and an equal-distance 45 degree outer-edge chamfer. At maximum setback 100 mm, 300 mm remains on each adjacent face; confirm valid geometry.",
+        "Set chamfer setback to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the chamfer and adjacent edge and place a chamfer dimension."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:hole-callout": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "millimetres, default callout",
+          "millimetres, prefix CHECK",
+          "inches, default callout",
+          "millimetres, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "millimetres, default callout"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Centre the through hole in a 300 × 300 × 200 mm plate; diameter is the sole driver. Select the visible circular edge and preserve its identity.",
+        "Set hole diameter to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the circular edge and attach a hole callout."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:note": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "literal NOTE A without leader",
+          "literal NOTE B without leader",
+          "linked width property without leader",
+          "literal NOTE A with edge leader"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "literal NOTE A without leader"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a 300 × driver × 10 mm plate. Define WidthDisplay by the logical rule: take the live model-width parameter in mm and round it to exactly two decimal places with trailing zeros, not a constant. Link the property to the dimension in the native UI and record its actual expression; if unavailable or unverified, block the linked fixture, never substitute text. The note contains exactly the evaluated property, NOTE A, or NOTE B according to variant.",
+        "Set plate width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Place a drawing note with the variant's literal text or linked property; attach a leader to an edge where specified."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:balloon": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "first component, default balloon",
+          "second component, default balloon",
+          "first component, alternate font",
+          "first component, circular balloon"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "first component, default balloon"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use components A and B, each width × 100 × 10 mm with its own width parameter, both initialised to driver; identify BOM rows as items 1 and 2. Edit converted A for A variants, converted B for B. Record unchanged other width and selected component and BOM identities.",
+        "Set selected component width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Attach one item-number balloon to the specified visible component."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:stacked-balloon": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 1,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "two members in first-second order",
+          "three members in first-second-third order",
+          "two members in second-first order",
+          "two members in first-second order, alternate font"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "two members in first-second order"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use distinct plates A, B, C with BOM item numbers 1, 2, 3. A is driver × 100 × 10 mm; B and C are fixed 100 × 100 × 10 mm. Attach each group member to its component and record order, references and row identities.",
+        "Set first component width to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Attach a stacked balloon group to the specified components and record member order and each bill-of-materials reference."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:center-mark": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "default mark",
+          "horizontal extension plus 5 mm",
+          "vertical extension plus 5 mm",
+          "mark size 4 mm"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "default mark"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a 300 × 300 × 10 mm plate and a 5 mm hole centred at (driver,150) mm. At minimum driver 10 mm its edge clearance is 7.5 mm.",
+        "Set hole centre x offset to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the circular edge and place a center mark with extensions."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:centerline": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "default extensions",
+          "first end extension plus 5 mm",
+          "second end extension plus 5 mm",
+          "dash-dot line style"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "default extensions"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use a 300 × 300 × 10 mm plate with 5 mm holes at (75,150) and (75+driver,150) mm, linked by the driver. Minimum spacing 10 mm leaves 5 mm material between edges; at maximum 100 mm and edit 73 mm both holes are inside the plate.",
+        "Set hole centre-to-centre spacing to the case value in mm; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select both circular edges and place a centerline through their centres."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  },
+  "family:annotation:virtual-sharp": {
+    "controls": {
+      "driver": {
+        "type": "real",
+        "min": 10,
+        "max": 160,
+        "unit": "degree"
+      },
+      "variant": {
+        "type": "enum",
+        "values": [
+          "default sharp symbol",
+          "cross sharp symbol",
+          "sharp symbol size 4 mm",
+          "square sharp symbol"
+        ]
+      }
+    },
+    "base": {
+      "driver": 17,
+      "variant": "default sharp symbol"
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Use two 300 mm rays, a 3 mm corner fillet and 10 mm extrusion. Angle range 10–160 degrees: at 10 degrees tangent setback is 3/tan(5 degrees) ≈ 34.29 mm, leaving over 265 mm per edge; greater angles reduce it. Confirm distinct tangent edges and healthy geometry.",
+        "Set unfilleted edge included angle to the case value in degree; set all other geometry so every selected reference remains distinct and inside the view.",
+        "Select the two straight edges adjacent to the fillet and place their virtual intersection in the view."
+      ]
+    },
+    "variation_controls": [
+      "driver",
+      "variant"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Variant labels are the proposed unordered set; native option support, references and geometry require capture."
+  }
+}

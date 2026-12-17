@@ -1,0 +1,332 @@
+{
+  "_meta": {
+    "family": "family:advancedmate",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:advancedmate:profile-center-mate": {
+    "controls": {
+      "fixed_width": {
+        "type": "real",
+        "min": 20,
+        "max": 120,
+        "unit": "mm"
+      },
+      "moving_width": {
+        "type": "real",
+        "min": 5,
+        "max": 40,
+        "unit": "mm"
+      },
+      "fixed_center_x": {
+        "type": "real",
+        "min": 1,
+        "max": 30,
+        "unit": "mm"
+      },
+      "edited_center_x": {
+        "type": "real",
+        "min": 2,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "fixed_width": 30,
+      "moving_width": 8,
+      "fixed_center_x": 3,
+      "edited_center_x": 5
+    },
+    "constraints": [
+      {
+        "expr": "edited_center_x != fixed_center_x",
+        "source": "/family:advancedmate:profile-center-mate/driving_edit/1"
+      }
+    ],
+    "fixed": {
+      "fixed_face_height_mm": 20,
+      "moving_face_height_mm": 8,
+      "fixture_setup": "Create a fixed block with a planar 20 mm-high rectangular face in z=0, centered at (fixed_center_x,0,0); retain a sketch dimension controlling its center x. Create a separate moving block with a parallel 8 mm-high rectangular face of moving_width. Use standard mates to keep its face coplanar and parallel to z=0 while leaving x/y translation free. Select the two distinct rectangular faces in fixed-then-moving order and propose a profile center mate; record alignment, owners and any rotation-lock choice."
+    },
+    "variation_controls": [
+      "fixed_width",
+      "moving_width",
+      "fixed_center_x",
+      "edited_center_x"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Controls trace to /family:advancedmate:profile-center-mate/controls; fixture description traces to /family:advancedmate:profile-center-mate/setup."
+  },
+  "family:advancedmate:symmetric-mate": {
+    "controls": {
+      "offset": {
+        "type": "real",
+        "min": 5,
+        "max": 70,
+        "unit": "mm"
+      },
+      "edited_offset": {
+        "type": "real",
+        "min": 6,
+        "max": 85,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset": 12,
+      "edited_offset": 18
+    },
+    "constraints": [
+      {
+        "expr": "edited_offset != offset",
+        "source": "/family:advancedmate:symmetric-mate/driving_edit/1"
+      }
+    ],
+    "fixed": {
+      "symmetry_plane_x_mm": 0,
+      "fixture_setup": "Fix an assembly plane at x=0; create two separate moving components, each with a selectable vertex at y=z=0. Use standard guide mates to permit only translation along x for each component; start the points on opposite sides. Select the two vertices and the x=0 plane and propose a symmetric mate. Add a standard distance mate driving the right vertex to offset; do not independently constrain the left offset."
+    },
+    "variation_controls": [
+      "offset",
+      "edited_offset"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Controls trace to /family:advancedmate:symmetric-mate/controls; fixture description traces to /family:advancedmate:symmetric-mate/setup."
+  },
+  "family:advancedmate:width-mate": {
+    "controls": {
+      "slot_width": {
+        "type": "real",
+        "min": 25,
+        "max": 140,
+        "unit": "mm"
+      },
+      "tab_width": {
+        "type": "real",
+        "min": 5,
+        "max": 40,
+        "unit": "mm"
+      },
+      "edited_slot_width": {
+        "type": "real",
+        "min": 30,
+        "max": 160,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "slot_width": 30,
+      "tab_width": 8,
+      "edited_slot_width": 38
+    },
+    "constraints": [
+      {
+        "expr": "tab_width < slot_width",
+        "source": "/family:advancedmate:width-mate/controls/1/notes"
+      },
+      {
+        "expr": "tab_width < edited_slot_width",
+        "source": "/family:advancedmate:width-mate/saved_observations/1"
+      },
+      {
+        "expr": "edited_slot_width != slot_width",
+        "source": "/family:advancedmate:width-mate/driving_edit/1"
+      }
+    ],
+    "fixed": {
+      "width_mate_mode": "centered",
+      "fixture_setup": "Fix a slot component with parallel inward faces x=0 and x=slot_width; drive the second face by the slot sketch width. Create a separate rigid tab with parallel faces separated by tab_width; use standard mates to constrain orientation and other translations while leaving x translation free. Select the two slot faces as the width pair and the two tab faces as the tab pair; propose the centered width-mate mode."
+    },
+    "variation_controls": [
+      "slot_width",
+      "tab_width",
+      "edited_slot_width"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Positive edited tab clearance is implied by the stated centered geometry and clearance formula. Controls trace to /family:advancedmate:width-mate/controls; fixture description traces to /family:advancedmate:width-mate/setup."
+  },
+  "family:advancedmate:limit-distance-mate": {
+    "controls": {
+      "minimum": {
+        "type": "real",
+        "min": 1,
+        "max": 40,
+        "unit": "mm"
+      },
+      "maximum": {
+        "type": "real",
+        "min": 10,
+        "max": 100,
+        "unit": "mm"
+      },
+      "edited_maximum": {
+        "type": "real",
+        "min": 15,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "minimum": 5,
+      "maximum": 25,
+      "edited_maximum": 32
+    },
+    "constraints": [
+      {
+        "expr": "minimum < maximum",
+        "source": "/family:advancedmate:limit-distance-mate/controls/1/notes"
+      },
+      {
+        "expr": "maximum < edited_maximum",
+        "source": "/family:advancedmate:limit-distance-mate/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "start_fraction_between_limits": 0.4,
+      "fixture_setup": "Fix a base with a planar reference at x=0 and create a separate slider with a parallel face normal to x. Use standard guide mates to permit only slider translation along x; start at minimum + 0.4*(maximum-minimum) separation. Select the two planar faces and propose a limit-distance mate with the stated bounds; record minimum and maximum."
+    },
+    "variation_controls": [
+      "minimum",
+      "maximum",
+      "edited_maximum"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Controls trace to /family:advancedmate:limit-distance-mate/controls; fixture description traces to /family:advancedmate:limit-distance-mate/setup."
+  },
+  "family:advancedmate:limit-angle-mate": {
+    "controls": {
+      "minimum": {
+        "type": "real",
+        "min": 0,
+        "max": 50,
+        "unit": "degree"
+      },
+      "maximum": {
+        "type": "real",
+        "min": 10,
+        "max": 160,
+        "unit": "degree"
+      },
+      "edited_maximum": {
+        "type": "real",
+        "min": 15,
+        "max": 175,
+        "unit": "degree"
+      }
+    },
+    "base": {
+      "minimum": 5,
+      "maximum": 45,
+      "edited_maximum": 57
+    },
+    "constraints": [
+      {
+        "expr": "minimum < maximum",
+        "source": "/family:advancedmate:limit-angle-mate/controls/1/notes"
+      },
+      {
+        "expr": "maximum < edited_maximum",
+        "source": "/family:advancedmate:limit-angle-mate/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "start_fraction_between_limits": 0.4,
+      "fixture_setup": "Fix a base plane through a hinge axis and create a moving plate with a reference plane containing the same axis. Mark a positive hinge-axis direction and fixed and moving in-plane vectors perpendicular to it. Define directed rotation from fixed to moving vector about that axis in [0,360) degrees; probe how the native mate maps its direction and supplementary-angle convention before interpreting stops. Use standard mates to leave one rotational degree of freedom about the axis; start at minimum + 0.4*(maximum-minimum) degrees. Select the fixed and moving reference planes and propose a limit-angle mate with minimum and maximum in degrees; record direction and reference order."
+    },
+    "variation_controls": [
+      "minimum",
+      "maximum",
+      "edited_maximum"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Controls trace to /family:advancedmate:limit-angle-mate/controls; fixture description traces to /family:advancedmate:limit-angle-mate/setup."
+  },
+  "family:advancedmate:path-mate": {
+    "controls": {
+      "path_length": {
+        "type": "real",
+        "min": 50,
+        "max": 200,
+        "unit": "mm"
+      },
+      "position": {
+        "type": "real",
+        "min": 5,
+        "max": 100,
+        "unit": "mm"
+      },
+      "edited_position": {
+        "type": "real",
+        "min": 10,
+        "max": 120,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "path_length": 60,
+      "position": 12,
+      "edited_position": 22
+    },
+    "constraints": [
+      {
+        "expr": "position < path_length",
+        "source": "/family:advancedmate:path-mate/controls/1/notes"
+      },
+      {
+        "expr": "edited_position < path_length",
+        "source": "/family:advancedmate:path-mate/controls/2/notes"
+      },
+      {
+        "expr": "edited_position != position",
+        "source": "/family:advancedmate:path-mate/driving_edit/1"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": "Fix a base carrying a straight sketch segment from (0,0,0) to (path_length,0,0). Create a moving component with an identifiable point; use orientation guides that do not lock its x translation or conflict with the path mate. Select the moving point and segment, propose a path mate and its distance-along-path position mode, and record the selected start endpoint and orientation."
+    },
+    "variation_controls": [
+      "path_length",
+      "position",
+      "edited_position"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. Controls trace to /family:advancedmate:path-mate/controls; fixture description traces to /family:advancedmate:path-mate/setup."
+  },
+  "family:advancedmate:linear-coupler-mate": {
+    "controls": {
+      "ratio": {
+        "type": "real",
+        "min": 0.25,
+        "max": 4,
+        "unit": "dimensionless"
+      },
+      "input_displacement": {
+        "type": "real",
+        "min": 1,
+        "max": 25,
+        "unit": "mm"
+      },
+      "edited_input_displacement": {
+        "type": "real",
+        "min": 2,
+        "max": 35,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "ratio": 0.5,
+      "input_displacement": 4,
+      "edited_input_displacement": 8
+    },
+    "constraints": [
+      {
+        "expr": "edited_input_displacement != input_displacement",
+        "source": "/family:advancedmate:linear-coupler-mate/driving_edit/1"
+      }
+    ],
+    "fixed": {
+      "minimum_rail_length_mm": 150,
+      "fixture_setup": "Fix a base with two parallel straight rails, each at least 150 mm long, and insert two separate sliders with marked initial zero positions. Use standard guide mates to leave each slider one linear degree of freedom, without a distance lock on the output slider. Select the two linear motion references and propose a linear coupler mate. Define ratio as absolute output/input displacement; record the actual user-interface numerator, denominator and reverse option before setting it. Before adding the input driver, mark both slider positions at zero; then drive the input using a separate editable distance mate while leaving the output free."
+    },
+    "variation_controls": [
+      "ratio",
+      "input_displacement",
+      "edited_input_displacement"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Different edited and initial values are implied by the requested driving edit. The output displacement involves multiplying controls and cannot be encoded in the linear grammar; actual rail travel and native ratio mapping require verification. Controls trace to /family:advancedmate:linear-coupler-mate/controls; fixture description traces to /family:advancedmate:linear-coupler-mate/setup."
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "_meta": {
+    "family": "family:strictdata",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraint group 3"
+  },
+  "family:strictdata:native-metadata": {
+    "controls": {
+      "property_length": {
+        "type": "integer",
+        "min": 1,
+        "max": 30,
+        "unit": "characters"
+      }
+    },
+    "base": {
+      "property_length": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "configurations": [
+        "A",
+        "B"
+      ],
+      "property_name": "RecipeTag",
+      "property_character": "X"
+    },
+    "variation_controls": [
+      "property_length"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:alternate-configuration-cache": {
+    "controls": {
+      "alternate_width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "alternate_width_mm": 18
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "configurations": [
+        "A",
+        "B"
+      ],
+      "configuration_a_width_mm": 40
+    },
+    "variation_controls": [
+      "alternate_width_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:display-tessellation": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 18
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ]
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:thumbnail": {
+    "controls": {
+      "width_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 80,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width_mm": 18
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ]
+    },
+    "variation_controls": [
+      "width_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:annotation-layout": {
+    "controls": {
+      "offset_mm": {
+        "type": "real",
+        "min": 3,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset_mm": 5
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "boss_width_mm": 40,
+      "drawing_dimension": "width"
+    },
+    "variation_controls": [
+      "offset_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:font-and-arrow-settings": {
+    "controls": {
+      "font_height_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm"
+      },
+      "arrow_size_mm": {
+        "type": "real",
+        "min": 0.5,
+        "max": 4,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "font_height_mm": 2,
+      "arrow_size_mm": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "boss_width_mm": 40,
+      "drawing_dimension": "width"
+    },
+    "variation_controls": [
+      "font_height_mm",
+      "arrow_size_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:precision-and-formatting": {
+    "controls": {
+      "decimal_places": {
+        "type": "integer",
+        "min": 0,
+        "max": 8,
+        "unit": "places"
+      }
+    },
+    "base": {
+      "decimal_places": 2
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "boss_width_mm": 40.125,
+      "drawing_dimension": "width"
+    },
+    "variation_controls": [
+      "decimal_places"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:save-history": {
+    "controls": {
+      "save_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "saves"
+      }
+    },
+    "base": {
+      "save_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "final_width_mm": 40
+    },
+    "variation_controls": [
+      "save_count"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:strictdata:unknown-record-retention": {
+    "controls": {
+      "marker_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 12,
+        "unit": "markers"
+      }
+    },
+    "base": {
+      "marker_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ]
+    },
+    "variation_controls": [
+      "marker_count"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Distinct unresolved native owners must be independently evidenced; marker count does not prove them."
+  },
+  "family:strictdata:external-embedded-data": {
+    "controls": {
+      "payload_length": {
+        "type": "integer",
+        "min": 1,
+        "max": 64,
+        "unit": "characters"
+      }
+    },
+    "base": {
+      "payload_length": 4
+    },
+    "constraints": [],
+    "fixed": {
+      "boss_height_mm": 20,
+      "boss_depth_mm": 10,
+      "boss_origin_mm": [
+        0,
+        0
+      ],
+      "payload_character": "X",
+      "mode": "embedded"
+    },
+    "variation_controls": [
+      "payload_length"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  }
+}

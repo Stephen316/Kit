@@ -1,0 +1,253 @@
+{
+  "_meta": {
+    "family": "family:mechanicalmate",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:mechanicalmate:cam-mate": {
+    "controls": {
+      "eccentricity": {
+        "type": "real",
+        "min": 1,
+        "max": 12,
+        "unit": "mm"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 90,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "eccentricity": 3,
+      "input_angle": 15
+    },
+    "constraints": [],
+    "fixed": {
+      "cam_radius_mm": 20,
+      "cam_thickness_mm": 8,
+      "roller_radius_mm": 5,
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Use an 8 mm thick circular cam of radius 20 mm rotating about a fixed offset pivot and a roller of radius 5 mm whose center slides on the assembly Y axis. The cam center is (e sin θ, e cos θ). Fix the pivot at world (0,0,0), both cam and roller axes along +Z, roller centre on X=0, and the external +Y contact branch. Cam centre is (e sin θ,e cos θ,0). Independently measure centre and contact gap; native acceptance and branch stability are unverified. Select the cam outer cylindrical face and follower roller face for contact; constrain the pivot and roller slide with standard mates without removing their intended motion."
+    },
+    "variation_controls": [
+      "eccentricity",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Cam roller position uses trigonometry and a square root. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:cam-mate/controls; fixture description traces to /family:mechanicalmate:cam-mate/setup."
+  },
+  "family:mechanicalmate:slot-mate": {
+    "controls": {
+      "pin_diameter": {
+        "type": "real",
+        "min": 2,
+        "max": 8,
+        "unit": "mm"
+      },
+      "slot_position": {
+        "type": "real",
+        "min": 0,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "pin_diameter": 3,
+      "slot_position": 5
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_length_mm": 60,
+      "plate_width_mm": 20,
+      "plate_thickness_mm": 5,
+      "slot_length_mm": 50,
+      "slot_width_mm": 10,
+      "slot_end_radius_mm": 5,
+      "slot_arc_center_separation_mm": 40,
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Create a fixed plate 60 × 20 × 5 mm with a 50 mm long, 10 mm wide through slot; end radii are 5 mm and arc centers 40 mm apart. Use a cylindrical pin longer than plate thickness. Set world +X from the left arc centre to the right, +Z normal to the plate, zero distance at the left arc centre and Y=0 on the slot centreline. First resolve and read back a native absolute-distance slot mode and editable parameter; if unavailable block capture rather than assume the mode. Select an accepted slot reference and the pin cylindrical face; choose a mode locating its axis at the given distance from the left arc center. Leave pin rotation free."
+    },
+    "variation_controls": [
+      "pin_diameter",
+      "slot_position"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Controls trace to /family:mechanicalmate:slot-mate/controls; fixture description traces to /family:mechanicalmate:slot-mate/setup."
+  },
+  "family:mechanicalmate:gear-mate": {
+    "controls": {
+      "driven_pitch_radius": {
+        "type": "real",
+        "min": 12,
+        "max": 45,
+        "unit": "mm"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 100,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "driven_pitch_radius": 20,
+      "input_angle": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "input_pitch_radius_mm": 10,
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Use two independently rotatable cylinders on fixed parallel axes separated by the sum of their pitch radii. Input radius is 10 mm; index a radial marker on each. Fix both shaft axes along world +Z at centre separation 10+driven radius mm, mark both +X radial zeros, and use right-hand positive angles. Establish native ratio orientation and reversal with independent controls before selecting the proposed opposite-rotation branch; block if unresolved. Select both rotational references and set the 10:driven-radius ratio with external-contact direction. Use standard mates to support each axle without locking rotation."
+    },
+    "variation_controls": [
+      "driven_pitch_radius",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Output angle divides by the driven pitch radius. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:gear-mate/controls; fixture description traces to /family:mechanicalmate:gear-mate/setup."
+  },
+  "family:mechanicalmate:rack-and-pinion-mate": {
+    "controls": {
+      "pinion_pitch_radius": {
+        "type": "real",
+        "min": 5,
+        "max": 35,
+        "unit": "mm"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 100,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "pinion_pitch_radius": 10,
+      "input_angle": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Constrain a pinion cylinder about a fixed axis and a rectangular rack block to translate along a line tangent to its pitch circle. Index the initial rack position; no tooth geometry is proposed. Fix the pinion axis along world +Z, index its +X radial marker at zero and use right-hand positive rotation. Constrain the rack along world +X and mark its X=0 at pinion angle 0°. Establish native radius/travel convention and direction with independent controls; block if unresolved. Choose the pinion rotational and rack translation references, set radius or equivalent travel per turn, and select the direction giving positive rack motion for positive pinion rotation."
+    },
+    "variation_controls": [
+      "pinion_pitch_radius",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Rack travel multiplies pitch radius and input angle. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:rack-and-pinion-mate/controls; fixture description traces to /family:mechanicalmate:rack-and-pinion-mate/setup."
+  },
+  "family:mechanicalmate:screw-mate": {
+    "controls": {
+      "lead": {
+        "type": "real",
+        "min": 1,
+        "max": 10,
+        "unit": "mm/revolution"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 240,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "lead": 2,
+      "input_angle": 36
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Constrain a cylindrical shaft and matching guide coaxially while leaving translation and rotation free. Add axial and angular markers; use smooth analytic cylinders, not a modeled helix. Fix shaft and guide axes along world +Z, index shaft rotation at a +X marker and mark axial displacement zero at angle 0°. Positive rotation is right-hand about +Z and positive travel is +Z. Establish native length-per-turn versus turns-per-length and handedness with independent controls; block if unresolved. Select the shaft and guide cylindrical references and define axial travel per revolution so positive rotation gives positive axial travel."
+    },
+    "variation_controls": [
+      "lead",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Axial travel multiplies lead and input angle. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:screw-mate/controls; fixture description traces to /family:mechanicalmate:screw-mate/setup."
+  },
+  "family:mechanicalmate:universal-joint-mate": {
+    "controls": {
+      "shaft_angle": {
+        "type": "real",
+        "min": 5,
+        "max": 55,
+        "unit": "deg"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 80,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "shaft_angle": 10,
+      "input_angle": 15
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Use two separately rotatable shafts with intersecting axes at a common pivot and a fixed frame. Mark an indexed radial direction on each shaft and define the initial yoke phase. Place pivot at world origin, input axis +Z and output axis (sin β,0,cos β), where β is shaft angle. Right-hand rotation is positive about each axis. Set both zero yoke reference vectors to +Y, perpendicular to the shaft plane, and measure phase and quadrant. Establish with independent controls whether this phase uses the proposed tangent relation or its reciprocal; block the specific prediction until confirmed. Select both shaft rotation references for a universal joint and retain the common pivot and phase. Do not model a cross unless selection requires it."
+    },
+    "variation_controls": [
+      "shaft_angle",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. The output phase relation is nonlinear and requires independent confirmation. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:universal-joint-mate/controls; fixture description traces to /family:mechanicalmate:universal-joint-mate/setup."
+  },
+  "family:mechanicalmate:hinge-mate": {
+    "controls": {
+      "pin_diameter": {
+        "type": "real",
+        "min": 4,
+        "max": 16,
+        "unit": "mm"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 100,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "pin_diameter": 6,
+      "input_angle": 10
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Make a fixed leaf with an analytic cylindrical pin and moving leaf with matching bore, flat axial locating faces, and radial angle markers; start coaxial with faces touching. Ground the fixed leaf, set pin axis along world +Z and both radial zero markers along +X. Use a reversible temporary angular driver or supported repeatable component placement, recording owner/value. Verify intended rotation and no permanent overconstraint; remove any temporary driver after restoring. Select the pin and bore cylinders and axial locating faces using the hinge selection flow; retain only the intended rotation."
+    },
+    "variation_controls": [
+      "pin_diameter",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Controls trace to /family:mechanicalmate:hinge-mate/controls; fixture description traces to /family:mechanicalmate:hinge-mate/setup."
+  },
+  "family:mechanicalmate:belt-chain-feature": {
+    "controls": {
+      "driven_pitch_radius": {
+        "type": "real",
+        "min": 12,
+        "max": 45,
+        "unit": "mm"
+      },
+      "input_angle": {
+        "type": "real",
+        "min": 0,
+        "max": 100,
+        "unit": "deg"
+      }
+    },
+    "base": {
+      "driven_pitch_radius": 15,
+      "input_angle": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "input_pitch_radius_mm": 10,
+      "pulley_center_separation_mm": 120,
+      "belt_path": "open, uncrossed",
+      "fixture_setup": "Future proposed authoring: create separate source components and a fresh assembly; record application version, units, revision and component ownership. Fix the frame; use standard mates only as needed to leave intended motion free. Place two coplanar circular pulleys on parallel axes separated by 120 mm; input pitch radius is 10 mm and output radius is the control. Keep both free to rotate and use an open, uncrossed belt path. Fix pulley axes parallel to world +Z with centres 120 mm apart, both radial zero markers along +X, and right-hand positive angles. Independently observed enabled no-slip coupling is a prerequisite; if unavailable block coupled-motion acceptance and examine path-only behavior separately. Select both pulley references in a consistent order and create the open belt/chain feature; independently establish and read back enabled no-slip coupling before testing motion."
+    },
+    "variation_controls": [
+      "driven_pitch_radius",
+      "input_angle"
+    ],
+    "notes": "Bounds and fixture settings are proposed research recipes, not verified vendor limits or acceptance. Native reference compatibility, motion branch and geometric construction are outside the linear grammar and require separate verification. Output angle divides by the driven pitch radius and belt path length is nonlinear. This relation cannot be encoded in the linear grammar. Controls trace to /family:mechanicalmate:belt-chain-feature/controls; fixture description traces to /family:mechanicalmate:belt-chain-feature/setup."
+  }
+}
