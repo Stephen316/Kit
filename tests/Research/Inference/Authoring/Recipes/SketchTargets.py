@@ -8,6 +8,8 @@
 
 # written sketch scopes remain explicit independently of the executable registry
 KSketchTargets = {
+    "center-rectangle": "family:sketchlines:center-rectangle",
+    "polygon": "family:sketchlines:polygon",
     "line": "family:sketchlines:line",
     "midpoint-line": "family:sketchlines:midpoint-line",
     "sketch-point": "family:sketchlines:point",
