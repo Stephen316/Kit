@@ -145,7 +145,12 @@
         {
           "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
           "section": "CheckBlockOwner",
-          "claim": "Populated block maps are unqualified and refused."
+          "claim": "The default CheckBlockOwner check refuses populated maps; the generic ReadCfgBodyMut path permits a nonempty owner check but does not establish populated-block semantics."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/ReadCfgBodyMut.py",
+          "section": "ReadCfgBodyMut",
+          "claim": "The structural reader checks ownership with RequireEmpty=False; this is not a semantic block reader."
         }
       ]
     },
@@ -167,7 +172,12 @@
         {
           "file": "src/convert/adapters/solidworks/Archive/Config/Members/CheckBlockOwner.py",
           "section": "CheckBlockOwner",
-          "claim": "Populated block maps are unqualified and refused."
+          "claim": "The default CheckBlockOwner check refuses populated maps; the generic ReadCfgBodyMut path permits a nonempty owner check but does not establish populated-block semantics."
+        },
+        {
+          "file": "src/convert/adapters/solidworks/Archive/Config/ReadCfgBodyMut.py",
+          "section": "ReadCfgBodyMut",
+          "claim": "The structural reader checks ownership with RequireEmpty=False; this is not a semantic block reader."
         }
       ]
     },
