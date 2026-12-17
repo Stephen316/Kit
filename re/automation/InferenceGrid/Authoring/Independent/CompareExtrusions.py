@@ -8,6 +8,7 @@ def Compare(row, findings, build, exposed):
     from convert import open_document
     from ExtrusionDimensions import Dimensions
     case = CaseEvidence(row)
+    Require(set(case["tokens"]) <= exposed, "control includes reserved or unrecorded evidence")
     samples = case["samples"]
     Require(all("archive:"+s["source"] in exposed for s in samples), "unexposed comparison control")
     Require(not {s["source"] for s in samples}.intersection(f["source"] for f in findings),

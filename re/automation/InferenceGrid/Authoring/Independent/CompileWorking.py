@@ -32,8 +32,12 @@ def Compile(spec, requests, db):
     capture = Path(state["source_root"])
     Worktree(capture,state["source_pin"])
     groups, _, _ = Candidates(state,None)
-    used = {r[0] for r in db.execute("select distinct token from exposure")}
-    exposed = frozenset(used)
+    used, reserved = set(), set()
+    for token, owner in db.execute("select token,owner from exposure"):
+        used.add(token)
+        if owner != "training":
+            reserved.add(token)
+    exposed = frozenset(used - reserved)
     def Claims():
         return {p.name:ReadBytes(p) for p in (guard/"ProgressCapture").glob("*.json")}
     prior = Claims()
@@ -46,6 +50,7 @@ def Compile(spec, requests, db):
         for sample in json.loads(plan)["samples"].values():
             if sample["application"]=="solidworks":
                 used.update(ControlTokens(sample["case"]))
+    exclusions=frozenset(used)
     plans = ReadBytes(Path(spec["plans"]))
     Require(sha256(plans).hexdigest()==spec["plans_sha256"],"changed experiment plans")
     allowed = {p["recipe"] for p in json.loads(plans)}
@@ -167,8 +172,30 @@ def Compile(spec, requests, db):
     Clean(ROOT,revision)
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
-    return dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],
+    batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],
                 plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,capture_authorized=False)
+    if comparisons and spec.get("extrusion_intents"):
+        from FreezeExtrusion import Freeze
+        directory=Path(spec["extrusion_intents"])
+        directory.mkdir(exist_ok=False)
+        intents=extrusions["intents"]={}
+        pins=dict(reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
+                  training=digest(training), inputs=digest(sorted(paths)),guard=snapshot,
+                  reader_revision=digest(spec["working_reader"]))
+        for model in models:
+            if model["status"]!="retained_candidate":
+                continue
+            recipe=model["recipe"]
+            try:
+                path=directory/(digest(recipe)+".json")
+                receipt=Freeze(path,batch,recipe,exclusions,pins)
+                Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
+                intents[recipe]=dict(receipt,status="frozen",capture_authorized=False)
+            except (ValueError,TypeError,KeyError,OSError) as exc:
+                intents[recipe]=dict(status="held",reason=str(exc)[:240])
+        Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
+                db.execute("pragma data_version").fetchone()==version,"exposure changed during freeze")
+    return batch
 
 
 if __name__=="__main__":
