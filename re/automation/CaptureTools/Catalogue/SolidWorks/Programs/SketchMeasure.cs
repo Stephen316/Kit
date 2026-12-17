@@ -113,7 +113,7 @@ public sealed partial class SolidWorksCapture
                 Area=Section[1]*1e6; Document.ClearSelection2(true);
             }
             Sketches.Add(Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
-                "model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
+                "support_face_owner",SketchFaceOwner(Sketch),"model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
                 "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
                 "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Scale(Transform(V(Point),Inverse),1000)).ToArray(),
                 "point_records",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Row("id",Point.GetID(),"position_mm",Scale(Transform(V(Point),Inverse),1000))).ToArray(),

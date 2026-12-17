@@ -20,3 +20,6 @@ assembly without starting SOLIDWORKS. A real previously retained P04 receipt
 held because it lacks the new field. A simulated additive receipt matched the
 typed boss identity and a contradictory identity held. These simulated fields
 are not native measurements and do not establish face-owner acceptance.
+
+Automatic rectangle training consumes this field only after the retained
+source, checkpoint and build checks; see [feature rectangle face-owner learning](FeatureRectangleFaceOwnerLearning.md).

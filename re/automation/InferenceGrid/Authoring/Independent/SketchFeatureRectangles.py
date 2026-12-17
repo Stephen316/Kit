@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """Preserve typed boss and face-cut rectangle owners and their constraints."""
 import json
 import math
@@ -208,8 +208,26 @@ def Observe(case,build):
                          or (Close(first,e["end_world_mm"]) and Close(last,e["start_world_mm"]))]
                 Require(len(matches)==1,"native rectangle edge ambiguous")
                 remaining.remove(matches[0])
+            face_status="not_applicable";face_receipt=None
+            if owner["shape"][2]=="face":
+                face_status="not_established"
+                receipt=native.get("support_face_owner")
+                if receipt is not None:
+                    Require(isinstance(receipt,dict) and receipt.get("status") in ("measured","held"),
+                            "native face owner receipt is contradictory or malformed")
+                    if receipt["status"]=="measured":
+                        Require("archive:"+sample["source"] in case["tokens"] and
+                                "checkpoint:"+sample["checkpoint"] in case["tokens"],
+                                "native face owner source or checkpoint is not bound")
+                        from SketchFaceOwnerEvidence import Compare
+                        face_receipt=Compare(sample)
+                        Require(face_receipt.get("status")=="matched" and face_receipt.get("sketch")==owner["owner"]
+                                and face_receipt.get("owner")==owner["support_selection"]["owner"],
+                                "native face owner receipt contradicts typed selection")
+                        face_receipt["build"]=build
+                        face_status="matched_source_receipt"
             observations.append(dict(source=sample["source"],checkpoint=sample["checkpoint"],**owner,
-                                     face_owner_native_status="not_established" if owner["shape"][2]=="face" else "not_applicable"))
+                                     face_owner_native_status=face_status,face_owner_receipt=face_receipt))
     return dict(source=case["source"],tokens=case["tokens"],observations=observations)
 
 
