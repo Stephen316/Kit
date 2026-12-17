@@ -42,7 +42,12 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "sk-linear-pattern":
+    if Recipe == "sketch-3d":
+        for Start,End in (([0,0,0],[30,0,0]),([30,0,0],[30,20,10])):
+            Entities.append(dict(kind="line",start_mm=Start,end_mm=End,construction=False,length_mm=dist(Start,End)))
+    elif Recipe == "spline":
+        Entities.append(dict(kind="spline",construction=False,fit_points_mm=[[0,0,0],[10,10,0],[20,0,0],[30,10,0]]))
+    elif Recipe == "sk-linear-pattern":
         for Index in range(4):
             X=5+Index*Params["spacing_mm"]
             Arc((X,5),(X+2,5),(X+2,5),2,2*pi,True)

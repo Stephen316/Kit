@@ -61,12 +61,20 @@ public sealed partial class SolidWorksCapture
     {
         var Profile=MapValue(Program["profile"]);
         string Recipe=TextValue(Profile,"recipe"); var Params=MapValue(Profile["parameters"]);
-        var Sketch=BeginSketch(Document,"XY",null);
+        var Sketch=Recipe=="sketch-3d"?BeginRelation3D(Document):BeginSketch(Document,"XY",null);
         var Manager=Document.SketchManager;
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="sk-linear-pattern") {
+            if(Recipe=="sketch-3d") {
+                var First=Manager.CreateLine(0,0,0,.030,0,0);
+                var Second=Manager.CreateLine(.030,0,0,.030,.020,.010);
+                Check(First!=null && Second!=null,"Create 3D polyline");
+                SketchRelation(Document,"sgFIXED",First); SketchRelation(Document,"sgFIXED",Second);
+            } else if(Recipe=="spline") {
+                var Curve=NativeCast<ISketchSegment>(Manager.CreateSpline(new[]{0.0,0.0,0.0,.010,.010,0.0,.020,0.0,0.0,.030,.010,0.0}));
+                Check(Curve!=null,"Create interpolation spline"); SketchRelation(Document,"sgFIXED",Curve);
+            } else if(Recipe=="sk-linear-pattern") {
                 var Source=Manager.CreateCircleByRadius(.005,.005,0,.002);
                 Check(Source!=null,"Create linear sketch pattern seed");
                 SketchRelation(Document,"sgFIXED",Source);
@@ -385,6 +393,7 @@ public sealed partial class SolidWorksCapture
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);
             }
         } finally { Manager.AddToDB=Previous; }
+        if(Recipe=="sketch-3d") { EndRelation3D(Document,Sketch,"RecipeProfile"); return; }
         var Owner=EndSketch(Document,Sketch,"RecipeProfile");
         if(Recipe=="sk-linear-pattern") {
             var Candidates=Dimensions(Owner).Where(Dimension=>Dimension.DrivenState==2 && Math.Abs(Dimension.SystemValue-Millimetres(Params,"spacing_mm"))<1e-8).ToArray();

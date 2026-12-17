@@ -3097,3 +3097,5 @@ Qualification-only sketch mirror builders and their current evidence are describ
 Qualification-only triangle, segmentation and circular sketch pattern builders are described in [Planar sketch and pattern qualification](../../Changes/Research/Inference/PlanarSegmentCircularSketchCatalogue.md).
 
 The editable qualification-only linear sketch pattern is described in [Editable linear sketch pattern qualification](../../Changes/Research/Inference/EditableLinearSketchPatternCatalogue.md).
+
+Qualification-only 3d polyline and spline builders are described in [3d polyline and spline qualification](../../Changes/Research/Inference/ThreeDimensionalAndSplineSketchCatalogue.md).

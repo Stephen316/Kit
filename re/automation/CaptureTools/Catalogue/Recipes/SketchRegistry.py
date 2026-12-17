@@ -7,6 +7,20 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sketch-3d": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "af909469586ea65ea6ff6877c452520a41e416355e4af1e73f6afbdd1b898e01",
+    },
+    "spline": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "2419f6280c3e729dd71da8e64d256246be9b95f4cd82afce7ad944c67bdd1869",
+    },
     "sk-linear-pattern": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

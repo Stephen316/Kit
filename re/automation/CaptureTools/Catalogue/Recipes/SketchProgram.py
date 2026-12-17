@@ -14,7 +14,7 @@ def SketchProgram(CaseValue, Descriptor):
         "seed": None,
         "profile": {
             "kind": "sketch_geometry",
-            "support": "plane",
+            "support": "space" if CaseValue["recipe"] == "sketch-3d" else "plane",
             "origin_mm": [0, 0, 0],
             "recipe": CaseValue["recipe"],
             "parameters": CaseValue["parameters"],

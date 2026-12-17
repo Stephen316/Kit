@@ -29,6 +29,13 @@ def VectorNear(Actual, Expected):
 
 
 def MatchEntity(Actual, Expected):
+    if Expected["kind"] == "spline":
+        Fit = Actual.get("fit_points_mm", [])
+        Closest = Actual.get("closest_points_mm", [])
+        return (Actual.get("kind") == "spline" and Actual.get("construction") is False
+                and type(Actual.get("length_mm")) in (int,float) and isfinite(Actual["length_mm"]) and Actual["length_mm"] > 0
+                and len(Fit) == len(Closest) == len(Expected["fit_points_mm"])
+                and all(VectorNear(F, E) and VectorNear(C, E) for F, C, E in zip(Fit, Closest, Expected["fit_points_mm"])))
     if (
         Actual["kind"] != Expected["kind"]
         or Actual["construction"] is not Expected["construction"]
@@ -99,7 +106,8 @@ def CheckSketch(CaseValue, Observed):
     Sketch = Observed["sketches"][0]
     if (
         Sketch["name"] != "RecipeProfile"
-        or Sketch["support_name"] != "Front Plane"
+        or Sketch.get("is_3d", False) is not (CaseValue["recipe"] == "sketch-3d")
+        or Sketch["support_name"] != (None if CaseValue["recipe"] == "sketch-3d" else "Front Plane")
         or Sketch["fully_defined"] is not True
         or Sketch["constraint_status"] != 3
     ):

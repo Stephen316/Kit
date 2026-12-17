@@ -16,6 +16,8 @@ public sealed partial class SolidWorksCapture
         {"sk-mirror",new string[0]},
         {"sk-dynamic-mirror",new string[0]},
         {"sk-linear-pattern",new[]{"spacing_mm"}},
+        {"sketch-3d",new string[0]},
+        {"spline",new string[0]},
         {"sketch-planar",new[]{"base_mm","height_mm"}},
         {"sk-segment",new string[0]},
         {"sk-circular-pattern",new string[0]},
@@ -65,6 +67,8 @@ public sealed partial class SolidWorksCapture
         {"sk-mirror","bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009"},
         {"sk-dynamic-mirror","9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d"},
         {"sk-linear-pattern","ff576c169549e2948e9a2e91c4b1bd3191226e7fad86e99d5b151bc93dad6068"},
+        {"sketch-3d","af909469586ea65ea6ff6877c452520a41e416355e4af1e73f6afbdd1b898e01"},
+        {"spline","2419f6280c3e729dd71da8e64d256246be9b95f4cd82afce7ad944c67bdd1869"},
         {"sketch-planar","8f909cff9ec1b4d2922390a07fc0cf1e3563d9e2ae41fb3cab06c32b6383dbef"},
         {"sk-segment","4583b88e82c9015605a21b00694b619af247fa4d7b379ce8ef34a0bb98424a7d"},
         {"sk-circular-pattern","529ed9495504b57a23ce031615270a829a8c91967833bf46e85070617e4fb406"},
@@ -120,9 +124,9 @@ public sealed partial class SolidWorksCapture
         Check(Program.Keys.OrderBy(Name=>Name).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"}),"Invalid sketch program fields");
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null,"Invalid standalone sketch schema or seed");
         var Profile=MapValue(Program["profile"]); var Operation=MapValue(Program["operation"]);
-        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")=="plane"
-            && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         string Recipe=TextValue(Profile,"recipe"); string[] Names;
+        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
+            && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
