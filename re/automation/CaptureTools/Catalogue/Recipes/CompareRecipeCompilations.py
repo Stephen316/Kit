@@ -82,9 +82,8 @@ def main():
             if compiled_bytes != repeated_bytes:
                 raise ValueError(f"{kind} demonstrator compilation is not deterministic")
             program = compiled["options"]["program"]
-            actual = compiled.get("document_kind", program.get("document_kind", "part"))
-            if actual != kind:
-                raise ValueError(f"{kind} demonstrator compiled as {actual}")
+            if compiled.get("document_kind") != kind or program.get("document_kind") != kind:
+                raise ValueError(f"{kind} demonstrator must carry its kind in the case and program")
             kinds.add(kind)
             digest = hashlib.sha256(compiled_bytes).hexdigest()
             print(f"compiled {kind} demonstrator {compiled['recipe']} twice identically; sha256 {digest}")
