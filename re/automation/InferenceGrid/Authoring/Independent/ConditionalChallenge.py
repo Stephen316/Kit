@@ -34,7 +34,7 @@ def CutTokens(case):
     return tokens
 
 
-def conditional(args, db, baseline, record, control, missing):
+def conditional(args, db, baseline, record, control, missing, *, quiet=False):
     evidence=json.loads(ReadBytes(ROOT/"re/automation/Acceptance/MeasuredSource/ConditionalCut.json"))
     original_record = LoadProof(db, evidence["baseline"], "P04")
     Require(not evidence["held"] and evidence["registry_admission"] is False
@@ -51,7 +51,8 @@ def conditional(args, db, baseline, record, control, missing):
     with TemporaryDirectory() as work:
         result=Path(work)/"Result.json"
         subprocess.run([sys.executable,"-B",script,"--store",args.store.resolve(strict=True),
-            "--baseline",baseline,"--revision",args.revision,"--output",result],cwd=ROOT,check=True,timeout=240)
+            "--baseline",baseline,"--revision",args.revision,"--output",result],cwd=ROOT,check=True,timeout=240,
+            stdout=subprocess.DEVNULL if quiet else None)
         raw=ReadBytes(result)
         current=json.loads(raw)
     Require(current["revision"]==args.revision and current["baseline"]==baseline and
