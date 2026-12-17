@@ -1,0 +1,417 @@
+{
+  "_meta": {
+    "family": "family:tables",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "hoplite"
+  },
+  "family:tables:bill-of-materials": {
+    "controls": {
+      "component_types": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "component_width_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "component_types": 2,
+      "component_width_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "component_types",
+      "component_width_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  },
+  "family:tables:hole-table": {
+    "controls": {
+      "hole_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "hole_pitch_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "hole_count": 2,
+      "hole_pitch_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "hole_count",
+      "hole_pitch_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints. The last centre depends on (count - 1) times pitch, which is nonlinear; footprint fit and the separately edited position must be checked against the 500 by 80 mm part from setup/1. For punch tables, the tool footprint is unspecified and must be established independently."
+  },
+  "family:tables:revision-table": {
+    "controls": {
+      "revision_rows": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "row_height_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "revision_rows": 2,
+      "row_height_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "revision_rows",
+      "row_height_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  },
+  "family:tables:general-table": {
+    "controls": {
+      "data_rows": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "row_height_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "data_rows": 2,
+      "row_height_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "data_rows",
+      "row_height_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  },
+  "family:tables:weldment-cut-list-table": {
+    "controls": {
+      "member_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "member_length_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "member_count": 2,
+      "member_length_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "member_count",
+      "member_length_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  },
+  "family:tables:bend-table": {
+    "controls": {
+      "bend_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "flange_length_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "bend_count": 2,
+      "flange_length_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "bend_count",
+      "flange_length_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints. Authorability of separated tabs and actual flange extents is unresolved in setup/1, not a numeric fit guarantee."
+  },
+  "family:tables:punch-table": {
+    "controls": {
+      "punch_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "punch_pitch_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "punch_count": 2,
+      "punch_pitch_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "punch_count",
+      "punch_pitch_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints. The last centre depends on (count - 1) times pitch, which is nonlinear; footprint fit and the separately edited position must be checked against the 500 by 80 mm part from setup/1. For punch tables, the tool footprint is unspecified and must be established independently."
+  },
+  "family:tables:weld-table": {
+    "controls": {
+      "weld_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "weld_length_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "weld_count": 2,
+      "weld_length_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "weld_count",
+      "weld_length_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  },
+  "family:tables:title-block-table": {
+    "controls": {
+      "field_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "cell_width_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "field_count": 2,
+      "cell_width_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "field_count",
+      "cell_width_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints. The total width is field_count times cell_width_mm; the nonlinear table extent and actual placement must be checked independently."
+  },
+  "family:tables:design-table-display": {
+    "controls": {
+      "configuration_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 9,
+        "unit": "count"
+      },
+      "base_width_mm": {
+        "type": "real",
+        "min": 12,
+        "max": 60,
+        "unit": "mm"
+      },
+      "anchor_x_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 70,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "configuration_count": 2,
+      "base_width_mm": 17,
+      "anchor_x_mm": 19
+    },
+    "constraints": [],
+    "fixed": {
+      "sheet_dimensions_mm": [
+        700,
+        600
+      ],
+      "anchor_y_mm": 560
+    },
+    "variation_controls": [
+      "configuration_count",
+      "base_width_mm",
+      "anchor_x_mm"
+    ],
+    "notes": "Bounds and capabilities are proposed research inputs, not verified vendor limits; fixture and observations remain subject to the draft protocol. Fixed sheet and anchor are in setup/0; row associations, actual native grouping and capability are not expressible by linear constraints."
+  }
+}

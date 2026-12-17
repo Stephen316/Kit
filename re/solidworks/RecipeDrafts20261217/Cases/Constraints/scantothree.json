@@ -1,0 +1,442 @@
+{
+  "_meta": {
+    "family": "family:scantothree",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite"
+  },
+  "family:scantothree:scanto3d-mesh-preparation": {
+    "controls": {
+      "mesh source": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "close small openings",
+          "reduce mesh density",
+          "remove isolated component",
+          "smooth mesh"
+        ]
+      },
+      "selection": {
+        "type": "enum",
+        "values": [
+          "opening perimeter",
+          "outer boundary",
+          "whole planar patch",
+          "all triangles",
+          "mid-plane section",
+          "cylindrical patch",
+          "detached component",
+          "marked crease",
+          "marked sloped patch",
+          "central patch",
+          "oblique section",
+          "spherical patch"
+        ]
+      },
+      "fit tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      },
+      "license dependency": {
+        "type": "enum",
+        "values": [
+          "available-profile-a",
+          "available-profile-b",
+          "available-profile-c",
+          "available-profile-h"
+        ]
+      }
+    },
+    "base": {
+      "mesh source": "A",
+      "mode": "close small openings",
+      "selection": "opening perimeter",
+      "fit tolerance": 0.1,
+      "license dependency": "available-profile-a"
+    },
+    "constraints": [
+      {
+        "expr": "if mode == \"close small openings\" then selection == \"opening perimeter\"",
+        "source": "/family:scantothree:scanto3d-mesh-preparation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"reduce mesh density\" then selection == \"all triangles\"",
+        "source": "/family:scantothree:scanto3d-mesh-preparation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"remove isolated component\" then selection == \"detached component\"",
+        "source": "/family:scantothree:scanto3d-mesh-preparation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"smooth mesh\" then selection == \"central patch\"",
+        "source": "/family:scantothree:scanto3d-mesh-preparation/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "mesh source": "A",
+      "mode": "close small openings",
+      "selection": "opening perimeter",
+      "license dependency": "available-profile-a",
+      "fixture_setup": [
+        "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+        "Fixture construction, before any import or operation: use right-handed mm coordinates and identity transform; generate and hash vertices and oriented triangles in deterministic lexicographic order. Split each grid cell (p00,p10,p11,p01) into (p00,p10,p11) and (p00,p11,p01), preserving parametric winding. A uses 1 mm x/y grid and omits triangle ((15,9,0),(16,9,0),(16,10,0)); retain its three-edge opening. B uses theta=0..90 degrees in 5-degree increments, z=0..23 mm in 1 mm increments, vertex (13 cos theta,13 sin theta,z). C uses x=0..29 mm in 1 mm steps plus x=14.5, y=0..17 mm in 1 mm steps and the specified folded z; add the detached triangle with ordered vertices (40,0,0), (41,0,0), (40,1,0) mm. H uses polar=20..55 and azimuth=10..80 degrees in 5-degree increments, vertex (37 sin polar cos azimuth,37 sin polar sin azimuth,37 cos polar). Record counts, generator and hash; regenerate the same topology when dimensions change.",
+        "Selections are candidate tuples, not guaranteed native options: A opening perimeter is the three omitted-triangle edges; outer boundary is the four outer rectangle edges; whole planar patch is every A face. B all triangles/cylindrical patch is the entire B mesh; mid-plane section is z=11.5 mm. C detached component is the isolated triangle; marked crease is x=14.5, y=0..17, z=2.9 mm; marked sloped patch is the x=0..14.5 half, including its boundary. H central patch is faces with all vertices polar=30..45 and azimuth=30..60 degrees; spherical patch is the full mesh; oblique section is z+0.1x=25 mm. Angles are degrees, coordinates mm; identify selected facets or section plane in the manifest."
+      ]
+    },
+    "variation_controls": [
+      "fit tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Only the draft example/holdout source, mode, selection and profile tuples are proposed. Their coupled space-containing control names cannot all be expressed in the grammar, so hold the categorical controls at the base tuple. Candidate modes are not proven supported. The B and H recognition example labels refer to the coordinate-defined planar end and upper-pad faces; verify entitlement and native applicability. Tolerance is conditional on exposure. Mode-to-selection implications encode only the four proposed example and holdout tuples referenced by the selection notes, not proven valid native combinations."
+  },
+  "family:scantothree:scanto3d-curve-generation": {
+    "controls": {
+      "mesh source": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "boundary curve",
+          "planar section curve",
+          "ridge curve",
+          "intersection curve"
+        ]
+      },
+      "selection": {
+        "type": "enum",
+        "values": [
+          "opening perimeter",
+          "outer boundary",
+          "whole planar patch",
+          "all triangles",
+          "mid-plane section",
+          "cylindrical patch",
+          "detached component",
+          "marked crease",
+          "marked sloped patch",
+          "central patch",
+          "oblique section",
+          "spherical patch"
+        ]
+      },
+      "fit tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      },
+      "license dependency": {
+        "type": "enum",
+        "values": [
+          "available-profile-a",
+          "available-profile-b",
+          "available-profile-c",
+          "available-profile-h"
+        ]
+      }
+    },
+    "base": {
+      "mesh source": "A",
+      "mode": "boundary curve",
+      "selection": "outer boundary",
+      "fit tolerance": 0.1,
+      "license dependency": "available-profile-a"
+    },
+    "constraints": [
+      {
+        "expr": "if mode == \"boundary curve\" then selection == \"outer boundary\"",
+        "source": "/family:scantothree:scanto3d-curve-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"planar section curve\" then selection == \"mid-plane section\"",
+        "source": "/family:scantothree:scanto3d-curve-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"ridge curve\" then selection == \"marked crease\"",
+        "source": "/family:scantothree:scanto3d-curve-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"intersection curve\" then selection == \"oblique section\"",
+        "source": "/family:scantothree:scanto3d-curve-generation/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "mesh source": "A",
+      "mode": "boundary curve",
+      "selection": "outer boundary",
+      "license dependency": "available-profile-a",
+      "fixture_setup": [
+        "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+        "Fixture construction, before any import or operation: use right-handed mm coordinates and identity transform; generate and hash vertices and oriented triangles in deterministic lexicographic order. Split each grid cell (p00,p10,p11,p01) into (p00,p10,p11) and (p00,p11,p01), preserving parametric winding. A uses 1 mm x/y grid and omits triangle ((15,9,0),(16,9,0),(16,10,0)); retain its three-edge opening. B uses theta=0..90 degrees in 5-degree increments, z=0..23 mm in 1 mm increments, vertex (13 cos theta,13 sin theta,z). C uses x=0..29 mm in 1 mm steps plus x=14.5, y=0..17 mm in 1 mm steps and the specified folded z; add the detached triangle with ordered vertices (40,0,0), (41,0,0), (40,1,0) mm. H uses polar=20..55 and azimuth=10..80 degrees in 5-degree increments, vertex (37 sin polar cos azimuth,37 sin polar sin azimuth,37 cos polar). Record counts, generator and hash; regenerate the same topology when dimensions change.",
+        "Selections are candidate tuples, not guaranteed native options: A opening perimeter is the three omitted-triangle edges; outer boundary is the four outer rectangle edges; whole planar patch is every A face. B all triangles/cylindrical patch is the entire B mesh; mid-plane section is z=11.5 mm. C detached component is the isolated triangle; marked crease is x=14.5, y=0..17, z=2.9 mm; marked sloped patch is the x=0..14.5 half, including its boundary. H central patch is faces with all vertices polar=30..45 and azimuth=30..60 degrees; spherical patch is the full mesh; oblique section is z+0.1x=25 mm. Angles are degrees, coordinates mm; identify selected facets or section plane in the manifest."
+      ]
+    },
+    "variation_controls": [
+      "fit tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Only the draft example/holdout source, mode, selection and profile tuples are proposed. Their coupled space-containing control names cannot all be expressed in the grammar, so hold the categorical controls at the base tuple. Candidate modes are not proven supported. The B and H recognition example labels refer to the coordinate-defined planar end and upper-pad faces; verify entitlement and native applicability. Tolerance is conditional on exposure. Mode-to-selection implications encode only the four proposed example and holdout tuples referenced by the selection notes, not proven valid native combinations."
+  },
+  "family:scantothree:scanto3d-surface-generation": {
+    "controls": {
+      "mesh source": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "planar fit",
+          "cylindrical fit",
+          "freeform patch",
+          "segmented fit"
+        ]
+      },
+      "selection": {
+        "type": "enum",
+        "values": [
+          "opening perimeter",
+          "outer boundary",
+          "whole planar patch",
+          "all triangles",
+          "mid-plane section",
+          "cylindrical patch",
+          "detached component",
+          "marked crease",
+          "marked sloped patch",
+          "central patch",
+          "oblique section",
+          "spherical patch"
+        ]
+      },
+      "fit tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      },
+      "license dependency": {
+        "type": "enum",
+        "values": [
+          "available-profile-a",
+          "available-profile-b",
+          "available-profile-c",
+          "available-profile-h"
+        ]
+      }
+    },
+    "base": {
+      "mesh source": "A",
+      "mode": "planar fit",
+      "selection": "whole planar patch",
+      "fit tolerance": 0.1,
+      "license dependency": "available-profile-a"
+    },
+    "constraints": [
+      {
+        "expr": "if mode == \"planar fit\" then selection == \"whole planar patch\"",
+        "source": "/family:scantothree:scanto3d-surface-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"cylindrical fit\" then selection == \"cylindrical patch\"",
+        "source": "/family:scantothree:scanto3d-surface-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"freeform patch\" then selection == \"marked sloped patch\"",
+        "source": "/family:scantothree:scanto3d-surface-generation/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"segmented fit\" then selection == \"spherical patch\"",
+        "source": "/family:scantothree:scanto3d-surface-generation/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "mesh source": "A",
+      "mode": "planar fit",
+      "selection": "whole planar patch",
+      "license dependency": "available-profile-a",
+      "fixture_setup": [
+        "Build the case fixture from these proposed definitions: A: triangulated plane rectangle with corners (0,0,0), (31,0,0), (31,19,0), (0,19,0) mm, with one small removed central triangle and marked opening perimeter; B: triangulated quarter-cylinder, radius 13 mm, axial extent 23 mm, centred on the z-axis, with mid-plane section z=11.5 mm; C: triangulated folded patch over x=0..29, y=0..17 mm, z=0.2x for x<=14.5 and z=0.2(29-x) otherwise, with marked crease and a detached component; H: triangulated spherical patch of radius 37 mm centred at origin, polar angles 20..55 degrees and azimuth 10..80 degrees.",
+        "Fixture construction, before any import or operation: use right-handed mm coordinates and identity transform; generate and hash vertices and oriented triangles in deterministic lexicographic order. Split each grid cell (p00,p10,p11,p01) into (p00,p10,p11) and (p00,p11,p01), preserving parametric winding. A uses 1 mm x/y grid and omits triangle ((15,9,0),(16,9,0),(16,10,0)); retain its three-edge opening. B uses theta=0..90 degrees in 5-degree increments, z=0..23 mm in 1 mm increments, vertex (13 cos theta,13 sin theta,z). C uses x=0..29 mm in 1 mm steps plus x=14.5, y=0..17 mm in 1 mm steps and the specified folded z; add the detached triangle with ordered vertices (40,0,0), (41,0,0), (40,1,0) mm. H uses polar=20..55 and azimuth=10..80 degrees in 5-degree increments, vertex (37 sin polar cos azimuth,37 sin polar sin azimuth,37 cos polar). Record counts, generator and hash; regenerate the same topology when dimensions change.",
+        "Selections are candidate tuples, not guaranteed native options: A opening perimeter is the three omitted-triangle edges; outer boundary is the four outer rectangle edges; whole planar patch is every A face. B all triangles/cylindrical patch is the entire B mesh; mid-plane section is z=11.5 mm. C detached component is the isolated triangle; marked crease is x=14.5, y=0..17, z=2.9 mm; marked sloped patch is the x=0..14.5 half, including its boundary. H central patch is faces with all vertices polar=30..45 and azimuth=30..60 degrees; spherical patch is the full mesh; oblique section is z+0.1x=25 mm. Angles are degrees, coordinates mm; identify selected facets or section plane in the manifest."
+      ]
+    },
+    "variation_controls": [
+      "fit tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Only the draft example/holdout source, mode, selection and profile tuples are proposed. Their coupled space-containing control names cannot all be expressed in the grammar, so hold the categorical controls at the base tuple. Candidate modes are not proven supported. The B and H recognition example labels refer to the coordinate-defined planar end and upper-pad faces; verify entitlement and native applicability. Tolerance is conditional on exposure. Mode-to-selection implications encode only the four proposed example and holdout tuples referenced by the selection notes, not proven valid native combinations."
+  },
+  "family:scantothree:featureworks-recognition": {
+    "controls": {
+      "mesh source": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "automatic recognition",
+          "interactive planar recognition",
+          "interactive cylindrical recognition",
+          "interactive stepped recognition"
+        ]
+      },
+      "selection": {
+        "type": "enum",
+        "values": [
+          "entire imported block",
+          "one planar face",
+          "cylindrical bore face",
+          "step faces"
+        ]
+      },
+      "fit tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      },
+      "license dependency": {
+        "type": "enum",
+        "values": [
+          "available-profile-a",
+          "available-profile-b",
+          "available-profile-c",
+          "available-profile-h"
+        ]
+      }
+    },
+    "base": {
+      "mesh source": "A",
+      "mode": "automatic recognition",
+      "selection": "entire imported block",
+      "fit tolerance": 0.1,
+      "license dependency": "available-profile-a"
+    },
+    "constraints": [
+      {
+        "expr": "if mode == \"automatic recognition\" then selection == \"entire imported block\"",
+        "source": "/family:scantothree:featureworks-recognition/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"interactive planar recognition\" then selection == \"one planar face\"",
+        "source": "/family:scantothree:featureworks-recognition/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"interactive cylindrical recognition\" then selection == \"cylindrical bore face\"",
+        "source": "/family:scantothree:featureworks-recognition/controls/2/notes"
+      },
+      {
+        "expr": "if mode == \"interactive stepped recognition\" then selection == \"step faces\"",
+        "source": "/family:scantothree:featureworks-recognition/controls/2/notes"
+      }
+    ],
+    "fixed": {
+      "mesh source": "A",
+      "mode": "automatic recognition",
+      "selection": "entire imported block",
+      "license dependency": "available-profile-a",
+      "fixture_setup": [
+        "Build the case fixture from these proposed definitions: A: independently authored imported solid block 31 by 19 by 11 mm, aligned to coordinate axes; volume 6479 mm^3; B: independently authored imported solid cylinder radius 13 mm and length 23 mm; C: independently authored imported 29 by 17 by 11 mm block with a centered radius 5 mm cylindrical through-hole normal to its 29 by 17 mm faces; H: independently authored imported stepped block, union of a 37 by 23 by 9 mm base and a 13 by 7 by 5 mm upper pad at (3,4,9) mm.",
+        "Before importing or recognition, independently generate and hash each analytic solid and a deterministic provenance mesh. Use identity placement in mm: A block [0,31]x[0,19]x[0,11]; B cylinder centered on z axis, z=0..23, radius 13; C block [0,29]x[0,17]x[0,11] with through bore centered (14.5,8.5), radius 5; H base [0,37]x[0,23]x[0,9] plus pad [3,16]x[4,11]x[9,14]. Record generator, hashes, units, transform and separate lineage; do not assume raw mesh recognition. Mesh solids with recorded deterministic tessellator/version, 0.01 mm maximum chord error and 5 degree angular setting, recording vertices and indices; fail fixture generation if these constraints cannot be demonstrated.",
+        "Selections: A entire block; B planar end face z=0 with outward normal (0,0,-1); C bore wall at radius 5 about (14.5,8.5) from z=0..11; H all faces of the upper pad at z>=9, identified by their coordinates. These source/selection tuples are proposed, not verified supported combinations."
+      ]
+    },
+    "variation_controls": [
+      "fit tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Only the draft example/holdout source, mode, selection and profile tuples are proposed. Their coupled space-containing control names cannot all be expressed in the grammar, so hold the categorical controls at the base tuple. Candidate modes are not proven supported. The B and H recognition example labels refer to the coordinate-defined planar end and upper-pad faces; verify entitlement and native applicability. Tolerance is conditional on exposure. Mode-to-selection implications encode only the four proposed example and holdout tuples referenced by the selection notes, not proven valid native combinations."
+  },
+  "family:scantothree:recognition-diagnostics": {
+    "controls": {
+      "mesh source": {
+        "type": "enum",
+        "values": [
+          "A",
+          "B",
+          "C",
+          "H"
+        ]
+      },
+      "mode": {
+        "type": "enum",
+        "values": [
+          "automatic recognition",
+          "interactive recognition"
+        ]
+      },
+      "selection": {
+        "type": "enum",
+        "values": [
+          "entire imported block",
+          "one planar face",
+          "cylindrical bore face",
+          "step faces"
+        ]
+      },
+      "fit tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 1,
+        "unit": "mm"
+      },
+      "license dependency": {
+        "type": "enum",
+        "values": [
+          "available-profile-a",
+          "available-profile-b",
+          "available-profile-c",
+          "available-profile-h"
+        ]
+      }
+    },
+    "base": {
+      "mesh source": "A",
+      "mode": "automatic recognition",
+      "selection": "entire imported block",
+      "fit tolerance": 0.1,
+      "license dependency": "available-profile-a"
+    },
+    "constraints": [],
+    "fixed": {
+      "mesh source": "A",
+      "mode": "automatic recognition",
+      "selection": "entire imported block",
+      "license dependency": "available-profile-a",
+      "fixture_setup": [
+        "Build the case fixture from these proposed definitions: A: independently authored imported solid block 31 by 19 by 11 mm, aligned to coordinate axes; volume 6479 mm^3; B: independently authored imported solid cylinder radius 13 mm and length 23 mm; C: independently authored imported 29 by 17 by 11 mm block with a centered radius 5 mm cylindrical through-hole normal to its 29 by 17 mm faces; H: independently authored imported stepped block, union of a 37 by 23 by 9 mm base and a 13 by 7 by 5 mm upper pad at (3,4,9) mm.",
+        "Before importing or recognition, independently generate and hash each analytic solid and a deterministic provenance mesh. Use identity placement in mm: A block [0,31]x[0,19]x[0,11]; B cylinder centered on z axis, z=0..23, radius 13; C block [0,29]x[0,17]x[0,11] with through bore centered (14.5,8.5), radius 5; H base [0,37]x[0,23]x[0,9] plus pad [3,16]x[4,11]x[9,14]. Record generator, hashes, units, transform and separate lineage; do not assume raw mesh recognition. Mesh solids with recorded deterministic tessellator/version, 0.01 mm maximum chord error and 5 degree angular setting, recording vertices and indices; fail fixture generation if these constraints cannot be demonstrated.",
+        "Selections: A entire block; B planar end face z=0 with outward normal (0,0,-1); C bore wall at radius 5 about (14.5,8.5) from z=0..11; H all faces of the upper pad at z>=9, identified by their coordinates. These source/selection tuples are proposed, not verified supported combinations."
+      ]
+    },
+    "variation_controls": [
+      "fit tolerance"
+    ],
+    "notes": "Ranges and domains are proposed research inputs, not verified native limits; fixture availability and operation success require native checks. Only the draft example/holdout source, mode, selection and profile tuples are proposed. Their coupled space-containing control names cannot all be expressed in the grammar, so hold the categorical controls at the base tuple. Candidate modes are not proven supported. The B and H recognition example labels refer to the coordinate-defined planar end and upper-pad faces; verify entitlement and native applicability. Tolerance is conditional on exposure."
+  }
+}

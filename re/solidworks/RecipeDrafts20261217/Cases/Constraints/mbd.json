@@ -1,0 +1,452 @@
+{
+  "_meta": {
+    "family": "family:mbd",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraint group 3"
+  },
+  "family:mbd:annotation-view": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "annotation_offset": {
+        "type": "real",
+        "min": 5,
+        "max": 40,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "annotation_offset": 12
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "view": "InspectionTop",
+      "hole_y_mm": 20,
+      "hole_x_mm": 20
+    },
+    "variation_controls": [
+      "width",
+      "annotation_offset"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:three-dimensional-view": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "zoom_percent": {
+        "type": "real",
+        "min": 50,
+        "max": 200,
+        "unit": "percent"
+      }
+    },
+    "base": {
+      "width": 80,
+      "zoom_percent": 80
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "viewport_px": [
+        1000,
+        1000
+      ],
+      "projection": "orthographic",
+      "reference_span_mm": 120,
+      "reference_zoom_percent": 100
+    },
+    "variation_controls": [
+      "width",
+      "zoom_percent"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. The reciprocal camera-span formula is not expressible in the linear constraint grammar."
+  },
+  "family:mbd:dimxpert-feature": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "type": "real",
+        "min": 6,
+        "max": 20,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "hole_diameter": 8
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "hole_diameter"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:dimxpert-size-dimension": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "hole_diameter": {
+        "type": "real",
+        "min": 6,
+        "max": 20,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "hole_diameter": 8
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "dimension_tolerance_mm": 0.1
+    },
+    "variation_controls": [
+      "width",
+      "hole_diameter"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:dimxpert-location-dimension": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "hole_x": {
+        "type": "real",
+        "min": 12,
+        "max": 45,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "hole_x": 15
+    },
+    "constraints": [
+      {
+        "expr": "hole_x > 5",
+        "source": "/family:mbd:dimxpert-location-dimension/setup/1"
+      },
+      {
+        "expr": "hole_x + 5 < width",
+        "source": "/family:mbd:dimxpert-location-dimension/setup/1"
+      }
+    ],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_diameter_mm": 10,
+      "hole_y_mm": 20,
+      "dimension_tolerance_mm": 0.1
+    },
+    "variation_controls": [
+      "width",
+      "hole_x"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Positive left and right edge clearance is implied by the 10 mm hole at (hole_x, 20) in the width-long plate."
+  },
+  "family:mbd:datum-system": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "datum_order": {
+        "type": "integer",
+        "min": 1,
+        "max": 6,
+        "unit": "permutation code"
+      }
+    },
+    "base": {
+      "width": 80,
+      "datum_order": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "datum_a": "z=0",
+      "datum_b": "y=0",
+      "datum_c": "x=width",
+      "position_tolerance_mm": 0.1
+    },
+    "variation_controls": [
+      "width",
+      "datum_order"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:geometric-tolerance": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "position_tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 0.5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "position_tolerance": 0.05
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "datum_order": "A|B|C",
+      "datum_a": "z=0",
+      "datum_b": "y=0",
+      "datum_c": "x=0"
+    },
+    "variation_controls": [
+      "width",
+      "position_tolerance"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:tolerance-pattern": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 80,
+        "max": 120,
+        "unit": "mm"
+      },
+      "hole_count": {
+        "type": "integer",
+        "min": 2,
+        "max": 6,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "width": 80,
+      "hole_count": 2
+    },
+    "constraints": [
+      {
+        "expr": "11 * hole_count + 6 < width",
+        "source": "/family:mbd:tolerance-pattern/setup/2"
+      }
+    ],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_diameter_mm": 10,
+      "first_hole_center_mm": [
+        12,
+        20
+      ],
+      "pitch_mm": 11,
+      "datum_a": "z=0",
+      "datum_b": "y=0",
+      "datum_c": "x=0",
+      "position_tolerance_mm": 0.1
+    },
+    "variation_controls": [
+      "width",
+      "hole_count"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Positive right-edge clearance is implied by the stated 10 mm holes at centers 12 + 11i; the setup also mentions 12 mm pitch once, so the explicit 11 mm pitch and center formula are used."
+  },
+  "family:mbd:three-dimensional-pdf-publication": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "view_count": {
+        "type": "integer",
+        "min": 1,
+        "max": 5,
+        "unit": "count"
+      }
+    },
+    "base": {
+      "width": 80,
+      "view_count": 1
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "view_names": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "view_poses": [
+        "front",
+        "back",
+        "left",
+        "top",
+        "isometric"
+      ]
+    },
+    "variation_controls": [
+      "width",
+      "view_count"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  },
+  "family:mbd:tolanalyst": {
+    "controls": {
+      "width": {
+        "type": "real",
+        "min": 75,
+        "max": 120,
+        "unit": "mm"
+      },
+      "left_tolerance": {
+        "type": "real",
+        "min": 0.01,
+        "max": 0.5,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "width": 80,
+      "left_tolerance": 0.05
+    },
+    "constraints": [],
+    "fixed": {
+      "plate_height_mm": 60,
+      "plate_depth_mm": 10,
+      "plate_origin_mm": [
+        0,
+        0
+      ],
+      "hole_center_mm": [
+        20,
+        20
+      ],
+      "hole_diameter_mm": 10,
+      "second_plate_mm": [
+        20,
+        60,
+        10
+      ],
+      "right_tolerance_mm": 0.2,
+      "analysis": "worst-case"
+    },
+    "variation_controls": [
+      "width",
+      "left_tolerance"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support."
+  }
+}

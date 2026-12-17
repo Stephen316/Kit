@@ -1,0 +1,753 @@
+{
+  "_meta": {
+    "family": "family:baseview",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "Hoplite case constraints group 2"
+  },
+  "family:baseview:model-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "text",
+        "examples": [
+          "Front",
+          "Top",
+          "Right"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "Front",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:model-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:model-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:model-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:model-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:model-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:model-view/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "Insert a model view of the chosen fixture and configuration; choose its proposed orthogonal orientation, scale and position.",
+        "Show only the named main body and retain its source-model reference; determine whether per-view body filtering is supported before treating the case as valid."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. Orientation examples are not exhaustive and are not numerically varied; face dependencies require native validation. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  },
+  "family:baseview:standard-three-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "text",
+        "examples": [
+          "Front",
+          "Top",
+          "Right"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "Front",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:standard-three-view/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "Set the drawing projection convention to third-angle and insert the standard three-view group from the chosen source.",
+        "Use the requested starting orientation if exposed by that workflow; set base scale and position and record the projected-view positions and alignment relationships."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. Orientation examples are not exhaustive and are not numerically varied; face dependencies require native validation. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  },
+  "family:baseview:relative-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "text",
+        "examples": [
+          "front-face/top-face",
+          "right-face/top-face",
+          "top-face/back-face"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "front-face/top-face",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:relative-view/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "Create a relative drawing view by selecting the two specified perpendicular planar source faces; use the first for viewing direction and the second for up direction only if the UI accepts that ordering.",
+        "Apply the proposed scale, position and visible main body; retain each face reference and its owning source document."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. Orientation examples are not exhaustive and are not numerically varied; face dependencies require native validation. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  },
+  "family:baseview:predefined-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "text",
+        "examples": [
+          "Front",
+          "Top",
+          "Right"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "Front",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:predefined-view/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "Create a predefined view placeholder at the requested sheet position with proposed orientation and scale; save, close and reopen it before assigning a model, and record the unbound state.",
+        "Bind the placeholder to the case fixture and configuration via the UI, then apply the selected body if supported; record the before-binding and after-binding states separately."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. Base describes the bound state; configuration, owner and body do not apply to the unbound placeholder. Orientation examples are not exhaustive and are not numerically varied; face dependencies require native validation. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  },
+  "family:baseview:empty-view": {
+    "controls": {
+      "segment_length_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "segment_length_mm": 17,
+      "position_x_mm": 80,
+      "position_y_mm": 70
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_setup": [
+        "Create an empty 420 by 297 mm drawing sheet with millimetre units and origin at its lower left; assign no source model.",
+        "Create an empty drawing view at the proposed sheet point, then add one horizontal dimensioned sketch line of the specified length if view-owned sketch geometry is supported.",
+        "Record the empty view before sketching, then record view/sketch ownership and geometry separately. The values are proposals, not proven legal native values.",
+        "Source configuration, model orientation, body visibility and source-model reference ownership are not applicable while the view is empty; determine whether scale is inherited or meaningful rather than assigning fictitious model settings. The sheet owns the view and the view is the proposed sketch owner.",
+        "For eventual captures record revision, application build, units, inputs, source/output hashes after close, tree and diagnostics. Bracket fresh-process measurement with healthy controls and discard batches if either fails."
+      ]
+    },
+    "variation_controls": [
+      "segment_length_mm",
+      "position_x_mm",
+      "position_y_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance."
+  },
+  "family:baseview:flat-pattern-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "text",
+        "examples": [
+          "flat-front",
+          "flat-back",
+          "flat-rotated-90"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "flat-front",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:flat-pattern-view/setup/4"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:flat-pattern-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:flat-pattern-view/setup/4"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:flat-pattern-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:flat-pattern-view/setup/4"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:flat-pattern-view/setup/0"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved sheet-metal source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Use the sheet-metal fixture specified below instead of the generic multibody block; align the flat-front local width axis with sheet horizontal and use an asymmetric mark to distinguish reversals.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "Use a single-main-body sheet-metal fixture of width span_mm, 1 mm thickness, a 17 mm base flange, a perpendicular 13 mm edge flange and 2 mm inside bend radius; add a separate witness body only if a multibody flat view is accepted.",
+        "Create a flat-pattern drawing view for the matching main-body flat configuration; choose the proposed facing or in-plane rotation, scale, position and body where available. Record bend information and the actual selected flat configuration."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. Orientation examples are not exhaustive and are not numerically varied; face dependencies require native validation. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  },
+  "family:baseview:named-orientation-view": {
+    "controls": {
+      "source_configuration": {
+        "type": "enum",
+        "values": [
+          "Cfg_A",
+          "Cfg_B",
+          "Cfg_C"
+        ]
+      },
+      "orientation": {
+        "type": "enum",
+        "values": [
+          "Survey_A",
+          "Survey_B",
+          "Survey_C"
+        ]
+      },
+      "scale": {
+        "type": "real",
+        "min": 0.1,
+        "max": 1,
+        "unit": "sheet length / model length"
+      },
+      "position_x_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 330,
+        "unit": "mm"
+      },
+      "position_y_mm": {
+        "type": "real",
+        "min": 60,
+        "max": 220,
+        "unit": "mm"
+      },
+      "body_visibility": {
+        "type": "enum",
+        "values": [
+          "Main_A only",
+          "Main_B only",
+          "Main_C only"
+        ]
+      },
+      "reference_ownership": {
+        "type": "enum",
+        "values": [
+          "Fixture_A.SLDPRT",
+          "Fixture_B.SLDPRT",
+          "Fixture_C.SLDPRT"
+        ]
+      },
+      "span_mm": {
+        "type": "real",
+        "min": 10,
+        "max": 50,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "source_configuration": "Cfg_A",
+      "orientation": "Survey_A",
+      "scale": 0.25,
+      "position_x_mm": 80,
+      "position_y_mm": 70,
+      "body_visibility": "Main_A only",
+      "reference_ownership": "Fixture_A.SLDPRT",
+      "span_mm": 17
+    },
+    "constraints": [
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then body_visibility == \"Main_A only\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then reference_ownership == \"Fixture_A.SLDPRT\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_A\" then orientation == \"Survey_A\"",
+        "source": "/family:baseview:named-orientation-view/setup/3"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then body_visibility == \"Main_B only\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then reference_ownership == \"Fixture_B.SLDPRT\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_B\" then orientation == \"Survey_B\"",
+        "source": "/family:baseview:named-orientation-view/setup/3"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then body_visibility == \"Main_C only\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then reference_ownership == \"Fixture_C.SLDPRT\"",
+        "source": "/family:baseview:named-orientation-view/setup/0"
+      },
+      {
+        "expr": "if source_configuration == \"Cfg_C\" then orientation == \"Survey_C\"",
+        "source": "/family:baseview:named-orientation-view/setup/3"
+      }
+    ],
+    "fixed": {
+      "fixture_setup": [
+        "Prepare four separately saved asymmetric multibody source parts Fixture_A, Fixture_B, Fixture_C and Fixture_H with matching configurations Cfg_A/B/C/H. Each main body Main_A/B/C/H has an envelope span_mm by 13 mm by 7 mm and a small asymmetric notch that does not change the envelope; each part also has a separately named witness body placed clear of the main body.",
+        "Prepare a 420 by 297 mm drawing sheet with millimetre units and origin at the lower left; use one fixture per case. All dimensions, bounds and expected results are unverified proposals.",
+        "For eventual captures record source revision, application build, units, case inputs, source and output hashes after close, view tree and diagnostics. In a fresh target process bracket measurements with healthy controls before and after and discard the batch if either fails.",
+        "In each source save the matching Survey_A, Survey_B, Survey_C or Survey_H orientation, respectively 13, 29, 47 or 83 degrees in-plane from Front. Record the resulting camera basis because sign conventions are unverified.",
+        "Create a drawing model view using that saved orientation; set scale, position and visible body and record the source-model reference."
+      ]
+    },
+    "variation_controls": [
+      "source_configuration",
+      "orientation",
+      "scale",
+      "position_x_mm",
+      "position_y_mm",
+      "body_visibility",
+      "reference_ownership",
+      "span_mm"
+    ],
+    "notes": "Bounds and fixture behavior are proposed research inputs, not verified native limits or acceptance. Matching fixture, configuration and main body is implied by setup; categorical changes must preserve those dependencies. The H fixture, configuration and body are reserved for the draft holdout and excluded from variation; the finite categorical sets conservatively cover the three example fixtures only."
+  }
+}
