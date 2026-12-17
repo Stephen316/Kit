@@ -49,7 +49,7 @@ def TestCacheRefuse(Offset: int, Value: float) -> None:
 
 
 # matching nonfinite words must not turn cache equality into an accepted native depth
-def TestInfiniteDepth() -> None:
+def TestDepthFinite() -> None:
     assert (
         ReadDepthPart(
             tuple((Offset, Infinity) for Offset in (14240, 14800, 14824))
