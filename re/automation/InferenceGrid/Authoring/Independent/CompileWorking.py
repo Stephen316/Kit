@@ -71,14 +71,14 @@ def Compile(spec, requests, db):
             mass["reason"]=str(exc)[:240]
     from MeasuredTimeline import Align
     inputs=requests.pop("working_timeline",{})
-    timelines=Align(inputs,spec,db)
+    timelines=Align(inputs,spec,db,record,groups,exposed)
     from TimelineLearning import Learn
     try:
         labels=Learn(inputs,spec,record,groups,exposed,timelines,db)
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
         labels=dict(status="held",reason=str(exc)[:240])
     sketch_paths={pin:inputs[pin]["path"] for pin,result in timelines.items()
-                  if result.get("status")=="measured_subset" and
+                  if result.get("recipe") in ("P03","P04") and result.get("status")=="measured_subset" and
                   any(item["measured_type"]=="ProfileFeature" for item in result["matches"].values())}
     sketches={}
     if sketch_paths:

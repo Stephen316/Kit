@@ -5,17 +5,52 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
-from types import SimpleNamespace
+import sys
 
-from MeasuredSource import FrozenSource
 from OperationFields import ReadBytes, Require
 from Records import digest
 from VerifyRules import CheckFrozen
 
 
-def Compare(pin, binding, spec, db):
-    exposure={row[0] for row in db.execute("SELECT owner FROM exposure WHERE token=?",("archive:"+pin,))}
-    Require(exposure=={"training"},"no exclusive training exposure for this archive")
+def TrainingSources(inputs,groups,training):
+    from ReplayRetained import SourceKey
+    wanted={pin for pin in inputs if "archive:"+pin in training}
+    found={pin:[] for pin in wanted}
+    if not wanted:
+        return found
+    runs={}
+    for group in groups.values():
+        for row in group:
+            run,identity,_,_=row
+            key=list(SourceKey(row))
+            if "source:"+digest(key) in training:
+                runs.setdefault(run,{}).setdefault(identity,{})[tuple(key)]=row
+    for run,cases in runs.items():
+        for path in run.glob("NativeCheckpoints/*/*.json"):
+            if "checkpoint:"+path.stem not in training:
+                continue
+            Require(path.resolve(strict=True)==path,"redirected native checkpoint")
+            checkpoint=json.loads(ReadBytes(path))
+            relevant=wanted.intersection(checkpoint["files"].values())
+            if not relevant:
+                continue
+            Require(path.stem==digest(checkpoint) and checkpoint["exhausted"] is None
+                    and len(checkpoint["outcomes"])==1,"invalid timeline checkpoint")
+            key,outcome=next(iter(checkpoint["outcomes"].items()))
+            Require(outcome is None,"failed timeline checkpoint")
+            for row in cases.get("solidworks:"+key[:16],{}).values():
+                for pin in relevant:
+                    found[pin].append((row,path.stem))
+    return found
+
+
+def Compare(pin,binding,spec,record,rows,db,training):
+    from SketchLengthTransfer import Preflight
+    from SketchOnlyEvidence import TimelineCase
+    Require(len(rows)==1,"no unique exclusively training-owned checkpoint")
+    row,checkpoint=rows[0]
+    case=Preflight(db,row,TimelineCase,training=training)
+    sample,=[s for s in case["samples"] if s["source"]==pin and s["checkpoint"]==checkpoint]
     target=Path(binding["document"])
     data=ReadBytes(target)
     Require(sha256(data).hexdigest()==binding["document_sha256"],"working timeline changed")
@@ -23,7 +58,7 @@ def Compare(pin, binding, spec, db):
     Require(document["source"]["sha256"]==pin and binding["revision"]==spec["working_reader"]["revision"],
             "working timeline source or revision mismatch")
     path=Path(binding["path"])
-    record,_,case,sample=FrozenSource(SimpleNamespace(source=path,baseline=spec["baseline"]),db)
+    Require(ReadBytes(path)==sample["raw"],"working archive differs from native checkpoint")
     Require(sample["source"]==pin and sample["build"]==spec["build"],"checkpoint or build mismatch")
     from convert import open_document
     retained=open_document(sample["raw"],source_format="solidworks.sldprt",strict=True,
@@ -64,16 +99,20 @@ def Compare(pin, binding, spec, db):
     Require(ReadBytes(path)==sample["raw"] and ReadBytes(target)==data,"working source changed")
     return dict(status="measured_subset" if matches else "held",source=pin,document=binding["document_sha256"],
                 checkpoint=sample["checkpoint"],build=sample["build"],native=digest(sample["native"]),
-                baseline=spec["baseline"],training_case=case["source"],matches=matches,holds=held,
+                baseline=spec["baseline"],recipe=case["case"]["recipe"],training_case=case["source"],matches=matches,holds=held,
                 unmatched_native=[f["name"] for f in measured if f["name"] not in {m["name"] for m in matches.values()}],
                 registry_admission=False,native_acceptance="not_established")
 
 
-def Align(inputs,spec,db):
+def Align(inputs,spec,db,record,groups,training):
+    if not inputs:
+        return {}
+    sys.path.insert(0,str(Path(record["reader"])/"src"))
+    sources=TrainingSources(inputs,groups,training)
     results={}
     for pin,binding in inputs.items():
         try:
-            results[pin]=Compare(pin,binding,spec,db)
+            results[pin]=Compare(pin,binding,spec,record,sources.get(pin,[]),db,training)
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
             results[pin]=dict(status="held",reason=str(exc)[:240],registry_admission=False)
     return results
