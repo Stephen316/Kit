@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """Compare a frozen extrusion candidate with its independently reserved captures."""
 import json
 import math
@@ -12,6 +12,10 @@ from Records import digest
 
 def Qualify(path, intent_sha256, rows, check_owner):
     """Verify native evidence; check_owner must reject any lost reservation or exposure."""
+    return QualifyCases(path, intent_sha256, [CaseEvidence(row) for row in rows], check_owner)
+
+
+def QualifyCases(path, intent_sha256, cases, check_owner):
     from convert import open_document
     raw = Path(path).read_bytes()
     if sha256(raw).hexdigest() != intent_sha256:
@@ -20,7 +24,7 @@ def Qualify(path, intent_sha256, rows, check_owner):
     model = intent['model']
     if (intent['schema'] != 1 or intent['model_sha256'] != digest(model)
             or model['status'] != 'retained_candidate' or model['recipe'] != intent['recipe']
-            or not model['fields'] or len(rows) != 2 or len(intent['cases']) != 2
+            or not model['fields'] or len(cases) != 2 or len(intent['cases']) != 2
             or not callable(check_owner)):
         raise ValueError('invalid qualification intent')
     used = set(intent['exclusion_tokens'])
@@ -28,8 +32,7 @@ def Qualify(path, intent_sha256, rows, check_owner):
         raise ValueError('missing frozen exposure')
     receipts = []
     values = {key: set() for key in model['fields']}
-    for reserved, row in zip(intent['cases'], rows, strict=True):
-        case = CaseEvidence(row)
+    for reserved, case in zip(intent['cases'], cases, strict=True):
         if case['case'] != reserved['selection']['case']:
             raise ValueError('capture differs from frozen case')
         planned = ControlTokens(case['case'])
