@@ -66,7 +66,27 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="dim-driven") {
+            if(Recipe=="dim-arc-length") {
+                double Length=Millimetres(Params,"arc_length_mm"), Radius=.010, Sweep=Length/Radius;
+                var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Sweep),Radius*Math.Sin(Sweep),0,1);
+                Check(Segment!=null,"Create arc-length dimension target");
+                var Arc=SketchInterface<ISketchArc>(Segment);
+                SketchAnchor(Document,Arc.IGetCenterPoint2());
+                SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetStartPoint2());
+                Document.ClearSelection2(true); Select(Segment);
+                SetName(Document.IAddRadialDimension2(.025,.025,0),"fixed_radius_mm",Radius);
+                Document.ClearSelection2(true); Select(Arc.IGetStartPoint2()); Select(Arc.IGetEndPoint2(),true); Select(Segment,true);
+                var Display=Document.IAddDimension2(.030,.030,0);
+                Check(Display!=null && Display.Type2==4,"Native arc length dimension is required");
+                SetName(Display,"arc_length_mm",Length);
+            } else if(Recipe=="dim-ordinate") {
+                var Points=new[]{Manager.CreatePoint(0,0,0),Manager.CreatePoint(.010,0,0),Manager.CreatePoint(.025,0,0)};
+                Check(Points.All(Point=>Point!=null),"Create ordinate sketch points");
+                foreach(var Point in Points) SketchRelation(Document,"sgFIXED",Point);
+                Document.ClearSelection2(true); Select(Points[0]); Select(Points[1],true); Select(Points[2],true);
+                try { Check(Document.Extension.AddOrdinateDimension(3,0,-.015,0)==0,"Create horizontal ordinate dimension group"); }
+                finally { Document.SetPickMode(); }
+            } else if(Recipe=="dim-driven") {
                 double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,Width,Height,0);

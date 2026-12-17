@@ -146,7 +146,7 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     if (
         not CaseValue["parameters"]
-        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance")
+        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate")
         and Types.count(17) != len(Expected["entities"])
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
@@ -183,6 +183,33 @@ def CheckSketch(CaseValue, Observed):
             or Drivers[0]["full_name"] != Binding["full_name"]
         ):
             raise ValueError("standalone sketch lost an owned driving dimension")
+    if CaseValue["recipe"] == "dim-arc-length":
+        Values = [D for D in Owner["dimensions"] if D["name"] == "arc_length_mm"]
+        if len(Values) != 1 or Values[0]["dimension_type"] != 4 or Values[0]["driven_state"] != 2:
+            raise ValueError("native arc length driving dimension differs")
+        Arc = Sketch["entities"][0]
+        Attached = Values[0]["attachments"]
+        Segments = [dumps(E["id"], sort_keys=True) for E in Attached if "segment_type" in E]
+        Points = [dumps(E["id"], sort_keys=True) for E in Attached if "point_local_mm" in E]
+        if Segments != [dumps(Arc["id"], sort_keys=True)] or sorted(Points) != sorted(dumps(Arc[Name], sort_keys=True) for Name in ("start_id","end_id")) or len(Attached) != 3:
+            raise ValueError("arc-length dimension attachments differ")
+    if CaseValue["recipe"] == "dim-ordinate":
+        Points = Sketch["point_records"]
+        Expected = [[0,0,0],[10,0,0],[25,0,0]]
+        if len(Points) != 3 or any(sum(VectorNear(P["position_mm"], ExpectedValue) for P in Points) != 1 for ExpectedValue in Expected):
+            raise ValueError("ordinate point identities differ")
+        ExpectedIds = {dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Position)), sort_keys=True): Position[0] for Position in Expected}
+        Ordinate = [D for D in Owner["dimensions"] if D["dimension_type"] in (1,7)]
+        if len(Ordinate) != 3 or sum(D["dimension_type"] == 7 for D in Ordinate) < 2:
+            raise ValueError("horizontal ordinate dimension roster differs")
+        Seen = set()
+        for D in Ordinate:
+            Ids = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E]
+            if len(Ids) != 1 or Ids[0] not in ExpectedIds or Ids[0] in Seen:
+                raise ValueError("ordinate dimension point attachment differs")
+            Seen.add(Ids[0]); Value = ExpectedIds[Ids[0]]
+            if not Near(D["system_value"]*1000, Value) or (Value and D["driven_state"] != 1) or (not Value and D["driven_state"] not in (0,1)):
+                raise ValueError("ordinate reference dimension value or state differs")
     if CaseValue["recipe"] == "dim-driven":
         Diagonals = [D for D in Owner["dimensions"] if D["name"] == "diagonal_mm"]
         if len(Diagonals) != 1:

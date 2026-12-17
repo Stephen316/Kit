@@ -7,6 +7,22 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "dim-arc-length": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"arc_length_mm": 15}, "units": {"arc_length_mm": "mm"},
+        "domains": {"arc_length_mm": (1.0, 60.0)},
+        "native_fields": {"arc_length_mm": ("RecipeProfile", "profile.arc_length_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("arc_length_mm", 20), "written_recipe_sha256": "4aa86a7d29ed573452ccaf37586e21a290b73d3fe5a730f7d11412459dd7faac",
+    },
+    "dim-ordinate": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "4c08f99639c2e146e89930d8206d75ac3893d6254c2c14b382b113b7c4b2c588",
+    },
     "dim-driven": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

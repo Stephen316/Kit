@@ -42,7 +42,13 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "dim-driven":
+    if Recipe == "dim-arc-length":
+        Angle = Params["arc_length_mm"] / 10
+        Arc((0,0),(10,0),(10*cos(Angle),10*sin(Angle)),10,Angle)
+        Entities[-1]["midpoint_mm"] = [10*cos(Angle/2),10*sin(Angle/2),0]
+    elif Recipe == "dim-ordinate":
+        Points = [[0,0,0],[10,0,0],[25,0,0]]
+    elif Recipe == "dim-driven":
         Width, Height = Params["width_mm"], Params["height_mm"]
         Chain([(0,0),(Width,0),(Width,Height),(0,Height)],True)
         Area, Regions = Width*Height, 1

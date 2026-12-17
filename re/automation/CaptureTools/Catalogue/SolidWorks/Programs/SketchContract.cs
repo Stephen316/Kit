@@ -13,6 +13,8 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"dim-arc-length",new[]{"arc_length_mm"}},
+        {"dim-ordinate",new string[0]},
         {"dim-driven",new[]{"width_mm","height_mm"}},
         {"dim-linked",new[]{"len_mm"}},
         {"dim-tolerance",new string[0]},
@@ -44,6 +46,8 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"dim-arc-length","4aa86a7d29ed573452ccaf37586e21a290b73d3fe5a730f7d11412459dd7faac"},
+        {"dim-ordinate","4c08f99639c2e146e89930d8206d75ac3893d6254c2c14b382b113b7c4b2c588"},
         {"dim-driven","aea679f71fa4383fd0a6a082e22754a6e1e485827726bca5ebb00ddd00b011da"},
         {"dim-linked","d5a07ed8c0367e4a0171f8053adefdab55800c3a8726d9464e8b36393e3b6d0f"},
         {"dim-tolerance","4b0db04791540c838b8e51f338b1ecc9671a11734fae0e3ae1d55a39b0407c06"},
@@ -96,6 +100,7 @@ public sealed partial class SolidWorksCapture
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
             Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
         }
+        if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");
         Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");

@@ -94,6 +94,7 @@ public sealed partial class SolidWorksCapture
                     if(Arc.IsCircle()==0) {
                         Entity["start_mm"]=Scale(Transform(V(Arc.IGetStartPoint2()),Inverse),1000);
                         Entity["end_mm"]=Scale(Transform(V(Arc.IGetEndPoint2()),Inverse),1000);
+                        Entity["start_id"]=Arc.IGetStartPoint2().GetID(); Entity["end_id"]=Arc.IGetEndPoint2().GetID();
                         var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
                         int Direction=Arc.GetRotationDir(); Check(Direction==1 || Direction==-1,"Invalid sketch arc direction");
                         double Angle=Math.Atan2(Start.Y-Centre.Y,Start.X-Centre.X)+Direction*Segment.GetLength()/(2*Arc.GetRadius());
@@ -115,6 +116,7 @@ public sealed partial class SolidWorksCapture
                 "model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
                 "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
                 "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Scale(Transform(V(Point),Inverse),1000)).ToArray(),
+                "point_records",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Row("id",Point.GetID(),"position_mm",Scale(Transform(V(Point),Inverse),1000))).ToArray(),
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
                 "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray()));
         }

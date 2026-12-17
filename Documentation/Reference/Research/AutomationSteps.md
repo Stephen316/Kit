@@ -3075,3 +3075,5 @@ The [ellipse and parabola sketch builders](../../Changes/Research/Inference/Elli
 The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.
 
 The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.
+
+The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
