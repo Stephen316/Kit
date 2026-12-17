@@ -1,0 +1,5 @@
+﻿# Controller-only held-cohort transition verification
+
+`SupervisorFenceTransition.Verify` checks a digest-pinned owner snapshot and deployment, the original cohort's sealed inputs and worker scripts against their committed capture source, and a separate clean controller checkout. It probes each controller's offline help to confirm whether the claim-fence command exists. It reports a held transition unless a reviewed owner deployment and guard support a dedicated held-cohort overlay; it does not install a fence, authorize capture or modify a run.
+
+The existing Run37 resume command resolves the original supervisor and controller from the native source checkout. That controller predates the new claim fence. A controller-only source transition must preserve the original worker registry, capture root, owner lifecycle and all guard checks while actually routing claims through the new controller. The separate admission, fence and overlay components are not yet integrated for Run37. Do not treat a preflight result or a fence written into an old store as enforcement.
