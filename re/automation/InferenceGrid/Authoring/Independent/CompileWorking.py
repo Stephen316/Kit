@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: MIT
+"""Compile distinct working-feature experiments against the deployed capture planner."""
+import json, sqlite3, subprocess, sys
+from contextlib import closing
+from hashlib import sha256
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+sys.path[:0] = [str(here), str(here.parent), str(here.parents[2])]
+from PlanChallenges import choose, Candidates, Clean, ROOT, ReadBytes, Require, CheckFrozen, ControlTokens
+from ProgressCapture import Guard, PreviouslyPlanned, Worktree, CaseKey
+from Records import digest
+from RetainedCycle import Pin, Publish
+
+
+def Compile(spec, requests, db):
+    revision = Pin(ROOT)
+    Clean(ROOT,revision)
+    version = db.execute("pragma data_version").fetchone()
+    baseline = spec["baseline"]
+    row = db.execute("select payload from frozen where identity=?", (baseline,)).fetchone()
+    Require(row is not None, "missing frozen controls")
+    record = json.loads(row[0])
+    Require(digest(record)==baseline, "changed frozen controls")
+    CheckFrozen(record)
+    supervisor = Path(record["supervisor"])
+    guard = supervisor.parent
+    raw = ReadBytes(guard/"Status.json")
+    snapshot = sha256(raw).hexdigest()
+    Require(snapshot == record["registry"]["snapshot"], "changed capture guard")
+    state = json.loads(raw)
+    capture = Path(state["source_root"])
+    Worktree(capture,state["source_pin"])
+    groups, _, _ = Candidates(state,None)
+    used = {r[0] for r in db.execute("select distinct token from exposure")}
+    def Claims():
+        return {p.name:ReadBytes(p) for p in (guard/"ProgressCapture").glob("*.json")}
+    prior = Claims()
+    claimed = [json.loads(data)["normalized"] for data in prior.values()]
+    for case in claimed:
+        used.update(ControlTokens(case))
+    for cohort in state["cohorts"]:
+        plan = ReadBytes(Path(cohort["run"])/"AuthoringPlan.json")
+        Require(sha256(plan).hexdigest()==cohort["hashes"]["AuthoringPlan.json"],"changed cohort")
+        for sample in json.loads(plan)["samples"].values():
+            if sample["application"]=="solidworks":
+                used.update(ControlTokens(sample["case"]))
+    plans = ReadBytes(Path(spec["plans"]))
+    Require(sha256(plans).hexdigest()==spec["plans_sha256"],"changed experiment plans")
+    allowed = {p["recipe"] for p in json.loads(plans)}
+    output = {}
+    for recipe, findings in sorted(requests.items()):
+        Require(recipe in allowed, "unplanned recipe")
+        entry = output[recipe] = dict(findings=findings, cases=[], status="held")
+        row = next((r for g in groups.values() for r in g if r[2]["case"]["recipe"]==recipe),None)
+        if row is None:
+            entry["reason"]="no verified control"
+            continue
+        try:
+            cases = choose(row,used)
+            Require(cases,"no fresh control")
+            for candidate in cases:
+                case = candidate["selection"]["case"]
+                PreviouslyPlanned(state,case)
+                Require(all(CaseKey(case)!=CaseKey(c) for c in claimed),"claimed case")
+            hashes = json.loads(subprocess.check_output([sys.executable,"-I","-B",here/"ReplayChallenges.py"],
+                cwd=capture,input=json.dumps(dict(revision=state["source_pin"],cases=cases)).encode(),timeout=120))
+            for candidate, pin in zip(cases,hashes,strict=True):
+                candidate["capture_plan_digest"]=pin
+            entry["cases"]=cases
+            Guard(supervisor,snapshot,row[2]["feature"],recipe)
+            entry.update(status="prepared",reason="native owner admission required")
+        except (ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+            entry["reason"]=str(error)[:300]
+    CheckFrozen(record)
+    Worktree(capture,state["source_pin"])
+    Clean(ROOT,revision)
+    Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
+            db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
+    return dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],
+                plans_sha256=spec["plans_sha256"],experiments=output,capture_authorized=False)
+
+
+if __name__=="__main__":
+    spec, requests = json.load(sys.stdin)
+    path=Path(spec["store"]).resolve(strict=True)/"Exposure.sqlite3"
+    Require(path.resolve(strict=True)==path,"redirected evidence store")
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
+        print(json.dumps(Compile(spec,requests,db)))

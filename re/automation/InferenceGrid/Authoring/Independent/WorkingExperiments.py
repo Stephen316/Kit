@@ -61,6 +61,19 @@ def Build(document_bytes, receipt, plans):
         occurrence = dict(path=path, feature_id=row.get("id"), finding=issue)
         if occurrence not in entry["evidence"]:
             entry["evidence"].append(occurrence)
+    if any(f.get("code") == "learning_held" for f in receipt.get("findings", [])):
+        for index, row in enumerate(rows):
+            attrs = row.get("attributes") or {}
+            if attrs.get("native_type") not in FAMILIES:
+                continue
+            signature = {key: attrs.get(key) for key in
+                         ("native_type", "family_code", "schema_code", "operation_code", "termination_code")}
+            if any(entry["feature"] == signature for entry in grouped.values()):
+                continue
+            reason = "unmatched learning route"
+            key = json.dumps([signature,reason], sort_keys=True, separators=(",",":"))
+            grouped[key] = dict(feature=signature,reason=reason,evidence=[
+                dict(path="/feature_timeline/$tuple/"+str(index), feature_id=row.get("id"))])
     proposals = []
     for entry in grouped.values():
         native = entry["feature"]["native_type"]

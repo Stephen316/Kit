@@ -74,6 +74,7 @@ def Run(inputs, run, reader, learning=None):
     output.mkdir(exist_ok=True)
     index = output / "Documents.json"
     documents = {}
+    requests = {}
     report = dict(documents=documents, holds=errors, reader=reader, state="running",
                   portable_complete=False, native_acceptance="not_established")
     Save(index, report)
@@ -126,6 +127,20 @@ def Run(inputs, run, reader, learning=None):
                         work = Build(target.read_bytes(),entry,json.loads(plans))
                         work["plans_sha256"] = learning["plans_sha256"]
                         Save(folder / "Experiments.json",work)
+                        if strict:
+                            for proposal in work["proposals"]:
+                                recipes = sorted({plan["recipe"] for plan in proposal["planner_candidates"]})
+                                if len(recipes) != 1:
+                                    continue
+                                for recipe in recipes:
+                                    if recipe == entry.get("projection", {}).get("slot"):
+                                        continue
+                                    finding = dict(source=pin, document=entry["document"],
+                                                   feature=proposal["feature"], reason=proposal["reason"],
+                                                   alternatives=recipes)
+                                    bucket = requests.setdefault(recipe, [])
+                                    if finding not in bucket:
+                                        bucket.append(finding)
                         entry["experiments"] = dict(groups=len(work["proposals"]),holds=len(work["holds"]),
                                                     capture_authorized=False)
                     except (ValueError, KeyError, TypeError, ImportError, OSError) as exc:
@@ -144,6 +159,19 @@ def Run(inputs, run, reader, learning=None):
             errors[key] = str(exc)
         finally:
             Save(index, report)
+    if requests:
+        try:
+            script = Path(__file__).parent / "Independent/CompileWorking.py"
+            process = subprocess.run([sys.executable, "-I", "-B", script], capture_output=True,
+                                     input=json.dumps([learning,requests]).encode(), timeout=600)
+            if process.returncode:
+                raise ValueError(process.stderr.decode(errors="replace")[-500:])
+            batch = json.loads(process.stdout)
+            Save(run / "Challenges.json", batch)
+            report["experiments"] = {name:dict(status=row["status"], reason=row["reason"], cases=len(row["cases"]))
+                                     for name,row in batch["experiments"].items()}
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            errors["challenge planning"] = str(exc)
     report["state"] = "held" if errors else "research"
     Save(index, report)
     Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
