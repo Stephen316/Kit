@@ -474,6 +474,12 @@ def Supervise(config):
                     state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished, state["workers"].get("independent_cohort", {}))
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                     state["workers"][label] = dict(state="held",summary=str(exc)[:160])
+            if "assembly_reads" in settings:
+                from AssemblyReads import AssemblyReads
+                try:
+                    AssemblyReads(settings, state["workers"], output, children, attempts, finished)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    state["workers"]["assembly_inputs"] = dict(state="held", summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
