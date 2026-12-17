@@ -22,6 +22,9 @@ The current guard can leave the request visible for review with no pending
 dispatch. The planner makes no capture claim and does not change budgets,
 qualify a switch, or admit evidence to the registry.
 
+The [crossed-offset comparison](WorkingOffsetComparison.md) binds the
+frozen candidates before capture and compares a sealed result when available.
+
 At `0a7796b90a91376fbbb590473c6c4ebc35aeb749`, an isolated working reader
 repeated the typed projection for owner 34 on a real offset-start archive.
 An ordinary blind Boss triggered no challenge. Two planning runs produced
