@@ -106,9 +106,9 @@ def load_reader(root):
         if siblings is None:
             document = ReadSldprt(content, Config=configuration)
         else:
-            folder, labels = siblings
+            folder, labels, pins = siblings
             document = SldprtAdapter().read(content, ReadOptions(configuration=configuration, strict=True,
-                values={"component_search_root": str(folder), "resolve_components": False, "discover_companions": False}))
+                values={"component_search_root": str(folder), "resolve_components": True, "discover_companions": False}))
         if (document.assembly is not None) != (Path(asset_path).suffix.casefold() == ".sldasm"):
             raise ValueError("native document type differs from the pinned asset")
 
@@ -122,11 +122,41 @@ def load_reader(root):
                     encoded = encoded.replace(physical, canonical)
             if json.dumps(str(folder))[1:-1].encode() in encoded:
                 raise ValueError("temporary dependency location escaped assembly read")
-            if encoded != original:
-                document = CadDocument.from_json(encoded.decode("utf-8"))
-                document = replace(document, metadata=FreezeMapping({
-                    **document.metadata, KSourceSemanticShaTwoFive: SemanticShaTwo(document),
+            document = CadDocument.from_json(encoded.decode("utf-8"))
+
+            def qualify(value, *, linked=False):
+                if linked:
+                    source = pins.get(value.source.path)
+                    if source is None or value.source.sha256 != source["sha256"]:
+                        raise ValueError("linked component differs from its pinned source")
+                assembly = value.assembly
+                if assembly is not None:
+                    assembly = replace(assembly, documents=tuple(
+                        replace(item, document=qualify(item.document, linked=True))
+                        for item in assembly.documents
+                    ))
+                    documents = {item.id: item.document for item in assembly.documents}
+                    for definition in assembly.definitions:
+                        if not definition.document_id:
+                            continue
+                        child = documents[definition.document_id]
+                        if (definition.source_path != child.source.path
+                                or definition.source_sha256 != child.source.sha256
+                                or definition.source_format_id != child.source.format_id):
+                            raise ValueError("assembly definition differs from its pinned component")
+                        if definition.configuration_name and not any(
+                            config.active and config.name == definition.configuration_name
+                            for config in child.configurations
+                        ):
+                            raise ValueError("pinned component configuration differs from its assembly reference")
+                value = replace(value, assembly=assembly, metadata=FreezeMapping({
+                    **value.metadata, "kit.research_read_status": "unqualified",
                 }))
+                return replace(value, metadata=FreezeMapping({
+                    **value.metadata, KSourceSemanticShaTwoFive: SemanticShaTwo(value),
+                }))
+
+            document = qualify(document)
             del original, encoded
         document = replace(
             document,
@@ -156,7 +186,7 @@ def assembly_sources(manifest, entries, process, asset, folder):
     total = 0
     for item in manifest["assets"]:
         path = PurePosixPath(item["path"])
-        if path.parent != parent or path.suffix.casefold() != ".sldasm" or item == asset:
+        if path.parent != parent or path.suffix.casefold() not in (".sldasm", ".sldprt") or item == asset:
             continue
         sibling = pinned_asset(manifest, entries, item["path"])
         name = path.name
@@ -171,7 +201,7 @@ def assembly_sources(manifest, entries, process, asset, folder):
         write_private(target, read_pinned_blob(process, sibling))
         labels[target.resolve()] = sibling["path"]
         sources.append(sibling)
-    return (folder, labels), sources
+    return (folder, labels, {source["path"]: source for source in sources}), sources
 
 
 def native_evidence(encoded, assembly):
@@ -179,17 +209,43 @@ def native_evidence(encoded, assembly):
     if not assembly:
         return reader_evidence(document)
     mesh_arrays = []
-    for index, mesh in enumerate(document["meshes"]["$tuple"]):
-        for key in ("vertices", "triangles", "normals"):
-            array = mesh.pop(key)
-            payload = json.dumps(array, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
-            mesh_arrays.append(dict(path=f"/meshes/$tuple/{index}/{key}", sha256=hashlib.sha256(payload).hexdigest(),
-                                    count=len(array["$tuple"])))
+    linked_sources = []
+    pending = [(document, "", None)]
+    while pending:
+        value, prefix, link = pending.pop()
+        if link is not None:
+            payload = json.dumps(value, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
+            link["document_sha256"] = hashlib.sha256(payload).hexdigest()
+            link["digest_serialization"] = "compact_sorted_json_ensure_ascii"
+        for index, mesh in enumerate(value["meshes"]["$tuple"]):
+            for key in ("vertices", "triangles", "normals"):
+                array = mesh.pop(key)
+                payload = json.dumps(array, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
+                mesh_arrays.append(dict(path=f"{prefix}/meshes/$tuple/{index}/{key}", sha256=hashlib.sha256(payload).hexdigest(),
+                                        count=len(array["$tuple"])))
+        if value["assembly"] is not None:
+            for index, item in enumerate(value["assembly"]["documents"]["$tuple"]):
+                path = f"{prefix}/assembly/documents/$tuple/{index}/document"
+                child = item["document"]
+                child_link = dict(path=path, document_id=item["id"], source=child["source"])
+                linked_sources.append(child_link)
+                pending.append((child, path, child_link))
+            value["assembly"]["documents"] = {"$tuple": []}
+        if link is not None:
+            component_evidence = reader_evidence(value, limit=1_000_000)
+            link["counts"] = component_evidence["counts"]
+            link["unresolved"] = component_evidence["unresolved"]
     evidence = reader_evidence(document, limit=1_000_000)
     evidence["mesh_arrays"] = mesh_arrays
     evidence["mesh_accounting"] = "whole_array_digests_only"
+    evidence["linked_sources"] = linked_sources
+    evidence["linked_document_accounting"] = "whole_document_digests_and_unresolved"
+    evidence["counts_scope"] = "root_without_linked_documents"
     evidence["assembly_counts"] = {key: len(document["assembly"][key]["$tuple"])
-                                   for key in ("definitions", "instances", "mates", "mate_groups", "mate_entities")}
+                                   for key in ("definitions", "instances", "documents", "mates", "mate_groups", "mate_entities")}
+    evidence["assembly_counts"]["documents"] = sum(
+        link["path"].count("/assembly/documents/") == 1 for link in linked_sources
+    )
     return evidence
 
 
@@ -255,7 +311,7 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
                 if asset["format"] == "sldasm":
                     with tempfile.TemporaryDirectory(dir=staging) as temp:
                         siblings, sources = assembly_sources(manifest, entries, process, asset, Path(temp).resolve())
-                        proof = dict(identity, assembly_sources=sources, component_resolution="nested_mates_only")
+                        proof = dict(identity, assembly_sources=sources, component_resolution="pinned_components")
                         result, size = write_asset(asset, content, proof, directory, partial(read, siblings=siblings))
                 else:
                     result, size = write_asset(asset, content, identity, directory, read)

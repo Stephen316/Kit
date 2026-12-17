@@ -105,9 +105,10 @@ The separate receipt binds source, SDK, tools, options, hashes, and unresolved e
 
 For a pinned assembly, use the same single-asset command with an
 `.SLDASM` path and add `--offline` immediately after `research`. The reader
-uses verified assembly siblings for nested mates and records their identities
-in `assembly_sources`. It leaves component parts unresolved. See
-[pinned assembly reads](../Changes/Research/Readers/Assembly/PinnedAssemblyReads.md).
+uses verified part and assembly siblings for component links and nested mates.
+`assembly_sources` records staged identities; `linked_sources` records loaded documents.
+Missing-source flags and deferred nested links remain explicit.
+See [pinned component links](../Changes/Research/Readers/Assembly/PinnedComponentLinks.md).
 
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
