@@ -358,6 +358,6 @@ to inspect interrupted runs. Keep independent qualification separate from
 the replay of previously observed samples.
 
 For bounded start-offset comparisons, pass the separate SDK pin described in
-[typed offset registry comparison](../../Changes/Research/Readers/TypedOffsetRegistryComparison.md).
+[typed offset registry comparison](../../Changes/Research/Readers/SolidWorks/TypedOffsetRegistryComparison.md).
 Use `--typed-offset-only` for that projection's verification. Its receipts explicitly record the restricted scope.
 The normal replay keeps existing projections on their original reader.

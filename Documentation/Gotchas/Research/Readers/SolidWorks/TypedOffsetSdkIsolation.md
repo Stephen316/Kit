@@ -7,4 +7,4 @@ Changing import paths within an existing worker cannot select another SDK after 
 Use the explicit typed reader path and revision with `DecodeRegistry.py`.
 The typed projection runs in a separate worker process. Existing projections keep their original SDK pin.
 The replay identity includes the typed path and revision, so resumed receipts cannot silently change readers.
-See the [comparison procedure and source-bound evidence](../../../../re/automation/Acceptance/TypedRegistry/README.md).
+See the [comparison procedure and source-bound evidence](../../../../../re/automation/Acceptance/TypedRegistry/README.md).
