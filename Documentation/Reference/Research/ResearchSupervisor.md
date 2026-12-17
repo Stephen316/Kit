@@ -391,3 +391,8 @@ A settled queue may include missing dependencies and unresolved data.
 Use [paired part reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/PinnedPartDiscovery.md)
 to read the native part manifest and compare standalone documents with
 the components of verified research assemblies. Preserve both receipts.
+
+[Part session recovery](../../Changes/Research/Supervisor/Catalogue/Checkpoints/PartSessionRecovery.md)
+continues untouched sources after an offline worker exit when the durable
+roster advanced. Check the held rows in Parts.json and the exit boundary
+in Parts.log. Preserve the output directory and Attempts.json on resume.

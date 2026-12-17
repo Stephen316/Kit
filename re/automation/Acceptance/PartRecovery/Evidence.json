@@ -1,0 +1,67 @@
+{
+  "exit_recoveries": 1,
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "occupied_output_preserved": true,
+  "reader": "94f5ff6978eed8f981f8cf3a7ea72da618a7734f",
+  "roster": {
+    "config": "a42ca274d7e2e01ee65b32fd90c2dfa5787d41bba279a24edac22f302b214818",
+    "entries": {
+      "re/solidworks/examples/.SLDPRT/example.SLDPRT": {
+        "result": {
+          "counts": {
+            "fields": 9373,
+            "records": 1401,
+            "unresolved": 194
+          },
+          "document": "a13dac76959f9521cd67c95f3cc813c32e673f84f3c8189c5ddc3c3b6f5c9129",
+          "fingerprint": "bcda1e7d4cc614b6d86a749ab437f5c92cb6a22887f8cb2decefca28a248bc8b",
+          "linked_sha256": "a195c6f91889ef9b2d467a3576a9bd0160430ceed5de6ac213386585d8b836bc",
+          "receipt": "8daa458c9510dfd6773e2d6f5f9e33d88c302f3ccf738683d29805ae2bf87063",
+          "source_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408"
+        },
+        "state": "research",
+        "token": "a11e2de9b17b898fa05790426625a492eaaaa1d030dce3ab2630ad5dc7466882"
+      },
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT": {
+        "reason": "unowned part output",
+        "state": "held",
+        "token": "01744aab883809fe821f5d1911711acfadc10575c11da2f2b59e760a8dfd9f82"
+      },
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT": {
+        "reason": "interrupted part session: part session closed or oversized message",
+        "state": "held",
+        "token": "1cd40a62576332a48113e5e5eaa8ffebd569982d82000fa0dd02d76a2ed2fab2"
+      },
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Piston Ring KF.SLDPRT": {
+        "result": {
+          "counts": {
+            "fields": 2708,
+            "records": 333,
+            "unresolved": 91
+          },
+          "document": "ce1b8a04f6ddff8a697825e5c3346c17c1a67030708822e6ddae4413a5da3d13",
+          "fingerprint": "8a2ca5dadc248dc5357fb3a6974ebe97daf843f287bd414e4370fc55b7f829d7",
+          "linked_sha256": "66eb176c54464399a4227a3b4d067896c3409ff7cfb530b6375e2e64e64fb570",
+          "receipt": "06a36b4d7e75d3365f27c7b16b493555a500aa2995f598a1e0a36266bd43cc0b",
+          "source_sha256": "9a8cf4bc4d41512785c2aa3f18eafcd8a51296683eaff75a6bd9f3c8dfe23128"
+        },
+        "state": "research",
+        "token": "f5bae046c10157c74b42724cc388eca06b67cc064c8aaf00cf65b0cb6d889275"
+      }
+    },
+    "native_acceptance": "not_established",
+    "portable_complete": false,
+    "sdk": "b10225089422c637a4a3b5246ca122db3b25008358d1a008e210a46c26422cc0",
+    "status": "settled",
+    "total": 4,
+    "verified": 2
+  },
+  "stalled": {
+    "state": "held",
+    "summary": "unchanged stalled part roster, inspect Parts.log"
+  },
+  "stalled_dispatches": 1,
+  "stalled_supervisions": 2,
+  "supervisor": "2732cf2bd97c1e4c5a6939399f7852d96a65f781",
+  "unchanged_files": 10
+}
