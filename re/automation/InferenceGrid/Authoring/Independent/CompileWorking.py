@@ -228,7 +228,10 @@ def Compile(spec, requests, db):
                 name=digest([revision,snapshot,spec["build"],shapes[0],TokenDigest(used),digest(base[2])])
                 frozen_path=folder/(name+".json")
                 record_pair=FreezePair(base,shapes[0],used,claimed+planned_blind,revision,spec["build"],frozen_path)
-                blind["next_pair"]=dict(cases=record_pair["roles"]["training"],revision=revision,
+                from BlindCaptureRequests import Prepare
+                requests_blind=Prepare(record_pair,record_pair["freeze_sha256"],snapshot,
+                                       spec.get("blind_owner",{}).get("capture_budget",0))
+                blind["next_pair"]=dict(owner_requests=requests_blind,cases=record_pair["roles"]["training"],revision=revision,
                     validation=record_pair["roles"]["validation"],status="prepared",capture_authorized=False,
                     path=str(frozen_path),sha256=sha256(ReadBytes(frozen_path)).hexdigest())
             except (StopIteration,ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
@@ -260,6 +263,25 @@ def Compile(spec, requests, db):
                 from ExtrusionReservations import ExtrusionReservations
                 with closing(ExtrusionReservations(directory/"Reservations.sqlite3",
                              Path(spec["store"])/"Exposure.sqlite3")) as ledger:
+                    profile=spec.get("extrusion_owner")
+                    if profile:
+                        from DiscoverExtrusion import Discover
+                        found=Discover(directory,Path(spec["store"])/"Exposure.sqlite3",profile["config"],
+                                       profile["sha256"],model,state["source_pin"],snapshot,spec["working_reader"])
+                        if found and found["status"]=="requires_evidence_revalidation":
+                            frozen_path=Path(found["intent_path"])
+                            frozen=json.loads(ReadBytes(frozen_path))
+                            Require(sha256(ReadBytes(frozen_path)).hexdigest()==found["intent_sha256"],
+                                    "recovered reservation digest changed")
+                            Require(frozen["pins"]["baseline"]==baseline and frozen["pins"]["build"]==spec["build"]
+                                    and frozen["pins"]["plans_sha256"]==spec["plans_sha256"]
+                                    and all(frozen["source_pins"][k]==pins[k] for k in pins if k!="inputs"),
+                                    "different recovered validation evidence")
+                            output[recipe]["cases"]=frozen["cases"]
+                            claim=ledger.reserve(frozen_path,found["intent_sha256"])
+                            intents[recipe]=dict(claim,path=str(frozen_path),sha256=found["intent_sha256"],
+                                frozen_revision=frozen["pins"]["revision"],resumed=True,owner_cases=found["cases"])
+                            continue
                     cases=output[recipe]["cases"]
                     existing=ledger.prior_revision(cases)
                     frozen_revision=existing[0] if existing else revision

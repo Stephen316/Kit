@@ -1,4 +1,4 @@
-ï»¿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 """Discover frozen extrusion reservations without modifying owner state."""
 import json
 import sqlite3
