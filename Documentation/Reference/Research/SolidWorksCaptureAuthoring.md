@@ -90,6 +90,8 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
+[Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 For tied draft angles the discovery worker consults the retained operation
