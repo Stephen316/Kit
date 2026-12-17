@@ -361,3 +361,10 @@ For a standalone read without a known recipe, use
 Keep the exposure store. For frozen training archives the reader can
 [resolve the native build](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredSourceBuild.md)
 and compare projected values against the original reopened observations.
+
+## Frozen field coverage
+
+Use the [field roster command](../../Changes/Research/Supervisor/Catalogue/Integration/FieldRoster.md)
+to select retained sources, supervise automatic rule and build selection, and
+reconcile each receipt with native measurements. Inspect both held requests
+and unqualified rules before interpreting the result.
