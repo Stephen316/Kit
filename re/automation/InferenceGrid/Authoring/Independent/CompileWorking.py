@@ -37,6 +37,7 @@ def Compile(spec, requests, db):
         used.add(token)
         if owner != "training":
             reserved.add(token)
+    registry_tokens=frozenset(used)
     exposed = frozenset(used - reserved)
     def Claims():
         return {p.name:ReadBytes(p) for p in (guard/"ProgressCapture").glob("*.json")}
@@ -164,6 +165,33 @@ def Compile(spec, requests, db):
             if tests[recipe]:
                 entry.pop("challenge_hold",None)
         Challenge(models,tests)
+        from ExtrusionCounterexamples import SelectCounterexamples, TokenDigest
+        from ReplayRetained import SourceKey
+        followups={}
+        for recipe in comparisons:
+            roster=[r for g in groups.values() for r in g if r[2]["case"]["recipe"]==recipe]
+            if len(roster)>5:
+                followups[recipe]=roster[5]
+        reserved_sources={"source:"+digest(list(SourceKey(r))) for r in followups.values()}
+        report=SelectCounterexamples(groups,comparisons,models,spec["build"],exposed,
+                                     excluded_tokens=used_tokens|reserved_sources)
+        refined=report.pop("training")
+        if report["progress"]:
+            report["initial_models"]=models
+            report["initial_tests"]=tests
+            used_tokens.update(report["examined_tokens"])
+            training=refined
+            models=Fit(training)
+            tests={k:[] for k in comparisons}
+            for recipe,other in followups.items():
+                try:
+                    check=Compare(other,findings,spec["build"],exposed)
+                    Require(used_tokens.isdisjoint(check["tokens"]),"consumed follow-up evidence")
+                    tests[recipe]=check["observations"]
+                    used_tokens.update(check["tokens"])
+                except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+                    comparisons[recipe]["challenge_hold"]=str(exc)[:180]
+            Challenge(models,tests)
         shared=Shared(models,training,tests)
         targets={}
         for pin,path in paths.items():
@@ -171,7 +199,7 @@ def Compile(spec, requests, db):
                 targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
-        extrusions=dict(blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
+        extrusions=dict(counterexamples=report,blind=blind,shared=shared,models=models,tests=tests,targets=targets,build=spec["build"],publication=False)
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
     Clean(ROOT,revision)
@@ -185,11 +213,11 @@ def Compile(spec, requests, db):
         Require(directory.is_absolute() and directory.resolve()==directory,"redirected extrusion rules")
         directory.mkdir(parents=True,exist_ok=True)
         intents=extrusions["intents"]={}
-        pins=dict(reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
+        pins=dict(registry_exposure=TokenDigest(registry_tokens),reader=digest(record["reader"]), evidence=digest(extrusions["tests"]),
                   training=digest(training), blind=digest(blind), inputs=digest(sorted(paths)),guard=snapshot,
                   reader_revision=digest(spec["working_reader"]))
         scope=digest(dict(revision=revision,pins=pins,baseline=baseline,plans=spec["plans_sha256"],
-                          build=spec["build"],exclusions=digest(sorted(exclusions))))
+                          build=spec["build"],exclusions=TokenDigest(exclusions)))
         for model in models:
             if model["status"]!="retained_candidate":
                 continue
@@ -198,8 +226,12 @@ def Compile(spec, requests, db):
                 path=directory/(digest([scope,model,output[recipe]["cases"]])+".json")
                 receipt=Freeze(path,batch,recipe,exclusions,pins,resume=True)
                 Require(sha256(ReadBytes(path)).hexdigest()==receipt["sha256"],"changed extrusion intent")
-                intents[recipe]=dict(receipt,status="frozen",capture_authorized=False)
-            except (ValueError,TypeError,KeyError,OSError) as exc:
+                from ExtrusionReservations import ExtrusionReservations
+                with closing(ExtrusionReservations(directory/"Reservations.sqlite3",
+                             Path(spec["store"])/"Exposure.sqlite3")) as ledger:
+                    claim=ledger.reserve(path,receipt["sha256"])
+                intents[recipe]=dict(receipt,**claim)
+            except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
                 intents[recipe]=dict(status="held",reason=str(exc)[:240])
         Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
                 db.execute("pragma data_version").fetchone()==version,"exposure changed during freeze")

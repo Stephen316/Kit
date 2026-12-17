@@ -28,7 +28,14 @@ class ExtrusionReservations:
         row = self.registry.execute('SELECT payload FROM frozen WHERE identity=?', (intent['pins']['baseline'],)).fetchone()
         if row is None or digest(json.loads(row[0])) != intent['pins']['baseline']:
             raise ValueError('missing or altered exposure baseline')
-        return {r[0] for r in self.registry.execute('SELECT DISTINCT token FROM exposure')}
+        from ExtrusionCounterexamples import TokenDigest
+        current = {r[0] for r in self.registry.execute('SELECT DISTINCT token FROM exposure')}
+        expected = intent["source_pins"].get("registry_exposure")
+        if expected is not None:
+            if TokenDigest(current)!=expected or not current.issubset(intent["exclusion_tokens"]):
+                raise ValueError("registry exposure changed")
+            return set(intent["exclusion_tokens"])
+        return current
 
     def reserve(self, path, pin):
         raw = Path(path).read_bytes()
