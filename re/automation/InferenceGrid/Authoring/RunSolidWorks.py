@@ -74,6 +74,12 @@ for source, item in data["documents"].items():
         rows.append("  unverified sweep " + json.dumps(item["sweep_candidate"]))
     if "sweep" in item:
         rows.append("  independently checked sweep rule " + json.dumps(item["sweep"]["fields"]))
+    if "radius_model" in item:
+        model=item["radius_model"]
+        if "artifact" in model:
+            rows.append(f"  measured radius {model['radius_mm']} mm -> {dest / item['directory'] / model['artifact']}")
+        else:
+            rows.append("  radius model held " + model["reason"])
     if "radius" in item:
         rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
     if "timeline_candidates" in item:

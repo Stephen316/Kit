@@ -456,6 +456,12 @@ def Run(inputs, run, reader, learning=None, libraries=()):
                             continue
                         if retry:
                             doc["radius"]=dict(rule=radius["rule"],proof=radius["publication"],**retry)
+                            from WorkingRadiusModel import Publish as PublishRadius
+                            try:
+                                doc["radius_model"]=PublishRadius(output/doc["directory"],doc,radius,reader)
+                            except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+                                doc["radius_model"]=dict(status="held",reason=str(exc)[-400:])
+                                errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),"radius model held"]))
                         elif candidates:
                             doc["radius_candidates"]=candidates
                             if any(c["status"]!="native_field_match" for c in candidates):
