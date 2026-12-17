@@ -98,6 +98,8 @@ The [owned tangent fixture capture procedure](../../Changes/Research/Workers/Sol
 
 The [working tangent fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
 
+The [working tangent switch comparison](../../Changes/Research/Inference/WorkingTangentComparison.md) ranks frozen bit candidates against sealed ordinary fillet controls.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 [Working start-offset reversal](../../Changes/Research/Inference/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
