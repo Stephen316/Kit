@@ -519,6 +519,8 @@ See [working angle inference and offline experiment routing](../../Changes/Resea
 The learner also [replays pinned native experiments](../../Changes/Research/Workers/SolidWorks/Documents/WorkingExperimentReplay.md) before returning a projection.
 See [working challenge generation](../../Changes/Research/Workers/SolidWorks/Documents/WorkingChallenges.md) for executable controls and guard status.
 
+See [working fillet radius learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingRadiusInference.md) for the optional two-case native capture owner.
+
 ## Capture guard startup recovery
 
 For the December discovery guard, use the [scoped activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).

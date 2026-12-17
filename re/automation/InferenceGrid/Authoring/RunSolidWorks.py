@@ -52,6 +52,8 @@ else:
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if "radius" in item:
+        rows.append("  independently checked radius rule " + json.dumps(item["radius"]["fields"]))
     if "projection" in item:
         rows.append("  " + item["projection"]["learning"] + " " + json.dumps(item["projection"]["fields"]))
 rows.extend(["", "Holds"])

@@ -168,6 +168,16 @@ def Run(inputs, run, reader, learning=None):
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
+            radius=batch["experiments"].get("fillet-constant",{}).get("inference",{})
+            if radius.get("status")=="qualified_field":
+                for doc in documents.values():
+                    retry=radius["retries"].get(doc["sha256"])
+                    if retry and doc["strict"]:
+                        if Hash(Path(doc["source"]))!=doc["sha256"]:
+                            errors[doc["source"]]="source changed during radius learning"
+                            continue
+                        doc["radius"]=dict(rule=radius["rule"],proof=radius["publication"],**retry)
+                        Save(output / doc["directory"] / "receipt.json", doc)
             report["experiments"] = {name:dict(status=row["status"], reason=row["reason"], cases=len(row["cases"]))
                                      for name,row in batch["experiments"].items()}
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
