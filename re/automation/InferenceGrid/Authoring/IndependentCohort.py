@@ -132,7 +132,15 @@ def Run(config, output, live):
             Require(Completed(entry) == 0, "preparation executed jobs")
             Worktree(ROOT, settings["revision"])
             Worktree(capture, state["source_pin"])
-            Require(LaunchMemory(entry,{},Free(),deployment["memory_admission"],time.time()),"memory hold")
+            while not LaunchMemory(entry,snapshot,Free(),deployment["memory_admission"],time.time()):
+                Publish(output/"Snapshot.json",snapshot)
+                Require("memory_incident" not in snapshot, "sealed memory wait exhausted")
+                time.sleep(10)
+                Check(samples)
+            snapshot.pop("admission_wait",None)
+            Worktree(selector,settings["selector_revision"])
+            Worktree(capture,state["source_pin"])
+            Check(samples)
             Require(not HasCapturePause([entry]) and all(Hash(folder/name)==h for name,h in entry["hashes"].items()),
                     "cohort changed or paused")
             for sample in samples.values():
