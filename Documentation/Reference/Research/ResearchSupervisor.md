@@ -396,3 +396,9 @@ the components of verified research assemblies. Preserve both receipts.
 continues untouched sources after an offline worker exit when the durable
 roster advanced. Check the held rows in Parts.json and the exit boundary
 in Parts.log. Preserve the output directory and Attempts.json on resume.
+
+## Automatic field selection
+
+Omit the slot in a pinned field request to use
+[automatic selection](../../Changes/Research/Supervisor/Catalogue/Integration/AutomaticFieldSelection.md).
+A file with no unique eligible match stays held. Other requests continue.
