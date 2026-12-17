@@ -102,6 +102,8 @@ for source, item in data["documents"].items():
         rows.append("  mirror " + json.dumps(item["mirror"]))
     if item.get("mirror_comparison"):
         rows.append("  mirror comparison " + item["mirror_comparison"]["status"])
+    for switch in item.get("tangent_switches",[]):
+        rows.append("  fillet tangent propagation " + json.dumps(switch))
     for direction in item.get("directions",[]):
         rows.append("  boss direction " + json.dumps(direction))
     for merge in item.get("merge_results",[]):

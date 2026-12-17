@@ -24,3 +24,5 @@ planning produced the same three disjoint, guard-ready option controls
 at radii 0.6237, 0.641 and 0.6583 mm. No native capture was performed.
 
 See the [serializer provenance and evidence](../../../../../../re/automation/InferenceGrid/Authoring/Independent/FilletTangentPropagation.md).
+
+The working-file command reports tangent_switches in the document receipt and prints the projection in Results.txt. The isolated reader recovered true for owner 36 at resolved stream offset 17825 in Fillet.SLDPRT (SHA-256 80966891c7fa393f4180439d81f080b56b6bd498f9a2c5b2b367fe320acf8e4e). Registry admission remains disabled.
