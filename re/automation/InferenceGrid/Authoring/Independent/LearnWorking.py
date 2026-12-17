@@ -12,6 +12,8 @@ from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require
 from MeasuredSource import FrozenSource, ConfirmSource
 from CaseEvidence import CaseEvidence
 from ExtendFields import Learn, Decode
+from functools import partial
+from WorkingOwner import WorkingMove
 from LearnAngles import LearnAngles, ProjectAngles
 from SelectQualified import Shape, Training
 from RetainedCycle import Publish, Clean, ROOT, Pin
@@ -50,7 +52,7 @@ def Apply(spec, source, pin, home):
         Require(slot in {"learning":("move-body","scale-body"),"diameter":("hole-simple",),
                          "collision":("revolve-two-direction",)}[worker], "unsupported learner")
         angles = worker == "collision"
-        decode = ProjectAngles if angles else Decode
+        decode = ProjectAngles if angles else partial(Decode, working_move=WorkingMove)
         folder = home / digest([args.baseline, revision, slot, spec["validation_sha256"]])
         folder.mkdir(parents=True,exist_ok=True)
         with closing(sqlite3.connect(folder/"Owner.sqlite3",timeout=0)) as owner:

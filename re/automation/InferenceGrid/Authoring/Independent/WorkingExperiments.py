@@ -13,6 +13,8 @@ from ReaderEvidence import reader_evidence
 
 
 FAMILIES = {
+    "Body-Move/Copy": "move-body",
+    "Scale": "scale-body",
     "Extrusion": "extrude-",
     "Revolve": "revolve-",
     "Fillet": "fillet-",

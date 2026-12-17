@@ -185,14 +185,14 @@ def Positions(data, value):
     return offsets
 
 
-def Decode(rule, raw, build):
+def Decode(rule, raw, build, *, working_move=None):
     recipe = rule["recipe"]
     field, unit, native_type = FIELDS[recipe]
     Require(build == rule["build"] and set(rule["bindings"]) == {field}, "outside trained scope")
     desc = rule["bindings"][field]
     Require(desc["encoding"] == "f64le" and desc["unit"] == unit and desc["native_type"] == native_type,
             "unsupported binding")
-    owner, span, data, anchor = Record(raw, recipe)
+    owner, span, data, anchor = working_move(raw) if working_move and recipe == "move-body" else Record(raw, recipe)
     offsets = desc["relative_offsets"].get(str(span.length), [])
     Require(len(offsets) >= 2 and sorted(set(offsets)) == offsets
             and all(type(offset) is int and 0 <= offset <= len(data) - 8 for offset in offsets),

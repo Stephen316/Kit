@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Infer dimension ownership from controlled two-direction revolve edits."""
-import json
+import json, re, struct
 from pathlib import Path
 from CaseEvidence import CompareNative
 from OperationFields import Decode, Fit, Inputs, Require
@@ -20,7 +20,8 @@ def LearnAngles(cases, settings, slot, item, build):
     registered = json.loads(ReadBytes(location / "Enabled.json"))[slot]["rule"]
     Require(digest(registered) == item["rule"], "changed registered angle evidence")
     Require(len(cases) >= 4, "insufficient independent edits")
-    examples, signatures, deltas = [], [], set()
+    from convert.adapters.solidworks import SldprtArchive
+    examples, signatures, deltas = [], [], None
     seen = set()
     for case in cases:
         Require(seen.isdisjoint(case["tokens"]), "duplicate angle control")
@@ -33,9 +34,17 @@ def LearnAngles(cases, settings, slot, item, build):
             if row["signature"] not in signatures:
                 signatures.append(row["signature"])
             examples.append(row)
-            deltas.update(v["mirror_delta"] for v in row["values"].values() if "mirror_delta" in v)
+            streams = SldprtArchive.from_bytes(sample["raw"]).streams
+            for value in row["values"].values():
+                data = streams[value["stream"]]
+                start = value["offset"]
+                needle = struct.pack("<d", value["value"])
+                Require(data[start:start+8] == needle, "unbound angle scalar")
+                gaps = {match.start()-start for match in re.finditer(re.escape(needle),data)
+                        if match.start() >= start+8}
+                deltas = gaps if deltas is None else deltas & gaps
     bindings = Fit(examples)
-    Require(set(bindings)=={"angle1_rad","angle2_rad"} and len(deltas)==1, "ambiguous angle bindings")
+    Require(set(bindings)=={"angle1_rad","angle2_rad"} and deltas and len(deltas)==1, "ambiguous angle bindings")
     plan = dict(recipe=slot, bindings=bindings, signatures=signatures, build=build,
                 pins=registered["plan"]["pins"])
     rule = dict(plan=plan, delta=deltas.pop(), pins=registered["pins"])

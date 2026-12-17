@@ -117,6 +117,20 @@ def Run(inputs, run, reader, learning=None):
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
                         entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
                         entry["diagnostics"] = len(entry["findings"])
+                if learning and "plans" in learning:
+                    try:
+                        from Independent.WorkingExperiments import Build
+                        plans = Path(learning["plans"]).read_bytes()
+                        if hashlib.sha256(plans).hexdigest() != learning["plans_sha256"]:
+                            raise ValueError("experiment plan changed")
+                        work = Build(target.read_bytes(),entry,json.loads(plans))
+                        work["plans_sha256"] = learning["plans_sha256"]
+                        Save(folder / "Experiments.json",work)
+                        entry["experiments"] = dict(groups=len(work["proposals"]),holds=len(work["holds"]),
+                                                    capture_authorized=False)
+                    except (ValueError, KeyError, TypeError, ImportError, OSError) as exc:
+                        entry["findings"].append(dict(code="planning_held",message=str(exc),severity="warning"))
+                        entry["diagnostics"] = len(entry["findings"])
                 Save(receipt, entry)
                 documents[key] = entry
                 if entry["findings"]:
