@@ -587,6 +587,13 @@ def Supervise(config):
                         workers["independent_cohort"] = Qualification(config, settings, output, children, attempts)
                     except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
                         workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
+            if "field_expansion" in settings:
+                from ExpandFields import Expand
+                try:
+                    state["workers"]["field_expansion"] = Expand(settings, output, children, attempts,
+                        state["workers"].get("independent_cohort", {}))
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+                    state["workers"]["field_expansion"] = dict(state="held", summary=str(exc)[:180])
             for number, request in enumerate(settings.get("field_reads", [])):
                 label = "qualified_read_" + str(number)
                 if "validation" not in request and state["workers"].get("independent_cohort",{}).get("state") in (
