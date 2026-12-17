@@ -429,3 +429,7 @@ direct instance paths or releasing missing sources.
 [Anonymous mate placements](../../Changes/Research/Supervisor/Catalogue/Integration/MatePlacements.md)
 records duplicated endpoint transforms and paired ownership separately from
 native component paths.
+
+[Run a pinned document job](../../Changes/Research/Supervisor/Catalogue/Integration/DecodeJob.md)
+to discover assembly dependencies, read the selected corpus in paired sessions
+and collect document and receipt paths with per-source holds in Documents.json.
