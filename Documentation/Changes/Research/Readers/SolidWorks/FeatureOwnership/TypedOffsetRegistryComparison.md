@@ -26,5 +26,5 @@ Excluding both dependency discovery cases leaves 560 independent saves. Source r
 The broader registry retains unsupported P03, P04 and extrude-up-to outcomes and a nonzero command exit.
 The first full replay was interrupted and retained. No complete full-registry result is claimed here.
 
-See the [procedure and evidence register](../../../../../re/automation/Acceptance/TypedRegistry/README.md).
+See the [procedure and evidence register](../../../../../../re/automation/Acceptance/TypedRegistry/README.md).
 Source documentation review was performed. Rendered review, independent user evaluation and complete language conformance remain unverified.

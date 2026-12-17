@@ -370,7 +370,7 @@ for bounded fresh evidence after ordinary capture has drained. Keep the same
 exposure database across runs. Check each rule in Validation.json before use.
 
 For bounded start-offset comparisons, pass the separate SDK pin described in
-[typed offset registry comparison](../../Changes/Research/Readers/SolidWorks/TypedOffsetRegistryComparison.md).
+[typed offset registry comparison](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/TypedOffsetRegistryComparison.md).
 Use `--typed-offset-only` for that projection's verification. Its receipts explicitly record the restricted scope.
 The normal replay keeps existing projections on their original reader.
 
