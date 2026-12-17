@@ -1,0 +1,17 @@
+{
+  "_meta": {"family": "family:advancedmate", "source_revision": "synthetic", "author": "fixture"},
+  "family:advancedmate:symmetric-mate": {
+    "controls": {
+      "offset": {"type": "real", "min": 5, "max": 70, "unit": "mm"},
+      "edited_offset": {"type": "real", "min": 6, "max": 85, "unit": "mm"}
+    },
+    "base": {"offset": 12, "edited_offset": 18},
+    "constraints": [
+      {"expr": "offset <= edited_offset", "source": "/synthetic/0"},
+      {"expr": "2 * offset - 3 <= edited_offset + 50", "source": "/synthetic/1"}
+    ],
+    "fixed": {},
+    "variation_controls": ["offset", "edited_offset"],
+    "notes": "Synthetic rule for exercising the generator, not a draft claim."
+  }
+}

@@ -1,6 +1,6 @@
 # Offline draft case proposals (partial)
 
-This research tool does **not** yet generate the requested complete corpus. The current output covers 109 single-control numeric scopes provisionally, proves 11 scopes blocked, and leaves 205 scopes unresolved. A provisional value meets its stated numeric bounds; it is not proven to satisfy the draft's prose, fixture conditions, or the vendor's actual rules. No CAD authoring, execution, or acceptance was performed.
+This research tool proposes cases from unverified SOLIDWORKS recipe drafts. It does not establish vendor legality, execute CAD, or qualify a conversion. With no constraint files, the current run generates 109 provisional scopes, retains five previously proven blocks, and leaves 211 scopes unresolved.
 
 ## Run
 
@@ -9,24 +9,23 @@ python3 re/solidworks/RecipeDrafts20261217/Cases/GenerateCases.py
 python3 re/solidworks/RecipeDrafts20261217/Cases/CheckIndependence.py --allow-partial
 ```
 
-The generator requires Git and Python's standard library. It verifies every draft byte against `--source-revision` (default `aeccd708818bce5b566d24926e7d8e5df073d6c1`), records the draft hashes and `--seed` (default `20261217`), and writes the five JSON outputs here. Use `--output-dir` to write elsewhere. Existing files in the output directory are overwritten. Different source revisions are accepted only if their draft bytes match the working tree.
+The generator needs Python's standard library and Git. It checks each draft against `--source-revision` (default `aeccd708818bce5b566d24926e7d8e5df073d6c1`). It records input hashes and `--seed` (default `20261217`). `--output-dir` selects another output directory; existing outputs there are overwritten.
 
-For eligible single-control numeric drafts it produces eight distinct in-bound values including both bounds, two distinct held-out values, and one value just outside each bound. Integers use whole-number sampling and adjacent invalid values. The two held-out values are excluded from example and variation values, their pairwise midpoints, and one-step extrapolations `2a-b`. This is the existing draft audit's interpretation of numeric collinearity; it is not a general multi-dimensional geometric collinearity check. Each held-out scope and the complete held-out document have SHA-256 seals over canonical UTF-8 JSON (sorted keys, no whitespace, without the seal field). The hashes detect changes but do not encrypt or hide the held-out data.
+The generator reads `Constraints/<family>.json` when present. `--constraints-dir` selects a different directory; pass the same directory to the checker. Missing scope entries use the original single-control numeric fallback. Constraint-file hashes join the draft hashes in every output. Each constraint scope supplies its controls, base, fixed settings, variation controls, and source-labelled expressions. Numeric expressions support sums and differences of numbers, names, and `number * name`, followed by one comparison. Enum tests compare a name with a quoted string using `==` or `!=`; boolean tests compare a name with `true` or `false` using `==`. A single `if ... then ...` implication combines two comparisons or tests. Parentheses, conjunctions, arbitrary code, and other expressions are rejected with file, scope, and expression diagnostics. Enum domains can also contain numeric codes; those codes are not numeric-expression operands.
 
-The checker independently verifies input hashes, output inventory, numeric bounds, seals, counts, and these exclusions for the generated subset. It exits unsuccessfully without `--allow-partial` while unresolved scopes remain. It does not prove prose constraints, native validity, or independence for unresolved scopes. `Unparsed.json` preserves the setup, control notes and unresolved questions for review; it is not an exhaustive parser of the other prose fields. `Blocked.json` retains the existing feasibility proofs and adds six exact single-integer-domain cardinality proofs. Unresolved means no conclusion, not proven feasible or blocked.
+For a constrained scope, the generator starts at the base and sweeps each selected control one at a time. It adds valid numeric-bound corners and seeks coverage of each selected enum or boolean value. It records the number of distinct one-control sweep values per control. The generated invalid cases identify each numeric bound and each isolated encoded constraint violation. The checker verifies these cases, valid corners, input hashes, seals, bounds, discrete coverage, and independence for the generated subset.
 
-`family:drawing:drawing-sheet`, `family:drawing:layers`, `family:drawing:drawing-blocks`, and `family:drawing:detailing-mode` each have a single integer domain of eight values. `family:simulation:fixture` has six and `family:strictdata:precision-and-formatting` has nine. Eight distinct variations plus two disjoint held-outs require ten values. These are in addition to the previous five blocked scopes. The other gaps include multiple controls, enums, prose constraints, and integer domains for which the bounded search did not find a split. The requested 320 complete scopes therefore cannot be honestly claimed from the current domains.
+Numeric held-out coordinates must differ from every value of the same control in the examples and variations. Each coordinate must also differ from every midpoint `(a+b)/2` and one-step extrapolation `2a-b` of two distinct seen values. The rule applies per coordinate, not as a general multidimensional collinearity test. Therefore, a numeric control fixed at its base cannot satisfy this rule. Enum and boolean held-outs use a combination unseen in the examples and variations. When every combination is already seen, `enum-limited` is true; a purely discrete scope then has no independent held-out point. Each held-out scope and the entire held-out document have SHA-256 seals over canonical UTF-8 JSON. The seals detect changes but do not hide the held-out values.
 
-## Reproducibility evidence
+The requested single-integer sweep count is `min(8, domain size - 2)`, reserving two held-outs. A small domain is not blocked solely because it has fewer than ten values. The count and the midpoint rule can nevertheless be incompatible even when a smaller independent split exists; see [the cardinality gotcha](../../../../Documentation/Gotchas/Research/CaseSplitCardinalityAndIndependence.md). Search is bounded, not an impossibility proof. When it cannot find a required split, sweep, or isolated violation, the scope remains unresolved. Encoded constraints do not replace unencoded draft prose or native verification. `Unparsed.json` retains the remaining notes and search diagnostics. The default checker exits unsuccessfully while unresolved scopes remain.
 
-Two default generation runs produced byte-identical outputs with SHA-256:
+## Synthetic fixture and evidence
 
-```text
-94180201439279ee33acf73f44517617042c4215b7f6ed93541f046284ed8068  Variations.json
-2ff33bfd96945b8f8fb13b2b62f3ba93242ee7d85a8744e4d785d1fdf6d3709e  HeldOut.json
-cc86cfdb49dde36f3d6ee306102e13c15377559f2d32f461ff1d29af294a3524  Invalid.json
-ec0ac894fac32af69198161152c1e70ab7519eca83dd0b9ccce2b26063f21cf4  Unparsed.json
-0bcad8b44c17e42fe652b38d2de8ebcd1b37966ab49052c0f2ebbc02060c7ed2  Blocked.json
+The files under `Fixtures/Constraints/` contain synthetic rules and types, not claims about the drafts. They exercise two numeric controls, spaced control names, linear arithmetic, implication, enum and boolean coverage, an unseen combination, and an `enum-limited` case:
+
+```sh
+python3 re/solidworks/RecipeDrafts20261217/Cases/GenerateCases.py --constraints-dir re/solidworks/RecipeDrafts20261217/Cases/Fixtures/Constraints --output-dir /tmp/recipe-cases
+python3 re/solidworks/RecipeDrafts20261217/Cases/CheckIndependence.py --constraints-dir re/solidworks/RecipeDrafts20261217/Cases/Fixtures/Constraints --input-dir /tmp/recipe-cases --allow-partial
 ```
 
-The checker passed for the 109 provisional scopes with `--allow-partial`; the default command reported the 205 unresolved scopes and exited unsuccessfully. The original `CheckFeasibility.py` remains available to reproduce its narrower integer audit. Freeze an actually complete, reviewed independent split before using it for inference.
+Two runs without constraints and two runs with the fixture produced byte-identical output directories. The partial checker passed for 109 provisional scopes without constraints and 113 with the fixture. A fixture expression containing parentheses was rejected with its file, scope, and expression in the diagnostic. No local test suite or CAD execution was run.

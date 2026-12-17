@@ -10,6 +10,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from CheckFeasibility import build_report
+import ConstraintCases
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -75,11 +76,12 @@ def proposals(scope, control, examples, seed):
 
 def integer_proposals(scope, control, examples, seed):
     low, high = control['min'], control['max']
-    if high - low < 9:
-        raise ValueError('not enough distinct integers')
+    count = min(8, high - low - 1)
+    if count < 1:
+        raise ValueError('not enough distinct integers for variations and held-out cases')
     rng = random.Random(int.from_bytes(hashlib.sha256(f'{seed}:{scope}'.encode()).digest(), 'big'))
     for _ in range(5000):
-        points = [low, high, *rng.sample(range(low + 1, high), 6)]
+        points = [low, high, *rng.sample(range(low + 1, high), 6)] if count == 8 and high - low >= 9 else rng.sample(range(low, high + 1), count)
         seen = set(points + examples)
         excluded = seen | {2 * a - b for a in seen for b in seen if a != b}
         excluded |= {(a + b) // 2 for a in seen for b in seen if a != b and (a + b) % 2 == 0}
@@ -98,7 +100,7 @@ def integer_proposals(scope, control, examples, seed):
     raise ValueError('no independent integer selection found')
 
 
-def generate(seed, revision):
+def generate(seed, revision, constraints_dir=HERE / 'Constraints'):
     inputs = {}
     all_entries = []
     for path in sorted((ROOT / 'Drafts').glob('*.draft.json')):
@@ -110,21 +112,33 @@ def generate(seed, revision):
         inputs[path.name] = hashlib.sha256(raw).hexdigest()
         family = json.loads(raw)
         all_entries.extend((name, entry, family['_meta']['family'], path.name) for name, entry in sorted(family.items()) if name != '_meta')
+    constraint_entries, constraint_hashes = ConstraintCases.load(constraints_dir, {scope: (entry, family) for scope, entry, family, _ in all_entries})
+    inputs.update(constraint_hashes)
     audit = build_report(revision, 8)
     blocked = {item['scope']: item for item in audit['blocked']}
     variations, heldout, invalid, unparsed = {}, {}, {}, {}
     status = {}
     counts = {}
     for scope, entry, family, filename in all_entries:
+        search_error = None
         counts.setdefault(family, {'total': 0, 'provisional': 0, 'blocked': 0, 'unresolved': 0})
         counts[family]['total'] += 1
         controls = entry['controls']
-        if scope not in blocked and len(controls) == 1:
-            c = controls[0]
-            lo, hi = c.get('min'), c.get('max')
-            if c.get('unit', '').lower() in INTEGER_UNITS and type(lo) is int and type(hi) is int and hi - lo + 1 < 10:
-                blocked[scope] = {'scope': scope, 'draft': f'Drafts/{filename}', 'pointer': '/' + scope.replace('~', '~0').replace('/', '~1'), 'reasons': ['fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases'], 'proof': {'control': c['name'], 'unit': c['unit'], 'minimum': lo, 'maximum': hi, 'domain_size': hi - lo + 1, 'required_distinct_values': 10}}
-        if scope in blocked:
+        if scope in constraint_entries:
+            blocked.pop(scope, None)
+            spec, trees = constraint_entries[scope]
+            try:
+                points, reserved, outside, variation_counts, enum_limited = ConstraintCases.generate(scope, spec, trees, entry['examples'], seed)
+            except ValueError as error:
+                state = 'unresolved'
+                search_error = str(error)
+            else:
+                state = 'provisional'
+                variations[scope] = {'controls': spec['controls'], 'variation_controls': spec['variation_controls'], 'fixed': spec.get('fixed', {}), 'variation_counts': variation_counts, 'cases': points}
+                payload = {'cases': reserved, 'enum-limited': enum_limited}
+                heldout[scope] = {**payload, 'sha256': digest(payload)}
+                invalid[scope] = {'cases': outside}
+        elif scope in blocked:
             state = 'blocked'
         elif len(controls) != 1:
             state = 'unresolved'
@@ -140,19 +154,24 @@ def generate(seed, revision):
                 try:
                     choose = integer_proposals if integer else proposals
                     points, reserved, outside = choose(scope, c, examples, seed)
-                except ValueError:
+                except ValueError as error:
                     state = 'unresolved'
+                    search_error = str(error)
                 else:
                     state = 'provisional'
                     name = c['name']
                     kind = 'integer' if integer else 'real'
-                    variations[scope] = {'unit': c['unit'], 'control': name, 'numeric_kind': kind, 'bounds': [lo, hi], 'cases': [{name: v} for v in points]}
+                    variations[scope] = {'unit': c['unit'], 'control': name, 'numeric_kind': kind, 'bounds': [lo, hi], 'variation_count': len(points), 'cases': [{name: v} for v in points]}
                     payload = {'unit': c['unit'], 'control': name, 'numeric_kind': kind, 'cases': [{name: v} for v in reserved]}
                     heldout[scope] = {**payload, 'sha256': digest(payload)}
-                    invalid[scope] = {'unit': c['unit'], 'control': name, 'numeric_kind': kind, 'cases': [{'bound': side, 'values': {name: v}} for side, v in zip(('below_minimum', 'above_maximum'), outside)]}
+                    invalid[scope] = {'unit': c['unit'], 'control': name, 'numeric_kind': kind, 'cases': [{'bound': side, 'rule': f'{name} {side}', 'values': {name: v}} for side, v in zip(('below_minimum', 'above_maximum'), outside)]}
         status[scope] = state
         counts[family][state] += 1
         unparsed[scope] = {'status': state, 'setup': entry['setup'], 'control_notes': {c['name']: c.get('notes', '') for c in controls}, 'unresolved_questions': entry.get('unresolved_questions', []), 'limitation': 'Prose constraints, applicability, discrete domains and native legality are not evaluated.'}
+        if scope in constraint_entries:
+            unparsed[scope]['limitation'] = 'Only encoded constraints are evaluated; other prose and native legality remain unverified.'
+        if search_error:
+            unparsed[scope]['constraint_search'] = search_error
     metadata = {'schema': 'kit-offline-draft-cases/partial-1', 'source_revision': revision, 'seed': seed, 'input_sha256': inputs, 'family_counts': counts}
     return {
         'Variations.json': {**metadata, 'scopes': variations},
@@ -168,10 +187,11 @@ def main():
     parser.add_argument('--seed', type=int, default=SEED)
     parser.add_argument('--source-revision', default=REVISION)
     parser.add_argument('--output-dir', type=Path, default=HERE)
+    parser.add_argument('--constraints-dir', type=Path, default=HERE / 'Constraints')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', args.source_revision):
         parser.error('source revision must be a full lowercase Git SHA')
-    outputs = generate(args.seed, args.source_revision)
+    outputs = generate(args.seed, args.source_revision, args.constraints_dir)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, content in outputs.items():
         (args.output_dir / name).write_text(json.dumps(content, indent=2, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')

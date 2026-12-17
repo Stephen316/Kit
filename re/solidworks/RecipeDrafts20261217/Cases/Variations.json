@@ -79,10 +79,10 @@
       "unresolved": 6
     },
     "family:drawing": {
-      "blocked": 4,
+      "blocked": 0,
       "provisional": 3,
       "total": 10,
-      "unresolved": 3
+      "unresolved": 7
     },
     "family:extended": {
       "blocked": 0,
@@ -145,10 +145,10 @@
       "unresolved": 8
     },
     "family:simulation": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 14,
       "total": 16,
-      "unresolved": 1
+      "unresolved": 2
     },
     "family:standardmate": {
       "blocked": 0,
@@ -163,10 +163,10 @@
       "unresolved": 8
     },
     "family:strictdata": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 4,
       "total": 10,
-      "unresolved": 5
+      "unresolved": 6
     },
     "family:structure": {
       "blocked": 0,
@@ -283,7 +283,8 @@
       ],
       "control": "translation_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:envelope-component": {
       "bounds": [
@@ -318,7 +319,8 @@
       ],
       "control": "initial_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:fixed-component": {
       "bounds": [
@@ -353,7 +355,8 @@
       ],
       "control": "initial_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:flexible-subassembly": {
       "bounds": [
@@ -388,7 +391,8 @@
       ],
       "control": "slide_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:floating-component": {
       "bounds": [
@@ -423,7 +427,8 @@
       ],
       "control": "initial_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:referenced-configuration": {
       "bounds": [
@@ -458,7 +463,8 @@
       ],
       "control": "alternate_boss_depth_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assembly:virtual-component": {
       "bounds": [
@@ -493,7 +499,8 @@
       ],
       "control": "initial_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-chamfer": {
       "bounds": [
@@ -528,7 +535,8 @@
       ],
       "control": "distance",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-cut": {
       "bounds": [
@@ -563,7 +571,8 @@
       ],
       "control": "width",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-fillet": {
       "bounds": [
@@ -598,7 +607,8 @@
       ],
       "control": "radius",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-hole": {
       "bounds": [
@@ -633,7 +643,8 @@
       ],
       "control": "diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-hole-series": {
       "bounds": [
@@ -668,7 +679,8 @@
       ],
       "control": "nominal_diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:assembly-weld-bead": {
       "bounds": [
@@ -703,7 +715,8 @@
       ],
       "control": "bead_size",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:clearance-verification": {
       "bounds": [
@@ -738,7 +751,8 @@
       ],
       "control": "gap",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:explode-line-sketch": {
       "bounds": [
@@ -773,7 +787,8 @@
       ],
       "control": "line_length",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:exploded-view": {
       "bounds": [
@@ -808,7 +823,8 @@
       ],
       "control": "distance",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:assemblyfeatures:interference-detection": {
       "bounds": [
@@ -843,7 +859,8 @@
       ],
       "control": "overlap",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:configuration:dimension-link": {
       "bounds": [
@@ -878,7 +895,8 @@
       ],
       "control": "width",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:configuration:global-variable": {
       "bounds": [
@@ -913,7 +931,8 @@
       ],
       "control": "width",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:custom:add-in-command": {
       "bounds": [
@@ -948,7 +967,8 @@
       ],
       "control": "value",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:custom:custom-attribute": {
       "bounds": [
@@ -983,7 +1003,8 @@
       ],
       "control": "value",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:custom:custom-property-page": {
       "bounds": [
@@ -1018,7 +1039,8 @@
       ],
       "control": "value",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:custom:embedded-object": {
       "bounds": [
@@ -1053,7 +1075,8 @@
       ],
       "control": "payload_length",
       "numeric_kind": "integer",
-      "unit": "bytes"
+      "unit": "bytes",
+      "variation_count": 8
     },
     "family:custom:library-feature": {
       "bounds": [
@@ -1088,7 +1111,8 @@
       ],
       "control": "radius_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:custom:macro-feature": {
       "bounds": [
@@ -1123,7 +1147,8 @@
       ],
       "control": "radius_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:custom:third-party-feature": {
       "bounds": [
@@ -1158,7 +1183,8 @@
       ],
       "control": "radius_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:custom:third-party-storage": {
       "bounds": [
@@ -1193,7 +1219,8 @@
       ],
       "control": "payload_length",
       "numeric_kind": "integer",
-      "unit": "bytes"
+      "unit": "bytes",
+      "variation_count": 8
     },
     "family:document:assembly-document": {
       "bounds": [
@@ -1228,7 +1255,8 @@
       ],
       "control": "offset_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:document:document-properties": {
       "bounds": [
@@ -1263,7 +1291,8 @@
       ],
       "control": "revision_number",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:document:document-tolerances": {
       "bounds": [
@@ -1298,7 +1327,8 @@
       ],
       "control": "tolerance_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:document:drawing-document": {
       "bounds": [
@@ -1333,7 +1363,8 @@
       ],
       "control": "view_scale",
       "numeric_kind": "real",
-      "unit": "ratio"
+      "unit": "ratio",
+      "variation_count": 8
     },
     "family:document:part-document": {
       "bounds": [
@@ -1368,7 +1399,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:drawing:detached-drawing": {
       "bounds": [
@@ -1403,7 +1435,8 @@
       ],
       "control": "model_width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:drawing:sheet-format": {
       "bounds": [
@@ -1438,7 +1471,8 @@
       ],
       "control": "marker_x_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:drawing:sheet-size": {
       "bounds": [
@@ -1473,7 +1507,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:extended:toolbox": {
       "bounds": [
@@ -1508,7 +1543,8 @@
       ],
       "control": "nominal_diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:acis-import-export": {
       "bounds": [
@@ -1543,7 +1579,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:dxf-dwg-import-export": {
       "bounds": [
@@ -1578,7 +1615,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:edrawings-publication": {
       "bounds": [
@@ -1613,7 +1651,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:external-import-link": {
       "bounds": [
@@ -1648,7 +1687,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:foreign-cad-import": {
       "bounds": [
@@ -1683,7 +1723,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:ifc-export": {
       "bounds": [
@@ -1718,7 +1759,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:iges-import-export": {
       "bounds": [
@@ -1753,7 +1795,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:imported-feature": {
       "bounds": [
@@ -1788,7 +1831,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:obj-import": {
       "bounds": [
@@ -1823,7 +1867,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:parasolid-import-export": {
       "bounds": [
@@ -1858,7 +1903,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:pdf-export": {
       "bounds": [
@@ -1893,7 +1939,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:ply-import-export": {
       "bounds": [
@@ -1928,7 +1975,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:step-import-export": {
       "bounds": [
@@ -1963,7 +2011,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:stl-import-export": {
       "bounds": [
@@ -1998,7 +2047,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:three-dimensional-interconnect": {
       "bounds": [
@@ -2033,7 +2083,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:interchange:three-mf-import-export": {
       "bounds": [
@@ -2068,7 +2119,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:cavity": {
       "bounds": [
@@ -2103,7 +2155,8 @@
       ],
       "control": "shrink_percent",
       "numeric_kind": "real",
-      "unit": "percent"
+      "unit": "percent",
+      "variation_count": 8
     },
     "family:mold:core": {
       "bounds": [
@@ -2138,7 +2191,8 @@
       ],
       "control": "core_depth",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:interlock-surface": {
       "bounds": [
@@ -2173,7 +2227,8 @@
       ],
       "control": "interlock_depth",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:mold-folders": {
       "bounds": [
@@ -2208,7 +2263,8 @@
       ],
       "control": "opening_diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:parting-line": {
       "bounds": [
@@ -2243,7 +2299,8 @@
       ],
       "control": "draft_angle",
       "numeric_kind": "real",
-      "unit": "degrees"
+      "unit": "degrees",
+      "variation_count": 8
     },
     "family:mold:parting-surface": {
       "bounds": [
@@ -2278,7 +2335,8 @@
       ],
       "control": "extension_width",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:shut-off-surface": {
       "bounds": [
@@ -2313,7 +2371,8 @@
       ],
       "control": "opening_diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:mold:tooling-split": {
       "bounds": [
@@ -2348,7 +2407,8 @@
       ],
       "control": "block_depth",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:properties:attribute": {
       "bounds": [
@@ -2383,7 +2443,8 @@
       ],
       "control": "integer_value",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:properties:density": {
       "bounds": [
@@ -2418,7 +2479,8 @@
       ],
       "control": "density_kg_m3",
       "numeric_kind": "real",
-      "unit": "kg/m³"
+      "unit": "kg/m³",
+      "variation_count": 8
     },
     "family:properties:linked-property": {
       "bounds": [
@@ -2453,7 +2515,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:properties:mass-override": {
       "bounds": [
@@ -2488,7 +2551,8 @@
       ],
       "control": "override_mass_kg",
       "numeric_kind": "real",
-      "unit": "kg"
+      "unit": "kg",
+      "variation_count": 8
     },
     "family:properties:sensor": {
       "bounds": [
@@ -2523,7 +2587,8 @@
       ],
       "control": "threshold_g",
       "numeric_kind": "real",
-      "unit": "g"
+      "unit": "g",
+      "variation_count": 8
     },
     "family:simulation:buckling-study": {
       "bounds": [
@@ -2558,7 +2623,8 @@
       ],
       "control": "compressive_force_N",
       "numeric_kind": "real",
-      "unit": "N"
+      "unit": "N",
+      "variation_count": 8
     },
     "family:simulation:connector": {
       "bounds": [
@@ -2593,7 +2659,8 @@
       ],
       "control": "bolt_diameter_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:simulation:contact-set": {
       "bounds": [
@@ -2628,7 +2695,8 @@
       ],
       "control": "friction_coefficient",
       "numeric_kind": "real",
-      "unit": "dimensionless"
+      "unit": "dimensionless",
+      "variation_count": 8
     },
     "family:simulation:design-study": {
       "bounds": [
@@ -2663,7 +2731,8 @@
       ],
       "control": "upper_width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:simulation:drop-test-study": {
       "bounds": [
@@ -2698,7 +2767,8 @@
       ],
       "control": "drop_height_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:simulation:dynamic-study": {
       "bounds": [
@@ -2733,7 +2803,8 @@
       ],
       "control": "peak_force_N",
       "numeric_kind": "real",
-      "unit": "N"
+      "unit": "N",
+      "variation_count": 8
     },
     "family:simulation:fatigue-study": {
       "bounds": [
@@ -2768,7 +2839,8 @@
       ],
       "control": "cycles",
       "numeric_kind": "integer",
-      "unit": "cycles"
+      "unit": "cycles",
+      "variation_count": 8
     },
     "family:simulation:load": {
       "bounds": [
@@ -2803,7 +2875,8 @@
       ],
       "control": "force_N",
       "numeric_kind": "real",
-      "unit": "N"
+      "unit": "N",
+      "variation_count": 8
     },
     "family:simulation:mesh-definition": {
       "bounds": [
@@ -2838,7 +2911,8 @@
       ],
       "control": "element_size_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:simulation:nonlinear-study": {
       "bounds": [
@@ -2873,7 +2947,8 @@
       ],
       "control": "final_displacement_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:simulation:result-plot": {
       "bounds": [
@@ -2908,7 +2983,8 @@
       ],
       "control": "legend_max_MPa",
       "numeric_kind": "real",
-      "unit": "MPa"
+      "unit": "MPa",
+      "variation_count": 8
     },
     "family:simulation:static-study": {
       "bounds": [
@@ -2943,7 +3019,8 @@
       ],
       "control": "force_N",
       "numeric_kind": "real",
-      "unit": "N"
+      "unit": "N",
+      "variation_count": 8
     },
     "family:simulation:thermal-study": {
       "bounds": [
@@ -2978,7 +3055,8 @@
       ],
       "control": "hot_temperature_C",
       "numeric_kind": "real",
-      "unit": "°C"
+      "unit": "°C",
+      "variation_count": 8
     },
     "family:simulation:topology-study": {
       "bounds": [
@@ -3013,7 +3091,8 @@
       ],
       "control": "target_volume_percent",
       "numeric_kind": "real",
-      "unit": "%"
+      "unit": "%",
+      "variation_count": 8
     },
     "family:strictdata:alternate-configuration-cache": {
       "bounds": [
@@ -3048,7 +3127,8 @@
       ],
       "control": "alternate_width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:strictdata:annotation-layout": {
       "bounds": [
@@ -3083,7 +3163,8 @@
       ],
       "control": "offset_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:strictdata:display-tessellation": {
       "bounds": [
@@ -3118,7 +3199,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:strictdata:thumbnail": {
       "bounds": [
@@ -3153,7 +3235,8 @@
       ],
       "control": "width_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:symbols:area-hatch": {
       "bounds": [
@@ -3188,7 +3271,8 @@
       ],
       "control": "hatch_angle",
       "numeric_kind": "real",
-      "unit": "degree"
+      "unit": "degree",
+      "variation_count": 8
     },
     "family:symbols:datum-target": {
       "bounds": [
@@ -3223,7 +3307,8 @@
       ],
       "control": "target_number",
       "numeric_kind": "integer",
-      "unit": "integer"
+      "unit": "integer",
+      "variation_count": 8
     },
     "family:symbols:dowel-symbol": {
       "bounds": [
@@ -3258,7 +3343,8 @@
       ],
       "control": "hole_diameter",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:symbols:geometric-tolerance": {
       "bounds": [
@@ -3293,7 +3379,8 @@
       ],
       "control": "position_tolerance",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:symbols:location-label": {
       "bounds": [
@@ -3328,7 +3415,8 @@
       ],
       "control": "target_view_x",
       "numeric_kind": "real",
-      "unit": "mm on sheet"
+      "unit": "mm on sheet",
+      "variation_count": 8
     },
     "family:symbols:revision-cloud": {
       "bounds": [
@@ -3363,7 +3451,8 @@
       ],
       "control": "cloud_width",
       "numeric_kind": "real",
-      "unit": "mm on sheet"
+      "unit": "mm on sheet",
+      "variation_count": 8
     },
     "family:symbols:surface-finish": {
       "bounds": [
@@ -3398,7 +3487,8 @@
       ],
       "control": "roughness_ra",
       "numeric_kind": "real",
-      "unit": "µm"
+      "unit": "µm",
+      "variation_count": 8
     },
     "family:symbols:weld-symbol": {
       "bounds": [
@@ -3433,7 +3523,8 @@
       ],
       "control": "fillet_leg",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:aligned-section-view": {
       "bounds": [
@@ -3468,7 +3559,8 @@
       ],
       "control": "bend_angle",
       "numeric_kind": "real",
-      "unit": "degree"
+      "unit": "degree",
+      "variation_count": 8
     },
     "family:viewderived:alternate-position-view": {
       "bounds": [
@@ -3503,7 +3595,8 @@
       ],
       "control": "angle",
       "numeric_kind": "real",
-      "unit": "degree"
+      "unit": "degree",
+      "variation_count": 8
     },
     "family:viewderived:auxiliary-view": {
       "bounds": [
@@ -3538,7 +3631,8 @@
       ],
       "control": "edge_angle",
       "numeric_kind": "real",
-      "unit": "degree"
+      "unit": "degree",
+      "variation_count": 8
     },
     "family:viewderived:break-view": {
       "bounds": [
@@ -3573,7 +3667,8 @@
       ],
       "control": "removed_length",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:broken-out-section": {
       "bounds": [
@@ -3608,7 +3703,8 @@
       ],
       "control": "depth",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:crop-view": {
       "bounds": [
@@ -3643,7 +3739,8 @@
       ],
       "control": "radius",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:detail-view": {
       "bounds": [
@@ -3678,7 +3775,8 @@
       ],
       "control": "radius",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:projected-view": {
       "bounds": [
@@ -3713,7 +3811,8 @@
       ],
       "control": "offset",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewderived:section-view": {
       "bounds": [
@@ -3748,7 +3847,8 @@
       ],
       "control": "cut_x",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:hidden-lines-removed-view": {
       "bounds": [
@@ -3783,7 +3883,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:hidden-lines-visible-view": {
       "bounds": [
@@ -3818,7 +3919,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:model-break-view": {
       "bounds": [
@@ -3853,7 +3955,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:shaded-view": {
       "bounds": [
@@ -3888,7 +3991,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:tangent-edges": {
       "bounds": [
@@ -3923,7 +4027,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:view-alignment": {
       "bounds": [
@@ -3958,7 +4063,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:view-focus": {
       "bounds": [
@@ -3993,7 +4099,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:view-labels": {
       "bounds": [
@@ -4028,7 +4135,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     },
     "family:viewdisplay:view-lock": {
       "bounds": [
@@ -4063,7 +4171,8 @@
       ],
       "control": "block_length_mm",
       "numeric_kind": "real",
-      "unit": "mm"
+      "unit": "mm",
+      "variation_count": 8
     }
   },
   "seed": 20261217,

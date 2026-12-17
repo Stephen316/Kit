@@ -79,10 +79,10 @@
       "unresolved": 6
     },
     "family:drawing": {
-      "blocked": 4,
+      "blocked": 0,
       "provisional": 3,
       "total": 10,
-      "unresolved": 3
+      "unresolved": 7
     },
     "family:extended": {
       "blocked": 0,
@@ -145,10 +145,10 @@
       "unresolved": 8
     },
     "family:simulation": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 14,
       "total": 16,
-      "unresolved": 1
+      "unresolved": 2
     },
     "family:standardmate": {
       "blocked": 0,
@@ -163,10 +163,10 @@
       "unresolved": 8
     },
     "family:strictdata": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 4,
       "total": 10,
-      "unresolved": 5
+      "unresolved": 6
     },
     "family:structure": {
       "blocked": 0,
@@ -311,102 +311,6 @@
         "fewer than two distinct held-out cases remain"
       ],
       "scope": "family:assembly:subassembly"
-    },
-    "family:drawing:detailing-mode": {
-      "draft": "Drafts/drawing.draft.json",
-      "pointer": "/family:drawing:detailing-mode",
-      "proof": {
-        "control": "note_count",
-        "domain_size": 8,
-        "maximum": 8,
-        "minimum": 1,
-        "required_distinct_values": 10,
-        "unit": "notes"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:drawing:detailing-mode"
-    },
-    "family:drawing:drawing-blocks": {
-      "draft": "Drafts/drawing.draft.json",
-      "pointer": "/family:drawing:drawing-blocks",
-      "proof": {
-        "control": "instance_count",
-        "domain_size": 8,
-        "maximum": 8,
-        "minimum": 1,
-        "required_distinct_values": 10,
-        "unit": "instances"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:drawing:drawing-blocks"
-    },
-    "family:drawing:drawing-sheet": {
-      "draft": "Drafts/drawing.draft.json",
-      "pointer": "/family:drawing:drawing-sheet",
-      "proof": {
-        "control": "sheet_count",
-        "domain_size": 8,
-        "maximum": 8,
-        "minimum": 1,
-        "required_distinct_values": 10,
-        "unit": "sheets"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:drawing:drawing-sheet"
-    },
-    "family:drawing:layers": {
-      "draft": "Drafts/drawing.draft.json",
-      "pointer": "/family:drawing:layers",
-      "proof": {
-        "control": "layer_count",
-        "domain_size": 8,
-        "maximum": 8,
-        "minimum": 1,
-        "required_distinct_values": 10,
-        "unit": "layers"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:drawing:layers"
-    },
-    "family:simulation:fixture": {
-      "draft": "Drafts/simulation.draft.json",
-      "pointer": "/family:simulation:fixture",
-      "proof": {
-        "control": "fixed_face_count",
-        "domain_size": 6,
-        "maximum": 6,
-        "minimum": 1,
-        "required_distinct_values": 10,
-        "unit": "faces"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:simulation:fixture"
-    },
-    "family:strictdata:precision-and-formatting": {
-      "draft": "Drafts/strictdata.draft.json",
-      "pointer": "/family:strictdata:precision-and-formatting",
-      "proof": {
-        "control": "decimal_places",
-        "domain_size": 9,
-        "maximum": 8,
-        "minimum": 0,
-        "required_distinct_values": 10,
-        "unit": "places"
-      },
-      "reasons": [
-        "fewer than ten values in the integer domain for eight distinct variations and two disjoint held-out cases"
-      ],
-      "scope": "family:strictdata:precision-and-formatting"
     },
     "family:weldment:groove-bead": {
       "controls": [

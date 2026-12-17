@@ -79,10 +79,10 @@
       "unresolved": 6
     },
     "family:drawing": {
-      "blocked": 4,
+      "blocked": 0,
       "provisional": 3,
       "total": 10,
-      "unresolved": 3
+      "unresolved": 7
     },
     "family:extended": {
       "blocked": 0,
@@ -145,10 +145,10 @@
       "unresolved": 8
     },
     "family:simulation": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 14,
       "total": 16,
-      "unresolved": 1
+      "unresolved": 2
     },
     "family:standardmate": {
       "blocked": 0,
@@ -163,10 +163,10 @@
       "unresolved": 8
     },
     "family:strictdata": {
-      "blocked": 1,
+      "blocked": 0,
       "provisional": 4,
       "total": 10,
-      "unresolved": 5
+      "unresolved": 6
     },
     "family:structure": {
       "blocked": 0,
@@ -1778,6 +1778,6 @@
     }
   },
   "seed": 20261217,
-  "sha256": "2d899d7938dc661254f6d02cb7e503801713e4aa36766075fb8244aaa8cfcd14",
+  "sha256": "0c1ab7b0d657072362abb312bdb92425d9d972d31dfd4b0beba79b4fb767fd55",
   "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1"
 }
