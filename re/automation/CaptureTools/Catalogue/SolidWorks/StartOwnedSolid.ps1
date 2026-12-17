@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 function Start-OwnedSolid {
     param($Executable, [string]$Destination, [string]$Phase)
-    $MaxAttempts = if ($Phase -eq 'sketch-identity') { 1 } else { 3 }
+    $MaxAttempts = if ($Phase -in @('sketch-identity', 'tangent-author', 'tangent-reopen')) { 1 } else { 3 }
     $Attempts = [Collections.Generic.List[object]]::new()
     $Total = [Diagnostics.Stopwatch]::StartNew()
     try {

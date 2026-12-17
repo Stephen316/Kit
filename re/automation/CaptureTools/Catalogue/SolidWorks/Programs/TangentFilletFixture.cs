@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
@@ -269,15 +268,14 @@ public sealed partial class SolidWorksCapture
             Writer.WriteLine(Json.Serialize(Record));
     }
 
-    // These entry points accept an already-owned process and never start a vendor executable.
-    public static void AuthorTangentFilletFixtureOwned(Process Native,string Executable,string Repository,string Output,string RequestPath)
+    internal static void AuthorTangentFilletFixture(ISldWorks Owned,string Repository,string Output,string RequestPath,string RequestSha256)
     {
         string Pin;
         var Plan=ReadTangentFixture(RequestPath,out Pin);
+        Check(Pin==RequestSha256,"Owned tangent fixture request differs");
         string Target=TangentPath(Repository,Output,TangentFixtureAuthor);
         var Paths=TangentFixtureFiles.Select(Name=>TangentPath(Repository,Output,Name)).ToArray();
         Check(!File.Exists(Target) && Paths.All(PathName=>!File.Exists(PathName)),"Tangent fixture requires unused author outputs");
-        var Owned=SolidOwner.AttachOwned(Native,Executable,120);
         Check(Owned.GetDocumentCount()==0,"Tangent fixture requires an empty author process");
         var Run=new SolidWorksCapture(Owned,Repository,Output);
         var Before=Run.Control("before tangent authoring");
@@ -295,11 +293,12 @@ public sealed partial class SolidWorksCapture
             "build",Owned.RevisionNumber(),"healthy_control_before",Before,"healthy_control_after",After,"saves",Saves));
     }
 
-    public static void ReopenTangentFilletFixtureOwned(Process Native,string Executable,string Repository,string Output,
-        string RequestPath,string AuthorSha256)
+    internal static void ReopenTangentFilletFixture(ISldWorks Owned,string Repository,string Output,
+        string RequestPath,string RequestSha256,string AuthorSha256)
     {
         string Pin;
         var Plan=ReadTangentFixture(RequestPath,out Pin);
+        Check(Pin==RequestSha256,"Owned tangent fixture request differs");
         string Author=TangentPath(Repository,Output,TangentFixtureAuthor);
         string Target=TangentPath(Repository,Output,TangentFixtureReopen);
         Check(!File.Exists(Target) && Hash(Author)==AuthorSha256,"Fresh tangent author receipt changed");
@@ -312,7 +311,6 @@ public sealed partial class SolidWorksCapture
         for(int Index=0;Index<Paths.Length;Index++)
             Check(TextValue(Saves[Index],"file")==TangentFixtureFiles[Index]
                 && Hash(Paths[Index])==TextValue(Saves[Index],"sha256"),"Saved tangent fixture archive changed");
-        var Owned=SolidOwner.AttachOwned(Native,Executable,120);
         Check(Owned.GetDocumentCount()==0 && Owned.GetProcessID()!=Convert.ToInt32(Authored["authoring_pid"])
             && Owned.RevisionNumber()==TextValue(Authored,"build"),"Tangent fixture requires a separate same-build reopen process");
         var Run=new SolidWorksCapture(Owned,Repository,Output);

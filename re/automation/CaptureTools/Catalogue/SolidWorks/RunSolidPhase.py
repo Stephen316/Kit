@@ -8,6 +8,8 @@
 
 from os import environ
 from subprocess import TimeoutExpired
+from sys import executable
+from time import monotonic
 from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
@@ -16,7 +18,7 @@ from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, RPC_LOS
 
 
 # a dedicated job bounds native descendants without touching other application sessions
-def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False):
+def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False, *, WaitCheck=None):
     from WindowsProcess import WindowsProcess
 
     SourceRoot = Path(__file__).resolve().parents[5]
@@ -46,17 +48,21 @@ def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False):
     ]
     if IsBatch:
         Command.append("-Batch")
+    if PhaseName in ("tangent-author", "tangent-reopen"):
+        Command.extend(("-FixturePython", executable))
     Environment = NativeSolidEnv(HostConfig)
     with (
         (OutputPath / (PhaseName + ".log")).open("xb") as Output,
         (OutputPath / (PhaseName + ".stderr.log")).open("xb") as Errors,
     ):
+        if WaitCheck is not None:
+            WaitCheck()
         Process = WindowsProcess(
             Command, SourceRoot, Environment, Output.fileno(), Errors.fileno()
         )
         try:
             try:
-                ExitCode = Process.wait(HostConfig.get("phase_seconds", 600))
+                ExitCode = WaitPhase(Process, HostConfig.get("phase_seconds", 600), WaitCheck)
             except TimeoutExpired:
                 # A hung COM call can prevent PowerShell from reaching its shutdown handler.
                 Process.signal(9)
@@ -73,5 +79,26 @@ def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False):
                 if ExitCode in (RPC_LOST, SHUTDOWN_TIMEOUT, ORACLE_BUSY):
                     raise SolidRecovery(ExitCode, Fault)
                 raise Fault
+        except BaseException:
+            if Process.poll() is None:
+                Process.signal(9)
+                Process.wait(5)
+                Process.finish()
+            raise
         finally:
             Process.close()
+
+
+def WaitPhase(Process, timeout, check):
+    if check is None:
+        return Process.wait(timeout)
+    deadline = monotonic() + timeout
+    while True:
+        check()
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise TimeoutExpired("SOLIDWORKS phase", timeout)
+        try:
+            return Process.wait(min(remaining, 2))
+        except TimeoutExpired:
+            continue
