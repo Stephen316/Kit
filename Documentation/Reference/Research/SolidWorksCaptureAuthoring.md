@@ -74,3 +74,9 @@ Discovery requests containing the assembly demonstrator automatically forward
 part evidence to the decoder. Inspect component_sha256 and translation_matches
 per save alongside unresolved findings. The [two-component replay](../../Changes/Research/Workers/SolidWorks/Documents/CapturedAssemblyLinks.md)
 requires accepted fresh reopen measurements and preserves unqualified status.
+
+## Comparing part edits
+
+Inspect edit_differentials in the completed catalogue.decode records for
+stable byte ranges and exact numeric matches. A needs_independent_counterexample
+result requires more evidence. See [edit comparison and offline replay](../../Changes/Research/Workers/SolidWorks/Documents/EditDifferentials.md).
