@@ -37,6 +37,7 @@ public sealed partial class SolidWorksCapture
         object programValue;
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
+            if(IsRelationProgram(MapValue(programValue))) { CheckRelationCase(value); return value; }
             if(IsSketchProgram(MapValue(programValue))) {
                 CheckSketchCase(value);
                 return value;

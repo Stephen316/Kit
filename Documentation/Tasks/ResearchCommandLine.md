@@ -673,3 +673,10 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## Qualification-only sketch relations
+
+Select the [16 written relation cases](../../re/automation/Acceptance/RelationCapture/Cases.json) through `--authoring-cases` with `--capture-mode qualification --authoring-grid baseline`.
+Use `--prepare-only` for offline planning. Native execution requires the existing owner's authorized host.
+The [relation capture entry](../Changes/Research/Builders/SolidWorksRelationCapture.md) describes native operand and solved-geometry verification.
+These fixtures have no exposed driving parameters. Native authoring and reopened observations remain unqualified until controlled capture completes.

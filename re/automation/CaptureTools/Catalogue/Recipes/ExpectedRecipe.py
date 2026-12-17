@@ -34,6 +34,10 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "sketch_relation":
+        from CaptureTools.Catalogue.Recipes.ExpectedRelation import ExpectedRelation
+
+        return ExpectedRelation(Normal)
     if Operation["kind"] == "sketch":
         from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
 

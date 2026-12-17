@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:coincident-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:horizontal-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:vertical-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:parallel-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:perpendicular-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:tangent-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:concentric-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:equal-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:collinear-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:midpoint-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:symmetric-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:fixed-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:pierce-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:normal-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:equal-curvature-relation",
+      "parameters": {},
+      "options": {}
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:sketchrelations:along-axis-relation",
+      "parameters": {},
+      "options": {}
+    }
+  ]
+}
