@@ -12,6 +12,7 @@ from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require
 from MeasuredSource import FrozenSource, ConfirmSource
 from CaseEvidence import CaseEvidence
 from ExtendFields import Learn, Decode
+from LearnAngles import LearnAngles, ProjectAngles
 from SelectQualified import Shape, Training
 from RetainedCycle import Publish, Clean, ROOT, Pin
 
@@ -28,10 +29,10 @@ def Apply(spec, source, pin, home):
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, isolation_level=None)) as db:
         raw = ReadBytes(source)
         Require(sha256(raw).hexdigest()==pin, "working input changed")
-        slots = [k for k,v in report["qualified"].items() if v["worker"]=="learning"]
+        slots = [k for k,v in report["qualified"].items() if v["worker"] in ("learning","diameter","collision")]
         Require(slots, "no independent scalar evidence")
         record = LoadProof(db,args.baseline,slots[0])
-        CheckFrozen(record)
+        settings = CheckFrozen(record)
         sys.path.insert(0,str(Path(record["reader"])/"src"))
         shape = Shape(raw)
         guard = Path(record["supervisor"]).parent/"Status.json"
@@ -45,7 +46,11 @@ def Apply(spec, source, pin, home):
         Require(len(matches)==1, "no unique scalar training route")
         slot = args.slot = matches[0]
         item = LoadProof(db,args.baseline,slot)["registry"]["rules"][slot]
-        Require(item["worker"]=="learning" and slot in ("move-body","scale-body"), "unsupported learner")
+        worker = item["worker"]
+        Require(slot in {"learning":("move-body","scale-body"),"diameter":("hole-simple",),
+                         "collision":("revolve-two-direction",)}[worker], "unsupported learner")
+        angles = worker == "collision"
+        decode = ProjectAngles if angles else Decode
         folder = home / digest([args.baseline, revision, slot, spec["validation_sha256"]])
         folder.mkdir(parents=True,exist_ok=True)
         with closing(sqlite3.connect(folder/"Owner.sqlite3",timeout=0)) as owner:
@@ -56,14 +61,16 @@ def Apply(spec, source, pin, home):
                 state = "reused"
             else:
                 rows = [r for g in groups.values() for r in g if r[2]["case"]["recipe"]==slot][:6]
+                cases = []
                 for row in rows:
                     case = CaseEvidence(row)
-                    CheckOwners(db,"learning",[("training",case["tokens"])])
-                result = Learn(slot,rows,folder)
+                    cases.append(case)
+                    CheckOwners(db,worker,[("training",case["tokens"])])
+                result = LearnAngles(cases,settings,slot,item,build) if angles else Learn(slot,rows,folder)
                 Require(result["status"]=="active",result.get("reason","insufficient controls"))
                 rule = result["rule"]
                 state = "learned"
-            Require(digest(rule)==item["rule"] and rule["build"]==build, "candidate needs fresh independent evidence")
+            Require(digest(rule)==item["rule"] and (rule["plan"] if angles else rule)["build"]==build, "candidate needs fresh independent evidence")
             matches = [(case, file) for case in report["qualified"][slot]["evidence"]
                        for file in case["files"] if file["source"] == pin]
             if matches:
@@ -83,11 +90,11 @@ def Apply(spec, source, pin, home):
                 projection = Project(args,db)
                 ConfirmSource(args,db,retained,projection)
             else:
-                candidate = Decode(rule, raw, build)
+                candidate = decode(rule, raw, build)
                 Publish(folder/(pin+".proposal.json"), dict(source=pin, assumed_build=build,
                         fields=candidate, status="held", reason="independent build identity required"))
                 raise ValueError("unverified source build, candidate retained for investigation")
-            Require(Decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
+            Require(decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
             Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
             if not cache.exists():
                 Publish(cache,rule)
