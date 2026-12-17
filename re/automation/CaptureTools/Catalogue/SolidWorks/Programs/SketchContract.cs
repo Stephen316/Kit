@@ -15,6 +15,9 @@ public sealed partial class SolidWorksCapture
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
         {"sk-mirror",new string[0]},
         {"sk-dynamic-mirror",new string[0]},
+        {"sketch-planar",new[]{"base_mm","height_mm"}},
+        {"sk-segment",new string[0]},
+        {"sk-circular-pattern",new string[0]},
         {"sk-path",new string[0]},
         {"sk-chamfer",new string[0]},
         {"sk-fillet",new[]{"radius_mm"}},
@@ -60,6 +63,9 @@ public sealed partial class SolidWorksCapture
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
         {"sk-mirror","bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009"},
         {"sk-dynamic-mirror","9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d"},
+        {"sketch-planar","8f909cff9ec1b4d2922390a07fc0cf1e3563d9e2ae41fb3cab06c32b6383dbef"},
+        {"sk-segment","4583b88e82c9015605a21b00694b619af247fa4d7b379ce8ef34a0bb98424a7d"},
+        {"sk-circular-pattern","529ed9495504b57a23ce031615270a829a8c91967833bf46e85070617e4fb406"},
         {"sk-path","1b0235ed9d57bd855ee7ce32ae6f8fcffb1afa294f3ee157b3431a6655df8434"},
         {"sk-chamfer","af9d02c181a0bdf23f333e8f4a93bd1d820200e96fd19f40b8351b8c74190462"},
         {"sk-fillet","232a5df4997756ab600419d6734cdd5d2bcff9069d8de6fbc5eebca5b54fb231"},

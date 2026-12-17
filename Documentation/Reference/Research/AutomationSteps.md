@@ -3093,3 +3093,5 @@ The [linear and circular feature pattern catalogue](../../Changes/Research/Infer
 Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/SketchCornerAndPathCatalogue.md).
 
 Qualification-only sketch mirror builders and their current evidence are described in [Sketch mirror catalogue](../../Changes/Research/Inference/SketchMirrorCatalogue.md).
+
+Qualification-only triangle, segmentation and circular sketch pattern builders are described in [Planar sketch and pattern qualification](../../Changes/Research/Inference/PlanarSegmentCircularSketchCatalogue.md).

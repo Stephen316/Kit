@@ -42,7 +42,18 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe in ("sk-mirror", "sk-dynamic-mirror"):
+    if Recipe == "sketch-planar":
+        Base,Height=Params["base_mm"],Params["height_mm"]
+        Chain([(0,0),(Base,0),(0,Height)],True)
+        Area,Regions=Base*Height/2,1
+    elif Recipe == "sk-segment":
+        Chain([(0,0),(10,0),(20,0),(30,0)])
+    elif Recipe == "sk-circular-pattern":
+        for Index in range(6):
+            Angle=Index*pi/3; Center=(10*cos(Angle),10*sin(Angle))
+            Arc(Center,(Center[0]+2,Center[1]),(Center[0]+2,Center[1]),2,2*pi,True)
+        Area,Regions=24*pi,6
+    elif Recipe in ("sk-mirror", "sk-dynamic-mirror"):
         Line((0,-10),(0,20),True)
         Line((5,0),(15,10)); Line((-5,0),(-15,10))
     elif Recipe == "sk-path":

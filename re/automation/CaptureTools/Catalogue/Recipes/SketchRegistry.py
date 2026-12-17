@@ -7,6 +7,27 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sketch-planar": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"base_mm":30,"height_mm":20}, "units": {"base_mm":"mm","height_mm":"mm"}, "domains": {"base_mm":(1.0,1000.0),"height_mm":(1.0,1000.0)}, "native_fields": {"base_mm":("RecipeProfile","profile.base_mm"),"height_mm":("RecipeProfile","profile.height_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("base_mm",40), "written_recipe_sha256": "8f909cff9ec1b4d2922390a07fc0cf1e3563d9e2ae41fb3cab06c32b6383dbef",
+    },
+    "sk-segment": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "4583b88e82c9015605a21b00694b619af247fa4d7b379ce8ef34a0bb98424a7d",
+    },
+    "sk-circular-pattern": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "529ed9495504b57a23ce031615270a829a8c91967833bf46e85070617e4fb406",
+    },
     "sk-mirror": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

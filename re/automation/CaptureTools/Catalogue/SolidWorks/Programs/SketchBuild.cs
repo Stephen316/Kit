@@ -66,7 +66,27 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="sk-mirror" || Recipe=="sk-dynamic-mirror") {
+            if(Recipe=="sketch-planar") {
+                double Base=Millimetres(Params,"base_mm"), Height=Millimetres(Params,"height_mm");
+                Manager.AddToDB=false;
+                var A=SketchLine(Document,0,0,Base*1000,0);
+                var B=SketchLine(Document,Base*1000,0,0,Height*1000);
+                var C=SketchLine(Document,0,Height*1000,0,0);
+                SketchAnchor(Document,Corner(Sketch,"XY",0,0,0));
+                EdgeDimension(Document,A,"base_mm",Base);
+                EdgeDimension(Document,C,"height_mm",Height);
+            } else if(Recipe=="sk-segment") {
+                var Source=SketchLine(Document,0,0,30,0);
+                Manager.AddToDB=false;
+                Check(Source.EqualSegment(2,3),"Segment line into three native segments");
+                foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+            } else if(Recipe=="sk-circular-pattern") {
+                var Source=Manager.CreateCircleByRadius(.010,0,0,.002);
+                Check(Source!=null,"Create circular pattern seed");
+                SketchRelation(Document,"sgFIXED",Source);
+                Manager.AddToDB=false; Document.ClearSelection2(true); Select(Source);
+                Check(Manager.CreateCircularSketchStepAndRepeat(.010,Math.PI,6,Math.PI/3,true,"",false,false,false),"Create circular sketch pattern");
+            } else if(Recipe=="sk-mirror" || Recipe=="sk-dynamic-mirror") {
                 Manager.AddToDB=false;
                 var Axis=SketchLine(Document,0,-10,0,20,true);
                 ISketchSegment Source;
