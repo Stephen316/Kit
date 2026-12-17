@@ -604,3 +604,5 @@ For bosses and face-supported cuts, inspect [working sketch projections](../../C
 For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
 
 [Shared route refill](../../Changes/Research/Inference/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
+
+[Working revolve profiles](../../Changes/Research/Inference/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
