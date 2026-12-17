@@ -112,7 +112,8 @@ def PlanWorkingCut(spec, findings, db, *, revision, state, groups, used, claimed
     values, missing = observed(control, ["P04"], record)
     Require(missing, "cut does not need conditional controls")
     args = SimpleNamespace(revision=revision, store=Path(spec["store"]))
-    proof = conditional(args, db, baseline, record, control, missing, quiet=True)
+    proof = conditional(args, db, baseline, record, control, missing, quiet=True,
+                        cache_directory=spec.get("p04_replay_cache"))
 
     exclusions = set(used)
     for case in claimed:

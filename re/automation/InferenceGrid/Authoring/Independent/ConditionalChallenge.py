@@ -34,7 +34,7 @@ def CutTokens(case):
     return tokens
 
 
-def conditional(args, db, baseline, record, control, missing, *, quiet=False):
+def conditional(args, db, baseline, record, control, missing, *, quiet=False, cache_directory=None):
     evidence=json.loads(ReadBytes(ROOT/"re/automation/Acceptance/MeasuredSource/ConditionalCut.json"))
     original_record = LoadProof(db, evidence["baseline"], "P04")
     Require(not evidence["held"] and evidence["registry_admission"] is False
@@ -48,24 +48,41 @@ def conditional(args, db, baseline, record, control, missing, *, quiet=False):
         relative=path.relative_to(ROOT).as_posix()
         original=subprocess.check_output(["git","-C",ROOT,"show",evidence["revision"]+":"+relative])
         Require(ReadBytes(path).replace(b"\r\n",b"\n")==original.replace(b"\r\n",b"\n"),"conditional implementation changed")
-    with TemporaryDirectory() as work:
-        result=Path(work)/"Result.json"
-        subprocess.run([sys.executable,"-B",script,"--store",args.store.resolve(strict=True),
-            "--baseline",baseline,"--revision",args.revision,"--output",result],cwd=ROOT,check=True,timeout=240,
-            stdout=subprocess.DEVNULL if quiet else None)
-        raw=ReadBytes(result)
-        current=json.loads(raw)
-    Require(current["revision"]==args.revision and current["baseline"]==baseline and
-            not current["held"] and current["registry_admission"] is False,"conditional replay failed")
-    reference=dict(current,revision=evidence["revision"],baseline=evidence["baseline"])
-    encoded=json.dumps(reference,sort_keys=True,allow_nan=False).encode()
-    Require(sha256(encoded).hexdigest()==evidence["sha256"],"conditional replay changed")
+    def Replay():
+        with TemporaryDirectory() as work:
+            result = Path(work) / "Result.json"
+            subprocess.run([sys.executable, "-B", script, "--store", args.store.resolve(strict=True),
+                "--baseline", baseline, "--revision", args.revision, "--output", result],
+                cwd=ROOT, check=True, timeout=240, stdout=subprocess.DEVNULL if quiet else None)
+            return ReadBytes(result)
+
+    def Validate(raw):
+        report = json.loads(raw)
+        Require(report["revision"] == args.revision and report["baseline"] == baseline
+                and not report["held"] and report["registry_admission"] is False, "conditional replay failed")
+        reference = dict(report, revision=evidence["revision"], baseline=evidence["baseline"])
+        encoded = json.dumps(reference, sort_keys=True, allow_nan=False).encode()
+        Require(sha256(encoded).hexdigest() == evidence["sha256"], "conditional replay changed")
+        return report
+
+    cache = None
+    if cache_directory is None:
+        raw = Replay()
+        current = Validate(raw)
+    else:
+        from P04ReplayCache import CachedCutReplay
+        current, raw, cache = CachedCutReplay(args, baseline, record, evidence["sha256"],
+                                             directory=cache_directory, run_replay=Replay, validate=Validate)
     selected,=[c for c in current["matched"] if c["case"]==control["source"]]
     through={s["source"] for s in selected["saves"] if s["end_condition"]==1 and s["depth_m"] is None}
     Require(through and through=={m["source"] for m in missing} and
         all(m["field"]=="cut_depth_mm@BlindCut" for m in missing),"unexpected missing cut owner")
-    return dict(contract="conditional-cut",registry_admission=False,
+    proof = dict(contract="conditional-cut",registry_admission=False,
         observation="blind requires exact depth, through-all requires absent depth",
         reference_revision=evidence["revision"],reference_sha256=evidence["sha256"],
         reference_baseline=evidence["baseline"],
         replay_revision=args.revision,replay_sha256=sha256(raw).hexdigest(),counts=current["counts"])
+
+    if cache is not None:
+        proof["replay_cache"] = cache
+    return proof
