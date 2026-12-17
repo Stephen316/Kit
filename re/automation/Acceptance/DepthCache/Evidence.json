@@ -393,8 +393,8 @@
       "resolved_sha256": "f6ec1ccb73fd1c4c31ada3fbba231c10041e7865a80cc8ee3c2fde84ffd50834"
     }
   },
-  "reader": "4b9bbdfbef3fed3b666713e8e4cb301e283ab163",
-  "report_sha256": "f8f4fa283902e84830e5ee9df20ebcbc428d37b65d378e4b601223a7740ecb13",
+  "reader": "23832bf9c99507955dd5d20430c35df98cfc8b34",
+  "report_sha256": "79ac1af2ae64a2dd1e8cd2d59be770a92399481c8cd7b0d3b222bc307ac73c19",
   "snapshot": "4a0bdd64abbba8659c31f9ebca841cb93c6e5f2c7ee7912316c593f4e1d96f8a",
   "summarizer_sha256": "c0995de6a26724d4192b10251db6e878adddcebc71e7a03e52de8908795bff26",
   "task": "A08b-AutoResolve-DepthCache",

@@ -3,6 +3,7 @@
 Task: `A08b-AutoResolve-DepthCache`.
 Owner: Codex implementation child, branch `codex/depth-cache-decoder-gap`.
 Dependency and PR base: #658, `35954ded9ffb88d8bb28ae14cee16a484c5cb899`.
+Delivery: [PR #659](https://github.com/TryUniCAD/Kit/pull/659), targeting the parent branch.
 Scope: resolve its one depth-cache refusal, retain strict corruption refusals, replay exactly its 580 archives.
 Project item: `PVTI_lADOFJcHKs4BtfoKzhSDbbY`, live Status verified In Progress.
 Exit: complete receipt-bound replay, native-value comparisons, integration mutation refusals, scoped PR and configured current-head review.
@@ -36,13 +37,16 @@ No cache value becomes a driving parameter, and no numerical tolerance was enlar
 
 The [source-bound finding](../../../solidworks/records/AxialDepthCache.md) records the loader ownership and arithmetic.
 [Evidence.json](Evidence.json) contains the completed replay summary and the formerly refused source's native and typed observations.
-The final report remains in `.rescratch/DepthCacheFinal/Report.json`, bound by its digest.
+The final report remains in `.rescratch/DepthCacheRelocated/Report.json`, bound by its digest.
 The discovery case is the one containing the known refusal. All other 57 cases, 570 saves, are independent validation.
 
 The committed [native fixture](Inputs/OffsetCancellation.SLDPRT) has the exact refused SHA-256 from #658.
 The shared test suite discovers `tests/Convert/Integration/Solidworks/DepthCache/DepthCacheTests.py` through the existing queue planner and shards.
 Its complete-archive and public-reader checks include 12 malformed cache, endpoint and vector contrasts, including matching nonfinite words.
 Local authorized verification passed all 13 integration cases. Remote PR checks, configured approval and merge-group acceptance are separate gates.
+
+The full retained roster passes: 58 cases, 580 archives and 1,160 displays. All 505 nonidentical first caches match exact endpoint subtraction.
+The final source includes the helper's move into `Resolved/Depth/` to retain the 32-file directory limit. Its arithmetic is unchanged.
 
 Native output acceptance, the missing reversed-offset/forward-direction control and general switch qualification remain open.
 The 95-candidate switch learner and all source capture controls are unchanged.
