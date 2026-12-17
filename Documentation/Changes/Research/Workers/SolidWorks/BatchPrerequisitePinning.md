@@ -1,0 +1,7 @@
+# Batch prerequisite pinning
+
+Batch preparation can copy existing prerequisite files into a fresh batch directory and record batch-relative paths and SHA-256 hashes. `PrepareBatch` accepts `PrerequisiteFiles`, a mapping from `(recipe, case)` to an absolute source path; an entry may instead provide an absolute `file`. If an entry supplies `sha256`, the file must match. Cases in the batch are ordered by their referenced case identities; cycles and kind mismatches are refused. Receipt verification checks the copied hashes and native file extensions by document kind.
+
+This is a pre-existing-file route, not automatic capture scheduling. The caller must establish the source file's case identity and must pass the mapping to the batch runner. The compiler must preserve prerequisite metadata through normalization, and the native runner must resolve paths from the batch root and check their hashes. Desktop parallel execution is refused for dependent cases. The [gotcha](../../../../Gotchas/Research/Workers/SolidWorks/BatchPrerequisitePinningNeedsEarlierOutput.md) explains why same-batch output cannot be pinned before it exists.
+
+Verification: a local synthetic driver substituted an identity validator because the compiler does not yet accept the new case fields. With fake file content, it observed prerequisite-first manifest order, a matching copy and hash, acceptance of the copy, and refusals after tampering, a missing source, and a mismatched hash. Python syntax compilation passed. The real compiler, complete native workflow and acceptance remain unverified.
