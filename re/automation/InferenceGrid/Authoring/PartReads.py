@@ -160,10 +160,16 @@ def Run(config, expected):
                 sdk = ready[0]["sdk_sources_sha256"]
                 Require(report.get("sdk",sdk)==sdk, "changed part SDK")
                 report["sdk"]=sdk
-            path.mkdir()
+            Require(not path.exists() and not path.is_symlink(), "unowned part output")
             rows[source]=dict(state="reading",token=token)
             Publish(index,report)
-            errors = ReadPair(processes,ready,path,source,token)
+            path.mkdir()
+            try:
+                errors = ReadPair(processes,ready,path,source,token)
+            except (OSError,ValueError,TypeError,KeyError,RuntimeError) as exc:
+                rows[source]=dict(state="held",token=token,reason=f"interrupted part session: {exc}"[:280])
+                Publish(index,report)
+                raise
             Guard(config,settings)
             try:
                 Require(not errors, " | ".join(errors))

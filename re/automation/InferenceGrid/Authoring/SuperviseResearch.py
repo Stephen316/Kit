@@ -387,19 +387,35 @@ def Parts(config, settings, output, children, attempts):
     child = children.get(key)
     index = output/"Parts.json"
     token = digest(settings)
-    if child is None:
-        count = len(Load(index)["entries"]) if index.exists() else 0
-        marker = dict(config=token, count=count)
-        Require(attempts.get(key) != marker, "unchanged stalled part roster")
+    if child is not None and child.poll() is None:
+        return dict(state="running",pid=child.pid,summary="comparing independent part sessions")
+    if child is None or child.returncode != 0:
+        marker = dict(config=token, count=0)
+        active = False
+        if index.exists():
+            checkpoint = Load(index)
+            rows = checkpoint["entries"]
+            Require(checkpoint["config"] == token and len(rows) <= checkpoint["total"],
+                    "foreign part checkpoint")
+            marker["count"] = len(rows)
+            active = checkpoint["status"] == "running"
+        previous = attempts.get(key)
+        if previous is not None:
+            Require(previous["config"] == token and marker["count"] > previous["count"],
+                    "unchanged stalled part roster, inspect Parts.log")
+        if child is not None:
+            Require(previous is not None and active,
+                    "part session failed outside active roster")
+        Require(not Busy(output/"Parts.sqlite3"), "part session still owned")
         attempts[key] = marker
         Publish(output/"Attempts.json",attempts)
         with (output/"Parts.log").open("ab") as log:
+            if child is not None:
+                log.write(f"Recovering after exit {child.returncode} at {marker['count']} part checkpoints\n".encode())
+                log.flush()
             children[key]=subprocess.Popen([sys.executable,"-B",Path(__file__).with_name("PartReads.py"),config,token],
                 cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
-        return dict(state="starting",summary="checking pinned part roster")
-    if child.poll() is None:
-        return dict(state="running",pid=child.pid,summary="comparing independent part sessions")
-    Require(child.returncode==0,"part session failed, inspect Parts.log")
+        return dict(state="starting",pid=children[key].pid,summary="checking pinned part roster")
     report = Load(index)
     rows=report["entries"]
     count=sum(row["state"]=="research" for row in rows.values())
