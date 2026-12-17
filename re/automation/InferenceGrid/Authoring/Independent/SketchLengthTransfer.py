@@ -21,7 +21,7 @@ def TrainingOnly(db, tokens):
                for token in tokens)
 
 
-def Preflight(db, row):
+def Preflight(db, row, observe=CaseEvidence, checkpoint_index=None):
     from convert.adapters.solidworks import SldprtArchive
     run,identity,sample,history=row
     result=Result(run/"Store",history["jobs"][0],"capture.catalogue.solidworks.batch")
@@ -33,12 +33,20 @@ def Preflight(db, row):
     tokens=set(ControlTokens(sample["case"])) | {"source:"+digest(list(SourceKey(row)))}
     tokens.update("archive:"+item["sha256"] for item in proof["archives"].values())
     Require(TrainingOnly(db,tokens), "control contains non-training or unrecorded evidence")
-    checkpoints=[]
-    for path in run.glob("NativeCheckpoints/*/*.json"):
-        checkpoint=json.loads(ReadBytes(path))
-        if checkpoint["outcomes"]=={key:None} and checkpoint["exhausted"] is None:
-            Require(path.stem==digest(checkpoint), "checkpoint changed")
-            checkpoints.append(path.stem)
+    if checkpoint_index is None:
+        checkpoint_index={}
+    if run not in checkpoint_index:
+        index={}
+        for path in run.glob("NativeCheckpoints/*/*.json"):
+            checkpoint=json.loads(ReadBytes(path))
+            if len(checkpoint["outcomes"])!=1 or checkpoint["exhausted"] is not None:
+                continue
+            identity,outcome=next(iter(checkpoint["outcomes"].items()))
+            if outcome is None:
+                Require(path.stem==digest(checkpoint), "checkpoint changed")
+                index.setdefault(identity,[]).append(path.stem)
+        checkpoint_index[run]=index
+    checkpoints=checkpoint_index[run].get(key,[])
     Require(len(checkpoints)==1 and TrainingOnly(db,{"checkpoint:"+checkpoints[0]}), "checkpoint not exclusively training")
     tokens.add("checkpoint:"+checkpoints[0])
     role=proof["bundle_artifact"]
@@ -49,7 +57,7 @@ def Preflight(db, row):
         resolved="resolved:"+sha256(stream).hexdigest()
         Require(TrainingOnly(db,{resolved}), "resolved stream not exclusively training")
         tokens.add(resolved)
-    case=CaseEvidence(row)
+    case=observe(row)
     Require(set(case["tokens"])==tokens and TrainingOnly(db,tokens), "control exposure changed during preflight")
     return case
 

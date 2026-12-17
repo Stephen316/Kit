@@ -34,7 +34,9 @@ def ObserveClasses(sample):
     return observations
 
 
-def Fit(groups,training,build):
+def Fit(groups,training,build,db):
+    from SketchLengthTransfer import Preflight
+    checkpoints={}
     rows=defaultdict(list)
     for group in groups.values():
         for row in group:
@@ -49,7 +51,7 @@ def Fit(groups,training,build):
         count=0
         for key,row in sorted(rows[recipe],key=lambda pair:pair[0])[:8]:
             try:
-                case=TimelineCase(row)
+                case=Preflight(db,row,TimelineCase,checkpoints)
                 tokens=set(case["tokens"])
                 Require(tokens<=training and used.isdisjoint(tokens),"unexposed or overlapping control")
                 baseline,=[s for s in case["samples"] if s["file"].lower().endswith("-baseline-a.sldprt")]
@@ -131,11 +133,11 @@ def Transfer(pin,binding,spec,model,model_pin,used,measured):
                 build=measured.get("build"),registry_admission=False,native_acceptance="not_established")
 
 
-def Learn(inputs,spec,record,groups,training,timelines):
+def Learn(inputs,spec,record,groups,training,timelines,db):
     if not inputs:
         return {}
     sys.path.insert(0,str(Path(record["reader"])/"src"))
-    model,used=Fit(groups,training,spec["build"])
+    model,used=Fit(groups,training,spec["build"],db)
     model.update(reader_revision=record["reader_revision"],baseline=spec["baseline"],
                  working_reader=spec["working_reader"]["revision"])
     pin=digest(model)

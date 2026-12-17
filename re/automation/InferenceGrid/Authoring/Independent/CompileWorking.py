@@ -74,7 +74,7 @@ def Compile(spec, requests, db):
     timelines=Align(inputs,spec,db)
     from TimelineLearning import Learn
     try:
-        labels=Learn(inputs,spec,record,groups,exposed,timelines)
+        labels=Learn(inputs,spec,record,groups,exposed,timelines,db)
     except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
         labels=dict(status="held",reason=str(exc)[:240])
     sketch_paths={pin:inputs[pin]["path"] for pin,result in timelines.items()
@@ -84,6 +84,13 @@ def Compile(spec, requests, db):
     if sketch_paths:
         from MeasuredSketchLengths import ProjectBatch as MeasureSketch
         sketches=MeasureSketch(sketch_paths,Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])["results"]
+    sketch_transfer={}
+    if sketch_paths:
+        from SketchLengthTransfer import Learn as LearnSketch
+        try:
+            sketch_transfer=LearnSketch(Path(spec["store"])/"Exposure.sqlite3",baseline,spec["build"])
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
+            sketch_transfer=dict(status="held",reason=str(exc)[:240])
     measured_targets=requests.pop("measured_boss",{})
     measured_boss={}
     if measured_targets:
@@ -297,7 +304,7 @@ def Compile(spec, requests, db):
     Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
-                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,measured_boss=measured_boss,capture_authorized=False)
+                plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,measured_boss=measured_boss,capture_authorized=False)
     if comparisons and spec.get("extrusion_intents"):
         from FreezeExtrusion import Freeze
         directory=Path(spec["extrusion_intents"])
