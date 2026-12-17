@@ -2062,3 +2062,13 @@ Exit evidence: 72 deterministic archive comparisons, 17 held-out cases, source o
 [Task and delivery record](../../../re/automation/Acceptance/RetainedMirrorBody/Task.json) retains the current PR, evidence hashes, and synchronization limits.
 The [change entry](../../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) describes the callable and actual verification.
 The broader mirror-family task and native conversion acceptance remain open.
+
+## SW-AUTO-PIPELINE retained comparison recovery
+
+Codex owns `codex/sw-replay-recovery` on top of #653 and #652.
+[Supervised registry replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
+uses the pinned SDK and registered readers after capture settles. An isolated
+restart preserved the first 32 comparisons, reached 64 and refused altered
+evidence. The full retained roster, fresh native qualification and complete
+catalogue acceptance remain in progress. Assembly research reads are in
+[#654](https://github.com/TryUniCAD/Kit/pull/654).

@@ -349,3 +349,10 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## SOLIDWORKS retained comparisons
+
+For the completion supervisor, enable `registry` and `retained_replay`
+together. Follow the [checkpoint and restart procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
+to inspect interrupted runs. Keep independent qualification separate from
+the replay of previously observed samples.
