@@ -96,6 +96,8 @@ describe the limits. No selection promotes a decoder rule.
 
 The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
 
+The [working tangent fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 For tied draft angles the discovery worker consults the retained operation
