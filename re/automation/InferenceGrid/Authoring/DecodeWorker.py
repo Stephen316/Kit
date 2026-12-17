@@ -32,11 +32,19 @@ def RunDecode(SessionPath, ResultPath=None):
         or JobValue["options"]["application"] not in {"fusion", "solidworks"}
     ):
         raise ValueError("invalid catalogue sample decoding job")
-    Sources = ReadNative(SessionPath, PacketValue)
+    parts, reopened = None, {}
+    if "assembly.report" in PacketValue["inputs"]:
+        from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
+        if JobValue["options"]["application"] != "solidworks":
+            raise ValueError("assembly dependencies require SOLIDWORKS")
+        Sources, parts, reopened = AssemblyInputs(SessionPath, PacketValue)
+    else:
+        Sources = ReadNative(SessionPath, PacketValue)
     RecordsValue, Artifacts = [], {}
     for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
         ReportValue, Neutral = DecodeCapture(
-            Content, JobValue["options"]["application"], NameValue
+            Content, JobValue["options"]["application"], NameValue,
+            parts=parts, components=reopened[NameValue]["components"] if parts is not None else None
         )
         RecordsValue.append(ReportValue)
         if (

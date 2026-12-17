@@ -76,6 +76,12 @@ def synthetic(root,db,claim,pins,reject):
             verification_mode="fresh_process",bundle_artifact=role,archives=manifest)
         records["bundles"][role]=manifest
         artifacts[role]=bundle
+    publish(db,session,claim,records,reports,artifacts)
+
+
+def publish(db,session,claim,records,reports,artifacts):
+    job=claim["job"]
+    work=session/"work"
     artifacts["report"]=work/"NativeReport.json"
     artifacts["report"].write_text(json.dumps({"cases":reports}))
     declared={k:dict(path=p.name,sha256=sha256(p.read_bytes()).hexdigest(),
@@ -126,6 +132,7 @@ def check(root,reject=None):
         if previous is None:os.environ.pop(ENVIRONMENT,None)
         else:os.environ[ENVIRONMENT]=previous
     ready=[]
+    linked=False
     with Ledger(root/"Store") as db:
         for i in range(10):
             claim=db.claim("fixture")
@@ -146,8 +153,47 @@ def check(root,reject=None):
                 sources=RestoreParents(session,data,samples,pins)
                 batch=PrepareBatch([s["case"] for s in samples],root/f"Prepared{i}",PrerequisiteFiles=sources)
                 ready.append(batch["cases"][0]["document_kind"])
+                if ready[-1]=="assembly":
+                    from CaptureTools.Catalogue.SolidWorks.CheckDocumentContract import readback
+                    configured=batch["cases"][0]
+                    observed=readback(configured)
+                    rows=[]
+                    for name in observed["reopened_files"]:
+                        path=session/"work"/name
+                        raw=("synthetic "+name).encode()
+                        path.write_bytes(raw)
+                        rows.append(dict(file=name,path=str(path),sha256=sha256(raw).hexdigest(),
+                                         size_bytes=len(raw),save_errors=0,save_warnings=0))
+                    bundle,manifest=PackNative(session/"work",{"archives":rows},"Assembly.zip")
+                    case=samples[0]["case"]
+                    report=dict(case=case,verification_mode="fresh_process",
+                                measurements=dict(configured_case=configured,observations=observed))
+                    proof=dict(case=case,native_verified=True,verification_mode="fresh_process",
+                               bundle_artifact="bundle.0",archives=manifest)
+                    records=dict(source_pins=pins,execution=execution,application="solidworks",
+                                 cases={samples[0]["sample"]:proof},bundles={"bundle.0":manifest})
+                    publish(db,session,claim,records,[report],{"bundle.0":bundle})
+                    continue
+            elif "assembly.report" in claim["snapshot"]["inputs"]:
+                from InferenceGrid.Authoring.AssemblyInputs import AssemblyInputs
+                session,data,_,_=packet(root,db,claim)
+                swapped=deepcopy(data)
+                swapped["inputs"]["part.0"]=swapped["inputs"]["part.1"]
+                refuse(lambda: AssemblyInputs(session,swapped))
+                path=session/data["inputs"]["assembly.report"]["path"]
+                original=path.read_bytes()
+                path.write_bytes(original+b"!")
+                refuse(lambda: AssemblyInputs(session,data))
+                path.write_bytes(original)
+                files,parts,reads=AssemblyInputs(session,data)
+                assert files.keys()==reads.keys() and len(files)==4 and len(parts)==3
+                for name,row in reads.items():
+                    recipe="extrude-thin" if "edit-first_component" in name else "P03"
+                    assert parts[row["components"][0]["sha256"]].read_bytes()==("synthetic "+recipe).encode()
+                linked=True
             db.finish(job["id"],claim["lease_token"],"rejected",root/"unused",
                       "offline fixture stops before execution",result_record={"fixture_only":True})
+    assert linked == (reject is None)
     assert sorted(ready)==(["drawing"] if reject else ["assembly","drawing"]),ready
     print("prepared",ready)
 

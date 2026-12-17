@@ -85,14 +85,19 @@ def SubmitBatch(Directory, PlanValue, Resource):
             for IndexValue, Sample in enumerate(Batch):
                 if host_pin:
                     owners[Identity(Sample["case"])] = (CaptureJob, f"bundle.{IndexValue}")
+                assembly = Sample["case"].get("document_kind") == "assembly"
+                links = ({"cases": Binding, **edges,
+                          "assembly.report": {"dependency": CaptureJob, "artifact": "report"}}
+                         if assembly else {})
                 DecodeJob = "catalogue-decode:" + digest([CaptureJob, Sample["sample"]])
                 Jobs.append(
                     {
                         **Common,
                         "id": DecodeJob,
                         "kind": "catalogue.decode",
-                        "depends_on": [CaptureJob],
+                        "depends_on": [CaptureJob, *sorted({edge["dependency"] for edge in edges.values()})] if assembly else [CaptureJob],
                         "inputs": {
+                            **links,
                             "native.accepted": {"dependency": CaptureJob},
                             "bundle": {
                                 "dependency": CaptureJob,
