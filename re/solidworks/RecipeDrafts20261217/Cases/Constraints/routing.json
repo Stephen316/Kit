@@ -1,0 +1,577 @@
+{
+  "_meta": {
+    "family": "family:routing",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraints g7"
+  },
+  "family:routing:piping-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use hollow pipe: outside diameter size, wall size/10, where size=section_size_mm. Author two pipe end fittings and an elbow. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:flexible-tubing-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use hollow tube: outside diameter size, wall size/10, where size=section_size_mm. Author two tube fittings and a smooth quarter bend. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:electrical-wire-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use circular wire insulation: diameter size, where size=section_size_mm. Author two connectors, one wire from A:1 to B:1. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:cable-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use circular cable jacket: diameter size, where size=section_size_mm. Author two connectors and two conductors, A:1 to B:1 and A:2 to B:2. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:cable-tray-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use open U-section: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and a right-angle corner, open side +Z. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:ducting-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use closed rectangular duct: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and rectangular elbow, wide face in XY. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:trunking-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use closed rectangular trunking: width size, height size/2, wall size/20, where size=section_size_mm. Author two ends and right-angle corner, lid +Z. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:conduit-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use hollow round conduit: diameter size, wall size/10, where size=section_size_mm. Author two conduit connectors and right-angle bend. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:ribbon-cable-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use flat ribbon: width size, thickness size/10, where size=section_size_mm. Author keyed connectors, marked edge and two conductors; preserve edge orientation. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:flex-cable-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use flexible flat cable: width size, thickness size/10, where size=section_size_mm. Author keyed connectors, two conductors, contact face +Z and smooth planar bend if supported. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:user-defined-route": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use custom circular section: diameter size, where size=section_size_mm. Author independently authored end components and named custom route class with custom property. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:connection-point": {
+    "controls": {
+      "offset_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "context_bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "port_diameter_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset_mm": 137,
+      "context_bend_radius_mm": 29,
+      "port_diameter_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "On an independently authored part extending beyond X=600 mm, place a reference face at X=offset_mm and the point at (offset_mm,0,0); use +X direction if supported. Context bend radius and port size are not assumed point-owned.",
+      "section_and_connections": "Author point on part's reference face, outward direction +X and tag PORT-A on the carrier, then connect the independently authored context route required below. Do not assign context-only fields to the point without evidence."
+    },
+    "variation_controls": [
+      "offset_mm",
+      "context_bend_radius_mm",
+      "port_diameter_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics. Bend radius and port diameter belong to the connected context, not necessarily the point."
+  },
+  "family:routing:route-point": {
+    "controls": {
+      "offset_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "context_bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "port_diameter_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "offset_mm": 137,
+      "context_bend_radius_mm": 29,
+      "port_diameter_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "On an independently authored part extending beyond X=600 mm, place a reference face at X=offset_mm and the point at (offset_mm,0,0); use +X direction if supported. Context bend radius and port size are not assumed point-owned.",
+      "section_and_connections": "Author point on a fitting centreline referencing an independently authored route sketch on the carrier, then connect the independently authored context route required below. Do not assign context-only fields to the point without evidence."
+    },
+    "variation_controls": [
+      "offset_mm",
+      "context_bend_radius_mm",
+      "port_diameter_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics. Bend radius and port diameter belong to the connected context, not necessarily the point."
+  },
+  "family:routing:route-fitting": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use circular section: diameter size, where size=section_size_mm. Author separate 90-degree two-port fitting with port centres at the arc ends and adjacent route segments. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  },
+  "family:routing:route-flattening": {
+    "controls": {
+      "tangent_length_mm": {
+        "type": "real",
+        "min": 100,
+        "max": 600,
+        "unit": "mm"
+      },
+      "bend_radius_mm": {
+        "type": "real",
+        "min": 20,
+        "max": 80,
+        "unit": "mm"
+      },
+      "section_size_mm": {
+        "type": "real",
+        "min": 5,
+        "max": 30,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "tangent_length_mm": 137,
+      "bend_radius_mm": 29,
+      "section_size_mm": 7
+    },
+    "constraints": [],
+    "fixed": {
+      "fixture_specification": "Use an XY centreline from (0,0,0), first +X tangent L, quarter-circle about (L,R,0) from (L,0,0) to (L+R,R,0), then +Y tangent L ending at (L+R,L+R,0). L=tangent_length_mm and R=bend_radius_mm. Predict length 2L+πR/2 mm; measure whether real fittings change it.",
+      "section_and_connections": "Use circular cable jacket: diameter size, where size=section_size_mm. Author two-conductor cable with keyed connectors, followed by a supported flattening operation. Construct compatible parts and references independently, not from vendor-saved files or donor blocks."
+    },
+    "variation_controls": [
+      "tangent_length_mm",
+      "bend_radius_mm",
+      "section_size_mm"
+    ],
+    "notes": "Proposed study bounds, not measured legal limits. Fixture geometry and dependent section dimensions are specified in fixed; the expression grammar cannot construct these derived shapes or test reference and connectivity semantics."
+  }
+}
