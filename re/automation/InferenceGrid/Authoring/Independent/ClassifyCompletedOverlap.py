@@ -5,7 +5,8 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
 
-from CaseEvidence import CaseEvidence, CaseToken, ControlTokens
+from CaseEvidence import CaseEvidence, CaseToken
+from CutControlAliases import Tokens
 from EvidenceRefill import Plan
 from ReplayRetained import SourceKey
 
@@ -27,7 +28,7 @@ def Classify(status_path, status_sha256, cohort_name):
     for identity, sample in target['samples'].items():
         if sample['application'] != 'solidworks':
             continue
-        tokens = ControlTokens(sample['case'])
+        tokens = Tokens(sample['case'])
         cases[identity] = dict(feature=sample['feature'], case_token=CaseToken(sample['case']),
                                tokens=tokens, planned_exact=False, planned_partial=False,
                                verified_exact=[], verified_partial=[], owner_claim_exact=[],
@@ -51,7 +52,7 @@ def Classify(status_path, status_sha256, cohort_name):
         for identity,sample in plan['samples'].items():
             if sample['application'] != 'solidworks':
                 continue
-            tokens = ControlTokens(sample['case'])
+            tokens = Tokens(sample['case'])
             targets = set().union(*(token_index.get(t,set()) for t in tokens))
             if not targets:
                 continue
@@ -81,7 +82,7 @@ def Classify(status_path, status_sha256, cohort_name):
         data = claim_path.read_bytes()
         claim_pins[str(claim_path)] = sha256(data).hexdigest()
         claim = json.loads(data)
-        tokens = ControlTokens(claim['normalized'])
+        tokens = Tokens(claim['normalized'])
         targets = set().union(*(token_index.get(t,set()) for t in tokens))
         exact = CaseToken(claim['normalized'])
         for key in targets:
