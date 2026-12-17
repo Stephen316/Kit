@@ -1,0 +1,225 @@
+{
+  "_meta": {
+    "family": "family:custom",
+    "source_revision": "aeccd708818bce5b566d24926e7d8e5df073d6c1",
+    "author": "case constraint group 3"
+  },
+  "family:custom:library-feature": {
+    "controls": {
+      "radius_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius_mm": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10,
+      "feature": "circular blind cut",
+      "cut_depth_mm": 4
+    },
+    "variation_controls": [
+      "radius_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:macro-feature": {
+    "controls": {
+      "radius_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius_mm": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10,
+      "feature": "centered cylindrical boss",
+      "boss_height_mm": 2
+    },
+    "variation_controls": [
+      "radius_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:third-party-feature": {
+    "controls": {
+      "radius_mm": {
+        "type": "real",
+        "min": 1,
+        "max": 19,
+        "unit": "mm"
+      }
+    },
+    "base": {
+      "radius_mm": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10,
+      "feature": "centered cylindrical boss",
+      "boss_height_mm": 2
+    },
+    "variation_controls": [
+      "radius_mm"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:custom-property-page": {
+    "controls": {
+      "value": {
+        "type": "integer",
+        "min": 1,
+        "max": 19,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "value": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10
+    },
+    "variation_controls": [
+      "value"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:add-in-command": {
+    "controls": {
+      "value": {
+        "type": "integer",
+        "min": 1,
+        "max": 19,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "value": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10
+    },
+    "variation_controls": [
+      "value"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:custom-attribute": {
+    "controls": {
+      "value": {
+        "type": "integer",
+        "min": 1,
+        "max": 19,
+        "unit": "integer"
+      }
+    },
+    "base": {
+      "value": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10
+    },
+    "variation_controls": [
+      "value"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:embedded-object": {
+    "controls": {
+      "payload_length": {
+        "type": "integer",
+        "min": 1,
+        "max": 19,
+        "unit": "bytes"
+      }
+    },
+    "base": {
+      "payload_length": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10,
+      "payload_character": "A",
+      "mode": "embedded"
+    },
+    "variation_controls": [
+      "payload_length"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  },
+  "family:custom:third-party-storage": {
+    "controls": {
+      "payload_length": {
+        "type": "integer",
+        "min": 1,
+        "max": 19,
+        "unit": "bytes"
+      }
+    },
+    "base": {
+      "payload_length": 3
+    },
+    "constraints": [],
+    "fixed": {
+      "block_mm": [
+        40,
+        40,
+        10
+      ],
+      "top_face_z_mm": 10,
+      "payload_character": "A",
+      "storage_items": 1
+    },
+    "variation_controls": [
+      "payload_length"
+    ],
+    "notes": "Domains and fixtures are proposed research inputs, not measured vendor limits or evidence of native support. Provider availability and feature/storage persistence are observational prerequisites outside this grammar."
+  }
+}
