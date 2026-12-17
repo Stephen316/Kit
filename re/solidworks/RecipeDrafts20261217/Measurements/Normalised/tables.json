@@ -1,0 +1,3149 @@
+{
+  "draft": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+  "source_hashes": {
+    "/family:tables:bill-of-materials/saved_observations/0": "882ef3101e07d982c1c4e027146bd42fa8c980b3dd83e768ee46a52210357afd",
+    "/family:tables:bill-of-materials/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:bill-of-materials/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:bill-of-materials/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:bill-of-materials/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:bill-of-materials/reopened_observations/1": "9cd75a22ff296002e679d44db37b2b9679c132da356605e81623891c0181ebf3",
+    "/family:tables:bill-of-materials/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:bill-of-materials/driving_edit/0": "26258525e831bc24569db0cbd720a784567fd3ffd6adae21e0557a216392f3ee",
+    "/family:tables:bill-of-materials/driving_edit/1": "c0947212fa0864eed5e521a544a2d9cfe9781ef68ca84ed2ea5422c6406d1972",
+    "/family:tables:bill-of-materials/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:bill-of-materials/recompute/1": "8719691b48040c5708f6e95126e715e153fc056964a730fe699d4fb09d749291",
+    "/family:tables:bill-of-materials/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:bill-of-materials/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:bill-of-materials/restore/0": "ee81e1fdc3217d9bca029c72e72585b67c5d3766b475a93f33992983c3fb9240",
+    "/family:tables:bill-of-materials/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:bill-of-materials/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:hole-table/saved_observations/0": "70c11d037b240ed5a97d86c881083ee6a8aee4f9d0693747d27c879a2cd09107",
+    "/family:tables:hole-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:hole-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:hole-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:hole-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:hole-table/reopened_observations/1": "c3f783afa8108ed506d1ae83f1f6a32c13e267a20ce6171c407cdaa164f441b4",
+    "/family:tables:hole-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:hole-table/driving_edit/0": "763f082dd347df3b8082746b2134f8c2771ced3274fa93e4233eda83b2cfac46",
+    "/family:tables:hole-table/driving_edit/1": "02e02aae45f38cee35d20e1c7f83f5aed6de2f72fc8344ba54da41fea2f118e8",
+    "/family:tables:hole-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:hole-table/recompute/1": "afa95851d79ce630003fb43343aa20420fccd2eeef14c30aedd5258aa91fd0b5",
+    "/family:tables:hole-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:hole-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:hole-table/restore/0": "440b905a9386526e383ed389dd2de4f175d5ce6c1fcea1afc500dd37ffc4d12b",
+    "/family:tables:hole-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:hole-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:revision-table/saved_observations/0": "105c070f54034841b5414cb555ec769d43fa350b323a09b7ea42efcfb378e57e",
+    "/family:tables:revision-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:revision-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:revision-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:revision-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:revision-table/reopened_observations/1": "b346cce03d79ae94508de788735b655ea90289d973952aa82a7835c9b8685eeb",
+    "/family:tables:revision-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:revision-table/driving_edit/0": "5aa0bdd735ab9de0f34194ee284c17318ac1b0d153ad87c01e34038cfe80112d",
+    "/family:tables:revision-table/driving_edit/1": "9cc1a4fc93d44c0c44c056ba5e7b7a7983d38fd1ca0c2860ac2eccbf86223c49",
+    "/family:tables:revision-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:revision-table/recompute/1": "a60869b88a37da593954ef1c0d7cb1143b0aa6b219d0dc86aad2af47fcb06f97",
+    "/family:tables:revision-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:revision-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:revision-table/restore/0": "03b31b9469e818e4a1df19215f24597199c1319f2e398b684e768221611f63a9",
+    "/family:tables:revision-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:revision-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:general-table/saved_observations/0": "e214d80a3da2719fa672bcd0088d171072ea08ae419a61980c938ebfe4e6081d",
+    "/family:tables:general-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:general-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:general-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:general-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:general-table/reopened_observations/1": "9ffe9ec480b5c59e48a441cc979b694b8c74e6b9caf9cea62dedd2d1e798c07f",
+    "/family:tables:general-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:general-table/driving_edit/0": "64cfd6cea0f2c815a915736527e8de141577be5b66ce310df235c068d5051d7c",
+    "/family:tables:general-table/driving_edit/1": "2e6ce8869f38733e261f6178de9ea273c6612f2e0b609c57ebd46f3f837dc2e3",
+    "/family:tables:general-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:general-table/recompute/1": "dec462502a8fb3d37f3d3c025bbd82fcf6dab3e117663f15f9ec794694e54f02",
+    "/family:tables:general-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:general-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:general-table/restore/0": "3d2dbdba0d22f1847cd485d33b97c82b72146d532d25db7bd8c0b4dac2c7abe9",
+    "/family:tables:general-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:general-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:weldment-cut-list-table/saved_observations/0": "486ad83a7c69907af7bd2f6f4afaa6e1ee26091d3266cf539edf86eab49ea250",
+    "/family:tables:weldment-cut-list-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:weldment-cut-list-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:weldment-cut-list-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:weldment-cut-list-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:weldment-cut-list-table/reopened_observations/1": "ff84dcc50556f50c472147df9d5be7ed7c906cb37477c17dec43bb7c0425c064",
+    "/family:tables:weldment-cut-list-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:weldment-cut-list-table/driving_edit/0": "b4d2fc7fcd6a9d93c379ae011540b5d7b44254b50932e6dd35cb106fe2af86c4",
+    "/family:tables:weldment-cut-list-table/driving_edit/1": "ce6a046a1d92da43d8a53f7de90723c3aa09f48afc29d1a791516b423fbb579b",
+    "/family:tables:weldment-cut-list-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:weldment-cut-list-table/recompute/1": "ddd8084d8ffcca4d9dead9e79b5d81f1dc68ba348ecf30f0f810f983055e715c",
+    "/family:tables:weldment-cut-list-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:weldment-cut-list-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:weldment-cut-list-table/restore/0": "de77b501cf5a07629d600c5696335af59d6e24672428b1cac79faaddeb6f961d",
+    "/family:tables:weldment-cut-list-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:weldment-cut-list-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:bend-table/saved_observations/0": "ef49a5d769a1d15cc61ca322122ee237949d473ae6fbb8b63ef0b6d017e8548a",
+    "/family:tables:bend-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:bend-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:bend-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:bend-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:bend-table/reopened_observations/1": "0aa703869287f5d450b1bf06b3da648aa6e134a3a2300d241f7b6d80e358c4e3",
+    "/family:tables:bend-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:bend-table/driving_edit/0": "81ab68352fb9a58aca9b94c5c404aeb80ab9c861bd00b83714d5a8de3c8647e6",
+    "/family:tables:bend-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:bend-table/recompute/1": "c6a7f26b8e4d9df5d152c62fa5bed7859f435b85bb07ee8df4f3463f6836dbc5",
+    "/family:tables:bend-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:bend-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:bend-table/restore/0": "fb24cd3581a03d698bb5cbf7eb5344e00641b5c1f41ae23c295f17df83a09b56",
+    "/family:tables:bend-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:bend-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:punch-table/saved_observations/0": "bf5dbea56645656eea0f6609dd886d41aa4a06c3fab7891f9791bbfad6f3b1b4",
+    "/family:tables:punch-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:punch-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:punch-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:punch-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:punch-table/reopened_observations/1": "20ad0ad2c32edcd844f34eeffaa908a1879bd83c609aabfb812c08291f546ccc",
+    "/family:tables:punch-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:punch-table/driving_edit/0": "75a8112f7d83c79479befb9bd9c9143247d404a42a5e915840ce6968282c8a16",
+    "/family:tables:punch-table/driving_edit/1": "02e02aae45f38cee35d20e1c7f83f5aed6de2f72fc8344ba54da41fea2f118e8",
+    "/family:tables:punch-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:punch-table/recompute/1": "a96820a0f6b252b2de869c38c2ec22007ce7470bb6730abf41aeccdc1c1f7f01",
+    "/family:tables:punch-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:punch-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:punch-table/restore/0": "6c7e610e4a374f744f779f4b2ceba2b0dd4d188fbb5e0d40501591995df262fe",
+    "/family:tables:punch-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:punch-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:weld-table/saved_observations/0": "e68487bc212f4429f61990937fe7ea1b4a5cacd5bd2513cb7fcee8cb784d18dd",
+    "/family:tables:weld-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:weld-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:weld-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:weld-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:weld-table/reopened_observations/1": "0b6d2ef6569d79ca11e7c772330dbb5a883fa8e38fabcc689f3e61bf91a851cd",
+    "/family:tables:weld-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:weld-table/driving_edit/0": "9a94e7f85cf9839d3e65ba693158b67682607252e8859f4f5e7d19ddc688a22a",
+    "/family:tables:weld-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:weld-table/recompute/1": "c2e146e9809b00de1a5802d8bda88ff24f96dc1f6cc2a4aff71a5505a9d1ef8f",
+    "/family:tables:weld-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:weld-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:weld-table/restore/0": "c1f7e3f5ae41cb68206fe995b79ae19a521234c62ee35ef29bbcf2346f74435c",
+    "/family:tables:weld-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:weld-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:title-block-table/saved_observations/0": "17cf9952baecb9b2340f44e2bdfc18add0467ae4183a5d926cd4b1d88fae5d39",
+    "/family:tables:title-block-table/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:title-block-table/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:title-block-table/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:title-block-table/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:title-block-table/reopened_observations/1": "046a0604b29e1f2c7fc84f1136ef134fe91ae925fee1391942de1da2978162c6",
+    "/family:tables:title-block-table/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:title-block-table/driving_edit/0": "c6641f571a60e788b55fc05912e203b7e63aec13702413724994d27c54bfac3d",
+    "/family:tables:title-block-table/driving_edit/1": "c4d91f24e1dfeaf1cdd6975e17de331b20e1919b3aef3979832063ca415adc59",
+    "/family:tables:title-block-table/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:title-block-table/recompute/1": "5d16f3c5b70bb3800c90832cc46673ddbc18f922fb22eae2645ece9890827d65",
+    "/family:tables:title-block-table/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:title-block-table/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:title-block-table/restore/0": "c8bed45618942ba56dd1c3dab821420d7693d8ea5b1451147491cb63d0abe2d0",
+    "/family:tables:title-block-table/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:title-block-table/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:design-table-display/saved_observations/0": "acfe8336692bed6a9e49119192204e7981a1cfb39c335d4d8d3ae7c126705768",
+    "/family:tables:design-table-display/saved_observations/1": "3976aa998c04a9d2eec6072228620f8740acefd0b953aed1994c98be40d4e7b4",
+    "/family:tables:design-table-display/saved_observations/2": "feea3cc500a6698fbd650c9cc3e801d4ea064a15a9f97a58be578e8f801fabdc",
+    "/family:tables:design-table-display/saved_observations/3": "87132b09600e908c14f176f902281a7b9e966a01e9111dcfc0dc1f98dedffad7",
+    "/family:tables:design-table-display/reopened_observations/0": "3b1cc6682785cdb28900d6768b026dedcdf87aae418f6d85509506126bee19de",
+    "/family:tables:design-table-display/reopened_observations/1": "1d653086fe1b6a1a894a78f1c362a7579e5a6a9642ff7b5cd20e693e07b10a65",
+    "/family:tables:design-table-display/reopened_observations/2": "5236ae955e7eca897d4a77a930ed045520186783ea24732151d4313c839eef58",
+    "/family:tables:design-table-display/driving_edit/0": "1b12a5d158575267abd599e09cf2ae972de90ca2d0e3141aafb7bcac84494a2d",
+    "/family:tables:design-table-display/driving_edit/1": "9ed78f0a44f3b0589889cb2e64bbc0e4612f3d37b7867e88d89663b959757b98",
+    "/family:tables:design-table-display/recompute/0": "7e09c0fd55a0798ce7b81a4a60600544b82a8c6d2ad5dbfc717f314796c9cffd",
+    "/family:tables:design-table-display/recompute/1": "6b3ee03f2d3fe422e319bbf6d6fc6ce05783506b14214baeee6ccf6bdc6ac528",
+    "/family:tables:design-table-display/recompute/2": "f30032519b2a1be4a67d4ea8c78973b288d40b78c77c5f27323b0349abda3f6c",
+    "/family:tables:design-table-display/recompute/3": "08f939469a50d882525a3475ee95ec3c753783e7ca41a118905ba1bebb5dd270",
+    "/family:tables:design-table-display/restore/0": "2bf65a2b78601255783b4922e01f31c58df9eea67e7a346a672f4e989f960af0",
+    "/family:tables:design-table-display/restore/1": "f990d276db100b549ee10cdbac91e4121b16f475704bb58f2297b76e1dc1165c",
+    "/family:tables:design-table-display/restore/2": "c624cf87a5a32d1dc51528f64d2c5c64fae7741e7f87968876239d4641a83443",
+    "/family:tables:weld-table/setup/1": "87f5c837bddf0befa7f1f2030721c0784948c986677d007b4d2aee11d30c1b27",
+    "/family:tables:hole-table/setup/1": "7956429e0827c1426b25871ab6e92086a755297069f1f86ef520d7f003010d93",
+    "/family:tables:punch-table/setup/1": "9a84ba8c6deb1ea7bb79167528954f10745b06db14570399456724df9586f1f5"
+  },
+  "definitions": [
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-recomputed-first_driving_length",
+      "phase": "recomputed",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "component_width_mm+12"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-restored-first_driving_length",
+      "phase": "restored",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "component_width_mm+1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-recomputed-first_quantity",
+      "phase": "recomputed",
+      "quantity": "first_quantity",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "observation_id": "normalised-restored-first_quantity",
+      "phase": "restored",
+      "quantity": "first_quantity",
+      "unit": "count",
+      "expected": {
+        "value": 2
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-recomputed-first_position_x",
+      "phase": "recomputed",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-recomputed-first_position_y",
+      "phase": "recomputed",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-restored-first_position_x",
+      "phase": "restored",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-restored-first_position_y",
+      "phase": "restored",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-edited-original_depth",
+      "phase": "edited",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-edited-original_volume",
+      "phase": "edited",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-recomputed-original_depth",
+      "phase": "recomputed",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-recomputed-original_volume",
+      "phase": "recomputed",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-restored-original_depth",
+      "phase": "restored",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-restored-original_volume",
+      "phase": "restored",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 8000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.008,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-recomputed-first_description",
+      "phase": "recomputed",
+      "quantity": "first_description",
+      "unit": "text",
+      "expected": {
+        "value": "Edited-01"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "observation_id": "normalised-restored-first_description",
+      "phase": "restored",
+      "quantity": "first_description",
+      "unit": "text",
+      "expected": {
+        "value": "Change-01"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-edited-original_depth",
+      "phase": "edited",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-edited-original_volume",
+      "phase": "edited",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-recomputed-original_depth",
+      "phase": "recomputed",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-recomputed-original_volume",
+      "phase": "recomputed",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-restored-original_depth",
+      "phase": "restored",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-restored-original_volume",
+      "phase": "restored",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 8000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.008,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-recomputed-first_quantity",
+      "phase": "recomputed",
+      "quantity": "first_quantity",
+      "unit": "count",
+      "expected": {
+        "value": 13
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "observation_id": "normalised-restored-first_quantity",
+      "phase": "restored",
+      "quantity": "first_quantity",
+      "unit": "count",
+      "expected": {
+        "value": 1
+      },
+      "comparison": "absolute",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "normalised-recomputed-first_driving_length",
+      "phase": "recomputed",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+13"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "observation_id": "normalised-restored-first_driving_length",
+      "phase": "restored",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "member_length_mm+1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "normalised-recomputed-first_physical_angle",
+      "phase": "recomputed",
+      "quantity": "first_physical_angle",
+      "unit": "degrees",
+      "expected": {
+        "value": 75
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "observation_id": "normalised-restored-first_physical_angle",
+      "phase": "restored",
+      "quantity": "first_physical_angle",
+      "unit": "degrees",
+      "expected": {
+        "value": 90
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-recomputed-first_position_x",
+      "phase": "recomputed",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-recomputed-first_position_y",
+      "phase": "recomputed",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "value": 27
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-restored-first_position_x",
+      "phase": "restored",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "value": 15
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-restored-first_position_y",
+      "phase": "restored",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "value": 20
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-edited-original_depth",
+      "phase": "edited",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-edited-original_volume",
+      "phase": "edited",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/driving_edit/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-recomputed-original_depth",
+      "phase": "recomputed",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 17
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-recomputed-original_volume",
+      "phase": "recomputed",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 13600
+      },
+      "comparison": "absolute",
+      "tolerance": 0.0136,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-restored-original_depth",
+      "phase": "restored",
+      "quantity": "original_depth",
+      "unit": "mm",
+      "expected": {
+        "value": 10
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-restored-original_volume",
+      "phase": "restored",
+      "quantity": "original_volume",
+      "unit": "mm^3",
+      "expected": {
+        "value": 8000
+      },
+      "comparison": "absolute",
+      "tolerance": 0.008,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-recomputed-linked_title",
+      "phase": "recomputed",
+      "quantity": "linked_title",
+      "unit": "text",
+      "expected": {
+        "value": "Edited-01"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "observation_id": "normalised-restored-linked_title",
+      "phase": "restored",
+      "quantity": "linked_title",
+      "unit": "text",
+      "expected": {
+        "value": "Original-01"
+      },
+      "comparison": "exact",
+      "tolerance": 0,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "normalised-recomputed-first_driving_length",
+      "phase": "recomputed",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "base_width_mm+8"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/recompute/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "observation_id": "normalised-restored-first_driving_length",
+      "phase": "restored",
+      "quantity": "first_driving_length",
+      "unit": "mm",
+      "expected": {
+        "expression": "base_width_mm+1"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "observation_id": "normalised-saved-first_weld_span",
+      "phase": "saved",
+      "quantity": "first_weld_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/setup/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "observation_id": "normalised-reopened-first_weld_span",
+      "phase": "reopened",
+      "quantity": "first_weld_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "observation_id": "normalised-restored-first_weld_span",
+      "phase": "restored",
+      "quantity": "first_weld_span",
+      "unit": "mm",
+      "expected": {
+        "expression": "weld_length_mm"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/restore/0"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-saved-first_position_x",
+      "phase": "saved",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "15"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/setup/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-saved-first_position_y",
+      "phase": "saved",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "expression": "20"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/setup/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-reopened-first_position_x",
+      "phase": "reopened",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "15"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "observation_id": "normalised-reopened-first_position_y",
+      "phase": "reopened",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "expression": "20"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-saved-first_position_x",
+      "phase": "saved",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "15"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/setup/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-saved-first_position_y",
+      "phase": "saved",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "expression": "20"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/setup/1"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-reopened-first_position_x",
+      "phase": "reopened",
+      "quantity": "first_position_x",
+      "unit": "mm",
+      "expected": {
+        "expression": "15"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "observation_id": "normalised-reopened-first_position_y",
+      "phase": "reopened",
+      "quantity": "first_position_y",
+      "unit": "mm",
+      "expected": {
+        "expression": "20"
+      },
+      "comparison": "absolute",
+      "tolerance": 0.01,
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/reopened_observations/2"
+      },
+      "status": "unverified"
+    }
+  ],
+  "gaps": [
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/driving_edit/1"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bill-of-materials",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bill-of-materials/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/driving_edit/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:hole-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:hole-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/driving_edit/1"
+      },
+      "reasons": [
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:revision-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:revision-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/driving_edit/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/driving_edit/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:general-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:general-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/driving_edit/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/driving_edit/1"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/recompute/1"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weldment-cut-list-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weldment-cut-list-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/driving_edit/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:bend-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:bend-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/driving_edit/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:punch-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:punch-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/driving_edit/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:weld-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:weld-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/driving_edit/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:title-block-table",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:title-block-table/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "saved",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/saved_observations/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/reopened_observations/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/reopened_observations/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "reopened",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/reopened_observations/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/driving_edit/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "edited",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/driving_edit/1"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/recompute/0"
+      },
+      "reasons": [
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/recompute/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/recompute/2"
+      },
+      "reasons": [
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "recomputed",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/recompute/3"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/restore/0"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/restore/1"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    },
+    {
+      "scope_id": "family:tables:design-table-display",
+      "phase": "restored",
+      "source": {
+        "path": "re/solidworks/RecipeDrafts20261217/Drafts/tables.draft.json",
+        "pointer": "/family:tables:design-table-display/restore/2"
+      },
+      "reasons": [
+        "Source-specific identity, graph, diagnostic or control values require independent readings not expressible as fixed expectations.",
+        "Conditional or multiple lifecycle states require separate applicability and checkpoint selection, which the definition format does not encode.",
+        "A max(absolute, relative) tolerance or case-dependent comparison cannot be represented generally by one fixed numeric tolerance.",
+        "Remaining measured quantities must be reconciled against this passage; the definitions are a partial extraction."
+      ]
+    }
+  ]
+}
