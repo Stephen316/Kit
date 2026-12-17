@@ -28,3 +28,7 @@ under separate authorization.
 The [supervised qualification cycle](../../../Changes/Research/HoleSupportSupervisedCycle.md)
 can dispatch the frozen plan only with explicit pinned owner opt-in and keeps
 interrupted charges held for recovery.
+
+The [working cycle attachment](../../../Changes/Research/WorkingHoleSupportCycle.md)
+uses the pinned capture checkout and stops on repeated progress; it does not
+change qualification authorization.
