@@ -219,8 +219,16 @@ def Run(inputs, run, reader, learning=None):
     if requests:
         try:
             script = Path(__file__).parent / "Independent/CompileWorking.py"
+            readers={}
+            for doc in documents.values():
+                if doc["strict"] and doc.get("cut_read"):
+                    folder=output/doc["directory"]
+                    original=folder/"CutInput.json"
+                    Save(original,doc)
+                    readers[doc["sha256"]]=dict(receipt=str(original),receipt_sha256=Hash(original),
+                        document=str(folder/"document.json"))
             process = subprocess.run([sys.executable, "-I", "-B", script], capture_output=True,
-                                     input=json.dumps([dict(learning,working_reader=reader,p04_replay_cache=str(run.parent.parent/"Rules"/"P04Replay"),extrusion_intents=str(run.parent.parent/"Rules"/"ExtrusionIntents"),mass_rules=str(run.parent.parent/"Rules"/"Mass")),requests]).encode(), timeout=600)
+                                     input=json.dumps([dict(learning,working_documents=readers,working_reader=reader,p04_replay_cache=str(run.parent.parent/"Rules"/"P04Replay"),extrusion_intents=str(run.parent.parent/"Rules"/"ExtrusionIntents"),mass_rules=str(run.parent.parent/"Rules"/"Mass")),requests]).encode(), timeout=600)
             if process.returncode:
                 raise ValueError(process.stderr.decode(errors="replace")[-500:])
             batch = json.loads(process.stdout)
@@ -230,6 +238,17 @@ def Run(inputs, run, reader, learning=None):
                 if doc.get("cut_read") and cut.get("contract")=="conditional-cut":
                     from Independent.WorkingCut import BindCut
                     doc["cut_projection"]=BindCut(doc,cut)
+                    qualified=cut.get("validation",{}).get("targets",{}).get(doc["sha256"])
+                    if qualified:
+                        if qualified.get("status")=="held":
+                            doc["cut_validation"]=qualified
+                        elif (qualified.get("source")==doc["sha256"] and qualified.get("document")==doc["document"]
+                              and qualified.get("owner")==doc["cut_projection"].get("owner")
+                              and Hash(Path(doc["source"]))==doc["sha256"]
+                              and Hash(output/doc["directory"]/"document.json")==doc["document"]):
+                            doc["cut_validation"]=qualified
+                        else:
+                            doc["cut_validation"]=dict(status="held",reason="working cut binding changed")
                     Save(output / doc["directory"] / "receipt.json",doc)
                 measured=batch.get("measured_boss",{}).get("results",{}).get(doc["sha256"])
                 if measured:

@@ -72,6 +72,8 @@ for source, item in data["documents"].items():
             rows.append("  measured boss depth " + json.dumps(dict(owner=boss["owner"],value_m=boss["native_depth_m"],build=boss["build"],status=boss["status"])))
         else:
             rows.append("  boss comparison " + boss["status"] + " " + boss.get("reason",""))
+    if "cut_validation" in item:
+        rows.append("  cut validation " + json.dumps(item["cut_validation"]))
     if "cut_projection" in item:
         rows.append("  cut " + json.dumps(item["cut_projection"]))
     if "projection" in item:

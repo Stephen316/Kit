@@ -359,8 +359,10 @@ if __name__=="__main__":
     cut=batch["experiments"].get("P04",{})
     if spec.get("cut_owner") and cut.get("contract")=="conditional-cut":
         try:
+            from WorkingReports import CutProfile
+            profile=CutProfile(spec["cut_owner"],cut,spec.get("working_documents",{}))
             result=subprocess.run([sys.executable,"-I","-B",here/"RunCutPair.py"],
-                input=json.dumps([spec["cut_owner"],cut,str(path),spec["build"]]).encode(),
+                input=json.dumps([profile,cut,str(path),spec["build"]]).encode(),
                 capture_output=True,timeout=420)
             Require(result.returncode==0,result.stderr.decode(errors="replace")[-400:])
             cut["validation"]=json.loads(result.stdout)
@@ -370,6 +372,8 @@ if __name__=="__main__":
         try:
             subset={k:spec[k] for k in ("working_reader","extrusion_owner","extrusion_intents")}
             subset["blind_owner"]=spec.get("blind_owner",{"capture_budget":0})
+            subset["baseline"]=spec["baseline"]
+            subset["blind_source_evidence"]=spec.get("blind_source_evidence",[])
             task={k:batch[k] for k in ("extrusions","capture_root","experiments")}
             task["experiments"]={k:{"findings":v["findings"]} for k,v in batch["experiments"].items()
                                  if v.get("mode")=="competing_controls"}
