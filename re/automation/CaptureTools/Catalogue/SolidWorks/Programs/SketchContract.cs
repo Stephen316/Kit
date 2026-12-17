@@ -13,6 +13,13 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"sk-trim",new string[0]},
+        {"sk-extend",new string[0]},
+        {"sk-split",new string[0]},
+        {"sk-move",new string[0]},
+        {"sk-copy",new string[0]},
+        {"sk-rotate",new string[0]},
+        {"sk-scale",new string[0]},
         {"dim-arc-length",new[]{"arc_length_mm"}},
         {"dim-ordinate",new string[0]},
         {"dim-driven",new[]{"width_mm","height_mm"}},
@@ -46,6 +53,13 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"sk-trim","637dd33c1e8d0770d6efc555dc19c21a0b5d697d7b2eed37d4ab3424e2e42055"},
+        {"sk-extend","a19332a18e6c301a17491e82a1b4491a1dad592d5606b831d754c579514ba3b1"},
+        {"sk-split","73e5b65829313d0212bf3a2f314173fc5c1a22031ffc8f72a43d8c0ff9f23293"},
+        {"sk-move","8c68e1f906cf3f98d311e53ec340d776dd328fa4ce2ed11a95f8468805625a9b"},
+        {"sk-copy","dbc842c5c11e4c491d98e7145f8983ccb5df1ba7c0d9b1599cd19c82bd53a55e"},
+        {"sk-rotate","5c1f59d7609159df7c4b2dce105880e6196a38dba37167a36d6acea63c9120f6"},
+        {"sk-scale","5e272236d1875972650193785784733605ebca9a1b6be799388487f6e8dbe097"},
         {"dim-arc-length","4aa86a7d29ed573452ccaf37586e21a290b73d3fe5a730f7d11412459dd7faac"},
         {"dim-ordinate","4c08f99639c2e146e89930d8206d75ac3893d6254c2c14b382b113b7c4b2c588"},
         {"dim-driven","aea679f71fa4383fd0a6a082e22754a6e1e485827726bca5ebb00ddd00b011da"},

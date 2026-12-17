@@ -3077,3 +3077,5 @@ The [angular and radial sketch dimension catalogue](../../Changes/Research/Infer
 The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.
 
 The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
+
+The [seedless sketch edit catalogue](../../Changes/Research/Inference/SeedlessSketchEditCatalogue.md) covers seven written operations with reopened geometry checks; native capture remains pending.

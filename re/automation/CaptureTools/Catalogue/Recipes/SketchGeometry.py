@@ -42,7 +42,23 @@ def SketchGeometry(Recipe, Params):
 
     Area, Regions = None, 0
     Points = []
-    if Recipe == "dim-arc-length":
+    if Recipe == "sk-trim":
+        Line((0,0),(20,20))
+        Line((0,20),(10,10))
+    elif Recipe == "sk-extend":
+        Line((20,0),(20,20))
+        Line((0,10),(20,10))
+    elif Recipe == "sk-split":
+        Line((0,0),(15,0))
+        Line((15,0),(30,0))
+    elif Recipe == "sk-rotate":
+        Line((0,0),(0,20))
+    elif Recipe in ("sk-move", "sk-copy", "sk-scale"):
+        Bounds = {"sk-move": [(5,5,15,15)], "sk-copy": [(0,0,10,10),(15,0,25,10)], "sk-scale": [(0,0,20,20)]}[Recipe]
+        for Left,Bottom,Right,Top in Bounds:
+            Chain([(Left,Bottom),(Right,Bottom),(Right,Top),(Left,Top)],True)
+        Area, Regions = sum((Right-Left)*(Top-Bottom) for Left,Bottom,Right,Top in Bounds), len(Bounds)
+    elif Recipe == "dim-arc-length":
         Angle = Params["arc_length_mm"] / 10
         Arc((0,0),(10,0),(10*cos(Angle),10*sin(Angle)),10,Angle)
         Entities[-1]["midpoint_mm"] = [10*cos(Angle/2),10*sin(Angle/2),0]

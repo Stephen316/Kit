@@ -66,7 +66,48 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="dim-arc-length") {
+            if(new[]{"sk-trim","sk-extend","sk-split","sk-move","sk-copy","sk-rotate","sk-scale"}.Contains(Recipe)) {
+                if(Recipe=="sk-trim") {
+                    SketchLine(Document,0,0,20,20);
+                    SketchLine(Document,0,20,20,0);
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.015,.005,0,false,0,null,0),"Select trim side");
+                    Check(Manager.SketchTrim(0,0,0,0),"Trim selected line to intersection");
+                } else if(Recipe=="sk-extend") {
+                    var Boundary=SketchLine(Document,20,0,20,20); SketchRelation(Document,"sgFIXED",Boundary);
+                    SketchLine(Document,0,10,10,10);
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.009,.010,0,false,0,null,0),"Select extend side");
+                    Check(Manager.SketchExtend(0,0,0),"Extend selected line to boundary");
+                } else if(Recipe=="sk-split") {
+                    var Line=SketchLine(Document,0,0,30,0);
+                    Manager.AddToDB=false; Document.ClearSelection2(true); Select(Line);
+                    Line.SplitEntity(.015,0,0,0,0,0);
+                } else {
+                    var Selected=new List<ISketchSegment>();
+                    if(Recipe=="sk-rotate") Selected.Add(SketchLine(Document,0,0,20,0));
+                    else {
+                        var Coordinates=new[]{new[]{0.0,0.0},new[]{10.0,0.0},new[]{10.0,10.0},new[]{0.0,10.0}};
+                        for(int Index=0;Index<4;Index++) Selected.Add(SketchLine(Document,Coordinates[Index][0],Coordinates[Index][1],Coordinates[(Index+1)%4][0],Coordinates[(Index+1)%4][1]));
+                    }
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    foreach(var Segment in Selected) Select(Segment,true);
+                    if(Recipe=="sk-move") Document.Extension.MoveOrCopy(false,1,false,0,0,0,.005,.005,0);
+                    else if(Recipe=="sk-copy") Document.Extension.MoveOrCopy(true,1,false,0,0,0,.015,0,0);
+                    else if(Recipe=="sk-rotate") Document.Extension.RotateOrCopy(false,1,false,0,0,0,0,0,1,Math.PI/2);
+                    else Document.Extension.ScaleOrCopy(false,1,0,0,0,2);
+                }
+                var Result=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                int Expected=Recipe=="sk-copy"?8:Recipe=="sk-move" || Recipe=="sk-scale"?4:Recipe=="sk-rotate"?1:2;
+                Check(Result.Length==Expected,"Edited sketch segment count differs");
+                foreach(var Segment in Result) {
+                    if(Recipe=="sk-extend" && Math.Abs(Segment.GetLength()-.020)<1e-8) {
+                        var Line=SketchInterface<ISketchLine>(Segment);
+                        if(Math.Abs(Line.IGetStartPoint2().X-.020)<1e-8 && Math.Abs(Line.IGetEndPoint2().X-.020)<1e-8) continue;
+                    }
+                    SketchRelation(Document,"sgFIXED",Segment);
+                }
+            } else if(Recipe=="dim-arc-length") {
                 double Length=Millimetres(Params,"arc_length_mm"), Radius=.010, Sweep=Length/Radius;
                 var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Sweep),Radius*Math.Sin(Sweep),0,1);
                 Check(Segment!=null,"Create arc-length dimension target");
