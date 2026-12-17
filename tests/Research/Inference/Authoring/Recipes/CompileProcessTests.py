@@ -121,7 +121,7 @@ def CheckDocuments(TmpPath: FilePath) -> None:
 
 
 # controller replay must isolate a rejected prerequisite from the independent drawing
-def CheckDocumentJobs(TmpPath: FilePath) -> None:
+def CheckDocJobs(TmpPath: FilePath) -> None:
     Script = KRepoRoot / "re/automation/InferenceGrid/Authoring/CheckDocumentJobs.py"
     Result = RunProcess(
         [PythonExe, "-I", "-B", str(Script)],
