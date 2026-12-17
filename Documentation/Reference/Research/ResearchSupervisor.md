@@ -588,3 +588,5 @@ See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusi
 See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusions/TimelineClassLearning.md) for the training split, candidate fields and sketch-only checks.
 
 See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingOwnerTransfer.md) for per-file sketch, mirror and extrusion results.
+
+For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/WorkingComponentLibraries.md).
