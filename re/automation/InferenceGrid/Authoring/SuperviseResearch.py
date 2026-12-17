@@ -413,6 +413,55 @@ def Parts(config, settings, output, children, attempts):
                 summary=f"{count}/{len(rows)} paired part documents, unqualified")
 
 
+def ComponentCheck(settings, workers, output):
+    from AssemblyReads import Hash
+    parts = settings["part_reads"]
+    assemblies = settings["assembly_reads"]
+    Require(all(parts[k] == assemblies[k] for k in ("revision","manifest_sha256","root")),
+            "component comparison requires the same reader and corpus")
+    index = Load(output/"Parts.json")
+    Require(index["config"]==digest(settings) and index["status"]=="settled", "part roster not settled")
+    results = {}
+    seen = set()
+    for key, worker in workers.items():
+        if not key.startswith("assembly_read_") or worker["state"]!="research":
+            continue
+        folder = Path(worker["detail"]).parent
+        receipt = folder/"receipt.json"
+        marker = Load(output/("Verified-"+folder.name.removeprefix("Assembly-")+".json"))["result"]
+        Require(Hash(receipt)==marker["receipt"] and Hash(folder/"document.json")==marker["document"],
+                "assembly changed before component check")
+        report = json.loads(ReadBytes(receipt,256*1024*1024))
+        for item in report["linked_sources"]:
+            source = item["source"]
+            if source["format_id"]!="solidworks.sldprt":
+                continue
+            name = source["path"]
+            row = index["entries"].get(name,{})
+            identity = digest([worker["source"],item["path"]])
+            Require(identity not in results, "duplicate component reference")
+            match = False
+            if row.get("state")=="research":
+                root = output/("Part-"+row["token"])/"First"
+                proof = row["result"]
+                match = (item["digest_serialization"]=="compact_sorted_json_ensure_ascii"
+                         and item["document_sha256"]==proof["linked_sha256"]
+                         and source["sha256"]==proof["source_sha256"]
+                         and Hash(root/"document.json")==proof["document"]
+                         and Hash(root/"receipt.json")==proof["receipt"])
+            results[identity]=dict(assembly=worker["source"], component=name, path=item["path"],
+                                   digest=item["document_sha256"], matched=match)
+            if match:
+                seen.add(name)
+    total = len(results)
+    matched = sum(r["matched"] for r in results.values())
+    path = output/"ComponentChecks.json"
+    Publish(path,dict(config=digest(settings),results=results,unique=len(seen),matched=matched,
+                      native_acceptance="not_established",portable_complete=False))
+    return dict(state="research" if total and matched==total else "held",detail=str(path),
+                summary=f"{matched}/{total} component links match {len(seen)} standalone parts")
+
+
 def Supervise(config):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -526,6 +575,12 @@ def Supervise(config):
             state["updated"] = time.time()
             if not any(w["state"] in ("starting", "running", "waiting for native owner")
                        for w in state["workers"].values()):
+                if "part_reads" in settings and "assembly_reads" in settings:
+                    try:
+                        Require("detail" in state["workers"]["part_reads"], "no verified part roster")
+                        state["workers"]["component_checks"] = ComponentCheck(settings,state["workers"],output)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+                        state["workers"]["component_checks"] = dict(state="held",summary=str(exc)[:160])
                 state["status"] = "settled"
             Publish(prior_run, state)
             Dashboard(output, state)

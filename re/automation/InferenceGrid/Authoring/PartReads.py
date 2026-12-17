@@ -37,6 +37,24 @@ def Inputs(spec):
     return root, manifest["source_revision"], {name:roster[name] for name in names}
 
 
+def LinkedDigest(directory, asset):
+    from convert.adapters.solidworks.Core.Adapter import SemanticShaTwo, KSourceSemanticShaTwoFive
+    from interchange.document.Models.DocumentModel import CadDocument
+    raw = ReadBytes(directory/"First"/"document.json", 64*1024*1024)
+    value = json.loads(raw)
+    source = value["source"]
+    metadata = value["metadata"]
+    Require(source["path"] == "<memory>" and source["sha256"] == asset["sha256"]
+            and source["format_id"] == "solidworks.sldprt" and metadata["kit.research_read_status"]=="unqualified",
+            "part identity differs from asset")
+    before = dict(value, metadata={k:v for k,v in metadata.items() if k != "kit.research_read_status"})
+    Require(SemanticShaTwo(CadDocument.from_json(json.dumps(before))) == metadata[KSourceSemanticShaTwoFive],
+            "standalone source semantic hash changed")
+    source["path"] = asset["path"]
+    metadata[KSourceSemanticShaTwoFive] = SemanticShaTwo(CadDocument.from_json(json.dumps(value)))
+    return sha256(json.dumps(value, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
 def Pair(directory, spec, revision, asset, sdk):
     pair = []
     for side in ("First", "Second"):
@@ -56,7 +74,9 @@ def Pair(directory, spec, revision, asset, sdk):
         pair.append(dict(document=r["neutral_sha256"], receipt=sha256(raw).hexdigest(),
                          counts=r["counts"], fingerprint=r["fingerprint"]))
     Require(pair[0] == pair[1], "independent part reads disagree")
-    return pair[0]
+    linked=LinkedDigest(directory,asset)
+    Require(Hash(directory/"First"/"document.json")==pair[0]["document"],"part changed during link projection")
+    return dict(pair[0],linked_sha256=linked,source_sha256=asset["sha256"])
 
 
 def Frame(process):
@@ -104,6 +124,7 @@ def Run(config, expected):
     Guard(config,settings)
     spec = settings["part_reads"]
     root, revision, roster = Inputs(spec)
+    sys.path.insert(0,str(root/"src"))
     output = Path(settings["output"]).resolve(strict=True)
     index = output/"Parts.json"
     with closing(sqlite3.connect(output/"Parts.sqlite3",timeout=0)) as owner, ExitStack() as stack:
