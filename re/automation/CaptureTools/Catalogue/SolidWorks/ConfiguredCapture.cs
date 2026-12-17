@@ -174,6 +174,7 @@ public sealed partial class SolidWorksCapture
             return;
         }
         Check(phase=="first" || phase=="second", "Configured authoring requires first or second phase");
+        CheckPrerequisites(configuration);
         var configured=Configuration(configuration);
         var owned=application as ISldWorks;
         Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
@@ -224,6 +225,7 @@ public sealed partial class SolidWorksCapture
                 Write(receipt,received);
             }
             Check(Hash(configuration)==pin, "Configured authoring input changed during execution");
+            CheckPrerequisites(configuration);
             completed=true;
         } catch(Exception error) {
             failure=error;
