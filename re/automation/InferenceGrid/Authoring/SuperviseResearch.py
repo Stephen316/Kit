@@ -533,6 +533,8 @@ def Supervise(config):
                                 if info["state"] in ("drained", "active", "held"))
         state = dict(pid=os.getpid(), config=digest(settings), snapshot=snapshot,
                      workers={}, status="running", native_acceptance="not_established")
+        if settings.get("document_index"):
+            Publish(output/"Documents.json",dict(config=digest(settings),state="running",documents={}))
         while True:
             if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
                     or Load(config) != settings):
@@ -627,11 +629,24 @@ def Supervise(config):
                         state["workers"]["assembly_dependencies"]=Run(settings,state["workers"],output)
                     except (KeyError,ValueError,TypeError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
                         state["workers"]["assembly_dependencies"]=dict(state="held",summary=str(exc)[:160])
+                if settings.get("document_index"):
+                    from DecodeJob import collect
+                    from AssemblyReads import Hash
+                    report=collect(settings,state["workers"],output)
+                    Clean(ROOT,settings["revision"])
+                    if (guard/"Stop.json").exists() or ReadBytes(guard/"Status.json")!=raw or Load(config)!=settings:
+                        state["status"]="stopped"
+                        Publish(prior_run,state)
+                        return
+                    index=output/"Documents.json"
+                    Publish(index,report)
+                    state["workers"]["document_index"]=dict(state=report["state"],detail=str(index),
+                        sha256=Hash(index),summary=f"{len(report['documents'])} paired documents, {len(report['holds'])} holds")
                 state["status"] = "settled"
             Publish(prior_run, state)
             Dashboard(output, state)
             if state["status"] == "settled":
-                return
+                return state
             time.sleep(20)
 
 
