@@ -1,0 +1,246 @@
+{
+  "baseline": "7467f4220b5fa878c675521ec0845996ab0292af065ceb19d8d5c061ef3fb0bd",
+  "capture_authorized": false,
+  "capture_revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+  "control_exposure_version": 2,
+  "discovery": {
+    "catalogue_sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
+    "modes": {
+      "discovery": {
+        "inventory": {
+          "missing_executable_builder": 189,
+          "missing_written_recipe": 325,
+          "ready": 10,
+          "reserved_capture_mode": 61
+        },
+        "samples": 62
+      },
+      "holdout": {
+        "inventory": {
+          "missing_executable_builder": 189,
+          "missing_written_recipe": 325,
+          "ready": 5,
+          "reserved_capture_mode": 66
+        },
+        "samples": 47
+      },
+      "qualification": {
+        "inventory": {
+          "missing_executable_builder": 189,
+          "missing_written_recipe": 325,
+          "ready": 56,
+          "reserved_capture_mode": 15
+        },
+        "samples": 87
+      }
+    },
+    "native_acceptance": "not_established",
+    "refusals": 6,
+    "scheduling_revision": "899f00f8bd7b8fe5cbde75ca51b66daa4d9234a5",
+    "schema_version": 1,
+    "source_trees": {
+      "discovery": "2f88c382ca7781f12bd97c99e3fa7d6771ef3eca5cb506e24bfb52da85f862a4",
+      "holdout": "2f88c382ca7781f12bd97c99e3fa7d6771ef3eca5cb506e24bfb52da85f862a4",
+      "qualification": "2f88c382ca7781f12bd97c99e3fa7d6771ef3eca5cb506e24bfb52da85f862a4"
+    }
+  },
+  "freeze_revision": "c6d248f66551e2b423bb9b33fcb90d85b6db5140",
+  "held": [
+    "P03",
+    "P04",
+    "extrude-offset-start",
+    "hole-simple",
+    "move-body",
+    "revolve-two-direction",
+    "scale-body",
+    "switch/P03",
+    "switch/extrude-offset-start",
+    "switch/extrude-thin",
+    "switch/extrude-two-direction",
+    "switch/extrude-up-to"
+  ],
+  "legacy_supervisor": {
+    "revision": "244ce807e3961d5b573f7fe893e2d3080c54971b",
+    "status": "settled",
+    "workers": {
+      "advice": {
+        "state": "gated",
+        "summary": "0 runtime requests"
+      },
+      "qualified_read_0": {
+        "sha256": "d96411290d29d44a7e16000f5d0accd5073981974fbefa040d774da479cbb88e",
+        "state": "research",
+        "summary": "hole-simple: 1 independently checked fields"
+      },
+      "qualified_read_1": {
+        "sha256": "9c74d85e5ddacf50fb36ee0433efb9abc22915d539f2e1cd156bc5c2064efc8f",
+        "state": "research",
+        "summary": "move-body: 1 independently checked fields"
+      },
+      "qualified_read_2": {
+        "sha256": "77057c29efaaa84cc1a8288cd6a8b99f01e7530a49a3650fe3d4b8f2c9c32d70",
+        "state": "research",
+        "summary": "revolve-two-direction: 2 independently checked fields"
+      },
+      "qualified_read_3": {
+        "sha256": "9e8cadb4239679aa95387fbe516643d29df0b291ae968f3760112de2cfb128a3",
+        "state": "research",
+        "summary": "scale-body: 1 independently checked fields"
+      }
+    }
+  },
+  "modes": {
+    "holdout": 2,
+    "qualification": 6
+  },
+  "native_acceptance": "not_established",
+  "parked": {
+    "P03": "recipe remains excluded, failed or parked",
+    "P04": "recipe remains excluded, failed or parked",
+    "extrude-offset-start": "recipe remains excluded, failed or parked",
+    "switch/P03": "recipe remains excluded, failed or parked",
+    "switch/extrude-offset-start": "recipe remains excluded, failed or parked",
+    "switch/extrude-thin": "recipe remains excluded, failed or parked",
+    "switch/extrude-two-direction": "recipe remains excluded, failed or parked",
+    "switch/extrude-up-to": "recipe remains excluded, failed or parked"
+  },
+  "plan_hashes": [
+    "2c625d6c822c2fd94dbcf72199e2576ad6716b8282bbce4d79e33533e7c6fe55",
+    "e0234978cfcb30e5292f187a8aef19ded56ce1891ffdb9173bc0f7eed053af9f",
+    "b89a1cf5fd6d4195a6dbca09b07637b8d933106862430538a0ed6a24a448e1fa",
+    "a9dde62ab0381c046fd29c2b2f4f2a0af8dfa1f6e81f134b492360b93339af93",
+    "841f750af534085bf1a8ce0d5a93e501489d92b2211a860818c3000ebf053157",
+    "e41968fc8c78f13906de64e31ef10b6937f6fdab9b78621be6e0f2e1ad91fb6f",
+    "a79a0ed11d577c88ee54f555f10980abca67bee98decc17b5607571d7d1fff40",
+    "e511f39f47db76129be393f2936b59acb4d3bc54a7be2081ade77fdc1f8dd0e2"
+  ],
+  "planned_slots": [
+    "hole-simple",
+    "move-body",
+    "revolve-two-direction",
+    "scale-body"
+  ],
+  "prior_case_counts": {
+    "P03": 0,
+    "P04": 0,
+    "extrude-offset-start": 0,
+    "hole-simple": 2,
+    "move-body": 3,
+    "revolve-two-direction": 3,
+    "scale-body": 3,
+    "switch/P03": 0,
+    "switch/extrude-offset-start": 0,
+    "switch/extrude-thin": 0,
+    "switch/extrude-two-direction": 0,
+    "switch/extrude-up-to": 0
+  },
+  "projection": {
+    "contrasts": [
+      {
+        "contradictions": [],
+        "encoding": "float64le",
+        "evidence_sha256": "ee7658d99e72a7aabe9830334bf483311b78e6abff38b85003490679afcbbeb7",
+        "next_action": "independent_validation_required",
+        "operation_field": "D1",
+        "parameter": "angle_deg",
+        "qualified": false,
+        "reader_location": [
+          26,
+          1073
+        ],
+        "recipe": "draft-neutral",
+        "remaining": [
+          [
+            26,
+            1073
+          ],
+          [
+            26,
+            1611
+          ]
+        ],
+        "results": {
+          "solidworks:0041ee77095ad0ae": "2e679d34d6371924b5227d91849bc7320a88499a5fb4f900d5de9c3a6c6def8f",
+          "solidworks:26dbdd21ed3f1436": "99dc9204a2c1a4e8e84e6b38d0395cc28a8338302268e60fffdd99c150dda77f",
+          "solidworks:6fae1496e59450de": "7bb131b9dd58b865b6e764d0b171056e4a70821347f9af4ca26ae612ff1c7a4f"
+        },
+        "seed": "solidworks:0041ee77095ad0ae",
+        "steps": [],
+        "transform": "radians"
+      }
+    ],
+    "discovery": {
+      "solidworks:0041ee77095ad0ae": {
+        "candidates": 20,
+        "matches": [
+          [
+            26,
+            1073
+          ],
+          [
+            26,
+            1611
+          ]
+        ],
+        "original": "ce72594323eaaf251a2255885ef7800d49cbbce59b3a1678726c28c903cb328f",
+        "result": "2e679d34d6371924b5227d91849bc7320a88499a5fb4f900d5de9c3a6c6def8f",
+        "sources": {
+          "baseline-a": "17218d246f7e6949bb4a00cd3d17be9226fe5fa6526eee12315b56d490db5400",
+          "baseline-b": "91224b458cee548ae0b0dfa873d5a0dfed3da365994d562586f149f0d9bcb31e",
+          "edit-angle_deg-3.675": "d2ed8aa4cbf5200d9932c372c457e7a777f32ca4ecdcd0264cedbe4b98ef38cd",
+          "units-inch": "21f5f946bdda67197bac413b6642cf09b486afc7f1c4a218d3abd37989082d00"
+        }
+      },
+      "solidworks:26dbdd21ed3f1436": {
+        "candidates": 17,
+        "matches": [
+          [
+            26,
+            1073
+          ],
+          [
+            26,
+            1611
+          ]
+        ],
+        "original": "781bb37fe9dd4672b45a81d4f543075f63c4f7ebd1c211ee5ef621589ee3d559",
+        "result": "99dc9204a2c1a4e8e84e6b38d0395cc28a8338302268e60fffdd99c150dda77f",
+        "sources": {
+          "baseline-a": "1c51fcdf922393ad0320fb308e8877bb5e6dcabd296269b42c431e091ff80a57",
+          "baseline-b": "8ec14c0d7d6e7448291368a670c78442af55c963e1a3c3378f77f20b86e824eb",
+          "edit-angle_deg-5.25": "20a8e81a76701c75c014ab7b2da6cb6855d56f1a9bdccbd578e80427ca848e04",
+          "units-inch": "2e63117c2c9748f3735b6a3922ef8b5eb3caeee9c8c6bc16d11aeb2e11a3ef49"
+        }
+      },
+      "solidworks:6fae1496e59450de": {
+        "candidates": 23,
+        "matches": [
+          [
+            26,
+            1073
+          ],
+          [
+            26,
+            1611
+          ]
+        ],
+        "original": "3869d559a7bf9be4c86d5ee27be9f026ba450a1fc1ba5715a38418b80922b63f",
+        "result": "7bb131b9dd58b865b6e764d0b171056e4a70821347f9af4ca26ae612ff1c7a4f",
+        "sources": {
+          "baseline-a": "f356f63c0da009e347467300587dee851ea0d5883c031d43557995d2030fd4f6",
+          "baseline-b": "ce606d156912c7380fee0d600ebecf6f996b533b22cb634688d7543ca88dc261",
+          "edit-angle_deg-6.825": "1f814c0ba7ada53bec47d2201b52f1a1f227c4e08470aeec556414dcc47454e4",
+          "units-inch": "f39a2bb7e083f665df33e29a40c33578734e8a65e534867b34cfe03c8fc97f61"
+        }
+      }
+    },
+    "revision": "899f00f8bd7b8fe5cbde75ca51b66daa4d9234a5",
+    "saves": 12
+  },
+  "qualified": [],
+  "revision": "899f00f8bd7b8fe5cbde75ca51b66daa4d9234a5",
+  "selection_sha256": "77f58ee33325e53f0215ee39fcc56a02b565a777aeca8925c353e73ff06a98b8",
+  "source_digest": "8ab3d6aee871de709f7c9f468f7f0e12a9c6c1e43bd10b7e76c8079a9e6074ba",
+  "source_pins": 412,
+  "validation_sha256": "d114e83b0a7c7a619da84ae9347215d7f5825fa2bf04b34a5aa0f2259231a3d6"
+}

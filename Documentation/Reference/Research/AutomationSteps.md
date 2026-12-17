@@ -2010,6 +2010,11 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns the combined branch `codex/sw-unified-discovery` above #702,
+including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
+records the version 2 exposure gate. Twelve rules remain held. Exit requires
+independent qualification and complete part and assembly acceptance.
+
 Codex owns unattended recipe selection, capture refill, inference and
 independent qualification on top of [#643](https://github.com/TryUniCAD/Kit/pull/643).
 [Recipe discovery](https://github.com/TryUniCAD/Kit/pull/644) supplies executable

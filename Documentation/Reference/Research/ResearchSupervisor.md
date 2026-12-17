@@ -471,3 +471,10 @@ comparison keeps the original registry admission unchanged.
 Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
 to test new P04 inputs against the measured conditional contract while keeping
 the frozen blind-depth rule held.
+
+## Discovery and control exposure
+
+[Combined workflow and evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
+covers the discovery, qualification and document routes. Use a version 2
+freeze for independent checks. Preserve all prior reservations. Older field
+receipts cannot substitute for qualification on the new baseline.
