@@ -373,3 +373,9 @@ For bounded start-offset comparisons, pass the separate SDK pin described in
 [typed offset registry comparison](../../Changes/Research/Readers/SolidWorks/TypedOffsetRegistryComparison.md).
 Use `--typed-offset-only` for that projection's verification. Its receipts explicitly record the restricted scope.
 The normal replay keeps existing projections on their original reader.
+
+## Typed offset replay
+
+Use the [separate SDK configuration](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
+to compare the typed start offset alongside the retained registry.
+The supervisor requires both reader identity and revision.

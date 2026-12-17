@@ -2082,3 +2082,10 @@ gate from #650 and precision-preserving selection from #661. The
 records the qualified subset. Exit requires fresh disjoint validation for
 every registered rule, automatic publication and complete source coverage.
 Held rules and assembly dependencies remain open.
+
+## SW-AUTO-PIPELINE supervised typed replay
+
+In Progress under the pipeline owner on codex/sw-integrated-typed-replay.
+Combines #664 and #667 above #666. The [measured replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
+reproduced all 2,698 original and typed comparisons. Exit still requires
+independent qualification for the eight held rules and full catalogue coverage.
