@@ -130,6 +130,8 @@ def Run(inputs, run, reader, learning=None):
                         if strict:
                             for proposal in work["proposals"]:
                                 recipes = sorted({plan["recipe"] for plan in proposal["planner_candidates"]})
+                                if len(recipes) != 1:
+                                    continue
                                 for recipe in recipes:
                                     if recipe == entry.get("projection", {}).get("slot"):
                                         continue
