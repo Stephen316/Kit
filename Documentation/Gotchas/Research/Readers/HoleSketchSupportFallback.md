@@ -24,3 +24,7 @@ validation controls before it can qualify a varied-height candidate.
 The [qualification owner preparation](../../../Changes/Research/HoleSupportQualificationOwner.md)
 uses full normalized case digests for durable claims and leaves native dispatch
 under separate authorization.
+
+The [supervised qualification cycle](../../../Changes/Research/HoleSupportSupervisedCycle.md)
+can dispatch the frozen plan only with explicit pinned owner opt-in and keeps
+interrupted charges held for recovery.
