@@ -30,3 +30,5 @@ See the [shared extrusion qualification marker](../../../../../Gotchas/Research/
 Use the [retained replay cache](P04ReplayCache.md) to reuse unchanged evidence across runs.
 
 Use [sealed conditional validation](SealedConditionalCutValidation.md) when both owner reports are available.
+
+Use [qualified unseen cut projection](QualifiedUnseenCutProjection.md) after the owner pair seals and the working build has evidence.
