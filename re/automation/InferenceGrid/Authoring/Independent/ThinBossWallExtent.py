@@ -147,11 +147,11 @@ def Attach(doc,source,pin):
                 values=pair["fields"]
                 definition=step.definition
                 Require(key not in attrs and doc.source.sha256==pin and values["profile_id"]==attrs["profile_native_id"]
-                        and values["wall_mode"]==definition.wall_mode and values["axial_reverse"] is definition.axial_reversed,
+                        and values["wall_mode"]==definition.WallMode and values["axial_reverse"] is definition.AxialReversed,
                         "thin feature identity differs")
-                for name,identity in (("axial_depth",definition.depth_parameter_id),
-                                      ("first_wall",definition.first_wall_parameter_id),
-                                      ("second_wall",definition.second_wall_parameter_id)):
+                for name,identity in (("axial_depth",definition.DepthParameterId),
+                                      ("first_wall",definition.FirstWallParameterId),
+                                      ("second_wall",definition.SecondWallParameterId)):
                     parameter,=[v for v in doc.parameters if v.id==identity]
                     scalar=values[name]
                     span,=parameter.provenance.spans
