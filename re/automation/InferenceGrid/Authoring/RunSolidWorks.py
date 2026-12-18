@@ -78,6 +78,8 @@ if data.get("tangent_challenge"):
     rows.append("  tangent challenge " + json.dumps(data["tangent_challenge"]))
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("mate_sources"):
+        rows.append("  mate sources " + json.dumps(item["mate_sources"]))
     if item.get("assembly_placement"):
         rows.append("  assembly placement " + json.dumps(item["assembly_placement"]))
     if item.get("library"):
@@ -94,6 +96,8 @@ for source, item in data["documents"].items():
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    for owner,support in item.get("hole_supports",{}).items():
+        rows.append("  saved hole support "+owner+" "+support["status"]+" "+json.dumps(support.get("native_reference",support.get("reason"))))
     for owner,end in item.get("hole_ends",{}).items():
         rows.append("  saved hole end "+owner+" "+end["status"]+" "+end.get("termination",end.get("reason","")))
         if end.get("depth_mm") is not None:

@@ -87,6 +87,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
     holes=[]
     hole_ends={}
+    hole_supports={}
     if strict and source.suffix.lower()==".sldprt":
         from interchange.history import HoleFeature
         holes=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Cut" and not s.suppressed
@@ -138,6 +139,15 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             attrs=step.attributes
             if step.id in holes:
                 try:
+                    from HoleTypedSupport import Extract as ReadSupport
+                    support=ReadSupport(source.read_bytes())
+                    if (support["source"]!=expected or Hash(source)!=expected or support["hole"]!=step.id
+                            or support["sketch"]!=step.sketch_id):
+                        raise ValueError("working sketch-hole support differs")
+                    hole_supports[step.id]=support
+                except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                    hole_supports[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
+                try:
                     from SketchHoleDepthSpec import Project as HoleDepth
                     ending=HoleDepth(source,expected,attrs["native_object_id"])
                     if ending["status"]=="held":
@@ -181,7 +191,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends}))
+    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports}))
 
 
 def Save(path, value):
@@ -732,6 +742,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
+    from WorkingMateSources import Attach as LinkMateSources
+    LinkMateSources(documents,errors,output,Hash,Save)
     if learning and current_challenge and report.get("face_calibration",{}).get("status")=="prepared":
         try:
             from Independent.WorkingFaceOccurrence import Attach as Calibrate

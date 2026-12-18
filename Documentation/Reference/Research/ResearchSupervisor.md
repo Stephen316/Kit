@@ -644,3 +644,5 @@ Use the [combined hole qualification owner](../../Changes/Research/Inference/Wor
 Source attestation checks the active sketch, hole and face capture configurations in batches. A matching report locates evidence only. Reopening checks and the pinned owner claim remain required.
 
 A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance under `hole_ends`. Through-all has no blind depth. Inspect `depth_hold` if only the ending could be decoded. Independent approval still needs varied native controls.
+
+Use [working mate sources](../../Changes/Research/Inference/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
