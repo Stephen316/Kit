@@ -1,0 +1,5 @@
+﻿# Seedless sketch edit catalogue
+
+The SOLIDWORKS qualification catalogue compiles the written `sk-trim`, `sk-extend`, `sk-split`, `sk-move`, `sk-copy`, `sk-rotate` and `sk-scale` cases. Each creates its stated initial sketch, invokes the corresponding native edit method, then fixes the resulting segments. The existing independent reopen gate checks exact expected endpoint coordinates, segment count, construction state, constraint state, regions and area. These written cases have no dimension edits. Seed-dependent edit cases and parameterized fillet and offset remain outside this slice.
+
+The complete configured C# capture source compiled against the installed interop assembly without launching SOLIDWORKS. Offline recipe compilation checked all seven baselines, expected counts and areas; altered endpoints were rejected. Native edit outcomes, solver state and independently reopened measurements remain unverified and mismatches must hold capture. No native acceptance is claimed. Scaling and copying can change sketch relations; see [the transformation gotcha](../../../../Gotchas/Research/Recipes/Sketches/SketchTransformationRelations.md).

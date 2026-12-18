@@ -17,7 +17,7 @@ Replayed 40 previously reopened archives from eight disjoint training-owned case
 
 Registry publication and target CAD acceptance are open. This task made no vendor calls.
 
-[Typed hole sketch visitor](../../../TypedHoleSupportReference.md), [owned diameter](SketchHoleOwnedDiameter.md), and [sketch-to-world transform direction](../../../../../Gotchas/Research/Supervisor/CaptureGuard/SketchHoleModelToSketchPlacement.md).
+[Typed hole sketch visitor](../../../Holes/TypedHoleSupportReference.md), [owned diameter](SketchHoleOwnedDiameter.md), and [sketch-to-world transform direction](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Sketches/SketchHoleModelToSketchPlacement.md).
 
 Run RunSolidWorks.py on a supported simple-hole part and inspect
 `solidworks.research_simple_hole.placement` in the feature timeline.

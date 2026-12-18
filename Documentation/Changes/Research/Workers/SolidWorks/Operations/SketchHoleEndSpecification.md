@@ -17,4 +17,4 @@ Replayed eight token-disjoint `hole-simple` cases and 40 archives using read-onl
 
 The challenge cases were training-owned and disjoint from derivation. Fresh independent qualification, registry publication and target CAD acceptance remain open. No vendor process was called for this replay.
 
-[Sketch-hole end records extend past the feature name span](../../../../../Gotchas/Research/Supervisor/CaptureGuard/SketchHoleEndBeyondFeatureName.md).
+[Sketch-hole end records extend past the feature name span](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Sketches/SketchHoleEndBeyondFeatureName.md).

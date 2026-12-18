@@ -42,6 +42,6 @@ An isolated process refused six unsupported option sets and one altered
 proposal. The separate top-level `--prepare-only` attempt timed out.
 No native calls or ledger writes occurred.
 
-See the [through-all depth alias](../../../../../Gotchas/Research/Supervisor/CaptureGuard/P04ThroughAllDepthAlias.md).
+See the [through-all depth alias](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Authoring/ThroughCutThroughAllDepthAlias.md).
 
 See [working cut routing](../../../Workers/SolidWorks/Extrusions/WorkingConditionalCutRoute.md) for the batch entry point.

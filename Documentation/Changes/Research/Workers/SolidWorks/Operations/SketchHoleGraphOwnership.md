@@ -15,4 +15,4 @@ The working and frozen readers each replayed 40 authentic saved parts across eig
 
 The retained native controls used a terminal hole root. A genuine vendor-saved control with a later modeling root is still required to qualify the nonterminal path. Registry publication and target CAD acceptance are open. This task made no vendor calls.
 
-[Original end specification](SketchHoleEndSpecification.md), [owned blind depth](SketchHoleOwnedDepth.md), and [sketch-hole root boundary](../../../../../Gotchas/Research/Supervisor/CaptureGuard/SketchHoleRootEndBeforeStreamEnd.md).
+[Original end specification](SketchHoleEndSpecification.md), [owned blind depth](SketchHoleOwnedDepth.md), and [sketch-hole root boundary](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Sketches/SketchHoleRootEndBeforeStreamEnd.md).

@@ -11,4 +11,4 @@ Both pinned readers matched 60 retained saves from six disjoint native cases, wi
 - Working reader `9a69314af94f9a928fee8829eb5d3a48f636e751` proof SHA-256 `40758a495f667a9d17380a31180ce1d27f6c62b65e5185b2ed8de469eec4f404`.
 - Frozen reader `4a5b2156bb94a93b696080f55a1436f877cd62a3` proof SHA-256 `bcfe0169ba5f576a5a88836266f969357120beaaef4a08ca27fb30e4ed3c9ad2`.
 
-Other wall and end modes, isolated second-wall edits, registry qualification, and target CAD acceptance are open. This task made no vendor calls. [Thin-boss depth candidate gotcha](../../../../../Gotchas/Research/Supervisor/CaptureGuard/ThinBossDepthCandidatesCanSelectWall.md).
+Other wall and end modes, isolated second-wall edits, registry qualification, and target CAD acceptance are open. This task made no vendor calls. [Thin-boss depth candidate gotcha](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Bosses/ThinBossDepthCandidatesCanSelectWall.md).

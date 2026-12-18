@@ -1,7 +1,0 @@
-﻿# Two-block combine catalogue
-
-The SOLIDWORKS qualification catalogue compiles the written `combine-add`, `combine-subtract` and `combine-common` recipes. It separately pins both the selected recipe row and the shared two-block seed row. The native authoring path creates the two overlapping blocks as separate bodies, identifies each from measured bounds and volume, and calls the combine feature API with the written operation and source roles.
-
-Reopen checks require the native combine feature and operation type, both source body references and their independent bounds and volumes, and the result body's volume, centre and bounds. Analytic expected volumes are 12,000 cubic millimetres for add and 4,000 each for subtract and common; subtract retains the left block's non-overlap. This bounded program supports only the written XY positive baseline, without keep-tools or new-component variations.
-
-The configured capture C# sources compiled against the installed SOLIDWORKS interop assembly without launching SOLIDWORKS. Offline recipe compilation checked all three expected geometries and rejected unsupported options. A synthetic process receipt exercised the comparison gate and rejected changed operation types and result volumes; it is not native evidence. Native seed creation, combine feature references, result geometry and independently reopened files remain unverified and must pass the existing capture gates. No native acceptance is claimed. See [the combine enum gotcha](../../../Gotchas/Research/Recipes/CombineOperationEnums.md).

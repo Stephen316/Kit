@@ -1,0 +1,7 @@
+﻿# Fixed solid fillet catalogue
+
+The SOLIDWORKS qualification catalogue compiles the written face, full-round and asymmetric fillet recipes against the pinned block seed. Native authoring selects the exact seed face sets or vertical edge and creates the corresponding typed simple-fillet feature. Programs support only the written XY positive baseline and have no written dimension edits.
+
+Reopen checks require a healthy native feature and seed dependency, the native fillet type, cross-section profile, asymmetric controls, selected edge or owned face sets, and independently calculated result volume, centre and bounds. The full-round source check binds both side faces and the centre face separately. Variable-radius, partial-edge, setback and FilletXpert cases remain outside this slice.
+
+The configured capture C# sources compiled against the installed SOLIDWORKS interop assembly without launching SOLIDWORKS. Offline recipe compilation computed volumes of approximately 7,965.664, 7,785.398 and 7,982.832 cubic millimetres respectively. Synthetic process receipts exercised the comparison gates and rejected altered native types and volumes; they are not native evidence. Native selection, feature creation, solver behavior and independently reopened measurements remain unverified and mismatches must hold capture. No native acceptance is claimed. See [the full-round face-set gotcha](../../../../Gotchas/Research/Recipes/Offsets/FullRoundFilletFaceSets.md).

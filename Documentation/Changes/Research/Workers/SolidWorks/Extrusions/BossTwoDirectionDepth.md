@@ -13,4 +13,4 @@ Both pinned SDK readers matched 60 archived two-direction saves across six disjo
 
 The retained native cases exercised asymmetric depths. Equal depths, alternate second end modes, independent qualification, registry publication and target CAD acceptance are open. This task made no vendor calls.
 
-[Independent boss depth owner](../../../../../Gotchas/Research/Supervisor/CaptureGuard/BossOppositeDepthOwner.md).
+[Independent boss depth owner](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Bosses/BossOppositeDepthOwner.md).

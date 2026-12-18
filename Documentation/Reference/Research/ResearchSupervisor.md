@@ -581,7 +581,7 @@ For parked P04 cases, follow [measured cut recovery](../../Changes/Research/Work
 
 For source build attribution see [working build receipts](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingBuildReceipts.md).
 
-For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
+For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/Capture/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
 
 See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredTimelineOwners.md) for per-source feature type comparisons and [cut admission](../../Changes/Research/Workers/SolidWorks/Extrusions/DisjointCutAdmission.md) for validation holds.
 
@@ -589,47 +589,47 @@ See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusio
 
 See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingOwnerTransfer.md) for per-file sketch, mirror and extrusion results.
 
-For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/WorkingComponentLibraries.md).
+For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/Assemblies/WorkingComponentLibraries.md).
 
-For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
+For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/Assemblies/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
 
-For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.
+For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/Offsets/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.
 
-For strict working parts, [working property scopes](../../Changes/Research/Inference/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
+For strict working parts, [working property scopes](../../Changes/Research/Inference/Working/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
 
-For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
+For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/Working/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
 
-For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
+For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/Bosses/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
 
-For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
+For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/Authoring/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/Offsets/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
 
-[Shared route refill](../../Changes/Research/Inference/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
+[Shared route refill](../../Changes/Research/Inference/Capture/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
 
-[Working revolve profiles](../../Changes/Research/Inference/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
+[Working revolve profiles](../../Changes/Research/Inference/Sketches/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
 
-To [resume a working read](../../Changes/Research/Inference/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.
+To [resume a working read](../../Changes/Research/Inference/Working/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.
 
-Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
+Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/Holes/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
 
-[Working feature controls](../../Changes/Research/Inference/WorkingFeatureControls.md) describes typed operation checks and independent support planning.
+[Working feature controls](../../Changes/Research/Inference/Capture/WorkingFeatureControls.md) describes typed operation checks and independent support planning.
 
-[Assembly fixation discovery](../../Changes/Research/Inference/AssemblyStateLearning.md) covers automatic case generation, controller handoff and comparison of reciprocal fixed and floating edits.
+[Assembly fixation discovery](../../Changes/Research/Inference/Assemblies/AssemblyStateLearning.md) covers automatic case generation, controller handoff and comparison of reciprocal fixed and floating edits.
 
 ### Working assembly controls
 
-Set learning.assembly_staging_host to the path and sha256 of a serial fresh-process host in the working configuration. Inspect assembly_challenge.controller in Documents.json for the durable queue and attempts. Resume the original run with --resume. Staging grants no native allowance. See [assembly staging](../../Changes/Research/Inference/AssemblyStateController.md).
+Set learning.assembly_staging_host to the path and sha256 of a serial fresh-process host in the working configuration. Inspect assembly_challenge.controller in Documents.json for the durable queue and attempts. Resume the original run with --resume. Staging grants no native allowance. See [assembly staging](../../Changes/Research/Inference/Assemblies/AssemblyStateController.md).
 
-Use [assembly reservation](../../Changes/Research/Inference/AssemblyReservation.md) for a fixed four-case owner policy. Individual batch charges are rejected for this queue.
+Use [assembly reservation](../../Changes/Research/Inference/Assemblies/AssemblyReservation.md) for a fixed four-case owner policy. Individual batch charges are rejected for this queue.
 
-The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHandoff.md) attaches a pre-existing fixed policy through learning.assembly_staging_host.owner_policy. With no policy configured the runner only stages jobs.
+The [assembly owner handoff](../../Changes/Research/Inference/Assemblies/AssemblyOwnerHandoff.md) attaches a pre-existing fixed policy through learning.assembly_staging_host.owner_policy. With no policy configured the runner only stages jobs.
 
-[Working hole depth and radius replay](../../Changes/Research/Inference/WorkingDepthAndRadius.md) describes the four-role depth challenge and proof-bound validation retries. Inspect the depth challenge in Documents.json and the separate RadiusModel.json for qualified fillets.
+[Working hole depth and radius replay](../../Changes/Research/Inference/Working/WorkingDepthAndRadius.md) describes the four-role depth challenge and proof-bound validation retries. Inspect the depth challenge in Documents.json and the separate RadiusModel.json for qualified fillets.
 
-[Working batch checkpoint order](../../Changes/Research/Inference/WorkingBatchReadAhead.md) describes the two-pass working command. Review the final report after all inputs have been read and learning has run.
+[Working batch checkpoint order](../../Changes/Research/Inference/Working/WorkingBatchReadAhead.md) describes the two-pass working command. Review the final report after all inputs have been read and learning has run.
 
-[Scalar batch routing](../../Changes/Research/Inference/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
+[Scalar batch routing](../../Changes/Research/Inference/Working/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
 
-[Exclusive native hole capture](../../Changes/Research/Inference/HoleCaptureOwnership.md) describes the shared application owner across support, depth and termination qualification.
+[Exclusive native hole capture](../../Changes/Research/Inference/Holes/HoleCaptureOwnership.md) describes the shared application owner across support, depth and termination qualification.
 
 When a termination challenge is prepared, the working runner checks the hole model against the strict source and document hashes. Inspect hole_models in the report and hole_model in the part receipt for provisional fields or a hold. The command displays the artifact name or hold reason. This step authorizes no capture.
 
@@ -639,17 +639,17 @@ The batch learner replays each exact independent case once per batch after succe
 
 Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under the same owner allowance. The hole learner challenges the saved schema-1 end mode against native simple blind and through-all controls. Inspect the per-feature `hole_ends` receipt even when learning is disabled. Inspect hole_termination_challenge for separate validation needs.
 
-Use the [combined hole qualification owner](../../Changes/Research/Inference/WorkingQualificationOwners.md) for a shared pinned capture policy. The working runner schedules P04 face calibration separately. Inspect `face_calibration_cycle` for holds and proof status. Neither profile grants capture permission on its own.
+Use the [combined hole qualification owner](../../Changes/Research/Inference/Working/WorkingQualificationOwners.md) for a shared pinned capture policy. The working runner schedules P04 face calibration separately. Inspect `face_calibration_cycle` for holds and proof status. Neither profile grants capture permission on its own.
 
 Source attestation checks the active sketch, hole and face capture configurations in batches. A matching report locates evidence only. Reopening checks and the pinned owner claim remain required.
 
 A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance under `hole_ends`. Through-all has no blind depth. Inspect `depth_hold` if only the ending could be decoded. Independent approval still needs varied native controls.
 
-Use [working mate sources](../../Changes/Research/Inference/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
+Use [working mate sources](../../Changes/Research/Inference/Assemblies/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
 
 Inspect `hole_diameters` for direct stored radial dimensions and `diameter_owner` on corroborated scalar results. A conflicting value or location holds the learned field.
 
-[Working simple hole fields](../../Changes/Research/Inference/WorkingSimpleHoleFields.md) are attached on the feature timeline under `solidworks.research_simple_hole` when the end and dimension share one source, owner and sketch. The original feature definition and qualification metadata remain intact.
+[Working simple hole fields](../../Changes/Research/Inference/Holes/WorkingSimpleHoleFields.md) are attached on the feature timeline under `solidworks.research_simple_hole` when the end and dimension share one source, owner and sketch. The original feature definition and qualification metadata remain intact.
 
 Run RunSolidWorks.py on a supported simple-hole part and inspect
 `solidworks.research_simple_hole.placement` in the feature timeline.

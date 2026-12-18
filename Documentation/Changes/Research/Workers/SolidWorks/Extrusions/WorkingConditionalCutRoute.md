@@ -27,7 +27,7 @@ No native calls or exposure updates occurred.
 
 See the [shared extrusion qualification marker](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/CutOwnerRouting.md).
 
-Use the [retained replay cache](P04ReplayCache.md) to reuse unchanged evidence across runs.
+Use the [retained replay cache](ThroughCutReplayCache.md) to reuse unchanged evidence across runs.
 
 Use [sealed conditional validation](SealedConditionalCutValidation.md) when both owner reports are available.
 

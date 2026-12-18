@@ -3052,120 +3052,120 @@ Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked 
 
 Owner: Codex research integration worker. Scope: retain the source heads listed in the [research delivery consolidation](../../Changes/Research/Integration/ResearchDeliveryConsolidation.md) in [PR #600](https://github.com/TryUniCAD/Kit/pull/600), including capture, readback, recipe, loader and sketch research. Dependencies: the original source histories and separately owned reader and operations deliveries. Exit: verified current source-head ancestry and traceable supersession, followed by current-revision CI, configured review, and each original task's independent evidence. The research union does not complete native or production acceptance. Project GraphQL synchronization was rate limited; updating and reading back affected cards and delivery links remains pending.
 
-Working-file research can retain [held case bindings](../../Changes/Research/Inference/WorkingHeldCaseBindings.md) in run-local receipts after its challenge is saved. These predictions do not release supervisor holds or authorize capture.
+Working-file research can retain [held case bindings](../../Changes/Research/Inference/Capture/WorkingHeldCaseBindings.md) in run-local receipts after its challenge is saved. These predictions do not release supervisor holds or authorize capture.
 
-For working mirror-body sources, the [source-specific mirror comparison](../../Changes/Research/Inference/WorkingMirrorNativeComparison.md) can distinguish a raw decode from a match to that exact archive's retained training receipt. Neither result establishes independent qualification or native conversion acceptance.
+For working mirror-body sources, the [source-specific mirror comparison](../../Changes/Research/Inference/Working/WorkingMirrorNativeComparison.md) can distinguish a raw decode from a match to that exact archive's retained training receipt. Neither result establishes independent qualification or native conversion acceptance.
 
-The offline [missing-component challenge](../../Changes/Research/Inference/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
+The offline [missing-component challenge](../../Changes/Research/Inference/Assemblies/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
 
-Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.
+Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/Assemblies/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.
 
-The [assembly dependency metadata cross-check](../../Changes/Research/Inference/AssemblyDependencyMetadataCrossCheck.md) can reject candidates whose saved creation or configuration fields conflict. Matching fields do not prove native component revision identity.
+The [assembly dependency metadata cross-check](../../Changes/Research/Inference/Assemblies/AssemblyDependencyMetadataCrossCheck.md) can reject candidates whose saved creation or configuration fields conflict. Matching fields do not prove native component revision identity.
 
-The [assembly source placement and mate audit](../../Changes/Research/Inference/AssemblySourcePlacementAudit.md) reports saved transform and selector coverage, with an optional comparison against a pinned serialized document. It does not qualify binary placement or mate topology.
+The [assembly source placement and mate audit](../../Changes/Research/Inference/Assemblies/AssemblySourcePlacementAudit.md) reports saved transform and selector coverage, with an optional comparison against a pinned serialized document. It does not qualify binary placement or mate topology.
 
-The opt-in [working assembly placement receipt](../../Changes/Research/Inference/WorkingAssemblyPlacementReceipt.md) binds that audit to a strict working read without changing holds or acceptance.
+The opt-in [working assembly placement receipt](../../Changes/Research/Inference/Assemblies/WorkingAssemblyPlacementReceipt.md) binds that audit to a strict working read without changing holds or acceptance.
 
-The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.
+The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/Bosses/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.
 
-The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.
+The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/Sketches/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.
 
-The [ellipse and parabola sketch builders](../../Changes/Research/Inference/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.
+The [ellipse and parabola sketch builders](../../Changes/Research/Inference/Sketches/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.
 
-The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.
+The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/Sketches/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.
 
-The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.
+The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/Sketches/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.
 
-The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
+The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/Sketches/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
 
-The [seedless sketch edit catalogue](../../Changes/Research/Inference/SeedlessSketchEditCatalogue.md) covers seven written operations with reopened geometry checks; native capture remains pending.
+The [seedless sketch edit catalogue](../../Changes/Research/Inference/Sketches/SeedlessSketchEditCatalogue.md) covers seven written operations with reopened geometry checks; native capture remains pending.
 
-The [two-block combine catalogue](../../Changes/Research/Inference/TwoBlockCombineCatalogue.md) binds add, subtract and common to separately pinned seed and recipe rows with native source and result checks; native capture remains pending.
+The [two-block combine catalogue](../../Changes/Research/Inference/Authoring/TwoBlockCombineCatalogue.md) binds add, subtract and common to separately pinned seed and recipe rows with native source and result checks; native capture remains pending.
 
-The [delete and copy body catalogue](../../Changes/Research/Inference/DeleteCopyBodyCatalogue.md) binds native feature, source and individual result checks; the cut-dialog keep-body recipe remains held.
+The [delete and copy body catalogue](../../Changes/Research/Inference/Authoring/DeleteCopyBodyCatalogue.md) binds native feature, source and individual result checks; the cut-dialog keep-body recipe remains held.
 
-The [fixed solid chamfer catalogue](../../Changes/Research/Inference/FixedSolidChamferCatalogue.md) covers four written chamfer definitions with source topology and result checks; native capture remains pending.
+The [fixed solid chamfer catalogue](../../Changes/Research/Inference/Authoring/FixedSolidChamferCatalogue.md) covers four written chamfer definitions with source topology and result checks; native capture remains pending.
 
-The [fixed solid fillet catalogue](../../Changes/Research/Inference/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
+The [fixed solid fillet catalogue](../../Changes/Research/Inference/Offsets/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
 
-The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.
+The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/Authoring/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.
 
-Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/SketchCornerAndPathCatalogue.md).
+Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/Sketches/SketchCornerAndPathCatalogue.md).
 
-Qualification-only sketch mirror builders and their current evidence are described in [Sketch mirror catalogue](../../Changes/Research/Inference/SketchMirrorCatalogue.md).
+Qualification-only sketch mirror builders and their current evidence are described in [Sketch mirror catalogue](../../Changes/Research/Inference/Sketches/SketchMirrorCatalogue.md).
 
-Qualification-only triangle, segmentation and circular sketch pattern builders are described in [Planar sketch and pattern qualification](../../Changes/Research/Inference/PlanarSegmentCircularSketchCatalogue.md).
+Qualification-only triangle, segmentation and circular sketch pattern builders are described in [Planar sketch and pattern qualification](../../Changes/Research/Inference/Sketches/PlanarSegmentCircularSketchCatalogue.md).
 
-The editable qualification-only linear sketch pattern is described in [Editable linear sketch pattern qualification](../../Changes/Research/Inference/EditableLinearSketchPatternCatalogue.md).
+The editable qualification-only linear sketch pattern is described in [Editable linear sketch pattern qualification](../../Changes/Research/Inference/Sketches/EditableLinearSketchPatternCatalogue.md).
 
-Qualification-only 3d polyline and spline builders are described in [3d polyline and spline qualification](../../Changes/Research/Inference/ThreeDimensionalAndSplineSketchCatalogue.md).
+Qualification-only 3d polyline and spline builders are described in [3d polyline and spline qualification](../../Changes/Research/Inference/Sketches/ThreeDimensionalAndSplineSketchCatalogue.md).
 
-The qualification-only editable split-body builder is described in [Editable split-body qualification](../../Changes/Research/Inference/EditableSplitBodyCatalogue.md).
+The qualification-only editable split-body builder is described in [Editable split-body qualification](../../Changes/Research/Inference/Authoring/EditableSplitBodyCatalogue.md).
 
-The qualification-only feature-mirror builder is described in [Feature mirror pattern qualification](../../Changes/Research/Inference/FeatureMirrorPatternCatalogue.md).
+The qualification-only feature-mirror builder is described in [Feature mirror pattern qualification](../../Changes/Research/Inference/Authoring/FeatureMirrorPatternCatalogue.md).
 
-Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/MoveAndOffsetFaceCatalogue.md).
+Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/Offsets/MoveAndOffsetFaceCatalogue.md).
 
-Qualification-only delete and fill face builders are described in [Delete and fill face qualification](../../Changes/Research/Inference/DeleteAndFillFaceCatalogue.md).
+Qualification-only delete and fill face builders are described in [Delete and fill face qualification](../../Changes/Research/Inference/Authoring/DeleteAndFillFaceCatalogue.md).
 
-The qualification-only delete and patch face builder is described in [Delete and patch face qualification](../../Changes/Research/Inference/DeletePatchFaceCatalogue.md).
+The qualification-only delete and patch face builder is described in [Delete and patch face qualification](../../Changes/Research/Inference/Authoring/DeletePatchFaceCatalogue.md).
 
-The qualification-only rotate-face builder is described in [Rotate face qualification](../../Changes/Research/Inference/RotateFaceCatalogue.md).
+The qualification-only rotate-face builder is described in [Rotate face qualification](../../Changes/Research/Inference/Authoring/RotateFaceCatalogue.md).
 
-The qualification-only sheet base flange builder is described in [Sheet metal base flange qualification](../../Changes/Research/Inference/SheetMetalBaseFlangeCatalogue.md).
+The qualification-only sheet base flange builder is described in [Sheet metal base flange qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalBaseFlangeCatalogue.md).
 
-The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetalParametersCatalogue.md).
+The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalParametersCatalogue.md).
 
-The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetalTabCatalogue.md).
+The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalTabCatalogue.md).
 
-The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qualification](../../Changes/Research/Inference/SolidToSheetCatalogue.md).
+The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qualification](../../Changes/Research/Inference/SheetMetal/SolidToSheetCatalogue.md).
 
-The qualification-only sheet cross-break builder is described in [Sheet metal cross-break qualification](../../Changes/Research/Inference/SheetMetalCrossBreakCatalogue.md).
+The qualification-only sheet cross-break builder is described in [Sheet metal cross-break qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalCrossBreakCatalogue.md).
 
-The qualification-only sheet edge-flange builder is described in [Sheet metal edge flange qualification](../../Changes/Research/Inference/SheetMetalEdgeFlangeCatalogue.md).
+The qualification-only sheet edge-flange builder is described in [Sheet metal edge flange qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalEdgeFlangeCatalogue.md).
 
-The qualification-only sheet flat-pattern builder is described in [Sheet metal flat pattern qualification](../../Changes/Research/Inference/SheetMetalFlatPatternCatalogue.md).
+The qualification-only sheet flat-pattern builder is described in [Sheet metal flat pattern qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlatPatternCatalogue.md).
 
-Qualification-only flattened state and visible bend-line cases are described in [Flattened state and bend-line qualification](../../Changes/Research/Inference/SheetMetalFlattenAndBendLinesCatalogue.md).
+Qualification-only flattened state and visible bend-line cases are described in [Flattened state and bend-line qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlattenAndBendLinesCatalogue.md).
 
-The qualification-only sheet flat-configuration builder is described in [Sheet metal flat configuration qualification](../../Changes/Research/Inference/SheetMetalFlatConfigurationCatalogue.md).
+The qualification-only sheet flat-configuration builder is described in [Sheet metal flat configuration qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlatConfigurationCatalogue.md).
 
-Qualification-only sheet unfold and fold builders are described in [Sheet metal unfold and fold qualification](../../Changes/Research/Inference/SheetMetalUnfoldFoldCatalogue.md).
+Qualification-only sheet unfold and fold builders are described in [Sheet metal unfold and fold qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalUnfoldFoldCatalogue.md).
 
-The `sm-break-corner` qualification route records the pinned sheet seed, typed source face, chamfer distance and independently checked corner planes and mass after reopening. Its written 5 mm baseline and 4 mm edit have offline compiler and synthetic-receipt checks only; native execution remains unverified. See [the change entry](../../Changes/Research/Inference/SheetBreakCornerQualification.md).
+The `sm-break-corner` qualification route records the pinned sheet seed, typed source face, chamfer distance and independently checked corner planes and mass after reopening. Its written 5 mm baseline and 4 mm edit have offline compiler and synthetic-receipt checks only; native execution remains unverified. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetBreakCornerQualification.md).
 
-The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetSketchedBendQualification.md).
+The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SheetSketchedBendQualification.md).
 
-The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetJogQualification.md).
+The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetJogQualification.md).
 
-The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/FaceSupportedSketchQualification.md).
+The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/FaceSupportedSketchQualification.md).
 
-The `ref-com` qualification route records a center-of-mass reference and its updated point after a driving block-width edit. Only interop compilation and synthetic receipt checks have run; native creation, point access and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/CenterOfMassReferenceQualification.md).
+The `ref-com` qualification route records a center-of-mass reference and its updated point after a driving block-width edit. Only interop compilation and synthetic receipt checks have run; native creation, point access and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/CenterOfMassReferenceQualification.md).
 
-The `sk-convert` qualification route records converted top-face lines and their defining source-edge relations on a pinned block. Only interop compilation and synthetic receipt checks have run; native relation resolution and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ConvertFaceEdgesQualification.md).
+The `sk-convert` qualification route records converted top-face lines and their defining source-edge relations on a pinned block. Only interop compilation and synthetic receipt checks have run; native relation resolution and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/ConvertFaceEdgesQualification.md).
 
-The `surface-planar` qualification route records a sketch-bounded planar sheet and its updated boundary and area after a driving width edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/PlanarSurfaceQualification.md).
+The `surface-planar` qualification route records a sketch-bounded planar sheet and its updated boundary and area after a driving width edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/PlanarSurfaceQualification.md).
 
-The `surface-offset` qualification route records a pinned seed sheet, its typed offset source, and both sheet boundaries after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/OffsetSurfaceQualification.md).
+The `surface-offset` qualification route records a pinned seed sheet, its typed offset source, and both sheet boundaries after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/OffsetSurfaceQualification.md).
 
-The `surface-extend` qualification route records a pinned seed sheet, the selected edge and typed extension, and the resulting sheet after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtendSurfaceQualification.md).
+The `surface-extend` qualification route records a pinned seed sheet, the selected edge and typed extension, and the resulting sheet after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ExtendSurfaceQualification.md).
 
-The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThickenSurfaceQualification.md).
+The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ThickenSurfaceQualification.md).
 
-The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtrudedSurfaceQualification.md).
+The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ExtrudedSurfaceQualification.md).
 
-The `revolve-surface` qualification route records a full cylindrical surface revolution, its source axis and circular boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/RevolvedSurfaceQualification.md).
+The `revolve-surface` qualification route records a full cylindrical surface revolution, its source axis and circular boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/RevolvedSurfaceQualification.md).
 
-The `sweep-boss` qualification route records its native profile and path, resulting cylinder and diameter edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/BossSweepQualification.md).
+The `sweep-boss` qualification route records its native profile and path, resulting cylinder and diameter edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Bosses/BossSweepQualification.md).
 
-The `sweep-surface` qualification route records its native profile and path and the resulting sheet boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SurfaceSweepQualification.md).
+The `sweep-surface` qualification route records its native profile and path and the resulting sheet boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SurfaceSweepQualification.md).
 
-The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting one-sided solid. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThinSweepQualification.md).
+The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting one-sided solid. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ThinSweepQualification.md).
 
-The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/CutSweepQualification.md).
+The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CutSweepQualification.md).
 
-The `sk-block-definition` and `sk-block-instance` qualification routes record a shared native block definition and, where requested, instance transforms and ownership. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SketchBlockQualification.md).
+The `sk-block-definition` and `sk-block-instance` qualification routes record a shared native block definition and, where requested, instance transforms and ownership. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SketchBlockQualification.md).
 
-The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes record their native seed and direction or placement controls alongside independently checked instance geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/GuidedFeaturePatternQualification.md).
+The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes record their native seed and direction or placement controls alongside independently checked instance geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/GuidedFeaturePatternQualification.md).
 
-The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare reopened native controls and trimmed curve geometry against their written cases. Interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ReferenceCurveQualification.md).
+The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare reopened native controls and trimmed curve geometry against their written cases. Interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferenceCurveQualification.md).

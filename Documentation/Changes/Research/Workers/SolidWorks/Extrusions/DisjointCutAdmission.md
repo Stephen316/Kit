@@ -27,4 +27,4 @@ The guard reported the Run37 cut scope hold and zero active controller
 attempts. The report exposed no pending request despite two configured
 owner slots. No owner directory, ledger write, or native call occurred.
 
-See the [scope-hold diagnostic](../../../../../Gotchas/Research/Supervisor/CaptureGuard/CutScopeHoldPrecedesActivity.md).
+See the [scope-hold diagnostic](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Authoring/CutScopeHoldPrecedesActivity.md).

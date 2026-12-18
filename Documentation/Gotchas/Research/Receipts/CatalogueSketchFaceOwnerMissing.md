@@ -18,5 +18,5 @@ contain its result. Do not start a native session solely to fill this gap
 without the applicable capture authorization.
 
 The catalogue program collector now records an optional `support_face_owner`
-receipt for future captures; see [sketch face owner receipt](../../../Changes/Research/SketchFaceOwnerReceipt.md).
+receipt for future captures; see [sketch face owner receipt](../../../Changes/Research/Sketches/SketchFaceOwnerReceipt.md).
 Existing receipts remain missing this evidence and continue to hold.

@@ -13,4 +13,4 @@ The offline replay checked 40 fresh-reopen native records produced earlier by bu
 
 In-memory edits to the exact scalar gave 2.5 and 7.5 mm without changing other bytes. Zero, negative and nonfinite values, and a depth that overflowed millimetre conversion, were refused. Native blind depth varied only in the synthetic parser checks. Fresh independent controls at distinct native depths, registry publication and target CAD acceptance are open. This task made no vendor calls.
 
-[Sketch-hole end specification](SketchHoleEndSpecification.md) and [length parameter flag and scalar](../../../../../Gotchas/Research/Supervisor/CaptureGuard/SketchHoleDepthParameterTail.md).
+[Sketch-hole end specification](SketchHoleEndSpecification.md) and [length parameter flag and scalar](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Sketches/SketchHoleDepthParameterTail.md).

@@ -17,4 +17,4 @@ Replayed 40 previously reopened archives from eight disjoint, training-owned `ho
 
 Fresh independent qualification, registry publication and target CAD acceptance are open. This task made no vendor calls.
 
-[Typed hole sketch visitor](../../../TypedHoleSupportReference.md), [owned hole depth](SketchHoleOwnedDepth.md), and [radial display value copy](../../../../../Gotchas/Research/Supervisor/CaptureGuard/SketchHoleDiameterDisplayCopy.md).
+[Typed hole sketch visitor](../../../Holes/TypedHoleSupportReference.md), [owned hole depth](SketchHoleOwnedDepth.md), and [radial display value copy](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Sketches/SketchHoleDiameterDisplayCopy.md).
