@@ -11,6 +11,38 @@ here=Path(__file__).resolve().parent
 sys.path[:0]=[str(here),str(here.parent),str(here.parents[2])]
 from ProgressCapture import Worktree
 
+def PreflightHeld(profile,batch,recipe,receipt,admission):
+    from WorkingExtrusionCapture import ReplayPlans
+    from ProgressCapture import Read
+    # A stopped owner may reproduce its offline plans, never start capture.
+    if (admission["status"]!="held" or admission.get("plan_proof")!="unavailable"
+            or admission["guard"]["live_controller_attempts"]
+            or not any(row.get("candidate")==recipe and
+                       row.get("training_comparison",{}).get("status")=="training_replay_match"
+                       for rows in batch["extrusions"]["targets"].values() for row in rows)
+            or not all(case["planned_ownership_proven"] and case["disjoint"]
+                       and case["native"]["state"]=="reserved_inactive" for case in admission["cases"])):
+        return False
+    path=Path(receipt["path"])
+    settings=Read(Path(profile["config"]),profile["sha256"])
+    identity=[receipt["sha256"],profile["sha256"],admission["snapshot"],settings["capture_revision"]]
+    for name in ("ReconcileCapturePins.py","ReplayChallenges.py","PrepareExtrusionCapture.py"):
+        identity.append(sha256((here/name).read_bytes()).hexdigest())
+    key=sha256(json.dumps(identity).encode()).hexdigest()
+    stop=path.parent/("PlanHold-"+key+".json")
+    if stop.exists():
+        receipt["plan_replay"]=dict(status="held",reason="unchanged plan replay previously failed",
+                                     capture_authorized=False)
+        return False
+    proof=ReplayPlans(profile,path,receipt["sha256"],batch["capture_root"])
+    receipt["plan_replay"]=proof
+    if proof["status"]!="plan_compatible":
+        with stop.open("x",encoding="utf-8") as stream:
+            json.dump(proof,stream)
+        return False
+    return True
+
+
 def EligiblePairs(spec, batch, registry):
     from ExtrusionAdmission import Evaluate
 
@@ -26,6 +58,11 @@ def EligiblePairs(spec, batch, registry):
         try:
             admission = Evaluate(profile, receipt["path"], receipt["sha256"], reservations, registry,
                                  working_reader=spec["working_reader"], cached_only=True)
+            if PreflightHeld(profile,batch,recipe,receipt,admission):
+                admission = Evaluate(profile,receipt["path"],receipt["sha256"],reservations,registry,
+                                     working_reader=spec["working_reader"],cached_only=True)
+                if admission["status"]!="held" or admission["plan_proof"]!="cached":
+                    raise ValueError("extrusion owner or replay proof changed during offline preparation")
         except (ValueError, KeyError, TypeError, OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError) as error:
             admission = dict(status="held", blockers=[str(error)[:240]], capture_authorized=False)
         receipt["eligibility"] = admission

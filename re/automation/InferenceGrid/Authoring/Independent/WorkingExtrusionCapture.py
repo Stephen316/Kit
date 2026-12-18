@@ -21,7 +21,7 @@ def SaveProof(directory, raw):
     return path,pin
 
 
-def CheckPlans(profile,path,pin,capture,ledger,receipt):
+def ReplayPlans(profile,path,pin,capture):
     intent=Read(path,pin)
     folder=path.parent/"Replay"
     if folder.resolve()!=folder:
@@ -32,9 +32,13 @@ def CheckPlans(profile,path,pin,capture,ledger,receipt):
     config_pin=profile["sha256"]
     proof=Reconcile(challenge,challenge_pin,capture,config,config_pin,path,pin)
     proof_path,proof_pin=SaveProof(folder,json.dumps(proof,sort_keys=True,allow_nan=False).encode())
-    receipt["plan_replay"]=dict(status=proof["status"],path=str(proof_path),sha256=proof_pin,
+    return dict(status=proof["status"],path=str(proof_path),sha256=proof_pin,
                                 guard_revision=proof["guard_revision"],capture_revision=proof["capture_revision"])
-    receipt["admission"]=Prepare(path,pin,proof_path,proof_pin,config,config_pin,
+
+
+def CheckPlans(profile,path,pin,capture,ledger,receipt):
+    proof=receipt["plan_replay"]=ReplayPlans(profile,path,pin,capture)
+    receipt["admission"]=Prepare(path,pin,Path(proof["path"]),proof["sha256"],profile["config"],profile["sha256"],
                                  min(2,profile["capture_budget"]),ledger.check_owner)
 
 
