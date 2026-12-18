@@ -1,0 +1,5 @@
+# Working face occurrence calibration
+
+`WorkingFaceOccurrence.Attach(learning, challenge, run, save, hash_file)` attaches a frozen face calibration plan to a working research run. It is disabled without an explicit automatic qualification owner, nonzero fixed budget and the pinned configuration's explicit capture authorization. It invokes the pinned `RunHoleFaceOccurrence.py` entrypoint at most five times: one step for each of four roles and one for final proof. Duplicate or out-of-order progress, interruptions and proof mismatch hold. Before accepting a proof, the attachment checks its pinned file, plan, training digest, model scope and P04-only status. The result never promotes a hole face occurrence.
+
+Call restart discovery before selecting a fresh challenge. The attachment writes `FaceOccurrenceCycle.json` in the working run and preserves an already accepted calibration proof. Offline verification exercised the disabled attachment and proof pin replay. No active native capture or positive calibration was available for this change.
