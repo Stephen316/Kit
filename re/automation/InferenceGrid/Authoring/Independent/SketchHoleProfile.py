@@ -29,9 +29,11 @@ def Typed(raw):
     sketch=sketches[0]
     steps=[f for f in doc.feature_timeline if f.sketch_id==sketch.id and f.attributes.get("native_type")=="Sketch"]
     Require(len(steps)==1 and not steps[0].suppressed and steps[0].attributes.get("native_object_id")==sketch.attributes.get("native_object_id"),"ambiguous typed hole sketch")
-    circles=[e for e in sketch.entities if e.kind.value=="circle"]
+    circles=[e for e in sketch.entities if e.kind.value=="circle" and e.construction is not True]
     Require(len(circles)==1,"ambiguous hole profile circle")
     circle=circles[0];center=[circle.geometry.center.x,circle.geometry.center.y];radius=circle.geometry.radius
+    Require(all(Close([e.geometry.center.x,e.geometry.center.y],center) for e in sketch.entities
+                if e.kind.value=="circle" and e.construction is True),"hole construction circle is not concentric")
     Require(all(type(v) in (int,float) and math.isfinite(v) for v in center) and type(radius) in (int,float)
             and math.isfinite(radius) and radius>0,"invalid typed circle")
     points=[e for e in sketch.entities if e.kind.value=="point" and Close([e.geometry.point.x,e.geometry.point.y],center)]
@@ -56,7 +58,7 @@ def Observe(case,build):
         operation=holes[0].get("operation")
         Require(isinstance(operation,dict) and operation.get("kind")=="simple_hole" and type(operation.get("diameter_m")) in (int,float)
                 and math.isclose(operation["diameter_m"]*1000,typed["diameter_mm"],rel_tol=1e-10,abs_tol=1e-9),"native hole diameter differs")
-        entities=[e for e in native["entities"] if e["type"]==1]
+        entities=[e for e in native["entities"] if e["type"]==1 and e["construction"] is not True]
         Require(len(entities)==1 and entities[0]["construction"] is False,"native hole circle ambiguous")
         circle=entities[0];t=native["model_to_sketch_transform"]
         Require(len(t)==16 and all(type(v) in (int,float) and math.isfinite(v) for v in t)
