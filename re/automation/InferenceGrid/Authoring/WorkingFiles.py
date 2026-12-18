@@ -108,7 +108,6 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             except (ValueError,TypeError,KeyError) as exc:
                 properties.update(attached=False,attachment_hold=str(exc)[:240])
                 findings.append(dict(code="property_attachment_held",message=str(exc)[:240],severity="warning"))
-    target.write_text(doc.to_json(indent=None),encoding="utf-8")
     cut=None
     if strict and any(s.attributes.get("family_code")==458 and s.attributes.get("operation_code")==2
                       for s in doc.feature_timeline):
@@ -201,7 +200,14 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_diameters":hole_diameters}))
+    bound_holes={}
+    if hole_ends:
+        from WorkingHoleFields import Attach as BindHoles
+        doc,bound_holes=BindHoles(doc,hole_ends,hole_diameters,hole_supports)
+    if Hash(source)!=expected:
+        raise ValueError("working source changed during decode")
+    target.write_text(doc.to_json(indent=None),encoding="utf-8")
+    print(json.dumps({"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

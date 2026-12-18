@@ -648,3 +648,5 @@ A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance
 Use [working mate sources](../../Changes/Research/Inference/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
 
 Inspect `hole_diameters` for direct stored radial dimensions and `diameter_owner` on corroborated scalar results. A conflicting value or location holds the learned field.
+
+[Working simple hole fields](../../Changes/Research/Inference/WorkingSimpleHoleFields.md) are attached on the feature timeline under `solidworks.research_simple_hole` when the end and dimension share one source, owner and sketch. The original feature definition and qualification metadata remain intact.
