@@ -55,6 +55,12 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":1,"surface_body_count":0,"volume_mm3":40*Area,
                 "center_of_mass_mm":[20,(162+8*19.5+Bend*(18+Delta))/Area,(9+8*6+Bend*(2-Delta))/Area],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"sheet_edge_flange"}}
+    if Operation["kind"] == "sheet_sketched_bend":
+        from math import pi
+        a=20-3*pi/8; bend=3*pi/4; delta=28/(9*pi)
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":800,
+                "center_of_mass_mm":[(a*a/2+bend*(a+delta)+a*(a+1.5))/40,10,(a*.5+bend*(2-delta)+a*(2+a/2))/40],
+                "bounds_mm":[[0,0,0],[a+2,20,a+2]],"semantic":{"operation_kind":"sheet_sketched_bend"}}
     if Operation["kind"] == "sheet_break_corner":
         Distance=Normal["parameters"]["distance_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":800-2*Distance**2,"center_of_mass_mm":[20,10,.5],

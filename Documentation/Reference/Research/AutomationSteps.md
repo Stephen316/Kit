@@ -3133,3 +3133,5 @@ The qualification-only sheet flat-configuration builder is described in [Sheet m
 Qualification-only sheet unfold and fold builders are described in [Sheet metal unfold and fold qualification](../../Changes/Research/Inference/SheetMetalUnfoldFoldCatalogue.md).
 
 The `sm-break-corner` qualification route records the pinned sheet seed, typed source face, chamfer distance and independently checked corner planes and mass after reopening. Its written 5 mm baseline and 4 mm edit have offline compiler and synthetic-receipt checks only; native execution remains unverified. See [the change entry](../../Changes/Research/Inference/SheetBreakCornerQualification.md).
+
+The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetSketchedBendQualification.md).

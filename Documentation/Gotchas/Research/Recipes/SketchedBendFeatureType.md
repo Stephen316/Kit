@@ -1,0 +1,3 @@
+# Sketched-bend feature type
+
+A sketched bend and its child bend do not have the same native feature type. `SM3dBend` exposes `ISketchedBendFeatureData`; `SketchBend` exposes `IOneBendFeatureData`. The capture identifies the former and separately checks the original line and fixed face rather than treating a child bend as the parent. See the [native feature type table](https://help.solidworks.com/2026/english/api/sldworksapi/SolidWorks.interop.sldworks~SolidWorks.interop.sldworks.IFeature~GetTypeName2.html) and the [bend insertion API](https://help.solidworks.com/2020/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertSheetMetal3dBend.html). Actual selection behavior remains unverified.

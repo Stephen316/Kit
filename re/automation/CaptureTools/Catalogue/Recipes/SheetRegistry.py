@@ -67,3 +67,9 @@ KSheetBuilders["sm-break-corner"]={"applications":("solidworks",),"modes":("qual
     "native_fields":{"distance_mm":("BreakCornerFeature","corner.distance")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("Fillet break of radius 5 (volume 800 - 4*(25 - 25*pi/4)).",),"written_edit":("distance_mm",4),
     "written_recipe_sha256":"c2fbc3d64adb09c2f8e426923fe0d96f5b478554cf458288cd14fc21855fd2d5"}
+
+KSheetBuilders["sm-sketched-bend"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_sketched_bend","extent":"none","effect":"adds","seed":"sheet",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"2308007bf2be0333daa8ba7d1f2ef23a47f789cfeed6632342030806de662874"}
