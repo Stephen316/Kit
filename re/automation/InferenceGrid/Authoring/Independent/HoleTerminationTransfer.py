@@ -21,6 +21,9 @@ from VerifyRules import CheckFrozen
 
 def Typed(raw):
     from convert import open_document
+    from convert.adapters.solidworks import SldprtArchive
+    from convert.adapters.solidworks.Core.Native import DecodeNative
+    import math
     value=TypedProfile(raw)
     doc=open_document(raw,source_format="solidworks.sldprt",strict=True,include_brep=False,include_tessellation=False)
     owners=[step for step in doc.feature_timeline if step.id==value["feature"]]
@@ -28,10 +31,25 @@ def Typed(raw):
     owner=owners[0];attrs=owner.attributes
     Require(attrs.get("native_type")=="Cut" and attrs.get("family_code")==458 and attrs.get("operation_code")==2
             and type(attrs.get("schema_code")) is int and type(attrs.get("termination_code")) is int,"unsupported typed hole operation")
+    streams=SldprtArchive.from_bytes(raw).streams
+    model=DecodeNative(streams["swXmlContents/KeyWords"],streams["Contents/Config-0-ResolvedFeatures"])
+    features=[item for item in model.features if item.object_id==attrs["native_object_id"]]
+    Require(len(features)==1 and features[0].kind=="Cut" and features[0].name==owner.name,
+            "ambiguous native sketch hole dimensions")
+    dimensions=features[0].dimensions
+    Require(len(dimensions)<=1,"unsupported compound hole dimensions")
+    if dimensions:
+        depth=dimensions[0]
+        Require(depth.kind=="depth" and depth.name=="D1" and type(depth.value_mm) in (float,int)
+                and math.isfinite(depth.value_mm) and depth.value_mm>0
+                and type(attrs.get("length_mm")) in (float,int) and math.isfinite(attrs["length_mm"]) and attrs["length_mm"]>0,
+                "inconsistent hole depth roster")
+    else:
+        Require(attrs.get("length_mm") is None,"unresolved hole depth roster")
     spans=[dict(stream=s.stream,offset=s.offset,length=s.length,record_kind=s.record_kind) for s in (owner.provenance.spans if owner.provenance else ())]
     Require(spans and all(s["stream"]=="Contents/Config-0-ResolvedFeatures" and s["length"]>0 for s in spans),"missing typed hole owner provenance")
     return dict(owner=owner.id,owner_name=owner.name,signature=dict(native_type=attrs["native_type"],family=attrs["family_code"],
-                schema=attrs["schema_code"],operation=attrs["operation_code"],termination=attrs["termination_code"]),provenance=spans)
+                schema=attrs["schema_code"],operation=attrs["operation_code"],dimension_kinds=[d.kind for d in dimensions]),provenance=spans)
 
 
 def Observe(case,build):

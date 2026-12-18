@@ -70,9 +70,17 @@ if __name__=="__main__":
     if sys.argv[1:]==["fixture"]:
         here=Path(__file__).resolve().parent
         sys.path[:0]=[str(here/"Independent"),str(here),str(here.parents[1])]
-        from WorkingTangentFixture import Attach as Prepare
         learning,challenge,run=json.load(sys.stdin)
+        variant=learning.get("tangent_fixture_variant","smooth")
+        if variant=="sharp_exit":
+            from WorkingTangentBoundary import Attach as Prepare
+        elif variant=="smooth":
+            from WorkingTangentFixture import Attach as Prepare
+        else:
+            raise ValueError("unknown tangent fixture variant")
         result=Prepare(learning,challenge,Path(run),dispatch=learning.get("tangent_owner",{}).get("automatic") is True)
+        if result is not None:
+            result["variant"]=variant
     else:
         result=Compile(*json.load(sys.stdin))
     print(json.dumps(result,allow_nan=False))

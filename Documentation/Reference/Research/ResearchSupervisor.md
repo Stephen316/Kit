@@ -636,3 +636,5 @@ When a termination challenge is prepared, the working runner checks the hole mod
 The runner records tangent_projection and offset_projection separately from provisional switches. Each linked row must match the source path, strict document and projection digest. Through-all hole models need termination evidence but can omit blind depth.
 
 The batch learner replays each exact independent case once per batch after successful verification. Every target still runs its own paired decoder processes and checks the live exposure ledger. Hole recovery retains both capture claim checks. The model now waits for support replay before binding a provisional frame.
+
+Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under the same owner allowance. The hole learner uses typed dimension kinds to challenge simple blind versus through-all controls. Inspect hole_termination_challenge for separate validation needs.
