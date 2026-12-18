@@ -95,3 +95,9 @@ KFaceEditBuilders["sweep-boss"]={"applications":("solidworks",),"modes":("qualif
     "native_fields":{"diameter_mm":("SweepProfile","profile.diameter_mm")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("Twist 90 degrees along the path.","Path with a tangent arc."),"written_edit":("diameter_mm",6),
     "written_recipe_sha256":"becffd3a316eafaa330c0886a98d9dcf2c9c0e356ecaaf2c8903e154bf74dc67"}
+
+KFaceEditBuilders["sweep-surface"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_lines",
+    "operation":"surface_sweep","extent":"none","effect":"none","seed":None,
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"817cf952d9b4382e266928e9d3be6a4a435bea58bcdada565306fb5f33fba799"}
