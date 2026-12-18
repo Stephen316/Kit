@@ -96,6 +96,16 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                and (isinstance(s.definition,HoleFeature) or getattr(s.definition,"object_data",{}).get("native_class")=="moSketchHole")]
     recovered=[]
     properties=None
+    profile=doc.metadata.get("solidworks.part_text_properties",{})
+    if (strict and source.suffix.lower()==".sldprt" and profile.get("status")=="complete"
+            and profile.get("profile")=="compatible_literal_text"):
+        sys.path.append(str(Path(__file__).parent))
+        try:
+            from Independent.WorkingProperties import LiteralProperties
+            properties=LiteralProperties(doc,source,expected)
+        except (ValueError,TypeError,SyntaxError,KeyError,OSError,ImportError,AttributeError) as exc:
+            properties=dict(status="held",reason=str(exc)[:240])
+            findings.append(dict(code="literal_scope_comparison_held",message=str(exc)[:240],severity="warning"))
     if strict and source.suffix.lower()==".sldprt" and doc.metadata.get("solidworks.part_text_properties",{}).get("status")=="unsupported":
         sys.path.append(str(Path(__file__).parent))
         from Independent.WorkingProperties import Properties, AttachScopes
@@ -171,13 +181,8 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
                     hole_supports[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
                 try:
-                    from SketchHoleDepthSpec import Project as HoleDepth
+                    from SketchHoleGraphOwner import Project as HoleDepth
                     ending=HoleDepth(source,expected,attrs["native_object_id"])
-                    if ending["status"]=="held":
-                        from SketchHoleEndSpec import Project as HoleEnd
-                        depth_hold=ending["reason"]
-                        ending=HoleEnd(source,expected,attrs["native_object_id"])
-                        ending["depth_hold"]=depth_hold
                     hole_ends[step.id]=ending
                 except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                     hole_ends[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)

@@ -213,6 +213,6 @@ def Project(path, source_sha256, owner_id):
         Require(sha256(raw).hexdigest() == source_sha256, "working sketch-hole source pin changed")
         fields = Extract(raw, owner_id)
         Require(ReadBytes(file) == raw, "working sketch-hole source changed during decode")
-        return dict(result, status="provisional", termination=fields["termination"], depth_m=fields["depth_m"], fields=fields)
+        return dict(result, status="provisional", termination=fields["termination"], depth_m=fields["depth_m"], depth_mm=fields["depth_mm"], fields=fields)
     except (ValueError, KeyError, TypeError, OSError, StructError) as error:
         return dict(result, reason=str(error)[:240])

@@ -90,7 +90,7 @@ def InvertPlacement(frame, center_local_m):
 def Extract(raw, owner_id):
     """Return the source-only hole placement for one exact native owner."""
     from HoleTypedSupport import Extract as ReadSupport, ReadSketch
-    from SketchHoleEndSpec import ReadOwned
+    from SketchHoleGraphOwner import ReadOwned
 
     end, record, data = ReadOwned(raw, owner_id)
     direction_offset = record.StartOffset + 12

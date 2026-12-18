@@ -40,7 +40,7 @@ def Feature(source,step,ending,diameter,support):
     fields=dict(status="source_only",source=source,owner=step.id,sketch=step.sketch_id,
                 diameter_mm=value,termination=mode,depth_mm=depth,publication=False,
                 native_acceptance="not_established",provenance=dict(diameter=size["provenance"],
-                termination=end["provenance"],depth=end["depth_provenance"]))
+                graph_root=end["graph_root"],termination=end["provenance"],depth=end["depth_provenance"]))
     if support.get("status")=="typed_support_candidate":
         Require(support["source"]==source and support["hole"]==step.id and support["sketch"]==step.sketch_id
                 and support["publication"] is False,"hole support owner differs")
