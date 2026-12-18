@@ -143,6 +143,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     merges=[]
     offset_switches=[]
     tangent_switches=[]
+    plane_extents={}
     directed_depths={}
     directions=[]
     mirror=None
@@ -222,9 +223,24 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             if attrs.get("termination_code")==4:
                 try:
                     from UpToPlaneEnd import Project
-                    planes.append(Project(source,expected,attrs["native_object_id"]))
+                    reference=Project(source,expected,attrs["native_object_id"])
+                    planes.append(reference)
                 except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                     planes.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+                    continue
+                if reference["status"]=="provisional_reference" and not step.suppressed:
+                    try:
+                        from UpToPlaneExtent import Project as PlaneExtent
+                        extent=PlaneExtent(source,expected,attrs["native_object_id"])
+                        if extent["status"]=="provisional_extent":
+                            fields=extent["fields"]
+                            if (fields["owner_name"]!=step.name or fields["profile_id"]!=attrs["profile_native_id"]
+                                    or fields["depth_m"] is not None
+                                    or any(fields[k]!=v for k,v in reference["fields"].items())):
+                                raise ValueError("plane extent does not match the end reference")
+                        plane_extents[step.id]=extent
+                    except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                        plane_extents[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
         if any(s.attributes.get("native_type")=="Mirror" for s in doc.feature_timeline):
             try:
                 from InferenceGrid.Authoring.Mirror.Decode import Decode
@@ -241,17 +257,18 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for owner,pair in thin_extents.items():
             if pair["status"]=="held":
                 findings.append(dict(code="thin_extent_held",message=owner+" "+pair["reason"],severity="warning"))
-    if directed_depths:
+    if directed_depths or plane_extents:
         from dataclasses import replace
         from interchange.Core.Common import FreezeMapping
-        key="solidworks.research_two_direction"
         steps=[]
         for step in doc.feature_timeline:
-            pair=directed_depths.get(step.id,{})
-            if pair.get("status")=="provisional":
-                if key in step.attributes:
-                    raise ValueError("two-direction depths already attached")
-                step=replace(step,attributes=FreezeMapping({**step.attributes,key:pair}))
+            for key,records,status in (("solidworks.research_two_direction",directed_depths,"provisional"),
+                                       ("solidworks.research_plane_extent",plane_extents,"provisional_extent")):
+                pair=records.get(step.id,{})
+                if pair.get("status")==status:
+                    if key in step.attributes:
+                        raise ValueError("extrusion evidence already attached")
+                    step=replace(step,attributes=FreezeMapping({**step.attributes,key:pair}))
             steps.append(step)
         doc=replace(doc,feature_timeline=tuple(steps))
     bound_holes={}
@@ -261,7 +278,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
