@@ -59,6 +59,8 @@ public sealed partial class SolidWorksCapture
             if(TextValue(configuredCase,"recipe")=="assembly-coincident-face-qualification")
                 AssemblyCoincidentFaces(Document,ConfigurationPath,Parameters);
             if(Concentric) AssemblyConcentricFaces(Document,ConfigurationPath,Parameters);
+            if(TextValue(configuredCase,"recipe")=="assembly-perpendicular-face-qualification")
+                AssemblyPerpendicularFaces(Document,ConfigurationPath,Parameters);
             AssemblyMeasure(Document,ConfigurationPath,Parameters,"as built");
             return Document;
         } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
@@ -134,6 +136,8 @@ public sealed partial class SolidWorksCapture
             double ExpectedX=Name=="first_component"?0:Concentric?-10:NumberValue(Parameters,"offset_mm");
             double ExpectedZ=Name=="second_component"?(Concentric?NumberValue(Parameters,"offset_mm"):TextValue(configuredCase,"recipe")=="assembly-coincident-face-qualification"?5:0):0;
             Check(Math.Abs(Position[0]-ExpectedX)<1e-5 && Math.Abs(Position[1])<1e-5 && Math.Abs(Position[2]-ExpectedZ)<1e-5,"Assembly component position differs");
+            if(TextValue(configuredCase,"recipe")=="assembly-perpendicular-face-qualification")
+                Check(Component.IsFixed()==(Name=="first_component"),"perpendicular fixture must keep the second component movable");
             var ComponentRow=Row("parameter",Name,"sha256",Hash(Expected),"position_mm",Position,
                 "configuration",Component.ReferencedConfiguration,"rotation",Data.Take(9).ToArray(),"scale",Data[12]);
             if(Parameters.ContainsKey("fixed")) {

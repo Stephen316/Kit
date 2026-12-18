@@ -7,6 +7,9 @@ using SolidWorks.Interop.sldworks;
 public sealed partial class SolidWorksCapture
 {
     IFace2 AssemblyPositiveCap(IComponent2 Component)
+    { return AssemblyPositiveFace(Component,2); }
+
+    IFace2 AssemblyPositiveFace(IComponent2 Component,int Axis)
     {
         object Info;
         var Bodies=Array(Component.GetBodies3(0,out Info)).Cast<IBody2>().ToArray();
@@ -15,9 +18,9 @@ public sealed partial class SolidWorksCapture
             var Surface=Face.GetSurface() as ISurface;
             if(Surface==null || !Surface.IsPlane()) return false;
             var Normal=Array(Face.Normal).Select(Convert.ToDouble).ToArray();
-            return Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2]-1)<1e-8;
+            return Normal.Length==3 && Enumerable.Range(0,3).All(Index=>Math.Abs(Normal[Index]-(Index==Axis?1:0))<1e-8);
         }).ToArray();
-        Check(Faces.Length==1,"mate fixture requires one positive Z planar cap");
+        Check(Faces.Length==1,"mate fixture requires one positive planar face");
         return Faces[0];
     }
 
@@ -27,11 +30,14 @@ public sealed partial class SolidWorksCapture
     void AssemblyCoincidentFaces(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters)
     { AssemblyFaceMate(Document,ConfigurationPath,Parameters,0); }
 
+    void AssemblyPerpendicularFaces(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters)
+    { AssemblyFaceMate(Document,ConfigurationPath,Parameters,2); }
+
     void AssemblyFaceMate(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters,int MateType)
     {
         CheckPrerequisites(ConfigurationPath);
         var Components=new[]{"first_component","second_component"}.Select(Name=>AssemblyComponent(Document,AssemblyDependency(ConfigurationPath,Parameters,Name))).ToArray();
-        var Faces=Components.Select(AssemblyPositiveCap).ToArray();
+        var Faces=new[]{AssemblyPositiveCap(Components[0]),AssemblyPositiveFace(Components[1],MateType==2?1:2)};
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData();
         Check(Selection!=null,"mate fixture selection data unavailable"); Selection.Mark=1;
         Document.ClearSelection2(true);

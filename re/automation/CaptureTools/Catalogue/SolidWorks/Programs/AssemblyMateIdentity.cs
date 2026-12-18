@@ -25,14 +25,19 @@ public sealed partial class SolidWorksCapture
             if(Face==null || Owner==null)
                 return Row("index",Index,"status","held","reference_type",Endpoint.ReferenceType2,"reason","reference is not an owned face");
             bool Fixture=new[]{"assembly-parallel-face-qualification","assembly-coincident-face-qualification"}.Contains(TextValue(configuredCase,"recipe"));
+            bool Perpendicular=TextValue(configuredCase,"recipe")=="assembly-perpendicular-face-qualification";
             bool Cylindrical=TextValue(configuredCase,"recipe")=="assembly-concentric-face-qualification";
             if(Cylindrical && app.IsSame(Face,AssemblyUniqueCylinder(Component))!=1)
                 return Row("index",Index,"status","held","reason","selected face differs from fixture cylinder");
             var Surface=Face.GetSurface() as ISurface;
             object Cylinder=Cylindrical && Surface!=null && Surface.IsCylinder()?Surface.CylinderParams:null;
+            bool First=Perpendicular && String.Equals(PathFull,Inputs[0],StringComparison.OrdinalIgnoreCase);
+            if(Perpendicular && app.IsSame(Face,AssemblyPositiveFace(Component,First?2:1))!=1)
+                return Row("index",Index,"status","held","reason","selected face differs from fixture face");
             if(Fixture && app.IsSame(Face,AssemblyPositiveCap(Component))!=1)
                 return Row("index",Index,"status","held","reason","selected face differs from fixture cap");
-            return Row("index",Index,"status","observed","fixture_expected_cap",Fixture,"fixture_expected_cylinder",Cylindrical,"cylinder_params_m",Cylinder,"reference_type",Endpoint.ReferenceType2,
+            return Row("index",Index,"status","observed","fixture_expected_cap",Fixture,"fixture_expected_cylinder",Cylindrical,"fixture_expected_perpendicular_face",Perpendicular,
+                "face_normal",Perpendicular?Face.Normal:null,"cylinder_params_m",Cylinder,"reference_type",Endpoint.ReferenceType2,
                 "component_id",Component.GetID(),"component_name",Component.Name2,
                 "component_source_sha256",Hash(PathFull),"configuration",Component.ReferencedConfiguration,
                 "component_reference",IdentityRef(Document,Component),"face_reference",IdentityRef(Document,Face),

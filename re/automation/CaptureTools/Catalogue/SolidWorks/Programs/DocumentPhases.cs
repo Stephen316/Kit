@@ -20,7 +20,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Case.Count==5 && new[]{"recipe","document_kind","parameters","prerequisites","options"}.All(Case.ContainsKey),"Invalid document case fields");
         string Kind=TextValue(Case,"document_kind"), Recipe=TextValue(Case,"recipe");
-        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification" || Recipe=="assembly-concentric-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
+        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification" || Recipe=="assembly-concentric-face-qualification" || Recipe=="assembly-perpendicular-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);
@@ -46,7 +46,7 @@ public sealed partial class SolidWorksCapture
                   new[]{First,Second}.All(Value=>TextValue(Value,"role")=="component" && TextValue(Value,"kind")=="part") &&
                   NumberValue(Parameters,"offset_mm")>=20 && NumberValue(Parameters,"offset_mm")<=80,"Invalid concentric fixture component or offset");
         }
-        if(Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification") {
+        if(Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification" || Recipe=="assembly-perpendicular-face-qualification") {
             Check(Parameters.Count==3 && Seen.SetEquals(new[]{"offset_mm"}),"Invalid mate fixture controls");
             var First=MapValue(MapValue(Parameters["first_component"])["value"]);
             var Second=MapValue(MapValue(Parameters["second_component"])["value"]);

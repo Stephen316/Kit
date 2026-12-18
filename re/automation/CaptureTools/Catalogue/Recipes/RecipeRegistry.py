@@ -551,3 +551,9 @@ KDocumentBuilders["assembly-concentric-face-qualification"] = {
         "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
     },
 }
+
+
+KDocumentBuilders["assembly-perpendicular-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {Name: Spec.copy() for Name, Spec in KDocumentBuilders["assembly-parallel-face-qualification"]["parameters"].items()},
+}
