@@ -8,13 +8,16 @@
 
 from pathlib import Path as FilePath
 
+from pytest import mark as CaseMark
+
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# the real compiler checks the sheet base program and interop signatures without launching the native application
-def CheckSheetBaseCompile(TmpPath: FilePath) -> None:
-    Compiled = RunProbe(TmpPath, "compile", {"recipe": "sm-base-flange"})
+# the real compiler checks sheet programs and interop signatures without launching the native application
+@CaseMark.parametrize("Recipe", ("sm-base-flange", "sm-parameters"))
+def CheckSheetBaseCompile(TmpPath: FilePath, Recipe: str) -> None:
+    Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"
     _ = CasePath.write_text(Compiled.stdout, encoding="utf-8")

@@ -12,3 +12,10 @@ KSheetBuilders={"sm-base-flange":{"applications":("solidworks",),"modes":("quali
     "native_fields":{"thickness_mm":("RecipeFeature","sheet.thickness")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":("thickness_mm",2),
     "written_recipe_sha256":"0049551d57efc49770364e1cdd4a46aac6cd2975b65788507a474b43f62a9bb2"}}
+
+KSheetBuilders["sm-parameters"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_parameters","extent":"none","effect":"keeps","seed":"sheet",
+    "defaults":{"thickness_mm":1},"units":{"thickness_mm":"mm"},"domains":{"thickness_mm":(1.0,2.0)},
+    "native_fields":{"thickness_mm":("RecipeSheetParameters","sheet.thickness")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":("thickness_mm",2),
+    "written_recipe_sha256":"5c61dddb2a083dc59d0749969b3f15115435a6e0dcce1985002c976ac9b75111"}

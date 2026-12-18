@@ -3113,3 +3113,5 @@ The qualification-only delete and patch face builder is described in [Delete and
 The qualification-only rotate-face builder is described in [Rotate face qualification](../../Changes/Research/Inference/RotateFaceCatalogue.md).
 
 The qualification-only sheet base flange builder is described in [Sheet metal base flange qualification](../../Changes/Research/Inference/SheetMetalBaseFlangeCatalogue.md).
+
+The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetalParametersCatalogue.md).

@@ -69,6 +69,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsSheetParametersProgram(Program)) { Check(Parameter=="thickness_mm","Invalid sheet parameter edit"); SetSheetParameters(Document,Value); return; }
         if(IsSheetBaseProgram(Program)) { SheetBaseEdit(Document,Parameter,Value); return; }
         if(IsFaceEditProgram(Program)) { FaceEditEdit(Document,Program,Parameter,Value); return; }
         if(IsBodyOpsProgram(Program) && TextValue(MapValue(Program["operation"]),"method")=="split") {

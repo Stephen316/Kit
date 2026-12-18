@@ -6,7 +6,25 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from hashlib import sha256
+from json import dumps, loads
+from pathlib import Path
+
+
 def SheetProgram(case, descriptor):
+    if case["recipe"] == "sm-parameters":
+        path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
+        if path.is_symlink() or not path.is_file(): raise ValueError("sheet seed source is not a regular file")
+        raw=path.read_bytes()
+        if len(raw)>4*1024*1024: raise ValueError("sheet seed source exceeds limit")
+        seed=loads(raw)["seeds"]["sheet"]
+        pin=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+        if pin!="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad": raise ValueError("written sheet seed changed")
+        return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"sheet","source_sha256":pin},
+                "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},
+                "operation":{"kind":"sheet_parameters","thickness_mm":case["parameters"]["thickness_mm"],"radius_mm":2,"k_factor":.4,
+                             "effect":"keeps","feature_name":"RecipeSheetParameters"},
+                "bindings":{"thickness_mm":{"owner":"RecipeSheetParameters","field":"sheet.thickness"}}}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":None,
             "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},
             "operation":{"kind":"sheet_base","thickness_mm":case["parameters"]["thickness_mm"],"radius_mm":1,"k_factor":.5,

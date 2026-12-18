@@ -16,7 +16,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 # written recipes require measured native semantics beyond coincident solid geometry
 def CheckProgramShape(CaseValue, Observed):
-    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_base":
+    if CaseValue["options"]["program"]["operation"]["kind"] in ("sheet_base", "sheet_parameters"):
         from CaptureTools.Catalogue.SolidWorks.CheckSheetBase import CheckSheetBase
         return CheckSheetBase(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "face_delete":

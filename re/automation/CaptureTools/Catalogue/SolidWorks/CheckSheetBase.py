@@ -11,7 +11,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vect
 
 
 def CheckSheetBase(case, observed):
-    expected=ExpectedRecipe(case); thickness=case["parameters"]["thickness_mm"]
+    expected=ExpectedRecipe(case); thickness=case["parameters"]["thickness_mm"]; changed=case["recipe"]=="sm-parameters"
     if (observed["body_count"]!=1 or observed["surface_body_count"]!=0
             or not CheckBody(observed["result_body"],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],expected["volume_mm3"])):
         raise ValueError("sheet base solid differs")
@@ -34,8 +34,11 @@ def CheckSheetBase(case, observed):
                   (Vector(e["start_mm"],last) and Vector(e["end_mm"],first)))]
         if len(matches)!=1: raise ValueError("sheet base profile geometry differs")
     sheet=observed["sheet"]
+    if changed and ("RecipeSheetParameters" not in names or sheet["parameter_owner"]!="RecipeSheetParameters"
+                    or sheet["auto_relief"] is not True or sheet["relief_type"]!=1):
+        raise ValueError("modified sheet parameter owner differs")
     if (sheet["is_sheet_metal"] is not True or sheet["cylindrical_face_count"]!=0 or sheet["allowance_type"]!=2
             or not Near(sheet["base_thickness_m"]*1000,thickness) or not Near(sheet["sheet_thickness_m"]*1000,thickness)
-            or not Near(sheet["bend_radius_m"]*1000,1) or not Near(sheet["k_factor"],.5)):
+            or not Near(sheet["bend_radius_m"]*1000,2 if changed else 1) or not Near(sheet["k_factor"],.4 if changed else .5)):
         raise ValueError("sheet thickness, radius, allowance or bend geometry differs")
     if observed["units_code"]!=5: raise ValueError("sheet base display units differ")

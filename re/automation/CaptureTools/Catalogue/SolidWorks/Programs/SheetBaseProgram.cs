@@ -78,8 +78,8 @@ public sealed partial class SolidWorksCapture
         Check(Base!=null && Params!=null,"Read typed base and sheet parameters");
         var Allowance=Params.GetCustomBendAllowance(); Check(Allowance!=null,"Read sheet bend allowance");
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();
-        Reading["sheet"]=Row("base_thickness_m",Base.Thickness,"sheet_thickness_m",Params.Thickness,"bend_radius_m",Params.BendRadius,
-            "allowance_type",Allowance.Type,"k_factor",Allowance.KFactor,"is_sheet_metal",Bodies[0].IsSheetMetal(),
+        Reading["sheet"]=Row("parameter_owner",Sheet[0].Name,"base_thickness_m",Base.Thickness,"sheet_thickness_m",Params.Thickness,"bend_radius_m",Params.BendRadius,
+            "allowance_type",Allowance.Type,"k_factor",Allowance.KFactor,"auto_relief",Params.UseAutoRelief,"relief_type",Params.AutoReliefType,"is_sheet_metal",Bodies[0].IsSheetMetal(),
             "cylindrical_face_count",Faces.Count(Face=>NativeCast<ISurface>(Face.GetSurface()).IsCylinder()));
         return Reading;
     }
