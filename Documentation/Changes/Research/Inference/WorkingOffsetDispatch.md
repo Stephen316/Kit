@@ -24,3 +24,15 @@ sealed report from the same charged directory. The native receipt verifier
 reads the configured recipe, and the crossed-offset comparator checks the
 native contrast and scores the frozen candidates. The comparison remains
 discovery evidence. Publication and CAD acceptance stay unestablished.
+
+The offline smoke replayed ten retained native offset saves through the pinned
+receipt verifier. Their ordinary offset measurements refused the reversed-start,
+forward-extrusion contrast. The deployed configuration stayed held, and the
+actual Run37 snapshot stayed held with a valid scratch allowance. Zero allowance
+and either missing opt-in also produced holds. In a separate scratch scenario,
+the existing capture process refused a deliberately changed configuration pin
+before native authoring. Its one charge and original proposal survived a retry
+and a later working run. SOLIDWORKS process inventory was unchanged. The process
+evidence SHA-256 was
+`59b769a3b8f2da9873f23f93387034b84c6bbcdee4bec73e1100059430ea8878`.
+Fresh crossed-offset measurements remain pending.
