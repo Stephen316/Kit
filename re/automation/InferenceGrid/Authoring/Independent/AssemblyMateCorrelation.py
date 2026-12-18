@@ -104,6 +104,8 @@ def CompareVerified(output,receipt_pin,reader,source_root,source_revision):
         Check(len(owners)==len(expected)==2 and len(set(owners))==2 and set(owners)==set(expected)==set(files),"native and decoded endpoint owners differ")
         result.append(dict(source=pin,file=name,status="observed",native_type=native[0]["mate_type"],
             native_feature=native[0]["feature_name"],native_endpoints=sorted(expected),mate_id=links[0].id,paths=paths,record=row,
+            native_component_ids=[dict(source=end["component_source_sha256"],component_id=end["component_id"],
+                                       configuration=end["configuration"]) for end in native[0]["endpoints"]],
             topology="unresolved",archive_face_correspondence="not_established"))
     Read(receipt,receipt_pin);Worktree(root,source_revision);Worktree(sdk,reader["revision"])
     return dict(status="observed_correlations" if all(row["status"]=="observed" for row in result) else "held",
