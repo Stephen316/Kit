@@ -14,6 +14,10 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner", "sheet_sketched_bend", "sheet_jog"):
         from CaptureTools.Catalogue.Recipes.SheetProgram import SheetProgram
         return SheetProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "sketch_block":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"block_rectangle","width_mm":10,"height_mm":5},
+                "operation":{"kind":"sketch_block","mode":"instances" if CaseValue["recipe"]=="sk-block-instance" else "definition","effect":"none","feature_name":"Tab"},"bindings":{}}
     if Descriptor["operation"] == "thin_sweep":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"sweep_lines","profile_length_mm":10,"path_length_mm":30},

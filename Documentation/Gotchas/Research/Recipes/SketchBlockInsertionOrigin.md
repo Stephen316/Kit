@@ -1,0 +1,3 @@
+# Sketch block insertion origin
+
+A block definition's insertion point is its local sketch origin. Changing the insertion point adjusts the definition's geometry; reading it back still yields the origin. Positioning a block instance is a separate operation. Qualification therefore reads the definition geometry and applies each instance's block-to-sketch and host transforms before comparing world positions. Native creation and transform behavior remain unverified. See the [insertion-point documentation](https://help.solidworks.com/2026/English/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.ISketchBlockDefinition~InsertionPoint.html).

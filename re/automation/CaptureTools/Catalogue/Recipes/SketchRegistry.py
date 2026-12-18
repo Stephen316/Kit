@@ -547,3 +547,10 @@ KSketchBuilders = {
         "written_recipe_sha256": "dca4cafd702db9ade71c39d236e13222868b7f39181b9262fdb6251489a1c893",
     },
 }
+
+for _name,_pin in {"sk-block-definition":"6d18b17862b1aead39a0a4a8e7b32663aeb9c31c116baba8264d59e377a360af",
+                   "sk-block-instance":"5d5e13e0f2fd9bc9f010989ded7473b9c1fe6ef5dc7bf1b368ddf5d21b73791e"}.items():
+    KSketchBuilders[_name]={"applications":("solidworks",),"modes":("qualification",),"profile":"block_rectangle",
+        "operation":"sketch_block","extent":"none","effect":"none","seed":None,
+        "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+        "supported_variants":(),"unsupported_variants":(),"written_edit":None,"written_recipe_sha256":_pin}

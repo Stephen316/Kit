@@ -89,6 +89,9 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "sketch_block":
+        return {"body_count":0,"surface_body_count":0,"volume_mm3":None,"center_of_mass_mm":None,
+                "bounds_mm":[],"semantic":{"operation_kind":"sketch_block","mode":Operation["mode"]}}
     if Operation["kind"] == "cut_sweep":
         from math import pi
         Removed=80*pi; Volume=8000-Removed
