@@ -24,7 +24,10 @@ public sealed partial class SolidWorksCapture
             var Owner=Face==null?null:Face.GetFeature() as IFeature;
             if(Face==null || Owner==null)
                 return Row("index",Index,"status","held","reference_type",Endpoint.ReferenceType2,"reason","reference is not an owned face");
-            return Row("index",Index,"status","observed","reference_type",Endpoint.ReferenceType2,
+            bool Fixture=TextValue(configuredCase,"recipe")=="assembly-parallel-face-qualification";
+            if(Fixture && app.IsSame(Face,AssemblyPositiveCap(Component))!=1)
+                return Row("index",Index,"status","held","reason","selected face differs from fixture cap");
+            return Row("index",Index,"status","observed","fixture_expected_cap",Fixture,"reference_type",Endpoint.ReferenceType2,
                 "component_id",Component.GetID(),"component_name",Component.Name2,
                 "component_source_sha256",Hash(PathFull),"configuration",Component.ReferencedConfiguration,
                 "component_reference",IdentityRef(Document,Component),"face_reference",IdentityRef(Document,Face),

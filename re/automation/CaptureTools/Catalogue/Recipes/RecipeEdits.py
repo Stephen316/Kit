@@ -78,6 +78,8 @@ def DocumentEdits(CaseValue, Descriptor):
         if "edit" not in Spec:
             continue
         Target = not CaseValue["parameters"][Name]["value"] if Name=="fixed" and CaseValue["recipe"]=="assembly-component-state" else Spec["edit"]
+        if CaseValue["recipe"] == "assembly-parallel-face-qualification" and Name == "offset_mm" and CaseValue["parameters"][Name] == Target:
+            Target = 50
         Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Target}}
         Changed, _ = RecipeRules(Inputs)
         if Changed["parameters"][Name] == CaseValue["parameters"][Name]:

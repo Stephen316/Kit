@@ -20,7 +20,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Case.Count==5 && new[]{"recipe","document_kind","parameters","prerequisites","options"}.All(Case.ContainsKey),"Invalid document case fields");
         string Kind=TextValue(Case,"document_kind"), Recipe=TextValue(Case,"recipe");
-        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
+        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);
@@ -37,6 +37,15 @@ public sealed partial class SolidWorksCapture
             foreach(var Key in Parameters.Keys) Check(Json.Serialize(Changed[Key])==Json.Serialize(Key==Name?Edit["value"]:Parameters[Key]),"Document edit changed an unrelated parameter");
         }
         Check(Seen.Count>0 && Array(Case["prerequisites"]).Length>0,"Document case requires edits and pinned prerequisites");
+        if(Recipe=="assembly-parallel-face-qualification") {
+            Check(Parameters.Count==3 && Seen.SetEquals(new[]{"offset_mm"}),"Invalid mate fixture controls");
+            var First=MapValue(MapValue(Parameters["first_component"])["value"]);
+            var Second=MapValue(MapValue(Parameters["second_component"])["value"]);
+            Check(TextValue(First,"recipe")=="P03" && TextValue(First,"case")=="127a95ceb3d5a43d" &&
+                  TextValue(Second,"recipe")=="extrude-midplane" && TextValue(Second,"case")=="71a85157bb787e35" &&
+                  new[]{First,Second}.All(Value=>TextValue(Value,"role")=="component" && TextValue(Value,"kind")=="part") &&
+                  NumberValue(Parameters,"offset_mm")>=20 && NumberValue(Parameters,"offset_mm")<=80,"Invalid mate fixture component or offset");
+        }
     }
 
     string DrawingDependency(Dictionary<string,object> Program, Dictionary<string,object> Parameters)

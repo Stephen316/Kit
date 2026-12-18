@@ -52,6 +52,8 @@ public sealed partial class SolidWorksCapture
                 AssemblyOffset(Document,ConfigurationPath,Parameters,NumberValue(Parameters,"offset_mm"));
                 SetAssemblyFixed(Document,Second,AssemblyFixedValue(Parameters));
             }
+            if(TextValue(configuredCase,"recipe")=="assembly-parallel-face-qualification")
+                AssemblyParallelFaces(Document,ConfigurationPath,Parameters);
             AssemblyMeasure(Document,ConfigurationPath,Parameters,"as built");
             return Document;
         } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }

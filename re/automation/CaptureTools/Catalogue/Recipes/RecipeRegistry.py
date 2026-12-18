@@ -523,3 +523,13 @@ KDocumentBuilders["assembly-component-state"] = {
         "fixed": {"type":"boolean","default":False,"edit":True},
     },
 }
+
+
+KDocumentBuilders["assembly-parallel-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {k:v for k,v in KDocumentBuilders["assembly-demonstrator"]["parameters"]["first_component"].items() if k!="edit"},
+        "second_component": KDocumentBuilders["assembly-demonstrator"]["parameters"]["second_component"].copy(),
+        "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
+    },
+}
