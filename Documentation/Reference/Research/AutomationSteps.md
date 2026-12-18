@@ -3171,3 +3171,5 @@ The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes r
 The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare reopened native controls and trimmed curve geometry against their written cases. Interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferenceCurveQualification.md).
 
 The `curve-composite` and `curve-ref-points` qualification routes also bind their reopened source entities and analytic path geometry. Their native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferencedCurveQualification.md).
+
+Sheet conversion requires its native definition interface in the selected interop; older assemblies hold that case while allowing the rest of the capture source to compile. See [the capability note](../../Changes/Research/Inference/SheetMetal/SheetConversionInteropCapability.md).

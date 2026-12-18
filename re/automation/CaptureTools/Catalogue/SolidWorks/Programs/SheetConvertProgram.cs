@@ -29,8 +29,25 @@ public sealed partial class SolidWorksCapture
             && Op.Count==3 && TextValue(Op,"kind")=="sheet_convert" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RecipeFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sheet conversion contract");
     }
+    static Type SheetConvertInterface()
+    {
+        var Contract=typeof(IModelDoc2).Assembly.GetType("SolidWorks.Interop.sldworks.IConvertSolidFeatureData",false);
+        Check(Contract!=null,"Sheet conversion definition is unavailable in this interop version");
+        return Contract;
+    }
+    static object SheetConvertCall(Type Contract,object Data,string Name,params object[] Arguments)
+    {
+        var Method=Contract.GetMethod(Name); Check(Method!=null,"Sheet conversion method is unavailable: "+Name);
+        return Method.Invoke(Data,Arguments);
+    }
+    static object SheetConvertProperty(Type Contract,object Data,string Name)
+    {
+        var Property=Contract.GetProperty(Name); Check(Property!=null,"Sheet conversion property is unavailable: "+Name);
+        return Property.GetValue(Data,null);
+    }
     void SheetConvertBuild(IModelDoc2 Document)
     {
+        var Contract=SheetConvertInterface();
         var Profile=Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",40,"height_mm",20);
         var Sketch=ProgramProfile(Document,Profile,"XY","SeedProfile",false);
         bool Flip=IsFrameFlip(NativeCast<ISketch>(Sketch.GetSpecificFeature2()),"XY");
@@ -40,7 +57,7 @@ public sealed partial class SolidWorksCapture
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact bottom fixed face");
         Check(Document.FeatureManager.InsertConvertToSheetMetal2(.001,false,false,.001,.001,1,.5,1,.5,false),"Convert plate to sheet metal");
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="SolidToSheetMetal").ToArray();
-        Check(Created.Length==1 && Created[0].GetDefinition() is IConvertSolidFeatureData,"Find typed sheet conversion");
+        Check(Created.Length==1 && Contract.IsInstanceOfType(Created[0].GetDefinition()),"Find typed sheet conversion");
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> SheetConvertMeasure(IModelDoc2 Document,string Label)
@@ -61,13 +78,14 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
         var SeedData=Seed.GetDefinition() as IExtrudeFeatureData2; Check(SeedData!=null,"Read source extrusion definition");
         Reading["seed_depth_m"]=SeedData.GetDepth(true);
-        var Data=Owner.GetDefinition() as IConvertSolidFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet conversion references");
+        var Contract=SheetConvertInterface(); var Data=Owner.GetDefinition();
+        Check(Data!=null && Contract.IsInstanceOfType(Data) && (bool)SheetConvertCall(Contract,Data,"AccessSelections",Document,null),"Access sheet conversion references");
         try {
-            var Face=Data.GetFixedFace() as IFace2; Check(Face!=null,"Sheet conversion fixed face missing");
-            Reading["conversion"]=Row("thickness_m",Data.SheetThickness,"keep_body",Data.KeepBody,"bend_edge_count",Data.GetBendEdgesCount(),
-                "rip_sketch_count",Array(Data.RipSketches).Length,"fixed_face",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
+            var Face=SheetConvertCall(Contract,Data,"GetFixedFace") as IFace2; Check(Face!=null,"Sheet conversion fixed face missing");
+            Reading["conversion"]=Row("thickness_m",SheetConvertProperty(Contract,Data,"SheetThickness"),"keep_body",SheetConvertProperty(Contract,Data,"KeepBody"),"bend_edge_count",SheetConvertCall(Contract,Data,"GetBendEdgesCount"),
+                "rip_sketch_count",Array(SheetConvertProperty(Contract,Data,"RipSketches")).Length,"fixed_face",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed)));
-        } finally { Data.ReleaseSelectionAccess(); }
+        } finally { SheetConvertCall(Contract,Data,"ReleaseSelectionAccess"); }
         return Reading;
     }
 }
