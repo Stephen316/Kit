@@ -37,7 +37,7 @@ if job.get("inputs"):
     stack.enter_context(Ownership(run))
     Runner(root,config["revision"])
     data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
-               runner_revision=config["revision"])
+               runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"))
     Runner(root,config["revision"])
     code = 3 if data["holds"] else 0
 else:
@@ -57,7 +57,7 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
-for label in ("tangent_projection","tangent_qualification","hole_termination_cycle","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
+for label in ("face_calibration","face_calibration_cycle","tangent_projection","tangent_qualification","hole_termination_cycle","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
     if data.get(label):
         rows.append("  "+label.replace("_"," ")+" "+json.dumps(data[label]))
 if data.get("assembly_challenge"):

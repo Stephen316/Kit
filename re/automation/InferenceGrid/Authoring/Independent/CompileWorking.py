@@ -46,12 +46,15 @@ def Compile(spec, requests, db):
     for case in claimed:
         used.update(ControlTokens(case))
     planned_blind=[]
+    planned_cuts=[]
     for cohort in state["cohorts"]:
         plan = ReadBytes(Path(cohort["run"])/"AuthoringPlan.json")
         Require(sha256(plan).hexdigest()==cohort["hashes"]["AuthoringPlan.json"],"changed cohort")
         for sample in json.loads(plan)["samples"].values():
             if sample["application"]=="solidworks":
                 used.update(ControlTokens(sample["case"]))
+                if sample["case"]["recipe"]=="P04":
+                    planned_cuts.append(sample["case"])
                 if sample["case"]["recipe"]=="P03":
                     planned_blind.append(sample["case"])
     exclusions=frozenset(used)
@@ -203,6 +206,10 @@ def Compile(spec, requests, db):
                 proposal["parked_hold"]=str(exc)[:240]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
             output["P04"]=dict(status="held",reason=str(exc)[:300],cases=[],findings=cuts)
+    if cuts or any(item.get("hole_owners") for item in inputs.values()):
+        from WorkingFacePlan import Select
+        holes["face_calibration"]=Select(spec,revision,snapshot,registry_tokens,exclusions,
+            claimed+planned_cuts,output.get("P04",{}).get("cases",[]))
     for recipe, findings in sorted(requests.items()):
         Require(recipe in allowed, "unplanned recipe")
         entry = output[recipe] = dict(findings=findings, cases=[], status="held")

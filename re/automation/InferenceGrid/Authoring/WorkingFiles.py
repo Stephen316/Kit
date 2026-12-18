@@ -247,7 +247,7 @@ def BindHeld(run, learning, reader, expected):
                 transitions=transition_files,status=bound["status"],capture_authorized=False)
 
 
-def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
+def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
@@ -500,6 +500,16 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         projected=ProjectTangent(learning,report.get("tangent_comparison"),validation,documents,reader,run,Save,Hash)
         LinkProjection("tangent",projected,documents,output,run,report,errors)
         Save(index,report)
+    if learning and "hole_qualification_owner" in learning and any(d.get("hole_owners") for d in documents.values()):
+        from WorkingHoleOwners import Bind,LIMITS
+        try:
+            learning=Bind(learning,guard,snapshot,runner_revision)
+        except (KeyError,ValueError,TypeError,OSError,RuntimeError) as exc:
+            errors["hole qualification policy"]=str(exc)[:280]
+            learning=dict(learning)
+            for kind in LIMITS:
+                learning.pop("hole_"+kind+"_owner",None)
+            learning.pop("hole_qualification_owner",None)
     current_challenge=None
     if requests:
         try:
@@ -520,6 +530,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             Save(run / "Challenges.json", batch)
             current_challenge=Hash(run / "Challenges.json")
             profiles=batch.get("hole_profiles",{})
+            calibration=profiles.get("face_calibration")
+            if calibration:
+                report["face_calibration"]={k:v for k,v in calibration.items() if k!="plan"}
+                report["face_calibration"]["controls"]=len(calibration.get("plan",{}).get("cases",[]))
+                if calibration["status"]=="held":
+                    errors["face calibration"]=calibration["reason"]
             ending=profiles.get("termination_challenge")
             if ending:
                 report["hole_termination_challenge"]={k:v for k,v in ending.items() if k not in ("plan","training")}
@@ -699,6 +715,19 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
+    if learning and current_challenge and report.get("face_calibration",{}).get("status")=="prepared":
+        try:
+            from Independent.WorkingFaceOccurrence import Attach as Calibrate
+            raw=(run/"Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("face calibration plan changed")
+            challenge=json.loads(raw)["hole_profiles"]["face_calibration"]
+            result=Calibrate(learning,challenge,run,Save,Hash)
+            report["face_calibration_cycle"]=result
+            if result["status"]=="held" and learning.get("face_occurrence_owner"):
+                errors["face calibration cycle"]=result["reason"]
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            errors["face calibration cycle"]=str(exc)[:280]
     if learning and current_challenge and report.get("hole_termination_challenge",{}).get("status")=="prepared":
         try:
             from Independent.WorkingHoleTermination import Attach as ValidateEnding,Targets as EndingTargets
