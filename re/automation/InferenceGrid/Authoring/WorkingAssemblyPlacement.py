@@ -80,7 +80,7 @@ def PlanStates(documents,run,revision,save,hash_file,host=None):
     save(request,dict(schema_version=2,document_demonstrators=["assembly-component-state"]))
     pin=hash_file(request)
     child=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),"states",str(request),revision],
-                         input=json.dumps(host).encode(),capture_output=True,timeout=120)
+                         input=json.dumps(host).encode(),capture_output=True,timeout=600)
     if child.returncode:
         raise ValueError(child.stderr.decode(errors="replace")[-260:])
     plan,controller=json.loads(child.stdout)

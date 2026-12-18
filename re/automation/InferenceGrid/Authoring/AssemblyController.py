@@ -30,12 +30,20 @@ def Inspect(folder,root,expected,host):
             raise ValueError("assembly controller redirected")
         with closing(sqlite3.connect(ledger.as_uri()+"?mode=ro",uri=True)) as db:
             db.execute("BEGIN")
-            jobs=db.execute("SELECT id,definition,state FROM jobs ORDER BY id").fetchall()
+            jobs=db.execute("SELECT id,definition,state FROM jobs").fetchall()
             resource=db.execute("SELECT available,capacity FROM resources WHERE name=?",(run["resources"]["solidworks"],)).fetchone()
             attempts=db.execute("SELECT count(*) FROM attempts").fetchone()[0]
         if {k for k,_,_ in jobs}!=captures|decodes or not resource or resource[1]!=1:
             raise ValueError("assembly job or resource roster differs")
         definitions={k:json.loads(d) for k,d,_ in jobs}
+        hashes={name:sha256((folder/name).read_bytes()).hexdigest() for name in (
+            "AuthoringPlan.json","AuthoringRun.json","Supervisor.json","Registry.json","SolidWorksHost.json","AuthoringSubmissions.json")}
+        ordered=[definitions[k] for k,_,_ in jobs]
+        owner_pin=sha256(json.dumps(ordered,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        parents={row["capture"][0] for row in submissions
+                 if plan["samples"][row["samples"][0]]["case"].get("document_kind","part")=="part"}
+        if len(parents)!=1:
+            raise ValueError("assembly prerequisite batch changed")
         for row in submissions:
             capture,=row["capture"]
             identity,=row["samples"]
@@ -46,10 +54,12 @@ def Inspect(folder,root,expected,host):
                     or job["tool_version"]!=plan["source_revision"]
                     or definitions[row["decode"]]["kind"]!="catalogue.decode"
                     or capture not in definitions[row["decode"]]["depends_on"]
-                    or bool(job.get("depends_on"))!=expected_doc):
+                    or set(job.get("depends_on",[]))!=(parents if expected_doc else set())
+                    or set(definitions[row["decode"]]["depends_on"])!=({capture}|parents)):
                 raise ValueError("assembly capture or decoder binding changed")
         return dict(status="staged" if not resource[0] and not attempts else "owner_managed",
                     directory=str(folder),definitions_sha256=digest(definitions),
+                    hashes=hashes,job_definitions_sha256=owner_pin,source_pin=plan["source_revision"],source_root=str(root),
                     samples=len(samples),capture_jobs=len(captures),decode_jobs=len(decodes),
                     attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False)
 
