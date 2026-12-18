@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsSheetCrossBreakProgram(Program)) { SheetCrossBreakBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetConvertProgram(Program)) { SheetConvertBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetTabProgram(Program)) { SheetTabBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetParametersProgram(Program)) { SheetParametersBuild(Document,Program); Rebuild(Document); return Document; }

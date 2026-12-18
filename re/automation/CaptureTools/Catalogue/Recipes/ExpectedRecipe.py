@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "sheet_cross_break":
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":800,"center_of_mass_mm":[20,10,.5],
+                "bounds_mm":[[0,0,0],[40,20,1]],"semantic":{"operation_kind":"sheet_cross_break"}}
     if Operation["kind"] == "sheet_convert":
         return {"body_count":1,"surface_body_count":0,"volume_mm3":800,"center_of_mass_mm":[20,10,.5],
                 "bounds_mm":[[0,0,0],[40,20,1]],"semantic":{"operation_kind":"sheet_convert"}}

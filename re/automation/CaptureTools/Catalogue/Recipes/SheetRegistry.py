@@ -31,3 +31,9 @@ KSheetBuilders["sm-convert"]={"applications":("solidworks",),"modes":("qualifica
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"6dfe2b39da9e43ce1a7056812e12919a2c2a0497febf9c4300e7fcf5750f90b9"}
+
+KSheetBuilders["sm-cross-break"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_cross_break","extent":"none","effect":"keeps","seed":"sheet",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"62cbdd7a39bedda7ea2d516304d8228f213a7b2d637707528d853fe0721f95ce"}

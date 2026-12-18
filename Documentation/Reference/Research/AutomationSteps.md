@@ -3119,3 +3119,5 @@ The qualification-only sheet parameter builder is described in [Sheet metal para
 The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetalTabCatalogue.md).
 
 The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qualification](../../Changes/Research/Inference/SolidToSheetCatalogue.md).
+
+The qualification-only sheet cross-break builder is described in [Sheet metal cross-break qualification](../../Changes/Research/Inference/SheetMetalCrossBreakCatalogue.md).
