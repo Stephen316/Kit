@@ -160,7 +160,7 @@ def DocumentRules(CaseValue):
     if not isinstance(Options, dict) or set(Options) - {"program"}:
         raise ValueError("unknown document recipe option")
     Parameters = {Name: TypedValue(Name, Spec, Overrides.get(Name, Spec["default"])) for Name, Spec in Specs.items()}
-    if CaseValue["recipe"] == "assembly-parallel-face-qualification" and any(Parameters[Name]["value"] != Specs[Name]["default"] for Name in ("first_component", "second_component")):
+    if CaseValue["recipe"] in ("assembly-parallel-face-qualification", "assembly-coincident-face-qualification") and any(Parameters[Name]["value"] != Specs[Name]["default"] for Name in ("first_component", "second_component")):
         raise ValueError("assembly face fixture requires its pinned component cases")
     Prerequisites = []
     for Name, Spec in Specs.items():

@@ -54,6 +54,8 @@ public sealed partial class SolidWorksCapture
             }
             if(TextValue(configuredCase,"recipe")=="assembly-parallel-face-qualification")
                 AssemblyParallelFaces(Document,ConfigurationPath,Parameters);
+            if(TextValue(configuredCase,"recipe")=="assembly-coincident-face-qualification")
+                AssemblyCoincidentFaces(Document,ConfigurationPath,Parameters);
             AssemblyMeasure(Document,ConfigurationPath,Parameters,"as built");
             return Document;
         } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
@@ -126,7 +128,8 @@ public sealed partial class SolidWorksCapture
             Check(Data.Length>=16 && Data.All(Value=>!Double.IsNaN(Value) && !Double.IsInfinity(Value)),"Invalid measured assembly transform");
             double[] Position={Data[9]*1000,Data[10]*1000,Data[11]*1000};
             double ExpectedX=Name=="first_component"?0:NumberValue(Parameters,"offset_mm");
-            Check(Math.Abs(Position[0]-ExpectedX)<1e-5 && Math.Abs(Position[1])<1e-5 && Math.Abs(Position[2])<1e-5,"Assembly component position differs");
+            double ExpectedZ=Name=="second_component" && TextValue(configuredCase,"recipe")=="assembly-coincident-face-qualification"?5:0;
+            Check(Math.Abs(Position[0]-ExpectedX)<1e-5 && Math.Abs(Position[1])<1e-5 && Math.Abs(Position[2]-ExpectedZ)<1e-5,"Assembly component position differs");
             var ComponentRow=Row("parameter",Name,"sha256",Hash(Expected),"position_mm",Position,
                 "configuration",Component.ReferencedConfiguration,"rotation",Data.Take(9).ToArray(),"scale",Data[12]);
             if(Parameters.ContainsKey("fixed")) {
@@ -152,7 +155,8 @@ public sealed partial class SolidWorksCapture
         Check(Transform!=null,"Missing assembly component transform");
         double[] Data=Array(Transform.ArrayData).Select(Convert.ToDouble).ToArray();
         Check(Data.Length>=16,"Invalid assembly component transform");
-        Data[9]=Offset*.001; Data[10]=0; Data[11]=0;
+        Data[9]=Offset*.001; Data[10]=0;
+        if(TextValue(configuredCase,"recipe")!="assembly-coincident-face-qualification") Data[11]=0;
         var Changed=NativeAs<MathTransform>(math.CreateTransform(Data));
         Check(Changed!=null && Component.SetTransformAndSolve3(Changed,false),"Change assembly component offset");
         Rebuild(Document);

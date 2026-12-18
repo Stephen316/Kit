@@ -1,0 +1,7 @@
+# Coincident face mate qualification fixture
+
+The opt-in `assembly-coincident-face-qualification` catalogue recipe uses the same pinned P03 and midplane part controls as the parallel fixture. It selects the unique positive-Z planar cap on each part, creates a coincident mate, verifies the two selected native face and component interfaces, and edits the second component's X position while retaining the solved Z placement. The pinned control dimensions imply a 5 mm Z translation.
+
+The receipt validator requires a single unsuppressed, error-free aligned coincident mate; both exact component source pins and native face and feature references; the selected positive caps; and finite, coplanar measured face bounds across baseline, edits, restoration and every saved-file reopen. Missing or contradictory observations hold. The same mate health requirements also apply to the existing parallel fixture. These measurements do not establish native-to-archive topology correspondence.
+
+Offline checks compiled the complete capture program against the installed interop, passed the existing document contract smoke, and exercised the new receipt with conflicting source, plane, error and held-reference observations. No vendor application was started. Actual selection, solving and reopen remain unverified; use the existing guarded catalogue owner when authorized. A signed distance mate remains future work.

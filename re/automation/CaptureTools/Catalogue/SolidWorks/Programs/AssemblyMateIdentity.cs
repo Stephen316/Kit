@@ -24,14 +24,14 @@ public sealed partial class SolidWorksCapture
             var Owner=Face==null?null:Face.GetFeature() as IFeature;
             if(Face==null || Owner==null)
                 return Row("index",Index,"status","held","reference_type",Endpoint.ReferenceType2,"reason","reference is not an owned face");
-            bool Fixture=TextValue(configuredCase,"recipe")=="assembly-parallel-face-qualification";
+            bool Fixture=new[]{"assembly-parallel-face-qualification","assembly-coincident-face-qualification"}.Contains(TextValue(configuredCase,"recipe"));
             if(Fixture && app.IsSame(Face,AssemblyPositiveCap(Component))!=1)
                 return Row("index",Index,"status","held","reason","selected face differs from fixture cap");
             return Row("index",Index,"status","observed","fixture_expected_cap",Fixture,"reference_type",Endpoint.ReferenceType2,
                 "component_id",Component.GetID(),"component_name",Component.Name2,
                 "component_source_sha256",Hash(PathFull),"configuration",Component.ReferencedConfiguration,
                 "component_reference",IdentityRef(Document,Component),"face_reference",IdentityRef(Document,Face),
-                "face_numeric_identity",FaceNumericIdentity(Face),"face_area_m2",Face.GetArea(),
+                "face_numeric_identity",FaceNumericIdentity(Face),"face_area_m2",Face.GetArea(),"face_box_m",Face.GetBox(),
                 "feature_name",Owner.Name,"feature_type",Owner.GetTypeName2(),
                 "feature_reference",IdentityRef(Document,Owner),"identity_scope","assembly_document_capture",
                 "archive_face_correspondence","not_established");
@@ -73,7 +73,9 @@ public sealed partial class SolidWorksCapture
                 if(Mate==null) { Mates.Add(Row("status","held","feature_name",Feature.Name,"feature_type",Type,"reason","mate interface unavailable")); continue; }
                 int Count=Mate.GetMateEntityCount(); Check(Count>=0 && Count<=256,"mate endpoint count outside bound");
                 var Endpoints=Enumerable.Range(0,Count).Select(Index=>AssemblyMateEndpoint(Document,Mate.MateEntity(Index) as IMateEntity2,Index,Inputs)).ToArray();
+                bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
                 Mates.Add(Row("status","observed","feature_name",Feature.Name,"feature_type",Type,
+                    "error_code",Error,"warning",Warning,"suppressed",Feature.IsSuppressed(),
                     "feature_reference",IdentityRef(Document,Feature),"mate_type",Mate.Type,"alignment",Mate.Alignment,
                     "endpoint_count",Count,"endpoints",Endpoints));
                 Check(Mates.Count<=4096,"assembly mate count outside bound");

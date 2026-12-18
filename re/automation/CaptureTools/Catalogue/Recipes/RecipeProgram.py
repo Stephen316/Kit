@@ -233,7 +233,7 @@ def DocumentProgram(CaseValue, Descriptor):
     if Kind == "assembly":
         result = {"schema": 1, "document_kind": Kind, "components": [
             {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
-            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 0.0]},
+            {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 5.0 if CaseValue["recipe"] == "assembly-coincident-face-qualification" else 0.0]},
         ]}
         if "fixed" in Parameters:
             result["components"][0]["fixed"]=True

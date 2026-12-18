@@ -1,16 +1,20 @@
 # SPDX-License-Identifier: MIT
+from math import isclose, isfinite
 
 def CheckAssemblyMateIdentity(case, observed, reference):
     expected={reference(case["prerequisites"],case["parameters"][name]) for name in ("first_component","second_component")}
     if len(expected)!=2:
         raise ValueError("mate fixture requires distinct pinned sources")
     identity=observed["assembly_mate_identity"]
+    expected_type=0 if case["recipe"]=="assembly-coincident-face-qualification" else 3
     def Check(reading):
         if reading.get("status")!="observed" or reading.get("native_to_archive_correspondence")!="not_established":
             raise ValueError("mate identity held")
         mates=reading["mates"]
-        if len(mates)!=1 or mates[0].get("status")!="observed" or mates[0].get("mate_type")!=3 or mates[0].get("endpoint_count")!=2:
-            raise ValueError("expected one two-face parallel mate")
+        if len(mates)!=1 or mates[0].get("status")!="observed" or mates[0].get("mate_type")!=expected_type or mates[0].get("endpoint_count")!=2:
+            raise ValueError("expected one two-face fixture mate")
+        if mates[0].get("error_code")!=0 or mates[0].get("warning") is not False or mates[0].get("suppressed") is not False or mates[0].get("alignment")!=0:
+            raise ValueError("mate is suppressed, misaligned, or reports an error")
         ends=mates[0]["endpoints"]
         if len(ends)!=2 or {row.get("index") for row in ends}!={0,1} or {row.get("component_source_sha256") for row in ends}!=expected:
             raise ValueError("mate endpoint sources differ")
@@ -19,6 +23,12 @@ def CheckAssemblyMateIdentity(case, observed, reference):
                 raise ValueError("mate endpoint is not the selected cap")
             if row.get("face_numeric_identity",{}).get("status")!="observed" or any(row.get(key,{}).get("status")!="observed" for key in ("component_reference","face_reference","feature_reference")):
                 raise ValueError("mate endpoint identity unavailable")
+        if expected_type==0:
+            boxes=[row.get("face_box_m") for row in ends]
+            if any(not isinstance(box,(list,tuple)) or len(box)!=6 or any(type(v) not in (int,float) or not isfinite(v) for v in box) for box in boxes):
+                raise ValueError("coincident face bounds unavailable")
+            if not all(isclose(box[2],box[5],abs_tol=1e-8,rel_tol=0) for box in boxes) or not isclose(boxes[0][2],boxes[1][2],abs_tol=1e-8,rel_tol=0):
+                raise ValueError("coincident caps are not on the same plane")
     for key in ("baseline","fresh_reopen","unchanged_rebuild"):
         Check(identity[key])
     edits=identity["edits"]

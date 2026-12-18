@@ -22,6 +22,12 @@ public sealed partial class SolidWorksCapture
     }
 
     void AssemblyParallelFaces(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters)
+    { AssemblyFaceMate(Document,ConfigurationPath,Parameters,3); }
+
+    void AssemblyCoincidentFaces(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters)
+    { AssemblyFaceMate(Document,ConfigurationPath,Parameters,0); }
+
+    void AssemblyFaceMate(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters,int MateType)
     {
         CheckPrerequisites(ConfigurationPath);
         var Components=new[]{"first_component","second_component"}.Select(Name=>AssemblyComponent(Document,AssemblyDependency(ConfigurationPath,Parameters,Name))).ToArray();
@@ -32,8 +38,8 @@ public sealed partial class SolidWorksCapture
         try {
             Check(((IEntity)Faces[0]).Select4(false,Selection) && ((IEntity)Faces[1]).Select4(true,Selection),"select mate fixture faces");
             int Error=0;
-            var Mate=NativeCast<IAssemblyDoc>(Document).AddMate5(3,0,false,0,0,0,0,0,0,0,0,false,false,0,out Error);
-            Check(Mate!=null && Error==0 && Mate.Type==3 && Mate.GetMateEntityCount()==2,"create parallel face mate");
+            var Mate=NativeCast<IAssemblyDoc>(Document).AddMate5(MateType,0,false,0,0,0,0,0,0,0,0,false,false,0,out Error);
+            Check(Mate!=null && Error==0 && Mate.Type==MateType && Mate.GetMateEntityCount()==2,"create face mate");
             var Entities=Enumerable.Range(0,2).Select(Index=>Mate.MateEntity(Index) as IMateEntity2).ToArray();
             Check(Entities.All(Entity=>Entity!=null),"mate fixture entity unavailable");
             foreach(int Index in Enumerable.Range(0,2)) {

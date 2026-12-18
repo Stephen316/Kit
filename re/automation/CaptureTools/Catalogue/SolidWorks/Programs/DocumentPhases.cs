@@ -20,7 +20,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Case.Count==5 && new[]{"recipe","document_kind","parameters","prerequisites","options"}.All(Case.ContainsKey),"Invalid document case fields");
         string Kind=TextValue(Case,"document_kind"), Recipe=TextValue(Case,"recipe");
-        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
+        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);
@@ -37,7 +37,7 @@ public sealed partial class SolidWorksCapture
             foreach(var Key in Parameters.Keys) Check(Json.Serialize(Changed[Key])==Json.Serialize(Key==Name?Edit["value"]:Parameters[Key]),"Document edit changed an unrelated parameter");
         }
         Check(Seen.Count>0 && Array(Case["prerequisites"]).Length>0,"Document case requires edits and pinned prerequisites");
-        if(Recipe=="assembly-parallel-face-qualification") {
+        if(Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification") {
             Check(Parameters.Count==3 && Seen.SetEquals(new[]{"offset_mm"}),"Invalid mate fixture controls");
             var First=MapValue(MapValue(Parameters["first_component"])["value"]);
             var Second=MapValue(MapValue(Parameters["second_component"])["value"]);
