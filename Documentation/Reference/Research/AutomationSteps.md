@@ -3141,3 +3141,5 @@ The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side
 The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/FaceSupportedSketchQualification.md).
 
 The `ref-com` qualification route records a center-of-mass reference and its updated point after a driving block-width edit. Only interop compilation and synthetic receipt checks have run; native creation, point access and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/CenterOfMassReferenceQualification.md).
+
+The `sk-convert` qualification route records converted top-face lines and their defining source-edge relations on a pinned block. Only interop compilation and synthetic receipt checks have run; native relation resolution and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ConvertFaceEdgesQualification.md).

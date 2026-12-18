@@ -28,6 +28,9 @@ def CheckProgramShape(CaseValue, Observed):
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_edge_flange":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
         return CheckSheetEdgeFlange(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "convert_face_edges":
+        from CaptureTools.Catalogue.SolidWorks.CheckConvertFaceEdges import CheckConvertFaceEdges
+        return CheckConvertFaceEdges(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "center_of_mass_reference":
         from CaptureTools.Catalogue.SolidWorks.CheckMassReference import CheckMassReference
         return CheckMassReference(CaseValue, Observed)

@@ -42,3 +42,9 @@ KFaceEditBuilders["ref-com"]={"applications":("solidworks",),"modes":("qualifica
     "native_fields":{"seed_width_mm":("SeedProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":("seed_width_mm",60),
     "written_recipe_sha256":"97589acc23cb0027c081b9d6741f59c2f72d0afcf8abe2c5e8b3d73c24bbdbe7"}
+
+KFaceEditBuilders["sk-convert"]={"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
+    "operation":"convert_face_edges","extent":"none","effect":"keeps","seed":"block",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"39a9136f3472acc109b6865492c720d0d11b42c43da74000b29fb7cfc1c21e39"}

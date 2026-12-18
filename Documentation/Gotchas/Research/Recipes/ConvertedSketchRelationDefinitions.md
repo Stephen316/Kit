@@ -1,0 +1,3 @@
+# Converted sketch relation definitions
+
+A sketch relation can expose an internal sketch entity through `GetEntities` while its actual source is a model edge. Inspecting the visible geometry or the first entity alone does not establish a converted-edge relationship. The capture records both `GetEntities` and `GetDefinitionEntities2`, then requires the `USEEDGE` relation to resolve to the matching seed edge for each converted line. The precise native relation roster and source resolution remain unverified until a controlled capture. See the [definition-entity API](https://help.solidworks.com/2025/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISketchRelation~GetDefinitionEntities2.html).
