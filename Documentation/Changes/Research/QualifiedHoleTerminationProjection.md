@@ -1,0 +1,5 @@
+# Qualified hole termination projection
+
+`QualifiedHoleTermination.Project(profile, prepared, sources, working_reader, targets)` replays the frozen termination training and independent native validation receipts before decoding working sources. Targets are keyed by source SHA-256 and provide `path`, the exact typed `owner`, and optional `owner_evidence`. Each source must be in the frozen roster and have an independently attested native build matching the model. The isolated pinned working reader excludes training and validation archives and resolved streams, then requires the exact validated typed owner signature. Results are provisional and retain the qualification proof and build attestation; no production publication or native acceptance is claimed.
+
+Offline verification used the actual working hole with a pinned reader to confirm an unknown signature holds, and verified inactive-owner handling. A positive replay requires completed termination training and independent native validation, which were unavailable for this change. No native capture was run.
