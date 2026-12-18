@@ -56,6 +56,10 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
         from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
         return FaceEditProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "square_patch":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"patch_square","recipe":CaseValue["recipe"]},
+                "operation":{"kind":"square_patch","method":"filled" if CaseValue["recipe"]=="surface-filled" else "boundary","effect":"none","feature_name":"PatchFeature"},"bindings":{}}
     if Descriptor["operation"] == "loft_pair":
         from CaptureTools.Catalogue.Recipes.LoftProgram import LoftProgram
         return LoftProgram(CaseValue, Descriptor)

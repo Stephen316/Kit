@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
+from CaptureTools.Catalogue.Recipes.PatchRegistry import KPatchBuilders
 from CaptureTools.Catalogue.Recipes.LoftRegistry import KLoftBuilders
 from CaptureTools.Catalogue.Recipes.CurveRegistry import KCurveBuilders
 from CaptureTools.Catalogue.Recipes.SketchRegistry import KSketchBuilders
@@ -22,6 +23,7 @@ from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
 from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
 
 KRecipeBuilders = {
+    **KPatchBuilders,
     **KLoftBuilders,
     **KCurveBuilders,
     **KReferenceBuilders,
