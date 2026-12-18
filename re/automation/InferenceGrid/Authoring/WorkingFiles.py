@@ -94,6 +94,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         from interchange.history import HoleFeature
         holes=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Cut" and not s.suppressed
                and (isinstance(s.definition,HoleFeature) or getattr(s.definition,"object_data",{}).get("native_class")=="moSketchHole")]
+    recovered=[]
     properties=None
     if strict and source.suffix.lower()==".sldprt" and doc.metadata.get("solidworks.part_text_properties",{}).get("status")=="unsupported":
         sys.path.append(str(Path(__file__).parent))
@@ -106,6 +107,13 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             try:
                 doc=AttachScopes(doc,properties)
                 properties["attached"]=True
+                if (properties["status"]=="decoded_empty_scopes" and properties["source"]==expected
+                        and properties["manager"]=="empty_key_zero_file_and_cut_list"):
+                    matches=[d for d in findings if d["code"]=="solidworks.part_text_properties_unavailable"
+                             and d["severity"]=="info" and d["message"]=="part properties require an empty compatible native manager"]
+                    if len(matches)==1:
+                        recovered.append(dict(matches[0],resolution="property_read",source=expected))
+                        findings.remove(matches[0])
             except (ValueError,TypeError,KeyError) as exc:
                 properties.update(attached=False,attachment_hold=str(exc)[:240])
                 findings.append(dict(code="property_attachment_held",message=str(exc)[:240],severity="warning"))
@@ -213,7 +221,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

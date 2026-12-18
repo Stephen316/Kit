@@ -90,6 +90,8 @@ for source, item in data["documents"].items():
                         candidate.get("path",candidate["native_reference"]) + " " + candidate.get("identity_check",{}).get("status",""))
     for edge in item.get("components",[]):
         rows.append("  component " + edge["status"] + " " + edge["path"] + " " + edge.get("identity_check",{}).get("status",""))
+    for recovery in item.get("recovered_diagnostics",[]):
+        rows.append("  resolved "+recovery["code"]+" via "+recovery["resolution"])
     if item.get("property_read"):
         rows.append("  property inspection " + item["property_read"]["status"])
     if "mass_cache" in item:
