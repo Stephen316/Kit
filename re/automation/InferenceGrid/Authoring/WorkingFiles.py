@@ -265,6 +265,29 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                         Queue(entry,folder,reader,libraries,files,queue,expected,Save,Hash)
                     except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
                         entry["library"]=dict(status="held",reason=str(exc)[:350],linkage="not_established")
+                Save(receipt, entry)
+                documents[key] = entry
+                if entry["findings"]:
+                    errors[key] = ", ".join(sorted({d["code"] for d in entry["findings"]}))
+                if failures:
+                    errors[key] = "partial read only: " + failures[0]
+                break
+            else:
+                errors[key] = " | ".join(failures)
+        except (ValueError, KeyError, OSError, RuntimeError) as exc:
+            errors[key] = str(exc)
+        finally:
+            Save(index, report)
+    if learning:
+        for key,entry in documents.items():
+            path=Path(key)
+            folder=output/entry["directory"]
+            target=folder/"document.json"
+            pin=entry["sha256"]
+            strict=entry["strict"]
+            try:
+                if Hash(path)!=pin or Hash(target)!=entry["document"]:
+                    raise ValueError("working source or document changed before learning")
                 properties=entry.get("property_read") or {}
                 if learning and properties.get("mass_record"):
                     requests.setdefault("mass_cache",{})[pin]=properties
@@ -327,19 +350,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     except (ValueError, KeyError, TypeError, ImportError, OSError) as exc:
                         entry["findings"].append(dict(code="planning_held",message=str(exc),severity="warning"))
                         entry["diagnostics"] = len(entry["findings"])
-                Save(receipt, entry)
-                documents[key] = entry
-                if entry["findings"]:
-                    errors[key] = ", ".join(sorted({d["code"] for d in entry["findings"]}))
-                if failures:
-                    errors[key] = "partial read only: " + failures[0]
-                break
-            else:
-                errors[key] = " | ".join(failures)
-        except (ValueError, KeyError, OSError, RuntimeError) as exc:
-            errors[key] = str(exc)
-        finally:
-            Save(index, report)
+                if strict and entry["findings"]:
+                    errors[key]=", ".join(sorted({d["code"] for d in entry["findings"]}))
+                Save(folder/"receipt.json",entry)
+            except (ValueError, KeyError, OSError, RuntimeError) as exc:
+                errors[key]=str(exc)
+            finally:
+                Save(index,report)
     if learning and any(d.get("assembly_placement",{}).get("status")=="source_consistent" for d in documents.values()):
         from WorkingAssemblyPlacement import PlanStates
         try:
@@ -371,6 +388,34 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     report["offset_qualification"]=qualification
                     if qualification["status"]=="held":
                         errors["offset qualification"]=qualification["reason"]
+                    elif qualification["status"]=="qualified_typed_switch":
+                        from Independent.WorkingQualifiedOffset import Attach as ProjectOffset
+                        projected=ProjectOffset(learning,comparison,qualification,documents,reader,run,Save,Hash)
+                        if projected:
+                            report["offset_projection"]=projected
+                            if projected["status"]=="held":
+                                errors["offset projection"]=projected.get("reason","no working offset matched the qualified scope")
+                            if projected.get("artifact"):
+                                raw=(run/projected["artifact"]).read_bytes()
+                                if hashlib.sha256(raw).hexdigest()!=projected["sha256"]:
+                                    errors["offset projection"]="offset projection changed during attachment"
+                                else:
+                                    targets=json.loads(raw)["sources"]
+                                    for doc in documents.values():
+                                        rows=[r for r in targets.get(doc["sha256"],[]) if r["path"]==doc["source"]]
+                                        if not rows:
+                                            continue
+                                        folder=output/doc["directory"]
+                                        if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
+                                                or Hash(folder/"document.json")!=doc["document"]
+                                                or any(r["document"]!=doc["document"] for r in rows)):
+                                            errors[doc["source"]]="offset source binding changed"
+                                            continue
+                                        doc["offset_projection"]=dict(rows=rows,artifact=projected["artifact"],sha256=projected["sha256"])
+                                        Save(folder/"receipt.json",doc)
+                                        for row in rows:
+                                            if row["status"]=="held":
+                                                errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),row["reason"]]))
             if offset["status"]=="held":
                 errors["offset challenge"]=offset["reason"]
             Save(index,report)
@@ -571,12 +616,33 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         ReconcileLibraries(documents,errors,output,Hash,Save)
     if learning and current_challenge and report.get("hole_depth_challenge",{}).get("status")=="prepared":
         try:
-            from Independent.WorkingHoleDepth import Attach as AttachDepth
+            from Independent.WorkingHoleDepth import Attach as AttachDepth,Targets as DepthTargets
             raw=(run/"Challenges.json").read_bytes()
             if hashlib.sha256(raw).hexdigest()!=current_challenge:
                 raise ValueError("hole depth plan changed")
-            challenge=json.loads(raw)["hole_profiles"]["depth_challenge"]
-            depth_result=AttachDepth(learning,challenge,run,Save,Hash)
+            profiles=json.loads(raw)["hole_profiles"]
+            challenge=profiles["depth_challenge"]
+            selected=DepthTargets(learning,documents,profiles,challenge["plan"]["snapshot"],challenge["sources"])
+            report["hole_depth_holds"]=selected["held"]
+            depth_result=AttachDepth(learning,challenge,run,Save,Hash,reader,selected["targets"])
+            projection=depth_result.get("depth_projection",{})
+            if projection.get("status")=="complete":
+                for doc in documents.values():
+                    row=projection["targets"].get(doc["sha256"])
+                    if not row:
+                        continue
+                    folder=output/doc["directory"]
+                    if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
+                            or Hash(folder/"document.json")!=doc["document"]):
+                        errors[doc["source"]]="hole depth source binding changed"
+                        continue
+                    if row["status"]=="held":
+                        report["hole_depth_holds"][doc["sha256"]]=row
+                    elif doc.get("hole_owners")!=[row["owner"]]:
+                        errors[doc["source"]]="hole depth owner changed"
+                        continue
+                    doc["hole_depth_projection"]=row
+                    Save(folder/"receipt.json",doc)
             report["hole_depth_qualification"]=depth_result
             if depth_result["status"]=="held":
                 errors["hole depth qualification"]=depth_result["reason"]
@@ -600,6 +666,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     if doc.get("sha256") in selected["targets"]:
                         bound=BindSupport(doc,output/doc["directory"],run/"HoleSupportCycle.json",proof["sha256"])
                         doc["qualified_hole_support"]=bound
+                        Save(output/doc["directory"]/"receipt.json",doc)
                         if bound["status"]=="held":
                             report["hole_support_holds"][doc["sha256"]]=bound
             if proof["status"]=="held":
