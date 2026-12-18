@@ -356,8 +356,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         if offset:
             report["offset_challenge"]=offset
             if learning.get("offset_candidates") and offset.get("artifact"):
-                from Independent.WorkingOffsetComparison import Attach as CompareOffset
-                comparison=CompareOffset(learning,offset,run,Save,Hash)
+                from Independent.WorkingOffsetDispatch import Attach as CompareOffset
+                comparison=CompareOffset(learning,offset,run,Save,Hash,dispatch=(learning.get("offset_switch_owner") or {}).get("automatic") is True)
                 if comparison:
                     report["offset_comparison"]=comparison
                     if comparison["status"]=="held":
