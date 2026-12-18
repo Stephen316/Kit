@@ -256,6 +256,18 @@ def LearnBatch(spec, documents, home):
 def LearnFields(spec, source, pin, rows, folder, entry):
     row=rows[pin]
     if "held" in row:
+        if "proposal" in row:
+            candidate=row["proposal"]
+            if (candidate["source"]!=pin or Hash(source)!=pin or candidate["status"]!="held"
+                    or candidate["publication"] is not False or candidate["registry_admission"] is not False
+                    or candidate["native_acceptance"]!="not_established" or candidate["reason"]!=row["held"]
+                    or candidate["baseline"]!=spec["baseline"] or candidate["assumed_build"]!=spec["build"]
+                    or candidate["validation_sha256"]!=spec["validation_sha256"] or "projection" in row):
+                raise ValueError("unverified scalar proposal binding changed")
+            target=folder/"ScalarProposal.json"
+            Save(target,dict(candidate,document=entry["document"]))
+            entry["scalar_proposal"]=dict(status="held",artifact=target.name,sha256=Hash(target),
+                                          slot=candidate["slot"],reason=row["held"],fields=sorted(candidate["fields"]))
         raise ValueError(row["held"])
     result=row["projection"]
     if result["source"]!=pin or Hash(source)!=pin or result["validation_sha256"]!=spec["validation_sha256"]:

@@ -59,7 +59,10 @@ def Batch(spec, inputs, home):
                 shape=Shape(raw)
                 matches=routes.get(shape,[])
                 result=One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape,matches,build,raw,report,project)
-                results[pin]=dict(projection=result)
+                if result.get("status")=="held":
+                    results[pin]=dict(held=result["reason"],proposal=result)
+                else:
+                    results[pin]=dict(projection=result)
             except (ValueError,TypeError,KeyError,IndexError,OSError,RuntimeError,sqlite3.Error) as exc:
                 results[pin]=dict(held=str(exc)[:500] or type(exc).__name__)
         Clean(ROOT,revision)
@@ -134,9 +137,14 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
             ConfirmSource(args,db,retained,projection)
         else:
             candidate = decode(rule, raw, build)
-            Publish(folder/(pin+".proposal.json"), dict(source=pin, assumed_build=build,
-                    fields=candidate, status="held", reason="independent build identity required"))
-            raise ValueError("unverified source build, candidate retained for investigation")
+            Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed proposal evidence")
+            Require(sorted(candidate)==record["fields"][slot],"partial candidate roster")
+            proposal=dict(source=pin,slot=slot,rule=item["rule"],runner_revision=revision,baseline=args.baseline,
+                          validation_sha256=spec["validation_sha256"],assumed_build=build,fields=candidate,
+                          status="held",reason="independent build identity required",publication=False,
+                          registry_admission=False,native_acceptance="not_established")
+            Publish(folder/(pin+".proposal.json"),proposal)
+            return proposal
         Require(decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
         Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
         if not cache.exists():
