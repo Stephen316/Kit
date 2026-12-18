@@ -138,8 +138,14 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             attrs=step.attributes
             if step.id in holes:
                 try:
-                    from SketchHoleEndSpec import Project as HoleEnd
-                    hole_ends[step.id]=HoleEnd(source,expected,attrs["native_object_id"])
+                    from SketchHoleDepthSpec import Project as HoleDepth
+                    ending=HoleDepth(source,expected,attrs["native_object_id"])
+                    if ending["status"]=="held":
+                        from SketchHoleEndSpec import Project as HoleEnd
+                        depth_hold=ending["reason"]
+                        ending=HoleEnd(source,expected,attrs["native_object_id"])
+                        ending["depth_hold"]=depth_hold
+                    hole_ends[step.id]=ending
                 except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                     hole_ends[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
             if attrs.get("native_type")=="Fillet":

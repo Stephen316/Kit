@@ -22,7 +22,21 @@ def Inputs(raw):
             and (isinstance(f.definition,HoleFeature) or getattr(f.definition,"object_data",{}).get("native_class")=="moSketchHole")]
     Require(owner.sketch_id and len(doc.sketches)==2,"unsupported hole profile")
     row=OwnerInputs(raw,doc,owner,False)
-    Require(row["values"],"no source-bound driving dimension on the hole")
+    from SketchHoleDepthSpec import Extract
+    from struct import error as StructError
+    try:
+        ending=Extract(raw,owner.attributes["native_object_id"])
+    except StructError as exc:
+        raise ValueError("invalid typed hole depth framing") from exc
+    Require(ending["termination"]=="blind" and ending["owner_name"]==owner.name
+            and ending["profile_id"]==owner.attributes["profile_native_id"],"no matching blind hole depth owner")
+    proof=ending["depth_provenance"]
+    name=proof["parameter_name"]
+    Require(isinstance(name,str) and name and proof["unit"]=="m","unidentified hole depth parameter")
+    scalar=dict(unit="m",value=ending["depth_m"],offset=proof["offset"],stream=proof["stream"])
+    Require(not row["values"] or row["values"]=={name:scalar},"driving parameter and typed depth differ")
+    row["values"]={name:scalar}
+    row["signature"].update(parameters={name:"m"},termination=ending["termination_code"],depth_slot=proof["slot"])
     return row
 
 

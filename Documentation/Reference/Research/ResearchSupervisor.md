@@ -642,3 +642,5 @@ Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under 
 Use the [combined hole qualification owner](../../Changes/Research/Inference/WorkingQualificationOwners.md) for a shared pinned capture policy. The working runner schedules P04 face calibration separately. Inspect `face_calibration_cycle` for holds and proof status. Neither profile grants capture permission on its own.
 
 Source attestation checks the active sketch, hole and face capture configurations in batches. A matching report locates evidence only. Reopening checks and the pinned owner claim remain required.
+
+A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance under `hole_ends`. Through-all has no blind depth. Inspect `depth_hold` if only the ending could be decoded. Independent approval still needs varied native controls.

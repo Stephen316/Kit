@@ -96,6 +96,10 @@ for source, item in data["documents"].items():
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
     for owner,end in item.get("hole_ends",{}).items():
         rows.append("  saved hole end "+owner+" "+end["status"]+" "+end.get("termination",end.get("reason","")))
+        if end.get("depth_mm") is not None:
+            rows.append("  saved blind depth "+str(end["depth_mm"])+" mm")
+        elif end.get("depth_hold"):
+            rows.append("  blind depth held "+end["depth_hold"])
     if "hole_model" in item:
         model=item["hole_model"]
         rows.append("  hole research model "+model["status"]+" "+model.get("reason",model.get("artifact","")))
