@@ -20,6 +20,10 @@ def FaceEditProgram(case, descriptor):
     seed=loads(raw)["seeds"]["block"]
     if sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()!=SEEDS["block"]:
         raise ValueError("written block seed changed")
+    if descriptor["operation"]=="cut_sweep":
+        return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
+                "profile":{"kind":"sweep_cut_circle","diameter_mm":4,"path_length_mm":40},
+                "operation":{"kind":"cut_sweep","effect":"removes","feature_name":"CutSweepFeature"},"bindings":{}}
     if descriptor["operation"]=="convert_face_edges":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
                 "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"convert_face_edges","effect":"keeps","feature_name":"ConvertedSketch"},"bindings":{}}

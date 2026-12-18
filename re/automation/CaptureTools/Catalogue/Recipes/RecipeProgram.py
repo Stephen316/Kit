@@ -49,7 +49,7 @@ def RecipeProgram(CaseValue, Descriptor):
                 "profile":{"kind":"rectangle","width_mm":CaseValue["parameters"]["width_mm"],"height_mm":20},
                 "operation":{"kind":"planar_surface","effect":"none","feature_name":"PlanarSurfaceFeature"},
                 "bindings":{"width_mm":{"owner":"SurfaceProfile","field":"profile.width_mm"}}}
-    if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges"):
+    if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
         from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
         return FaceEditProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "feature_pattern":

@@ -3161,3 +3161,5 @@ The `sweep-boss` qualification route records its native profile and path, result
 The `sweep-surface` qualification route records its native profile and path and the resulting sheet boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SurfaceSweepQualification.md).
 
 The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting one-sided solid. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThinSweepQualification.md).
+
+The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/CutSweepQualification.md).

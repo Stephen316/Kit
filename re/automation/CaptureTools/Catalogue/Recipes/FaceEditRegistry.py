@@ -107,3 +107,9 @@ KFaceEditBuilders["sweep-thin"]={"applications":("solidworks",),"modes":("qualif
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"c9165b5edc9467422c578af1af3d3de21587fadeb4dff13a8d7e45400c712d18"}
+
+KFaceEditBuilders["sweep-cut"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_circle",
+    "operation":"cut_sweep","extent":"none","effect":"removes","seed":"block",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"e6907e69d421713f78b3e9069dfd3868c31c4748b5f13d0c70b1bacbcdc49a89"}
