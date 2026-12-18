@@ -614,3 +614,7 @@ Working runs with automatic learning show [local hole geometry and offset challe
 [Working feature controls](../../Changes/Research/Inference/WorkingFeatureControls.md) describes typed operation checks and independent support planning.
 
 [Assembly fixation discovery](../../Changes/Research/Inference/AssemblyStateLearning.md) covers automatic case generation, controller handoff and comparison of reciprocal fixed and floating edits.
+
+### Working assembly controls
+
+Set learning.assembly_staging_host to the path and sha256 of a serial fresh-process host in the working configuration. Inspect assembly_challenge.controller in Documents.json for the durable queue and attempts. Resume the original run with --resume. Staging grants no native allowance. See [assembly staging](../../Changes/Research/Inference/AssemblyStateController.md).
