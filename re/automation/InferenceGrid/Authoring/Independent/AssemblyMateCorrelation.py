@@ -32,19 +32,26 @@ def Inventory(source,pin,reader):
     root=Reader(reader)
     from convert.adapters.solidworks import SldprtArchive
     from convert.adapters.solidworks.Assembly.Assembly import DecodeNativeAsm, ParseMatePlan, BuildMateRecs
+    from InferenceGrid.Authoring.Independent.AssemblyMateClassMap import Candidate
     archive=SldprtArchive.from_bytes(raw)
     native=DecodeNativeAsm(archive,IncludeTessellation=False)
     rows=[]
     for group in native.mate_lists:
         stream=archive.require(group.stream)
-        records=BuildMateRecs(stream,ParseMatePlan(stream,group.stream))
+        plan=ParseMatePlan(stream,group.stream)
+        records=BuildMateRecs(stream,plan)
+        try:
+            candidates=Candidate(stream,plan,records)
+        except (ValueError,TypeError,IndexError,UnicodeError):
+            candidates={}
         Check(len(records)==len(group.mates),"mate record count differs")
         for record,mate in zip(records,group.mates,strict=True):
             Check((record.start,record.end-record.start,record.name)==(mate.record_offset,mate.record_length,mate.name),"mate span differs")
             rows.append(dict(name=record.name,owner=group.owner_definition_id,stream=group.stream,
                 offset=record.start,length=record.end-record.start,stream_sha256=sha256(stream).hexdigest(),
                 native_class=record.class_name or None,class_token=record.class_token,
-                class_status="direct_declaration" if record.class_name else "unresolved_reference"))
+                class_status="direct_declaration" if record.class_name else "unresolved_reference",
+                class_reference_candidate=candidates.get(record.start)))
     Check(source.read_bytes()==raw,"mate source changed during inspection")
     Worktree(root,reader["revision"])
     return dict(source=pin,reader=reader,records=rows,native_acceptance="not_established")
