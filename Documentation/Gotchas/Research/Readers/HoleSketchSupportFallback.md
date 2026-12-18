@@ -37,3 +37,7 @@ A [qualified support transfer candidate](../../../Changes/Research/QualifiedHole
 can replay frozen training and validation evidence before applying a restricted
 typed graph to a build-attested working source. It holds until qualification
 exists and does not identify a particular historical face occurrence.
+
+The [working qualified projection handoff](../../../Changes/Research/WorkingQualifiedHoleSupport.md)
+reconstructs source claim descriptors and revalidates the qualification in the
+pinned capture checkout before exposing a support candidate.

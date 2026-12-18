@@ -13,7 +13,13 @@ from HoleSupportOwner import Prepare
 
 if __name__=="__main__":
     payload=json.load(sys.stdin)
-    if not isinstance(payload,dict) or set(payload)!={"profile","plan","plan_sha256"}:
+    if not isinstance(payload,dict) or set(payload) not in ({"profile","plan","plan_sha256"},
+                                                             {"profile","plan","plan_sha256","working_reader","targets"}):
         raise ValueError("invalid hole support cycle invocation")
     prepared=Prepare(payload["plan"],payload["plan_sha256"],payload["profile"]["capture_budget"])
-    print(json.dumps(Run(payload["profile"],prepared),allow_nan=False))
+    if "targets" in payload:
+        from QualifiedHoleSupport import Project
+        result=Project(payload["profile"],prepared,payload["working_reader"],payload["targets"])
+    else:
+        result=Run(payload["profile"],prepared)
+    print(json.dumps(result,allow_nan=False))
