@@ -132,7 +132,16 @@ def Radius(source, step, parameter):
     if old is not None and scalar.value != old:
         return None
     if old is None:
-        if not label[2] or abs(scalar.value * 1000 - parameter.value.value) > 0.5 * 10 ** -len(label[2]) + 1e-12:
+        shown=parameter.value.value
+        observed=step.attributes.get("solidworks.research_fillet_radius")
+        if observed is not None:
+            if (observed["parameter"]!=parameter.id or observed["fields"]["radius"]["metres"]!=scalar.value
+                    or observed["fields"]["radius"]["provenance"]["offset"]!=scalar.value_offset):
+                return None
+            shown=observed["displayed_mm"]
+            if not math.isfinite(shown) or shown!=float(label[0][1:]):
+                return None
+        if not label[2] or abs(scalar.value * 1000 - shown) > 0.5 * 10 ** -len(label[2]) + 1e-12:
             return None
     needle = struct.pack("<d", scalar.value)
     offsets = []
