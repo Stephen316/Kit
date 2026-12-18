@@ -1,0 +1,7 @@
+# Assembly mate supervisor preparation
+
+`AssemblyMatePreparation.Prepare(root, revision, directory)` creates separately pinned prepare-only training and validation authoring plans for the opt-in parallel-face fixture. They use disjoint baseline and edited offsets (50 and 60 mm for training, 70 and 80 mm for validation) and each budgets the two pinned part prerequisites and one assembly, with one capture attempt. The returned source revision, role request hashes, plan file hashes and canonical plan hashes bind the preparation. It does not create capture jobs or authorize native capture.
+
+`StagePrepared(prepared, role, profile)` rechecks both requests, both plans, the clean source revision and host pin before using the existing assembly controller to stage the chosen role. The controller resource remains unavailable, the attempt ledger starts empty, and its existing precharged owner fence remains necessary to run. Staging uses a separate mate-control directory and does not authorize capture. Existing component-state plans keep their previous staging roster.
+
+Offline verification built distinct training and validation plans from the real catalogue and checked their three samples and one-attempt bounds. The prepare-only and staged controller checks were exercised without starting a vendor application. The two plans alone do not prove independent native captures, endpoint topology, or acceptance.

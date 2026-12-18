@@ -49,9 +49,12 @@ def RunAuthorBatch(
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    StageRecipes=sorted(row["case"]["recipe"] for row in PlanValue["samples"].values())
+    AllowedStages=(["P03", "assembly-component-state", "assembly-component-state", "extrude-midplane"],
+                   ["P03", "assembly-parallel-face-qualification", "extrude-midplane"])
     if StageAssembly and (NativeReady or PrepareOnly or Native is not None or HostPath is None
             or not PlanValue.get("document_demonstrators") or PlanValue["solidworks_capture_attempts"]!=1
-            or len(PlanValue["samples"])!=4 or Workers!=1):
+            or StageRecipes not in AllowedStages or Workers!=1):
         raise ValueError("assembly staging requires the fixed offline control plan")
     if PlanValue.get("document_demonstrators") and HostPath is not None:
         host = read_record(HostPath)

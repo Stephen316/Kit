@@ -11,6 +11,20 @@ from InferenceGrid.CatalogueRuntime import HoldCatalogue
 from Records import digest,read_record
 
 
+def MateRole(plan):
+    rows=[row["case"] for row in plan["samples"].values()]
+    recipes=sorted(row["recipe"] for row in rows)
+    if recipes==["P03", "assembly-parallel-face-qualification", "extrude-midplane"]:
+        case=next(row for row in rows if row["recipe"]=="assembly-parallel-face-qualification")
+        offset=case["parameters"]["offset_mm"]
+        if type(offset) not in (int,float) or offset not in (50,70):
+            raise ValueError("unsupported mate qualification control")
+        return "training" if offset==50 else "validation"
+    if recipes==["P03", "assembly-component-state", "assembly-component-state", "extrude-midplane"]:
+        return None
+    raise ValueError("unapproved assembly stage roster")
+
+
 def Inspect(folder,root,expected,host):
     with HoldCatalogue(folder):
         plan,run=ReadAuthorRun(folder,root,"solidworks")
@@ -19,11 +33,12 @@ def Inspect(folder,root,expected,host):
         settings=read_record(folder/"SolidWorksHost.json")
         if any(settings.get(k)!=v for k,v in host.items()) or settings["verification_mode"]!="fresh_process":
             raise ValueError("staged assembly host changed")
+        role=MateRole(plan)
         submissions=read_record(folder/"AuthoringSubmissions.json")["submissions"]
         captures={job for row in submissions for job in row["capture"]}
         decodes={row["decode"] for row in submissions}
         samples=[identity for row in submissions for identity in row["samples"]]
-        if sorted(samples)!=sorted(plan["samples"]) or len(captures)!=3 or len(decodes)!=4:
+        if sorted(samples)!=sorted(plan["samples"]) or len(captures)!=(2 if role else 3) or len(decodes)!=(3 if role else 4):
             raise ValueError("assembly controller roster differs")
         ledger=folder/"Store/ledger.sqlite3"
         if ledger.resolve(strict=True)!=ledger:
@@ -62,7 +77,8 @@ def Inspect(folder,root,expected,host):
                     jobs={job:sorted(row["samples"][0] for row in submissions if job in row["capture"]) for job in captures},
                     hashes=hashes,job_definitions_sha256=owner_pin,source_pin=plan["source_revision"],source_root=str(root),
                     samples=len(samples),capture_jobs=len(captures),decode_jobs=len(decodes),
-                    attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False)
+                    attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False,
+                    qualification_role=role,plan_sha256=digest(plan))
 
 
 def Stage(root,plan,request,catalogue,profile):
@@ -72,8 +88,9 @@ def Stage(root,plan,request,catalogue,profile):
     host=read_record(path)
     if host.get("verification_mode")!="fresh_process" or "desktop_workers" in host:
         raise ValueError("assembly staging requires a serial fresh process host")
+    role=MateRole(plan)
     key=digest([plan,profile["sha256"]])
-    base=request.parent.parent.parent/"Rules"/"AssemblyControls"
+    base=request.parent.parent.parent/"Rules"/("AssemblyMateControls" if role else "AssemblyControls")
     if base.resolve()!=base or base.is_relative_to(root):
         raise ValueError("assembly controller location is not external")
     folder=base/key
