@@ -112,6 +112,8 @@ The [independent offset qualification handoff](../../Changes/Research/Inference/
 
 The [offset holdout capture cycle](../../Changes/Research/Inference/WorkingOffsetValidationDispatch.md) can submit that frozen roster through a fixed native owner allowance.
 
+The [qualified working offset projection](../../Changes/Research/Inference/WorkingQualifiedOffset.md) binds the sealed qualification to each strict source and its typed XY rectangle Boss.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
