@@ -143,6 +143,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     merges=[]
     offset_switches=[]
     tangent_switches=[]
+    fillet_radii={}
     midplane_extents={}
     plane_extents={}
     directed_depths={}
@@ -192,9 +193,24 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
             if attrs.get("native_type")=="Fillet":
                 try:
                     from FilletTangentPropagation import Project as Tangent
-                    tangent_switches.append(Tangent(source,expected,attrs["native_object_id"]))
+                    tangent=Tangent(source,expected,attrs["native_object_id"])
+                    tangent_switches.append(tangent)
                 except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                     tangent_switches.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+                    tangent={}
+                if not step.suppressed:
+                    try:
+                        from FilletRadiusOwner import Project as ReadRadius
+                        radius=ReadRadius(source,expected,attrs["native_object_id"])
+                        if radius["status"]=="provisional_radius":
+                            fields=radius["fields"]
+                            switch=tangent["fields"]["tangent_propagation"]
+                            if (fields["owner_name"]!=step.name or fields["owner_id"]!=attrs["native_object_id"]
+                                    or any(switch[k]!=v for k,v in fields["tangent_propagation"].items())):
+                                raise ValueError("fillet radius and tangent owners differ")
+                        fillet_radii[step.id]=radius
+                    except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                        fillet_radii[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
             if (attrs.get("family_code"),attrs.get("operation_code"))!=(320,0):
                 continue
             try:
@@ -272,18 +288,19 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for owner,pair in thin_extents.items():
             if pair["status"]=="held":
                 findings.append(dict(code="thin_extent_held",message=owner+" "+pair["reason"],severity="warning"))
-    if directed_depths or plane_extents or midplane_extents:
+    if directed_depths or plane_extents or midplane_extents or fillet_radii:
         from dataclasses import replace
         from interchange.Core.Common import FreezeMapping
         steps=[]
         for step in doc.feature_timeline:
             for key,records,status in (("solidworks.research_two_direction",directed_depths,"provisional"),
+                                       ("solidworks.research_fillet_radius",fillet_radii,"provisional_radius"),
                                        ("solidworks.research_midplane_extent",midplane_extents,"provisional"),
                                        ("solidworks.research_plane_extent",plane_extents,"provisional_extent")):
                 pair=records.get(step.id,{})
                 if pair.get("status")==status:
                     if key in step.attributes:
-                        raise ValueError("extrusion evidence already attached")
+                        raise ValueError("feature evidence already attached")
                     step=replace(step,attributes=FreezeMapping({**step.attributes,key:pair}))
             steps.append(step)
         doc=replace(doc,feature_timeline=tuple(steps))
@@ -294,7 +311,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

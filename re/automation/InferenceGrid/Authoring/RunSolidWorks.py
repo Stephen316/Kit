@@ -103,6 +103,10 @@ for source, item in data["documents"].items():
         rows.append("  property inspection " + item["property_read"]["status"])
     if "mass_cache" in item:
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
+    for owner,radius in item.get("fillet_radii",{}).items():
+        value=(str(radius["fields"]["radius"]["millimetres"])+" mm" if radius["status"]=="provisional_radius"
+               else "held "+radius["reason"])
+        rows.append("  stored fillet radius "+owner+" "+value)
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
     for owner,pose in item.get("hole_placements",{}).items():

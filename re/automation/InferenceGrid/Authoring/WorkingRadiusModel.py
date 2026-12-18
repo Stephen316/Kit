@@ -105,6 +105,15 @@ def Build(folder, request):
     Require(row["signature"] in plan["signatures"] and field==result["fields"]["radius_m"] and
             set(candidate["mirror_deltas"])<=set(field["mirror_deltas"]) and field["unit"]=="m",
             "typed radius differs from qualified retry")
+    observed=step.attributes.get("solidworks.research_fillet_radius")
+    if observed is not None:
+        from FilletRadiusOwner import Extract
+        owned=Extract(raw,step.attributes["native_object_id"])
+        Require(observed["source"]==request["pin"] and observed["status"]=="provisional_radius"
+                and owned["owner_name"]==step.name and owned["radius"]["parameter_name"]==param.name
+                and owned["radius"]["metres"]==field["value"]==observed["fields"]["radius"]["metres"]
+                and owned["radius"]["provenance"]["offset"]==observed["fields"]["radius"]["provenance"]["offset"],
+                "learned radius differs from the native parameter owner")
     value=replace(param.value,value=field["value"]*1000)
     changed=replace(param,value=value,attributes=FreezeMapping(dict(param.attributes,
         native_value=field["value"],research_radius_rule=result["rule"])))
