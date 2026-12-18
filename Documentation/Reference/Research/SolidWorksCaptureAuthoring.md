@@ -102,6 +102,8 @@ The [working tangent switch comparison](../../Changes/Research/Inference/Working
 
 The [ordinary tangent dispatch cycle](../../Changes/Research/Inference/WorkingTangentDispatch.md) can submit and consume those three requests through the configured capture owner and its fixed allowance.
 
+The [independent tangent qualification handoff](../../Changes/Research/Inference/WorkingTangentQualification.md) prepares and checks three fresh saved-switch controls after sealed ordinary discovery.
+
 [Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
 
 [Working start-offset reversal](../../Changes/Research/Inference/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
