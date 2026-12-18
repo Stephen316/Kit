@@ -1,0 +1,3 @@
+# SOLIDWORKS free-point curve count
+
+A caller might expect `IFreePointCurveFeatureData.GetPointCount` to return the number of XYZ points. The documented return value is the number of doubles in the flattened point array, so three points produce a count of nine. Validate both the count and all coordinate values; do not compare the count directly with the number of point triples. This behavior was established from the [API documentation](https://help.solidworks.com/2026/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFreePointCurveFeatureData_members.html); native execution was not performed for this change.

@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from math import atan2, cos, hypot, isfinite, pi, sin, sqrt
+
+from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
+
+
+def CheckReferenceCurve(case, observed):
+    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
+    if observed["body_count"]!=expected["body_count"] or observed["surface_body_count"]!=0 or observed["units_code"]!=5:
+        raise ValueError("reference curve body census or units differ")
+    if method=="helix":
+        body=observed["result_body"]
+        if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"])
+                or not Near(body["volume_mm3"],expected["volume_mm3"]) or body["face_count"]!=3):
+            raise ValueError("reference curve cylinder differs")
+    tree=observed["feature_tree"]; names=[item["name"] for item in tree]
+    if (len(names)!=len(set(names)) or "CurveFeature" not in names or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in tree)):
+        raise ValueError("reference curve feature tree differs")
+    owner=next(item for item in tree if item["name"]=="CurveFeature")
+    if owner["type"]!=("CurveInFile" if method=="xyz" else "Helix"):
+        raise ValueError("reference curve native feature type differs")
+    segments=observed["curve_segments"]
+    if len(segments)!=1 or len(segments[0]["samples_mm"])!=161:
+        raise ValueError("reference curve segment census differs")
+    segment=segments[0]; samples=segment["samples_mm"]
+    if any(not isinstance(point,list) or len(point)!=3 or any(type(v) not in (int,float) or not isfinite(v) for v in point) for point in samples):
+        raise ValueError("reference curve sample is invalid")
+    controls=observed["curve_controls"]
+    if method=="xyz":
+        points=[[0,0,0],[10,5,5],[20,0,10]]
+        if controls["point_count"]!=9 or not Vector(controls["points_m"],[0,0,0,.010,.005,.005,.020,0,.010]):
+            raise ValueError("reference curve source points differ")
+        closest=segment["closest_mm"]
+        if len(closest)!=3 or any(not Vector(actual,target) for actual,target in zip(closest,points)):
+            raise ValueError("reference curve does not pass through each source point")
+        return
+    if "CurveProfile" not in owner["parents"]:
+        raise ValueError("reference curve profile ownership differs")
+    profile=observed["curve_profile"]; circle=profile["segments"]
+    if (profile["fully_defined"] is not True or len(circle)!=1 or circle[0]["kind"]!="circle" or circle[0]["construction"] is not False
+            or not Vector(circle[0]["center_mm"],[0,0,10 if method=="helix" else 0]) or not Near(circle[0]["radius_mm"],10 if method=="helix" else 5)):
+        raise ValueError("reference curve circle differs")
+    if (controls["defined_by"]!=(2 if method=="helix" else 3) or not Near(controls["pitch_m"],.002 if method=="helix" else .005)
+            or not Near(controls["revolutions"],5 if method=="helix" else 3) or not Near(controls["start_angle"],0)
+            or controls["reverse"] is not False or controls["clockwise"] is not True or controls["taper"] is not False or controls["variable_pitch"] is not False):
+        raise ValueError("reference curve native controls differ")
+    if method=="helix":
+        if not Near(controls["height_m"],.010) or not Near(segment["length_mm"],5*sqrt((20*pi)**2+4)):
+            raise ValueError("helix height or length differs")
+        samples=sorted(samples,key=lambda point:point[2])
+        if not Vector(samples[0],[10,0,10]) or not Vector(samples[-1],[10,0,20]): raise ValueError("helix endpoints differ")
+        for x,y,z in samples:
+            angle=-2*pi*(z-10)/2
+            if not Near(x,10*cos(angle)) or not Near(y,10*sin(angle)): raise ValueError("helix measured geometry differs")
+    else:
+        samples=sorted(samples,key=lambda point:hypot(point[0],point[1]))
+        if not Vector(samples[0],[5,0,0]) or not Vector(samples[-1],[20,0,0]): raise ValueError("spiral endpoints differ")
+        for x,y,z in samples:
+            radius=hypot(x,y); angle=-2*pi*(radius-5)/5
+            if not Near(z,0) or not Near(x,radius*cos(angle)) or not Near(y,radius*sin(angle)): raise ValueError("spiral measured geometry differs")

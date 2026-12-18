@@ -89,6 +89,12 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "reference_curve":
+        from math import pi
+        method=Operation["method"]
+        if method=="helix":
+            return {"body_count":1,"surface_body_count":0,"volume_mm3":1000*pi,"center_of_mass_mm":[0,0,5],"bounds_mm":[[-10,-10,0],[10,10,10]],"semantic":{"operation_kind":"reference_curve","method":method}}
+        return {"body_count":0,"surface_body_count":0,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[],"semantic":{"operation_kind":"reference_curve","method":method}}
     if Operation["kind"] == "guided_pattern":
         from math import pi
         method=Operation["method"]
