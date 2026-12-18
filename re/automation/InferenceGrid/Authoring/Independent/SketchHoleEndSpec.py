@@ -40,8 +40,8 @@ def ReadEnd(prefix, data, lower):
     return node
 
 
-def Extract(raw, owner_id):
-    """Return the serialized first end mode, with no keyword dimension dependency."""
+def ReadOwned(raw, owner_id):
+    """Return the bounded end observation and its source graph record."""
     from convert.adapters.solidworks import SldprtArchive
     from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
     from convert.adapters.solidworks.Archive.Reading.ReadGraphNode import ReadNodeMut
@@ -106,7 +106,13 @@ def Extract(raw, owner_id):
                 provenance=dict(stream=STREAM, owner_class=HOLE_CLASS, owner_schema=1, owner_offset=root,
                                 record_class=END_CLASS, record_schema=1, record_offset=record.StartOffset,
                                 record_end=record.EndOffset, field="f0c", offset=record.StartOffset + 18,
-                                length=4, encoding="i32le"))
+                                length=4, encoding="i32le")), record, data
+
+
+def Extract(raw, owner_id):
+    """Return the serialized first end mode, with no keyword dimension dependency."""
+    fields, _, _ = ReadOwned(raw, owner_id)
+    return fields
 
 
 def Project(path, source_sha256, owner_id):
