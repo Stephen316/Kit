@@ -162,3 +162,34 @@ def AttachScopes(doc, evidence):
         metadata["solidworks.research_property_scopes"]["scope_stream_sha256"]=pins
     return replace(doc,metadata=FreezeMapping(metadata),
                    configurations=(replace(config,attributes=FreezeMapping(attributes)),))
+
+
+def LiteralProperties(doc,source,pin):
+    from convert.adapters.solidworks import SldprtArchive
+    from convert.adapters.solidworks.Container.Archive import ContainerMo
+    from convert.adapters.solidworks.Core.Properties.ReadPartText import ReadPartText
+    source=source.absolute()
+    Check(source.resolve(strict=True)==source,"redirected property input")
+    data=source.read_bytes()
+    Check(sha256(data).hexdigest()==pin and doc.source.sha256==pin,"changed or mismatched property input")
+    archive=SldprtArchive.from_bytes(data)
+    Check(archive.format_version==4 and ContainerMo(archive.streams)==19000,"unsupported property version")
+    state=doc.metadata.get("solidworks.part_text_properties",{})
+    Check(state.get("status")=="complete" and state.get("profile")=="compatible_literal_text" and
+          tuple(state.get("configuration_ids",()))==(0,),"unqualified literal property profile")
+    text=ReadPartText(doc,archive)
+    Check(text is not None and text.SummaryFields is not None and text.DocumentFields is not None and
+          set(text.ConfigFields)=={0},"unresolved literal property scopes")
+    config,=doc.configurations
+    Check(type(config.attributes.get("native_configuration_id")) is int and
+          config.attributes.get("native_configuration_id")==0,"unresolved configuration owner")
+    Check(doc.metadata.get("document_summary")==text.SummaryFields and
+          doc.metadata.get("custom_properties")==text.DocumentFields and
+          config.attributes.get("custom_properties")==text.ConfigFields[0],"property scope conflicts with working document")
+    streams=("Contents/CusProps","docProps/core.xml","docProps/custom.xml","docProps/Config-0-Properties.xml","Contents/Config-0-ResolvedFeatures")
+    pins={name:sha256(archive.require(name)).hexdigest() for name in streams}
+    Check(source.read_bytes()==data,"property input changed during decoding")
+    return dict(status="decoded_literal_scopes",source=pin,owner=dict(configuration_id=config.id,
+        native_configuration_id=0,name=config.name),summary=text.SummaryFields,custom=text.DocumentFields,
+        configuration_custom=text.ConfigFields[0],scope_stream_sha256=pins,
+        cut_list_owner="not_established",information_cache="not_compared",native_acceptance="not_established")
