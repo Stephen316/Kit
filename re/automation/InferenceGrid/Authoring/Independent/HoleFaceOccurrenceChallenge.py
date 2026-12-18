@@ -117,21 +117,23 @@ def Observe(sample,build):
                 typed_provenance=[dict(stream=s.stream,offset=s.offset,length=s.length,record_kind=s.record_kind) for s in selection.provenance.spans])
 
 
-def Verify(plan,pin,cases,exposed,claimed):
+def _Evaluate(plan,pin,cases,exposed,claimed,roles,frozen=None,frozen_pin=None):
     capture=Path(__file__).resolve().parents[5];Worktree(capture,plan["source_revision"])
     root=Path(plan["reader"]["root"]).resolve(strict=True);Worktree(root,plan["reader"]["revision"])
     manifest=ReadBytes(root/"re/automation/Corpus.json");Require(sha256(manifest).hexdigest()==plan["reader"]["manifest_sha256"],"face reader manifest changed")
     sys.path.insert(0,str(root/"src"));import convert
     Require(Path(convert.__file__).resolve().is_relative_to(root/"src"),"wrong face reader")
     from convert.adapters.solidworks import SldprtArchive
-    rows=Replay(plan,pin)["cases"];Require(isinstance(cases,dict) and set(cases)==set(ROLES),"calibration case roster differs")
+    rows=Replay(plan,pin)["cases"];Require(isinstance(cases,dict) and set(cases)==set(roles),"calibration case roster differs")
     Require(isinstance(exposed,(list,tuple,set,frozenset)) and isinstance(claimed,(list,tuple,set,frozenset))
             and all(isinstance(t,str) for t in exposed) and all(isinstance(t,str) for t in claimed),"invalid current exposures")
-    seen=set(plan["excluded_tokens"])|set(exposed)|set(claimed);observations={};model=None;model_pin=None
+    seen=set(plan["excluded_tokens"])|set(exposed)|set(claimed);actual=set();observations={};model=None;model_pin=None;training=None
     for row in rows:
-        case=cases[row["role"]];Require(ValidateSolid({k:v for k,v in case["case"].items() if k!="id"})==row["case"]
+        role=row["role"]
+        if role not in roles:continue
+        case=cases[role];Require(ValidateSolid({k:v for k,v in case["case"].items() if k!="id"})==row["case"]
                 and set(row["tokens"])<=set(case["tokens"]) and seen.isdisjoint(case["tokens"]),"calibration actual evidence overlaps")
-        seen.update(case["tokens"]);samples=case["samples"]
+        seen.update(case["tokens"]);actual.update(case["tokens"]);samples=case["samples"]
         Require(isinstance(samples,list) and len(samples)>=2 and all("archive:"+s["source"] in case["tokens"]
                 and "checkpoint:"+s["checkpoint"] in case["tokens"] for s in samples),"calibration source pins missing")
         for sample in samples:
@@ -139,15 +141,29 @@ def Verify(plan,pin,cases,exposed,claimed):
             Require("resolved:"+sha256(data).hexdigest() in case["tokens"],"resolved source token missing")
         values=[Observe(sample,plan["build"]) for sample in samples]
         Require(len({v["source"] for v in values})==len(values),"duplicate face archives")
-        observations[row["role"]]=values
-        if row["role"]=="training_b":
-            training=[v for role in ROLES[:2] for v in observations[role]];signature=training[0]["signature"]
-            Require(all(v["signature"]==signature for v in training),"training face producer shape differs")
+        observations[role]=values
+        if role=="training_b":
+            rows_training=[v for r in ROLES[:2] for v in observations[r]];signature=rows_training[0]["signature"]
+            Require(all(v["signature"]==signature for v in rows_training),"training face producer shape differs")
             model=dict(scope="p04-explicit-face-only",signature=signature,relation="native_face_id_equals_typed_cap_occurrence")
             model_pin=digest(model)
-        elif row["role"] in ROLES[2:]:
-            Require(model is not None and digest(model)==model_pin and all(v["signature"]==model["signature"] for v in values),
+            training=dict(status="training_candidate",plan_sha256=pin,model=model,model_sha256=model_pin,
+                          observations=dict(observations),training_tokens=sorted(actual),publication=False,hole_occurrence="not_established")
+            if frozen is not None:
+                Require(digest(frozen)==frozen_pin and frozen==training,"frozen face training changed")
+        elif role in ROLES[2:]:
+            Require(frozen is not None and model is not None and digest(model)==model_pin and all(v["signature"]==model["signature"] for v in values),
                     "held-out face producer shape differs")
     Require(ReadBytes(root/"re/automation/Corpus.json")==manifest,"face reader manifest changed");Worktree(root,plan["reader"]["revision"]);Worktree(capture,plan["source_revision"])
+    if tuple(roles)==ROLES[:2]:return training
     return dict(status="p04_calibration_only",plan_sha256=pin,model=model,model_sha256=model_pin,observations=observations,
-                excluded_tokens=sorted(seen),hole_occurrence="not_established",publication=False,native_acceptance="not_established")
+                excluded_tokens=sorted(actual),training_sha256=frozen_pin,hole_occurrence="not_established",publication=False,native_acceptance="not_established")
+
+
+def VerifyTraining(plan,pin,cases,exposed,claimed):
+    return _Evaluate(plan,pin,cases,exposed,claimed,ROLES[:2])
+
+
+def Verify(plan,pin,cases,exposed,claimed,frozen,frozen_pin):
+    Require(isinstance(frozen,dict) and Pin(frozen_pin,64),"frozen face training unavailable")
+    return _Evaluate(plan,pin,cases,exposed,claimed,ROLES,frozen,frozen_pin)
