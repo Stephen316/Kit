@@ -114,6 +114,9 @@ def Reserve(profile,prepared,sources):
             Require(all(v[0]=="complete" for v in used.values()),"charged termination requires owner recovery")
             return dict(status="reserved",plan_sha256=prepared["plan_sha256"],capture_authorized=False)
         Require(not manifest.exists() and not manifest.is_symlink(),"termination manifest exists without allowance")
+        for prior in scope["claims"].glob("*.json"):
+            Require(prior.resolve(strict=True)==prior,"redirected termination claim");CheckFile(prior)
+            Require(b"hole-termination:" not in prior.read_bytes(),"termination claim exists without allowance")
         tokens=set().union(*(set(row["tokens"]) for row in prepared["plan"]["cases"]))
         Require(tokens.isdisjoint(Exposed(scope["store"])) and tokens.isdisjoint(prepared["training"]["excluded_tokens"]),"termination controls already exposed")
         Conflicts(scope,tokens)
