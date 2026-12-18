@@ -362,13 +362,15 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 comparison=CompareOffset(learning,offset,run,Save,Hash,dispatch=(learning.get("offset_switch_owner") or {}).get("automatic") is True)
                 if comparison:
                     report["offset_comparison"]=comparison
-                    from Independent.WorkingOffsetQualification import Attach as QualifyOffset
-                    qualification=QualifyOffset(learning,comparison,run,Save,Hash)
+                    if comparison["status"]=="held":
+                        errors["offset comparison"]=comparison["reason"]
+                from Independent.WorkingOffsetValidationDispatch import Attach as QualifyOffset
+                qualification=QualifyOffset(learning,comparison,run,Save,Hash,
+                    dispatch=(learning.get("offset_validation_owner") or {}).get("automatic") is True)
+                if qualification:
                     report["offset_qualification"]=qualification
                     if qualification["status"]=="held":
                         errors["offset qualification"]=qualification["reason"]
-                    if comparison["status"]=="held":
-                        errors["offset comparison"]=comparison["reason"]
             if offset["status"]=="held":
                 errors["offset challenge"]=offset["reason"]
             Save(index,report)
