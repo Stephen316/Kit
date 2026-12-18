@@ -31,6 +31,8 @@ def Targets(learning,documents,hole_profiles,snapshot,sources=None):
             continue
         try:
             row=hole_profiles.get("targets",{}).get(pin)
+            if isinstance(row,dict) and row.get("status")=="held":
+                raise ValueError(str(row.get("reason","hole profile held"))[:240])
             Require(isinstance(row,dict) and row.get("status")=="provisional" and row.get("source")==pin
                     and row.get("build")==learning["build"] and row.get("build_basis")=="source_attestation"
                     and row.get("publication") is False and row.get("native_acceptance")=="not_established"
