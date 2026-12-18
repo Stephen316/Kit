@@ -418,8 +418,6 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 report["hole_depth_challenge"]["controls"]=len(depth.get("plan",{}).get("cases",[]))
                 if depth["status"]=="held":
                     errors["hole depth challenge"]=depth["reason"]
-                if profiles.get("hole_depth_qualification"):
-                    report["hole_depth_qualification"]=profiles["hole_depth_qualification"]
             support=profiles.get("support_challenge")
             if support:
                 report["hole_support_challenge"]={k:v for k,v in support.items() if k!="plan"}
@@ -571,6 +569,19 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
+    if learning and current_challenge and report.get("hole_depth_challenge",{}).get("status")=="prepared":
+        try:
+            from Independent.WorkingHoleDepth import Attach as AttachDepth
+            raw=(run/"Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("hole depth plan changed")
+            challenge=json.loads(raw)["hole_profiles"]["depth_challenge"]
+            depth_result=AttachDepth(learning,challenge,run,Save,Hash)
+            report["hole_depth_qualification"]=depth_result
+            if depth_result["status"]=="held":
+                errors["hole depth qualification"]=depth_result["reason"]
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            errors["hole depth qualification"]=str(exc)[:280]
     if learning and current_challenge and report.get("hole_support_challenge",{}).get("status")=="prepared":
         try:
             from Independent.WorkingHoleSupport import Attach as AttachSupport,Targets as SupportTargets

@@ -111,10 +111,16 @@ def Compile(spec, requests, db):
         if hole_sources:
             try:
                 from HoleDepthChallenge import Prepare as PrepareDepth
-                from WorkingHoleDepth import Attach as AttachDepth
-                depth=PrepareDepth(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
-                holes["depth_challenge"]=dict(status="prepared",sources=hole_sources,capture_authorized=False,**depth)
-                AttachDepth(holes,holes["depth_challenge"],spec.get("hole_depth_owner"))
+                from HoleDepthResume import Discover as DiscoverDepth
+                prior=DiscoverDepth(spec.get("hole_depth_owner"),Path(spec["store"])/"Exposure.sqlite3",
+                                    hole_sources,revision,baseline,snapshot,spec["build"])
+                if prior["status"]=="resumed":
+                    holes["depth_challenge"]=prior["challenge"]
+                elif prior["status"]=="absent":
+                    depth=PrepareDepth(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
+                    holes["depth_challenge"]=dict(status="prepared",sources=hole_sources,capture_authorized=False,**depth)
+                else:
+                    holes["depth_challenge"]=prior
             except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
                 holes["depth_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
             try:
