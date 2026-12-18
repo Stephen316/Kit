@@ -91,12 +91,12 @@ def ExpectedRecipe(CaseValue):
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
     if Operation["kind"] == "square_patch":
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[[0,0,0],[20,20,0]],"surface_area_mm2":400,"semantic":{"operation_kind":"square_patch","method":Operation["method"]}}
-    if Operation["kind"] == "loft_pair":
+    if Operation["kind"] in ("loft_pair","boundary_pair"):
         from math import sqrt
         method=Operation["method"]
-        if method=="boss": return {"body_count":1,"surface_body_count":0,"volume_mm3":7000/3,"center_of_mass_mm":[10,10,55/14],"bounds_mm":[[0,0,0],[20,20,10]],"semantic":{"operation_kind":"loft_pair","method":method}}
-        if method=="cut": return {"body_count":1,"surface_body_count":0,"volume_mm3":7688,"center_of_mass_mm":[20,10,37564/7688],"bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"loft_pair","method":method}}
-        return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[[0,0,0],[20,10,10]],"surface_area_mm2":20*sqrt(200),"semantic":{"operation_kind":"loft_pair","method":method}}
+        if method=="boss": return {"body_count":1,"surface_body_count":0,"volume_mm3":7000/3,"center_of_mass_mm":[10,10,55/14],"bounds_mm":[[0,0,0],[20,20,10]],"semantic":{"operation_kind":Operation["kind"],"method":method}}
+        if method=="cut": return {"body_count":1,"surface_body_count":0,"volume_mm3":7688,"center_of_mass_mm":[20,10,37564/7688],"bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":Operation["kind"],"method":method}}
+        return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[[0,0,0],[20,10,10]],"surface_area_mm2":20*sqrt(200),"semantic":{"operation_kind":Operation["kind"],"method":method}}
     if Operation["kind"] == "reference_curve":
         from math import pi
         method=Operation["method"]

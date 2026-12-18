@@ -60,7 +60,7 @@ def RecipeProgram(CaseValue, Descriptor):
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"patch_square","recipe":CaseValue["recipe"]},
                 "operation":{"kind":"square_patch","method":"filled" if CaseValue["recipe"]=="surface-filled" else "boundary","effect":"none","feature_name":"PatchFeature"},"bindings":{}}
-    if Descriptor["operation"] == "loft_pair":
+    if Descriptor["operation"] in ("loft_pair","boundary_pair"):
         from CaptureTools.Catalogue.Recipes.LoftProgram import LoftProgram
         return LoftProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "reference_curve":

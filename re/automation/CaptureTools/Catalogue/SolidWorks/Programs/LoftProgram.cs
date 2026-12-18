@@ -15,13 +15,13 @@ public sealed partial class SolidWorksCapture
 {
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
     {
-        object Value; return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="loft_pair";
+        object Value; return Program.TryGetValue("operation",out Value) && (TextValue(MapValue(Value),"kind")=="loft_pair" || TextValue(MapValue(Value),"kind")=="boundary_pair");
     }
     static void CheckLoftPairCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
-        string Recipe=TextValue(Case,"recipe"); string Method=Recipe=="loft-boss"?"boss":Recipe=="loft-cut"?"cut":Recipe=="loft-surface"?"surface":"";
-        string Pin=Method=="boss"?"0c646b6d3b2b6a298963ff56d653770154f1f42e678a27a4104969d54e6b2dc8":Method=="cut"?"fea660905eb7606746851c82ef05b1db2aaa7365e947019be5d5c6e5cc00232d":"51b8006556c54a027601f897824e328aef1b2663dc14d574d0abb00fef7d4f41";
+        string Recipe=TextValue(Case,"recipe"); bool Boundary=Recipe=="boundary-boss" || Recipe=="boundary-cut"; string Method=Recipe=="loft-boss" || Recipe=="boundary-boss"?"boss":Recipe=="loft-cut" || Recipe=="boundary-cut"?"cut":Recipe=="loft-surface"?"surface":"";
+        string Pin=Recipe=="boundary-boss"?"488b29db835a92600039978ba5e2f06f7b25b0b14588662e71cfead1ab95df91":Recipe=="boundary-cut"?"2b48ce1e4f14007cdfc72241c93f64efea00c3c2c310b3025c559aa600043e36":Method=="boss"?"0c646b6d3b2b6a298963ff56d653770154f1f42e678a27a4104969d54e6b2dc8":Method=="cut"?"fea660905eb7606746851c82ef05b1db2aaa7365e947019be5d5c6e5cc00232d":"51b8006556c54a027601f897824e328aef1b2663dc14d574d0abb00fef7d4f41";
         var Seed=Program["seed"] as Dictionary<string,object>;
         Check(Method!="" && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
             && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
@@ -29,7 +29,7 @@ public sealed partial class SolidWorksCapture
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin
             && (Method=="cut" ? Seed!=null && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd" : Program["seed"]==null)
             && Profile.Count==2 && TextValue(Profile,"kind")=="loft_profiles" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==4 && TextValue(Op,"kind")=="loft_pair" && TextValue(Op,"method")==Method
+            && Op.Count==4 && TextValue(Op,"kind")==(Boundary?"boundary_pair":"loft_pair") && TextValue(Op,"method")==Method
             && TextValue(Op,"effect")==(Method=="cut"?"removes":"none") && TextValue(Op,"feature_name")=="LoftFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid loft pair contract");
     }
@@ -51,7 +51,7 @@ public sealed partial class SolidWorksCapture
     }
     void LoftPairBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        string Method=TextValue(MapValue(Program["operation"]),"method"); bool Cut=Method=="cut", Surface=Method=="surface";
+        string Method=TextValue(MapValue(Program["operation"]),"method"); bool Boundary=TextValue(MapValue(Program["operation"]),"kind")=="boundary_pair"; bool Cut=Method=="cut", Surface=Method=="surface";
         if(Cut) ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
         IFace2 Face=Cut?ReferenceFace(Document,new[]{0.0,0,1}):null;
         var First=LoftSketch(Document,null,Face,"LoftProfileA",Cut?10:0,Cut?15:0,Cut?5:0,Cut?25:20,Cut?15:Surface?0:20,Surface);
@@ -59,16 +59,17 @@ public sealed partial class SolidWorksCapture
         var Plane=Document.FeatureManager.InsertRefPlane(8,Cut?.004:.010,0,0,0,0) as IFeature;
         Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create loft offset plane"); Plane.Name="LoftPlane";
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
-        Document.ClearSelection2(true); Check(First.Select2(false,1) && Second.Select2(true,1),"Select ordered loft profiles"); IFeature Created=null;
-        if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
+        Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
+        if(Boundary) Created=Document.FeatureManager.InsertNetBlend2(Cut?(short)3:(short)0,2,0,false,1,true,false,Cut,true,false,0,0,false,0,false,false,0,false,0,false,true);
+        else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
         else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
         else { Document.InsertLoftRefSurface2(false,false,false,1,0,0); Rebuild(Document); Created=Features(Document).SingleOrDefault(Item=>Item.GetTypeName2()=="BlendRefSurface"); }
-        Check(Created!=null && Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend"),"Create typed loft feature");
+        Check(Created!=null && (Boundary?Created.GetDefinition() is IBoundaryBossFeatureData:Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend")),"Create typed loft feature");
         Created.Name="LoftFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> LoftPairMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
-        string Method=TextValue(MapValue(Program["operation"]),"method"); bool Surface=Method=="surface";
+        string Method=TextValue(MapValue(Program["operation"]),"method"); bool Boundary=TextValue(MapValue(Program["operation"]),"kind")=="boundary_pair"; bool Surface=Method=="surface";
         var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);
         var Solids=Array(Part.GetBodies2(0,false)).Cast<IBody2>().ToArray(); var Sheets=Array(Part.GetBodies2(1,false)).Cast<IBody2>().ToArray();
         Check(Solids.Length==(Surface?0:1) && Sheets.Length==(Surface?1:0),"Loft body census differs"); Reading["surface_body_count"]=Sheets.Length;
@@ -82,7 +83,16 @@ public sealed partial class SolidWorksCapture
         var Profiles=new[]{Tree.Single(Feature=>Feature.Name=="LoftProfileA"),Tree.Single(Feature=>Feature.Name=="LoftProfileB")};
         Reading["loft_profiles"]=Profiles.Select(Profile=> { var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
             return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }).ToArray();
-        if(!Surface) {
+        if(Boundary) {
+            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=Owner.GetDefinition() as IBoundaryBossFeatureData;
+            Check(Data!=null && Data.AccessSelections(Document,null),"Access boundary profiles");
+            try {
+                var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray(); var Sources=Array(Data.D1Curves);
+                Reading["loft_controls"]=Row("profile_count",Data.GetCurvesCount(0),"second_direction_count",Data.GetCurvesCount(1),
+                    "source_equalities",Sources.Select(Item=>Profiles.Select((Profile,Index)=>Math.Max(app.IsSame(Item,Profile),app.IsSame(Item,Sketches[Index]))).ToArray()).ToArray(),
+                    "thin",Data.IsThinFeature(),"tangencies",Enumerable.Range(0,Sources.Length).Select(Index=>Data.GetGuideTangencyType(0,Index)).ToArray());
+            } finally { Data.ReleaseSelectionAccess(); }
+        } else if(!Surface) {
             var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=Owner.GetDefinition() as ILoftFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access loft profiles");
             try {
                 var Sources=Array(Data.Profiles);

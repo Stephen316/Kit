@@ -13,7 +13,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vect
 
 
 def CheckLoftPair(case, observed):
-    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
+    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]; boundary=expected["semantic"]["operation_kind"]=="boundary_pair"
     if (observed["body_count"]!=expected["body_count"] or observed["surface_body_count"]!=expected["surface_body_count"] or observed["units_code"]!=5):
         raise ValueError("loft body census or units differ")
     if method!="surface" and not CheckBody(observed["result_body"],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],expected["volume_mm3"]):
@@ -35,7 +35,8 @@ def CheckLoftPair(case, observed):
             or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in tree)):
         raise ValueError("loft feature tree differs")
     owner=next(item for item in tree if item["name"]=="LoftFeature")
-    if owner["type"]!={"boss":"Blend","cut":"BlendCut","surface":"BlendRefSurface"}[method] or not {"LoftProfileA","LoftProfileB"}<=set(owner["parents"]):
+    if (not isinstance(owner["type"],str) or not owner["type"] or (not boundary and owner["type"]!={"boss":"Blend","cut":"BlendCut","surface":"BlendRefSurface"}[method])
+            or not {"LoftProfileA","LoftProfileB"}<=set(owner["parents"])):
         raise ValueError("loft profile ownership differs")
     profiles=observed["loft_profiles"]
     if len(profiles)!=2: raise ValueError("loft profile census differs")
@@ -57,6 +58,10 @@ def CheckLoftPair(case, observed):
             if len(matches)!=1: raise ValueError("loft profile line differs")
     if method!="surface":
         native=observed["loft_controls"]
-        if (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["guide_count"]!=0
+        if boundary:
+            if (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["second_direction_count"]!=0
+                    or native["thin"] is not False or native["tangencies"]!=[0,0]):
+                raise ValueError("boundary solid source or controls differ")
+        elif (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["guide_count"]!=0
                 or native["closed"] is not False or native["thin"] is not False or native["start_tangency"]!=0 or native["end_tangency"]!=0):
             raise ValueError("loft native source or controls differ")

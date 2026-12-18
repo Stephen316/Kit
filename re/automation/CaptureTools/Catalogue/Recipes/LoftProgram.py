@@ -23,4 +23,4 @@ def LoftProgram(case, descriptor):
         seed={"kind":"block","source_sha256":pin}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":seed,
             "profile":{"kind":"loft_profiles","recipe":case["recipe"]},
-            "operation":{"kind":"loft_pair","method":case["recipe"].removeprefix("loft-"),"effect":descriptor["effect"],"feature_name":"LoftFeature"},"bindings":{}}
+            "operation":{"kind":descriptor["operation"],"method":case["recipe"].split("-",1)[1],"effect":descriptor["effect"],"feature_name":"LoftFeature"},"bindings":{}}

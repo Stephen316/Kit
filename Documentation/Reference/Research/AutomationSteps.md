@@ -3177,3 +3177,5 @@ Sheet conversion requires its native definition interface in the selected intero
 The `loft-boss`, `loft-cut` and `loft-surface` qualification routes compare their source profiles and resulting geometry with independent predictions. The surface loft uses parent sketches because no feature data interface is documented for that type. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/LoftPairQualification.md).
 
 The `surface-filled` and `boundary-surface` qualification routes bind their square source sketches and contact or direction controls, then independently check the reopened planar patch. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SquarePatchQualification.md).
+
+The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).

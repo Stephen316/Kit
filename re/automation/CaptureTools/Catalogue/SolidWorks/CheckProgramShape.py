@@ -31,7 +31,7 @@ def CheckProgramShape(CaseValue, Observed):
     if CaseValue["options"]["program"]["operation"]["kind"] == "square_patch":
         from CaptureTools.Catalogue.SolidWorks.CheckSquarePatch import CheckSquarePatch
         return CheckSquarePatch(CaseValue, Observed)
-    if CaseValue["options"]["program"]["operation"]["kind"] == "loft_pair":
+    if CaseValue["options"]["program"]["operation"]["kind"] in ("loft_pair","boundary_pair"):
         from CaptureTools.Catalogue.SolidWorks.CheckLoftPair import CheckLoftPair
         return CheckLoftPair(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "reference_curve":
