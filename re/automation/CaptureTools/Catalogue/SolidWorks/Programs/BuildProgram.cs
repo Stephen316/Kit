@@ -23,6 +23,7 @@ public sealed partial class SolidWorksCapture
             if(IsSheetFoldProgram(Program)) { SheetFoldBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
+            if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document); Rebuild(Document); return Document; }
             if(IsSurfaceSweepProgram(Program)) { SurfaceSweepBuild(Document); Rebuild(Document); return Document; }
             if(IsBossSweepProgram(Program)) { BossSweepBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRevolveSurfaceProgram(Program)) { RevolveSurfaceBuild(Document); Rebuild(Document); return Document; }
