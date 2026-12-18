@@ -96,6 +96,9 @@ for source, item in data["documents"].items():
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    for owner,diameter in item.get("hole_diameters",{}).items():
+        value=str(diameter["fields"]["diameter_mm"])+" mm" if diameter["status"]=="provisional" else diameter["reason"]
+        rows.append("  saved hole diameter "+owner+" "+diameter["status"]+" "+value)
     for owner,support in item.get("hole_supports",{}).items():
         rows.append("  saved hole support "+owner+" "+support["status"]+" "+json.dumps(support.get("native_reference",support.get("reason"))))
     for owner,end in item.get("hole_ends",{}).items():

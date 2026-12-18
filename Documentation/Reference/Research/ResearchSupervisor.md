@@ -646,3 +646,5 @@ Source attestation checks the active sketch, hole and face capture configuration
 A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance under `hole_ends`. Through-all has no blind depth. Inspect `depth_hold` if only the ending could be decoded. Independent approval still needs varied native controls.
 
 Use [working mate sources](../../Changes/Research/Inference/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
+
+Inspect `hole_diameters` for direct stored radial dimensions and `diameter_owner` on corroborated scalar results. A conflicting value or location holds the learned field.

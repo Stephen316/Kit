@@ -88,6 +88,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     holes=[]
     hole_ends={}
     hole_supports={}
+    hole_diameters={}
     if strict and source.suffix.lower()==".sldprt":
         from interchange.history import HoleFeature
         holes=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Cut" and not s.suppressed
@@ -138,6 +139,15 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for step in doc.feature_timeline:
             attrs=step.attributes
             if step.id in holes:
+                try:
+                    from SketchHoleDiameterSpec import Project as HoleDiameter
+                    diameter=HoleDiameter(source,expected,attrs["native_object_id"])
+                    if diameter["status"]=="provisional" and (diameter["fields"]["owner"]!=step.id
+                            or diameter["fields"]["profile"]!=step.sketch_id):
+                        raise ValueError("working sketch-hole diameter owner differs")
+                    hole_diameters[step.id]=diameter
+                except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                    hole_diameters[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
                 try:
                     from HoleTypedSupport import Extract as ReadSupport
                     support=ReadSupport(source.read_bytes())
@@ -191,7 +201,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports}))
+    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
@@ -223,13 +233,25 @@ def LearnBatch(spec, documents, home):
         return {pin:dict(held=str(exc)[:500]) for pin in sources}
 
 
-def LearnFields(spec, source, pin, rows, folder):
+def LearnFields(spec, source, pin, rows, folder, entry):
     row=rows[pin]
     if "held" in row:
         raise ValueError(row["held"])
     result=row["projection"]
     if result["source"]!=pin or Hash(source)!=pin or result["validation_sha256"]!=spec["validation_sha256"]:
         raise ValueError("learned source or qualification changed")
+    if result["slot"]=="hole-simple":
+        scalar=result["fields"]["diameter_m"]
+        owner=scalar["owner"]
+        saved=entry.get("hole_diameters",{}).get(owner,{})
+        if saved.get("status")=="provisional":
+            fields=saved["fields"]
+            proof=fields["provenance"]
+            if (saved["source"]!=pin or fields["owner"]!=owner or scalar["unit"]!="m"
+                    or fields["diameter_m"]!=scalar["value"] or proof["stream"]!=scalar["stream"]
+                    or proof["offset"] not in scalar["offsets"]):
+                raise ValueError("learned diameter conflicts with the owned radial parameter")
+            result=dict(result,diameter_owner=proof)
     Save(folder/"Fields.json",result)
     return result
 
@@ -389,7 +411,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                     try:
                         requests.setdefault("working_timeline",{})[pin]=dict(path=key,document=str(target),
                             document_sha256=entry["document"],revision=revision,revolve_owners=entry["revolve_owners"],hole_owners=entry["hole_owners"])
-                        entry["projection"] = LearnFields(learning, path, pin, learned, folder)
+                        entry["projection"] = LearnFields(learning, path, pin, learned, folder,entry)
                         print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
                         entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
