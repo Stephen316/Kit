@@ -59,6 +59,7 @@ def Inspect(folder,root,expected,host):
                 raise ValueError("assembly capture or decoder binding changed")
         return dict(status="staged" if not resource[0] and not attempts else "owner_managed",
                     directory=str(folder),definitions_sha256=digest(definitions),
+                    jobs={job:sorted(row["samples"][0] for row in submissions if job in row["capture"]) for job in captures},
                     hashes=hashes,job_definitions_sha256=owner_pin,source_pin=plan["source_revision"],source_root=str(root),
                     samples=len(samples),capture_jobs=len(captures),decode_jobs=len(decodes),
                     attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False)

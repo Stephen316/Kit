@@ -122,8 +122,32 @@ class HeldCohortAllowance:
             raise ValueError('original job roster changed')
         return run
 
+    def reserve_assembly(self):
+        from HeldCaptureFence import AssemblyRoster
+        run=self._check()
+        if self.policy["case_budget"]!=4:
+            raise ValueError("assembly needs four explicitly allowed cases")
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            with sqlite3.connect((run/"Store/ledger.sqlite3").as_uri()+"?mode=ro",uri=True) as db:
+                AssemblyRoster(db,run,self.policy)
+            expected=sorted((job,len(ids),"started") for job,ids in self.policy["jobs"].items())
+            prior=sorted(self.db.execute("SELECT job,cases,state FROM charges"))
+            if prior and prior!=expected:
+                raise ValueError("assembly charges require owner recovery")
+            if not prior:
+                self.db.executemany("INSERT INTO charges VALUES (?,?,?,NULL)",expected)
+            self.db.execute("COMMIT")
+            return dict(jobs=sorted(self.policy["jobs"]),cases=4,capture_authorized=False)
+        except BaseException:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+
     def start(self, job):
         run = self._check()
+        if Read(run/"AuthoringRun.json").get("assembly_stage") is True:
+            raise ValueError("reserve the complete assembly together")
         if job not in self.policy['jobs']:
             raise ValueError('job is outside original roster')
         self.db.execute('BEGIN IMMEDIATE')

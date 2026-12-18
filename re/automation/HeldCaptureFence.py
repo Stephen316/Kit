@@ -16,6 +16,35 @@ def Installed(ledger):
     return True
 
 
+def AssemblyRoster(db, run, policy):
+    if read_stage(run).get("assembly_stage") is not True:
+        raise ValueError("not a staged assembly")
+    samples=json.loads((run/"AuthoringPlan.json").read_bytes())["samples"]
+    groups=policy["jobs"]
+    if (len(samples)!=4 or sorted(map(len,groups.values()))!=[1,1,2]
+            or sorted(s for ids in groups.values() for s in ids)!=sorted(samples)):
+        raise ValueError("assembly requires two components and two states")
+    parent,=[job for job,ids in groups.items() if len(ids)==2]
+    children=set(groups)-{parent}
+    if db.execute("SELECT 1 FROM attempts LIMIT 1").fetchone():
+        raise ValueError("assembly already attempted")
+    for job,ids in groups.items():
+        child=job in children
+        row=db.execute("SELECT state,definition,attempts,kind FROM jobs WHERE id=?",(job,)).fetchone()
+        if (not row or row[2] or row[3]!="capture.catalogue.solidworks.batch"
+                or row[0]!=("waiting_evidence" if child else "waiting_application")
+                or any(samples[s]["case"].get("document_kind","part")!=("assembly" if child else "part") for s in ids)):
+            raise ValueError("assembly dependency roster changed")
+        definition=json.loads(row[1])
+        if definition["max_attempts"]!=1 or definition.get("depends_on",[])!=([parent] if child else []):
+            raise ValueError("assembly parent changed")
+    return children
+
+
+def read_stage(run):
+    return json.loads((run/"AuthoringRun.json").read_bytes())
+
+
 def Install(ledger, policy_path, policy_sha256, allowance_directory, jobs):
     path = Path(policy_path).resolve(strict=True)
     raw = path.read_bytes()
@@ -69,10 +98,15 @@ def Install(ledger, policy_path, policy_sha256, allowance_directory, jobs):
         charges = {r[0]:(r[1],r[2]) for r in db.execute('SELECT job,cases,state FROM charges')}
     if any(type(n) is not int or n <= 0 or state not in ('started','sealed') for n,state in charges.values()) or sum(n for n,_ in charges.values()) > policy['case_budget']:
         raise ValueError('invalid or exhausted allowance accounting')
+    dependent=set()
+    if read_stage(run).get("assembly_stage") is True:
+        if set(jobs)!=set(roster) or policy["case_budget"]!=4:
+            raise ValueError("assembly requires full fixed precharge")
+        dependent=AssemblyRoster(ledger.db,run,policy)
     for job in jobs:
         row = ledger.db.execute('SELECT kind,state,attempts FROM jobs WHERE id=?',(job,)).fetchone()
         if (row is None or row['kind']!='capture.catalogue.solidworks.batch' or row['attempts'] != 0
-                or row['state'] not in ('waiting_application','queued')
+                or (job not in dependent and row['state'] not in ('waiting_application','queued'))
                 or ledger.db.execute('SELECT 1 FROM attempts WHERE job_id=? LIMIT 1',(job,)).fetchone()
                 or charges.get(job)!=(len(policy['jobs'][job]),'started')):
             raise ValueError('job is not an unattempted precharged capture')
