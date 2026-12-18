@@ -3153,3 +3153,5 @@ The `surface-extend` qualification route records a pinned seed sheet, the select
 The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThickenSurfaceQualification.md).
 
 The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtrudedSurfaceQualification.md).
+
+The `revolve-surface` qualification route records a full cylindrical surface revolution, its source axis and circular boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/RevolvedSurfaceQualification.md).

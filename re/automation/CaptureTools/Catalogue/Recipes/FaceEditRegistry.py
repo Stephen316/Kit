@@ -82,3 +82,9 @@ KFaceEditBuilders["extrude-surface"]={"applications":("solidworks",),"modes":("q
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("Capped end.",),"written_edit":None,
     "written_recipe_sha256":"9cd7fbe98369ebd0a8635b226509a0d11fdb386eee11ed1628b7493d0962d020"}
+
+KFaceEditBuilders["revolve-surface"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_line",
+    "operation":"revolve_surface","extent":"none","effect":"none","seed":None,
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"60fcafbc291baaf34831b1e5985ebdbf4ea3406f36e8fec228182c382c0edbb5"}

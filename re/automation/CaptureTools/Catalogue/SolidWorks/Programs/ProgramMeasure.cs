@@ -18,6 +18,7 @@ public sealed partial class SolidWorksCapture
         if(IsSheetFoldProgram(Program)) return TextValue(MapValue(Program["operation"]),"mode")=="fold"?SheetFoldMeasure(Document,Label):SheetUnfoldMeasure(Document,Label);
         if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);
         if(IsSheetEdgeFlangeProgram(Program)) return SheetEdgeFlangeMeasure(Document,Label);
+        if(IsRevolveSurfaceProgram(Program)) return RevolveSurfaceMeasure(Document,Label);
         if(IsExtrudeSurfaceProgram(Program)) return ExtrudeSurfaceMeasure(Document,Label);
         if(IsThickenSurfaceProgram(Program)) return ThickenSurfaceMeasure(Document,Label);
         if(IsExtendSurfaceProgram(Program)) return ExtendSurfaceMeasure(Document,Label);

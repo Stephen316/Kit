@@ -14,6 +14,10 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner", "sheet_sketched_bend", "sheet_jog"):
         from CaptureTools.Catalogue.Recipes.SheetProgram import SheetProgram
         return SheetProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "revolve_surface":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"radial_line","radius_mm":10,"height_mm":10},
+                "operation":{"kind":"revolve_surface","angle_deg":360,"effect":"none","feature_name":"RevolvedSurfaceFeature"},"bindings":{}}
     if Descriptor["operation"] == "extrude_surface":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"open_line","length_mm":40},

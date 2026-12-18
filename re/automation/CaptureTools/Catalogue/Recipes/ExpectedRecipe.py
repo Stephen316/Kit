@@ -89,6 +89,10 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "revolve_surface":
+        from math import pi
+        return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
+                "bounds_mm":[[-10,-10,0],[10,10,10]],"surface_area_mm2":200*pi,"semantic":{"operation_kind":"revolve_surface"}}
     if Operation["kind"] == "extrude_surface":
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[40,0,10]],"surface_area_mm2":400,"semantic":{"operation_kind":"extrude_surface"}}
