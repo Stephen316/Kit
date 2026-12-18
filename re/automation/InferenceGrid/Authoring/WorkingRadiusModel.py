@@ -133,7 +133,7 @@ def Build(folder, request):
     temp.write_bytes(data)
     temp.replace(target)
     return dict(artifact=target.name,sha256=sha256(data).hexdigest(),parameter=param.id,
-                displayed_mm=param.value.value,radius_mm=value.value,native_acceptance="not_established")
+                displayed_mm=observed["displayed_mm"] if observed else param.value.value,radius_mm=value.value,native_acceptance="not_established")
 
 
 if __name__=="__main__":

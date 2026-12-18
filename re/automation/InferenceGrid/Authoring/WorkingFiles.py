@@ -288,6 +288,9 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for owner,pair in thin_extents.items():
             if pair["status"]=="held":
                 findings.append(dict(code="thin_extent_held",message=owner+" "+pair["reason"],severity="warning"))
+    if fillet_radii:
+        from FilletRadiusOwner import BindWorking as BindRadius
+        doc=BindRadius(doc,fillet_radii)
     if directed_depths or plane_extents or midplane_extents or fillet_radii:
         from dataclasses import replace
         from interchange.Core.Common import FreezeMapping

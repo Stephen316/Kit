@@ -112,3 +112,35 @@ def Project(path, source_sha256, owner_id):
         return dict(result, status="provisional_radius", fields=fields)
     except (ValueError, KeyError, TypeError, OSError, StructError, IndexError, OverflowError) as error:
         return dict(result, reason=str(error)[:240])
+
+
+def BindWorking(doc,observations):
+    from dataclasses import replace
+    from interchange.Core.Common import FreezeMapping
+    updates={}
+    steps=[]
+    for step in doc.feature_timeline:
+        entry=observations.get(step.id,{})
+        if entry.get("status")=="provisional_radius":
+            try:
+                radius=entry["fields"]["radius"]
+                param,=[p for p in doc.parameters if p.owner_id==step.id and p.name==radius["parameter_name"]]
+                Require(entry["source"]==doc.source.sha256 and param.id in step.parameter_ids and
+                        param.role.value=="driving" and param.expression is None and param.value.unit=="mm" and
+                        param.attributes["dimension_kind"]=="radius" and param.attributes["native_unit"]=="m" and
+                        param.value==step.definition.radius and not step.definition.variable_radius_parameter_ids and
+                        param.value.value==step.attributes["radius_mm"] and param.id not in updates,
+                        "unresolved constant fillet parameter")
+                entry["displayed_mm"]=param.value.value
+                entry["parameter"]=param.id
+                value=replace(param.value,value=radius["millimetres"])
+                attributes=FreezeMapping(dict(param.attributes,native_value=radius["metres"],
+                    original_native_value=param.attributes["native_value"],research_radius_provenance=radius["provenance"]))
+                changed=replace(param,value=value,attributes=attributes)
+                step=replace(step,definition=replace(step.definition,radius=value),
+                             attributes=FreezeMapping(dict(step.attributes,radius_mm=value.value)))
+                updates[param.id]=changed
+            except (TypeError,KeyError,AttributeError,ValueError) as exc:
+                observations[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
+        steps.append(step)
+    return replace(doc,feature_timeline=tuple(steps),parameters=tuple(updates.get(p.id,p) for p in doc.parameters))
