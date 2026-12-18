@@ -1,0 +1,3 @@
+# Surface extension modes
+
+A linear extension and an extension along the same surface can have identical geometry for a planar seed. Geometry alone therefore does not distinguish the written same-surface operation from its linear variation. Capture requests the native same-surface flag and records the typed extension mode, end condition and selected edge; the reopened mode value remains unverified until a controlled capture. See the [extension API](https://help.solidworks.com/2022/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.imodeldoc2~insertextendsurface.html).

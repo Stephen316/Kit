@@ -69,6 +69,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsExtendSurfaceProgram(Program)) { ExtendSurfaceEdit(Document,Parameter,Value); return; }
         if(IsOffsetSurfaceProgram(Program)) { OffsetSurfaceEdit(Document,Parameter,Value); return; }
         if(IsPlanarSurfaceProgram(Program)) { PlanarSurfaceEdit(Document,Parameter,Value); return; }
         if(IsMassReferenceProgram(Program)) { MassReferenceEdit(Document,Parameter,Value); return; }
