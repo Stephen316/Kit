@@ -21,9 +21,8 @@ from VerifyRules import CheckFrozen
 
 def Typed(raw):
     from convert import open_document
-    from convert.adapters.solidworks import SldprtArchive
-    from convert.adapters.solidworks.Core.Native import DecodeNative
-    import math
+    from SketchHoleEndSpec import Extract
+    from struct import error as StructError
     value=TypedProfile(raw)
     doc=open_document(raw,source_format="solidworks.sldprt",strict=True,include_brep=False,include_tessellation=False)
     owners=[step for step in doc.feature_timeline if step.id==value["feature"]]
@@ -31,25 +30,17 @@ def Typed(raw):
     owner=owners[0];attrs=owner.attributes
     Require(attrs.get("native_type")=="Cut" and attrs.get("family_code")==458 and attrs.get("operation_code")==2
             and type(attrs.get("schema_code")) is int and type(attrs.get("termination_code")) is int,"unsupported typed hole operation")
-    streams=SldprtArchive.from_bytes(raw).streams
-    model=DecodeNative(streams["swXmlContents/KeyWords"],streams["Contents/Config-0-ResolvedFeatures"])
-    features=[item for item in model.features if item.object_id==attrs["native_object_id"]]
-    Require(len(features)==1 and features[0].kind=="Cut" and features[0].name==owner.name,
-            "ambiguous native sketch hole dimensions")
-    dimensions=features[0].dimensions
-    Require(len(dimensions)<=1,"unsupported compound hole dimensions")
-    if dimensions:
-        depth=dimensions[0]
-        Require(depth.kind=="depth" and depth.name=="D1" and type(depth.value_mm) in (float,int)
-                and math.isfinite(depth.value_mm) and depth.value_mm>0
-                and type(attrs.get("length_mm")) in (float,int) and math.isfinite(attrs["length_mm"]) and attrs["length_mm"]>0,
-                "inconsistent hole depth roster")
-    else:
-        Require(attrs.get("length_mm") is None,"unresolved hole depth roster")
+    try:
+        ending=Extract(raw,attrs["native_object_id"])
+    except StructError as exc:
+        raise ValueError("invalid sketch hole end framing") from exc
+    Require(ending["owner_id"]==attrs["native_object_id"] and ending["owner_name"]==owner.name
+            and ending["profile_id"]==attrs["profile_native_id"],"typed hole end owner differs")
     spans=[dict(stream=s.stream,offset=s.offset,length=s.length,record_kind=s.record_kind) for s in (owner.provenance.spans if owner.provenance else ())]
     Require(spans and all(s["stream"]=="Contents/Config-0-ResolvedFeatures" and s["length"]>0 for s in spans),"missing typed hole owner provenance")
+    spans.append(dict(ending["provenance"],record_kind="moEndSpec_c.f0c"))
     return dict(owner=owner.id,owner_name=owner.name,signature=dict(native_type=attrs["native_type"],family=attrs["family_code"],
-                schema=attrs["schema_code"],operation=attrs["operation_code"],dimension_kinds=[d.kind for d in dimensions]),provenance=spans)
+                schema=attrs["schema_code"],operation=attrs["operation_code"],end_spec=ending["termination_code"]),provenance=spans)
 
 
 def Observe(case,build):
@@ -62,6 +53,7 @@ def Observe(case,build):
         op=matches[0]["operation"]
         Require(isinstance(op,dict) and op.get("kind")=="simple_hole" and type(op.get("type")) is int and op["type"] in (0,1)
                 and op.get("reverse_direction") is False and op.get("draft") is False,"unsupported native hole ending")
+        Require(typed["signature"]["end_spec"]==op["type"],"typed hole end contradicts native end condition")
         rows.append(dict(source=sample["source"],checkpoint=sample["checkpoint"],native_type=op["type"],**typed))
     Require({row["native_type"] for row in rows}=={0,1},"control lacks native blind and through-all variants")
     return dict(source=case["source"],tokens=case["tokens"],observations=rows)

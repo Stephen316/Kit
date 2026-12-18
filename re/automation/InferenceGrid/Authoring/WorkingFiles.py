@@ -86,6 +86,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     owners = [step.id for step in doc.feature_timeline if step.attributes.get("native_type")=="Fillet"] if strict and source.suffix.lower()==".sldprt" else []
     sweeps=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Revolve"] if strict and source.suffix.lower()==".sldprt" else []
     holes=[]
+    hole_ends={}
     if strict and source.suffix.lower()==".sldprt":
         from interchange.history import HoleFeature
         holes=[s.id for s in doc.feature_timeline if s.attributes.get("native_type")=="Cut" and not s.suppressed
@@ -135,6 +136,12 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 offset_switches=[dict(status="held",reason=str(exc)[:240])]
         for step in doc.feature_timeline:
             attrs=step.attributes
+            if step.id in holes:
+                try:
+                    from SketchHoleEndSpec import Project as HoleEnd
+                    hole_ends[step.id]=HoleEnd(source,expected,attrs["native_object_id"])
+                except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
+                    hole_ends[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
             if attrs.get("native_type")=="Fillet":
                 try:
                     from FilletTangentPropagation import Project as Tangent
@@ -168,7 +175,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
-    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes}))
+    print(json.dumps({"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends}))
 
 
 def Save(path, value):
@@ -563,10 +570,14 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 if doc["strict"] and doc.get("hole_owners"):
                     end=transfer.get("targets",{}).get(doc["sha256"])
                     if end:
+                        source_end=doc.get("hole_ends",{}).get(end.get("owner"),{})
                         if end["status"]=="held":
                             doc["hole_termination"]=end
                         elif (end["status"]=="provisional" and end["source"]==doc["sha256"]
                                 and doc["hole_owners"]==[end["owner"]] and end["publication"] is False
+                                and source_end.get("status")=="provisional" and source_end["source"]==doc["sha256"]
+                                and source_end["termination"]==end["termination"]
+                                and dict(source_end["fields"]["provenance"],record_kind="moEndSpec_c.f0c") in end["provenance"]
                                 and end["program_sha256"]==transfer["program"]["sha256"]
                                 and Hash(Path(doc["source"]))==doc["sha256"]
                                 and Hash(output/doc["directory"]/"document.json")==doc["document"]):

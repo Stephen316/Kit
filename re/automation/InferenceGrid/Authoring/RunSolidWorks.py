@@ -94,6 +94,8 @@ for source, item in data["documents"].items():
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    for owner,end in item.get("hole_ends",{}).items():
+        rows.append("  saved hole end "+owner+" "+end["status"]+" "+end.get("termination",end.get("reason","")))
     if "hole_model" in item:
         model=item["hole_model"]
         rows.append("  hole research model "+model["status"]+" "+model.get("reason",model.get("artifact","")))

@@ -637,6 +637,6 @@ The runner records tangent_projection and offset_projection separately from prov
 
 The batch learner replays each exact independent case once per batch after successful verification. Every target still runs its own paired decoder processes and checks the live exposure ledger. Hole recovery retains both capture claim checks. The model now waits for support replay before binding a provisional frame.
 
-Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under the same owner allowance. The hole learner uses typed dimension kinds to challenge simple blind versus through-all controls. Inspect hole_termination_challenge for separate validation needs.
+Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under the same owner allowance. The hole learner challenges the saved schema-1 end mode against native simple blind and through-all controls. Inspect the per-feature `hole_ends` receipt even when learning is disabled. Inspect hole_termination_challenge for separate validation needs.
 
 Use the [combined hole qualification owner](../../Changes/Research/Inference/WorkingQualificationOwners.md) for a shared pinned capture policy. The working runner schedules P04 face calibration separately. Inspect `face_calibration_cycle` for holds and proof status. Neither profile grants capture permission on its own.
