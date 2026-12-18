@@ -110,6 +110,8 @@ The [crossed-offset dispatch cycle](../../Changes/Research/Inference/WorkingOffs
 
 The [independent offset qualification handoff](../../Changes/Research/Inference/WorkingOffsetQualification.md) prepares and checks three new cases after sealed crossed-offset discovery.
 
+The [offset holdout capture cycle](../../Changes/Research/Inference/WorkingOffsetValidationDispatch.md) can submit that frozen roster through a fixed native owner allowance.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
