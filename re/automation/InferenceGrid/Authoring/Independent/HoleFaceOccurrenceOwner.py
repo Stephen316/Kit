@@ -13,7 +13,7 @@ from CaseEvidence import Observe
 from CutControlAliases import Tokens
 from HoleDepthOwner import CheckFile,Locked
 from HoleDepthCycle import WriteOnce
-from HoleFaceOccurrenceChallenge import ROLES,FEATURE,Replay,Requests,VerifyTraining,Verify
+from HoleFaceOccurrenceChallenge import ROLES,FEATURE,Replay,Requests,VerifyTraining,Verify,CheckExposure
 from OperationFields import Examples,ReadBytes,Require
 from ProgressCapture import Capture,CaseKey,Guard,Read,ValidReport,Worktree
 from Records import canonical,digest
@@ -43,7 +43,8 @@ def Scope(profile,plan,pin):
             and not output.is_relative_to(root) and not output.is_relative_to(claims),"face calibration owner directories changed")
     owner=claims/"Owner.sqlite3";Require(owner.resolve(strict=True)==owner,"face owner lock unavailable");CheckFile(owner)
     store=Path(profile["store_path"]).absolute();Require(store.resolve(strict=True)==store,"face exposure store redirected")
-    reader=Path(plan["reader"]["root"]).resolve(strict=True);Worktree(reader,plan["reader"]["revision"])
+    requested_reader=Path(plan["reader"]["root"]).absolute();reader=requested_reader.resolve(strict=True)
+    Require(reader==requested_reader,"face working reader redirected");Worktree(reader,plan["reader"]["revision"])
     Require(sha256(ReadBytes(reader/"re/automation/Corpus.json")).hexdigest()==plan["reader"]["manifest_sha256"],"face reader manifest changed")
     return dict(config=config,settings=settings,root=root,host=host,native=native,output=output,claims=claims,owner=owner,store=store,reader=reader)
 
@@ -61,10 +62,11 @@ def Registry(db,plan,scope):
     Require(row is not None,"unknown face baseline");record=json.loads(row[0]);Require(digest(record)==plan["baseline"],"face baseline changed")
     CheckFrozen(record)
     status=(scope["config"].parent/"Status.json").resolve(strict=True)
-    Require(Path(record["reader"]).resolve(strict=True)==scope["reader"]
-            and Path(record["supervisor"]).absolute().parent==scope["config"].parent
+    Require(Path(record["supervisor"]).absolute().parent==scope["config"].parent
             and record["pins"].get(str(status))==plan["snapshot"],"face calibration baseline scope differs")
-    return {r[0] for r in db.execute("SELECT DISTINCT token FROM exposure")}
+    exposed={r[0] for r in db.execute("SELECT DISTINCT token FROM exposure")}
+    CheckExposure(plan,exposed)
+    return exposed
 
 
 def Claims(scope,ignored=()):
