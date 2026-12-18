@@ -13,7 +13,7 @@ from Records import digest,read_record
 
 def MateFamily(plan):
     recipes=sorted(row["case"]["recipe"] for row in plan["samples"].values())
-    for family in ("parallel", "coincident"):
+    for family in ("parallel", "coincident", "perpendicular"):
         if recipes==["P03", "assembly-"+family+"-face-qualification", "extrude-midplane"]:
             return family
     return None

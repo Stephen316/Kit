@@ -43,7 +43,7 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (set(RecordValue) != {"schema_version", "document_demonstrators"}
                 or ModeValue != "discovery" or set(Catalogues) != {"solidworks"}
                 or not isinstance(names, list) or not 1 <= len(names) <= 2
-                or (names not in (["assembly-component-state"], ["assembly-parallel-face-training"], ["assembly-parallel-face-validation"], ["assembly-coincident-face-training"], ["assembly-coincident-face-validation"]) and any(name not in ("assembly", "drawing") for name in names))
+                or (names not in (["assembly-component-state"], ["assembly-parallel-face-training"], ["assembly-parallel-face-validation"], ["assembly-coincident-face-training"], ["assembly-coincident-face-validation"], ["assembly-perpendicular-face-training"], ["assembly-perpendicular-face-validation"]) and any(name not in ("assembly", "drawing") for name in names))
                 or len(set(names)) != len(names)):
             raise ValueError("invalid SOLIDWORKS discovery document request")
         requests=[{"recipe": name + "-demonstrator"} for name in sorted(names)]
@@ -51,8 +51,9 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
             requests=[dict(recipe=names[0],parameters=dict(fixed=fixed,offset_mm=x))
                       for fixed,x in ((True,-80),(False,50))]
         if names[0] in ("assembly-parallel-face-training", "assembly-parallel-face-validation",
-                         "assembly-coincident-face-training", "assembly-coincident-face-validation"):
-            family = "coincident" if "-coincident-" in names[0] else "parallel"
+                         "assembly-coincident-face-training", "assembly-coincident-face-validation",
+                         "assembly-perpendicular-face-training", "assembly-perpendicular-face-validation"):
+            family = names[0].split("-")[1]
             offset = 50 if names[0].endswith("-training") else 70
             requests = [dict(recipe="assembly-"+family+"-face-qualification", parameters=dict(offset_mm=offset))]
         selections = DocumentSamples(requests)

@@ -16,7 +16,7 @@ def Catalogue(root):
 
 
 def Prepare(root,revision,directory,family="parallel"):
-    if family not in ("parallel","coincident"):
+    if family not in ("parallel","coincident","perpendicular"):
         raise ValueError("unsupported mate fixture family")
     root=Path(root).absolute(); directory=Path(directory).absolute()
     if root.resolve(strict=True)!=root or directory.resolve()!=directory or directory.is_relative_to(root):
@@ -52,7 +52,7 @@ def VerifyPrepared(prepared):
     if prepared.get("status")!="prepared" or prepared.get("capture_authorized") is not False:
         raise ValueError("invalid mate preparation or role")
     family=prepared.get("family","parallel")
-    if family not in ("parallel","coincident"):
+    if family not in ("parallel","coincident","perpendicular"):
         raise ValueError("unsupported mate fixture family")
     root=Path(prepared["source_root"]).absolute(); revision=prepared["source_revision"]
     Worktree(root,revision)
