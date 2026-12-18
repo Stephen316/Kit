@@ -362,6 +362,11 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 comparison=CompareOffset(learning,offset,run,Save,Hash,dispatch=(learning.get("offset_switch_owner") or {}).get("automatic") is True)
                 if comparison:
                     report["offset_comparison"]=comparison
+                    from Independent.WorkingOffsetQualification import Attach as QualifyOffset
+                    qualification=QualifyOffset(learning,comparison,run,Save,Hash)
+                    report["offset_qualification"]=qualification
+                    if qualification["status"]=="held":
+                        errors["offset qualification"]=qualification["reason"]
                     if comparison["status"]=="held":
                         errors["offset comparison"]=comparison["reason"]
             if offset["status"]=="held":
@@ -566,6 +571,14 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             report["hole_support_holds"]=selected["held"]
             proof=AttachSupport(learning,challenge,run,Save,Hash,working_reader=reader,targets=selected["targets"])
             report["hole_support_cycle"]=proof
+            if proof["status"]=="qualified_candidate" and proof.get("support_projection"):
+                from Independent.WorkingQualifiedHoleSupport import Bind as BindSupport
+                for doc in documents.values():
+                    if doc.get("sha256") in selected["targets"]:
+                        bound=BindSupport(doc,output/doc["directory"],run/"HoleSupportCycle.json",proof["sha256"])
+                        doc["qualified_hole_support"]=bound
+                        if bound["status"]=="held":
+                            report["hole_support_holds"][doc["sha256"]]=bound
             if proof["status"]=="held":
                 errors["hole support cycle"]=proof["reason"]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
