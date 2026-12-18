@@ -111,3 +111,53 @@ def Attach(documents,errors,output,hash_file,save):
             errors[key]=", ".join(filter(None,[errors.get(key),"incomplete mate source links"]))
         entry["mate_sources"]=summary
         save(folder/"receipt.json",entry)
+
+
+def Plan(documents,run,revision,hash_file):
+    import subprocess,sys
+    sources={}
+    for entry in documents.values():
+        link=entry.get("mate_sources",{})
+        if link.get("status")!="linked" or not link.get("mates"):
+            continue
+        path=run/"Output"/entry["directory"]/"MateSources.json"
+        evidence=Read(path,link["sha256"])
+        Check(evidence==Bind(entry,documents,run/"Output",hash_file),"mate evidence no longer matches working components")
+        sources[entry["sha256"]]=dict(document=entry["document"],links=link["sha256"])
+    if not sources:
+        return None
+    child=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),str(run),revision],
+                         input=json.dumps(sources).encode(),capture_output=True,timeout=600)
+    if child.returncode:
+        raise ValueError(child.stderr.decode(errors="replace")[-300:])
+    return json.loads(child.stdout)
+
+
+if __name__=="__main__":
+    import sys
+    root=Path(__file__).resolve().parents[4]
+    sys.path[:0]=[str(root/"re/automation"),str(root/"src")]
+    from InferenceGrid.Authoring.AssemblyMatePreparation import Prepare,VerifyPrepared
+    from InferenceGrid.Authoring.ProgressCapture import Write
+    run=Path(sys.argv[1]).resolve(strict=True)
+    revision=sys.argv[2]
+    sources=json.load(sys.stdin)
+    directory=run/"MateControls"
+    receipt=run/"MateControls.json"
+    reused=receipt.exists()
+    if reused:
+        Check(receipt.resolve(strict=True)==receipt,"redirected mate control receipt")
+        prepared=json.loads(receipt.read_bytes())
+        Check(prepared["source_revision"]==revision and prepared["source_root"]==str(root)
+              and prepared["working_sources"]==sources,"mate control owners changed")
+        for role,entry in prepared["roles"].items():
+            Check(role in ("training","validation") and Path(entry["request"])==directory/role/"Request.json"
+                  and Path(entry["plan"])==directory/role/"Prepared"/"AuthoringPlan.json","redirected mate control role")
+        VerifyPrepared(prepared)
+    else:
+        prepared=Prepare(root,revision,directory)
+        prepared.update(working_sources=sources)
+        Write(receipt,prepared)
+    print(json.dumps(dict(status="prepared",purpose="parallel face endpoint calibration",
+        artifact=receipt.name,sha256=sha256(receipt.read_bytes()).hexdigest(),reused=reused,
+        sources=sorted(sources),capture_authorized=False,topology="unresolved",registry_admission=False)))

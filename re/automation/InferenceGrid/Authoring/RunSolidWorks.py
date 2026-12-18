@@ -60,6 +60,8 @@ rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} hold
 for label in ("face_calibration","face_calibration_cycle","tangent_projection","tangent_qualification","hole_termination_cycle","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
     if data.get(label):
         rows.append("  "+label.replace("_"," ")+" "+json.dumps(data[label]))
+if data.get("mate_controls"):
+    rows.append("  mate endpoint controls "+json.dumps(data["mate_controls"]))
 if data.get("assembly_challenge"):
     rows.append("  assembly component state controls " + json.dumps(data["assembly_challenge"]))
 if data.get("hole_support_cycle"):

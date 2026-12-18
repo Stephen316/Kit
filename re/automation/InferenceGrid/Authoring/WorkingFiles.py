@@ -831,6 +831,15 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
         ReconcileLibraries(documents,errors,output,Hash,Save)
     from WorkingMateSources import Attach as LinkMateSources
     LinkMateSources(documents,errors,output,Hash,Save)
+    if learning and any(item.get("mate_sources",{}).get("mates") for item in documents.values()):
+        from WorkingMateSources import Plan as PlanMateControls
+        try:
+            controls=PlanMateControls(documents,run,runner_revision,Hash)
+            if controls:
+                report["mate_controls"]=controls
+                errors["mate topology"]="native endpoint calibration and archive correspondence required"
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            errors["mate topology"]=str(exc)[:300]
     if learning and current_challenge and report.get("face_calibration",{}).get("status")=="prepared":
         try:
             from Independent.WorkingFaceOccurrence import Attach as Calibrate

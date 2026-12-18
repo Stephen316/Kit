@@ -46,8 +46,8 @@ def Prepare(root,revision,directory):
                 capture_authorized=False,native_acceptance="not_established")
 
 
-def StagePrepared(prepared,role,profile):
-    if prepared.get("status")!="prepared" or prepared.get("capture_authorized") is not False or role not in ("training","validation"):
+def VerifyPrepared(prepared):
+    if prepared.get("status")!="prepared" or prepared.get("capture_authorized") is not False:
         raise ValueError("invalid mate preparation or role")
     root=Path(prepared["source_root"]).absolute(); revision=prepared["source_revision"]
     Worktree(root,revision)
@@ -66,6 +66,13 @@ def StagePrepared(prepared,role,profile):
         plans[name]=(request,plan)
     if prepared["roles"]["training"]["plan_sha256"]==prepared["roles"]["validation"]["plan_sha256"]:
         raise ValueError("mate role plans overlap")
+    return root,revision,catalogue,plans
+
+
+def StagePrepared(prepared,role,profile):
+    if role not in ("training","validation"):
+        raise ValueError("invalid mate role")
+    root,revision,catalogue,plans=VerifyPrepared(prepared)
     request,plan=plans[role]
     result=Stage(root,plan,request,catalogue,profile)
     if result["qualification_role"]!=role or result["plan_sha256"]!=digest(plan) or result["capture_authorized"] is not False:
