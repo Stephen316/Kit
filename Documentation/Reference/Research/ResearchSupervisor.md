@@ -626,3 +626,5 @@ The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHando
 [Working hole depth and radius replay](../../Changes/Research/Inference/WorkingDepthAndRadius.md) describes the four-role depth challenge and proof-bound validation retries. Inspect the depth challenge in Documents.json and the separate RadiusModel.json for qualified fillets.
 
 [Working batch checkpoint order](../../Changes/Research/Inference/WorkingBatchReadAhead.md) describes the two-pass working command. Review the final report after all inputs have been read and learning has run.
+
+[Scalar batch routing](../../Changes/Research/Inference/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
