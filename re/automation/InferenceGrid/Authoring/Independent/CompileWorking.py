@@ -110,6 +110,22 @@ def Compile(spec, requests, db):
         hole_sources=sorted(pin for pin,item in inputs.items() if item.get("hole_owners"))
         if hole_sources:
             try:
+                from HoleTerminationTransfer import Learn as LearnEnds,PrepareValidation,Project as ProjectEnds
+                from WorkingHoleDepth import Targets as HoleTargets
+                store=Path(spec["store"])/"Exposure.sqlite3"
+                training=LearnEnds(store,baseline,spec["build"],reserved)
+                rows={pin:dict(source=item["path"],sha256=pin,document=item["document_sha256"],
+                               strict=True,hole_owners=item["hole_owners"]) for pin,item in inputs.items() if pin in hole_sources}
+                selection=HoleTargets(spec,rows,holes,snapshot,hole_sources)
+                transfer=ProjectEnds(store,baseline,spec["build"],training,spec["working_reader"],selection["targets"])
+                transfer["targets"].update(selection["held"])
+                holes["termination_transfer"]=transfer
+                control=PrepareValidation(training,registry_tokens,exclusions,revision,snapshot)
+                holes["termination_challenge"]=dict(status="prepared",sources=hole_sources,training=training,
+                                                    capture_authorized=False,**control)
+            except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error,subprocess.SubprocessError) as exc:
+                holes["termination_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
+            try:
                 from HoleDepthChallenge import Prepare as PrepareDepth
                 from HoleDepthResume import Discover as DiscoverDepth
                 prior=DiscoverDepth(spec.get("hole_depth_owner"),Path(spec["store"])/"Exposure.sqlite3",

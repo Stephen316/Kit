@@ -57,7 +57,7 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
-for label in ("hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
+for label in ("tangent_qualification","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
     if data.get(label):
         rows.append("  "+label.replace("_"," ")+" "+json.dumps(data[label]))
 if data.get("assembly_challenge"):
@@ -94,6 +94,9 @@ for source, item in data["documents"].items():
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    if "hole_termination" in item:
+        end=item["hole_termination"]
+        rows.append("  hole termination "+end["status"]+" "+end.get("termination",end.get("reason","")))
     if "sweep_candidate" in item:
         rows.append("  unverified sweep " + json.dumps(item["sweep_candidate"]))
     if "sweep" in item:

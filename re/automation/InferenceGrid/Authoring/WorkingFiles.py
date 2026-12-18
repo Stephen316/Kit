@@ -452,6 +452,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     report["tangent_comparison"]=comparison
                     if comparison["status"]=="held":
                         errors["tangent comparison"]=comparison["reason"]
+                from Independent.WorkingTangentQualification import Attach as QualifyTangent
+                validation=QualifyTangent(learning,comparison,run,Save,Hash)
+                if validation:
+                    report["tangent_qualification"]=validation
+                    if validation["status"]=="held":
+                        errors["tangent qualification"]=validation["reason"]
             fixture=report["tangent_fixture"]=Fixture(learning,challenge,run)
             if fixture["status"]=="held":
                 errors["tangent fixture"]=fixture.get("reason","fixture held")
@@ -478,6 +484,16 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             Save(run / "Challenges.json", batch)
             current_challenge=Hash(run / "Challenges.json")
             profiles=batch.get("hole_profiles",{})
+            ending=profiles.get("termination_challenge")
+            if ending:
+                report["hole_termination_challenge"]={k:v for k,v in ending.items() if k not in ("plan","training")}
+                if ending["status"]=="held":
+                    errors["hole termination challenge"]=ending["reason"]
+                else:
+                    report["hole_termination_challenge"]["model_sha256"]=ending["training"]["model_sha256"]
+            transfer=profiles.get("termination_transfer",{})
+            if transfer.get("status")=="held":
+                errors["hole termination transfer"]=transfer["reason"]
             depth=profiles.get("depth_challenge")
             if depth:
                 report["hole_depth_challenge"]={k:v for k,v in depth.items() if k!="plan"}
@@ -493,6 +509,18 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             for doc in documents.values():
                 from WorkingRectangles import Bind as BindRectangles, BindRadial
                 if doc["strict"] and doc.get("hole_owners"):
+                    end=transfer.get("targets",{}).get(doc["sha256"])
+                    if end:
+                        if end["status"]=="held":
+                            doc["hole_termination"]=end
+                        elif (end["status"]=="provisional" and end["source"]==doc["sha256"]
+                                and doc["hole_owners"]==[end["owner"]] and end["publication"] is False
+                                and end["program_sha256"]==transfer["program"]["sha256"]
+                                and Hash(Path(doc["source"]))==doc["sha256"]
+                                and Hash(output/doc["directory"]/"document.json")==doc["document"]):
+                            doc["hole_termination"]=end
+                        else:
+                            errors[doc["source"]]="hole termination owner binding changed"
                     from WorkingRectangles import BindHole
                     doc["hole_profile"]=BindHole(doc,output/doc["directory"],batch.get("hole_profiles",{}))
                     Save(output/doc["directory"]/"receipt.json",doc)
