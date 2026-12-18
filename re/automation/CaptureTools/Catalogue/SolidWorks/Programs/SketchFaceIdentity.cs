@@ -26,12 +26,12 @@ public sealed partial class SolidWorksCapture
             var Rows=new List<object>();
             for(int Index=0;Index<Faces.Length;Index++) {
                 var Item=Faces[Index];
-                Rows.Add(Row("index",Index,"is_selected",Same[Index],"reference",IdentityRef(Document,Item),
+                Rows.Add(Row("index",Index,"is_selected",Same[Index],"reference",IdentityRef(Document,Item),"numeric_identity",FaceNumericIdentity(Item),
                     "normal",Item.Normal,"area_m2",Item.GetArea(),"box_m",Item.GetBox()));
             }
             return Row("status","measured","support_type",Type,"owner_scope","current_native_feature",
                 "feature_name",Owner.Name,"feature_type",Owner.GetTypeName2(),"owner_reference",IdentityRef(Document,Owner),
-                "selected_reference",IdentityRef(Document,Face),"selected_face_index",Selected,"faces",Rows,
+                "selected_reference",IdentityRef(Document,Face),"selected_numeric_identity",FaceNumericIdentity(Face),"selected_face_index",Selected,"faces",Rows,
                 "identity_scope","same_document_same_capture","archive_occurrence",null,
                 "native_to_archive_correspondence","not_established");
         } catch(Exception) {
