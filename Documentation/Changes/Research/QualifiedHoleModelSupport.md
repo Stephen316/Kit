@@ -1,0 +1,5 @@
+# Qualified support in hole research models
+
+`WorkingHoleModel.Attach` accepts optional `support_challenge` and `support_result` arguments. When support qualification is available, the pinned binder independently replays the support proof and projects the source graph. It attaches a provisional support frame only when source, native build, exact hole and sketch ownership, and support proof match the other model fields. The support producer and proof pins are retained. The selected face occurrence remains explicitly unestablished. Missing or held support stays held; it does not invent a frame.
+
+Previously saved research models may be enriched with a support result while their other fields remain identical. An established provisional support binding cannot silently change. Offline smoke checks used the actual working-hole identity with constructed support receipts to exercise held support, owner mismatch and enrichment, and checked the inactive pinned path. No qualified positive support replay or native call was performed.

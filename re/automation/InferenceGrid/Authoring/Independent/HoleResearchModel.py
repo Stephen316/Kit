@@ -11,9 +11,11 @@ from pathlib import Path
 from BlindBuildAttestation import Attest
 import HoleDepthOwner as DepthOwner
 import HoleTerminationOwner as TerminationOwner
+import HoleSupportOwner as SupportOwner
 from OperationFields import ReadBytes,Require
 from QualifiedHoleDepth import Project as ProjectDepth
 from QualifiedHoleTermination import Project as ProjectTermination
+from QualifiedHoleSupport import Project as ProjectSupport
 from SketchHoleProfile import Learn as LearnProfile,FreezeCandidate
 
 ERRORS=(ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,AttributeError,sqlite3.Error,subprocess.SubprocessError)
@@ -48,7 +50,28 @@ def _Model(pin,owner,build,diameter,depth,termination):
                 support_status="unverified",writeback="not_established",publication=False,native_acceptance="not_established")
 
 
-def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,sources,working_reader,targets):
+def _BindSupport(model,pin,owner,sketch_owner,build,support):
+    if support.get("status")!="provisional":
+        model["fields"]["support"]=dict(status="held",reason=str(support.get("reason","qualified support unavailable"))[:240])
+        return model
+    att=support.get("build_attestation",{});graph=support.get("graph",{});frame=graph.get("frame",{})
+    Require(support.get("source")==pin and support.get("publication") is False and support.get("native_acceptance")=="not_established"
+            and att.get("source")==pin and att.get("build")==build and att.get("evidence")
+            and graph.get("status")=="qualified_graph_candidate" and graph.get("hole")==owner
+            and isinstance(sketch_owner,str) and graph.get("owner")==sketch_owner and isinstance(graph.get("support_owner"),str) and graph["support_owner"]
+            and graph.get("face_occurrence_status")=="not_established","qualified support owner differs")
+    Require(all(isinstance(frame.get(k),list) and len(frame[k])==3 and all(type(v) in (int,float) and math.isfinite(v) for v in frame[k])
+                for k in ("origin","x_axis","y_axis","normal","center_world_mm")),"qualified support frame invalid")
+    Require(all(isinstance(support.get(k),str) and len(support[k])==64 and all(c in '0123456789abcdef' for c in support[k])
+                for k in ("proof_sha256","graph_sha256")),"qualified support proof missing")
+    model["fields"]["support"]=dict(status="provisional",frame=frame,sketch_owner=graph["owner"],support_owner=graph["support_owner"],
+                                    proof_sha256=support["proof_sha256"],graph_sha256=support["graph_sha256"],
+                                    face_occurrence_status="not_established")
+    model["support_status"]="provisional"
+    return model
+
+
+def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,sources,working_reader,targets,support_profile=None,support_prepared=None):
     try:
         Require(isinstance(targets,dict) and isinstance(sources,list) and sources and len(set(sources))==len(sources)
                 and set(targets)<=set(sources),"working hole roster invalid")
@@ -65,6 +88,20 @@ def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,
             Require(ds["root"]==ts["root"] and ds["store"]==ts["store"],"hole owner sources differ")
             depth=ProjectDepth(depth_profile,depth_prepared,working_reader,targets)
             Require(depth.get("status")=="complete" and set(depth["targets"])==set(targets),"qualified depth projection unavailable")
+        Require((support_profile is None)==(support_prepared is None),"partial support qualification scope")
+        ss=None;support=dict(targets={pin:dict(status="held",reason="qualified support unavailable") for pin in targets},proof_sha256=None)
+        if support_prepared is not None:
+            sp=support_prepared["plan"]
+            Require(sp["baseline"]==tp["baseline"] and sp["build"]==tp["build"] and sp["source_revision"]==tp["source_revision"],"hole support qualification scope differs")
+            ss=SupportOwner.Scope(support_profile,support_prepared);SupportOwner.Check(support_profile,support_prepared,ss)
+            Require(ss["root"]==ts["root"] and ss["store"]==ts["store"],"hole support owner source differs")
+            support_targets={pin:{k:v for k,v in target.items() if k in ("path","owner_evidence")} for pin,target in targets.items()}
+            replay=ProjectSupport(support_profile,support_prepared,working_reader,support_targets)
+            if replay.get("status")=="complete":
+                Require(set(replay["targets"])==set(targets),"support projection roster differs");support=replay
+            else:
+                Require(replay.get("status")=="held","unexpected support projection result")
+                support["targets"]={pin:dict(status="held",reason=str(replay.get("reason","support unavailable"))[:240]) for pin in targets}
         training=LearnProfile(ts["store"],tp["baseline"],tp["build"]);frozen=FreezeCandidate(training)
         selected={};attestations={};held={}
         for pin,target in targets.items():
@@ -85,12 +122,14 @@ def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,
             try:
                 Require(item.get("program_sha256")==frozen["sha256"] and sha256(ReadBytes(Path(selected[pin]["path"]))).hexdigest()==pin,"diameter projection changed")
                 model=_Model(pin,targets[pin]["owner"],tp["build"],item,depth["targets"][pin],termination["targets"][pin])
+                model=_BindSupport(model,pin,targets[pin]["owner"],item["fields"]["owner"],tp["build"],support["targets"][pin])
                 model["build_attestation"]=attestations[pin];held[pin]=model
             except ERRORS as error:held[pin]=dict(status="held",reason=str(error)[:240],publication=False,native_acceptance="not_established")
         if ds is not None:DepthOwner.Check(depth_profile,depth_prepared,ds)
+        if ss is not None:SupportOwner.Check(support_profile,support_prepared,ss)
         TerminationOwner.Check(termination_profile,termination_prepared,ts)
         return dict(status="complete",targets=held,diameter_program_sha256=frozen["sha256"],
-                    depth_proof_sha256=depth["proof_sha256"],termination_proof_sha256=termination["proof_sha256"],
+                    depth_proof_sha256=depth["proof_sha256"],termination_proof_sha256=termination["proof_sha256"],support_proof_sha256=support["proof_sha256"],
                     publication=False,native_acceptance="not_established")
     except ERRORS as error:
         return dict(status="held",reason=str(error)[:300],targets={},publication=False,native_acceptance="not_established")
