@@ -113,16 +113,26 @@ def Compile(spec, requests, db):
                 from HoleTerminationTransfer import Learn as LearnEnds,PrepareValidation,Project as ProjectEnds
                 from WorkingHoleDepth import Targets as HoleTargets
                 store=Path(spec["store"])/"Exposure.sqlite3"
-                training=LearnEnds(store,baseline,spec["build"],reserved)
+                from HoleTerminationResume import Discover as DiscoverEnds
+                prior=DiscoverEnds(spec.get("hole_termination_owner"),store,hole_sources,revision,baseline,snapshot,spec["build"])
+                if prior["status"]=="held":
+                    raise ValueError(prior["reason"])
+                if prior["status"]=="resumed":
+                    training=prior["challenge"]["training"]
+                else:
+                    training=LearnEnds(store,baseline,spec["build"],reserved)
                 rows={pin:dict(source=item["path"],sha256=pin,document=item["document_sha256"],
                                strict=True,hole_owners=item["hole_owners"]) for pin,item in inputs.items() if pin in hole_sources}
                 selection=HoleTargets(spec,rows,holes,snapshot,hole_sources)
                 transfer=ProjectEnds(store,baseline,spec["build"],training,spec["working_reader"],selection["targets"])
                 transfer["targets"].update(selection["held"])
                 holes["termination_transfer"]=transfer
-                control=PrepareValidation(training,registry_tokens,exclusions,revision,snapshot)
-                holes["termination_challenge"]=dict(status="prepared",sources=hole_sources,training=training,
-                                                    capture_authorized=False,**control)
+                if prior["status"]=="resumed":
+                    holes["termination_challenge"]=prior["challenge"]
+                else:
+                    control=PrepareValidation(training,registry_tokens,exclusions,revision,snapshot)
+                    holes["termination_challenge"]=dict(status="prepared",sources=hole_sources,training=training,
+                                                        capture_authorized=False,**control)
             except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error,subprocess.SubprocessError) as exc:
                 holes["termination_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
             try:
