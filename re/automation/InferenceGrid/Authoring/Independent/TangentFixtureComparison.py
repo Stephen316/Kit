@@ -18,6 +18,7 @@ from TangentFixtureDispatch import (
 )
 from InferenceGrid.Authoring.ProgressCapture import Worktree
 from NativeAcceptance.Records import ReadBytes
+from TangentChainBoundary import Contrast as BoundaryContrast, Geometry as BoundaryGeometry, Readout as BoundaryReadout, SCHEMA as BOUNDARY_SCHEMA
 
 NAME = "TangentChallengeFillet"
 ARTIFACT = "TangentFixtureComparison.json"
@@ -79,7 +80,8 @@ def NativeGeometry(row, requested, expected):
     fillets = [feature for feature in tree if feature["type"] == "Fillet"]
     if expected is None:
         width, height, depth, corner = (requested[key] for key in ("width_mm", "height_mm", "depth_mm", "corner_radius_mm"))
-        seed_volume = (width * height - corner * corner * (1 - pi / 4)) * depth
+        seed_volume = BoundaryGeometry(requested)["seed_volume_mm3"] if requested.get("schema") == BOUNDARY_SCHEMA else (
+            width * height - corner * corner * (1 - pi / 4)) * depth
         Require(not fillets and "tangent_propagation" not in row and abs(row["volume_mm3"] - seed_volume) < 1e-4,
                 "tangent fixture seed has a fillet or changed volume")
     else:
@@ -99,9 +101,15 @@ def NativeGeometry(row, requested, expected):
                               and len(face["bounds_m"]) == 6 and all(Finite(v) for v in face["bounds_m"])
                               for face in witnesses), "tangent fixture reopen is missing surface witnesses")
     tally = Counter(face["kind"] for face in witnesses)
-    for key, kind in (("authored_blends", "authored-blend"), ("continuation_blends", "continuation-blend"), ("torus_count", "torus")):
-        Require(type(row[key]) is int and row[key] == tally[kind], "tangent fixture surface tally changed")
-    return {key: row[key] for key in ("volume_mm3", "center_of_mass_mm", "authored_blends", "continuation_blends", "torus_count")}
+    boundary = requested.get("schema") == BOUNDARY_SCHEMA
+    torus_count = tally["torus"] + (tally["corner-torus"] if boundary else 0)
+    expected_tally = dict(authored_blends=tally["authored-blend"], continuation_blends=tally["continuation-blend"], torus_count=torus_count)
+    Require(all(type(row[key]) is int and row[key] == value for key, value in expected_tally.items()),
+            "tangent fixture surface tally changed")
+    result = {key: row[key] for key in ("volume_mm3", "center_of_mass_mm", *expected_tally)}
+    if boundary:
+        result.update(BoundaryReadout(row, requested, expected))
+    return result
 
 
 def GeometryContrast(seed, off, on):
@@ -166,7 +174,8 @@ def Compare(profile, snapshot, request_sha256, report_sha256, reader, build):
         except (ValueError, KeyError, TypeError, OSError, StructError) as error:
             row.update(typed_agreement=False, reason=str(error)[:240])
         rows.append(row)
-    contrast = GeometryContrast(*(row["native_geometry"] for row in rows))
+    score = BoundaryContrast if requested.get("schema") == BOUNDARY_SCHEMA else GeometryContrast
+    contrast = score(*(row["native_geometry"] for row in rows))
     Require(contrast["distinguished"] is (reopen["status"] == "measured_discriminator")
             and (reopen["reason"] is None if contrast["distinguished"] else bool(reopen["reason"])),
             "tangent fixture native geometry differs from its sealed disposition")
@@ -183,7 +192,7 @@ def Compare(profile, snapshot, request_sha256, report_sha256, reader, build):
                 capture_authorized=False, registry_admission=False, native_acceptance="not_established")
 
 
-def Attach(run, profile, snapshot, request_sha256, capture, reader, build, proposal_sha256):
+def Attach(run, profile, snapshot, request_sha256, capture, reader, build, proposal_sha256, *, artifact=ARTIFACT):
     report_pin = capture["report_sha256"]
     payload = (profile, snapshot, request_sha256, report_pin, reader, build)
     child = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).resolve())],
@@ -199,7 +208,7 @@ def Attach(run, profile, snapshot, request_sha256, capture, reader, build, propo
             and compared["capture_authorized"] is False and compared["registry_admission"] is False
             and compared["native_acceptance"] == "not_established", "tangent fixture comparison scope changed")
     raw = Record(dict(compared, proposal_sha256=proposal_sha256))
-    path = run / ARTIFACT
+    path = run / artifact
     try:
         WriteNew(path, raw)
     except FileExistsError:

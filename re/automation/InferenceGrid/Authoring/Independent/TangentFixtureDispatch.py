@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "re/automation"))
 
 from ApplicationWorkers.WindowsIdentity import peer_matches, process_start
 from CaptureTools.Catalogue.SolidWorks.RunSolidPhase import RunSolidPhase
+from InferenceGrid.Authoring.Independent.TangentChainBoundary import ANGLE, Geometry as BoundaryGeometry, SCHEMA as BOUNDARY_SCHEMA
 from InferenceGrid.Authoring.ProgressCapture import Guard, Read, Worktree
 
 FEATURE = "family:fillet:constant-radius-fillet"
@@ -83,9 +84,13 @@ def OwnerDb(path, *, create=False, read_only=False):
 
 def ValidateRequest(raw):
     request = json.loads(raw)
-    Require(isinstance(request, dict) and request.keys() == {"schema", "role", *DIMENSIONS}
-            and request["schema"] == SCHEMA and request["role"] == "native-switch-challenge",
-            "unexpected tangent fixture request")
+    Require(isinstance(request, dict), "unexpected tangent fixture request")
+    boundary = request.get("schema") == BOUNDARY_SCHEMA
+    fields = {"schema", "role", *DIMENSIONS}
+    if boundary:
+        fields.add(ANGLE)
+    Require(request.keys() == fields and request["schema"] in (SCHEMA, BOUNDARY_SCHEMA)
+            and request["role"] == "native-switch-challenge", "unexpected tangent fixture request")
     values = [request[field] for field in DIMENSIONS]
     Require(all(type(value) in (float, int) and 0 < value <= 100 and isfinite(value) for value in values),
             "invalid tangent fixture dimensions")
@@ -93,6 +98,8 @@ def ValidateRequest(raw):
     Require(.025 <= width <= .100 and .020 <= height <= .100 and .008 <= depth <= .050
             and .004 <= corner <= min(width, height) / 3 and .0005 <= radius <= min(corner / 3, depth / 4),
             "tangent fixture dimensions are outside the bounded domain")
+    if boundary:
+        BoundaryGeometry(request)
 
 
 def Scope(profile, snapshot):

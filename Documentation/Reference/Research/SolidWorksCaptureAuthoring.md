@@ -98,6 +98,8 @@ The [owned tangent fixture capture procedure](../../Changes/Research/Workers/Sol
 
 The [working tangent fixture bridge](../../Changes/Research/Inference/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
 
+The [sharp-exit tangent counterexample](../../Changes/Research/Workers/SolidWorks/Extrusions/TangentSharpExitChallenge.md) checks whether an established tangent chain stops at a subsequent sharp junction.
+
 The [working tangent switch comparison](../../Changes/Research/Inference/WorkingTangentComparison.md) ranks frozen bit candidates against sealed ordinary fillet controls.
 
 The [ordinary tangent dispatch cycle](../../Changes/Research/Inference/WorkingTangentDispatch.md) can submit and consume those three requests through the configured capture owner and its fixed allowance.

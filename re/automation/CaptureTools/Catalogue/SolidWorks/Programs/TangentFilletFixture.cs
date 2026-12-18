@@ -15,11 +15,14 @@ public sealed partial class SolidWorksCapture
 
     sealed class TangentFixturePlan
     {
-        public readonly double Width, Height, Depth, Corner, Radius;
+        public readonly double Width, Height, Depth, Corner, Radius, ExitAngle, ExitDrop;
+        public readonly string Schema;
+        public bool IsBoundary { get { return Schema == TangentBoundarySchema; } }
         public readonly double[][] Profile;
         public TangentFixturePlan(Dictionary<string,object> Request)
         {
-            Check(Request.Count == 7 && TextValue(Request,"schema") == TangentFixtureSchema
+            Schema=TextValue(Request,"schema");
+            Check(Request.Count == (IsBoundary ? 8 : 7) && (Schema == TangentFixtureSchema || IsBoundary)
                 && TextValue(Request,"role") == "native-switch-challenge", "Unexpected tangent fixture request");
             Width = Millimetres(Request,"width_mm");
             Height = Millimetres(Request,"height_mm");
@@ -29,8 +32,11 @@ public sealed partial class SolidWorksCapture
             Check(Width>=.025 && Width<=.100 && Height>=.020 && Height<=.100 && Depth>=.008 && Depth<=.050
                 && Corner>=.004 && Corner<=Math.Min(Width,Height)/3
                 && Radius>=.0005 && Radius<=Math.Min(Corner/3,Depth/4),"Tangent fixture dimensions are outside the bounded domain");
+            ExitAngle=TangentBoundaryAngle(Request,Schema);
+            ExitDrop=(Width-Corner)*Math.Tan(ExitAngle*Math.PI/180);
+            Check(Height-ExitDrop>=Math.Max(Corner,3*Radius),"Tangent boundary continuation has insufficient clearance");
             Profile = new[]{Vector(0,0,0), Vector(Width,0,0), Vector(Width,Height-Corner,0),
-                            Vector(Width-Corner,Height,0), Vector(0,Height,0)};
+                            Vector(Width-Corner,Height,0), Vector(0,Height-ExitDrop,0)};
         }
         public double[] ArcCenter(double Z) { return Vector(Width-Corner,Height-Corner,Z); }
         public double[] ArcMidpoint()
@@ -39,18 +45,20 @@ public sealed partial class SolidWorksCapture
             return Vector(Width-Corner+Shift,Height-Corner+Shift,0);
         }
         public double[] Top(int Index) { return Vector(Profile[Index][0],Profile[Index][1],Depth); }
-        public double SeedVolume() { return (Width*Height - Corner*Corner*(1-Math.PI/4))*Depth*1e9; }
+        public double SeedVolume() { return (Width*Height - Corner*Corner*(1-Math.PI/4) - (Width-Corner)*ExitDrop/2)*Depth*1e9; }
     }
 
     public static string PrepareTangentFilletFixture(string RequestPath)
     {
         string Pin;
         var Plan = ReadTangentFixture(RequestPath,out Pin);
-        return Json.Serialize(Row("schema",TangentFixtureSchema,"request_sha256",Pin,
+        var Prepared=Row("schema",Plan.Schema,"request_sha256",Pin,
             "profile_m",Plan.Profile,"arc_center_m",Plan.ArcCenter(0),"arc_midpoint_m",Plan.ArcMidpoint(),
             "authored_edge_m",new[]{Plan.Top(1),Plan.Top(2)},"arc_top_m",new[]{Plan.Top(2),Plan.Top(3)},
             "tangent_continuation_m",new[]{Plan.Top(3),Plan.Top(4)},"seed_volume_mm3",Plan.SeedVolume(),
-            "saves",TangentFixtureFiles,"initial_flags",new[]{false,true}));
+            "saves",TangentFixtureFiles,"initial_flags",new[]{false,true});
+        if(Plan.IsBoundary) Prepared["boundary"]=Row("mode","sharp_exit","entry_angle_deg",0,"exit_angle_deg",Plan.ExitAngle);
+        return Json.Serialize(Prepared);
     }
 
     static TangentFixturePlan ReadTangentFixture(string RequestPath,out string Pin)
@@ -180,7 +188,7 @@ public sealed partial class SolidWorksCapture
     static string TangentSurface(IFace2 Face,TangentFixturePlan Plan)
     {
         var Surface=(ISurface)Face.GetSurface();
-        if(Surface.IsTorus()) return "torus";
+        if(Surface.IsTorus()) return Plan.IsBoundary && TangentBoundaryCorner(Face.GetBox() as double[],Plan) ? "corner-torus" : "torus";
         if(!Surface.IsCylinder()) return Surface.IsPlane()?"plane":"other";
         var Cylinder=Surface.CylinderParams as double[];
         Check(Cylinder!=null && Cylinder.Length>=7,"Incomplete native fillet cylinder");
@@ -188,6 +196,7 @@ public sealed partial class SolidWorksCapture
             return "other-cylinder";
         if(Math.Abs(Math.Abs(Cylinder[4])-1)<1e-9 && Math.Abs(Cylinder[0]-(Plan.Width-Plan.Radius))<1e-8)
             return "authored-blend";
+        if(Plan.IsBoundary) return TangentBoundaryContinuation(Cylinder,Plan) ? "continuation-blend" : "other-cylinder";
         if(Math.Abs(Math.Abs(Cylinder[3])-1)<1e-9 && Math.Abs(Cylinder[1]-(Plan.Height-Plan.Radius))<1e-8)
             return "continuation-blend";
         return "other-cylinder";
@@ -200,15 +209,26 @@ public sealed partial class SolidWorksCapture
         var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray();
         var Surfaces=Faces.Select(Face=>TangentSurface(Face,Plan)).ToArray();
         var Fillets=Features(Document).Where(Feature=>Feature.GetTypeName2()=="Fillet").ToArray();
-        Read["surface_witnesses"]=Faces.Select((Face,Index)=>Row("kind",Surfaces[Index],"area_mm2",Face.GetArea()*1e6,
-            "bounds_m",Face.GetBox())).ToArray();
+        Read["surface_witnesses"]=Faces.Select((Face,Index)=>{
+            var Witness=Row("kind",Surfaces[Index],"area_mm2",Face.GetArea()*1e6,"bounds_m",Face.GetBox());
+            if(Plan.IsBoundary) {
+                var Surface=(ISurface)Face.GetSurface();
+                if(Surface.IsCylinder()) Witness["cylinder_m"]=((double[])Surface.CylinderParams).Take(7).ToArray();
+            }
+            return Witness;
+        }).ToArray();
         Read["authored_blends"]=Surfaces.Count(Kind=>Kind=="authored-blend");
         Read["continuation_blends"]=Surfaces.Count(Kind=>Kind=="continuation-blend");
-        Read["torus_count"]=Surfaces.Count(Kind=>Kind=="torus");
+        Read["torus_count"]=Surfaces.Count(Kind=>Kind=="torus" || Kind=="corner-torus");
+        if(Plan.IsBoundary) {
+            Read["corner_tori"]=Surfaces.Count(Kind=>Kind=="corner-torus");
+            Read["boundary"]=Row("mode","sharp_exit","entry_angle_deg",0,"exit_angle_deg",Plan.ExitAngle);
+        }
         if(!Expected.HasValue) {
             Check(Fillets.Length==0 && Math.Abs(NumberValue(Read,"volume_mm3")-Plan.SeedVolume())<1e-4,
                 "Fresh seed topology or volume changed");
             TangentSeedEdge(Body,Plan);
+            if(Plan.IsBoundary) MapValue(Read["boundary"])["exit_angle_deg"]=TangentBoundaryMeasuredExit(Body,Plan);
             return Read;
         }
         Check(Fillets.Length==1 && Fillets[0].Name==TangentFixtureFeature && !Fillets[0].IsSuppressed(),
@@ -335,7 +355,7 @@ public sealed partial class SolidWorksCapture
         CheckTangentControls(Before,After);
         CheckTangentControls(MapValue(Authored["healthy_control_before"]),Before);
         Check(Owned.GetDocumentCount()==0 && Hash(Author)==AuthorSha256 && Hash(RequestPath)==Pin,"Tangent reopen scope changed");
-        string Hold=TangentDifferenceHold(Observations);
+        string Hold=Plan.IsBoundary ? TangentBoundaryHold(Observations) : TangentDifferenceHold(Observations);
         TangentReceipt(Target,Row("schema",TangentFixtureSchema,"request_sha256",Pin,"author_sha256",AuthorSha256,
             "authoring_pid",Authored["authoring_pid"],"reopen_pid",Owned.GetProcessID(),"build",Owned.RevisionNumber(),
             "healthy_control_before",Before,"healthy_control_after",After,"observations",Observations,

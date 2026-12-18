@@ -80,7 +80,7 @@ def Prepare(run):
     return path, sha256(raw).hexdigest()
 
 
-def Attach(learning, tangent_challenge, run, *, dispatch=False):
+def Attach(learning, tangent_challenge, run, *, dispatch=False, prepare=Prepare, comparison_artifact=None):
     """Prepare one topology witness from an inactive working challenge and defer to its owner."""
     if not tangent_challenge:
         return None
@@ -96,7 +96,7 @@ def Attach(learning, tangent_challenge, run, *, dispatch=False):
         guard_config = Canonical(radius_profile["config"])
         settings = Read(guard_config, radius_profile["sha256"])
         Guard(guard_config, snapshot, FEATURE, RECIPE)
-        request, request_pin = Prepare(run)
+        request, request_pin = prepare(run)
         result.update(artifact=request.name, sha256=request_pin, proposal_sha256=tangent_challenge["sha256"],
                       snapshot=snapshot, owners=owners)
         profile = learning.get("tangent_owner")
@@ -114,8 +114,9 @@ def Attach(learning, tangent_challenge, run, *, dispatch=False):
         result["capture"] = capture
         if capture.get("report_sha256"):
             from TangentFixtureComparison import Attach as Compare
+            kwargs = {"artifact": comparison_artifact} if comparison_artifact else {}
             comparison = Compare(run, profile, snapshot, request_pin, capture, reader, learning["build"],
-                                 tangent_challenge["sha256"])
+                                 tangent_challenge["sha256"], **kwargs)
             return dict(result, status=comparison["status"], reason=comparison["reason"], comparison=comparison)
         return dict(result, status=capture["status"], reason=capture.get("reason"))
     except ERRORS as error:
