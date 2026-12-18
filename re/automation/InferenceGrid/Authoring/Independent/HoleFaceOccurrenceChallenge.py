@@ -20,13 +20,27 @@ def Pin(value,length):
     return isinstance(value,str) and len(value)==length and all(c in '0123456789abcdef' for c in value)
 
 
+def ExposurePin(exposed):
+    result=sha256()
+    for token in sorted(set(exposed)):
+        encoded=token.encode("utf-8")
+        result.update(len(encoded).to_bytes(8,"big"))
+        result.update(encoded)
+    return result.hexdigest()
+
+
+def CheckExposure(plan,exposed):
+    if plan.get("schema")==2:
+        Require(plan["exposure_sha256"]==ExposurePin(exposed),"face calibration exposure changed")
+
+
 def Prepare(exposed,claimed,revision,baseline,snapshot,build,reader):
     Require(Pin(revision,40) and Pin(baseline,64) and Pin(snapshot,64) and isinstance(build,str) and build,"invalid calibration scope")
     Require(isinstance(reader,dict) and set(reader)=={"root","revision","manifest_sha256"} and isinstance(reader["root"],str)
             and Pin(reader["revision"],40) and Pin(reader["manifest_sha256"],64),"invalid typed reader pin")
     Require(isinstance(exposed,(list,tuple,set,frozenset)) and isinstance(claimed,(list,tuple,set,frozenset))
             and all(isinstance(t,str) for t in exposed) and all(isinstance(t,str) for t in claimed),"invalid exposure or claim tokens")
-    forbidden=set(exposed)|set(claimed);initial=sorted(forbidden);rows=[]
+    forbidden=set(exposed)|set(claimed);initial=sorted(set(claimed));rows=[]
     for i,role in enumerate(ROLES):
         selected=None
         for j in range(8):
@@ -41,19 +55,21 @@ def Prepare(exposed,claimed,revision,baseline,snapshot,build,reader):
                 selected=dict(role=role,case=case,case_sha256=digest(case),tokens=sorted(tokens));break
         Require(selected is not None,"P04 face controls overlap exposure or claims")
         forbidden.update(selected["tokens"]);rows.append(selected)
-    plan=dict(schema=1,scope="p04-explicit-face-only",source_revision=revision,baseline=baseline,snapshot=snapshot,
+    plan=dict(schema=2,exposure_sha256=ExposurePin(exposed),scope="p04-explicit-face-only",source_revision=revision,baseline=baseline,snapshot=snapshot,
               build=build,reader=reader,excluded_tokens=initial,cases=rows,capture_authorized=False)
     pin=digest(plan);Replay(plan,pin)
     return dict(plan=plan,sha256=pin)
 
 
 def Replay(plan,pin):
-    Require(isinstance(plan,dict) and digest(plan)==pin and plan.get("schema")==1 and plan.get("scope")=="p04-explicit-face-only"
+    Require(isinstance(plan,dict) and digest(plan)==pin and plan.get("schema") in (1,2) and plan.get("scope")=="p04-explicit-face-only"
             and plan.get("capture_authorized") is False,"face calibration plan changed")
     Require(Pin(plan.get("source_revision"),40) and Pin(plan.get("baseline"),64) and Pin(plan.get("snapshot"),64)
             and isinstance(plan.get("build"),str) and plan["build"],"face calibration pins invalid")
     reader=plan.get("reader");Require(isinstance(reader,dict) and set(reader)=={"root","revision","manifest_sha256"}
             and isinstance(reader["root"],str) and Pin(reader["revision"],40) and Pin(reader["manifest_sha256"],64),"face reader changed")
+    if plan["schema"]==2:
+        Require(Pin(plan.get("exposure_sha256"),64),"invalid face exposure digest")
     excluded=plan.get("excluded_tokens");Require(isinstance(excluded,list) and excluded==sorted(set(excluded)) and all(isinstance(t,str) for t in excluded),"face excluded tokens differ")
     rows=plan["cases"];Require([r["role"] for r in rows]==list(ROLES),"face calibration roles changed")
     seen=set(excluded)
@@ -127,6 +143,7 @@ def _Evaluate(plan,pin,cases,exposed,claimed,roles,frozen=None,frozen_pin=None):
     rows=Replay(plan,pin)["cases"];Require(isinstance(cases,dict) and set(cases)==set(roles),"calibration case roster differs")
     Require(isinstance(exposed,(list,tuple,set,frozenset)) and isinstance(claimed,(list,tuple,set,frozenset))
             and all(isinstance(t,str) for t in exposed) and all(isinstance(t,str) for t in claimed),"invalid current exposures")
+    CheckExposure(plan,exposed)
     seen=set(plan["excluded_tokens"])|set(exposed)|set(claimed);actual=set();observations={};model=None;model_pin=None;training=None
     for row in rows:
         role=row["role"]
