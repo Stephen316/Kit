@@ -554,12 +554,15 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         ReconcileLibraries(documents,errors,output,Hash,Save)
     if learning and current_challenge and report.get("hole_support_challenge",{}).get("status")=="prepared":
         try:
-            from Independent.WorkingHoleSupport import Attach as AttachSupport
+            from Independent.WorkingHoleSupport import Attach as AttachSupport,Targets as SupportTargets
             raw=(run/"Challenges.json").read_bytes()
             if hashlib.sha256(raw).hexdigest()!=current_challenge:
                 raise ValueError("hole support plan changed")
-            challenge=json.loads(raw)["hole_profiles"]["support_challenge"]
-            proof=AttachSupport(learning,challenge,run,Save,Hash)
+            profiles=json.loads(raw)["hole_profiles"]
+            challenge=profiles["support_challenge"]
+            selected=SupportTargets(learning,documents,profiles,challenge["plan"]["snapshot"],challenge["sources"])
+            report["hole_support_holds"]=selected["held"]
+            proof=AttachSupport(learning,challenge,run,Save,Hash,working_reader=reader,targets=selected["targets"])
             report["hole_support_cycle"]=proof
             if proof["status"]=="held":
                 errors["hole support cycle"]=proof["reason"]
