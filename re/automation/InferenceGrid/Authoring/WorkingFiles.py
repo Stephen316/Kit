@@ -402,44 +402,47 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     report["offset_comparison"]=comparison
                     if comparison["status"]=="held":
                         errors["offset comparison"]=comparison["reason"]
-                from Independent.WorkingOffsetValidationDispatch import Attach as QualifyOffset
-                qualification=QualifyOffset(learning,comparison,run,Save,Hash,
-                    dispatch=(learning.get("offset_validation_owner") or {}).get("automatic") is True)
-                if qualification:
-                    report["offset_qualification"]=qualification
-                    if qualification["status"]=="held":
-                        errors["offset qualification"]=qualification["reason"]
-                    elif qualification["status"]=="qualified_typed_switch":
-                        from Independent.WorkingQualifiedOffset import Attach as ProjectOffset
-                        projected=ProjectOffset(learning,comparison,qualification,documents,reader,run,Save,Hash)
-                        if projected:
-                            report["offset_projection"]=projected
-                            if projected["status"]=="held":
-                                errors["offset projection"]=projected.get("reason","no working offset matched the qualified scope")
-                            if projected.get("artifact"):
-                                raw=(run/projected["artifact"]).read_bytes()
-                                if hashlib.sha256(raw).hexdigest()!=projected["sha256"]:
-                                    errors["offset projection"]="offset projection changed during attachment"
-                                else:
-                                    targets=json.loads(raw)["sources"]
-                                    for doc in documents.values():
-                                        rows=[r for r in targets.get(doc["sha256"],[]) if r["path"]==doc["source"]]
-                                        if not rows:
-                                            continue
-                                        folder=output/doc["directory"]
-                                        if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
-                                                or Hash(folder/"document.json")!=doc["document"]
-                                                or any(r["document"]!=doc["document"] for r in rows)):
-                                            errors[doc["source"]]="offset source binding changed"
-                                            continue
-                                        doc["offset_projection"]=dict(rows=rows,artifact=projected["artifact"],sha256=projected["sha256"])
-                                        Save(folder/"receipt.json",doc)
-                                        for row in rows:
-                                            if row["status"]=="held":
-                                                errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),row["reason"]]))
             if offset["status"]=="held":
                 errors["offset challenge"]=offset["reason"]
             Save(index,report)
+    if learning and (report.get("offset_comparison") or learning.get("offset_validation_owner")):
+        comparison=report.get("offset_comparison")
+        from Independent.WorkingOffsetValidationDispatch import Attach as QualifyOffset
+        qualification=QualifyOffset(learning,comparison,run,Save,Hash,
+            dispatch=(learning.get("offset_validation_owner") or {}).get("automatic") is True)
+        if qualification:
+            report["offset_qualification"]=qualification
+            if qualification["status"]=="held":
+                errors["offset qualification"]=qualification["reason"]
+            elif qualification["status"]=="qualified_typed_switch":
+                from Independent.WorkingQualifiedOffset import Attach as ProjectOffset
+                projected=ProjectOffset(learning,comparison,qualification,documents,reader,run,Save,Hash)
+                if projected:
+                    report["offset_projection"]=projected
+                    if projected["status"]=="held":
+                        errors["offset projection"]=projected.get("reason","no working offset matched the qualified scope")
+                    if projected.get("artifact"):
+                        raw=(run/projected["artifact"]).read_bytes()
+                        if hashlib.sha256(raw).hexdigest()!=projected["sha256"]:
+                            errors["offset projection"]="offset projection changed during attachment"
+                        else:
+                            targets=json.loads(raw)["sources"]
+                            for doc in documents.values():
+                                rows=[r for r in targets.get(doc["sha256"],[]) if r["path"]==doc["source"]]
+                                if not rows:
+                                    continue
+                                folder=output/doc["directory"]
+                                if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
+                                        or Hash(folder/"document.json")!=doc["document"]
+                                        or any(r["document"]!=doc["document"] for r in rows)):
+                                    errors[doc["source"]]="offset source binding changed"
+                                    continue
+                                doc["offset_projection"]=dict(rows=rows,artifact=projected["artifact"],sha256=projected["sha256"])
+                                Save(folder/"receipt.json",doc)
+                                for row in rows:
+                                    if row["status"]=="held":
+                                        errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),row["reason"]]))
+        Save(index,report)
     if learning and learning.get("radius_owner"):
         from WorkingTangent import Attach,Fixture
         challenge=Attach(learning,reader,documents,run,Save,Hash)
@@ -452,18 +455,21 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     report["tangent_comparison"]=comparison
                     if comparison["status"]=="held":
                         errors["tangent comparison"]=comparison["reason"]
-                from Independent.WorkingTangentQualification import Attach as QualifyTangent
-                validation=QualifyTangent(learning,comparison,run,Save,Hash)
-                if validation:
-                    report["tangent_qualification"]=validation
-                    if validation["status"]=="held":
-                        errors["tangent qualification"]=validation["reason"]
             fixture=report["tangent_fixture"]=Fixture(learning,challenge,run)
             if fixture["status"]=="held":
                 errors["tangent fixture"]=fixture.get("reason","fixture held")
             if challenge["status"]=="held":
                 errors["tangent challenge"]=challenge.get("reason","no complete disjoint tangent control set")
             Save(index,report)
+    if learning and (report.get("tangent_comparison") or learning.get("tangent_validation_owner")):
+        from Independent.WorkingTangentValidationDispatch import Attach as QualifyTangent
+        validation=QualifyTangent(learning,report.get("tangent_comparison"),run,Save,Hash,
+            dispatch=(learning.get("tangent_validation_owner") or {}).get("automatic") is True)
+        if validation:
+            report["tangent_qualification"]=validation
+            if validation["status"]=="held":
+                errors["tangent qualification"]=validation["reason"]
+        Save(index,report)
     current_challenge=None
     if requests:
         try:
