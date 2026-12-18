@@ -41,8 +41,8 @@ def Compile(spec, requests, db):
     exposed = frozenset(used - reserved)
     def Claims():
         return {p.name:ReadBytes(p) for p in (guard/"ProgressCapture").glob("*.json")}
-    prior = Claims()
-    claimed = [json.loads(data)["normalized"] for data in prior.values()]
+    initial_claims = Claims()
+    claimed = [json.loads(data)["normalized"] for data in initial_claims.values()]
     for case in claimed:
         used.update(ControlTokens(case))
     planned_blind=[]
@@ -392,7 +392,7 @@ def Compile(spec, requests, db):
     CheckFrozen(record)
     Worktree(capture,state["source_pin"])
     Clean(ROOT,revision)
-    Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
+    Require(Claims()==initial_claims and ReadBytes(guard/"Status.json")==raw and
             db.execute("pragma data_version").fetchone()==version,"evidence changed during planning")
     batch=dict(revision=revision,baseline=baseline,snapshot=snapshot,capture_revision=state["source_pin"],capture_root=str(capture),
                 plans_sha256=spec["plans_sha256"],extrusions=extrusions,experiments=output,timelines=timelines,mirrors=mirrors,timeline_learning=labels,sketch_lengths=sketches,sketch_transfer=sketch_transfer,circle_transfer=circles,feature_rectangles=feature_rectangles,revolve_rectangles=radial,hole_profiles=holes,measured_boss=measured_boss,capture_authorized=False)
@@ -458,7 +458,7 @@ def Compile(spec, requests, db):
                 intents[recipe]=dict(receipt,**claim)
             except (ValueError,TypeError,KeyError,OSError,sqlite3.Error) as exc:
                 intents[recipe]=dict(status="held",reason=str(exc)[:240])
-        Require(Claims()==prior and ReadBytes(guard/"Status.json")==raw and
+        Require(Claims()==initial_claims and ReadBytes(guard/"Status.json")==raw and
                 db.execute("pragma data_version").fetchone()==version,"exposure changed during freeze")
     return batch
 
