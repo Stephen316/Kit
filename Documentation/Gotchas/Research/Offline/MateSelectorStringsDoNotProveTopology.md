@@ -1,0 +1,5 @@
+# Mate selector strings do not prove topology
+
+A linked mate endpoint can identify a component occurrence while leaving the selected face unknown. The working reader collects selector-like wide strings from a mate record and groups them by string order; this is not a typed face-reference decode or independent native selection measurement. Some endpoints have multiple strings and others have none, so neither the last string nor a missing string identifies the selected face.
+
+In the retained `ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM` working run, all six endpoints of the three linked mates have no extracted persistent selector. The larger `Cylinder Head Assy 1.SLDASM` has 446 single-selector and 34 multiple-selector endpoints under the pinned working reader. Preserve unresolved topology until source-bound native endpoint measurements and typed reference correlation establish an unambiguous face. See [the retained root mate comparison](../../../../re/automation/Acceptance/AssemblyCoverage/RootMates.json).
