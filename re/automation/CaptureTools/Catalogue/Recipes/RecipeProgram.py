@@ -11,7 +11,7 @@
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
-    if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation"):
+    if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner"):
         from CaptureTools.Catalogue.Recipes.SheetProgram import SheetProgram
         return SheetProgram(CaseValue, Descriptor)
     if Descriptor["operation"] in ("face_edit", "face_delete"):

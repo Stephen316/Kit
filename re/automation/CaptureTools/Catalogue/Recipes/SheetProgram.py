@@ -34,7 +34,7 @@ def SheetProgram(case, descriptor):
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"plate_rectangle","width_mm":40,"height_mm":20,"depth_mm":1},
                 "operation":{"kind":"sheet_convert","effect":"none","feature_name":"RecipeFeature"},"bindings":{}}
-    if case["recipe"] in ("sm-parameters", "sm-tab", "sm-cross-break", "sm-edge-flange"):
+    if case["recipe"] in ("sm-parameters", "sm-tab", "sm-cross-break", "sm-edge-flange", "sm-break-corner"):
         path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
         if path.is_symlink() or not path.is_file(): raise ValueError("sheet seed source is not a regular file")
         raw=path.read_bytes()
@@ -42,6 +42,11 @@ def SheetProgram(case, descriptor):
         seed=loads(raw)["seeds"]["sheet"]
         pin=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
         if pin!="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad": raise ValueError("written sheet seed changed")
+        if case["recipe"]=="sm-break-corner":
+            return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"sheet","source_sha256":pin},
+                    "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},
+                    "operation":{"kind":"sheet_break_corner","distance_mm":case["parameters"]["distance_mm"],"effect":"removes","feature_name":"BreakCornerFeature"},
+                    "bindings":{"distance_mm":{"owner":"BreakCornerFeature","field":"corner.distance"}}}
         if case["recipe"]=="sm-edge-flange":
             return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"sheet","source_sha256":pin},
                     "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},

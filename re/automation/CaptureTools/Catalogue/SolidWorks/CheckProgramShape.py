@@ -28,6 +28,9 @@ def CheckProgramShape(CaseValue, Observed):
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_edge_flange":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
         return CheckSheetEdgeFlange(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_break_corner":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetBreakCorner import CheckSheetBreakCorner
+        return CheckSheetBreakCorner(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_cross_break":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckSheetCrossBreak
         return CheckSheetCrossBreak(CaseValue, Observed)

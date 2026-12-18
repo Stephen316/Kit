@@ -60,3 +60,10 @@ KSheetBuilders["sm-flat-config"]={**KSheetBuilders["sm-flat-pattern"],"operation
 for name,pin in {"sm-unfold":"0728b7815baeb00c6765d2988942cccef94e0a670cb1aa4861402166eb282c3c",
                  "sm-fold":"ff656fd708afdfba43f06cc3f54e5e5c66efb956de05baf3a9b94a8862818c4b"}.items():
     KSheetBuilders[name]={**KSheetBuilders["sm-flat-pattern"],"operation":"sheet_fold_operation","written_recipe_sha256":pin}
+
+KSheetBuilders["sm-break-corner"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_break_corner","extent":"none","effect":"removes","seed":"sheet",
+    "defaults":{"distance_mm":5},"units":{"distance_mm":"mm"},"domains":{"distance_mm":(4.0,5.0)},
+    "native_fields":{"distance_mm":("BreakCornerFeature","corner.distance")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":("Fillet break of radius 5 (volume 800 - 4*(25 - 25*pi/4)).",),"written_edit":("distance_mm",4),
+    "written_recipe_sha256":"c2fbc3d64adb09c2f8e426923fe0d96f5b478554cf458288cd14fc21855fd2d5"}
