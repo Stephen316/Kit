@@ -136,7 +136,7 @@ def Plan(documents,run,revision,hash_file):
 if __name__=="__main__":
     import sys
     root=Path(__file__).resolve().parents[4]
-    sys.path[:0]=[str(root/"re/automation"),str(root/"src")]
+    sys.path[:0]=[str(root/"re/automation"),str(root/"re/automation/ApplicationWorkers"),str(root/"src")]
     from InferenceGrid.Authoring.AssemblyMatePreparation import Prepare,VerifyPrepared
     from InferenceGrid.Authoring.ProgressCapture import Write
     run=Path(sys.argv[1]).resolve(strict=True)
