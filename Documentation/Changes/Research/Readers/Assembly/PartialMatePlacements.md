@@ -1,0 +1,5 @@
+# Partial mate placements
+
+`AssemblyMatePlacements.Direct(entry, documents, output, hash_file)` checks a strict working assembly's source, reader, placement audit, mate record, root occurrence, independently linked component source and configuration, and the matching serialized matrix. It returns each direct endpoint's source-consistent root occurrence matrix separately, so a held component no longer discards an independently valid endpoint of the same mate. Nested paths, missing sources, ambiguous records and mismatches remain held. These are source XML mirror matrices, not verified selected-face frames or native placement acceptance.
+
+Offline verification used the retained three-mate camshaft assembly and its pinned working documents. All six direct endpoints matched their source matrices. Invalidating one component document pin held three affected endpoints while retaining the other three. No vendor application was started. No alignment enum or nested transform composition was inferred.
