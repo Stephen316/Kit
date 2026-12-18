@@ -89,6 +89,15 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "guided_pattern":
+        from math import pi
+        method=Operation["method"]
+        if method=="curve":
+            added=36*pi; volume=8000+added; center=[20,(80000+added*5)/volume,(40000+added*11.5)/volume]
+            return {"body_count":1,"surface_body_count":0,"volume_mm3":volume,"center_of_mass_mm":center,"bounds_mm":[[0,0,0],[40,20,13]],"semantic":{"operation_kind":"guided_pattern","method":method}}
+        removed=60*pi; volume=8000-removed
+        center=[20,10,(40000-removed*7.5)/volume] if method=="sketch" else [(160000-20*pi*45)/volume,(80000-20*pi*20)/volume,(40000-removed*7.5)/volume]
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":volume,"center_of_mass_mm":center,"bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"guided_pattern","method":method}}
     if Operation["kind"] == "sketch_block":
         return {"body_count":0,"surface_body_count":0,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[],"semantic":{"operation_kind":"sketch_block","mode":Operation["mode"]}}

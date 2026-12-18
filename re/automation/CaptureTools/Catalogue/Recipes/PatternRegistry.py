@@ -20,3 +20,11 @@ KPatternBuilders["pattern-mirror"]={"applications":("solidworks",),"modes":("qua
     "operation":"feature_pattern","extent":"none","effect":"adds","seed":"block","defaults":{},"units":{},"domains":{},
     "native_fields":{},"basis":("XY",),"direction":(1,),"supported_variants":(),"unsupported_variants":(),
     "written_edit":None,"written_recipe_sha256":"7044d36a715367d94404e007463841b5799f5c07b4330d31c28aff4f268d5a13"}
+
+for _name,_pin in {"pattern-curve":"91dc60f4e299367b120cd255127091e19f71778d81e1adaad1a258708d84e977",
+                   "pattern-sketch":"3f6e6412afd663ef479516015bcc226955106640e69222aa9ccd4fcf700b9d6b",
+                   "pattern-table":"573f7044283baa53a877f6bdf35db85bba829e4a303380c610a0977b46059f82"}.items():
+    KPatternBuilders[_name]={"applications":("solidworks",),"modes":("qualification",),"profile":"pattern_seed",
+        "operation":"guided_pattern","extent":"none","effect":"adds" if _name=="pattern-curve" else "removes","seed":"block",
+        "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+        "supported_variants":(),"unsupported_variants":(),"written_edit":None,"written_recipe_sha256":_pin}

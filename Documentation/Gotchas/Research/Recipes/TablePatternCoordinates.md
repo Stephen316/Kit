@@ -1,0 +1,3 @@
+# Table pattern coordinates
+
+The written table-pattern recipe describes offsets from the seed at (5, 5) mm. SOLIDWORKS table entries locate instances in the selected coordinate system, rather than automatically treating those entries as offsets from the seed. For a world-origin coordinate system, the corresponding target coordinates are (15, 5) and (25, 10) mm. Capture records and checks the coordinate system and table entries separately from the resulting hole positions. Native table and centroid conventions remain unverified until a controlled capture. See [table driven patterns](https://help.solidworks.com/2024/english/SolidWorks/sldworks/HIDD_PATTERN_TABLE2.htm).

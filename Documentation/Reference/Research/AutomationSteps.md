@@ -3165,3 +3165,5 @@ The `sweep-thin` qualification route records its native profile and path, thin-w
 The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/CutSweepQualification.md).
 
 The `sk-block-definition` and `sk-block-instance` qualification routes record a shared native block definition and, where requested, instance transforms and ownership. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SketchBlockQualification.md).
+
+The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes record their native seed and direction or placement controls alongside independently checked instance geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/GuidedFeaturePatternQualification.md).
