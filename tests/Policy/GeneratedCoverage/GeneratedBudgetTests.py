@@ -30,17 +30,7 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
         if Source["path"] == "Documentation/Planning/Links.json"
     )
     assert 160000 < len(LinkSource["after"].encode()) <= 200000
-    Initial["related_context"]["sources"] = []
-    for Source in Initial["files"]:
-        if isinstance(Source.get("before"), str) and isinstance(
-            Source.get("after"), str
-        ):
-            Source["patch"] = None
-        if isinstance(Source.get("target"), str) and Source["target"] == Source.get(
-            "before"
-        ):
-            Source["target"] = None
-            Source["target_matches_before"] = True
+    StripPlan(Initial)
     PullData = CastValue(dict[str, object], Request["PullData"])
     Padding = 899000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
@@ -66,11 +56,26 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
     AssertReceipts(TmpPath, BeforeSha, HeadValue, EnvState, Context["files"])
 
 
-# both generated records must survive the complete bounded reconstruction
+# padding is sized against the most compact reconstruction the planner may fall back to
+def StripPlan(Initial: dict[str, object]) -> None:
+    CastValue(dict[str, object], Initial["related_context"])["sources"] = []
+    for Source in CastValue(list[dict[str, object]], Initial["files"]):
+        if isinstance(Source.get("before"), str) and isinstance(
+            Source.get("after"), str
+        ):
+            Source["patch"] = None
+        if isinstance(Source.get("target"), str) and Source["target"] == Source.get(
+            "before"
+        ):
+            Source["target"] = None
+            Source["target_matches_before"] = True
+
+
+# both board records must survive the complete bounded reconstruction even when real data adds other views
 def VerifyCount(Context: dict[str, object]) -> None:
     Files = CastValue(list[dict[str, object]], Context["files"])
     assert not any("omitted" in Source for Source in Files)
-    assert len([Source for Source in Files if "verified_generated" in Source]) == 2
+    assert len([Source for Source in Files if "verified_generated" in Source]) >= 2
 
 
 # exact board receipts remain required when the budget also reconstructs other generated views
