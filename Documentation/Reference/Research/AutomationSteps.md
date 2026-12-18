@@ -3123,3 +3123,5 @@ The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qu
 The qualification-only sheet cross-break builder is described in [Sheet metal cross-break qualification](../../Changes/Research/Inference/SheetMetalCrossBreakCatalogue.md).
 
 The qualification-only sheet edge-flange builder is described in [Sheet metal edge flange qualification](../../Changes/Research/Inference/SheetMetalEdgeFlangeCatalogue.md).
+
+The qualification-only sheet flat-pattern builder is described in [Sheet metal flat pattern qualification](../../Changes/Research/Inference/SheetMetalFlatPatternCatalogue.md).

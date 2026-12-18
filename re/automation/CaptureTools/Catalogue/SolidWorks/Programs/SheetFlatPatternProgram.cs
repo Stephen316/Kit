@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    static bool IsSheetFlatPatternProgram(Dictionary<string,object> Program)
+    {
+        object Value; return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="sheet_flat_pattern";
+    }
+    static void CheckSheetFlatPatternCase(Dictionary<string,object> Case)
+    {
+        var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Seed=MapValue(Program["seed"]);
+        var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
+        Check(TextValue(Case,"recipe")=="sm-flat-pattern" && MapValue(Case["parameters"]).Count==0 && Options.Count==4
+            && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
+            && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
+            && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79"
+            && Seed.Count==3 && TextValue(Seed,"kind")=="edge_flange" && TextValue(Seed,"source_sha256")=="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"
+            && TextValue(Seed,"sheet_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+            && Op.Count==3 && TextValue(Op,"kind")=="sheet_flat_pattern" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="FlatPatternFeature"
+            && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid flat pattern contract");
+    }
+    void SheetFlatPatternBuild(IModelDoc2 Document)
+    {
+        SheetEdgeFlangeBuild(Document); var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
+        Check(Flats.Length==1,"Find unique native flat pattern"); var Flat=Flats[0]; Flat.Name="FlatPatternFeature";
+        var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat pattern fixed face"); bool Access=true;
+        try {
+            var Face=ReferenceFace(Document,new[]{0.0,0,-1}); Data.FixedFace2=Face;
+            bool Modified=Flat.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set flat pattern fixed face");
+        } finally { if(Access) Data.ReleaseSelectionAccess(); }
+        Check(Flat.SetSuppression2(1,1,null),"Unsuppress native flat pattern"); Rebuild(Document);
+    }
+    Dictionary<string,object> SheetFlatPatternMeasure(IModelDoc2 Document,string Label)
+    {
+        var Reading=SheetEdgeFlangeMeasure(Document,Label); var Tree=Features(Document);
+        var Flat=Tree.Single(Feature=>Feature.Name=="FlatPatternFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
+        var Top=ReferenceFace(Document,new[]{0.0,0,1});
+        Reading["flat_outline"]=Row("area_mm2",Top.GetArea()*1e6,"edges",Array(Top.GetEdges()).Cast<IEdge>().Select(Edge=> {
+            var Ends=FilletEndpoints(Edge); Check(Ends!=null,"Flat outline must have linear edges");
+            return Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray();
+        }).ToArray());
+        Check(Flat.GetTypeName2()=="FlatPattern" && !Flat.IsSuppressed(),"Flat pattern is not active");
+        var Children=new List<IFeature>(); Collect(Flat,Children,new HashSet<string>());
+        var Lines=new List<object>();
+        foreach(var Feature in Children.Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
+            var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
+            foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>Item.IsBendLine())) Lines.Add(RelationEntity(Segment));
+        }
+        var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat fixed face");
+        try {
+            var Face=Data.FixedFace2 as IFace2; Check(Face!=null,"Flat pattern fixed face missing");
+            Reading["flat_pattern"]=Row("fixed_face",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
+                "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed)),
+                "bend_lines",Lines.ToArray());
+        } finally { Data.ReleaseSelectionAccess(); }
+        return Reading;
+    }
+}

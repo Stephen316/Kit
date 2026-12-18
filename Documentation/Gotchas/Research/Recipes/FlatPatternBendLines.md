@@ -1,0 +1,3 @@
+﻿# Flat-pattern bend lines
+
+A sheet-metal flat pattern has a native fixed reference and bend-line sketch information in addition to its developed outline. The [native bend-line documentation](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISketchSegment~IsBendLine.html) exposes a bend-line discriminator for sketch segments. The qualification reader requires a marked native bend line and checks it against the predicted location, rather than inferring a bend from the flat outline alone. Native sketch ownership still requires controlled capture verification.

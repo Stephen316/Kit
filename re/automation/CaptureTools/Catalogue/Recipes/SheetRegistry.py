@@ -43,3 +43,9 @@ KSheetBuilders["sm-edge-flange"]={"applications":("solidworks",),"modes":("quali
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("Length to inner virtual sharp.","Angle 60 degrees."),"written_edit":None,
     "written_recipe_sha256":"ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"}
+
+KSheetBuilders["sm-flat-pattern"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_flat_pattern","extent":"none","effect":"none","seed":None,
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79"}
