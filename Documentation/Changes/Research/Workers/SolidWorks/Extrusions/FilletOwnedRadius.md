@@ -1,0 +1,14 @@
+# SOLIDWORKS constant fillet radius ownership
+
+`FilletRadiusOwner.Extract(raw, native_object_id)` reads the live radius for the scoped one-item constant circular fillet. `Project(path, source_sha256, native_object_id)` returns a source-pinned provisional observation. The radius row gives metres, millimetres, the persistent dimension identity, the separately retained display cache, and the exact binary64 span. The existing typed tangent switch stays attached to the same feature.
+
+The typed `Fillet_c` base must identify the active Config-0 feature. Its modern `f868` radius list follows the empty legacy display and holds a single `edgeRadiusObject_c`. The item owns a radial display at `f08`. Its single local feature dimension handle leads to `ThreeDRadiusDim_c` and the live `moLengthParameter_c.f58`. The scoped tail ends before the established propagation list. The display cache provides a separate observation. [Tangent propagation owner](FilletTangentPropagation.md).
+
+On `sldMoPartu.dll` build `34.4.1.1011`, SHA-256 `4782d21bb6a6f8d42da13cf283af53429de5f0324cbcc2732db5aa344d951487`, the fillet serializer writes `f868` at `0x1802703c6` and restores it at `0x180270f6e`. `Fillet_c::getFirstRadius` at `0x180284530` follows that list and calls the live dimension value getter at `0x180284586`. `edgeRadiusObject_c::Serialize` at `0x180272610` delegates to the base radius serializer at `0x180273040`, before its edge component and final signed word. The live `f58` double is located at the typed length parameter boundary.
+
+Both pinned SDKs matched 30 retained saves from six disjoint native cases, with two cases used first and four reserved for challenge. Twelve distinct radii from about 2.15 to 3.94 mm agreed with the reopened default-radius getter and driving dimension. The independent square-minus-quarter-disc relation recovered the radius from removed native volume and measured selected-edge length, with error below `3e-13` mm. There were 24 enabled and six disabled tangent observations. All 16 ordinary and midplane contrast saves, wrong source and owner pins, and four invalid raw length probes held. An altered in-memory display cache left the recovered live radius unchanged. All 140 exposure tokens were exclusively training-owned.
+
+- Working reader `9a69314af94f9a928fee8829eb5d3a48f636e751` proof SHA-256 `0f6f446e59bc94cf363252dd5752d8b1568492fc5cf61193193066b3a7900d05`.
+- Frozen reader `4a5b2156bb94a93b696080f55a1436f877cd62a3` proof SHA-256 `eb36726e5d3266484ead0dfcdaa8b781674d46ede12049e3c6cbf0134610861d`.
+
+The retained controls selected one vertical edge on a rectangular seed. Archive-to-native edge correspondence, adjacent-chain effects, other fillet modes, and target CAD acceptance are open. This task made no vendor calls. [Modern radius-list ownership](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/FilletModernRadiusList.md).
