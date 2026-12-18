@@ -25,3 +25,9 @@ KSheetBuilders["sm-tab"]={"applications":("solidworks",),"modes":("qualification
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"4b241c0f592d81645068daf3119db9ef19ad3536d2bb2e948392455dd3aee7d1"}
+
+KSheetBuilders["sm-convert"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_convert","extent":"none","effect":"none","seed":None,
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"6dfe2b39da9e43ce1a7056812e12919a2c2a0497febf9c4300e7fcf5750f90b9"}

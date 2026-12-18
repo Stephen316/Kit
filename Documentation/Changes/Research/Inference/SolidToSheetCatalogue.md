@@ -1,0 +1,5 @@
+﻿# Solid-to-sheet qualification
+
+The qualification catalogue admits the written `sm-convert` recipe. It extrudes a 40 by 20 mm rectangle to 1 mm and invokes native solid-to-sheet conversion with the original bottom face fixed. Reopened inspection checks the typed conversion and source extrusion, exact fixed-face identity and plane, sheet thickness, recorded sheet parameters, empty bend and rip selections, and the original plate profile. Independent box calculations check the resulting solid's volume, centroid and bounds. This qualification route does not establish production CAD support.
+
+The full capture program compiled offline against the installed interop assembly, and all four shared sheet process checks passed without starting the native application. A synthetic conversion receipt was accepted; changed fixed face, thickness, bend roster, profile and mass were rejected. Native conversion, face ownership, sheet parameters and reopening remain unverified and require controlled capture.

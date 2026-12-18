@@ -3117,3 +3117,5 @@ The qualification-only sheet base flange builder is described in [Sheet metal ba
 The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetalParametersCatalogue.md).
 
 The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetalTabCatalogue.md).
+
+The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qualification](../../Changes/Research/Inference/SolidToSheetCatalogue.md).

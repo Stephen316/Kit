@@ -12,6 +12,10 @@ from pathlib import Path
 
 
 def SheetProgram(case, descriptor):
+    if case["recipe"] == "sm-convert":
+        return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"plate_rectangle","width_mm":40,"height_mm":20,"depth_mm":1},
+                "operation":{"kind":"sheet_convert","effect":"none","feature_name":"RecipeFeature"},"bindings":{}}
     if case["recipe"] in ("sm-parameters", "sm-tab"):
         path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
         if path.is_symlink() or not path.is_file(): raise ValueError("sheet seed source is not a regular file")

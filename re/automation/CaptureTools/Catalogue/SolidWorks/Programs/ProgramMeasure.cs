@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(IsSheetConvertProgram(Program)) return SheetConvertMeasure(Document,Label);
         if(IsSheetTabProgram(Program)) return SheetTabMeasure(Document,Label);
         if(IsSheetParametersProgram(Program)) return SheetBaseMeasure(Document,Label);
         if(IsSheetBaseProgram(Program)) return SheetBaseMeasure(Document,Label);
