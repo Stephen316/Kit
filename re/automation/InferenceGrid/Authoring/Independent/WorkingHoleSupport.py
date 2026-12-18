@@ -68,6 +68,44 @@ def Targets(learning,documents,hole_profiles,snapshot,sources=None):
     return dict(targets=targets,held=held)
 
 
+
+def CompareFaceSidecar(profile,plan,pin,entry,root,settings,config,proof_pin):
+    try:
+        payload=json.dumps(dict(profile=profile,plan=plan,plan_sha256=pin,face_identity=True),allow_nan=False).encode()
+        child=subprocess.run([sys.executable,"-I","-B",str(entry)],input=payload,capture_output=True,timeout=900)
+        if child.returncode:
+            lines=child.stderr.decode(errors="replace").strip().splitlines();raise ValueError(lines[-1][:300] if lines else "face comparison failed")
+        value=json.loads(child.stdout)
+        Require(isinstance(value,dict) and value.get("publication") is False and value.get("native_acceptance")=="not_established"
+                and value.get("native_to_archive_correspondence")=="not_established","invalid face comparison scope")
+        if value.get("status")=="complete":
+            Require(value.get("plan_sha256")==pin and value.get("support_proof_sha256")==proof_pin
+                    and isinstance(value.get("roles"),dict) and set(value["roles"])==set(ROLES),"face comparison proof differs")
+            for role in ROLES:
+                group=value["roles"][role];Require(isinstance(group,dict) and isinstance(group.get("samples"),list) and group["samples"]
+                    and isinstance(group.get("receipt"),dict) and Pin(group["receipt"].get("claim_sha256"))
+                    and Pin(group["receipt"].get("report_sha256")),"face comparison sample roster differs")
+                Require(all(isinstance(row,dict) and Pin(row.get("source")) and row.get("status") in ("observed","held")
+                            and row.get("native_to_archive_correspondence")=="not_established" and row.get("publication") is False
+                            and row.get("native_acceptance")=="not_established" for row in group["samples"]),"face comparison sample scope differs")
+        else:Require(value.get("status")=="held","unexpected face comparison result")
+        return value
+    except ERRORS as error:
+        return dict(status="held",reason=str(error)[:300],native_to_archive_correspondence="not_established",publication=False,native_acceptance="not_established")
+    finally:
+        Worktree(root,settings["capture_revision"]);Require(Read(config,profile["sha256"])==settings,"qualification owner config changed")
+
+
+def PersistFace(value,run,save,hash_file):
+    if value.get("status")!="complete":return value
+    run=Path(run).absolute();Require(run.resolve(strict=True)==run and run.is_dir(),"working run directory changed")
+    path=run/"HoleSupportFaceIdentity.json";Require(not path.is_symlink(),"redirected face comparison artifact")
+    if path.exists():
+        prior=json.loads(ReadBytes(path));Require(prior==value,"face comparison evidence changed")
+        return dict(value,artifact=path.name,sha256=hash_file(path))
+    save(path,value)
+    return dict(value,artifact=path.name,sha256=hash_file(path))
+
 def Attach(learning,support_challenge,run,save,hash_file,working_reader=None,targets=None):
     if not support_challenge:return None
     result=dict(status="held",reason="hole support qualification is disabled",capture_authorized=False,
@@ -135,6 +173,7 @@ def Attach(learning,support_challenge,run,save,hash_file,working_reader=None,tar
                     and evidence.get("native_acceptance")=="not_established" and ReadBytes(proof)==proof_raw,"qualification proof scope differs")
             result.update(status="qualified_candidate",reason="independent source-bound support challenge passed",
                           proof_path=str(proof),proof_sha256=terminal["proof_sha256"],steps=steps)
+            result["face_identity_comparison"]=CompareFaceSidecar(profile,plan,support_challenge["sha256"],entry,root,settings,config,terminal["proof_sha256"])
             if targets is not None:
                 projection_payload=json.dumps(dict(profile=profile,plan=plan,plan_sha256=support_challenge["sha256"],
                                                    working_reader=working_reader,targets=targets),allow_nan=False).encode()
@@ -163,7 +202,13 @@ def Attach(learning,support_challenge,run,save,hash_file,working_reader=None,tar
                 Require(Read(config,profile["sha256"])==settings,"qualification owner config changed")
                 result["support_projection"]=projection
         else:raise ValueError("unexpected hole support cycle outcome")
-        return Persist(result,run,save,hash_file)
+        comparison=result.pop("face_identity_comparison",None)
+        receipt=Persist(result,run,save,hash_file)
+        if comparison is not None:
+            try:receipt["face_identity_comparison"]=PersistFace(comparison,run,save,hash_file)
+            except ERRORS as error:
+                receipt["face_identity_comparison"]=dict(status="held",reason=str(error)[:300],native_to_archive_correspondence="not_established",publication=False,native_acceptance="not_established")
+        return receipt
     except ERRORS as error:
         result.update(status="held",reason=str(error)[:300])
         return result

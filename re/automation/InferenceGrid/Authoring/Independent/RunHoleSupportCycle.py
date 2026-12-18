@@ -14,10 +14,15 @@ from HoleSupportOwner import Prepare
 if __name__=="__main__":
     payload=json.load(sys.stdin)
     if not isinstance(payload,dict) or set(payload) not in ({"profile","plan","plan_sha256"},
-                                                             {"profile","plan","plan_sha256","working_reader","targets"}):
+                                                             {"profile","plan","plan_sha256","working_reader","targets"},
+                                                             {"profile","plan","plan_sha256","face_identity"}):
         raise ValueError("invalid hole support cycle invocation")
     prepared=Prepare(payload["plan"],payload["plan_sha256"],payload["profile"]["capture_budget"])
-    if "targets" in payload:
+    if "face_identity" in payload:
+        if payload["face_identity"] is not True:raise ValueError("invalid face identity request")
+        from HoleTypedFaceComparison import Collect
+        result=Collect(payload["profile"],prepared)
+    elif "targets" in payload:
         from QualifiedHoleSupport import Project
         result=Project(payload["profile"],prepared,payload["working_reader"],payload["targets"])
     else:
