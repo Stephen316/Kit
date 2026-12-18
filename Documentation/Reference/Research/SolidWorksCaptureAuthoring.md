@@ -106,6 +106,8 @@ The [ordinary tangent dispatch cycle](../../Changes/Research/Inference/WorkingTa
 
 [Working start-offset reversal](../../Changes/Research/Inference/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
 
+The [crossed-offset dispatch cycle](../../Changes/Research/Inference/WorkingOffsetDispatch.md) can submit and consume one admitted reversed-start, forward-extrusion control through the existing capture owner.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
