@@ -16,10 +16,19 @@ from Records import digest
 from SketchCircleGeometry import Close, Vector
 from SketchHoleProfile import Observe as ObserveHole
 from SketchHoleFrame import Frame
+from HoleFaceIdentityComparison import Compare as CompareFaceIdentity
 from VerifyRules import CheckFrozen
 
 
 ROLES=("training_a","training_b","validation_a","validation_b")
+
+
+def FaceIdentityEvidence(case):
+    payload=dict(schema=1,role=case["role"],case_sha256=case["source"],
+                 claim_sha256=case["receipt"]["claim_sha256"],report_sha256=case["receipt"]["report_sha256"],
+                 checkpoint=case["checkpoint"],sources=[sample["source"] for sample in case["samples"]],
+                 comparison=CompareFaceIdentity(case,"RecipeProfile"))
+    return dict(evidence=payload,sha256=digest(payload))
 
 
 def Plan(plan,pin):
@@ -69,8 +78,10 @@ def Receipt(plan,plan_pin,role,row,descriptor,host_pin,claim_directory):
         resolved=SldprtArchive.from_bytes(sample["raw"]).streams["Contents/Config-0-ResolvedFeatures"]
         tokens.add("resolved:"+sha256(resolved).hexdigest())
     Require(Read(claim_path,descriptor["claim_sha256"])==claim and Read(report_path,descriptor["report_sha256"])==report,"qualification receipt changed")
-    return dict(role=role,case=case,source=row["case_sha256"],checkpoint=checkpoint,tokens=sorted(tokens),samples=samples,
+    result=dict(role=role,case=case,source=row["case_sha256"],checkpoint=checkpoint,tokens=sorted(tokens),samples=samples,
                 receipt=dict(folder=str(folder),claim_sha256=descriptor["claim_sha256"],report_sha256=descriptor["report_sha256"]))
+    result["face_identity_evidence"]=FaceIdentityEvidence(result)
+    return result
 
 
 def Observation(case,build):
