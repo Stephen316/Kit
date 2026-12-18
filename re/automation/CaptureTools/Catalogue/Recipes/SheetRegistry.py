@@ -37,3 +37,9 @@ KSheetBuilders["sm-cross-break"]={"applications":("solidworks",),"modes":("quali
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"62cbdd7a39bedda7ea2d516304d8228f213a7b2d637707528d853fe0721f95ce"}
+
+KSheetBuilders["sm-edge-flange"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_edge_flange","extent":"none","effect":"adds","seed":"sheet",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":("Length to inner virtual sharp.","Angle 60 degrees."),"written_edit":None,
+    "written_recipe_sha256":"ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"}

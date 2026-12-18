@@ -34,6 +34,12 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "sheet_edge_flange":
+        from math import pi
+        Area=26+3*pi/4; Delta=28/(9*pi); Bend=3*pi/4
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":40*Area,
+                "center_of_mass_mm":[20,(162+8*19.5+Bend*(18+Delta))/Area,(9+8*6+Bend*(2-Delta))/Area],
+                "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"sheet_edge_flange"}}
     if Operation["kind"] == "sheet_cross_break":
         return {"body_count":1,"surface_body_count":0,"volume_mm3":800,"center_of_mass_mm":[20,10,.5],
                 "bounds_mm":[[0,0,0],[40,20,1]],"semantic":{"operation_kind":"sheet_cross_break"}}

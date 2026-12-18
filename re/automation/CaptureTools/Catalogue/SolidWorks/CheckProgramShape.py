@@ -16,6 +16,9 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 # written recipes require measured native semantics beyond coincident solid geometry
 def CheckProgramShape(CaseValue, Observed):
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_edge_flange":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
+        return CheckSheetEdgeFlange(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_cross_break":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckSheetCrossBreak
         return CheckSheetCrossBreak(CaseValue, Observed)

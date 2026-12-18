@@ -15,7 +15,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 
 # the real compiler checks sheet programs and interop signatures without launching the native application
-@CaseMark.parametrize("Recipe", ("sm-base-flange", "sm-parameters", "sm-tab", "sm-convert", "sm-cross-break"))
+@CaseMark.parametrize("Recipe", ("sm-base-flange", "sm-parameters", "sm-tab", "sm-convert", "sm-cross-break", "sm-edge-flange"))
 def CheckSheetBaseCompile(TmpPath: FilePath, Recipe: str) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
