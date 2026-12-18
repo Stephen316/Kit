@@ -3129,3 +3129,5 @@ The qualification-only sheet flat-pattern builder is described in [Sheet metal f
 Qualification-only flattened state and visible bend-line cases are described in [Flattened state and bend-line qualification](../../Changes/Research/Inference/SheetMetalFlattenAndBendLinesCatalogue.md).
 
 The qualification-only sheet flat-configuration builder is described in [Sheet metal flat configuration qualification](../../Changes/Research/Inference/SheetMetalFlatConfigurationCatalogue.md).
+
+Qualification-only sheet unfold and fold builders are described in [Sheet metal unfold and fold qualification](../../Changes/Research/Inference/SheetMetalUnfoldFoldCatalogue.md).

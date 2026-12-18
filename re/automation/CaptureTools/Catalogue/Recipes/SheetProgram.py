@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def SheetProgram(case, descriptor):
-    if case["recipe"] in ("sm-flat-pattern", "sm-flatten", "sm-bend-lines", "sm-flat-config"):
+    if case["recipe"] in ("sm-flat-pattern", "sm-flatten", "sm-bend-lines", "sm-flat-config", "sm-unfold", "sm-fold"):
         from CaptureTools.Catalogue.Recipes.RecipeRows import RecipeHash
         edge_pin=RecipeHash("sm-edge-flange")
         if edge_pin!="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893": raise ValueError("written edge flange changed")
@@ -23,6 +23,10 @@ def SheetProgram(case, descriptor):
         seed=loads(raw)["seeds"]["sheet"]
         pin=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
         if pin!="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad": raise ValueError("written sheet seed changed")
+        if case["recipe"] in ("sm-unfold", "sm-fold"):
+            return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"edge_flange","source_sha256":edge_pin,"sheet_sha256":pin},
+                    "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},
+                    "operation":{"kind":"sheet_fold_operation","mode":"unfold" if case["recipe"]=="sm-unfold" else "fold","effect":"none","feature_name":"UnfoldFeature" if case["recipe"]=="sm-unfold" else "FoldFeature"},"bindings":{}}
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"edge_flange","source_sha256":edge_pin,"sheet_sha256":pin},
                 "profile":{"kind":"sheet_rectangle","width_mm":40,"height_mm":20},
                 "operation":{"kind":"sheet_flat_config" if case["recipe"]=="sm-flat-config" else "sheet_flat_pattern","effect":"none","feature_name":"FlatPatternFeature"},"bindings":{}}

@@ -56,3 +56,7 @@ for name,pin in {"sm-flatten":"b4500a94862529f5c279991bb66351ff459bd3340911870b1
 
 KSheetBuilders["sm-flat-config"]={**KSheetBuilders["sm-flat-pattern"],"operation":"sheet_flat_config",
     "written_recipe_sha256":"1872f1c48cf936a5bbffccdc2c1c363d4d542673cf1bd654b28d312626e99abb"}
+
+for name,pin in {"sm-unfold":"0728b7815baeb00c6765d2988942cccef94e0a670cb1aa4861402166eb282c3c",
+                 "sm-fold":"ff656fd708afdfba43f06cc3f54e5e5c66efb956de05baf3a9b94a8862818c4b"}.items():
+    KSheetBuilders[name]={**KSheetBuilders["sm-flat-pattern"],"operation":"sheet_fold_operation","written_recipe_sha256":pin}
