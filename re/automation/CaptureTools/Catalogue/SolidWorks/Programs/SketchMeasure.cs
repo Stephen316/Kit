@@ -126,6 +126,7 @@ public sealed partial class SolidWorksCapture
             }
             var SketchRow=Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
                 "support_face_owner",Sketch.Is3D()?null:SketchFaceOwner(Sketch),
+                "support_face_identity",Sketch.Is3D()?null:SketchFaceIdentity(Document,Sketch),
                 "is_3d",Sketch.Is3D(),"model_to_sketch_transform",Sketch.Is3D()?null:Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
                 "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
                 "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>RelationPosition(Sketch,V(Point))).ToArray(),
