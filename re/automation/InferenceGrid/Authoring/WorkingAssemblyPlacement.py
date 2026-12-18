@@ -33,6 +33,13 @@ def Annotate(entry, folder, reader):
         finally:
             temporary.unlink(missing_ok=True)
         audit = result['audit']
+        if 'mate_classes' in result:
+            classes=result['mate_classes']
+            records=classes.get('records',[])
+            entry['mate_classes']=dict(status=classes['status'],reason=classes.get('reason'),
+                declared=sum(row['class_status']=='direct_declaration' for row in records),
+                unresolved=sum(row['class_status']=='unresolved_reference' for row in records),
+                artifact=artifact.name,sha256=sha256(proc.stdout).hexdigest(),native_acceptance='not_established')
         entities = [e for mate in audit['mates'] for e in mate['entities']]
         entry['assembly_placement'] = dict(status='source_consistent', artifact=artifact.name,
             sha256=sha256(proc.stdout).hexdigest(), occurrences=len(audit['occurrences']),
@@ -59,7 +66,20 @@ def _run(entry, document_path, reader):
         raise ValueError('working receipt and document binding changed')
     audit = Inspect(entry['source'], entry['sha256'], reader)
     comparison = CompareDocument(audit, document_path, entry['document'])
-    return dict(audit=audit, comparison=comparison)
+    result=dict(audit=audit, comparison=comparison)
+    if audit["mates"]:
+        try:
+            from AssemblyMateCorrelation import Inventory
+            classes=Inventory(entry["source"],entry["sha256"],reader)
+            spans={(m["owner_definition_id"],m["stream"],m["record_offset"],m["record_length"],m["name"])
+                   for m in audit["mates"]}
+            recorded={(m["owner"],m["stream"],m["offset"],m["length"],m["name"]) for m in classes["records"]}
+            if spans!=recorded or len(spans)!=len(audit["mates"]) or len(recorded)!=len(classes["records"]):
+                raise ValueError("mate class spans do not match the placement audit")
+            result["mate_classes"]=dict(classes,status="source_only")
+        except (ValueError,TypeError,KeyError,OSError,ImportError,RuntimeError,AttributeError,subprocess.SubprocessError) as exc:
+            result["mate_classes"]=dict(status="held",reason=str(exc)[:240])
+    return result
 
 
 def PlanStates(documents,run,revision,save,hash_file,host=None):
