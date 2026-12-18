@@ -53,3 +53,6 @@ KSheetBuilders["sm-flat-pattern"]={"applications":("solidworks",),"modes":("qual
 for name,pin in {"sm-flatten":"b4500a94862529f5c279991bb66351ff459bd3340911870b17fe31a3c6093a17",
                  "sm-bend-lines":"fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa"}.items():
     KSheetBuilders[name]={**KSheetBuilders["sm-flat-pattern"],"written_recipe_sha256":pin}
+
+KSheetBuilders["sm-flat-config"]={**KSheetBuilders["sm-flat-pattern"],"operation":"sheet_flat_config",
+    "written_recipe_sha256":"1872f1c48cf936a5bbffccdc2c1c363d4d542673cf1bd654b28d312626e99abb"}

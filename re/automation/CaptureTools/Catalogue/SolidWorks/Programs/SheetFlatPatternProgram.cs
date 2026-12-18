@@ -15,7 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     static bool IsSheetFlatPatternProgram(Dictionary<string,object> Program)
     {
-        object Value; return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="sheet_flat_pattern";
+        object Value; return Program.TryGetValue("operation",out Value) && new[]{"sheet_flat_pattern","sheet_flat_config"}.Contains(TextValue(MapValue(Value),"kind"));
     }
     static void CheckSheetFlatPatternCase(Dictionary<string,object> Case)
     {
@@ -24,7 +24,8 @@ public sealed partial class SolidWorksCapture
         string Recipe=TextValue(Case,"recipe");
         string Pin=Recipe=="sm-flat-pattern"?"dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79":
             Recipe=="sm-flatten"?"b4500a94862529f5c279991bb66351ff459bd3340911870b17fe31a3c6093a17":
-            Recipe=="sm-bend-lines"?"fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa":null;
+            Recipe=="sm-bend-lines"?"fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa":
+            Recipe=="sm-flat-config"?"1872f1c48cf936a5bbffccdc2c1c363d4d542673cf1bd654b28d312626e99abb":null;
         Check(Pin!=null && MapValue(Case["parameters"]).Count==0 && Options.Count==4
             && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
@@ -32,12 +33,20 @@ public sealed partial class SolidWorksCapture
             && Seed.Count==3 && TextValue(Seed,"kind")=="edge_flange" && TextValue(Seed,"source_sha256")=="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"
             && TextValue(Seed,"sheet_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
             && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==3 && TextValue(Op,"kind")=="sheet_flat_pattern" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="FlatPatternFeature"
+            && Op.Count==3 && TextValue(Op,"kind")== (Recipe=="sm-flat-config"?"sheet_flat_config":"sheet_flat_pattern") && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="FlatPatternFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid flat pattern contract");
     }
     void SheetFlatPatternBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        SheetEdgeFlangeBuild(Document); var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
+        SheetEdgeFlangeBuild(Document);
+        if(TextValue(Program,"recipe_sha256")=="1872f1c48cf936a5bbffccdc2c1c363d4d542673cf1bd654b28d312626e99abb") {
+            var Parent=Document.IGetActiveConfiguration(); Check(Parent!=null && !Parent.IsDerived(),"Find original bent configuration");
+            Parent.Name="BentBase"; Check(Parent.Name=="BentBase","Name bent configuration");
+            var Derived=Document.ConfigurationManager.AddConfiguration("FlatDerived","","",0,"BentBase","");
+            Check(Derived!=null && Derived.IsDerived() && Derived.GetParent()!=null && Derived.GetParent().Name=="BentBase","Create derived flat configuration");
+            Check(Document.ShowConfiguration2("FlatDerived"),"Activate derived flat configuration"); Rebuild(Document);
+        }
+        var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
         Check(Flats.Length==1,"Find unique native flat pattern"); var Flat=Flats[0]; Flat.Name="FlatPatternFeature";
         var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat pattern fixed face"); bool Access=true;
         try {

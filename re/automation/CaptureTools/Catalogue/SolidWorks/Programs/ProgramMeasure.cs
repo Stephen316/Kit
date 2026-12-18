@@ -15,7 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
-        if(IsSheetFlatPatternProgram(Program)) return SheetFlatPatternMeasure(Document,Label);
+        if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);
         if(IsSheetEdgeFlangeProgram(Program)) return SheetEdgeFlangeMeasure(Document,Label);
         if(IsSheetCrossBreakProgram(Program)) return SheetCrossBreakMeasure(Document,Label);
         if(IsSheetConvertProgram(Program)) return SheetConvertMeasure(Document,Label);
