@@ -130,3 +130,41 @@ def Project(path, source_sha256, owner_id):
         return dict(result, status="provisional", fields=fields)
     except (ValueError, KeyError, TypeError, OSError, StructError, IndexError, OverflowError) as error:
         return dict(result, reason=str(error)[:240])
+
+
+def Attach(doc,source,pin):
+    from dataclasses import replace
+    from interchange.Core.Common import FreezeMapping
+    outcomes={}
+    steps=[]
+    key="solidworks.research_thin_extent"
+    for step in doc.feature_timeline:
+        attrs=step.attributes
+        if type(step.definition).__name__=="ThinExtrude" and not step.suppressed:
+            try:
+                pair=Project(source,pin,attrs["native_object_id"])
+                Require(pair["status"]=="provisional",pair.get("reason","thin wall unavailable"))
+                values=pair["fields"]
+                definition=step.definition
+                Require(key not in attrs and doc.source.sha256==pin and values["profile_id"]==attrs["profile_native_id"]
+                        and values["wall_mode"]==definition.wall_mode and values["axial_reverse"] is definition.axial_reversed,
+                        "thin feature identity differs")
+                for name,identity in (("axial_depth",definition.depth_parameter_id),
+                                      ("first_wall",definition.first_wall_parameter_id),
+                                      ("second_wall",definition.second_wall_parameter_id)):
+                    parameter,=[v for v in doc.parameters if v.id==identity]
+                    scalar=values[name]
+                    span,=parameter.provenance.spans
+                    proof=scalar["provenance"]
+                    Require(parameter.owner_id==step.id and parameter.attributes["native_dimension_id"]==scalar["dimension_id"]
+                            and parameter.attributes["native_value"]==scalar["metres"]
+                            and parameter.value.unit=="mm" and parameter.value.value==scalar["millimetres"]
+                            and span.stream==proof["stream"] and span.offset<=proof["offset"]
+                            and proof["offset"]+8<=span.offset+span.length,"typed thin parameter differs: "+name)
+                pair["original_length_mm"]=attrs.get("length_mm")
+                step=replace(step,attributes=FreezeMapping({**attrs,key:pair,"length_mm":values["axial_depth"]["millimetres"]}))
+                outcomes[step.id]=pair
+            except (TypeError,KeyError,AttributeError,ImportError,RuntimeError,ValueError,OSError) as exc:
+                outcomes[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
+        steps.append(step)
+    return replace(doc,feature_timeline=tuple(steps)),outcomes

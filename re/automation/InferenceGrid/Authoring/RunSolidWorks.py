@@ -205,6 +205,13 @@ for source, item in data["documents"].items():
             rows.append("  "+key+" "+json.dumps(field))
     for switch in item.get("tangent_switches",[]):
         rows.append("  fillet tangent propagation " + json.dumps(switch))
+    for owner,pair in item.get("thin_extents",{}).items():
+        if pair["status"]=="provisional":
+            fields=pair["fields"]
+            rows.append("  thin boss "+owner+" axial depth "+str(fields["axial_depth"]["millimetres"])+
+                        " mm wall interval "+str(fields["wall_interval_mm"])+" mm")
+        else:
+            rows.append("  thin boss "+owner+" held "+pair["reason"])
     for owner,pair in item.get("directed_depths",{}).items():
         value=(" and ".join(str(pair["fields"][side]["millimetres"])+" mm" for side in ("first","second"))
                if pair["status"]=="provisional" else pair["reason"])

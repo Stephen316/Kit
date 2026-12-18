@@ -234,6 +234,13 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
+    thin_extents={}
+    if strict and any(type(step.definition).__name__=="ThinExtrude" for step in doc.feature_timeline):
+        from ThinBossWallExtent import Attach as BindThin
+        doc,thin_extents=BindThin(doc,source,expected)
+        for owner,pair in thin_extents.items():
+            if pair["status"]=="held":
+                findings.append(dict(code="thin_extent_held",message=owner+" "+pair["reason"],severity="warning"))
     if directed_depths:
         from dataclasses import replace
         from interchange.Core.Common import FreezeMapping
@@ -254,7 +261,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
