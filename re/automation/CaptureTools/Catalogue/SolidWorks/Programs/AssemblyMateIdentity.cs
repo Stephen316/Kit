@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -45,7 +46,8 @@ public sealed partial class SolidWorksCapture
                 "feature_name",Owner.Name,"feature_type",Owner.GetTypeName2(),
                 "feature_reference",IdentityRef(Document,Owner),"identity_scope","assembly_document_capture",
                 "archive_face_correspondence","not_established");
-        } catch(Exception) { return Row("index",Index,"status","held","reason","native endpoint query failed"); }
+        } catch(COMException) { return Row("index",Index,"status","held","reason","native endpoint query failed"); }
+        catch(InvalidOperationException) { return Row("index",Index,"status","held","reason","native endpoint query failed"); }
     }
 
     object AssemblyMateIdentity(IModelDoc2 Document,string ConfigurationPath,Dictionary<string,object> Parameters)
@@ -53,7 +55,8 @@ public sealed partial class SolidWorksCapture
         CheckPrerequisites(ConfigurationPath);
         object Result;
         try { Result=AssemblyMateIdentityRead(Document,ConfigurationPath,Parameters); }
-        catch(Exception) { Result=Row("status","held","reason","native mate traversal failed","native_to_archive_correspondence","not_established"); }
+        catch(COMException) { Result=Row("status","held","reason","native mate traversal failed","native_to_archive_correspondence","not_established"); }
+        catch(InvalidOperationException) { Result=Row("status","held","reason","native mate traversal failed","native_to_archive_correspondence","not_established"); }
         CheckPrerequisites(ConfigurationPath);
         return Result;
     }
