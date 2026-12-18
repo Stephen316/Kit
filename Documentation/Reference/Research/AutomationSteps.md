@@ -3125,3 +3125,5 @@ The qualification-only sheet cross-break builder is described in [Sheet metal cr
 The qualification-only sheet edge-flange builder is described in [Sheet metal edge flange qualification](../../Changes/Research/Inference/SheetMetalEdgeFlangeCatalogue.md).
 
 The qualification-only sheet flat-pattern builder is described in [Sheet metal flat pattern qualification](../../Changes/Research/Inference/SheetMetalFlatPatternCatalogue.md).
+
+Qualification-only flattened state and visible bend-line cases are described in [Flattened state and bend-line qualification](../../Changes/Research/Inference/SheetMetalFlattenAndBendLinesCatalogue.md).

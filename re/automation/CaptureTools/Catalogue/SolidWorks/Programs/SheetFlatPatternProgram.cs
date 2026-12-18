@@ -21,17 +21,21 @@ public sealed partial class SolidWorksCapture
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Seed=MapValue(Program["seed"]);
         var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
-        Check(TextValue(Case,"recipe")=="sm-flat-pattern" && MapValue(Case["parameters"]).Count==0 && Options.Count==4
+        string Recipe=TextValue(Case,"recipe");
+        string Pin=Recipe=="sm-flat-pattern"?"dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79":
+            Recipe=="sm-flatten"?"b4500a94862529f5c279991bb66351ff459bd3340911870b17fe31a3c6093a17":
+            Recipe=="sm-bend-lines"?"fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa":null;
+        Check(Pin!=null && MapValue(Case["parameters"]).Count==0 && Options.Count==4
             && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
-            && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79"
+            && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin
             && Seed.Count==3 && TextValue(Seed,"kind")=="edge_flange" && TextValue(Seed,"source_sha256")=="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"
             && TextValue(Seed,"sheet_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
             && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
             && Op.Count==3 && TextValue(Op,"kind")=="sheet_flat_pattern" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="FlatPatternFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid flat pattern contract");
     }
-    void SheetFlatPatternBuild(IModelDoc2 Document)
+    void SheetFlatPatternBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         SheetEdgeFlangeBuild(Document); var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
         Check(Flats.Length==1,"Find unique native flat pattern"); var Flat=Flats[0]; Flat.Name="FlatPatternFeature";
@@ -41,6 +45,14 @@ public sealed partial class SolidWorksCapture
             bool Modified=Flat.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set flat pattern fixed face");
         } finally { if(Access) Data.ReleaseSelectionAccess(); }
         Check(Flat.SetSuppression2(1,1,null),"Unsuppress native flat pattern"); Rebuild(Document);
+        if(TextValue(Program,"recipe_sha256")=="fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa") {
+            var Children=new List<IFeature>(); Collect(Flat,Children,new HashSet<string>());
+            var Sketches=Children.Where(Item=>Item.GetTypeName2()=="ProfileFeature" && Array(NativeCast<ISketch>(Item.GetSpecificFeature2()).GetSketchSegments()).Cast<ISketchSegment>().Any(Segment=>Segment.IsBendLine())).ToArray();
+            Check(Sketches.Length==1,"Find unique native bend-line sketch");
+            Document.ClearSelection2(true); Check(Sketches[0].Select2(false,0),"Select bend-line sketch");
+            Document.UnblankSketch(); Document.ClearSelection2(true); Rebuild(Document);
+            Check(Sketches[0].Visible==2,"Show native bend-line sketch");
+        }
     }
     Dictionary<string,object> SheetFlatPatternMeasure(IModelDoc2 Document,string Label)
     {
@@ -56,7 +68,9 @@ public sealed partial class SolidWorksCapture
         var Lines=new List<object>();
         foreach(var Feature in Children.Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
             var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
-            foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>Item.IsBendLine())) Lines.Add(RelationEntity(Segment));
+            foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>Item.IsBendLine())) {
+                var Line=MapValue(RelationEntity(Segment)); Line["sketch_visibility"]=Feature.Visible; Lines.Add(Line);
+            }
         }
         var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat fixed face");
         try {

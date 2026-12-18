@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def SheetProgram(case, descriptor):
-    if case["recipe"] == "sm-flat-pattern":
+    if case["recipe"] in ("sm-flat-pattern", "sm-flatten", "sm-bend-lines"):
         from CaptureTools.Catalogue.Recipes.RecipeRows import RecipeHash
         edge_pin=RecipeHash("sm-edge-flange")
         if edge_pin!="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893": raise ValueError("written edge flange changed")

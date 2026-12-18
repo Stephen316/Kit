@@ -62,6 +62,8 @@ def CheckSheetFlatPattern(case, observed):
     lines=flat_data["bend_lines"]; y=18+3*pi/8
     if len(lines)!=1 or lines[0]["kind"]!="line" or not Near(lines[0]["length_mm"],40):
         raise ValueError("flat pattern bend line roster differs")
+    if case["recipe"]=="sm-bend-lines" and lines[0].get("sketch_visibility")!=2:
+        raise ValueError("flat pattern bend-line sketch is not visible")
     start,end=lines[0]["start_mm"],lines[0]["end_mm"]
     if not ((Vector(start,[0,y,0]) and Vector(end,[40,y,0])) or (Vector(end,[0,y,0]) and Vector(start,[40,y,0]))
             or (Vector(start,[0,y,1]) and Vector(end,[40,y,1])) or (Vector(end,[0,y,1]) and Vector(start,[40,y,1]))):

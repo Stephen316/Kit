@@ -49,3 +49,7 @@ KSheetBuilders["sm-flat-pattern"]={"applications":("solidworks",),"modes":("qual
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"dc236aff13c8e98e6fd816bd87df0d5f1fb1b5d155499b9a5bb7840fd2063a79"}
+
+for name,pin in {"sm-flatten":"b4500a94862529f5c279991bb66351ff459bd3340911870b17fe31a3c6093a17",
+                 "sm-bend-lines":"fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa"}.items():
+    KSheetBuilders[name]={**KSheetBuilders["sm-flat-pattern"],"written_recipe_sha256":pin}
