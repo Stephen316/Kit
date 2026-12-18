@@ -52,27 +52,31 @@ def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,
     try:
         Require(isinstance(targets,dict) and isinstance(sources,list) and sources and len(set(sources))==len(sources)
                 and set(targets)<=set(sources),"working hole roster invalid")
-        dp=depth_prepared["plan"];tp=termination_prepared["plan"]
-        Require(dp["baseline"]==tp["baseline"] and dp["build"]==tp["build"] and dp["source_revision"]==tp["source_revision"],"hole qualification scopes differ")
-        ds=DepthOwner.Scope(depth_profile,depth_prepared);ts=TerminationOwner.Scope(termination_profile,termination_prepared)
-        DepthOwner.Check(depth_profile,depth_prepared,ds);TerminationOwner.Check(termination_profile,termination_prepared,ts)
-        Require(ds["root"]==ts["root"] and ds["store"]==ts["store"],"hole owner sources differ")
-        depth=ProjectDepth(depth_profile,depth_prepared,working_reader,targets)
+        Require((depth_profile is None)==(depth_prepared is None),"partial depth qualification scope")
+        tp=termination_prepared["plan"];ts=TerminationOwner.Scope(termination_profile,termination_prepared)
+        TerminationOwner.Check(termination_profile,termination_prepared,ts)
         termination=ProjectTermination(termination_profile,termination_prepared,sources,working_reader,targets)
-        Require(depth.get("status")=="complete" and termination.get("status")=="complete"
-                and set(depth["targets"])==set(targets)==set(termination["targets"]),"qualified hole projections unavailable")
-        training=LearnProfile(ds["store"],dp["baseline"],dp["build"]);frozen=FreezeCandidate(training)
+        Require(termination.get("status")=="complete" and set(termination["targets"])==set(targets),"qualified termination projection unavailable")
+        ds=None;depth=dict(targets={pin:dict(status="held",reason="qualified blind depth unavailable") for pin in targets},proof_sha256=None)
+        if depth_prepared is not None:
+            dp=depth_prepared["plan"]
+            Require(dp["baseline"]==tp["baseline"] and dp["build"]==tp["build"] and dp["source_revision"]==tp["source_revision"],"hole qualification scopes differ")
+            ds=DepthOwner.Scope(depth_profile,depth_prepared);DepthOwner.Check(depth_profile,depth_prepared,ds)
+            Require(ds["root"]==ts["root"] and ds["store"]==ts["store"],"hole owner sources differ")
+            depth=ProjectDepth(depth_profile,depth_prepared,working_reader,targets)
+            Require(depth.get("status")=="complete" and set(depth["targets"])==set(targets),"qualified depth projection unavailable")
+        training=LearnProfile(ts["store"],tp["baseline"],tp["build"]);frozen=FreezeCandidate(training)
         selected={};attestations={};held={}
         for pin,target in targets.items():
             try:
                 Require(isinstance(target,dict) and set(target)<={"path","owner","owner_evidence"} and {"path","owner"}<=set(target),"invalid hole model target")
-                att=Attest(target["path"],pin,ds["store"],dp["baseline"],target.get("owner_evidence",()))
-                Require(att["source"]==pin and att["build"]==dp["build"] and att.get("evidence"),"diameter build unavailable")
-                selected[pin]=dict(path=target["path"],build=dp["build"]);attestations[pin]=att
+                att=Attest(target["path"],pin,ts["store"],tp["baseline"],target.get("owner_evidence",()))
+                Require(att["source"]==pin and att["build"]==tp["build"] and att.get("evidence"),"diameter build unavailable")
+                selected[pin]=dict(path=target["path"],build=tp["build"]);attestations[pin]=att
             except ERRORS as error:held[pin]=dict(status="held",reason=str(error)[:240],publication=False,native_acceptance="not_established")
         profiles={}
         if selected:
-            entry=ds["root"]/"re/automation/InferenceGrid/Authoring/Independent/RunSketchProjection.py"
+            entry=ts["root"]/"re/automation/InferenceGrid/Authoring/Independent/RunSketchProjection.py"
             Require(entry.resolve(strict=True)==entry and entry.is_file(),"pinned sketch projection entrypoint missing")
             process=subprocess.run([sys.executable,"-I","-B",str(entry),"hole_profile"],input=json.dumps([frozen,selected,working_reader],allow_nan=False).encode(),capture_output=True,timeout=120)
             Require(process.returncode==0,"working profile worker failed: "+process.stderr.decode(errors="replace")[-400:])
@@ -80,10 +84,11 @@ def Build(depth_profile,depth_prepared,termination_profile,termination_prepared,
         for pin,item in profiles.items():
             try:
                 Require(item.get("program_sha256")==frozen["sha256"] and sha256(ReadBytes(Path(selected[pin]["path"]))).hexdigest()==pin,"diameter projection changed")
-                model=_Model(pin,targets[pin]["owner"],dp["build"],item,depth["targets"][pin],termination["targets"][pin])
+                model=_Model(pin,targets[pin]["owner"],tp["build"],item,depth["targets"][pin],termination["targets"][pin])
                 model["build_attestation"]=attestations[pin];held[pin]=model
             except ERRORS as error:held[pin]=dict(status="held",reason=str(error)[:240],publication=False,native_acceptance="not_established")
-        DepthOwner.Check(depth_profile,depth_prepared,ds);TerminationOwner.Check(termination_profile,termination_prepared,ts)
+        if ds is not None:DepthOwner.Check(depth_profile,depth_prepared,ds)
+        TerminationOwner.Check(termination_profile,termination_prepared,ts)
         return dict(status="complete",targets=held,diameter_program_sha256=frozen["sha256"],
                     depth_proof_sha256=depth["proof_sha256"],termination_proof_sha256=termination["proof_sha256"],
                     publication=False,native_acceptance="not_established")
