@@ -12,8 +12,8 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# compile the one-sided thin sweep at the interop boundary without launching the native application
-def CheckThinSweepCompile(TmpPath: FilePath) -> None:
+# compile the one sided thin sweep at the interop boundary without launching the native application
+def CheckBuild(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "sweep-thin"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

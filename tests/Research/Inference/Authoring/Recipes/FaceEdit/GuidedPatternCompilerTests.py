@@ -16,7 +16,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 # compile each guided feature pattern against interop without launching the native application
 @CaseMark.parametrize("Recipe", ("pattern-curve", "pattern-sketch", "pattern-table"))
-def CheckGuidedPatternCompile(TmpPath: FilePath, Recipe: str) -> None:
+def CheckBuild(TmpPath: FilePath, Recipe: str) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

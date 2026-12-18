@@ -16,7 +16,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 # compile each reference curve against interop without launching the native application
 @CaseMark.parametrize("Recipe", ("curve-helix", "curve-spiral", "curve-xyz"))
-def CheckReferenceCurveCompile(TmpPath: FilePath, Recipe: str) -> None:
+def CheckCurveBuild(TmpPath: FilePath, Recipe: str) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

@@ -12,8 +12,8 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# compile the open-profile surface extrusion at the interop boundary without launching the native application
-def CheckExtrudeSurfaceCompile(TmpPath: FilePath) -> None:
+# compile the open profile surface extrusion at the interop boundary without launching the native application
+def CheckBuild(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "extrude-surface"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

@@ -10,14 +10,16 @@ from pathlib import Path as FilePath
 
 from pytest import mark as CaseMark
 
-from tests.Research.Inference.Authoring.Recipes.FaceEdit.FaceEditTargets import KFaceEditTargets
+from tests.Research.Inference.Authoring.Recipes.FaceEdit.FaceEditTargets import (
+    KFaceEditTargets,
+)
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# both native face-edit modes compile through the actual process boundary without starting the vendor application
+# both native face edit modes compile through the actual process boundary without starting the vendor application
 @CaseMark.parametrize("Recipe", KFaceEditTargets)
-def CheckFaceEditCompile(TmpPath: FilePath, Recipe: str) -> None:
+def CheckBuild(TmpPath: FilePath, Recipe: str) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

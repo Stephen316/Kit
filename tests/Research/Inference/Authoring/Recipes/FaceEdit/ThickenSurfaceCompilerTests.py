@@ -13,7 +13,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 
 # compile the pinned thicken source and thickness edit without launching the native application
-def CheckThickenSurfaceCompile(TmpPath: FilePath) -> None:
+def CheckBuild(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "thicken"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

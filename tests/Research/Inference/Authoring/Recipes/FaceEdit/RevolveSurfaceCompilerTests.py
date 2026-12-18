@@ -13,7 +13,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 
 # compile the radial profile and full surface revolution without launching the native application
-def CheckRevolveSurfaceCompile(TmpPath: FilePath) -> None:
+def CheckBuild(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "revolve-surface"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

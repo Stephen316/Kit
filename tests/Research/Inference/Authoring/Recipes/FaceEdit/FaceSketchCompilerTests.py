@@ -12,8 +12,8 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# compile the pinned face-sketch case at the native interop process boundary without launching the application
-def CheckFaceSketchCompile(TmpPath: FilePath) -> None:
+# compile the pinned face sketch case at the native interop process boundary without launching the application
+def CheckBuild(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "sketch-on-face"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

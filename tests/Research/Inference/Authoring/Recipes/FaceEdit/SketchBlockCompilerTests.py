@@ -14,9 +14,9 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# compile both sketch-block cases at the interop boundary without launching the native application
+# compile both sketch block cases at the interop boundary without launching the native application
 @CaseMark.parametrize("Recipe", ("sk-block-definition", "sk-block-instance"))
-def CheckSketchBlockCompile(TmpPath: FilePath, Recipe: str) -> None:
+def CheckBuild(TmpPath: FilePath, Recipe: str) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": Recipe})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"
