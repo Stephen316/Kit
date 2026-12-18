@@ -3151,3 +3151,5 @@ The `surface-offset` qualification route records a pinned seed sheet, its typed 
 The `surface-extend` qualification route records a pinned seed sheet, the selected edge and typed extension, and the resulting sheet after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtendSurfaceQualification.md).
 
 The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThickenSurfaceQualification.md).
+
+The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtrudedSurfaceQualification.md).
