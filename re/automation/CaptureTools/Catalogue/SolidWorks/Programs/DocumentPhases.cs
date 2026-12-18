@@ -106,6 +106,7 @@ public sealed partial class SolidWorksCapture
         MarkStage("baseline_authoring"); var Program=ProgramData(); var Document=BuildDocument(Program,configuredParams);
         try {
             Observed["baseline"]=MeasureDocument(Document,configuredParams,"as built");
+            if(TextValue(configuredCase,"document_kind")=="assembly") Observed["assembly_mate_identity"]=Row("baseline",AssemblyMateIdentity(Document,documentConfigurationPath,configuredParams));
             var Saved=Save(Document,DocumentChild(DirectoryName,Filename(Recipe,"baseline-a")),false);
             Write(DocumentChild(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
         } catch(Exception Failure) { CloseAfterFailure(Document,Failure); throw; }
@@ -124,30 +125,39 @@ public sealed partial class SolidWorksCapture
         object Status; MarkStage("baseline_reopen"); var Document=Open(DocumentChild(DirectoryName,A),out Status);
         try {
             Observed["fresh_reopen"]=Row("open_status",Status,"measurements",MeasureDocument(Document,configuredParams,"as opened"));
+            object ExistingMateIdentity;
+            var MateIdentity=TextValue(configuredCase,"document_kind")=="assembly"
+                ? (Observed.TryGetValue("assembly_mate_identity",out ExistingMateIdentity)?MapValue(ExistingMateIdentity):Row("baseline",Row("status","held","reason","identity absent from first phase"))) : null;
+            if(MateIdentity!=null) Observed["assembly_mate_identity"]=MateIdentity;
+            if(MateIdentity!=null) MateIdentity["fresh_reopen"]=AssemblyMateIdentity(Document,documentConfigurationPath,configuredParams);
             Rebuild(Document); Observed["unchanged_rebuild"]=MeasureDocument(Document,configuredParams,"unchanged rebuild");
+            if(MateIdentity!=null) MateIdentity["unchanged_rebuild"]=AssemblyMateIdentity(Document,documentConfigurationPath,configuredParams);
             Saves.Add(Save(Document,DocumentChild(DirectoryName,B),true));
-            var Edits=new List<object>(); MarkStage("edit_generation");
+            var Edits=new List<object>(); var MateEdits=new List<object>(); MarkStage("edit_generation");
             foreach(var Edit in Array(Program["edits"]).Cast<Dictionary<string,object>>()) {
                 string Parameter=TextValue(Edit,"parameter"), FileName=Filename(Recipe,"edit-"+Parameter+"-changed");
                 var Changed=MapValue(Edit["parameters"]); var EditedProgram=MapValue(Edit["program"]);
                 EditDocument(Document,configuredParams,Changed,EditedProgram,Parameter);
                 var Reading=MeasureDocument(Document,Changed,"edited "+Parameter);
+                var MateEdited=MateIdentity==null?null:AssemblyMateIdentity(Document,documentConfigurationPath,Changed);
                 Saves.Add(Save(Document,DocumentChild(DirectoryName,FileName),true)); Cases[FileName]=Changed;
                 EditDocument(Document,Changed,configuredParams,Program,Parameter);
+                if(MateIdentity!=null) MateEdits.Add(Row("parameter",Parameter,"edited",MateEdited,"restored",AssemblyMateIdentity(Document,documentConfigurationPath,configuredParams)));
                 Edits.Add(Row("parameter",Parameter,"value",Edit["value"],"edited",Reading,"restored",MeasureDocument(Document,configuredParams,"restored "+Parameter),"saved_file",FileName));
             }
             Observed["edits"]=Edits; Observed["variants"]=new object[0];
+            if(MateIdentity!=null) MateIdentity["edits"]=MateEdits;
         } finally { Close(Document); }
-        MarkStage("saved_file_verification"); var Reopened=new Dictionary<string,object>();
+        MarkStage("saved_file_verification"); var Reopened=new Dictionary<string,object>(); var MateReopened=new Dictionary<string,object>();
         foreach(var Saved in Saves) {
             string Name=TextValue(Saved,"file"), PathValue=DocumentChild(DirectoryName,Name);
             Check(Hash(PathValue)==TextValue(Saved,"sha256"),"Document bytes changed before reopen");
             Document=Open(PathValue,out Status);
-            try { Rebuild(Document); var Reading=MeasureDocument(Document,Cases[Name],"reopened and rebuilt"); Reading["open_status"]=Status; Reopened[Name]=Reading; }
+            try { Rebuild(Document); var Reading=MeasureDocument(Document,Cases[Name],"reopened and rebuilt"); Reading["open_status"]=Status; Reopened[Name]=Reading; if(TextValue(configuredCase,"document_kind")=="assembly") MateReopened[Name]=AssemblyMateIdentity(Document,documentConfigurationPath,Cases[Name]); }
             finally { Close(Document); }
             Check(Hash(PathValue)==TextValue(Saved,"sha256"),"Document bytes changed on reopen");
         }
-        Observed["reopened_files"]=Reopened; MarkStage("healthy_control_after"); Observed["healthy_control_after"]=Control("after");
+        Observed["reopened_files"]=Reopened; if(TextValue(configuredCase,"document_kind")=="assembly") MapValue(Observed["assembly_mate_identity"])["reopened_files"]=MateReopened; MarkStage("healthy_control_after"); Observed["healthy_control_after"]=Control("after");
         MarkStage("receipt_publication"); string Measurements=DocumentChild(DirectoryName,"measurements.json");
         var Binary=System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion;
         Write(Measurements,Row("recipe_id",Recipe,"document_kind",TextValue(configuredCase,"document_kind"),"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",Binary,"specifications_sha256",Hash(DocumentChild(DocumentChild(DocumentChild(repo,"re"),"automation"),"FeatureRecipeSpecs.json")),"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"observations",Observed,"saves",Saves,"errors",new object[0]));
