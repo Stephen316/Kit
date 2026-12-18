@@ -3173,3 +3173,5 @@ The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare r
 The `curve-composite` and `curve-ref-points` qualification routes also bind their reopened source entities and analytic path geometry. Their native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferencedCurveQualification.md).
 
 Sheet conversion requires its native definition interface in the selected interop; older assemblies hold that case while allowing the rest of the capture source to compile. See [the capability note](../../Changes/Research/Inference/SheetMetal/SheetConversionInteropCapability.md).
+
+The `loft-boss`, `loft-cut` and `loft-surface` qualification routes compare their source profiles and resulting geometry with independent predictions. The surface loft uses parent sketches because no feature data interface is documented for that type. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/LoftPairQualification.md).

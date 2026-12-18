@@ -56,6 +56,9 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
         from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
         return FaceEditProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "loft_pair":
+        from CaptureTools.Catalogue.Recipes.LoftProgram import LoftProgram
+        return LoftProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "reference_curve":
         from CaptureTools.Catalogue.Recipes.CurveProgram import CurveProgram
         return CurveProgram(CaseValue, Descriptor)

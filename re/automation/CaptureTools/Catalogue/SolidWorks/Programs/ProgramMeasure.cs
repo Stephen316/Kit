@@ -18,6 +18,7 @@ public sealed partial class SolidWorksCapture
         if(IsSheetFoldProgram(Program)) return TextValue(MapValue(Program["operation"]),"mode")=="fold"?SheetFoldMeasure(Document,Label):SheetUnfoldMeasure(Document,Label);
         if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);
         if(IsSheetEdgeFlangeProgram(Program)) return SheetEdgeFlangeMeasure(Document,Label);
+        if(IsLoftPairProgram(Program)) return LoftPairMeasure(Document,Label,Program);
         if(IsCurveProgram(Program)) return CurveMeasure(Document,Label,Program);
         if(IsGuidedPatternProgram(Program)) return GuidedPatternMeasure(Document,Label,Program);
         if(IsSketchBlockProgram(Program)) return SketchBlockMeasure(Document,Label);
