@@ -38,9 +38,9 @@
 <text x="610" y="614" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="648">A03 · Durable evidence store and job controller</text>
 <text x="610" y="648" fill="#615c54">complete · no date asserted</text>
-<text x="16" y="682">A04 · SOLIDWORKS â†’ neutral reader integration</text>
+<text x="16" y="682">A04 · SOLIDWORKS → neutral reader integration</text>
 <text x="610" y="682" fill="#615c54">active · no date asserted</text>
-<text x="16" y="716">A05 · Fusion â†’ neutral reader integration</text>
+<text x="16" y="716">A05 · Fusion → neutral reader integration</text>
 <text x="610" y="716" fill="#615c54">active · no date asserted</text>
 <text x="16" y="750">A06 · Semantic graph comparison</text>
 <text x="610" y="750" fill="#615c54">active · no date asserted</text>
@@ -52,9 +52,9 @@
 <text x="610" y="852" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="886">A10 · Optional model investigation packets</text>
 <text x="610" y="886" fill="#615c54">planned · no date asserted</text>
-<text x="16" y="920">A11 · Portable neutral â†’ Fusion writer</text>
+<text x="16" y="920">A11 · Portable neutral → Fusion writer</text>
 <text x="610" y="920" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="954">A12 · Portable neutral â†’ SOLIDWORKS writer</text>
+<text x="16" y="954">A12 · Portable neutral → SOLIDWORKS writer</text>
 <text x="610" y="954" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="988">A13 · Bidirectional native acceptance</text>
 <text x="610" y="988" fill="#615c54">planned · no date asserted</text>
