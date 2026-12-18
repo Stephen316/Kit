@@ -3155,3 +3155,5 @@ The `thicken` qualification route records a pinned seed sheet, typed source and 
 The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtrudedSurfaceQualification.md).
 
 The `revolve-surface` qualification route records a full cylindrical surface revolution, its source axis and circular boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/RevolvedSurfaceQualification.md).
+
+The `sweep-boss` qualification route records its native profile and path, resulting cylinder and diameter edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/BossSweepQualification.md).

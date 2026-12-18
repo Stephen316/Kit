@@ -88,3 +88,10 @@ KFaceEditBuilders["revolve-surface"]={"applications":("solidworks",),"modes":("q
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"60fcafbc291baaf34831b1e5985ebdbf4ea3406f36e8fec228182c382c0edbb5"}
+
+KFaceEditBuilders["sweep-boss"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_circle",
+    "operation":"boss_sweep","extent":"none","effect":"none","seed":None,
+    "defaults":{"diameter_mm":4},"units":{"diameter_mm":"mm"},"domains":{"diameter_mm":(4.0,6.0)},
+    "native_fields":{"diameter_mm":("SweepProfile","profile.diameter_mm")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":("Twist 90 degrees along the path.","Path with a tangent arc."),"written_edit":("diameter_mm",6),
+    "written_recipe_sha256":"becffd3a316eafaa330c0886a98d9dcf2c9c0e356ecaaf2c8903e154bf74dc67"}

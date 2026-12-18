@@ -89,6 +89,11 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "boss_sweep":
+        from math import pi
+        Radius=Normal["parameters"]["diameter_mm"]/2
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":30*pi*Radius**2,"center_of_mass_mm":[15,0,0],
+                "bounds_mm":[[0,-Radius,-Radius],[30,Radius,Radius]],"semantic":{"operation_kind":"boss_sweep"}}
     if Operation["kind"] == "revolve_surface":
         from math import pi
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,

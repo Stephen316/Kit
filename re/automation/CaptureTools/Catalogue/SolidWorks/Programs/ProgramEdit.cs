@@ -69,6 +69,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsBossSweepProgram(Program)) { BossSweepEdit(Document,Parameter,Value); return; }
         if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceEdit(Document,Parameter,Value); return; }
         if(IsExtendSurfaceProgram(Program)) { ExtendSurfaceEdit(Document,Parameter,Value); return; }
         if(IsOffsetSurfaceProgram(Program)) { OffsetSurfaceEdit(Document,Parameter,Value); return; }
