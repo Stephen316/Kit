@@ -11,14 +11,10 @@ from OperationFields import ReadBytes, Require
 
 def SketchTargets(inputs,timelines,spec,snapshot):
     from BlindBuildAttestation import OwnerSource
-    from WorkingReports import MatchReports
+    from WorkingReports import LookupReports
     targets={}
     held={}
-    profiles={}
-    for key in ("extrusion_owner","cut_owner","blind_owner","radius_owner","midplane_owner"):
-        profile=spec.get(key) or {}
-        if profile.get("config") and profile.get("sha256"):
-            profiles[(profile["config"],profile["sha256"])]=profile
+    reports=LookupReports(spec,snapshot,inputs)
     for pin,binding in inputs.items():
         try:
             path=Path(binding["path"])
@@ -30,11 +26,10 @@ def SketchTargets(inputs,timelines,spec,snapshot):
                 Require(native["source"]==pin and native["baseline"]==spec["baseline"],"different retained source")
                 evidence.append(dict(provenance="retained",build=native["build"],checkpoint=native["checkpoint"],
                                      native=native["native"],source=pin))
-            for profile in profiles.values():
-                for claim in MatchReports(profile,snapshot,[pin])[pin]:
-                    matched=OwnerSource(pin,raw,claim)
-                    if matched:
-                        evidence.append(matched)
+            for claim in reports(pin):
+                matched=OwnerSource(pin,raw,claim)
+                if matched:
+                    evidence.append(matched)
             Require(evidence,"no native build receipt for working sketch")
             Require({e["build"] for e in evidence}=={spec["build"]},"incompatible sketch build evidence")
             Require(ReadBytes(path)==raw,"working sketch changed during build lookup")

@@ -22,15 +22,11 @@ def Pin(value):
 
 
 def Targets(learning,documents,hole_profiles,snapshot,sources=None):
-    from WorkingReports import MatchReports
+    from WorkingReports import LookupReports
     Require(Pin(snapshot) and isinstance(documents,dict) and isinstance(hole_profiles,dict),"invalid working hole target inputs")
     if sources is not None:
         Require(isinstance(sources,list) and all(Pin(pin) for pin in sources) and len(set(sources))==len(sources),"invalid working source roster")
-    profiles={}
-    for key in ("extrusion_owner","cut_owner","blind_owner","radius_owner","midplane_owner"):
-        profile=learning.get(key) or {}
-        if profile.get("config") and profile.get("sha256"):
-            profiles[(profile["config"],profile["sha256"])]=profile
+    reports=None
     targets={};held={};seen_documents={}
     entries=[entry for entry in documents.values() if isinstance(entry,dict)]
     for entry in sorted(entries,key=lambda item:str(item.get("source",""))):
@@ -55,10 +51,11 @@ def Targets(learning,documents,hole_profiles,snapshot,sources=None):
             Require(all(Pin(report) for report in expected),"working hole owner report pin missing")
             descriptors={}
             if expected:
-                for profile in profiles.values():
-                    for descriptor in MatchReports(profile,snapshot,[pin])[pin]:
-                        if descriptor.get("report_sha256") in expected:
-                            descriptors[descriptor["claim"]]=descriptor
+                if reports is None:
+                    reports=LookupReports(learning,snapshot,[d["sha256"] for d in entries if Pin(d.get("sha256"))])
+                for descriptor in reports(pin):
+                    if descriptor.get("report_sha256") in expected:
+                        descriptors[descriptor["claim"]]=descriptor
                 Require({d["report_sha256"] for d in descriptors.values()}==expected,"working hole owner claims unavailable")
             prior=seen_documents.setdefault(pin,entry.get("document"))
             Require(prior==entry.get("document"),"duplicate source has differing working documents")

@@ -5,6 +5,34 @@ import json
 from pathlib import Path
 
 
+def LookupReports(spec,snapshot,sources):
+    profiles={}
+    for key in ("extrusion_owner","cut_owner","blind_owner","radius_owner","midplane_owner",
+                "hole_termination_owner","hole_support_owner","hole_depth_owner","face_occurrence_owner"):
+        profile=spec.get(key) or {}
+        if profile.get("config") and profile.get("sha256"):
+            profiles[(profile["config"],profile["sha256"])]=profile
+    matches={pin:[] for pin in sources}
+    failures={}
+    for profile in profiles.values():
+        try:
+            rows=MatchReports(profile,snapshot,matches)
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError):
+            rows={}
+            for pin in matches:
+                try:
+                    rows.update(MatchReports(profile,snapshot,[pin]))
+                except (ValueError,TypeError,KeyError,OSError,RuntimeError) as exc:
+                    failures[pin]=str(exc)[:240]
+        for pin,items in rows.items():
+            matches[pin].extend(items)
+    def Lookup(pin):
+        if pin in failures:
+            raise ValueError(failures[pin])
+        return matches[pin]
+    return Lookup
+
+
 def MatchReports(profile, snapshot, sources):
     matches={pin:[] for pin in sources}
     if not matches:
