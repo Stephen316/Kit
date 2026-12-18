@@ -111,9 +111,17 @@ def Compile(spec, requests, db):
         if hole_sources:
             try:
                 from HoleSupportChallenge import Prepare
-                control=Prepare(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
-                holes["support_challenge"]=dict(status="prepared",sources=hole_sources,
-                    capture_authorized=False,**control)
+                from HoleSupportResume import Discover
+                prior=Discover(spec.get("hole_support_owner"),Path(spec["store"])/"Exposure.sqlite3",
+                               hole_sources,revision,baseline,snapshot,spec["build"])
+                if prior["status"]=="resumed":
+                    holes["support_challenge"]=prior["challenge"]
+                elif prior["status"]=="absent":
+                    control=Prepare(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
+                    holes["support_challenge"]=dict(status="prepared",sources=hole_sources,
+                        capture_authorized=False,**control)
+                else:
+                    holes["support_challenge"]=prior
             except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
                 holes["support_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
         radial=SelectedTransfer("revolve_rectangle","revolve_owners")
