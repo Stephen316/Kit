@@ -729,3 +729,13 @@ plans and reused them on resume. A changed validation plan was refused.
 Concentric and perpendicular fixtures and helix, spiral and XYZ curve
 builders passed offline compilation. No new native solver or reopen
 measurements were made.
+
+RunSolidWorks.py reports a derived up-to-plane extent in Results.txt
+and attaches `solidworks.research_plane_extent` to the timeline owner.
+The support, profile and end reference must agree. The derived length
+does not populate the absent driving depth. At 14c8c8b601 four real
+controls returned 20, 30, 20 and 20 mm with no authored depth.
+
+The full learning runner at cf28b4aafb matched four thin boss checkpoints
+using their native ExtruThin identity. The four results remain held for
+independent qualification.

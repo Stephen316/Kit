@@ -12,3 +12,13 @@ The two pinned SDKs matched 42 retained native saves across six disjoint trainin
 - Frozen reader `4a5b2156bb94a93b696080f55a1436f877cd62a3` proof SHA-256 `71668b24710df4f22a218e645105af7c72d9329f34bcfb2f337cf3122cf9ccec`.
 
 Qualification across independently retargeted datum identities, tilted targets, other profile and support families, and target CAD acceptance are open. This task made no vendor calls.
+
+RunSolidWorks.py reports a derived up-to-plane extent in Results.txt
+and attaches `solidworks.research_plane_extent` to the timeline owner.
+The support, profile and end reference must agree. The derived length
+does not populate the absent driving depth. At 14c8c8b601 four real
+controls returned 20, 30, 20 and 20 mm with no authored depth.
+
+The full learning runner at cf28b4aafb matched four thin boss checkpoints
+using their native ExtruThin identity. The four results remain held for
+independent qualification.
