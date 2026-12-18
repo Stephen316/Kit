@@ -51,7 +51,8 @@ def RunAuthorBatch(
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
     StageRecipes=sorted(row["case"]["recipe"] for row in PlanValue["samples"].values())
     AllowedStages=(["P03", "assembly-component-state", "assembly-component-state", "extrude-midplane"],
-                   ["P03", "assembly-parallel-face-qualification", "extrude-midplane"])
+                   ["P03", "assembly-parallel-face-qualification", "extrude-midplane"],
+                   ["P03", "assembly-coincident-face-qualification", "extrude-midplane"])
     if StageAssembly and (NativeReady or PrepareOnly or Native is not None or HostPath is None
             or not PlanValue.get("document_demonstrators") or PlanValue["solidworks_capture_attempts"]!=1
             or StageRecipes not in AllowedStages or Workers!=1):

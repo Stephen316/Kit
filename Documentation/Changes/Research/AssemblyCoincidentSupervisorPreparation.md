@@ -1,0 +1,5 @@
+# Coincident mate supervisor preparation
+
+`AssemblyMatePreparation.Prepare(root, revision, directory, family="coincident")` prepares separately pinned training and validation plans for the coincident-face fixture. The original three-argument call retains the parallel fixture. Both families use 50/60 mm training and 70/80 mm validation offsets; plan and request pins include the family and role. `VerifyPrepared` rechecks both frozen requests and plans, and `StagePrepared` checks the same family and role before staging through the existing unavailable resource and precharged owner fence. Legacy parallel preparations without a family field remain parallel. No capture is authorized by preparation or staging.
+
+Offline verification built four distinct plans from the real catalogue, checked both families' disjoint offsets, and staged their controllers with zero attempts and unavailable native resources. Family swaps and changed frozen requests held. No vendor application was started; native mate behavior and acceptance remain unverified.

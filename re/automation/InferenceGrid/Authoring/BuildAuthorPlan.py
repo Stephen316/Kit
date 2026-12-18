@@ -78,7 +78,7 @@ def BuildAuthorPlan(
     if "solidworks" in Catalogues:
         ResultValue["solidworks_batch_version"] = 1
         ResultValue["solidworks_batch_size"] = KSolidBatchCases
-        state_controls=any(row["case"]["recipe"] in ("assembly-component-state", "assembly-parallel-face-qualification") for row in Samples.values())
+        state_controls=any(row["case"]["recipe"] in ("assembly-component-state", "assembly-parallel-face-qualification", "assembly-coincident-face-qualification") for row in Samples.values())
         ResultValue["solidworks_capture_attempts"] = 1 if state_controls else 3
         ResultValue["solidworks_native_evidence_version"] = 1
     return ResultValue

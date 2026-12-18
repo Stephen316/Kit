@@ -11,11 +11,20 @@ from InferenceGrid.CatalogueRuntime import HoldCatalogue
 from Records import digest,read_record
 
 
+def MateFamily(plan):
+    recipes=sorted(row["case"]["recipe"] for row in plan["samples"].values())
+    for family in ("parallel", "coincident"):
+        if recipes==["P03", "assembly-"+family+"-face-qualification", "extrude-midplane"]:
+            return family
+    return None
+
+
 def MateRole(plan):
     rows=[row["case"] for row in plan["samples"].values()]
     recipes=sorted(row["recipe"] for row in rows)
-    if recipes==["P03", "assembly-parallel-face-qualification", "extrude-midplane"]:
-        case=next(row for row in rows if row["recipe"]=="assembly-parallel-face-qualification")
+    family=MateFamily(plan)
+    if family:
+        case=next(row for row in rows if row["recipe"]=="assembly-"+family+"-face-qualification")
         offset=case["parameters"]["offset_mm"]
         if type(offset) not in (int,float) or offset not in (50,70):
             raise ValueError("unsupported mate qualification control")
@@ -78,7 +87,7 @@ def Inspect(folder,root,expected,host):
                     hashes=hashes,job_definitions_sha256=owner_pin,source_pin=plan["source_revision"],source_root=str(root),
                     samples=len(samples),capture_jobs=len(captures),decode_jobs=len(decodes),
                     attempts=attempts,resource_available=bool(resource[0]),capture_authorized=False,
-                    qualification_role=role,plan_sha256=digest(plan))
+                    qualification_role=role,qualification_family=MateFamily(plan),plan_sha256=digest(plan))
 
 
 def Stage(root,plan,request,catalogue,profile):
