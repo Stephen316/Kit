@@ -541,3 +541,13 @@ KDocumentBuilders["assembly-coincident-face-qualification"] = {
     "document_kind": "assembly",
     "parameters": {Name: Spec.copy() for Name, Spec in KDocumentBuilders["assembly-parallel-face-qualification"]["parameters"].items()},
 }
+
+
+KDocumentBuilders["assembly-concentric-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"hole-simple","case":"54baa3c3f6a592a7","role":"component","kind":"part"}},
+        "second_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"extrude-up-to","case":"d32dc6a5ef970c6f","role":"component","kind":"part"}},
+        "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
+    },
+}

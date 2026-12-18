@@ -6,7 +6,7 @@ def CheckAssemblyMateIdentity(case, observed, reference):
     if len(expected)!=2:
         raise ValueError("mate fixture requires distinct pinned sources")
     identity=observed["assembly_mate_identity"]
-    expected_type=0 if case["recipe"]=="assembly-coincident-face-qualification" else 3
+    expected_type={"assembly-coincident-face-qualification":0,"assembly-concentric-face-qualification":1}.get(case["recipe"],3)
     def Check(reading):
         if reading.get("status")!="observed" or reading.get("native_to_archive_correspondence")!="not_established":
             raise ValueError("mate identity held")
@@ -19,10 +19,18 @@ def CheckAssemblyMateIdentity(case, observed, reference):
         if len(ends)!=2 or {row.get("index") for row in ends}!={0,1} or {row.get("component_source_sha256") for row in ends}!=expected:
             raise ValueError("mate endpoint sources differ")
         for row in ends:
-            if row.get("status")!="observed" or row.get("fixture_expected_cap") is not True or not row.get("configuration") or not row.get("feature_name") or not row.get("feature_type"):
+            if row.get("status")!="observed" or row.get("fixture_expected_cylinder" if expected_type==1 else "fixture_expected_cap") is not True or not row.get("configuration") or not row.get("feature_name") or not row.get("feature_type"):
                 raise ValueError("mate endpoint is not the selected cap")
             if row.get("face_numeric_identity",{}).get("status")!="observed" or any(row.get(key,{}).get("status")!="observed" for key in ("component_reference","face_reference","feature_reference")):
                 raise ValueError("mate endpoint identity unavailable")
+        if expected_type==1:
+            cylinders=[row.get("cylinder_params_m") for row in ends]
+            if any(not isinstance(v,(list,tuple)) or len(v)!=7 or any(type(n) not in (int,float) or not isfinite(n) for n in v) for v in cylinders):
+                raise ValueError("concentric cylinder parameters unavailable")
+            if any(not isclose(abs(v[5]),1,abs_tol=1e-8,rel_tol=0) or not all(isclose(v[i],0,abs_tol=1e-8,rel_tol=0) for i in (3,4)) for v in cylinders):
+                raise ValueError("concentric cylinder axes differ from fixture")
+            if any(not isclose(cylinders[0][i],cylinders[1][i],abs_tol=1e-8,rel_tol=0) for i in (0,1)) or any(not isclose(v,w,abs_tol=1e-8,rel_tol=0) for v,w in zip(sorted(x[6] for x in cylinders),(0.003,0.005),strict=True)):
+                raise ValueError("concentric cylinder locations or radii differ")
         if expected_type==0:
             boxes=[row.get("face_box_m") for row in ends]
             if any(not isinstance(box,(list,tuple)) or len(box)!=6 or any(type(v) not in (int,float) or not isfinite(v) for v in box) for box in boxes):

@@ -238,6 +238,8 @@ def DocumentProgram(CaseValue, Descriptor):
             {"parameter": "first_component", "position_mm": [0.0, 0.0, 0.0]},
             {"parameter": "second_component", "position_mm": [Parameters["offset_mm"], 0.0, 5.0 if CaseValue["recipe"] == "assembly-coincident-face-qualification" else 0.0]},
         ]}
+        if CaseValue["recipe"] == "assembly-concentric-face-qualification":
+            result["components"][1]["position_mm"] = [-10.0, 0.0, Parameters["offset_mm"]]
         if "fixed" in Parameters:
             result["components"][0]["fixed"]=True
             result["components"][1]["fixed"]=Parameters["fixed"]["value"]
