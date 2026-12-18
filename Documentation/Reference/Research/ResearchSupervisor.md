@@ -630,3 +630,5 @@ The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHando
 [Scalar batch routing](../../Changes/Research/Inference/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
 
 [Exclusive native hole capture](../../Changes/Research/Inference/HoleCaptureOwnership.md) describes the shared application owner across support, depth and termination qualification.
+
+When a termination challenge is prepared, the working runner checks the hole model against the strict source and document hashes. Inspect hole_models in the report and hole_model in the part receipt for provisional fields or a hold. The command displays the artifact name or hold reason. This step authorizes no capture.
