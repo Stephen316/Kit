@@ -41,3 +41,7 @@ exists and does not identify a particular historical face occurrence.
 The [working qualified projection handoff](../../../Changes/Research/WorkingQualifiedHoleSupport.md)
 reconstructs source claim descriptors and revalidates the qualification in the
 pinned capture checkout before exposing a support candidate.
+
+The [frozen plan discovery](../../../Changes/Research/HoleSupportPlanDiscovery.md)
+keeps the original qualification controls after owner claims appear and holds
+incomplete reservations rather than selecting replacement controls.
