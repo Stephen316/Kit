@@ -31,7 +31,7 @@ public sealed partial class SolidWorksCapture
             && NumberValue(Profile,"diameter_mm").Equals(Diameter),"Hole profile differs from its driving diameter");
         Check(Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,Height})
             && Array(Operation["center_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,Height}),"Hole position differs from its written top face point");
-        Check(new[]{"blind","through_all"}.Contains(TextValue(End,"kind")) && NumberValue(End,"depth1_mm").Equals(5.0),"Unsupported simple hole termination");
+        Check(new[]{"blind","through_all"}.Contains(TextValue(End,"kind")) && NumberValue(End,"depth1_mm")>=2 && NumberValue(End,"depth1_mm")<=8 && NumberValue(End,"depth1_mm")<Height,"Unsupported simple hole termination");
         Check(TextValue(Selector,"kind")=="seed_top_plane" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && Selector.Count==2,"Unsupported semantic hole selector");
     }
@@ -79,7 +79,7 @@ public sealed partial class SolidWorksCapture
         var Operation=MapValue(Program["operation"]);
         bool Through=TextValue(MapValue(Operation["end"]),"kind")=="through_all";
         var Feature=Document.FeatureManager.SimpleHole2(Millimetres(Operation,"diameter_mm"),true,false,false,
-            Through?1:0,0,.005,0,false,false,false,false,0,0,false,false,false,false,true,true,false,false,false);
+            Through?1:0,0,Millimetres(MapValue(Operation["end"]),"depth1_mm"),0,false,false,false,false,0,0,false,false,false,false,true,true,false,false,false);
         Check(Feature!=null && Feature.GetTypeName2()=="SketchHole" && Feature.GetDefinition() is ISimpleHoleFeatureData2,"Create typed simple hole");
         Feature.Name=TextValue(Operation,"feature_name");
         Document.ClearSelection2(true);

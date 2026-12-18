@@ -14,7 +14,7 @@ from math import pi
 def ExpectedHole(Program):
     Operation = Program["operation"]
     Height = Program["seed"]["height_mm"]
-    Depth = Height if Operation["end"]["kind"] == "through_all" else 5.0
+    Depth = Height if Operation["end"]["kind"] == "through_all" else Operation["end"]["depth1_mm"]
     Removed = pi * Operation["diameter_mm"] ** 2 * Depth / 4
     Volume = 800 * Height - Removed
     return {

@@ -170,7 +170,7 @@ def RecipeProgram(CaseValue, Descriptor):
             center_mm=[10.0, 10.0, HoleHeight],
             selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
         )
-        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=5.0)
+        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=Options.get("hole_depth_mm",5.0))
     Bindings = {
         ParamName: {"owner": Owner, "field": Field}
         for ParamName, (Owner, Field) in Descriptor["native_fields"].items()

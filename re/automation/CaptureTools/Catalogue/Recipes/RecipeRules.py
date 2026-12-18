@@ -42,6 +42,7 @@ def RecipeRules(CaseValue):
         "variant",
         "program",
         "seed_height_mm",
+        "hole_depth_mm",
     }:
         raise ValueError("unknown reusable recipe option")
     if "seed_height_mm" in Options:
@@ -50,6 +51,12 @@ def RecipeRules(CaseValue):
             raise ValueError("seed height qualification requires a finite hole seed height from 6 to 50 mm")
     if RecipeKey == "hole-support-qualification" and "seed_height_mm" not in Options:
         raise ValueError("hole support qualification requires an explicit seed height")
+    if "hole_depth_mm" in Options:
+        Depth = Options["hole_depth_mm"]
+        if RecipeKey != "hole-depth-qualification" or type(Depth) not in (int, float) or not isfinite(Depth) or not 2 <= Depth <= 8:
+            raise ValueError("hole depth qualification requires a finite blind depth from 2 to 8 mm")
+    if RecipeKey == "hole-depth-qualification" and "hole_depth_mm" not in Options:
+        raise ValueError("hole depth qualification requires an explicit blind depth")
     Parameters = {**Descriptor["defaults"], **Overrides}
     for ParamName, ParamValue in Parameters.items():
         Lower, Upper = Descriptor["domains"][ParamName]
@@ -67,6 +74,8 @@ def RecipeRules(CaseValue):
     Basis = Options.get("basis", "XZ" if Descriptor["operation"] == "revolve" else "XY")
     Direction = Options.get("direction", 1)
     Variant = Options.get("variant", "baseline")
+    if RecipeKey == "hole-depth-qualification" and Variant != "baseline":
+        raise ValueError("hole depth qualification only supports blind baseline")
     if not isinstance(Basis, str) or Basis not in Descriptor["basis"]:
         raise ValueError("reusable recipe does not support the selected basis")
     if type(Direction) is not int or Direction not in Descriptor["direction"]:
@@ -96,6 +105,8 @@ def RecipeRules(CaseValue):
     NormalOptions = {"basis": Basis, "direction": Direction, "variant": Variant}
     if "seed_height_mm" in Options:
         NormalOptions["seed_height_mm"] = float(Options["seed_height_mm"])
+    if "hole_depth_mm" in Options:
+        NormalOptions["hole_depth_mm"] = float(Options["hole_depth_mm"])
     return {
         "recipe": RecipeKey,
         "parameters": Parameters,

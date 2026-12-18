@@ -20,7 +20,7 @@ def CheckHole(Program, Feature, Observed):
     Expected = {"kind": "simple_hole", "type": 1 if Through else 0, "reverse_direction": False, "draft": False, "feature_scope": True, "auto_select": False}
     if any(Reading[Name] != Value for Name, Value in Expected.items()) or not isclose(
         Reading["diameter_m"], Operation["diameter_mm"] / 1000, rel_tol=1e-9, abs_tol=1e-9
-    ) or not Through and not isclose(Reading["depth_m"], .005, rel_tol=1e-9, abs_tol=1e-9):
+    ) or not Through and not isclose(Reading["depth_m"], Operation["end"]["depth1_mm"] / 1000, rel_tol=1e-9, abs_tol=1e-9):
         raise ValueError("SOLIDWORKS native simple hole definition differs")
     if type(Reading.get("scope_body_count")) is not int or Reading["scope_body_count"] != 1 or Reading.get("scope_body_names") != ["SeedBody"]:
         raise ValueError("SOLIDWORKS simple hole lacks its explicit affected body witness")
