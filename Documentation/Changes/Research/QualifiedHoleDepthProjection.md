@@ -1,0 +1,5 @@
+# Qualified hole depth projection
+
+`QualifiedHoleDepth.Project(profile, prepared, working_reader, targets)` replays completed depth owner receipts and the frozen model and validation proof before projection. Each target is keyed by its source SHA-256 and supplies `path`, exact typed `owner`, and optional `owner_evidence`. The target must belong to the frozen working source roster and have an independently attested native build matching the model. Training and validation archives and resolved streams are excluded. The isolated pinned reader requires the exact learned owner signature and returns only the source-owned depth scalar and provenance. Missing or incompatible evidence is held. Results remain provisional, with no production publication or native acceptance claim.
+
+Offline verification used a real pinned reader and a retained non-hole part to confirm rejection, and confirmed disabled-owner handling. A positive replay requires completed varied-depth native training and independent validation controls; none were captured for this change.
