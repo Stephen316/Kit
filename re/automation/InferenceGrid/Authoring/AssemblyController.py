@@ -83,4 +83,50 @@ def Stage(root,plan,request,catalogue,profile):
     if not folder.exists():
         RunAuthorBatch(folder,root,plan["source_revision"],{"solidworks":catalogue},1200,None,
                        CasePath=request,HostPath=path,Workers=1,StageAssembly=True)
-    return Inspect(folder,root,plan,host)
+    controller=Inspect(folder,root,plan,host)
+    if "owner_policy" in profile:
+        try:
+            Reserve(controller,profile)
+            controller["reservation"]=dict(status="fenced",policy_sha256=profile["owner_policy"]["sha256"],
+                                            cases=4,capture_authorized=False)
+        except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,sqlite3.Error) as exc:
+            controller["reservation"]=dict(status="held",reason=str(exc)[:280],capture_authorized=False)
+    return controller
+
+def Reserve(controller,profile):
+    import sys
+    here=Path(__file__).resolve().parent
+    sys.path[:0]=[str(here),str(here/"Independent")]
+    from HeldCohortAllowance import HeldCohortAllowance
+    from HeldCaptureFence import Installed,Install,CheckBacking
+    from Ledger import Ledger
+    binding=profile["owner_policy"]
+    path=Path(binding["path"]).absolute()
+    pin=binding["sha256"]
+    if path.resolve(strict=True)!=path or sha256(path.read_bytes()).hexdigest()!=pin:
+        raise ValueError("assembly owner policy changed")
+    policy=read_record(path)
+    folder=Path(controller["directory"])
+    if (policy["run"]!=str(folder) or policy["source_revision"]!=controller["source_pin"]
+            or policy["case_budget"]!=4 or policy["source_root"]!=controller["source_root"]
+            or any(policy[k]!=controller[k] for k in ("jobs","hashes","job_definitions_sha256"))
+            or Path(policy["host"]["path"]).absolute()!=Path(profile["path"]).absolute()
+            or policy["host"]["sha256"]!=profile["sha256"]):
+        raise ValueError("assembly policy differs from staged owner")
+    with HoldCatalogue(folder):
+        with Ledger(folder/"Store") as state:
+            if Installed(state):
+                CheckBacking(state)
+                meta=state.db.execute("SELECT policy_path,policy_sha256 FROM held_capture_meta").fetchone()
+                jobs={r[0] for r in state.db.execute("SELECT job_id FROM held_capture_jobs")}
+                if tuple(meta)!=(str(path),pin) or jobs!=set(policy["jobs"]):
+                    raise ValueError("assembly fence belongs to another owner")
+                return
+        if controller["status"]!="staged":
+            raise ValueError("assembly requires an idle staged controller")
+        directory=Path(policy["allowance_directory"])
+        with closing(HeldCohortAllowance(path,pin,directory)) as owner:
+            receipt=owner.reserve_assembly()
+        with Ledger(folder/"Store") as state:
+            Install(state,path,pin,directory,receipt["jobs"])
+            CheckBacking(state)

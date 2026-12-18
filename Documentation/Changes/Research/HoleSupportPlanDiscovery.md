@@ -7,8 +7,9 @@ returns `absent`. If an allowance exists, it validates the original plan,
 case digests, fixed budget, source revision, build, snapshot, guard, host,
 owner claims and current exposure under the shared owner lock, and returns the
 same plan as a `prepared` challenge. Changed or incomplete reservations hold;
-they must not fall through to fresh selection. A zero-budget owner also holds
-without mutation so an existing allowance is never silently reset.
+they must not fall through to fresh selection. A zero-budget owner with an
+existing reservation holds without mutation; with no reservation it returns
+`absent` so offline planning can continue.
 
 The caller should use the returned challenge on `resumed`, select a fresh plan
 only on `absent`, and retain a hold on any other result. Discovery makes no

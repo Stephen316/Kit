@@ -347,6 +347,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             controller=report["assembly_challenge"].get("controller")
             if controller and controller["status"]=="held":
                 errors["assembly controller"]=controller["reason"]
+            if controller and controller.get("reservation",{}).get("status")=="held":
+                errors["assembly reservation"]=controller["reservation"]["reason"]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
             errors["assembly challenge"]=str(exc)[:280]
         Save(index,report)

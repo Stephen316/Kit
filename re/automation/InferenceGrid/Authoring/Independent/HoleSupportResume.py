@@ -27,6 +27,13 @@ def Discover(profile,store_path,sources,revision,baseline,snapshot,build):
         budget=profile.get("capture_budget")
         Require(type(budget) is int and 0<=budget<=4,"invalid qualification budget")
         if budget==0:
+            config=Path(profile["config"]).absolute();Read(config,profile["sha256"])
+            claims=(config.parent/"ProgressCapture").absolute();output=Path(profile["directory"]).absolute()
+            Require(claims.resolve(strict=True)==claims and output.resolve(strict=True)==output,"qualification owner paths changed")
+            ledger=claims/"HoleSupportOwner.sqlite3";prepared_path=output/"HoleSupportPrepared.json"
+            Require(not ledger.is_symlink() and not prepared_path.is_symlink(),"redirected qualification reservation")
+            if not ledger.exists() and not prepared_path.exists():
+                return dict(status="absent",capture_authorized=False)
             return dict(status="held",reason="qualification owner is inactive; existing reservations must not be reset",capture_authorized=False)
         Require(isinstance(sources,list) and sources and all(Pin(s) for s in sources)
                 and len(set(sources))==len(sources),"invalid working source roster")
