@@ -16,18 +16,48 @@ def CheckReferenceCurve(case, observed):
     expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
     if observed["body_count"]!=expected["body_count"] or observed["surface_body_count"]!=0 or observed["units_code"]!=5:
         raise ValueError("reference curve body census or units differ")
-    if method=="helix":
+    if method in ("helix","composite","ref-points"):
         body=observed["result_body"]
         if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"])
-                or not Near(body["volume_mm3"],expected["volume_mm3"]) or body["face_count"]!=3):
-            raise ValueError("reference curve cylinder differs")
+                or not Near(body["volume_mm3"],expected["volume_mm3"]) or body["face_count"]!=(3 if method=="helix" else 6)):
+            raise ValueError("reference curve seed differs")
     tree=observed["feature_tree"]; names=[item["name"] for item in tree]
     if (len(names)!=len(set(names)) or "CurveFeature" not in names or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in tree)):
         raise ValueError("reference curve feature tree differs")
     owner=next(item for item in tree if item["name"]=="CurveFeature")
-    if owner["type"]!=("CurveInFile" if method=="xyz" else "Helix"):
+    if owner["type"]!={"xyz":"CurveInFile","helix":"Helix","spiral":"Helix","composite":"CompositeCurve","ref-points":"3DSplineCurve"}[method]:
         raise ValueError("reference curve native feature type differs")
     segments=observed["curve_segments"]
+    if method in ("composite","ref-points"):
+        controls=observed["curve_controls"]; equalities=controls["source_equalities"]
+        expected_count=3 if method=="composite" else 2
+        if ("SeedFeature" not in owner["parents"] or controls["source_count"]!=expected_count or len(equalities)!=expected_count
+                or any(not isinstance(row,list) or len(row)!=expected_count for row in equalities)
+                or any(sum(row[index]==1 for row in equalities)!=1 for index in range(expected_count))
+                or any(sum(value==1 for value in row)!=1 for row in equalities)):
+            raise ValueError("reference curve source identity differs")
+        if method=="ref-points" and (controls["closed"] is not False or equalities!=[[1,0],[0,1]]):
+            raise ValueError("reference point curve order or closure differs")
+        if not segments or any(len(segment["samples_mm"])!=161 for segment in segments):
+            raise ValueError("reference curve segment census differs")
+        if not Near(sum(segment["length_mm"] for segment in segments),100 if method=="composite" else sqrt(2000)):
+            raise ValueError("reference curve length differs")
+        endpoints=[]
+        for segment in segments:
+            points=segment["samples_mm"]; endpoints.extend((points[0],points[-1]))
+            for point in points:
+                if not isinstance(point,list) or len(point)!=3 or any(type(v) not in (int,float) or not isfinite(v) for v in point):
+                    raise ValueError("reference curve sample is invalid")
+                x,y,z=point
+                if method=="composite":
+                    on_path=(Near(y,0) and -1e-6<=x<=40+1e-6) or (Near(x,40) and -1e-6<=y<=20+1e-6) or (Near(y,20) and -1e-6<=x<=40+1e-6)
+                else:
+                    on_path=-1e-6<=x<=40+1e-6 and Near(y,x/2)
+                if not Near(z,10) or not on_path: raise ValueError("reference curve measured geometry differs")
+        targets=([0,0,10],[0,20,10]) if method=="composite" else ([0,0,10],[40,20,10])
+        if any(not any(Vector(point,target) for point in endpoints) for target in targets):
+            raise ValueError("reference curve endpoints differ")
+        return
     if len(segments)!=1 or len(segments[0]["samples_mm"])!=161:
         raise ValueError("reference curve segment census differs")
     segment=segments[0]; samples=segment["samples_mm"]

@@ -3169,3 +3169,5 @@ The `sk-block-definition` and `sk-block-instance` qualification routes record a 
 The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes record their native seed and direction or placement controls alongside independently checked instance geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/GuidedFeaturePatternQualification.md).
 
 The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare reopened native controls and trimmed curve geometry against their written cases. Interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferenceCurveQualification.md).
+
+The `curve-composite` and `curve-ref-points` qualification routes also bind their reopened source entities and analytic path geometry. Their native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferencedCurveQualification.md).
