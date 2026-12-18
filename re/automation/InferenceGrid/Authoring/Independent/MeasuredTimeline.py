@@ -88,6 +88,29 @@ def MeasureTyped(row,peer,feature):
     return fields
 
 
+def MeasureThin(row,feature,raw,pin):
+    from ThinBossWallExtent import Extract
+    attrs=row["attributes"]
+    pair=attrs["solidworks.research_thin_extent"]
+    native=feature["operation"]
+    fields=Extract(raw,attrs["native_object_id"])
+    Require(pair["source"]==pin and pair["status"]=="provisional" and pair["publication"] is False
+            and pair["fields"]==fields and fields["profile_id"]==attrs["profile_native_id"]
+            and attrs["length_mm"]==fields["axial_depth"]["millimetres"] and not row["suppressed"],
+            "working and frozen thin owners differ")
+    Require(feature["type"]==attrs["native_type"]=="Extrusion" and native["kind"]=="extrude"
+            and native["both_directions"] is False and native["thin"] is True
+            and native["end1"]==native["from_type"]==0 and native["offset_m"]==0
+            and native["thin_type"]==fields["wall_mode"]
+            and fields["axial_reverse"] is native["reverse_direction"],"different native thin state")
+    lengths={}
+    for name,key in (("axial_depth","depth1_m"),("first_wall","thickness1_m"),("second_wall","thickness2_m")):
+        Require(type(native[key]) in (int,float) and fields[name]["metres"]==native[key],"different native "+name)
+        lengths[key]=native[key]
+    return dict(native_metres=lengths,reverse_direction=native["reverse_direction"],
+                wall_mode=fields["wall_mode"],secondary_wall_activity="unestablished")
+
+
 def MeasurePair(row,feature,raw,pin):
     from BossTwoDirectionDepth import Extract
     attrs=row["attributes"]
@@ -156,9 +179,10 @@ def Compare(pin,binding,spec,record,rows,db,training):
         if any(feature[k] for k in ("suppressed","error_code","warning")):
             held[key]="native feature inactive or unhealthy"
             continue
-        if "solidworks.research_two_direction" in attrs:
+        if "solidworks.research_two_direction" in attrs or "solidworks.research_thin_extent" in attrs:
             try:
-                fields=MeasurePair(row,feature,sample["raw"],pin)
+                measure=MeasureThin if "solidworks.research_thin_extent" in attrs else MeasurePair
+                fields=measure(row,feature,sample["raw"],pin)
                 typed_checks[key]=dict(status="training_replay_match",fields=fields,publication=False)
             except (TypeError,KeyError,AttributeError,ValueError,OverflowError,ImportError,RuntimeError) as exc:
                 typed_checks[key]=dict(status="held",reason=str(exc)[:180],publication=False)

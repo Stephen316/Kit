@@ -123,7 +123,8 @@ def Plan(documents,run,revision,hash_file):
         path=run/"Output"/entry["directory"]/"MateSources.json"
         evidence=Read(path,link["sha256"])
         Check(evidence==Bind(entry,documents,run/"Output",hash_file),"mate evidence no longer matches working components")
-        sources[entry["sha256"]]=dict(document=entry["document"],links=link["sha256"])
+        sources[entry["sha256"]]=dict(document=entry["document"],links=link["sha256"],
+                                      kinds=sorted({m["kind"] for m in evidence["mates"]}))
     if not sources:
         return None
     child=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),str(run),revision],
@@ -142,6 +143,7 @@ if __name__=="__main__":
     run=Path(sys.argv[1]).resolve(strict=True)
     revision=sys.argv[2]
     sources=json.load(sys.stdin)
+    family="coincident" if any("coincident" in source["kinds"] for source in sources.values()) else "parallel"
     directory=run/"MateControls"
     receipt=run/"MateControls.json"
     reused=receipt.exists()
@@ -149,15 +151,15 @@ if __name__=="__main__":
         Check(receipt.resolve(strict=True)==receipt,"redirected mate control receipt")
         prepared=json.loads(receipt.read_bytes())
         Check(prepared["source_revision"]==revision and prepared["source_root"]==str(root)
-              and prepared["working_sources"]==sources,"mate control owners changed")
+              and prepared["family"]==family and prepared["working_sources"]==sources,"mate control owners changed")
         for role,entry in prepared["roles"].items():
             Check(role in ("training","validation") and Path(entry["request"])==directory/role/"Request.json"
                   and Path(entry["plan"])==directory/role/"Prepared"/"AuthoringPlan.json","redirected mate control role")
         VerifyPrepared(prepared)
     else:
-        prepared=Prepare(root,revision,directory)
+        prepared=Prepare(root,revision,directory,family)
         prepared.update(working_sources=sources)
         Write(receipt,prepared)
-    print(json.dumps(dict(status="prepared",purpose="parallel face endpoint calibration",
+    print(json.dumps(dict(status="prepared",purpose=family+" face endpoint calibration",
         artifact=receipt.name,sha256=sha256(receipt.read_bytes()).hexdigest(),reused=reused,
         sources=sorted(sources),capture_authorized=False,topology="unresolved",registry_admission=False)))
