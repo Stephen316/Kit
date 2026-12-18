@@ -80,6 +80,8 @@ if data.get("tangent_challenge"):
     rows.append("  tangent challenge " + json.dumps(data["tangent_challenge"]))
 for source, item in data["documents"].items():
     rows.append(f"{source} -> {dest / item['directory'] / 'document.json'}")
+    if item.get("mate_placements"):
+        rows.append("  mate endpoint placements "+json.dumps(item["mate_placements"]))
     if item.get("mate_classes"):
         rows.append("  mate classes "+json.dumps(item["mate_classes"]))
     if item.get("mate_sources"):

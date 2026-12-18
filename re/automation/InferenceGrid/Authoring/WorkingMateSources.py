@@ -109,6 +109,17 @@ def Attach(documents,errors,output,hash_file,save):
             summary=dict(status="held",reason=str(exc)[:240])
         if summary["status"]!="linked":
             errors[key]=", ".join(filter(None,[errors.get(key),"incomplete mate source links"]))
+        try:
+            from Independent.AssemblyMatePlacements import Direct
+            placements=Direct(entry,documents,output,hash_file)
+            path=folder/"MatePlacements.json"
+            save(path,placements)
+            rows=placements["rows"]
+            verified=sum(item["status"]=="source_consistent" for item in rows)
+            entry["mate_placements"]=dict(artifact=path.name,sha256=hash_file(path),verified=verified,
+                held=len(rows)-verified,scope=placements["semantic_scope"],topology="unresolved")
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError) as exc:
+            entry["mate_placements"]=dict(status="held",reason=str(exc)[:240])
         entry["mate_sources"]=summary
         save(folder/"receipt.json",entry)
 
