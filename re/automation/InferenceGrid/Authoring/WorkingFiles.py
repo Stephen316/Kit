@@ -127,17 +127,37 @@ def Save(path, value):
     tmp.replace(path)
 
 
-def LearnFields(spec, source, pin, home, folder):
-    script = Path(__file__).parent / "Independent/LearnWorking.py"
-    target = folder / "fields.tmp"
-    proc = subprocess.run([sys.executable, "-I", "-B", script, json.dumps(spec), source,
-                           pin, home / "Rules", target], capture_output=True, timeout=1800)
-    if proc.returncode:
-        raise ValueError(proc.stderr.decode(errors="replace").strip().splitlines()[-1] if proc.stderr else "learner failed")
-    result = json.loads(target.read_bytes())
-    if result["source"] != pin or Hash(source) != pin or result["validation_sha256"] != spec["validation_sha256"]:
+def LearnBatch(spec, documents, home):
+    sources={}
+    for key,entry in documents.items():
+        if entry["strict"] and Path(key).suffix.lower()==".sldprt":
+            sources.setdefault(entry["sha256"],key)
+    if not sources:
+        return {}
+    script=Path(__file__).parent/"Independent/LearnWorking.py"
+    payload=[spec,[(source,pin) for pin,source in sources.items()],str(home/"Rules")]
+    try:
+        proc=subprocess.run([sys.executable,"-I","-B",script,"--batch"],input=json.dumps(payload).encode(),
+                            capture_output=True,timeout=1800)
+        if proc.returncode:
+            lines=proc.stderr.decode(errors="replace").strip().splitlines()
+            raise ValueError(lines[-1][:500] if lines else "batch learner failed")
+        rows=json.loads(proc.stdout)
+        if not isinstance(rows,dict) or set(rows)!=set(sources):
+            raise ValueError("working batch roster changed")
+        return rows
+    except (ValueError,OSError,subprocess.TimeoutExpired) as exc:
+        return {pin:dict(held=str(exc)[:500]) for pin in sources}
+
+
+def LearnFields(spec, source, pin, rows, folder):
+    row=rows[pin]
+    if "held" in row:
+        raise ValueError(row["held"])
+    result=row["projection"]
+    if result["source"]!=pin or Hash(source)!=pin or result["validation_sha256"]!=spec["validation_sha256"]:
         raise ValueError("learned source or qualification changed")
-    target.replace(folder / "Fields.json")
+    Save(folder/"Fields.json",result)
     return result
 
 
@@ -279,6 +299,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         finally:
             Save(index, report)
     if learning:
+        learned=LearnBatch(learning,documents,run.parent.parent)
         for key,entry in documents.items():
             path=Path(key)
             folder=output/entry["directory"]
@@ -295,7 +316,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                     try:
                         requests.setdefault("working_timeline",{})[pin]=dict(path=key,document=str(target),
                             document_sha256=entry["document"],revision=revision,revolve_owners=entry["revolve_owners"],hole_owners=entry["hole_owners"])
-                        entry["projection"] = LearnFields(learning, path, pin, run.parent.parent, folder)
+                        entry["projection"] = LearnFields(learning, path, pin, learned, folder)
                         print(entry["projection"]["learning"], entry["projection"]["slot"], flush=True)
                     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
                         entry["findings"].append(dict(code="learning_held", message=str(exc), severity="warning"))
