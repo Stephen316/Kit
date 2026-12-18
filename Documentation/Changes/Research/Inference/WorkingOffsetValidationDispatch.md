@@ -24,3 +24,14 @@ reports verified against the exact charged request and directory advance
 the roster. Once all three reports seal, the qualification check consumes
 their fresh native evidence. Registry admission, publication and native
 conversion acceptance remain unestablished.
+
+Offline verification kept the deployed guard and Run37 hold in force. It
+refused zero allowance, missing opt-in, forged discovery, changed exposure,
+and an external claim without the exact validation role. A scratch harness
+supplied the prior offline planning result at the qualification boundary.
+The real pinned capture subprocess then refused an intentionally changed
+configuration pin before native authoring. One charge survived an interrupted
+run and a later working run with no new comparison. SOLIDWORKS process inventory
+was unchanged. Process evidence SHA-256 was
+`8f2a28cc86a152f98ecd7f275fedd8057f8d5c2a9f904e63fd059f01b32bf134`.
+Fresh crossed discovery and the three genuine holdout captures remain pending.
