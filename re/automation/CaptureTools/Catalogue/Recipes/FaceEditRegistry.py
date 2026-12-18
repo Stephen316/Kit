@@ -48,3 +48,10 @@ KFaceEditBuilders["sk-convert"]={"applications":("solidworks",),"modes":("qualif
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"39a9136f3472acc109b6865492c720d0d11b42c43da74000b29fb7cfc1c21e39"}
+
+KFaceEditBuilders["surface-planar"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_rectangle",
+    "operation":"planar_surface","extent":"none","effect":"none","seed":None,
+    "defaults":{"width_mm":40},"units":{"width_mm":"mm"},"domains":{"width_mm":(40.0,50.0)},
+    "native_fields":{"width_mm":("SurfaceProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":("width_mm",50),
+    "written_recipe_sha256":"ec269ff47bb0db2f6e41b4b7005aaa0a7a3900ca3c28d8e56b75ecfd7ad3fe3e"}

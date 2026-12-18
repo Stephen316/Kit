@@ -89,6 +89,10 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "planar_surface":
+        Width=Normal["parameters"]["width_mm"]
+        return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
+                "bounds_mm":[[0,0,0],[Width,20,0]],"surface_area_mm2":Width*20,"semantic":{"operation_kind":"planar_surface"}}
     if Operation["kind"] == "convert_face_edges":
         return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"convert_face_edges"}}

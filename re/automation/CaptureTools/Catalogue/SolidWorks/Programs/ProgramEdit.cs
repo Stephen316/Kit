@@ -69,6 +69,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsPlanarSurfaceProgram(Program)) { PlanarSurfaceEdit(Document,Parameter,Value); return; }
         if(IsMassReferenceProgram(Program)) { MassReferenceEdit(Document,Parameter,Value); return; }
         if(IsSheetBreakCornerProgram(Program)) { SheetBreakCornerEdit(Document,Parameter,Value); return; }
         if(IsSheetParametersProgram(Program)) { Check(Parameter=="thickness_mm","Invalid sheet parameter edit"); SetSheetParameters(Document,Value); return; }
