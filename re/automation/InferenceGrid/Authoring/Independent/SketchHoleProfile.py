@@ -29,11 +29,12 @@ def Typed(raw):
     sketch=sketches[0]
     steps=[f for f in doc.feature_timeline if f.sketch_id==sketch.id and f.attributes.get("native_type")=="Sketch"]
     Require(len(steps)==1 and not steps[0].suppressed and steps[0].attributes.get("native_object_id")==sketch.attributes.get("native_object_id"),"ambiguous typed hole sketch")
-    circles=[e for e in sketch.entities if e.kind.value=="circle" and e.construction is not True]
-    Require(len(circles)==1,"ambiguous hole profile circle")
-    circle=circles[0];center=[circle.geometry.center.x,circle.geometry.center.y];radius=circle.geometry.radius
-    Require(all(Close([e.geometry.center.x,e.geometry.center.y],center) for e in sketch.entities
-                if e.kind.value=="circle" and e.construction is True),"hole construction circle is not concentric")
+    circles=[e for e in sketch.entities if e.kind.value=="circle"]
+    profiles=[e for e in circles if e.construction is not True]
+    Require(circles and len(profiles)<=1,"ambiguous hole profile circle")
+    circle=(profiles or circles)[0];center=[circle.geometry.center.x,circle.geometry.center.y];radius=circle.geometry.radius
+    Require(all(Close([e.geometry.center.x,e.geometry.center.y],center) and Close([e.geometry.radius],[radius]) for e in circles),
+            "ambiguous hole profile circle")
     Require(all(type(v) in (int,float) and math.isfinite(v) for v in center) and type(radius) in (int,float)
             and math.isfinite(radius) and radius>0,"invalid typed circle")
     points=[e for e in sketch.entities if e.kind.value=="point" and Close([e.geometry.point.x,e.geometry.point.y],center)]
