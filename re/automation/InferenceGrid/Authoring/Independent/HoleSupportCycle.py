@@ -85,16 +85,9 @@ def CaptureOne(profile,prepared,scope,role,trained):
     model_path=None if trained is None else trained["path"];model_pin=None if trained is None else trained["file_sha256"]
     charge=Owner.Charge(profile,prepared,role,model_path,model_pin)
     Require(charge["status"]=="charged","qualification role was not newly charged")
-    folder=Path(charge["folder"]);Owner.Check(profile,prepared,scope)
-    from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
-    def Check():Owner.Check(profile,prepared,scope)
-    reports=RunSolidBatch([charge["request"]["case"]],folder/"Native",scope["native"],
-                          Revision=prepared["revision"],WaitCheck=Check)
-    Check();Require(len(reports)==1,"qualification batch returned an unexpected roster")
-    report=reports[0];ValidReport(report,folder,charge["request"]["case"])
-    Require(report["measurements"]["configured_case"]==charge["request"]["case"]
-            and report["measurements"]["exact_application_build"]==prepared["build"],"qualification native report differs")
-    Owner.WriteNew(folder/"Report.json",report);completed=Owner.Complete(profile,prepared,role)
+    from HoleCaptureOwner import Capture
+    Capture(Owner,profile,prepared,scope,charge)
+    completed=Owner.Complete(profile,prepared,role)
     return dict(status="progress",stage="captured",role=role,receipt=completed["receipt"],capture_authorized=False)
 
 

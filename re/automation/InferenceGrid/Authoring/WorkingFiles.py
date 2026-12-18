@@ -663,6 +663,19 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
     if libraries:
         from WorkingLibraries import ReconcileLibraries
         ReconcileLibraries(documents,errors,output,Hash,Save)
+    if learning and current_challenge and report.get("hole_termination_challenge",{}).get("status")=="prepared":
+        try:
+            from Independent.WorkingHoleTermination import Attach as ValidateEnding
+            raw=(run/"Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("hole termination plan changed")
+            challenge=json.loads(raw)["hole_profiles"]["termination_challenge"]
+            outcome=ValidateEnding(learning,challenge,run,Save,Hash)
+            report["hole_termination_cycle"]=outcome
+            if outcome["status"]=="held":
+                errors["hole termination qualification"]=outcome["reason"]
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            errors["hole termination qualification"]=str(exc)[:280]
     if learning and current_challenge and report.get("hole_depth_challenge",{}).get("status")=="prepared":
         try:
             from Independent.WorkingHoleDepth import Attach as AttachDepth,Targets as DepthTargets

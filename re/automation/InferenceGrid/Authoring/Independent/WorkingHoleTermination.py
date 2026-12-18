@@ -6,6 +6,8 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
+here=Path(__file__).resolve().parent
+sys.path[:0]=[str(here),str(here.parent),str(here.parents[2])]
 from HoleTerminationTransfer import ReplayValidation
 from OperationFields import Require,ReadBytes
 from ProgressCapture import Read,Worktree

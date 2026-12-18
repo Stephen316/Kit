@@ -17,7 +17,6 @@ def Discover(profile,store_path,sources,revision,baseline,snapshot,build):
     try:
         Require(isinstance(profile,dict),"invalid termination profile")
         budget=profile.get("capture_budget");Require(type(budget) is int and 0<=budget<=2,"invalid termination budget")
-        if budget==0:return dict(status="held",reason="termination owner inactive; allowance must not be reset",capture_authorized=False)
         Require(isinstance(sources,list) and sources and len(set(sources))==len(sources) and all(Owner.Pin(s) for s in sources),"invalid working source roster")
         config=Path(profile["config"]).absolute();settings=Read(config,profile["sha256"])
         claims=(config.parent/"ProgressCapture").absolute();output=Path(profile["directory"]).absolute()
@@ -30,6 +29,7 @@ def Discover(profile,store_path,sources,revision,baseline,snapshot,build):
                 Require(path.resolve(strict=True)==path,"redirected termination claim");Owner.CheckFile(path)
                 Require(b'hole-termination:' not in path.read_bytes(),"termination claim exists without allowance")
             return dict(status="absent",capture_authorized=False)
+        if budget==0:return dict(status="held",reason="termination owner inactive; allowance must not be reset",capture_authorized=False)
         Require(manifest_path.exists(),"termination allowance lacks frozen manifest")
         manifest=Read(manifest_path);Require(isinstance(manifest,dict) and set(manifest)=={"prepared","sources"} and manifest["sources"]==sources,"termination working source roster changed")
         prepared=manifest["prepared"];plan=prepared["plan"];training=prepared["training"];pin=prepared["plan_sha256"]

@@ -60,13 +60,9 @@ def Run(profile,prepared,sources):
         Require(len(used)<prepared["budget"],"termination qualification fixed allowance exhausted")
         role=Owner.ROLES[len(used)];charge=Owner.Charge(profile,prepared,sources,role)
         Require(charge["status"]=="charged","termination role was not newly charged")
-        folder=Path(charge["folder"]);Owner.Check(profile,prepared,scope)
-        from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
-        def Check():Owner.Check(profile,prepared,scope)
-        reports=RunSolidBatch([charge["request"]["case"]],folder/"Native",scope["native"],Revision=prepared["revision"],WaitCheck=Check)
-        Check();Require(len(reports)==1,"termination batch returned an unexpected roster")
-        report=reports[0];ValidReport(report,folder,charge["request"]["case"])
-        Owner.WriteNew(folder/"Report.json",report);done=Owner.Complete(profile,prepared,sources,role)
+        from HoleCaptureOwner import Capture
+        Capture(Owner,profile,prepared,scope,charge,sources)
+        done=Owner.Complete(profile,prepared,sources,role)
         return dict(status="progress",stage="captured",role=role,receipt=done["receipt"],capture_authorized=False)
     except ERRORS as error:
         return dict(status="held",reason=str(error)[:300],capture_authorized=False)
