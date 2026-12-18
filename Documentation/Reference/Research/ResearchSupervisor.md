@@ -650,3 +650,11 @@ Use [working mate sources](../../Changes/Research/Inference/WorkingMateSources.m
 Inspect `hole_diameters` for direct stored radial dimensions and `diameter_owner` on corroborated scalar results. A conflicting value or location holds the learned field.
 
 [Working simple hole fields](../../Changes/Research/Inference/WorkingSimpleHoleFields.md) are attached on the feature timeline under `solidworks.research_simple_hole` when the end and dimension share one source, owner and sketch. The original feature definition and qualification metadata remain intact.
+
+Run RunSolidWorks.py on a supported simple-hole part and inspect
+`solidworks.research_simple_hole.placement` in the feature timeline.
+The center uses model millimetres and the unit bore axis points into material.
+A placement hold preserves independently decoded dimensions. These fields
+remain provisional. Fresh and resumed reads at 2fa209e202 recovered the
+same center and axis for blind and through-all controls. Both retained the
+SDK text-property warning.
