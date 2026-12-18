@@ -57,7 +57,7 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
-for label in ("tangent_qualification","hole_termination_cycle","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
+for label in ("tangent_projection","tangent_qualification","hole_termination_cycle","hole_termination_challenge","hole_depth_challenge","hole_depth_qualification","offset_qualification","offset_projection"):
     if data.get(label):
         rows.append("  "+label.replace("_"," ")+" "+json.dumps(data[label]))
 if data.get("assembly_challenge"):
@@ -171,6 +171,9 @@ for source, item in data["documents"].items():
         rows.append("  mirror comparison " + item["mirror_comparison"]["status"])
     for offset in item.get("offset_switches",[]):
         rows.append("  start offset reversal " + json.dumps(offset))
+    for key in ("tangent_projection","offset_projection"):
+        for field in item.get(key,{}).get("rows",[]):
+            rows.append("  "+key+" "+json.dumps(field))
     for switch in item.get("tangent_switches",[]):
         rows.append("  fillet tangent propagation " + json.dumps(switch))
     for direction in item.get("directions",[]):

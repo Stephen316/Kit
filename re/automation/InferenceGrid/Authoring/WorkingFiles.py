@@ -12,6 +12,34 @@ def Hash(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def LinkProjection(label,projected,documents,output,run,report,errors):
+    if projected:
+        report[label+"_projection"]=projected
+        if projected["status"]=="held":
+            errors[label+" projection"]=projected.get("reason","no working "+label+" matched the qualified scope")
+        if projected.get("artifact"):
+            raw=(run/projected["artifact"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=projected["sha256"]:
+                errors[label+" projection"]=label+" projection changed during attachment"
+            else:
+                targets=json.loads(raw)["sources"]
+                for doc in documents.values():
+                    rows=[r for r in targets.get(doc["sha256"],[]) if r["path"]==doc["source"]]
+                    if not rows:
+                        continue
+                    folder=output/doc["directory"]
+                    if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
+                            or Hash(folder/"document.json")!=doc["document"]
+                            or any(r["document"]!=doc["document"] for r in rows)):
+                        errors[doc["source"]]=label+" source binding changed"
+                        continue
+                    doc[label+"_projection"]=dict(rows=rows,artifact=projected["artifact"],sha256=projected["sha256"])
+                    Save(folder/"receipt.json",doc)
+                    for row in rows:
+                        if row["status"]=="held":
+                            errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),row["reason"]]))
+
+
 def LinkModels(documents,models,output,run,errors):
     for doc in documents.values():
         pin=doc["sha256"]
@@ -439,31 +467,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             elif qualification["status"]=="qualified_typed_switch":
                 from Independent.WorkingQualifiedOffset import Attach as ProjectOffset
                 projected=ProjectOffset(learning,comparison,qualification,documents,reader,run,Save,Hash)
-                if projected:
-                    report["offset_projection"]=projected
-                    if projected["status"]=="held":
-                        errors["offset projection"]=projected.get("reason","no working offset matched the qualified scope")
-                    if projected.get("artifact"):
-                        raw=(run/projected["artifact"]).read_bytes()
-                        if hashlib.sha256(raw).hexdigest()!=projected["sha256"]:
-                            errors["offset projection"]="offset projection changed during attachment"
-                        else:
-                            targets=json.loads(raw)["sources"]
-                            for doc in documents.values():
-                                rows=[r for r in targets.get(doc["sha256"],[]) if r["path"]==doc["source"]]
-                                if not rows:
-                                    continue
-                                folder=output/doc["directory"]
-                                if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
-                                        or Hash(folder/"document.json")!=doc["document"]
-                                        or any(r["document"]!=doc["document"] for r in rows)):
-                                    errors[doc["source"]]="offset source binding changed"
-                                    continue
-                                doc["offset_projection"]=dict(rows=rows,artifact=projected["artifact"],sha256=projected["sha256"])
-                                Save(folder/"receipt.json",doc)
-                                for row in rows:
-                                    if row["status"]=="held":
-                                        errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),row["reason"]]))
+                LinkProjection("offset",projected,documents,output,run,report,errors)
         Save(index,report)
     if learning and learning.get("radius_owner"):
         from WorkingTangent import Attach,Fixture
@@ -483,7 +487,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             if challenge["status"]=="held":
                 errors["tangent challenge"]=challenge.get("reason","no complete disjoint tangent control set")
             Save(index,report)
-    if learning and (report.get("tangent_comparison") or learning.get("tangent_validation_owner")):
+    if learning and (report.get("tangent_comparison") or learning.get("tangent_validation_owner")
+                     or any(doc.get("tangent_switches") for doc in documents.values())):
         from Independent.WorkingTangentValidationDispatch import Attach as QualifyTangent
         validation=QualifyTangent(learning,report.get("tangent_comparison"),run,Save,Hash,
             dispatch=(learning.get("tangent_validation_owner") or {}).get("automatic") is True)
@@ -491,6 +496,9 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             report["tangent_qualification"]=validation
             if validation["status"]=="held":
                 errors["tangent qualification"]=validation["reason"]
+        from Independent.WorkingQualifiedTangent import Attach as ProjectTangent
+        projected=ProjectTangent(learning,report.get("tangent_comparison"),validation,documents,reader,run,Save,Hash)
+        LinkProjection("tangent",projected,documents,output,run,report,errors)
         Save(index,report)
     current_challenge=None
     if requests:

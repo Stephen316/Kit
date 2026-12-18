@@ -33,3 +33,5 @@ The shared offset replay reproduced evidence SHA-256
 `eab4f720f1188f2f1f46cb327c45c29bd79db0b71c77571ea2cc2006b46348b3`.
 Fresh tangent discovery and the three genuine qualification reports remain
 pending.
+
+WorkingFiles now attaches tangent results after independent validation. RunSolidWorks displays linked projection rows. A scratch check with a strict part document and simulated held rows preserved both projection holds. Without a qualification receipt the tangent path remained held.
