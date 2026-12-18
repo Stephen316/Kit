@@ -45,3 +45,7 @@ pinned capture checkout before exposing a support candidate.
 The [frozen plan discovery](../../../Changes/Research/HoleSupportPlanDiscovery.md)
 keeps the original qualification controls after owner claims appear and holds
 incomplete reservations rather than selecting replacement controls.
+
+The [qualified working support binder](../../../Changes/Research/WorkingQualifiedHoleSupportBinding.md)
+can attach a provisional support receipt to the exact serialized document after
+the cycle has revalidated its qualification; it does not rewrite the document.
