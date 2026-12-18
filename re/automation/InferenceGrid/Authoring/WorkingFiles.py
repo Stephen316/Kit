@@ -143,6 +143,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     merges=[]
     offset_switches=[]
     tangent_switches=[]
+    midplane_extents={}
     plane_extents={}
     directed_depths={}
     directions=[]
@@ -220,6 +221,20 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                     directed_depths[step.id]=pair
                 except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,AttributeError,IndexError) as exc:
                     directed_depths[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
+            if attrs.get("termination_code")==6 and not step.suppressed:
+                try:
+                    from BossMidplaneDepth import Project as Midplane
+                    extent=Midplane(source,expected,attrs["native_object_id"])
+                    if extent["status"]=="provisional":
+                        fields=extent["fields"]
+                        if (fields["owner_name"]!=step.name or fields["profile_id"]!=attrs["profile_native_id"]
+                                or fields["total_depth"]["millimetres"]!=attrs["length_mm"]
+                                or fields["reverse_direction"] is not state["fields"]["reverse_direction"]
+                                or state["fields"]["symmetric"] is not True):
+                            raise ValueError("midplane depth or direction differs from the feature")
+                    midplane_extents[step.id]=extent
+                except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                    midplane_extents[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
             if attrs.get("termination_code")==4:
                 try:
                     from UpToPlaneEnd import Project
@@ -257,12 +272,13 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for owner,pair in thin_extents.items():
             if pair["status"]=="held":
                 findings.append(dict(code="thin_extent_held",message=owner+" "+pair["reason"],severity="warning"))
-    if directed_depths or plane_extents:
+    if directed_depths or plane_extents or midplane_extents:
         from dataclasses import replace
         from interchange.Core.Common import FreezeMapping
         steps=[]
         for step in doc.feature_timeline:
             for key,records,status in (("solidworks.research_two_direction",directed_depths,"provisional"),
+                                       ("solidworks.research_midplane_extent",midplane_extents,"provisional"),
                                        ("solidworks.research_plane_extent",plane_extents,"provisional_extent")):
                 pair=records.get(step.id,{})
                 if pair.get("status")==status:
@@ -278,7 +294,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

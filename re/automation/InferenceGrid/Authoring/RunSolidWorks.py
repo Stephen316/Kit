@@ -220,6 +220,10 @@ for source, item in data["documents"].items():
         rows.append("  boss direction " + json.dumps(direction))
     for merge in item.get("merge_results",[]):
         rows.append("  boss merge " + json.dumps(merge))
+    for owner,extent in item.get("midplane_extents",{}).items():
+        value=(str(extent["fields"]["axial_interval_mm"])+" mm" if extent["status"]=="provisional"
+               else "held "+extent["reason"])
+        rows.append("  symmetric boss interval "+owner+" "+value)
     for owner,extent in item.get("plane_extents",{}).items():
         value=(str(extent["fields"]["extent_mm"])+" mm" if extent["status"]=="provisional_extent"
                else "held "+extent["reason"])
