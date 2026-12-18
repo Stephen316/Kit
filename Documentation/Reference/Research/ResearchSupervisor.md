@@ -658,3 +658,11 @@ A placement hold preserves independently decoded dimensions. These fields
 remain provisional. Fresh and resumed reads at 2fa209e202 recovered the
 same center and axis for blind and through-all controls. Both retained the
 SDK text-property warning.
+
+Strict RunSolidWorks.py reads record the SDK empty-manager information
+message in `recovered_diagnostics` after attaching verified empty file,
+cut-list and configuration scopes. The original document diagnostic remains.
+Only this exact resolved message leaves the retry queue. At 944805aa34
+the blind and through-all controls both completed fresh and resumed reads
+with exit zero and no pending retries with learning disabled. Native
+qualification and publication remain separate.
