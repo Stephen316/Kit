@@ -98,7 +98,7 @@ def MeasureThin(row,feature,raw,pin):
             and pair["fields"]==fields and fields["profile_id"]==attrs["profile_native_id"]
             and attrs["length_mm"]==fields["axial_depth"]["millimetres"] and not row["suppressed"],
             "working and frozen thin owners differ")
-    Require(feature["type"]==attrs["native_type"]=="Extrusion" and native["kind"]=="extrude"
+    Require(feature["type"]=="ExtruThin" and attrs["native_type"]=="Extrusion" and native["kind"]=="extrude"
             and native["both_directions"] is False and native["thin"] is True
             and native["end1"]==native["from_type"]==0 and native["offset_m"]==0
             and native["thin_type"]==fields["wall_mode"]
