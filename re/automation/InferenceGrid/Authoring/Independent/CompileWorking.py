@@ -283,7 +283,7 @@ def Compile(spec, requests, db):
     extrusions={}
     comparisons={k:v for k,v in output.items() if v.get("mode")=="competing_controls"}
     if comparisons:
-        from ExtrusionDimensions import Fit, Challenge, Project, Shared
+        from ExtrusionDimensions import Fit, Challenge, Project, Shared, ChallengeWorking
         training={k:v.get("comparison",{}).get("observations",[]) for k,v in comparisons.items()}
         from BlindExtrusionControls import Discover
         findings=[f for entry in comparisons.values() for f in entry["findings"]]
@@ -359,6 +359,16 @@ def Compile(spec, requests, db):
                 targets[pin]=Project(path,pin,models,shared)
             except (ValueError,KeyError,TypeError,OSError,RuntimeError,ImportError) as exc:
                 targets[pin]=[dict(status="held",reason=str(exc)[:180])]
+        rejected=ChallengeWorking(models,targets,timelines,inputs,spec)
+        if rejected:
+            shared=Shared(models,training,tests)
+            for items in targets.values():
+                for item in items:
+                    if item.get("candidate") in rejected:
+                        item["reason"]="working measurement contradicted dimension mapping"
+                    if "shared_candidates" in item:
+                        del item["shared_candidates"]
+                        item["reason"]="shared dimension mapping requires replay after counterexample"
         blind_evidence=digest(blind)
         shapes=[v["shape"] for items in targets.values() for v in items
                 if v.get("shape")==[320,0,0,["D1"]]]

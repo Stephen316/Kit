@@ -118,3 +118,36 @@ def Project(path, pin, models, shared):
         except (ValueError,KeyError,TypeError) as exc:
             result["reason"]=str(exc)[:180]
     return results
+
+
+def ChallengeWorking(models,targets,timelines,inputs,spec):
+    """Use only the training-owned native checkpoint for the same working bytes."""
+    failures={}
+    for pin,rows in targets.items():
+        timeline=timelines.get(pin,{})
+        if (timeline.get("status")!="measured_subset" or timeline.get("source")!=pin
+                or timeline.get("baseline")!=spec["baseline"] or timeline.get("build")!=spec["build"]
+                or timeline["document"]!=inputs[pin]["document_sha256"]):
+            continue
+        for row in rows:
+            recipe=row.get("candidate")
+            if not recipe or timeline["recipe"]!=recipe:
+                continue
+            check=timeline["typed_checks"].get(row["owner"],{})
+            if check.get("status")!="training_replay_match" or check["publication"] is not False:
+                continue
+            native=check["fields"].get("native_metres",{})
+            if not row["fields"] or not set(row["fields"])<=native.keys():
+                continue
+            mismatch=sorted(key for key,field in row["fields"].items() if field["value"]!=native[key])
+            proof={k:timeline[k] for k in ("source","document","baseline","build","checkpoint","native","training_case")}
+            row["training_comparison"]=dict(proof,owner=row["owner"],native_metres=native,
+                status="counterexample" if mismatch else "training_replay_match",differences=mismatch,
+                registry_admission=False,publication=False)
+            row["reason"]="independent qualification required"
+            if mismatch:
+                failures.setdefault(recipe,set()).add(pin)
+    for model in models:
+        if model["recipe"] in failures:
+            model.update(status="held",working_counterexamples=sorted(failures[model["recipe"]]))
+    return failures

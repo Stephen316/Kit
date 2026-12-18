@@ -76,15 +76,39 @@ def MeasureTyped(row,peer,feature):
     depth=Length("length",native["depth1_m"])
     Require(typed.length.unit=="mm" and typed.length.value==depth and type(native["reverse_direction"]) is bool
             and typed.reversed is definition["reversed"] is native["reverse_direction"],"different depth or direction")
-    fields=dict(depth_mm=depth,reverse_direction=typed.reversed)
+    fields=dict(depth_mm=depth,reverse_direction=typed.reversed,native_metres={"depth1_m":native["depth1_m"]})
     if native["from_type"]==3:
         Require(type(native["offset_reverse"]) is bool and native["offset_m"]>0,"invalid native offset")
         signed=Length("offset",native["offset_m"]*(-1 if native["offset_reverse"] else 1))
         Require(typed.offset.unit=="mm" and typed.offset.value==signed,"different retained offset")
+        fields["native_metres"]["offset_m"]=native["offset_m"]
         fields.update(signed_offset_mm=signed,offset_reverse=native["offset_reverse"])
     else:
         Require(native["offset_m"]==0 and typed.offset is definition["offset"] is None,"unexpected offset")
     return fields
+
+
+def MeasurePair(row,feature,raw,pin):
+    from BossTwoDirectionDepth import Extract
+    attrs=row["attributes"]
+    pair=attrs["solidworks.research_two_direction"]
+    native=feature["operation"]
+    fields=Extract(raw,attrs["native_object_id"])
+    Require(pair["source"]==pin and pair["status"]=="provisional" and pair["publication"] is False
+            and pair["fields"]==fields and fields["owner_name"]==row["name"]
+            and fields["profile_id"]==attrs["profile_native_id"] and not row["suppressed"],
+            "working and frozen two-direction owners differ")
+    Require(feature["type"]==attrs["native_type"]=="Extrusion" and native["kind"]=="extrude"
+            and native["both_directions"] is True and native["thin"] is False
+            and native["end1"]==native["end2"]==native["from_type"]==0 and native["offset_m"]==0
+            and fields["direction"]["reverse_direction"] is native["reverse_direction"],
+            "different native two-direction state")
+    lengths={}
+    for side,key in (("first","depth1_m"),("second","depth2_m")):
+        Require(type(native[key]) in (int,float) and fields[side]["metres"]==native[key],
+                "different native "+side+" depth")
+        lengths[key]=native[key]
+    return dict(native_metres=lengths,reverse_direction=native["reverse_direction"])
 
 
 def Compare(pin,binding,spec,record,rows,db,training):
@@ -132,7 +156,13 @@ def Compare(pin,binding,spec,record,rows,db,training):
         if any(feature[k] for k in ("suppressed","error_code","warning")):
             held[key]="native feature inactive or unhealthy"
             continue
-        if (row["definition"] or {}).get("$type") in ("HoleFeature","ExtrusionFeature"):
+        if "solidworks.research_two_direction" in attrs:
+            try:
+                fields=MeasurePair(row,feature,sample["raw"],pin)
+                typed_checks[key]=dict(status="training_replay_match",fields=fields,publication=False)
+            except (TypeError,KeyError,AttributeError,ValueError,OverflowError,ImportError,RuntimeError) as exc:
+                typed_checks[key]=dict(status="held",reason=str(exc)[:180],publication=False)
+        elif (row["definition"] or {}).get("$type") in ("HoleFeature","ExtrusionFeature"):
             try:
                 fields=MeasureTyped(row,peer,feature)
                 typed_checks[key]=dict(status="training_replay_match",fields=fields,publication=False)

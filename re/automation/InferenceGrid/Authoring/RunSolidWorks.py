@@ -181,6 +181,11 @@ for source, item in data["documents"].items():
                     str(len(timeline.get("matches",{}))) + " matched " + timeline.get("reason",""))
         for owner,check in timeline.get("typed_checks",{}).items():
             rows.append("  typed operation " + owner + " " + json.dumps(check))
+    for candidate in item.get("extrusion_candidates",[]):
+        if "training_comparison" in candidate:
+            comparison=candidate["training_comparison"]
+            rows.append("  extrusion "+candidate["owner"]+" "+comparison["status"]+" "+
+                        json.dumps(comparison["native_metres"])+" held "+candidate["reason"])
     if "measured_boss" in item:
         boss=item["measured_boss"]
         if boss["status"]=="native_field_match":
@@ -198,6 +203,10 @@ for source, item in data["documents"].items():
             rows.append("  "+key+" "+json.dumps(field))
     for switch in item.get("tangent_switches",[]):
         rows.append("  fillet tangent propagation " + json.dumps(switch))
+    for owner,pair in item.get("directed_depths",{}).items():
+        value=(" and ".join(str(pair["fields"][side]["millimetres"])+" mm" for side in ("first","second"))
+               if pair["status"]=="provisional" else pair["reason"])
+        rows.append("  boss depths "+owner+" "+pair["status"]+" "+value)
     for direction in item.get("directions",[]):
         rows.append("  boss direction " + json.dumps(direction))
     for merge in item.get("merge_results",[]):

@@ -143,6 +143,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     merges=[]
     offset_switches=[]
     tangent_switches=[]
+    directed_depths={}
     directions=[]
     mirror=None
     if strict and source.suffix.lower()==".sldprt":
@@ -201,9 +202,23 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 merges.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
             try:
                 from BossDirectionState import Project as Direction
-                directions.append(Direction(source,expected,attrs["native_object_id"]))
+                state=Direction(source,expected,attrs["native_object_id"])
+                directions.append(state)
             except (ValueError,TypeError,KeyError,ImportError,OSError) as exc:
                 directions.append(dict(status="held",reason=str(exc)[:240],owner=step.id))
+                state={}
+            if state.get("fields",{}).get("both_directions") and not step.suppressed:
+                try:
+                    from BossTwoDirectionDepth import Project as ReadDepths
+                    pair=ReadDepths(source,expected,attrs["native_object_id"])
+                    if pair["status"]=="provisional":
+                        values=pair["fields"]
+                        if (values["owner_name"]!=step.name or values["profile_id"]!=attrs["profile_native_id"]
+                                or any(state["fields"][k]!=v for k,v in values["direction"].items())):
+                            raise ValueError("two-direction profile or end owner differs")
+                    directed_depths[step.id]=pair
+                except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,AttributeError,IndexError) as exc:
+                    directed_depths[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
             if attrs.get("termination_code")==4:
                 try:
                     from UpToPlaneEnd import Project
@@ -219,6 +234,19 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
                 mirror=dict(status="source_only",fields=fields,native_acceptance="not_established")
             except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError) as exc:
                 mirror=dict(status="held",reason=str(exc)[:240])
+    if directed_depths:
+        from dataclasses import replace
+        from interchange.Core.Common import FreezeMapping
+        key="solidworks.research_two_direction"
+        steps=[]
+        for step in doc.feature_timeline:
+            pair=directed_depths.get(step.id,{})
+            if pair.get("status")=="provisional":
+                if key in step.attributes:
+                    raise ValueError("two-direction depths already attached")
+                step=replace(step,attributes=FreezeMapping({**step.attributes,key:pair}))
+            steps.append(step)
+        doc=replace(doc,feature_timeline=tuple(steps))
     bound_holes={}
     if hole_ends:
         from WorkingHoleFields import Attach as BindHoles
@@ -226,7 +254,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
