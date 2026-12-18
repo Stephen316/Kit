@@ -620,3 +620,5 @@ Working runs with automatic learning show [local hole geometry and offset challe
 Set learning.assembly_staging_host to the path and sha256 of a serial fresh-process host in the working configuration. Inspect assembly_challenge.controller in Documents.json for the durable queue and attempts. Resume the original run with --resume. Staging grants no native allowance. See [assembly staging](../../Changes/Research/Inference/AssemblyStateController.md).
 
 Use [assembly reservation](../../Changes/Research/Inference/AssemblyReservation.md) for a fixed four-case owner policy. Individual batch charges are rejected for this queue.
+
+The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHandoff.md) attaches a pre-existing fixed policy through learning.assembly_staging_host.owner_policy. With no policy configured the runner only stages jobs.
