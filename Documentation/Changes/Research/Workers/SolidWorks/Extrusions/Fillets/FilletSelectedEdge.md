@@ -11,4 +11,4 @@ Both pinned SDKs matched the native selection endpoints exactly on 30 retained s
 - Working reader `9a69314af94f9a928fee8829eb5d3a48f636e751` proof SHA-256 `3dba26f72cd256d2e5c39413885856ebab958479ff48800c458ec3b286d3c57e`.
 - Frozen reader `4a5b2156bb94a93b696080f55a1436f877cd62a3` proof SHA-256 `0faff2e546aee1dba07fb1b435a85a3d1a183ddd31b78e5743b63cf22de06221`.
 
-The retained controls used the same corner and positive-Z seed. Independent retargeting controls, tangent-chain expansion, other fillet and seed families, and target CAD acceptance are open. This task made no vendor calls. [Separate edited edge records](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/FilletSelectionEdgeCanBeMaterializedAgain.md).
+The retained controls used the same corner and positive-Z seed. Independent retargeting controls, tangent-chain expansion, other fillet and seed families, and target CAD acceptance are open. This task made no vendor calls. [Separate edited edge records](../../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/FilletSelectionEdgeCanBeMaterializedAgain.md).

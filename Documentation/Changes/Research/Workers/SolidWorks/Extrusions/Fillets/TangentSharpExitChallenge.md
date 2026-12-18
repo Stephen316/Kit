@@ -35,4 +35,4 @@ inventory was unchanged. Evidence SHA-256 was
 `72d6fe48c5a2accbe4c4064810897efaff2eb975ef96cd5c42b5b7591713bb7a`.
 The native sharp-exit measurements remain pending.
 
-See [the skewed continuation witness](../../../../../Gotchas/Research/Supervisor/CaptureGuard/Offsets/TangentSkewedContinuationWitness.md).
+See [the skewed continuation witness](../../../../../../Gotchas/Research/Supervisor/CaptureGuard/Offsets/TangentSkewedContinuationWitness.md).

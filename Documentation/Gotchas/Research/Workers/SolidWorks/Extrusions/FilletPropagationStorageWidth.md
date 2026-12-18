@@ -6,4 +6,4 @@ The byte follows the local `f870` list, so radius edits can shift it
 relative to the feature start. Bind the typed owner and list before
 reading the byte.
 
-See the [loader-backed comparison](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/FilletTangentPropagation.md).
+See the [loader-backed comparison](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md).

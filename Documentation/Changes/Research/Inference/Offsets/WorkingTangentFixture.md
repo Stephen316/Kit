@@ -12,7 +12,7 @@ The working summary records the proposal and request digests. With no fixture
 owner configured, it records a held request. Unattended capture requires
 `dispatch=True` at the working entry point, `learning.tangent_owner.automatic`
 set to `true`, and the one-slot owner and guard allowances required by the
-[owned tangent fixture capture procedure](../../Workers/SolidWorks/Extrusions/OwnedTangentFilletCapture.md).
+[owned tangent fixture capture procedure](../../Workers/SolidWorks/Extrusions/Fillets/OwnedTangentFilletCapture.md).
 The fixture owner uses the proposal's pinned guard configuration. Capture and
 receipt replay remain under the owned dispatcher. The working bridge grants
 no rule qualification or publication authority.

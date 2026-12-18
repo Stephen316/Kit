@@ -90,15 +90,15 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
-[Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
+[Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
 
-[Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
+[Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
 
-The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
+The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
 
 The [working tangent fixture bridge](../../Changes/Research/Inference/Offsets/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
 
-The [sharp-exit tangent counterexample](../../Changes/Research/Workers/SolidWorks/Extrusions/TangentSharpExitChallenge.md) checks whether an established tangent chain stops at a subsequent sharp junction.
+The [sharp-exit tangent counterexample](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/TangentSharpExitChallenge.md) checks whether an established tangent chain stops at a subsequent sharp junction.
 
 The [working tangent switch comparison](../../Changes/Research/Inference/Offsets/WorkingTangentComparison.md) ranks frozen bit candidates against sealed ordinary fillet controls.
 

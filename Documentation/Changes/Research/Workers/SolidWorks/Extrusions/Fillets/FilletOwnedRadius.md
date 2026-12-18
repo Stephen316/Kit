@@ -11,4 +11,4 @@ Both pinned SDKs matched 30 retained saves from six disjoint native cases, with 
 - Working reader `9a69314af94f9a928fee8829eb5d3a48f636e751` proof SHA-256 `0f6f446e59bc94cf363252dd5752d8b1568492fc5cf61193193066b3a7900d05`.
 - Frozen reader `4a5b2156bb94a93b696080f55a1436f877cd62a3` proof SHA-256 `eb36726e5d3266484ead0dfcdaa8b781674d46ede12049e3c6cbf0134610861d`.
 
-The retained controls selected one vertical edge on a rectangular seed. Archive-to-native edge correspondence, adjacent-chain effects, other fillet modes, and target CAD acceptance are open. This task made no vendor calls. [Modern radius-list ownership](../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/FilletModernRadiusList.md).
+The retained controls selected one vertical edge on a rectangular seed. Archive-to-native edge correspondence, adjacent-chain effects, other fillet modes, and target CAD acceptance are open. This task made no vendor calls. [Modern radius-list ownership](../../../../../../Gotchas/Research/Workers/SolidWorks/Extrusions/FilletModernRadiusList.md).

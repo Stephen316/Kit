@@ -10,4 +10,4 @@ measure the signed transverse distance to that edge. The native receipt
 retains the cylinder parameters so offline comparison can recalculate the
 classification. A missing continuation counts only after fresh reopening
 establishes an actual smooth-entry blend. See the [sharp-exit
-counterexample](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/TangentSharpExitChallenge.md).
+counterexample](../../../../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/TangentSharpExitChallenge.md).
