@@ -69,3 +69,10 @@ KFaceEditBuilders["surface-extend"]={"applications":("solidworks",),"modes":("qu
     "native_fields":{"distance_mm":("ExtendSurfaceFeature","surface.distance")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":("Linear extension.",),"written_edit":("distance_mm",20),
     "written_recipe_sha256":"eb7c7e67af2e4e8d1e014c944698721496f0faf0965a9256699320d20048cd42"}
+
+KFaceEditBuilders["thicken"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_rectangle",
+    "operation":"thicken_surface","extent":"none","effect":"none","seed":"surface",
+    "defaults":{"thickness_mm":2},"units":{"thickness_mm":"mm"},"domains":{"thickness_mm":(2.0,3.0)},
+    "native_fields":{"thickness_mm":("ThickenFeature","surface.thickness")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":("Both sides.",),"written_edit":("thickness_mm",3),
+    "written_recipe_sha256":"c161cbde6f9d65d0174863b9fde679ecc3d15f945ca7b450c31299b1ddceca5c"}

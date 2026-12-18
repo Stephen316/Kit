@@ -3149,3 +3149,5 @@ The `surface-planar` qualification route records a sketch-bounded planar sheet a
 The `surface-offset` qualification route records a pinned seed sheet, its typed offset source, and both sheet boundaries after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/OffsetSurfaceQualification.md).
 
 The `surface-extend` qualification route records a pinned seed sheet, the selected edge and typed extension, and the resulting sheet after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ExtendSurfaceQualification.md).
+
+The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ThickenSurfaceQualification.md).

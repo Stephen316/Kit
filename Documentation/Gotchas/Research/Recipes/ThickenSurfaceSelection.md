@@ -1,0 +1,3 @@
+# Thicken surface selection
+
+The native thicken-boss API requires a surface body selected with mark 1. Its reopened `IThickenFeatureData.Surface` is an `IBody2`, not an individual face. The capture records that body's planar face and owner and verifies the resulting solid separately; it does not count a retained hidden sheet as another visible solid. Native side and visibility behavior remain unverified. See the [thicken API](https://help.solidworks.com/2020/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~FeatureBossThicken.html) and [surface property](https://help.solidworks.com/2023/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IThickenFeatureData~Surface.html).
