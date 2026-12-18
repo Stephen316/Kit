@@ -83,9 +83,10 @@ public sealed partial class SolidWorksCapture
                 return value;
             }
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
-            Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
-                && options.ContainsKey("variant"),"Invalid written native case options");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body","hole-depth-qualification","hole-support-qualification"}.Contains(written),"Unsupported written native recipe");
+            string HoleControl=written=="hole-depth-qualification"?"hole_depth_mm":written=="hole-support-qualification"?"seed_height_mm":null;
+            Check(options.Count==(HoleControl==null?4:5) && options.ContainsKey("basis") && options.ContainsKey("direction")
+                && options.ContainsKey("variant") && (HoleControl==null || options.ContainsKey(HoleControl)),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
             CheckProgram(MapValue(programValue));
@@ -131,7 +132,7 @@ public sealed partial class SolidWorksCapture
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported neutral draft variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg").Equals(NumberValue(DraftOperation,"angle_deg")),"Draft parameter roster or binding differs");
             }
-            if(written=="hole-simple") {
+            if(written=="hole-simple" || HoleControl!=null) {
                 var HoleOperation=MapValue(MapValue(options["program"])["operation"]);
                 Check(TextValue(HoleOperation,"kind")=="simple_hole","Simple hole operation differs from its written recipe");
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Hole seed requires XY positive orientation");
@@ -139,6 +140,9 @@ public sealed partial class SolidWorksCapture
                 Check(parameters.Count==1 && parameters.ContainsKey("diameter_mm"),"Unsupported hole parameter roster");
                 Check(NumberValue(parameters,"diameter_mm").Equals(NumberValue(HoleOperation,"diameter_mm")),"Hole parameter binding differs");
                 Check((TextValue(MapValue(HoleOperation["end"]),"kind")=="through_all")==((string)options["variant"]=="through-all"),"Hole end differs from its selected variation");
+                if(HoleControl=="hole_depth_mm") Check((string)options["variant"]=="baseline" && TextValue(MapValue(HoleOperation["end"]),"kind")=="blind"
+                    && NumberValue(options,HoleControl).Equals(NumberValue(MapValue(HoleOperation["end"]),"depth1_mm")),"Hole depth control differs from its blind end");
+                if(HoleControl=="seed_height_mm") Check(NumberValue(options,HoleControl).Equals(NumberValue(MapValue(MapValue(options["program"])["seed"]),"height_mm")),"Hole support control differs from its seed");
             }
             if(written=="chamfer-angle-distance") {
                 Check(TextValue(MapValue(MapValue(programValue)["operation"]),"kind")=="chamfer","Chamfer operation differs from its written recipe");
