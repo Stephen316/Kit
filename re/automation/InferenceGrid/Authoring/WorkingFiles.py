@@ -88,6 +88,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     holes=[]
     hole_ends={}
     hole_supports={}
+    hole_placements={}
     hole_diameters={}
     if strict and source.suffix.lower()==".sldprt":
         from interchange.history import HoleFeature
@@ -138,6 +139,11 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         for step in doc.feature_timeline:
             attrs=step.attributes
             if step.id in holes:
+                try:
+                    from SketchHoleWorldPlacement import Project as HolePlacement
+                    hole_placements[step.id]=HolePlacement(source,expected,attrs["native_object_id"])
+                except (ValueError,TypeError,KeyError,ImportError,OSError,RuntimeError,IndexError,AttributeError) as exc:
+                    hole_placements[step.id]=dict(status="held",reason=str(exc)[:240],publication=False)
                 try:
                     from SketchHoleDiameterSpec import Project as HoleDiameter
                     diameter=HoleDiameter(source,expected,attrs["native_object_id"])
@@ -203,11 +209,11 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     bound_holes={}
     if hole_ends:
         from WorkingHoleFields import Attach as BindHoles
-        doc,bound_holes=BindHoles(doc,hole_ends,hole_diameters,hole_supports)
+        doc,bound_holes=BindHoles(doc,hole_ends,hole_diameters,hole_supports,hole_placements)
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_diameters":hole_diameters}))
+    print(json.dumps({"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):

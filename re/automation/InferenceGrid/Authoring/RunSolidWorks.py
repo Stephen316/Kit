@@ -96,6 +96,10 @@ for source, item in data["documents"].items():
         rows.append("  saved mass cache " + item["mass_cache"]["status"] + " " + json.dumps(item["mass_cache"]["fields"]))
     for candidate in item.get("radius_candidates",[]):
         rows.append("  fillet " + candidate["status"] + " " + json.dumps(candidate))
+    for owner,pose in item.get("hole_placements",{}).items():
+        value=("center mm "+str(pose["center_world_mm"])+" axis "+str(pose["axis_world"])
+               if pose["status"]=="provisional" else pose["reason"])
+        rows.append("  saved hole placement "+owner+" "+pose["status"]+" "+value)
     for owner,diameter in item.get("hole_diameters",{}).items():
         value=str(diameter["fields"]["diameter_mm"])+" mm" if diameter["status"]=="provisional" else diameter["reason"]
         rows.append("  saved hole diameter "+owner+" "+diameter["status"]+" "+value)
