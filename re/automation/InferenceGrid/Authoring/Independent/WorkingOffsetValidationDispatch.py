@@ -28,6 +28,7 @@ from WorkingTangentDispatch import CapturePinned, Present
 ALLOWANCE = "OffsetValidationAllowance.json"
 LEDGER = "OffsetValidationAttempts.sqlite3"
 SLOTS = range(len(MATRIX))
+LABEL = "offset validation"
 
 
 def Policy(learning, profile):
@@ -50,83 +51,85 @@ def Policy(learning, profile):
     return directory, config, settings, policy
 
 
-def Discovery(run, summary):
-    path = run / COMPARISON
+def Discovery(run, summary, *, comparison=COMPARISON, challenge=PROPOSAL, label="offset"):
+    path = run / comparison
     if not Present(path):
         return None
     raw = ReadBytes(path, 16 * 1024 * 1024)
     pin = sha256(raw).hexdigest()
     if summary and summary["status"] == "compared":
-        Require(summary["sha256"] == pin, "offset discovery receipt changed before validation dispatch")
+        Require(summary["sha256"] == pin, f"{label} discovery receipt changed before validation dispatch")
     if json.loads(raw)["status"] != "compared":
         return None
-    proposal = run / PROPOSAL
+    proposal = run / challenge
     original = ReadBytes(proposal, 1024 * 1024).decode("utf-8") if Present(proposal) else None
     return dict(raw=raw.decode("utf-8"), sha256=pin, proposal=original)
 
 
-def CheckQualification(learning, run, save, digest_file, discovery):
+def CheckQualification(learning, run, save, digest_file, discovery, *, qualify=Qualify, comparison=COMPARISON,
+                       challenge=PROPOSAL, artifact=ARTIFACT, label="offset"):
     raw = discovery["raw"].encode("utf-8")
-    Require(sha256(raw).hexdigest() == discovery["sha256"], "frozen offset discovery changed")
-    with TemporaryDirectory(prefix="OffsetQualification-", dir=run.parent) as temp:
+    Require(sha256(raw).hexdigest() == discovery["sha256"], f"frozen {label} discovery changed")
+    with TemporaryDirectory(prefix=artifact.removesuffix(".json") + "-", dir=run.parent) as temp:
         staging = Path(temp)
-        WriteNew(staging / COMPARISON, raw)
+        WriteNew(staging / comparison, raw)
         if discovery["proposal"] is not None:
-            WriteNew(staging / PROPOSAL, discovery["proposal"].encode("utf-8"))
-        summary = Qualify(learning, dict(status="compared", sha256=discovery["sha256"]), staging, save, digest_file)
+            WriteNew(staging / challenge, discovery["proposal"].encode("utf-8"))
+        summary = qualify(learning, dict(status="compared", sha256=discovery["sha256"]), staging, save, digest_file)
         Require("sha256" in summary, summary["reason"])
-        proof = ReadBytes(staging / ARTIFACT, 16 * 1024 * 1024)
-        Require(sha256(proof).hexdigest() == summary["sha256"], "offset qualification receipt changed")
+        proof = ReadBytes(staging / artifact, 16 * 1024 * 1024)
+        Require(sha256(proof).hexdigest() == summary["sha256"], f"{label} qualification receipt changed")
         return summary, json.loads(proof)
 
 
-def Publish(run, save, digest_file, summary, full, dispatch):
-    path = run / ARTIFACT
+def Publish(run, save, digest_file, summary, full, dispatch, *, artifact=ARTIFACT, label="offset"):
+    path = run / artifact
     prior = json.loads(ReadBytes(path)) if Present(path) else None
     if prior and prior.get("reports"):
-        Require(prior == full, "sealed offset qualification changed")
+        Require(prior == full, f"sealed {label} qualification changed")
     elif prior != full:
         save(path, full)
     return dict(summary, sha256=digest_file(path), dispatch=dispatch)
 
 
-def FrozenPlan(qualification, run, config, settings, policy):
+def FrozenPlan(qualification, run, config, settings, policy, *, folder="OffsetValidation", filename=PLAN,
+               marker=PLAN_PIN, holdout=HoldoutRequest, label=LABEL):
     scope = qualification["scope"]
     Require(scope["config"] == policy["config_sha256"] and scope["capture_revision"] == settings["capture_revision"]
             and scope["baseline"] == policy["baseline"] and scope["build"] == policy["build"],
-            "offset validation scope differs from the fixed allowance")
+            f"{label} scope differs from the fixed allowance")
     identity = digest(scope)
     path = Canonical(qualification["plan"]["path"])
-    expected = run.parent.parent / "Rules" / "OffsetValidation" / identity / PLAN
+    expected = run.parent.parent / "Rules" / folder / identity / filename
     pin = qualification["plan"]["sha256"]
-    Require(path == expected.absolute() and Read(path.with_name(PLAN_PIN)) == dict(scope=identity, plan_sha256=pin),
-            "offset validation reservation does not belong to this working home")
+    Require(path == expected.absolute() and Read(path.with_name(marker)) == dict(scope=identity, plan_sha256=pin),
+            f"{label} reservation does not belong to this working home")
     plan = Read(path, pin)
-    Require(plan["scope"] == scope and len(plan["cases"]) == len(SLOTS), "offset qualification plan changed")
+    Require(plan["scope"] == scope and len(plan["cases"]) == len(SLOTS), f"{label} plan changed")
     ctx = SimpleNamespace(config=settings, guard=config.parent, snapshot=scope["snapshot"])
-    requests = [HoldoutRequest(plan, slot, ctx) for slot in SLOTS]
-    Require(len({ClaimName(normal) for _, normal in requests}) == len(SLOTS), "offset validation cases share a native claim")
+    requests = [holdout(plan, slot, ctx) for slot in SLOTS]
+    Require(len({ClaimName(normal) for _, normal in requests}) == len(SLOTS), f"{label} cases share a native claim")
     return requests
 
 
-def Initialize(directory, allowance):
-    Require(not any(directory.iterdir()), "offset validation allowance requires an empty owner directory")
+def Initialize(directory, allowance, *, marker=ALLOWANCE, ledger=LEDGER, label=LABEL):
+    Require(not any(directory.iterdir()), f"{label} allowance requires an empty owner directory")
     raw = Serialize(allowance)
-    WriteNew(directory / ALLOWANCE, raw)
-    with closing(OpenOwner(directory / LEDGER)) as db, Transaction(db):
+    WriteNew(directory / marker, raw)
+    with closing(OpenOwner(directory / ledger)) as db, Transaction(db):
         db.execute("CREATE TABLE allowance (pin TEXT NOT NULL)")
         db.execute("INSERT INTO allowance VALUES (?)", (sha256(raw).hexdigest(),))
         db.execute("CREATE TABLE calls (slot INTEGER PRIMARY KEY CHECK (slot BETWEEN 0 AND 2), request TEXT NOT NULL, report TEXT)")
 
 
-def CheckSlots(db, directory, config, settings, qualification, requests):
+def CheckSlots(db, directory, config, settings, qualification, requests, *, label=LABEL):
     attempts = db.execute("SELECT slot, request, report FROM calls ORDER BY slot").fetchall()
-    Require([row[0] for row in attempts] == list(SLOTS)[:len(attempts)], "invalid offset validation allowance roster")
+    Require([row[0] for row in attempts] == list(SLOTS)[:len(attempts)], f"invalid {label} allowance roster")
     reports = qualification.get("reports")
     controls = qualification.get("controls")
     Require((reports is not None and len(reports) == len(SLOTS)) or
             (controls is not None and [c["slot"] for c in controls] == list(SLOTS)),
-            "offset qualification did not check all holdouts")
+            f"{label} did not check all holdouts")
     sealed = []
     for slot, (request, normal) in enumerate(requests):
         claim = config.parent / "ProgressCapture" / ClaimName(normal)
@@ -134,71 +137,74 @@ def CheckSlots(db, directory, config, settings, qualification, requests):
         ready = controls[slot]["status"] if controls is not None else "sealed"
         if slot >= len(attempts):
             Require(not Present(folder) and not Present(claim) and ready not in ("sealed", "awaiting_report"),
-                    "offset validation case has no matching allowance charge")
+                    f"{label} case has no matching allowance charge")
             if ready == "native_ready":
-                Require(controls[slot]["request"] == request, "offset validation request changed before dispatch")
+                Require(controls[slot]["request"] == request, f"{label} request changed before dispatch")
             continue
         _, body, prior = attempts[slot]
-        Require(body == Serialize(request), "offset validation charge belongs to another request")
+        Require(body == Serialize(request), f"{label} charge belongs to another request")
         if Present(claim):
             expected = Admit(request["case"], request, normal, settings["capture_revision"], settings["host_sha256"])
             Require(Canonical(folder) == folder and Read(claim) == dict(expected, folder=str(folder))
                     and Read(folder / "ProgressCaptureRequest.json") == request and Read(folder / "Admission.json") == expected,
-                    "offset validation native claim is outside its charged slot")
+                    f"{label} native claim is outside its charged slot")
         if ready != "sealed":
             Require(prior is None and (not Present(folder / "Report.json") or Present(claim)),
-                    "previously sealed offset validation report is missing")
-            Require(slot + 1 == len(attempts), "offset validation allowance advanced past an unsealed control")
+                    f"previously sealed {label} report is missing")
+            Require(slot + 1 == len(attempts), f"{label} allowance advanced past an unsealed control")
             continue
-        Require(Present(claim), "offset validation report lacks its charged native claim")
+        Require(Present(claim), f"{label} report lacks its charged native claim")
         path = folder / "Report.json"
         pin = sha256(ReadBytes(path, 16 * 1024 * 1024)).hexdigest()
         Require((prior is None or prior == pin) and (reports is None or reports[slot] == pin),
-                "sealed offset validation report changed")
+                f"sealed {label} report changed")
         if prior is None and reports is None:
             pins = {}
             ctx = SimpleNamespace(guard=config.parent, config=settings)
-            found_claim, proof, _ = LoadReport(ctx, request, normal, pins, label="offset validation")
-            Require(found_claim == claim and proof == path and pins[proof] == pin, "partial offset validation seal changed")
+            found_claim, proof, _ = LoadReport(ctx, request, normal, pins, label=label)
+            Require(found_claim == claim and proof == path and pins[proof] == pin, f"partial {label} seal changed")
         sealed.append(pin)
     return attempts, sealed
 
 
-def Advance(learning, run, save, digest_file, directory, config, settings, policy, discovery, launch):
-    marker = directory / ALLOWANCE
-    ledger = directory / LEDGER
+def Advance(learning, run, save, digest_file, directory, config, settings, policy, discovery, launch, *, adapter=None):
+    adapter = adapter or sys.modules[__name__]
+    label = adapter.LABEL
+    marker = directory / adapter.ALLOWANCE
+    ledger = directory / adapter.LEDGER
     if not Present(marker) and not Present(ledger):
-        Require(launch and discovery is not None, "offset validation awaits a successful sealed discovery before capture")
+        Require(launch and discovery is not None, f"{label} awaits a successful sealed discovery before capture")
         with ExitStack() as stack:
-            recheck = Watch(stack, learning, run, config, settings)
-            summary, qualification = CheckQualification(learning, run, save, digest_file, discovery)
+            recheck = adapter.Watch(stack, learning, run, config, settings)
+            summary, qualification = adapter.CheckQualification(learning, run, save, digest_file, discovery)
             if "plan" not in qualification:
-                return Publish(run, save, digest_file, summary, qualification, dict(status="held", reason=qualification["reason"]))
+                return adapter.Publish(run, save, digest_file, summary, qualification, dict(status="held", reason=qualification["reason"]))
             rows = qualification.get("controls") or []
             Require([row["slot"] for row in rows] == list(SLOTS) and all(row["status"] == "native_ready" for row in rows),
-                    "offset validation requires three unattempted admitted holdouts")
-            FrozenPlan(qualification, run, config, settings, policy)
-            CheckNative(config, policy, settings, qualification["scope"]["snapshot"])
+                    f"{label} requires three unattempted admitted holdouts")
+            adapter.FrozenPlan(qualification, run, config, settings, policy)
+            adapter.CheckNative(config, policy, settings, qualification["scope"]["snapshot"])
             recheck()
-            Initialize(directory, dict(policy=policy, discovery=discovery, plan=qualification["plan"], scope=qualification["scope"]))
+            Initialize(directory, dict(policy=policy, discovery=discovery, plan=qualification["plan"], scope=qualification["scope"]),
+                       marker=adapter.ALLOWANCE, ledger=adapter.LEDGER, label=label)
 
     raw = ReadBytes(marker, 32 * 1024 * 1024)
     allowance = json.loads(raw)
-    Require(allowance["policy"] == policy and Canonical(ledger) == ledger, "offset validation allowance scope changed")
+    Require(allowance["policy"] == policy and Canonical(ledger) == ledger, f"{label} allowance scope changed")
     discovery = allowance["discovery"]
     snapshot = allowance["scope"]["snapshot"]
     with closing(OpenOwner(ledger)) as db:
         Require(db.execute("SELECT pin FROM allowance").fetchall() == [(sha256(raw).hexdigest(),)],
-                "offset validation ledger does not match the fixed allowance")
+                f"{label} ledger does not match the fixed allowance")
         for _ in range(len(SLOTS) + 1):
             with ExitStack() as stack:
-                recheck = Watch(stack, learning, run, config, settings)
-                summary, qualification = CheckQualification(learning, run, save, digest_file, discovery)
+                recheck = adapter.Watch(stack, learning, run, config, settings)
+                summary, qualification = adapter.CheckQualification(learning, run, save, digest_file, discovery)
                 Require(qualification.get("plan") == allowance["plan"] and qualification.get("scope") == allowance["scope"],
-                        "offset validation did not replay the charged plan")
-                requests = FrozenPlan(qualification, run, config, settings, policy)
+                        f"{label} did not replay the charged plan")
+                requests = adapter.FrozenPlan(qualification, run, config, settings, policy)
                 with Transaction(db):
-                    attempts, sealed = CheckSlots(db, directory, config, settings, qualification, requests)
+                    attempts, sealed = CheckSlots(db, directory, config, settings, qualification, requests, label=label)
                     recheck()
                     if launch:
                         for slot, pin in enumerate(sealed):
@@ -207,29 +213,29 @@ def Advance(learning, run, save, digest_file, directory, config, settings, polic
                     progress = dict(attempts=len(attempts), reports=sealed, budget=len(SLOTS))
                     if len(sealed) == len(SLOTS):
                         Require(qualification["status"] == "qualified_typed_switch" and qualification.get("reports") == sealed,
-                                "three offset validation seals did not establish the typed qualification")
-                        return Publish(run, save, digest_file, summary, qualification, dict(progress, status="sealed"))
+                                f"three {label} seals did not establish the typed qualification")
+                        return adapter.Publish(run, save, digest_file, summary, qualification, dict(progress, status="sealed"))
                     if len(attempts) > len(sealed):
-                        reason = "charged offset validation slot awaits a sealed report or owner recovery"
-                        return Publish(run, save, digest_file, summary, qualification, dict(progress, status="held", reason=reason))
+                        reason = f"charged {label} slot awaits a sealed report or owner recovery"
+                        return adapter.Publish(run, save, digest_file, summary, qualification, dict(progress, status="held", reason=reason))
                     slot = len(attempts)
                     control = qualification["controls"][slot]
                     if not launch or control["status"] != "native_ready":
-                        reason = control["reason"] if launch else "offset validation dispatch requires explicit opt-in"
-                        return Publish(run, save, digest_file, summary, qualification, dict(progress, status="held", reason=reason))
+                        reason = control["reason"] if launch else f"{label} dispatch requires explicit opt-in"
+                        return adapter.Publish(run, save, digest_file, summary, qualification, dict(progress, status="held", reason=reason))
                     request, _ = requests[slot]
                     folder = directory / str(slot)
-                    CheckNative(config, policy, settings, snapshot)
+                    adapter.CheckNative(config, policy, settings, snapshot)
                     recheck()
-                    Require(ReadBytes(marker, 32 * 1024 * 1024) == raw, "offset validation allowance changed before charge")
+                    Require(ReadBytes(marker, 32 * 1024 * 1024) == raw, f"{label} allowance changed before charge")
                     db.execute("INSERT INTO calls VALUES (?,?,NULL)", (slot, Serialize(request)))
-                CheckNative(config, policy, settings, snapshot)
+                adapter.CheckNative(config, policy, settings, snapshot)
                 recheck()
-                Require(ReadBytes(marker, 32 * 1024 * 1024) == raw, "offset validation allowance changed before launch")
+                Require(ReadBytes(marker, 32 * 1024 * 1024) == raw, f"{label} allowance changed before launch")
                 folder.mkdir()
                 Canonical(folder)
-                CapturePinned(config, policy["config_sha256"], folder, request)
-    raise ValueError("offset validation reached the fixed allowance without a final comparison")
+                adapter.CapturePinned(config, policy["config_sha256"], folder, request)
+    raise ValueError(f"{label} reached the fixed allowance without a final comparison")
 
 
 def Attach(learning, offset_comparison, run, save, digest_file, *, dispatch=False):
