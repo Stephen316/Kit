@@ -11,7 +11,12 @@ from HoleTerminationOwner import Prepare
 
 if __name__=="__main__":
     payload=json.load(sys.stdin)
-    if not isinstance(payload,dict) or set(payload)!={"profile","plan","plan_sha256","training","sources"}:
+    if not isinstance(payload,dict) or set(payload) not in ({"profile","plan","plan_sha256","training","sources"},{"profile","plan","plan_sha256","training","sources","working_reader","targets"}):
         raise ValueError("invalid termination cycle invocation")
     prepared=Prepare(payload["plan"],payload["plan_sha256"],payload["training"],payload["profile"]["capture_budget"])
-    print(json.dumps(Run(payload["profile"],prepared,payload["sources"]),allow_nan=False))
+    if "targets" in payload:
+        from QualifiedHoleTermination import Project
+        result=Project(payload["profile"],prepared,payload["sources"],payload["working_reader"],payload["targets"])
+    else:
+        result=Run(payload["profile"],prepared,payload["sources"])
+    print(json.dumps(result,allow_nan=False))
