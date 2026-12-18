@@ -14,6 +14,9 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner", "sheet_sketched_bend", "sheet_jog"):
         from CaptureTools.Catalogue.Recipes.SheetProgram import SheetProgram
         return SheetProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "offset_surface":
+        from CaptureTools.Catalogue.Recipes.SurfaceOffsetProgram import SurfaceOffsetProgram
+        return SurfaceOffsetProgram(CaseValue, Descriptor)
     if Descriptor["operation"] == "planar_surface":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"rectangle","width_mm":CaseValue["parameters"]["width_mm"],"height_mm":20},

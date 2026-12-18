@@ -55,3 +55,10 @@ KFaceEditBuilders["surface-planar"]={"applications":("solidworks",),"modes":("qu
     "native_fields":{"width_mm":("SurfaceProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":("width_mm",50),
     "written_recipe_sha256":"ec269ff47bb0db2f6e41b4b7005aaa0a7a3900ca3c28d8e56b75ecfd7ad3fe3e"}
+
+KFaceEditBuilders["surface-offset"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_rectangle",
+    "operation":"offset_surface","extent":"none","effect":"none","seed":"surface",
+    "defaults":{"distance_mm":5},"units":{"distance_mm":"mm"},"domains":{"distance_mm":(5.0,8.0)},
+    "native_fields":{"distance_mm":("OffsetSurfaceFeature","surface.distance")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":("distance_mm",8),
+    "written_recipe_sha256":"435940b3922c4fd6e924241d39cf7c3146229f317834fca32e4448cfbc2fbbc6"}

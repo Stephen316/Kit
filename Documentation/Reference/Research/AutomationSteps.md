@@ -3145,3 +3145,5 @@ The `ref-com` qualification route records a center-of-mass reference and its upd
 The `sk-convert` qualification route records converted top-face lines and their defining source-edge relations on a pinned block. Only interop compilation and synthetic receipt checks have run; native relation resolution and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/ConvertFaceEdgesQualification.md).
 
 The `surface-planar` qualification route records a sketch-bounded planar sheet and its updated boundary and area after a driving width edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/PlanarSurfaceQualification.md).
+
+The `surface-offset` qualification route records a pinned seed sheet, its typed offset source, and both sheet boundaries after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/OffsetSurfaceQualification.md).
