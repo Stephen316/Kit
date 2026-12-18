@@ -23,6 +23,7 @@ public sealed partial class SolidWorksCapture
             if(IsSheetFoldProgram(Program)) { SheetFoldBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
+            if(IsCircularLoftProgram(Program)) { CircularLoftBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSquarePatchProgram(Program)) { SquarePatchBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsLoftPairProgram(Program)) { LoftPairBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }

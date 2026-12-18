@@ -43,6 +43,7 @@ public sealed partial class SolidWorksCapture
             if(IsSheetFoldProgram(MapValue(programValue))) { CheckSheetFoldCase(value); return value; }
             if(IsSheetFlatPatternProgram(MapValue(programValue))) { CheckSheetFlatPatternCase(value); return value; }
             if(IsSheetEdgeFlangeProgram(MapValue(programValue))) { CheckSheetEdgeFlangeCase(value); return value; }
+            if(IsCircularLoftProgram(MapValue(programValue))) { CheckCircularLoftCase(value); return value; }
             if(IsSquarePatchProgram(MapValue(programValue))) { CheckSquarePatchCase(value); return value; }
             if(IsLoftPairProgram(MapValue(programValue))) { CheckLoftPairCase(value); return value; }
             if(IsCurveProgram(MapValue(programValue))) { CheckCurveCase(value); return value; }

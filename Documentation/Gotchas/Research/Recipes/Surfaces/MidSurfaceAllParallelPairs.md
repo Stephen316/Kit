@@ -1,0 +1,3 @@
+# Mid surface generation processes all parallel face pairs
+
+A caller might expect the automatic midsurface insertion API to create a surface only between a selected top and bottom face. The [documented midsurface operation](https://help.solidworks.com/2023/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IModelDoc2~InsertMidSurfaceExt.html) searches all parallel face pairs of the solid and creates neutral surfaces for them. A rectangular block has multiple such pairs, so this API alone does not establish the written single top and bottom midsurface case. Require a supported selection mechanism and verify the resulting face pair and sheet census. Native behavior has not been tested for this finding.

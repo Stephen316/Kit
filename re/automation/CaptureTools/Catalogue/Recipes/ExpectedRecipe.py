@@ -89,6 +89,11 @@ def ExpectedRecipe(CaseValue):
         Width=Normal["parameters"]["seed_width_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":Width*200,"center_of_mass_mm":[Width/2,10,5],
                 "bounds_mm":[[0,0,0],[Width,20,10]],"semantic":{"operation_kind":"center_of_mass_reference"}}
+    if Operation["kind"] == "circular_loft":
+        from math import pi
+        method=Operation["method"]
+        if method=="thin": return {"body_count":1,"surface_body_count":0,"volume_mm3":210*pi,"center_of_mass_mm":[0,0,5],"bounds_mm":[[-11,-11,0],[11,11,10]],"semantic":{"operation_kind":"circular_loft","method":method}}
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":1750*pi/3,"center_of_mass_mm":[0,0,55/14],"bounds_mm":[[-10,-10,0],[10,10,10]],"semantic":{"operation_kind":"circular_loft","method":method}}
     if Operation["kind"] == "square_patch":
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[[0,0,0],[20,20,0]],"surface_area_mm2":400,"semantic":{"operation_kind":"square_patch","method":Operation["method"]}}
     if Operation["kind"] in ("loft_pair","boundary_pair"):

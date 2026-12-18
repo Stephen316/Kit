@@ -3179,3 +3179,5 @@ The `loft-boss`, `loft-cut` and `loft-surface` qualification routes compare thei
 The `surface-filled` and `boundary-surface` qualification routes bind their square source sketches and contact or direction controls, then independently check the reopened planar patch. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SquarePatchQualification.md).
 
 The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).
+
+The `loft-thin` and `loft-centerline` qualification routes bind circular source profiles and native wall or centerline controls to independent solid geometry checks. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CircularLoftQualification.md).

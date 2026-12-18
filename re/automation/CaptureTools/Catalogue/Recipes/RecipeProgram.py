@@ -56,6 +56,10 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
         from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
         return FaceEditProgram(CaseValue, Descriptor)
+    if Descriptor["operation"] == "circular_loft":
+        return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
+                "profile":{"kind":"loft_circles","recipe":CaseValue["recipe"]},
+                "operation":{"kind":"circular_loft","method":CaseValue["recipe"].split("-",1)[1],"effect":"none","feature_name":"CircularLoftFeature"},"bindings":{}}
     if Descriptor["operation"] == "square_patch":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"patch_square","recipe":CaseValue["recipe"]},

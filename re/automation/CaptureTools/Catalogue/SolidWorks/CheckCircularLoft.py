@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
+
+
+def CheckCircularLoft(case, observed):
+    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]; thin=method=="thin"
+    if observed["body_count"]!=1 or observed["surface_body_count"]!=0 or observed["units_code"]!=5:
+        raise ValueError("circular loft body census or units differ")
+    body=observed["result_body"]
+    if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"])
+            or not Near(body["volume_mm3"],expected["volume_mm3"]) or body["face_count"]!=(4 if thin else 3)):
+        raise ValueError("circular loft mass or bounds differ")
+    tree=observed["feature_tree"]; names=[item["name"] for item in tree]
+    required={"CircularProfileA","CircularProfileB","CircularLoftPlane","CircularLoftFeature"}
+    if not thin: required.add("CircularCenterline")
+    if (len(names)!=len(set(names)) or not required<=set(names)
+            or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in tree)):
+        raise ValueError("circular loft feature tree differs")
+    owner=next(item for item in tree if item["name"]=="CircularLoftFeature")
+    parents={"CircularProfileA","CircularProfileB"} | (set() if thin else {"CircularCenterline"})
+    if owner["type"]!="Blend" or not parents<=set(owner["parents"]): raise ValueError("circular loft source parents differ")
+    profiles=observed["circular_profiles"]
+    if len(profiles)!=2: raise ValueError("circular loft profile count differs")
+    for index,profile in enumerate(profiles):
+        segments=profile["segments"]; radius=10 if thin or index==0 else 5
+        if (profile["fully_defined"] is not True or len(segments)!=1 or segments[0]["kind"]!="circle" or segments[0]["construction"] is not False
+                or not Vector(segments[0]["center_mm"],[0,0,index*10]) or not Near(segments[0]["radius_mm"],radius)):
+            raise ValueError("circular loft source circle differs")
+    native=observed["circular_controls"]
+    if (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["guide_count"]!=0
+            or native["closed"] is not False or native["thin"] is not thin or native["start_tangency"]!=0 or native["end_tangency"]!=0
+            or native["centerline_present"] is not (not thin)):
+        raise ValueError("circular loft source or controls differ")
+    if thin:
+        if native["thin_type"]!=0 or not Near(native["thickness_m"],.001): raise ValueError("circular loft wall differs")
+    else:
+        if 1 not in native["centerline_equalities"]: raise ValueError("circular loft centerline owner differs")
+        center=observed["centerline"]; lines=center["segments"]
+        if (center["is_3d"] is not True or center["fully_defined"] is not True or len(lines)!=1 or lines[0]["kind"]!="line" or lines[0]["construction"] is not False
+                or not ((Vector(lines[0]["start_mm"],[0,0,0]) and Vector(lines[0]["end_mm"],[0,0,10])) or (Vector(lines[0]["end_mm"],[0,0,0]) and Vector(lines[0]["start_mm"],[0,0,10])))):
+            raise ValueError("circular loft centerline geometry differs")
+    geom=observed["circular_geometry"]; kinds=geom["face_kinds"]; equalities=geom["face_owner_equalities"]
+    if sorted(kinds)!=(sorted(["plane","plane","cylinder","cylinder"]) if thin else sorted(["plane","plane","cone"])) or equalities!=[1]*len(kinds):
+        raise ValueError("circular loft face types or owners differ")
+    targets=[(z,r) for z in (0,10) for r in (10,11)] if thin else [(0,10),(10,5)]
+    circles=geom["circles"]
+    if len(circles)!=len(targets): raise ValueError("circular loft edge census differs")
+    for z,radius in targets:
+        matches=[circle for circle in circles if Vector(circle["center_mm"],[0,0,z]) and Near(circle["radius_mm"],radius)
+                 and (Vector(circle["axis"],[0,0,1]) or Vector(circle["axis"],[0,0,-1]))]
+        if len(matches)!=1: raise ValueError("circular loft boundary circle differs")
