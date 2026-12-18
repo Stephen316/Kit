@@ -20,6 +20,10 @@ def FaceEditProgram(case, descriptor):
     seed=loads(raw)["seeds"]["block"]
     if sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()!=SEEDS["block"]:
         raise ValueError("written block seed changed")
+    if descriptor["operation"]=="center_of_mass_reference":
+        return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
+                "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"center_of_mass_reference","width_mm":case["parameters"]["seed_width_mm"],"effect":"keeps","feature_name":"MassReference"},
+                "bindings":{"seed_width_mm":{"owner":"SeedProfile","field":"profile.width_mm"}}}
     if descriptor["operation"]=="face_sketch":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
                 "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_sketch","effect":"keeps","feature_name":"FaceSketch"},"bindings":{}}

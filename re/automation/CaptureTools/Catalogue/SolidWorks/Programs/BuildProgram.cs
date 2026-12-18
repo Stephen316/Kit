@@ -23,6 +23,7 @@ public sealed partial class SolidWorksCapture
             if(IsSheetFoldProgram(Program)) { SheetFoldBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
+            if(IsMassReferenceProgram(Program)) { MassReferenceBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsFaceSketchProgram(Program)) { FaceSketchBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetJogProgram(Program)) { SheetJogBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetSketchedBendProgram(Program)) { SheetSketchedBendBuild(Document); Rebuild(Document); return Document; }

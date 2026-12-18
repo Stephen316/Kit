@@ -1,0 +1,3 @@
+# Center-of-mass reference point
+
+The global center-of-mass feature and the center-of-mass reference point are separate native features. The global point tracks mass changes but cannot define driving dimensions; the reference point can be used for those dimensions. Capture creates both and reads the reference point itself after each width edit rather than substituting the body's mass-property centroid. See [center-of-mass points](https://help.solidworks.com/2025/english/Solidworks/sldworks/c_Center_of_Mass_Point_Ref_Geom.htm) and the [native insertion example](https://help.solidworks.com/2025/English/api/sldworksapi/Insert_Center_of_Mass_Feature_Example_CSharp.htm). Native point access and update remain unverified.

@@ -35,3 +35,10 @@ KFaceEditBuilders["sketch-on-face"]={"applications":("solidworks",),"modes":("qu
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"652bdc37f57560b2ba42934462c22b355b2f4bf91ad5d17be39e94a6fd619719"}
+
+KFaceEditBuilders["ref-com"]={"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
+    "operation":"center_of_mass_reference","extent":"none","effect":"keeps","seed":"block",
+    "defaults":{"seed_width_mm":40},"units":{"seed_width_mm":"mm"},"domains":{"seed_width_mm":(40.0,60.0)},
+    "native_fields":{"seed_width_mm":("SeedProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":("seed_width_mm",60),
+    "written_recipe_sha256":"97589acc23cb0027c081b9d6741f59c2f72d0afcf8abe2c5e8b3d73c24bbdbe7"}
