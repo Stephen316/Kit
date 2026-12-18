@@ -19,7 +19,9 @@ from tests.Research.Inference.Authoring.Recipes.FaceEdit.FaceEditTargets import 
 from tests.Research.Inference.Authoring.Recipes.CompileCases import KFixedOperations
 from tests.Research.Inference.Authoring.Recipes.LegacyCases import KLegacyCases
 from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
-from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
+from tests.Research.Inference.Authoring.Recipes.Sketch.SketchTargets import (
+    KSketchTargets,
+)
 from tests.Research.Inference.Authoring.Recipes.Reference.ReferenceTargets import (
     KRefTargets,
 )
@@ -54,10 +56,15 @@ def CheckRegistry(TmpPath: FilePath) -> None:
     )
     Recipes = {Entry["id"]: Entry for Entry in Written["recipes"]}
     (Support,) = DecodeJson(
-        (KRepoRoot / "re/automation/CaptureTools/Catalogue/Recipes/HoleSupportQualification.json").read_bytes()
+        (
+            KRepoRoot
+            / "re/automation/CaptureTools/Catalogue/Recipes/HoleSupportQualification.json"
+        ).read_bytes()
     )["recipes"]
     assert Support["id"] not in Recipes
-    assert Support["entries"] == {"solidworks": Recipes["hole-simple"]["entries"]["solidworks"]}
+    assert Support["entries"] == {
+        "solidworks": Recipes["hole-simple"]["entries"]["solidworks"]
+    }
     Recipes[Support["id"]] = Support
     for Recipe, Descriptor in Registry.items():
         Source = EncodeJson(

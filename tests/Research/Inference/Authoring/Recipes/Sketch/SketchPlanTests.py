@@ -14,7 +14,9 @@ from sys import executable as PythonExe
 from pytest import mark as CaseMark
 
 from tests.Research.SupervisorClient import KRepoRoot
-from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
+from tests.Research.Inference.Authoring.Recipes.Sketch.SketchTargets import (
+    KSketchTargets,
+)
 
 
 # the public planner must preserve mode reservations and native pending status for the complete sketch batch

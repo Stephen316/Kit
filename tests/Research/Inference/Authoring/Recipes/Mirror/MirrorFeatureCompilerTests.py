@@ -13,7 +13,7 @@ from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import Compile
 
 
 # the process boundary compiles the written feature mirror against interop without launching the native application
-def CheckMirrorFeatureCompile(TmpPath: FilePath) -> None:
+def CheckMirrorFeat(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "pattern-mirror"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"

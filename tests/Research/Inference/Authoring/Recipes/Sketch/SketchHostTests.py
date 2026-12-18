@@ -12,7 +12,9 @@ from pathlib import Path as FilePath
 from pytest import mark as CaseMark
 
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
-from tests.Research.Inference.Authoring.Recipes.SketchTargets import KSketchTargets
+from tests.Research.Inference.Authoring.Recipes.Sketch.SketchTargets import (
+    KSketchTargets,
+)
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
