@@ -15,6 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(IsSheetBaseProgram(Program)) return SheetBaseMeasure(Document,Label);
         if(IsFaceDeleteProgram(Program)) return FaceDeleteMeasure(Document,Label,Program);
         if(IsFaceEditProgram(Program)) return FaceEditMeasure(Document,Label,Program);
         if(IsFeaturePatternProgram(Program)) return FeaturePatternMeasure(Document,Label,Program);

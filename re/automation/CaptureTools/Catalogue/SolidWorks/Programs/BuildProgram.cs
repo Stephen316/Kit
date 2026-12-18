@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsSheetBaseProgram(Program)) { SheetBaseBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsFaceDeleteProgram(Program)) { FaceDeleteBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsFaceEditProgram(Program)) { FaceEditBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsFeaturePatternProgram(Program)) { FeaturePatternBuild(Document,Program); Rebuild(Document); return Document; }

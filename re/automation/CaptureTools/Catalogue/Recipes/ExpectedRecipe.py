@@ -34,6 +34,10 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "sheet_base":
+        Thickness=Normal["parameters"]["thickness_mm"]
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":800*Thickness,"center_of_mass_mm":[20,10,Thickness/2],
+                "bounds_mm":[[0,0,0],[40,20,Thickness]],"semantic":{"operation_kind":"sheet_base"}}
     if Operation["kind"] == "face_delete":
         Delete=Operation["mode"]=="delete"
         return {"body_count":0 if Delete else 1,"surface_body_count":1 if Delete else 0,

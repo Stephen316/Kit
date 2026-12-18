@@ -1,0 +1,3 @@
+﻿# Sheet metal bend allowance ownership
+
+A sheet-metal base flange and its sheet parameter feature expose separate native data. The [native API documentation](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISheetMetalFeatureData_members.html) exposes the sheet bend radius and custom bend allowance through the parameter feature. The qualification reader checks both the base and sheet thickness and reads the K-factor from the custom allowance; it does not infer a K-factor from the flat plate geometry. Native ownership still requires controlled capture verification.

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+KSheetBuilders={"sm-base-flange":{"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_base","extent":"none","effect":"none","seed":None,
+    "defaults":{"thickness_mm":1},"units":{"thickness_mm":"mm"},"domains":{"thickness_mm":(1.0,2.0)},
+    "native_fields":{"thickness_mm":("RecipeFeature","sheet.thickness")},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":("thickness_mm",2),
+    "written_recipe_sha256":"0049551d57efc49770364e1cdd4a46aac6cd2975b65788507a474b43f62a9bb2"}}
