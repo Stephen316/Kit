@@ -1,0 +1,5 @@
+# Working qualified hole depth
+
+`WorkingHoleDepth.Targets(learning, documents, hole_profiles, snapshot, sources=None)` assembles exact hole-owner targets from strict working documents and source-attested provisional hole profiles, collecting owner-report descriptors where needed. It returns targets and individually held sources. `WorkingHoleDepth.Attach(learning, challenge, run, save, hash_file, working_reader=None, targets=None)` runs the qualified projection in the pinned capture checkout after the depth cycle validates. Reader and targets must be supplied together. Each provisional result is checked against the qualification proof, source, typed owner and build attestation. The pinned subprocess rechecks the exact frozen working roster. Existing validated results and projections are preserved on replay.
+
+Offline verification checked the disabled attachment and isolated inactive subprocess, and compiled the changed entrypoint. No native capture, qualified positive model or active projection was available for this change.
