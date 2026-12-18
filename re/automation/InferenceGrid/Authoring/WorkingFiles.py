@@ -756,7 +756,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                         doc["measured_boss"]=measured
                         Save(output / doc["directory"] / "receipt.json",doc)
                 projected=batch.get("extrusions",{}).get("targets",{}).get(doc["sha256"])
-                if projected and Hash(Path(doc["source"]))==doc["sha256"]:
+                if projected:
+                    if (Hash(Path(doc["source"]))!=doc["sha256"]
+                            or Hash(output/doc["directory"]/"document.json")!=doc["document"]
+                            or any(row["training_comparison"]["document"]!=doc["document"]
+                                   for row in projected if "training_comparison" in row)):
+                        errors[doc["source"]]="extrusion document changed during comparison"
+                        continue
                     doc["extrusion_candidates"]=projected
                     Save(output / doc["directory"] / "receipt.json",doc)
             mass=batch["experiments"].get("mass_cache",{})
