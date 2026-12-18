@@ -23,3 +23,13 @@ The result records the qualification's native build separately from the
 unattested working source build. Registry admission and native conversion
 acceptance remain unestablished. See the [working source build
 gotcha](../../../Gotchas/Research/Supervisor/CaptureGuard/OffsetProjectionBuildProvenance.md).
+
+In an isolated process, the pinned reader reread two retained strict offset
+parts with forward and reversed extrusion. Both reads reproduced the exact
+typed owner and working source. A repeated resolved stream, substituted member
+and changed saved owner were held. The public adapter refused a forged
+qualification and preserved both provisional observations. SOLIDWORKS process
+inventory was unchanged. Process evidence SHA-256 was
+`eab4f720f1188f2f1f46cb327c45c29bd79db0b71c77571ea2cc2006b46348b3`.
+Fresh discovery and the native holdouts that would enable the verified
+handoff remain pending.
