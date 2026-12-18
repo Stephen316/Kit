@@ -38,6 +38,18 @@ def CheckOwners(db, worker, owners):
 
 
 def Project(args, db):
+    return BatchProjector()(args, db)
+
+
+def BatchProjector():
+    verified=set()
+
+    def Read(args,db):
+        return _Project(args,db,verified)
+    return Read
+
+
+def _Project(args, db, verified):
     raw = ReadBytes(args.validation)
     report = json.loads(raw)
     slot = args.slot
@@ -60,6 +72,7 @@ def Project(args, db):
     rows = {tuple(SourceKey(row)):row for group in groups.values() for row in group
             if row[2]["case"]["recipe"] == slot.removeprefix("switch/")}
     owners, used, builds = [], set(), set()
+    pending=set()
     for evidence in proof["evidence"]:
         row = rows[tuple(evidence["source"])]
         case = CaseEvidence(row)
@@ -69,8 +82,14 @@ def Project(args, db):
         builds.update(sample["build"] for sample in case["samples"])
         owners.append((owner,case["tokens"]))
         CheckOwners(db,item["worker"],owners[-1:])
-        with TemporaryDirectory() as directory:
-            Require(CompareCase(record,slot,case,Path(directory)) == evidence, "native evidence changed")
+        fingerprint=digest([revision,args.baseline,slot,sha256(raw).hexdigest(),
+                            sha256(saved).hexdigest(),evidence,case["case"],case["source"],case["tokens"],
+                            [[sample["source"],sha256(sample["raw"]).hexdigest(),sample["build"],
+                              sample["checkpoint"],digest(sample["native"])] for sample in case["samples"]]])
+        if fingerprint not in verified:
+            with TemporaryDirectory() as directory:
+                Require(CompareCase(record,slot,case,Path(directory)) == evidence, "native evidence changed")
+            pending.add(fingerprint)
     Require(builds == {args.build}, "different native build")
     data = ReadBytes(args.source,256*1024*1024)
     source = sha256(data).hexdigest()
@@ -84,6 +103,7 @@ def Project(args, db):
     CheckFrozen(record)
     Require(LoadProof(db,args.baseline,slot) == record, "validation withdrawn")
     CheckOwners(db,item["worker"],owners)
+    verified.update(pending)
     return dict(revision=revision,source=source,build=args.build,slot=slot,rule=item["rule"],fields=fields,
                 baseline=args.baseline,validation_sha256=sha256(raw).hexdigest(),independent_cases=len(owners),
                 scope="registered_fields_only",portable_complete=False,native_acceptance="not_established")

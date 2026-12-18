@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parent), str(here.parents[2])]
-from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require, digest, CheckOwners, Project
+from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require, digest, CheckOwners, BatchProjector
 from MeasuredSource import FrozenSource, ConfirmSource
 from CaseEvidence import CaseEvidence
 from ExtendFields import Learn, Decode
@@ -48,6 +48,7 @@ def Batch(spec, inputs, home):
             signatures,_=Training(db,record,groups,slot,build)
             for shape in signatures:
                 routes.setdefault(shape,[]).append(slot)
+        project=BatchProjector()
         results={}
         for path,pin in inputs:
             source=Path(path)
@@ -57,7 +58,7 @@ def Batch(spec, inputs, home):
                 Require(sha256(raw).hexdigest()==pin,"working input changed")
                 shape=Shape(raw)
                 matches=routes.get(shape,[])
-                result=One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape,matches,build,raw,report)
+                result=One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape,matches,build,raw,report,project)
                 results[pin]=dict(projection=result)
             except (ValueError,TypeError,KeyError,IndexError,OSError,RuntimeError,sqlite3.Error) as exc:
                 results[pin]=dict(held=str(exc)[:500] or type(exc).__name__)
@@ -74,7 +75,7 @@ def Apply(spec,source,pin,home):
     return row["projection"]
 
 
-def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape,matches,build,raw,report):
+def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape,matches,build,raw,report,project):
     Require(len(matches)==1, "no unique scalar training route")
     slot = args.slot = matches[0]
     item = LoadProof(db,args.baseline,slot)["registry"]["rules"][slot]
@@ -113,7 +114,7 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
             case, file = matches[0]
             args.build = build
             # Project reopens each checkpoint, verifies ownership and checks the measured build.
-            projection = Project(args,db)
+            projection = project(args,db)
             Require(projection["fields"] == file["fields"], "different validation projection")
             projection["measured_source"] = dict(checkpoint=file["checkpoint"],source=case["source"],
                 native=file["native"],build=build,archive=pin,fields=sorted(projection["fields"]),
@@ -121,7 +122,7 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
         elif pin in trials:
             trial = trials[pin]
             args.build = trial["build"]
-            projection = Project(args,db)
+            projection = project(args,db)
             Require(projection["fields"] == trial["fields"], "different experiment projection")
             projection["measured_source"] = dict(trial, fields=sorted(trial["fields"]),
                                                  exposure="training_experiment")
@@ -129,7 +130,7 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
                         (item["worker"],"archive:"+pin)).fetchone():
             retained = FrozenSource(args,db)
             args.build = retained[-1]["build"]
-            projection = Project(args,db)
+            projection = project(args,db)
             ConfirmSource(args,db,retained,projection)
         else:
             candidate = decode(rule, raw, build)
