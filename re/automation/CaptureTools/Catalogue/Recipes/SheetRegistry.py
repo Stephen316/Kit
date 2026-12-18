@@ -73,3 +73,9 @@ KSheetBuilders["sm-sketched-bend"]={"applications":("solidworks",),"modes":("qua
     "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"2308007bf2be0333daa8ba7d1f2ef23a47f789cfeed6632342030806de662874"}
+
+KSheetBuilders["sm-jog"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_jog","extent":"none","effect":"adds","seed":"sheet",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"bdcb6ed021934c7f193d2193867f4ee7c248ce9bd41624c79af96a7d7b53a2fb"}

@@ -55,7 +55,7 @@ def CheckSheetSketchedBend(case, observed):
             (Vector(line["end_mm"],[20,0,1]) and Vector(line["start_mm"],[20,20,1]))):
         raise ValueError("sketched bend line endpoints differ")
     data=observed["sketched_bend"]; point=data["fixed_point_mm"]; plane=data["fixed_plane_m"]
-    if (not Near(data["angle_rad"],pi/2) or data["position_type"]!=0 or data["reverse"] is not False
+    if (not Near(data["angle_rad"],pi/2) or data["position_type"]!=4 or data["reverse"] is not False
             or data["default_radius"] is not True or not Near(data["radius_m"],.001) or data["default_allowance"] is not True
             or not Vector(data["fixed_normal"],[0,0,1]) or data["fixed_owner"]!="RecipeFeature"
             or not isinstance(point,list) or len(point)!=3 or not 0<point[0]<20 or not 0<=point[1]<=20 or not Near(point[2],1)
