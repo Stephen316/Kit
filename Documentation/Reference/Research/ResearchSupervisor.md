@@ -628,3 +628,5 @@ The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHando
 [Working batch checkpoint order](../../Changes/Research/Inference/WorkingBatchReadAhead.md) describes the two-pass working command. Review the final report after all inputs have been read and learning has run.
 
 [Scalar batch routing](../../Changes/Research/Inference/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
+
+[Exclusive native hole capture](../../Changes/Research/Inference/HoleCaptureOwnership.md) describes the shared application owner across support, depth and termination qualification.

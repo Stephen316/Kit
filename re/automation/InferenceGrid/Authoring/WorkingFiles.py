@@ -665,12 +665,33 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
         ReconcileLibraries(documents,errors,output,Hash,Save)
     if learning and current_challenge and report.get("hole_termination_challenge",{}).get("status")=="prepared":
         try:
-            from Independent.WorkingHoleTermination import Attach as ValidateEnding
+            from Independent.WorkingHoleTermination import Attach as ValidateEnding,Targets as EndingTargets
             raw=(run/"Challenges.json").read_bytes()
             if hashlib.sha256(raw).hexdigest()!=current_challenge:
                 raise ValueError("hole termination plan changed")
-            challenge=json.loads(raw)["hole_profiles"]["termination_challenge"]
-            outcome=ValidateEnding(learning,challenge,run,Save,Hash)
+            profiles=json.loads(raw)["hole_profiles"]
+            challenge=profiles["termination_challenge"]
+            selected=EndingTargets(learning,documents,profiles,challenge["plan"]["snapshot"],challenge["sources"])
+            report["hole_termination_holds"]=selected["held"]
+            outcome=ValidateEnding(learning,challenge,run,Save,Hash,reader,selected["targets"])
+            projection=outcome.get("termination_projection",{})
+            if projection.get("status")=="complete":
+                for doc in documents.values():
+                    row=projection["targets"].get(doc["sha256"])
+                    if not row:
+                        continue
+                    folder=output/doc["directory"]
+                    if (not doc["strict"] or Hash(Path(doc["source"]))!=doc["sha256"]
+                            or Hash(folder/"document.json")!=doc["document"]):
+                        errors[doc["source"]]="hole termination source binding changed"
+                        continue
+                    if row["status"]=="held":
+                        report["hole_termination_holds"][doc["sha256"]]=row
+                    elif doc.get("hole_owners")!=[row["owner"]]:
+                        errors[doc["source"]]="hole termination owner changed"
+                        continue
+                    doc["hole_termination_projection"]=row
+                    Save(folder/"receipt.json",doc)
             report["hole_termination_cycle"]=outcome
             if outcome["status"]=="held":
                 errors["hole termination qualification"]=outcome["reason"]
