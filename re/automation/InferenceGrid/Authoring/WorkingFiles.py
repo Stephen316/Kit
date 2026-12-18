@@ -767,25 +767,6 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 errors["hole depth qualification"]=depth_result["reason"]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
             errors["hole depth qualification"]=str(exc)[:280]
-    if learning and current_challenge and report.get("hole_termination_challenge",{}).get("status")=="prepared":
-        try:
-            from Independent.WorkingHoleDepth import Targets as ModelTargets
-            from Independent.WorkingHoleModel import Attach as AttachModel
-            raw=(run/"Challenges.json").read_bytes()
-            if hashlib.sha256(raw).hexdigest()!=current_challenge:
-                raise ValueError("hole model plan changed")
-            profiles=json.loads(raw)["hole_profiles"]
-            end_plan=profiles["termination_challenge"]
-            selected=ModelTargets(learning,documents,profiles,end_plan["plan"]["snapshot"],end_plan["sources"])
-            report["hole_model_holds"]=selected["held"]
-            if selected["targets"]:
-                models=AttachModel(learning,profiles.get("depth_challenge"),end_plan,
-                    report.get("hole_depth_qualification"),report.get("hole_termination_cycle"),
-                    run,Save,Hash,reader,selected["targets"])
-                report["hole_models"]=models
-                LinkModels(documents,models,output,run,errors)
-        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
-            errors["hole models"]=str(exc)[:280]
     if learning and current_challenge and report.get("hole_support_challenge",{}).get("status")=="prepared":
         try:
             from Independent.WorkingHoleSupport import Attach as AttachSupport,Targets as SupportTargets
@@ -811,6 +792,26 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                 errors["hole support cycle"]=proof["reason"]
         except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
             errors["hole support cycle"]=str(exc)[:280]
+    if learning and current_challenge and report.get("hole_termination_challenge",{}).get("status")=="prepared":
+        try:
+            from Independent.WorkingHoleDepth import Targets as ModelTargets
+            from Independent.WorkingHoleModel import Attach as AttachModel
+            raw=(run/"Challenges.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=current_challenge:
+                raise ValueError("hole model plan changed")
+            profiles=json.loads(raw)["hole_profiles"]
+            end_plan=profiles["termination_challenge"]
+            selected=ModelTargets(learning,documents,profiles,end_plan["plan"]["snapshot"],end_plan["sources"])
+            report["hole_model_holds"]=selected["held"]
+            if selected["targets"]:
+                models=AttachModel(learning,profiles.get("depth_challenge"),end_plan,
+                    report.get("hole_depth_qualification"),report.get("hole_termination_cycle"),
+                    run,Save,Hash,reader,selected["targets"],
+                    support_challenge=profiles.get("support_challenge"),support_result=report.get("hole_support_cycle"))
+                report["hole_models"]=models
+                LinkModels(documents,models,output,run,errors)
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,subprocess.SubprocessError) as exc:
+            errors["hole models"]=str(exc)[:280]
     if learning and learning.get("cut_owner") and current_challenge:
         try:
             raw=(run / "Challenges.json").read_bytes()
