@@ -3137,3 +3137,5 @@ The `sm-break-corner` qualification route records the pinned sheet seed, typed s
 The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetSketchedBendQualification.md).
 
 The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetJogQualification.md).
+
+The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/FaceSupportedSketchQualification.md).

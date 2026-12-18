@@ -18,6 +18,7 @@ public sealed partial class SolidWorksCapture
         if(IsSheetFoldProgram(Program)) return TextValue(MapValue(Program["operation"]),"mode")=="fold"?SheetFoldMeasure(Document,Label):SheetUnfoldMeasure(Document,Label);
         if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);
         if(IsSheetEdgeFlangeProgram(Program)) return SheetEdgeFlangeMeasure(Document,Label);
+        if(IsFaceSketchProgram(Program)) return FaceSketchMeasure(Document,Label);
         if(IsSheetJogProgram(Program)) return SheetJogMeasure(Document,Label);
         if(IsSheetSketchedBendProgram(Program)) return SheetSketchedBendMeasure(Document,Label);
         if(IsSheetBreakCornerProgram(Program)) return SheetBreakCornerMeasure(Document,Label);

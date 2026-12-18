@@ -28,6 +28,9 @@ def CheckProgramShape(CaseValue, Observed):
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_edge_flange":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
         return CheckSheetEdgeFlange(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "face_sketch":
+        from CaptureTools.Catalogue.SolidWorks.CheckFaceSketch import CheckFaceSketch
+        return CheckFaceSketch(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_jog":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetJog import CheckSheetJog
         return CheckSheetJog(CaseValue, Observed)

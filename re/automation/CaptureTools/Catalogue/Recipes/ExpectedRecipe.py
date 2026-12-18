@@ -85,6 +85,9 @@ def ExpectedRecipe(CaseValue):
         Thickness=Normal["parameters"]["thickness_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":800*Thickness,"center_of_mass_mm":[20,10,Thickness/2],
                 "bounds_mm":[[0,0,0],[40,20,Thickness]],"semantic":{"operation_kind":Operation["kind"]}}
+    if Operation["kind"] == "face_sketch":
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
+                "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_sketch"}}
     if Operation["kind"] == "face_delete":
         Delete=Operation["mode"]=="delete"
         return {"body_count":0 if Delete else 1,"surface_body_count":1 if Delete else 0,

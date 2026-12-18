@@ -29,3 +29,9 @@ KFaceEditBuilders["rotate-face"]={"applications":("solidworks",),"modes":("quali
     "operation":"face_edit","extent":"none","effect":"adds","seed":"block","defaults":{},"units":{},"domains":{},
     "native_fields":{},"basis":("XY",),"direction":(1,),"supported_variants":(),"unsupported_variants":(),"written_edit":None,
     "written_recipe_sha256":"5c23edd0cea753a64f92f2ba92ce6d536b9ad5c8124fa497ab7dc26b25e03fe8"}
+
+KFaceEditBuilders["sketch-on-face"]={"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
+    "operation":"face_sketch","extent":"none","effect":"keeps","seed":"block",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"652bdc37f57560b2ba42934462c22b355b2f4bf91ad5d17be39e94a6fd619719"}
