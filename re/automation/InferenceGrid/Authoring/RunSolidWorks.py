@@ -57,6 +57,9 @@ else:
         raise SystemExit("No settled document index")
     data = json.loads(raw)
 rows = [f"{len(data['documents'])} research documents, {len(data['holds'])} holds. Native conversion unqualified.", "", "Documents"]
+for label in ("hole_depth_challenge","hole_depth_qualification","offset_qualification"):
+    if data.get(label):
+        rows.append("  "+label.replace("_"," ")+" "+json.dumps(data[label]))
 if data.get("assembly_challenge"):
     rows.append("  assembly component state controls " + json.dumps(data["assembly_challenge"]))
 if data.get("hole_support_cycle"):

@@ -104,5 +104,5 @@ def Qualify(profile, batch, entry, recipe="fillet-constant"):
         Write(path, proof)
     Require(Read(path)==proof, "changed radius proof")
     trial["reservation"]=dict(owner=str(owner),reused=owner!=root,budget=budget)
-    trial.update(status="qualified_field", validation=receipts, publication=digest(proof))
+    trial.update(status="qualified_field", validation=receipts, publication=digest(proof), publication_path=str(path))
     entry.update(status="qualified_field",reason="independent field comparisons passed",cases=frozen["cases"])

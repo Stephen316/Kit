@@ -47,7 +47,7 @@ def CompareWorking(entry, evidence):
             continue
         match=result["radius"]["value"]==reading["radius_m"]==dimensions[0]["system_value"]
         result.update(status="native_field_match" if match else "native_field_conflict",
-                      reason="source-specific comparison", report=evidence["sha256"],native=reading,
+                      reason="source-specific comparison", report=evidence["sha256"],native=reading,comparison_path=str(path),
                       reader_build=measurements["exact_application_build"],capture_revision=admission["revision"])
         if pin!=stock:
             result["build"]=measurements["exact_application_build"]

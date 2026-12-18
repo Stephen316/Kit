@@ -8,15 +8,57 @@ import subprocess
 import sys
 
 
+def Comparison(inference,pin):
+    rows=inference.get("working",{}).get(pin,[])
+    if len(rows)!=1 or rows[0].get("status")!="native_field_match":
+        return None
+    row=rows[0]
+    plan=inference["candidate"]["plan"]
+    if (row.get("build")!=plan["build"] or not row.get("build") or row.get("missing_mirrors")!=[]
+            or row["rule"]!=inference["rule"] or not row.get("capture_revision")):
+        return None
+    return dict(fields={"radius_m":row["radius"]},owner=row["owner"],native=sha256(json.dumps(row["native"],sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest(),
+                checkpoint=row["report"],build=row["build"],revision=row["capture_revision"],
+                exposure="native_comparison")
+
+
+def VerifyRetry(pin,result,candidate,proof,working,owner):
+    from OperationFields import Require,digest
+    if result["exposure"]=="retained_replay":
+        return
+    receipts=proof["receipts"]
+    Require(digest(proof)==result["proof"] and candidate==proof["candidate"]
+            and len(receipts)==2 and len({r["report"] for r in receipts})==2
+            and all(r["matches"] for r in receipts),"radius publication differs")
+    matches=[(r["report"],m) for r in receipts for m in r["matches"] if m["source"]==pin]
+    if result["exposure"]=="validation_replay":
+        (report,match),=matches
+        Require(report==result["native"] and match["owner"]==owner and match["fields"]==result["fields"]
+                and match["checkpoint"]==result["checkpoint"],"radius validation binding changed")
+    else:
+        from ProgressCapture import Read
+        row,=working
+        report=Read(Path(row["comparison_path"]),row["report"])
+        Require(report["measurements"]["exact_application_build"]==row["build"] and
+                row["native"]["radius_m"]==row["radius"]["value"] and
+                any(sha256(Path(item["path"]).read_bytes()).hexdigest()==pin for item in report["archives"]),
+                "working comparison source changed")
+        expected=Comparison(dict(candidate=candidate,working={pin:working},rule=result["rule"]),pin)
+        Require(not matches and expected and result==dict(expected,proof=result["proof"],rule=result["rule"])
+                and result["owner"]==owner,"radius comparison binding changed")
+
+
 def Publish(folder, entry, inference, reader):
     if not entry["strict"] or inference["status"]!="qualified_field":
         raise ValueError("unqualified radius model")
-    retry=inference["retries"][entry["sha256"]]
-    if entry["radius"]!=dict(rule=inference["rule"],proof=inference["publication"],**retry):
+    pin=entry["sha256"]
+    retry=inference["retries"].get(pin) or Comparison(inference,pin)
+    if not retry or entry["radius"]!=dict(rule=inference["rule"],proof=inference["publication"],**retry):
         raise ValueError("radius evidence changed")
     payload=dict(source=entry["source"], pin=entry["sha256"], document=entry["document"],
                  revision=entry["revision"], strict=entry["strict"], radius=entry["radius"],
-                 candidate=inference["candidate"], status=inference["status"], reader=reader)
+                 candidate=inference["candidate"], proof=inference.get("publication_path"),
+                 working=inference.get("working",{}).get(pin,[]), status=inference["status"], reader=reader)
     proc=subprocess.run([sys.executable,"-I","-B",str(Path(__file__).resolve()),str(folder)],
                         input=json.dumps(payload).encode(),capture_output=True,timeout=120)
     if proc.returncode:
@@ -46,11 +88,14 @@ def Build(folder, request):
     result=request["radius"]
     candidate=request["candidate"]
     plan=candidate["plan"]
-    Require(request["status"]=="qualified_field" and result["exposure"]=="retained_replay" and
+    Require(request["status"]=="qualified_field" and result["exposure"] in ("retained_replay","validation_replay","native_comparison") and
             result["proof"] and result["native"] and result["checkpoint"] and
             digest(candidate)==result["rule"] and plan["recipe"]=="fillet-constant",
             "unverified radius retry")
     step,=[s for s in doc.feature_timeline if s.attributes.get("native_type")=="Fillet"]
+    from ProgressCapture import Read
+    proof=Read(Path(request["proof"])) if result["exposure"]!="retained_replay" else None
+    VerifyRetry(request["pin"],result,candidate,proof,request["working"],step.id)
     param,=[p for p in doc.parameters if p.owner_id==step.id and p.name==plan["bindings"]["radius_m"]]
     Require(param.id in step.parameter_ids and param.expression is None and param.value.unit=="mm" and
             param.value==step.definition.radius and not step.definition.variable_radius_parameter_ids and

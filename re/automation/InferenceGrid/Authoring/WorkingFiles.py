@@ -411,7 +411,16 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
             batch = json.loads(process.stdout)
             Save(run / "Challenges.json", batch)
             current_challenge=Hash(run / "Challenges.json")
-            support=batch.get("hole_profiles",{}).get("support_challenge")
+            profiles=batch.get("hole_profiles",{})
+            depth=profiles.get("depth_challenge")
+            if depth:
+                report["hole_depth_challenge"]={k:v for k,v in depth.items() if k!="plan"}
+                report["hole_depth_challenge"]["controls"]=len(depth.get("plan",{}).get("cases",[]))
+                if depth["status"]=="held":
+                    errors["hole depth challenge"]=depth["reason"]
+                if profiles.get("hole_depth_qualification"):
+                    report["hole_depth_qualification"]=profiles["hole_depth_qualification"]
+            support=profiles.get("support_challenge")
             if support:
                 report["hole_support_challenge"]={k:v for k,v in support.items() if k!="plan"}
                 report["hole_support_challenge"]["controls"]=len(support.get("plan",{}).get("cases",[]))
@@ -516,7 +525,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                         doc["mass_cache"]=dict(projection,publication=name,learning=mass["learning"])
                         Save(output / doc["directory"] / "receipt.json",doc)
             sweep=batch["experiments"].get("revolve-midplane",{}).get("inference",{})
-            if sweep.get("status")=="qualified_field":
+            if sweep.get("status")=="qualified_field" and batch["experiments"]["revolve-midplane"]["status"]=="qualified_field":
                 for doc in documents.values():
                     retry=sweep["retries"].get(doc["sha256"])
                     candidate=sweep["working"].get(doc["sha256"])
@@ -532,9 +541,10 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None):
                             errors[doc["source"]]=", ".join(filter(None,[errors.get(doc["source"]),candidate["reason"]]))
                         Save(output / doc["directory"] / "receipt.json",doc)
             radius=batch["experiments"].get("fillet-constant",{}).get("inference",{})
-            if radius.get("status")=="qualified_field":
+            if radius.get("status")=="qualified_field" and batch["experiments"]["fillet-constant"]["status"]=="qualified_field":
                 for doc in documents.values():
-                    retry=radius["retries"].get(doc["sha256"])
+                    from WorkingRadiusModel import Comparison
+                    retry=radius["retries"].get(doc["sha256"]) or Comparison(radius,doc["sha256"])
                     candidates=radius.get("working",{}).get(doc["sha256"])
                     if (retry or candidates) and doc["strict"]:
                         if Hash(Path(doc["source"]))!=doc["sha256"]:

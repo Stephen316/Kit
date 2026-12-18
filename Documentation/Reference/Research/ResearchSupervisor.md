@@ -622,3 +622,5 @@ Set learning.assembly_staging_host to the path and sha256 of a serial fresh-proc
 Use [assembly reservation](../../Changes/Research/Inference/AssemblyReservation.md) for a fixed four-case owner policy. Individual batch charges are rejected for this queue.
 
 The [assembly owner handoff](../../Changes/Research/Inference/AssemblyOwnerHandoff.md) attaches a pre-existing fixed policy through learning.assembly_staging_host.owner_policy. With no policy configured the runner only stages jobs.
+
+[Working hole depth and radius replay](../../Changes/Research/Inference/WorkingDepthAndRadius.md) describes the four-role depth challenge and proof-bound validation retries. Inspect the depth challenge in Documents.json and the separate RadiusModel.json for qualified fillets.

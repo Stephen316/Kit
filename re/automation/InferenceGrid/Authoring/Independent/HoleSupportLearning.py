@@ -55,7 +55,7 @@ def Context(db,plan,capture_root):
     return record,guard,snapshot
 
 
-def Receipt(plan,plan_pin,role,row,descriptor,host_pin,claim_directory):
+def Receipt(plan,plan_pin,role,row,descriptor,host_pin,claim_directory,*,discriminator="hole-support"):
     from convert.adapters.solidworks import SldprtArchive
     folder=Path(descriptor["folder"]).absolute();Require(folder.resolve(strict=True)==folder,"redirected qualification folder")
     claim_dir=Path(claim_directory).absolute();Require(claim_dir.resolve(strict=True)==claim_dir,"redirected qualification claim directory")
@@ -63,7 +63,7 @@ def Receipt(plan,plan_pin,role,row,descriptor,host_pin,claim_directory):
     request=claim["request"];case=row["case"]
     Require(Path(claim["folder"])==folder and claim["revision"]==plan["source_revision"] and claim["host_sha256"]==host_pin
             and claim["normalized"]==case and ValidateSolid(claim["case"])==case and request["case"]==claim["case"]
-            and request["snapshot"]==plan["snapshot"] and request["discriminator"]=="hole-support:"+plan_pin+":"+role,
+            and request["snapshot"]==plan["snapshot"] and request["discriminator"]==discriminator+":"+plan_pin+":"+role,
             "qualification owner claim differs")
     Require(Read(folder/"Admission.json")=={k:v for k,v in claim.items() if k!="folder"},"qualification admission differs")
     report_path=folder/"Report.json";report=Read(report_path,descriptor["report_sha256"]);ValidReport(report,folder,case)
@@ -80,7 +80,8 @@ def Receipt(plan,plan_pin,role,row,descriptor,host_pin,claim_directory):
     Require(Read(claim_path,descriptor["claim_sha256"])==claim and Read(report_path,descriptor["report_sha256"])==report,"qualification receipt changed")
     result=dict(role=role,case=case,source=row["case_sha256"],checkpoint=checkpoint,tokens=sorted(tokens),samples=samples,
                 receipt=dict(folder=str(folder),claim_sha256=descriptor["claim_sha256"],report_sha256=descriptor["report_sha256"]))
-    result["face_identity_evidence"]=FaceIdentityEvidence(result)
+    if discriminator=="hole-support":
+        result["face_identity_evidence"]=FaceIdentityEvidence(result)
     return result
 
 

@@ -110,6 +110,14 @@ def Compile(spec, requests, db):
         hole_sources=sorted(pin for pin,item in inputs.items() if item.get("hole_owners"))
         if hole_sources:
             try:
+                from HoleDepthChallenge import Prepare as PrepareDepth
+                from WorkingHoleDepth import Attach as AttachDepth
+                depth=PrepareDepth(registry_tokens,exclusions,revision,baseline,snapshot,spec["build"])
+                holes["depth_challenge"]=dict(status="prepared",sources=hole_sources,capture_authorized=False,**depth)
+                AttachDepth(holes,holes["depth_challenge"],spec.get("hole_depth_owner"))
+            except (ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,sqlite3.Error) as exc:
+                holes["depth_challenge"]=dict(status="held",reason=str(exc)[:240],capture_authorized=False)
+            try:
                 from HoleSupportChallenge import Prepare
                 from HoleSupportResume import Discover
                 prior=Discover(spec.get("hole_support_owner"),Path(spec["store"])/"Exposure.sqlite3",
