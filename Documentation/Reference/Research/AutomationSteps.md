@@ -3115,3 +3115,5 @@ The qualification-only rotate-face builder is described in [Rotate face qualific
 The qualification-only sheet base flange builder is described in [Sheet metal base flange qualification](../../Changes/Research/Inference/SheetMetalBaseFlangeCatalogue.md).
 
 The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetalParametersCatalogue.md).
+
+The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetalTabCatalogue.md).

@@ -1,0 +1,3 @@
+﻿# Sheet metal tab direction
+
+A tab on the top face must extend back through the existing sheet thickness to merge with the seed. The [native base-flange API](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertSheetMetalBaseFlange2.html) takes an explicit thickness direction and merge option. The qualification builder uses the opposite direction from the original base flange, requests merging, and checks the reopened body and support face. Native orientation and merging still require controlled capture verification.

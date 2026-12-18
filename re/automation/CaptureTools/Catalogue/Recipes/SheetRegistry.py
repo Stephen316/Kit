@@ -19,3 +19,9 @@ KSheetBuilders["sm-parameters"]={"applications":("solidworks",),"modes":("qualif
     "native_fields":{"thickness_mm":("RecipeSheetParameters","sheet.thickness")},"basis":("XY",),"direction":(1,),
     "supported_variants":(),"unsupported_variants":(),"written_edit":("thickness_mm",2),
     "written_recipe_sha256":"5c61dddb2a083dc59d0749969b3f15115435a6e0dcce1985002c976ac9b75111"}
+
+KSheetBuilders["sm-tab"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sheet_base",
+    "operation":"sheet_tab","extent":"none","effect":"adds","seed":"sheet",
+    "defaults":{},"units":{},"domains":{},"native_fields":{},"basis":("XY",),"direction":(1,),
+    "supported_variants":(),"unsupported_variants":(),"written_edit":None,
+    "written_recipe_sha256":"4b241c0f592d81645068daf3119db9ef19ad3536d2bb2e948392455dd3aee7d1"}

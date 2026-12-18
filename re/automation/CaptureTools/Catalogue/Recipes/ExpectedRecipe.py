@@ -34,6 +34,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
+    if Operation["kind"] == "sheet_tab":
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":900,"center_of_mass_mm":[20500/900,10,.5],
+                "bounds_mm":[[0,0,0],[50,20,1]],"semantic":{"operation_kind":"sheet_tab"}}
     if Operation["kind"] in ("sheet_base", "sheet_parameters"):
         Thickness=Normal["parameters"]["thickness_mm"]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":800*Thickness,"center_of_mass_mm":[20,10,Thickness/2],

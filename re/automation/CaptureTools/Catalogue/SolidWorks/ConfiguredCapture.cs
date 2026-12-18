@@ -40,6 +40,7 @@ public sealed partial class SolidWorksCapture
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
             if(IsReferenceProgram(MapValue(programValue))) { CheckReferenceCase(value); return value; }
+            if(IsSheetTabProgram(MapValue(programValue))) { CheckSheetTabCase(value); return value; }
             if(IsSheetParametersProgram(MapValue(programValue))) { CheckSheetParametersCase(value); return value; }
             if(IsSheetBaseProgram(MapValue(programValue))) { CheckSheetBaseCase(value); return value; }
             if(IsFaceDeleteProgram(MapValue(programValue))) { CheckFaceDeleteCase(value); return value; }
