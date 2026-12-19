@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from contextlib import closing
+from dataclasses import fields, is_dataclass
 from hashlib import sha256
 from pathlib import Path
 
@@ -297,6 +298,15 @@ def Scalars(raw):
         key = names.get(p.owner_id, str(p.owner_id)) + "/" + p.name
         Require(key not in values, "duplicate reader scalar " + key)
         values[key] = value
+    owners = {p.owner_id for p in document.parameters if p.role.value == "driving"}
+    for step in document.feature_timeline:
+        if step.id in owners or not is_dataclass(step.definition):
+            continue
+        for field in fields(step.definition):
+            value = getattr(step.definition, field.name)
+            parts = [getattr(value, a) for a in ("x", "y", "z")] if all(hasattr(value, a) for a in ("x", "y", "z")) else [value]
+            if all(type(v) in (int, float) for v in parts) and len(set(parts)) == 1:
+                values[step.name + "/definition." + field.name] = parts[0]
     return values
 
 
