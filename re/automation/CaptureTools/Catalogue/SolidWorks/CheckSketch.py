@@ -118,6 +118,11 @@ def CheckSketch(CaseValue, Observed):
         or (
             Expected["area_mm2"] is not None
             and not Near(Sketch["section_area_mm2"], Expected["area_mm2"])
+            # native region area integrates an approximated elliptical boundary
+            and not (
+                any(Entity["kind"] == "ellipse" for Entity in Expected["entities"])
+                and isclose(Sketch["section_area_mm2"], Expected["area_mm2"], rel_tol=1e-4)
+            )
         )
     ):
         raise ValueError("standalone sketch profile regions or area differ")

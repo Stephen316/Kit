@@ -243,7 +243,7 @@ public sealed partial class SolidWorksCapture
                 SketchAnchor(Document,SketchInterface<ISketchLine>(Target).IGetStartPoint2());
                 EdgeDimension(Document,Target,"line_length_mm",.020);
                 Document.ClearSelection2(true); Select(Guide); Select(Target,true);
-                SetName(Document.IAddDimension2(.025,.010,0),"angle_deg",Angle);
+                SetName(Document.IAddDimension2(.012*Math.Cos(Angle/2),.012*Math.Sin(Angle/2),0),"angle_deg",Angle);
             } else if(Recipe=="dim-radius") {
                 double Radius=Millimetres(Params,"radius_mm"), Angle=2*Math.PI/3;
                 var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Angle),Radius*Math.Sin(Angle),0,1);

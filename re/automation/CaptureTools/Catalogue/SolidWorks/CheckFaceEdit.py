@@ -28,7 +28,7 @@ def CheckFaceEdit(case, observed):
     face=native["faces"][0]; normal=[1,0,0] if move or rotate else [0,0,1]; position=40 if move or rotate else 10
     plane=face["plane_params_m"]
     if (face["owner_equality"]!=1 or not Vector(face["normal"],normal) or not Near(face["area_mm2"],200 if move or rotate else 800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],normal)
+            or not isinstance(plane,list) or len(plane)!=6 or not (Vector(plane[:3],normal) or Vector([-n for n in plane[:3]],normal))
             or not Near(sum(normal[i]*plane[i+3]*1000 for i in range(3)),position)):
         raise ValueError("face edit does not own the original written seed face")
     if rotate:

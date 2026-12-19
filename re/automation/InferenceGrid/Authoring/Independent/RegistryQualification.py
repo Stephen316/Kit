@@ -201,7 +201,33 @@ def Ledger(scope):
     db = sqlite3.connect(path, timeout=30)
     db.execute("create table if not exists charge(recipe text, role text, request text, status text, "
                "charged real, primary key(recipe, role))")
+    db.execute("create table if not exists retired(recipe text, role text, request text, status text, "
+               "charged real, retired real)")
     return db
+
+
+# the capture tool tree fingerprints which builders and verifiers produced a receipt
+def Tools():
+    return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD:re/automation/CaptureTools"],
+                                   text=True).strip()
+
+
+# recipes rejected under older capture tools retry once under the current tools and keep the old receipts
+def Retire(db, scope):
+    for recipe in sorted({r for (r,) in db.execute("select recipe from charge where status='rejected'").fetchall()}):
+        folder = scope["output"] / "Captures" / recipe
+        receipts = sorted(folder.glob("*.json"))
+        if all(Load(p).get("capture_tools") == scope["tools"] for p in receipts if "native_rejection" in Load(p)):
+            continue
+        retired = folder / "Retired" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        retired.mkdir(parents=True)
+        for path in receipts:
+            os.replace(path, retired / path.name)
+        for path in sorted((scope["output"] / "Results").glob("*/" + recipe + ".json")):
+            os.replace(path, retired / ("result-" + path.parent.name + ".json"))
+        with db:
+            db.execute("insert into retired select *, ? from charge where recipe=?", (time.time(), recipe))
+            db.execute("delete from charge where recipe=?", (recipe,))
 
 
 # charged roles without a receipt stay held for owner recovery
@@ -251,7 +277,7 @@ def Capture(db, scope, batch):
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
         Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
-        WriteNew(scope["output"] / "Captures" / recipe / (role + ".json"), report)
+        WriteNew(scope["output"] / "Captures" / recipe / (role + ".json"), dict(report, capture_tools=scope["tools"]))
         status = "rejected" if "native_rejection" in report else "reported"
         with db:
             db.execute("update charge set status=? where recipe=? and role=?", (status, recipe, role))
@@ -405,15 +431,18 @@ def Run(config):
     sys.path.insert(0, str(scope["reader"] / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(scope["reader"] / "src"), "unexpected reader")
+    scope["tools"] = Tools()
     plans = Plans(scope)
     with closing(Ledger(scope)) as db:
+        Retire(db, scope)
         held = Orphans(db, scope)
         Summary(scope, plans, Results(scope, plans, held), "capturing")
-        while batch := Next(db, scope, plans, held):
+        stop = scope["output"] / "Stop.json"
+        while not stop.exists() and (batch := Next(db, scope, plans, held)):
             Check(scope)
             Capture(db, scope, batch)
             Summary(scope, plans, Results(scope, plans, held), "capturing")
-        Summary(scope, plans, Results(scope, plans, held), "drained")
+        Summary(scope, plans, Results(scope, plans, held), "stopped" if stop.exists() else "drained")
 
 
 if __name__ == "__main__":

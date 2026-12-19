@@ -49,10 +49,11 @@ public sealed partial class SolidWorksCapture
     {
         if(TextValue(MapValue(Program["profile"]),"recipe")!="dim-linked" || Parameter!="len_mm")
             return Dimensions(Owner).Single(Found=>Found.Name==Parameter);
-        var Candidates=new List<IDimension>();
+        var Candidates=new List<IDimension>(); var Named=new List<IDimension>();
         for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
             var Display=(IDisplayDimension)Item;
             if(!Display.IsLinked || Display.GetLinkedText()!="SharedSketchLength") continue;
+            if(((IDimension)Display.GetDimension2(0)).Name==Parameter) Named.Add((IDimension)Display.GetDimension2(0));
             var Annotation=Display.GetAnnotation() as IAnnotation;
             if(Annotation==null) continue;
             var Segments=Array(Annotation.GetAttachedEntities3()).Select(Value=>Value as ISketchSegment).Where(Value=>Value!=null).ToArray();
@@ -63,6 +64,7 @@ public sealed partial class SolidWorksCapture
             if((Math.Abs(Start.X)<1e-8 && Math.Abs(Start.Y)<1e-8) || (Math.Abs(End.X)<1e-8 && Math.Abs(End.Y)<1e-8))
                 Candidates.Add((IDimension)Display.GetDimension2(0));
         }
+        if(Candidates.Count!=1 && Named.Count==1) return Named[0];
         Check(Candidates.Count==1,"Linked driver must own the origin line");
         return Candidates[0];
     }

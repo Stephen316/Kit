@@ -149,7 +149,7 @@ public sealed partial class SolidWorksCapture
                 } else if(Recipe=="plane-angle") {
                     ReferenceSelect(Document,ReferenceFace(Document,new[]{0.0,0,1}),false,0);
                     ReferenceSelect(Document,ReferenceEdge(Document,new[]{0.0,0,Height},new[]{Width,0,Height}),true,1);
-                    ReferencePlane(Document,16,NumberValue(Params,"angle_deg")*Math.PI/180,4,0,0,0);
+                    ReferencePlane(Document,16|256,NumberValue(Params,"angle_deg")*Math.PI/180,4,0,0,0);
                 } else if(Recipe=="plane-parallel") {
                     Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select native Front plane");
                     ReferenceSelect(Document,ReferenceVertex(Document,Width,Depth,Height),true,1);
