@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -45,29 +46,58 @@ public sealed partial class SolidWorksCapture
     {
         var Profile=Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",40,"height_mm",20);
         var Sketch=ProgramProfile(Document,Profile,"XY","RecipeProfile",false);
-        bool Flip=IsFrameFlip(NativeCast<ISketch>(Sketch.GetSpecificFeature2()),"XY");
-        var Allowance=Document.FeatureManager.CreateCustomBendAllowance(); Check(Allowance!=null,"Create sheet bend allowance"); Allowance.Type=2; Allowance.KFactor=.5;
-        Document.ClearSelection2(true); Check(Sketch.Select2(false,0),"Select exact base flange profile");
-        // the reverse flag thickens against the sketch normal, as the tab call already relies on
-        var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,!Flip,.001,0,0,false,0,0,0,Allowance,true,0,0,0,0,false,false,false,false);
-        Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange" && Feature.GetDefinition() is IBaseFlangeFeatureData,"Create typed sheet base flange");
-        Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
-        // the creation flag does not settle the thickening side, so the built body is measured and its thickness reversed if it went below the sketch
-        Func<double> Floor=()=>MirrorBounds(Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single())[2];
-        var Tried=new List<string>{"created "+Floor()};
-        foreach(var Flag in new[]{"thickness","direction","both"}) {
-            if(Floor()>=-1e-6) break;
-            var Data=(IBaseFlangeFeatureData)Feature.GetDefinition(); Check(Data.AccessSelections(Document,null),"Access sheet base flange side");
-            if(Flag!="direction") Data.ReverseThickness=!Data.ReverseThickness;
-            if(Flag!="thickness") Data.ReverseDirection=!Data.ReverseDirection;
-            bool Modified=Feature.ModifyDefinition(Data,Document,null); Rebuild(Document);
-            Tried.Add(Flag+(Modified?"":" unmodified")+" "+Floor()+" thickness "+Data.ReverseThickness+" direction "+Data.ReverseDirection);
-        }
-        Check(Floor()>=-1e-6,"Sheet base must thicken along +Z: "+string.Join("; ",Tried));
-        // reversing the side through ModifyDefinition drops the flange back to the default sheet parameters
+        bool ReverseThickness=IsFrameFlip(NativeCast<ISketch>(Sketch.GetSpecificFeature2()),"XY");
         double Thickness=NumberValue(MapValue(Program["operation"]),"thickness_mm");
-        if(Math.Abs(SheetBodyThickness(Document)-Thickness)>1e-6) SheetBaseOwnsParameters(Document,true,Thickness);
-        Check(Math.Abs(SheetBodyThickness(Document)-Thickness)<=1e-6,"Sheet base body thickness "+SheetBodyThickness(Document)+" differs from "+Thickness+" after "+string.Join("; ",Tried));
+        const double Tolerance=1e-6;
+        int Blind=(int)swEndConditions_e.swEndCondBlind;
+        var Allowance=Document.FeatureManager.CreateCustomBendAllowance(); Check(Allowance!=null,"Create sheet bend allowance");
+        Allowance.Type=(int)swBendAllowanceTypes_e.swBendAllowanceKFactor; Allowance.KFactor=.5;
+        Document.ClearSelection2(true); Check(Sketch.Select2(false,0),"Select exact base flange profile");
+        var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(
+            Thickness*.001,ThickenDir:ReverseThickness,Radius:.001,ExtrudeDist1:0,ExtrudeDist2:0,
+            FlipExtruDir:false,EndCondition1:Blind,EndCondition2:Blind,DirToUse:Blind,PCBA:Allowance,
+            UseDefaultRelief:true,ReliefType:(int)swSheetMetalReliefTypes_e.swSheetMetalReliefRectangular,
+            ReliefWidth:0,ReliefDepth:0,ReliefRatio:0,UseReliefRatio:false,Merge:false,UseFeatScope:false,UseAutoSelect:false);
+        Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange","Create typed sheet base flange");
+        Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+
+        var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
+        Check(Data!=null,"Read typed sheet base flange definition");
+        var Bounds=SheetBaseBounds(Document);
+        bool InitialThickness=Data.ReverseThickness, InitialDirection=Data.ReverseDirection;
+        // Both insertion polarities failed earlier captures. Retain the native definition correction used by the positive-side controls.
+        foreach(var Flags in new[]{
+            new { Thickness=!InitialThickness, Direction=InitialDirection },
+            new { Thickness=!InitialThickness, Direction=!InitialDirection },
+            new { Thickness=InitialThickness, Direction=!InitialDirection }
+        }) {
+            if(!(Bounds[2]<-Tolerance)) break;
+            Data=(IBaseFlangeFeatureData)Feature.GetDefinition();
+            Check(Data.AccessSelections(Document,null),"Access sheet base flange side"); bool Access=true;
+            try {
+                Data.ReverseThickness=Flags.Thickness;
+                Data.ReverseDirection=Flags.Direction;
+                bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false;
+                Check(Modified,"Set sheet base flange ReverseThickness="+Flags.Thickness+", ReverseDirection="+Flags.Direction);
+            } finally { if(Access) Data.ReleaseSelectionAccess(); }
+            Rebuild(Document);
+            Bounds=SheetBaseBounds(Document);
+        }
+        Check(Math.Abs(Bounds[2])<=Tolerance,"Sheet base must thicken along +Z from XY: measured floor "+Bounds[2]+" mm, expected 0 mm");
+        // Direction edits can restore the sheet's default thickness.
+        if(Math.Abs(Bounds[5]-Bounds[2]-Thickness)>Tolerance) {
+            SheetBaseOwnsParameters(Document,true,Thickness);
+            Bounds=SheetBaseBounds(Document);
+        }
+        double MeasuredThickness=Bounds[5]-Bounds[2];
+        Check(Math.Abs(Bounds[2])<=Tolerance && Math.Abs(MeasuredThickness-Thickness)<=Tolerance,
+            "Sheet base +Z readback: measured floor "+Bounds[2]+" mm and thickness "+MeasuredThickness+" mm, expected floor 0 mm and thickness "+Thickness+" mm");
+    }
+    double[] SheetBaseBounds(IModelDoc2 Document)
+    {
+        var Bodies=Array(NativeCast<IPartDoc>(Document).GetBodies2((int)swBodyType_e.swSolidBody,false));
+        Check(Bodies.Length==1,"Sheet base readback requires one solid body; measured "+Bodies.Length);
+        return MirrorBounds((IBody2)Bodies[0]);
     }
     double SheetBodyVolume(IModelDoc2 Document)
     {
@@ -75,7 +105,7 @@ public sealed partial class SolidWorksCapture
     }
     double SheetBodyThickness(IModelDoc2 Document)
     {
-        var Box=MirrorBounds(Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single()); return Box[5]-Box[2];
+        var Box=SheetBaseBounds(Document); return Box[5]-Box[2];
     }
     // the flange overrides the sheet parameters when it owns its thickness, and defers to the sheet metal feature otherwise
     void SheetBaseOwnsParameters(IModelDoc2 Document,bool Own,double Thickness)
