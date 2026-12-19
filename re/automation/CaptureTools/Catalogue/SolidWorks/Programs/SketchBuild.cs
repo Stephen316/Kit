@@ -161,8 +161,11 @@ public sealed partial class SolidWorksCapture
                         var Remaining=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
                         EdgeDimension(Document,Edge(Sketch,Remaining,"XY",1,0),"sketch_width_mm",.030);
                         EdgeDimension(Document,Edge(Sketch,Remaining,"XY",0,0),"sketch_height_mm",.020);
-                        Document.ClearSelection2(true); Select(EditedCorner);
-                        SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Millimetres(Params,"radius_mm"));
+                        // a sketch fillet can dimension its own arc, so that native radius becomes the driver instead of a second, driven one
+                        var Own=Dimensions((IFeature)Sketch).Where(Found=>Math.Abs(Found.SystemValue-Millimetres(Params,"radius_mm"))<1e-9).ToArray();
+                        if(Own.Length==1) { Own[0].Name="radius_mm"; Check(Own[0].Name=="radius_mm" && Own[0].DrivenState==2,"Adopt native fillet radius as driver: state "+Own[0].DrivenState); }
+                        else { Document.ClearSelection2(true); Select(EditedCorner);
+                            var Radius=SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Millimetres(Params,"radius_mm")); Check(Radius.DrivenState==2,"Fillet radius must drive: state "+Radius.DrivenState+" own "+Own.Length); }
                     }
                 }
             } else if(new[]{"sk-trim","sk-extend","sk-split","sk-move","sk-copy","sk-rotate","sk-scale"}.Contains(Recipe)) {

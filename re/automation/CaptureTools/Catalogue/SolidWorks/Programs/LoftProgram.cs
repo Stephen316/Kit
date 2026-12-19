@@ -60,14 +60,24 @@ public sealed partial class SolidWorksCapture
         Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create loft offset plane"); Plane.Name="LoftPlane";
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
         Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
-        // SOLIDWORKS returns no boundary feature unless every curve and both curve sets carry net blend data first.
-        if(Boundary) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
-            Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
-        if(Boundary) Created=Document.FeatureManager.InsertNetBlend2(Cut?(short)3:(short)0,2,0,false,1,true,false,Cut,true,false,0,0,false,0,false,false,0,false,0,false,true);
+        var Attempts=new List<string>();
+        // boundary insertion is tried across the documented selection forms and body types; every outcome is reported
+        if(Boundary) { foreach(var Contour in new[]{false,true}) foreach(var Kind in Cut?new short[]{3}:new short[]{0,1}) foreach(var Data in new[]{true,false}) {
+            if(Created!=null) break;
+            Document.ClearSelection2(true); bool Picked;
+            if(Contour) { var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager); Func<int,SelectData> Marked=Mark=>{ var Value=(SelectData)Manager.CreateSelectData(); Value.Mark=Mark; return Value; };
+                var A=Array(NativeCast<ISketch>(First.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray(); var B=Array(NativeCast<ISketch>(Second.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray();
+                Picked=A.Length==1 && B.Length==1 && A[0].Select2(false,Marked(8193)) && B[0].Select2(true,Marked(16385)); }
+            else Picked=First.Select2(false,8193) && Second.Select2(true,16385);
+            if(Data) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
+                Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
+            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,1,true,true,Cut,true,false,0,0,false,0,false,false,0,false,0,false,true);
+            Attempts.Add((Contour?"contour":"sketch")+"/"+Kind+"/"+(Data?"data":"bare")+"/"+(Picked?"picked":"unpicked")+"/"+(Created!=null?"made":"none"));
+        } }
         else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
         else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
         else { Document.InsertLoftRefSurface2(false,false,false,1,0,0); Rebuild(Document); Created=Features(Document).SingleOrDefault(Item=>Item.GetTypeName2()=="BlendRefSurface"); }
-        Check(Created!=null,"Create loft feature returned none for "+(Boundary?"boundary ":"")+Method);
+        Check(Created!=null,"Create loft feature returned none for "+(Boundary?"boundary ":"")+Method+" "+string.Join(";",Attempts));
         Check((Boundary?Created.GetDefinition() is IBoundaryBossFeatureData:Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend")),"Create typed loft feature "+Created.GetTypeName2());
         Created.Name="LoftFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
