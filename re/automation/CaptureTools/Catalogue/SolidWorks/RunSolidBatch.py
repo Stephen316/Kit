@@ -98,18 +98,18 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
         if Checkpoint is not None:
             Report = Checkpoint
         elif Configured in DesktopRejected:
-            Report = {"case": CaseValue, "native_rejection": DesktopRejected[Configured]}
+            Report = {"case": CaseValue, "native_rejection": DesktopRejected[Configured], "rejection_stage": "capture infrastructure"}
         elif Desktop is not None and Checkpoints is not None:
-            raise ValueError("catalogue case lacks qualified or rejected evidence after desktop execution")
+            Report = {"case": CaseValue, "native_rejection": "catalogue case lacks qualified or rejected evidence after desktop execution", "rejection_stage": "verification"}
         else:
             try:
                 Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
-            except ValueError as Error:
+            except Exception as Error:
+                Stack = format_exc()
                 if RepairEvidence:
-                    Stack = format_exc()
                     Publish(Checker, {"status": "rejected", "message": str(Error), "traceback": Stack})
                     Evidence.update(checker=str(Checker), traceback=Stack)
-                Reports.append({"case": InputCase, "native_rejection": str(Error), "verification_mode": HostConfig.get("verification_mode", "fresh_process"),
+                Reports.append({"case": InputCase, "native_rejection": str(Error) if isinstance(Error, ValueError) else f"{type(Error).__name__}: {Error}", "rejection_stage": "verification", "traceback": Stack, "verification_mode": HostConfig.get("verification_mode", "fresh_process"),
                                 **({"repair_evidence": Evidence} if RepairEvidence else {})})
                 continue
             if RepairEvidence:
@@ -119,10 +119,15 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
             Reports.append({**Report, "case": InputCase, **({"repair_evidence": Evidence} if RepairEvidence else {})})
             continue
         if Routine:
-            receipt = read_record(CaseOutput / "Routine.json")
-            if (receipt["revision"], receipt["pid"], receipt["created"]) != (Revision, owner["pid"], owner["created"]):
-                raise ValueError("routine capture evidence differs from the dispatched owner")
-            Report["routine_receipt"] = receipt
+            try:
+                receipt = read_record(CaseOutput / "Routine.json")
+                if (receipt["revision"], receipt["pid"], receipt["created"]) != (Revision, owner["pid"], owner["created"]):
+                    raise ValueError("routine capture evidence differs from the dispatched owner")
+                Report["routine_receipt"] = receipt
+            except Exception as Error:
+                Reports.append({"case": InputCase, "native_rejection": str(Error) if isinstance(Error, ValueError) else f"{type(Error).__name__}: {Error}",
+                                "rejection_stage": "verification", "traceback": format_exc()})
+                continue
         Reports.append({
             **Report,
             "case": InputCase,

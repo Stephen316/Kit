@@ -212,7 +212,7 @@ def Plans(scope):
             elif "error" in Distinct(Load(path)):
                 Publish(path, Plan(recipe, builder))
             plans[recipe] = Distinct(Load(path))
-        except (ValueError, KeyError, TypeError) as exc:
+        except Exception as exc:
             plans[recipe] = dict(recipe=recipe, error=str(exc), traceback=traceback.format_exc())
     return plans
 
@@ -342,8 +342,17 @@ def Capture(db, scope, batch):
     Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
-    reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
-                            WaitCheck=lambda: Check(scope), RepairEvidence=True)
+    try:
+        reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
+                                WaitCheck=lambda: Check(scope), RepairEvidence=True)
+    except Exception as exc:
+        from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
+        if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:
+            raise
+        Check(scope)
+        stack = traceback.format_exc()
+        reports = [dict(case=ValidateSolid(case), native_rejection=f"{type(exc).__name__}: {exc}",
+                        rejection_stage="capture infrastructure", traceback=stack) for _, _, case in batch]
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
         Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
@@ -778,6 +787,9 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
             try:
                 Capture(db, scope, batch)
             except Exception as exc:
+                from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
+                if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:
+                    raise
                 stack = traceback.format_exc()
                 held.update(Orphans(db, scope))
                 for recipe, role, case in batch:

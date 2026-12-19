@@ -180,3 +180,7 @@ to log the report at owner startup. Pass `--preflight hold` to hold recipes
 mapped to builder errors before their next batch charge. The report goes in the
 owner output directory. Review example differences as suggestions because API
 examples often use different geometry and options.
+
+Registry capture records checker exceptions and capture infrastructure failures as
+per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
+cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryCheckerIsolation.md).

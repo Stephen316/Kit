@@ -8,6 +8,7 @@ from secrets import token_hex
 from tempfile import mkdtemp
 from threading import Lock
 from time import monotonic, sleep, time
+from traceback import format_exc
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
@@ -543,7 +544,12 @@ def RunDesktopPhases(prepared,host,WaitCheck=None,*,checkpoints=None):
                                 rejected[row["configuration"]] = str(error)
                         except Exception as error:
                             capacity.phase_cancel(group.path)
-                            errors.append(error)
+                            if isinstance(error, SolidRecovery) and error.status == CAPTURE_CONTRACT_FAILURE:
+                                failure = f"desktop native capture: {type(error).__name__}: {error}\n{format_exc()}"
+                                for row in group.rows:
+                                    rejected[row["configuration"]] = failure
+                            else:
+                                errors.append(error)
                         else:
                             finished.append(group)
                     if errors:
