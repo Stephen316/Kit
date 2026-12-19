@@ -54,8 +54,10 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed surface face");
         Document.InsertOffsetSurface(NumberValue(MapValue(Program["operation"]),"distance_mm")*.001,Normal[2]<0); Rebuild(Document);
-        var FeaturesAdded=Features(Document).Where(Item=>!Before.Contains(Item.Name) && Item.GetTypeName2()=="OffsetRefSuface").ToArray();
-        Check(FeaturesAdded.Length==1 && FeaturesAdded[0].GetDefinition() is ISurfaceOffsetFeatureData,"Find unique typed offset surface");
+        var Added=Features(Document).Where(Item=>!Before.Contains(Item.Name)).ToArray();
+        var FeaturesAdded=Added.Where(Item=>Item.GetTypeName2()=="OffsetRefSuface").ToArray();
+        Check(FeaturesAdded.Length==1 && FeaturesAdded[0].GetDefinition() is ISurfaceOffsetFeatureData,"Find unique typed offset surface among "
+            +string.Join(",",Added.Select(Item=>Item.Name+":"+Item.GetTypeName2()+":"+(Item.GetDefinition()==null?"none":Item.GetDefinition().GetType().Name))));
         FeaturesAdded[0].Name="OffsetSurfaceFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     void OffsetSurfaceEdit(IModelDoc2 Document,string Parameter,double Distance)

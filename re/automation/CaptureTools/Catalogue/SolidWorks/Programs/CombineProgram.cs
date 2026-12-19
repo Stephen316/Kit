@@ -33,6 +33,12 @@ public sealed partial class SolidWorksCapture
     IBody2[] TwoBlockSeed(IModelDoc2 Document)
     {
         CombineSeed(Document,0,"A"); CombineSeed(Document,.020,"B");
+        return SeedPair(Document);
+    }
+
+    // body pointers are found by their seed bounds so a rebuilt document can be asked again
+    IBody2[] SeedPair(IModelDoc2 Document)
+    {
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==2,"Two-block seed must contain exactly two independent bodies");
         IBody2 A=null,B=null;
@@ -53,9 +59,17 @@ public sealed partial class SolidWorksCapture
         var Sources=TwoBlockSeed(Document); var A=Sources[0]; var B=Sources[1];
         string Method=TextValue(MapValue(Program["operation"]),"method");
         int Code=Method=="add"?15903:Method=="subtract"?15902:15901;
-        var Feature=Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(A):null,
-            Method=="subtract"?new object[]{B}:new object[]{A,B}) as IFeature;
-        Check(Feature!=null,"Create native combine feature returned none for "+Method);
+        Func<IBody2,IBody2,IFeature> Combine=(Main,Tool)=>Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(Main):null,
+            Method=="subtract"?new object[]{Tool}:new object[]{Main,Tool}) as IFeature;
+        var Feature=Combine(A,B);
+        // renamed seed bodies can leave stale pointers, so the pair is found again after a rebuild
+        if(Feature==null) { Rebuild(Document); var Fresh=SeedPair(Document); Feature=Combine(Fresh[0],Fresh[1]); }
+        if(Feature==null) {
+            var Fresh=SeedPair(Document); Document.ClearSelection2(true);
+            Check(Fresh[0].Select2(false,null) && Fresh[1].Select2(true,null),"Select combine seed bodies");
+            Feature=Document.FeatureManager.InsertCombineFeature(Code,null,null) as IFeature;
+        }
+        Check(Feature!=null,"Create native combine feature returned none for "+Method+" after fresh bodies and selection");
         Check(Feature.GetTypeName2()=="CombineBodies" && Feature.GetDefinition() is ICombineBodiesFeatureData,"Native combine feature type "+Feature.GetTypeName2());
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }

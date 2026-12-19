@@ -65,7 +65,8 @@ public sealed partial class SolidWorksCapture
         var Reading=Measure(Document,Label,false);
         string Method=TextValue(MapValue(Program["operation"]),"method");
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
-        Check(Bodies.Length==(Method=="delete"?1:2) && Array(((IPartDoc)Document).GetBodies2(1,false)).Length==0,"Body operation result roster differs");
+        int Surfaces=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
+        Check(Bodies.Length==(Method=="delete"?1:2) && Surfaces==0,"Body operation result roster differs for "+Method+": "+Bodies.Length+" solids "+Surfaces+" surfaces");
         Reading["result_bodies"]=Bodies.Select(Body=>MirrorBodyWitness(Body,MirrorMass(Body))).ToArray();
         Reading["surface_body_count"]=0;
         var Tree=Features(Document);

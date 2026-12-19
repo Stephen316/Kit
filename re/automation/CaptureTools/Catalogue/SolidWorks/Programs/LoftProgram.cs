@@ -59,7 +59,7 @@ public sealed partial class SolidWorksCapture
         var Plane=Document.FeatureManager.InsertRefPlane(8,Cut?.004:.010,0,0,0,0) as IFeature;
         Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create loft offset plane"); Plane.Name="LoftPlane";
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
-        Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
+        Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?8194:1),"Select ordered loft profiles"); IFeature Created=null;
         if(Boundary) Created=Document.FeatureManager.InsertNetBlend2(Cut?(short)3:(short)0,2,0,false,1,true,false,Cut,true,false,0,0,false,0,false,false,0,false,0,false,true);
         else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
         else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
