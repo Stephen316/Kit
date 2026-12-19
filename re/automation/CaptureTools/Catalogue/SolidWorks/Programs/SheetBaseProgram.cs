@@ -54,9 +54,16 @@ public sealed partial class SolidWorksCapture
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
         // the creation flag does not settle the thickening side, so the built body is measured and its thickness reversed if it went below the sketch
         Func<double> Floor=()=>MirrorBounds(Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single())[2];
-        if(Floor()<-1e-6) { var Data=(IBaseFlangeFeatureData)Feature.GetDefinition(); Check(Data.AccessSelections(Document,null),"Access sheet base flange side");
-            Data.ReverseThickness=!Data.ReverseThickness; Check(Feature.ModifyDefinition(Data,Document,null),"Reverse sheet base thickness"); Rebuild(Document); }
-        Check(Floor()>=-1e-6,"Sheet base must thicken along +Z: floor "+Floor());
+        var Tried=new List<string>{"created "+Floor()};
+        foreach(var Flag in new[]{"thickness","direction","both"}) {
+            if(Floor()>=-1e-6) break;
+            var Data=(IBaseFlangeFeatureData)Feature.GetDefinition(); Check(Data.AccessSelections(Document,null),"Access sheet base flange side");
+            if(Flag!="direction") Data.ReverseThickness=!Data.ReverseThickness;
+            if(Flag!="thickness") Data.ReverseDirection=!Data.ReverseDirection;
+            bool Modified=Feature.ModifyDefinition(Data,Document,null); Rebuild(Document);
+            Tried.Add(Flag+(Modified?"":" unmodified")+" "+Floor()+" thickness "+Data.ReverseThickness+" direction "+Data.ReverseDirection);
+        }
+        Check(Floor()>=-1e-6,"Sheet base must thicken along +Z: "+string.Join("; ",Tried));
     }
     void SheetBaseEdit(IModelDoc2 Document,string Parameter,double Value)
     {

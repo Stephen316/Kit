@@ -32,7 +32,9 @@ public sealed partial class SolidWorksCapture
         try {
             var control=new SolidWorksCapture(application,repository,output);
             var before=control.Control("desktop group before");
-            RunBatch(application,repository,output,manifest,phase);
+            LastStep="";
+            try { RunBatch(application,repository,output,manifest,phase); }
+            catch(System.Runtime.InteropServices.COMException) { Console.WriteLine("Native fault after step: "+LastStep); throw; }
             var after=control.Control("desktop group after");
             int count=application.GetDocumentCount();
             Check(count==DesktopRetained.Count && count>0,"Retained document roster differs from native count");

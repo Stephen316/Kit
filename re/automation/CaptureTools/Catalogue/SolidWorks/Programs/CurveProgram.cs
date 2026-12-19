@@ -74,6 +74,15 @@ public sealed partial class SolidWorksCapture
     {
         return new[]{ReferenceVertex(Document,0,0,.010),ReferenceVertex(Document,.040,.020,.010)};
     }
+    // reference curve features do not all fill the batch array, so the sized and iterated accessors are asked in turn
+    static IEdge[] ReferenceSegments(IReferenceCurve Ref,int Count)
+    {
+        var Batch=Array(Ref.GetSegments()).OfType<IEdge>().ToArray(); if(Batch.Length==Count) return Batch;
+        var Sized=new List<IEdge>(); try { var First=Ref.IGetSegments(Count); if(First!=null) Sized.Add(First); } catch(Exception) {}
+        if(Sized.Count==Count) return Sized.ToArray();
+        var Walked=new List<IEdge>(); for(var Item=Ref.GetFirstSegment() as IEdge;Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment() as IEdge) Walked.Add(Item);
+        return Walked.ToArray();
+    }
     Dictionary<string,object> CurveMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         string Method=TextValue(MapValue(Program["operation"]),"method"); var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);
@@ -83,9 +92,8 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature"); var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
-        var Raw=Array(Ref.GetSegments()); int Count=Ref.GetSegmentCount();
-        Check(Raw.Length>0 && Raw.Length==Count,"Reference curve segment census differs: "+Raw.Length+" segments of "+Count+" for "+Owner.GetTypeName2()+" "+(Raw.Length>0?Raw[0].GetType().Name:"none"));
-        var Edges=Raw.Cast<IEdge>().ToArray();
+        int Count=Ref.GetSegmentCount(); var Edges=ReferenceSegments(Ref,Count);
+        Check(Edges.Length>0 && Edges.Length==Count,"Reference curve segment census differs: "+Edges.Length+" segments of "+Count+" for "+Owner.GetTypeName2());
         var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
         Reading["curve_segments"]=Edges.Select(Edge=> {
             var Curve=NativeCast<ICurve>(Edge.GetCurve()); var Param=Edge.GetCurveParams3(); Check(Param!=null && Param.UMaxValue>Param.UMinValue,"Reference curve trim differs");

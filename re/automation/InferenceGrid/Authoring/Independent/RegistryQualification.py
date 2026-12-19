@@ -395,8 +395,7 @@ def Learn(scope, recipe):
 
 # native operation facts normalized to the reader length and angle units
 def Facts(reopened):
-    tree = reopened.get("feature_tree") or []
-    features = [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"] or tree[-1:]
+    features = Owner(reopened.get("feature_tree") or [])
     Require(len(features) == 1, "native report has no single recipe feature")
     blocks = {"operation": features[0].get("operation") or {}}
     blocks.update({k: v for k, v in reopened.items() if isinstance(v, dict)
@@ -486,23 +485,32 @@ def Local(entity, transform):
     return None
 
 
+# principal datums are implicit native parents that the reader keeps as planes, not feature inputs
+DATUMS = {"Front Plane", "Top Plane", "Right Plane", "Origin"}
+
+
+# the recipe's own native feature is the named recipe feature, else its profile, else the newest feature
+def Owner(tree):
+    return [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"] or tree[-1:]
+
+
 # a parameterless recipe reads when the reader names the recipe feature's native parents in every authored file
 def Graph(pairs):
     from convert import open_document
     result = {}
     for report, row in pairs:
-        tree = report["measurements"]["observations"]["reopened_files"][row["file"]].get("feature_tree") or []
-        native = [f for f in tree if f["name"] == "RecipeFeature"]
-        if len(native) != 1 or not native[0].get("parents"):
+        native = Owner(report["measurements"]["observations"]["reopened_files"][row["file"]].get("feature_tree") or [])
+        if len(native) != 1 or not set(native[0].get("parents") or []) - DATUMS:
             return {}
+        want = sorted(set(native[0]["parents"]) - DATUMS)
         raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
         timeline = open_document(raw, source_format="solidworks.sldprt", strict=True,
                                  include_brep=False, include_tessellation=False).FeatureTimeline
         names = {f.EntityId: f.EntityName for f in timeline}
-        decoded = [f for f in timeline if f.EntityName == "RecipeFeature"]
-        parents = sorted(names[i] for i in decoded[0].InputFeatureIds) if len(decoded) == 1 else None
-        if parents != sorted(native[0]["parents"]):
-            return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(sorted(native[0]["parents"])))}
+        decoded = [f for f in timeline if f.EntityName == native[0]["name"]]
+        parents = sorted(set(names[i] for i in decoded[0].InputFeatureIds) - DATUMS) if len(decoded) == 1 else None
+        if parents != want:
+            return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(want))}
         result = {"graph.parents": dict(status="read", keys=parents)}
     return result
 

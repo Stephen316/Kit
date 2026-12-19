@@ -55,7 +55,9 @@ public sealed partial class SolidWorksCapture
         if (basis == "XZ") return Vector(u,-n,v);
         return Vector(u,v,n);
     }
-    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); }
+    // the last passed step names where a native server fault struck, for every builder at once
+    static string LastStep = "";
+    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); LastStep = failure; }
 
     static double[] CheckedSection(double[] section, string name)
     {
@@ -151,7 +153,14 @@ public sealed partial class SolidWorksCapture
     static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
     {
         int status = sketch.GetConstrainedStatus();
-        Check(status == 3, name + " sketch constraint status " + status);
+        if (status != 3)
+        {
+            // the roster shows which operands lack relations, so any under-defined builder can be repaired from one failure
+            var segments = ((object[])sketch.GetSketchSegments() ?? new object[0]).Cast<ISketchSegment>().Select(item => item.GetType() + (item.ConstructionGeometry ? "c" : ""));
+            var relations = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>().Select(item => item.GetRelationType().ToString());
+            int points = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Length;
+            Check(false, name + " sketch constraint status " + status + " segments " + string.Join(",", segments) + " points " + points + " relations " + string.Join(",", relations));
+        }
         doc.ClearSelection2(true);
         doc.SketchManager.InsertSketch(true);
         var feature = (IFeature)sketch;
