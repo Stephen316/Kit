@@ -47,7 +47,7 @@ public sealed partial class SolidWorksCapture
         var Profile=EndSketch(Document,Sketch,"RecipeProfile"); bool Flip=IsFrameFlip(Sketch,"XY");
         var Allowance=Document.FeatureManager.CreateCustomBendAllowance(); Check(Allowance!=null,"Create tab bend allowance"); Allowance.Type=2; Allowance.KFactor=.5;
         Document.ClearSelection2(true); Check(Profile.Select2(false,0),"Select exact tab profile");
-        var TabFeature=Document.FeatureManager.InsertSheetMetalBaseFlange2(.001,!Flip,.001,0,0,false,0,0,0,Allowance,true,0,0,0,0,false,true,false,true);
+        var TabFeature=Document.FeatureManager.InsertSheetMetalBaseFlange2(.001,!Flip,.001,0,0,false,0,0,0,Allowance,true,(int)SolidWorks.Interop.swconst.swSheetMetalReliefTypes_e.swSheetMetalReliefRectangular,0,0,0,false,true,false,true);
         Check(TabFeature!=null && TabFeature.GetTypeName2()=="SMBaseFlange" && TabFeature.GetDefinition() is IBaseFlangeFeatureData,"Create typed sheet tab");
         TabFeature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
