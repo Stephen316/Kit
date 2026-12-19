@@ -42,10 +42,15 @@ def WriteNew(path, value):
         json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
 
 
-# progress files are replaced atomically for observers
+# progress files are replaced atomically while observers hold brief read locks
 def Publish(path, value):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False), encoding="utf-8")
+    for attempt in range(20):
+        try:
+            return os.replace(temporary, path)
+        except PermissionError:
+            time.sleep(0.5)
     os.replace(temporary, path)
 
 
@@ -309,11 +314,11 @@ def Learn(scope, recipe):
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
 
 
-# results are learned once per recipe after all four roles report
+# results are learned once per reader revision after all four roles report
 def Results(scope, plans, held):
     results = {}
     for recipe, plan in plans.items():
-        path = scope["output"] / "Results" / (recipe + ".json")
+        path = scope["output"] / "Results" / scope["settings"]["reader_revision"][:12] / (recipe + ".json")
         if "error" in plan:
             results[recipe] = dict(status="held", stage="plan", reason=plan["error"])
         elif recipe in held:
