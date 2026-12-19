@@ -48,7 +48,8 @@ public sealed partial class SolidWorksCapture
         bool Flip=IsFrameFlip(NativeCast<ISketch>(Sketch.GetSpecificFeature2()),"XY");
         var Allowance=Document.FeatureManager.CreateCustomBendAllowance(); Check(Allowance!=null,"Create sheet bend allowance"); Allowance.Type=2; Allowance.KFactor=.5;
         Document.ClearSelection2(true); Check(Sketch.Select2(false,0),"Select exact base flange profile");
-        var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,Flip,.001,0,0,false,0,0,0,Allowance,true,0,0,0,0,false,false,false,false);
+        // the reverse flag thickens against the sketch normal, as the tab call already relies on
+        var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,!Flip,.001,0,0,false,0,0,0,Allowance,true,0,0,0,0,false,false,false,false);
         Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange" && Feature.GetDefinition() is IBaseFlangeFeatureData,"Create typed sheet base flange");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
