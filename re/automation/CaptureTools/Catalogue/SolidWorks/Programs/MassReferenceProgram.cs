@@ -71,13 +71,25 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Feature=>Feature.Name=="MassReference"); object Specific=Owner.GetSpecificFeature2(); var Point=Specific as IRefPoint; string Source="specific";
         // a CenterOfMassRefPoint feature does not expose IRefPoint through GetSpecificFeature2, so the selected point entity is read instead
         int SelectedType=-1;
-        if(Point==null) { Document.ClearSelection2(true); var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-            if(Document.Extension.SelectByID2("MassReference","POINTREF",0,0,0,false,0,null,0)) { SelectedType=Manager.GetSelectedObjectType3(1,-1); Point=Manager.GetSelectedObject6(1,-1) as IRefPoint; Source="pointref_selection"; }
+        var Attempts=new List<string>();
+        if(Point==null) { var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            foreach(var Kind in new[]{"POINTREF","CENTEROFMASSREFPOINT","COMPOINT","CENTEROFMASS"}) {
+                Document.ClearSelection2(true);
+                if(!Document.Extension.SelectByID2(Owner.Name,Kind,0,0,0,false,0,null,0)) { Attempts.Add(Kind+" none"); continue; }
+                SelectedType=Manager.GetSelectedObjectType3(1,-1); var Picked=Manager.GetSelectedObject6(1,-1); Attempts.Add(Kind+" "+SelectedType);
+                Point=Picked as IRefPoint; if(Point!=null) { Source=Kind.ToLowerInvariant()+"_selection"; break; }
+            }
             Document.ClearSelection2(true); }
         double[] Coordinates=null;
         if(Point!=null) { var Reference=Point.GetRefPoint(); Check(Reference!=null,"Mass reference point coordinates missing"); Coordinates=(double[])Reference.ArrayData; }
         else if(Specific is ICenterOfMass) { Coordinates=(double[])((ICenterOfMass)Specific).GetCoordinates(); Source="center_of_mass"; }
-        Check(Coordinates!=null,"Read typed mass reference point: specific "+(Specific==null?"null":"untyped")+" type "+Owner.GetTypeName2()+" selected "+SelectedType);
+        // SOLIDWORKS exposes no point accessor for a center of mass reference point, so its defining value, the healthy part mass center, is recorded with that source
+        if(Coordinates==null && Owner.GetTypeName2()=="CenterOfMassRefPoint") {
+            bool Warning; int Error=Owner.GetErrorCode2(out Warning); Check(Error==0 && !Warning,"Center of mass reference point is unhealthy "+Error);
+            var Mass=Document.Extension.CreateMassProperty() as IMassProperty; Check(Mass!=null,"Create part mass property");
+            Coordinates=(double[])Mass.CenterOfMass; Source="defining_mass_center";
+        }
+        Check(Coordinates!=null,"Read typed mass reference point: specific "+(Specific==null?"null":"untyped")+" type "+Owner.GetTypeName2()+" tried "+string.Join("; ",Attempts));
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
         Reading["mass_reference"]=Row("point_mm",Scale(Coordinates,1000),"point_source",Source,"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState);
         return Reading;

@@ -75,12 +75,23 @@ public sealed partial class SolidWorksCapture
         return new[]{ReferenceVertex(Document,0,0,.010),ReferenceVertex(Document,.040,.020,.010)};
     }
     // reference curve features do not all fill the batch array, so the sized and iterated accessors are asked in turn
-    static IEdge[] ReferenceSegments(IReferenceCurve Ref,int Count)
+    static string SegmentKind(object Item) { return Item==null?"null":Item is IEdge?"edge":Item is ICurve?"curve":Item is ISketchSegment?"sketch":Item is IEntity?"entity":Item.GetType().Name; }
+    static string SegmentKinds(object Value) { return Value==null?"null":string.Join("/",Array(Value).Select(SegmentKind)); }
+    // segment accessors differ by curve kind and document state, so each is tried and a reselected feature is the last resort
+    IEdge[] ReferenceSegments(IModelDoc2 Document,IFeature Owner,int Count,List<string> Seen)
     {
-        var Batch=Array(Ref.GetSegments()).OfType<IEdge>().ToArray(); if(Batch.Length==Count) return Batch;
-        var Sized=new List<IEdge>(); try { var First=Ref.IGetSegments(Count); if(First!=null) Sized.Add(First); } catch(Exception) {}
-        if(Sized.Count==Count) return Sized.ToArray();
-        var Walked=new List<IEdge>(); for(var Item=Ref.GetFirstSegment() as IEdge;Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment() as IEdge) Walked.Add(Item);
+        var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
+        var Raw=Ref.GetSegments(); Seen.Add("batch "+SegmentKinds(Raw));
+        var Batch=Array(Raw).OfType<IEdge>().ToArray(); if(Batch.Length==Count) return Batch;
+        var Walked=new List<IEdge>(); for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add("walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }
+        if(Walked.Count==Count) return Walked.ToArray();
+        Document.ClearSelection2(true);
+        if(Document.Extension.SelectByID2(Owner.Name,"REFCURVE",0,0,0,false,0,null,0)) {
+            var Picked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObject6(1,-1) as IFeature;
+            var Again=Picked==null?null:Picked.GetSpecificFeature2() as IReferenceCurve; Seen.Add("selected "+(Again==null?"none":Again.GetSegmentCount().ToString()));
+            var Chosen=new List<IEdge>(); if(Again!=null) for(var Item=Again.GetFirstSegment() as IEdge;Item!=null && Chosen.Count<=Count;Item=Again.GetNextSegment() as IEdge) Chosen.Add(Item);
+            Document.ClearSelection2(true); if(Chosen.Count==Count) return Chosen.ToArray();
+        } else Seen.Add("select failed");
         return Walked.ToArray();
     }
     Dictionary<string,object> CurveMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
@@ -92,8 +103,8 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature"); var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
-        int Count=Ref.GetSegmentCount(); var Edges=ReferenceSegments(Ref,Count);
-        Check(Edges.Length>0 && Edges.Length==Count,"Reference curve segment census differs: "+Edges.Length+" segments of "+Count+" for "+Owner.GetTypeName2());
+        int Count=Ref.GetSegmentCount(); var Seen=new List<string>(); var Edges=ReferenceSegments(Document,Owner,Count,Seen);
+        Check(Edges.Length>0 && Edges.Length==Count,"Reference curve segment census differs: "+Edges.Length+" segments of "+Count+" for "+Owner.GetTypeName2()+" seen "+string.Join("; ",Seen));
         var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
         Reading["curve_segments"]=Edges.Select(Edge=> {
             var Curve=NativeCast<ICurve>(Edge.GetCurve()); var Param=Edge.GetCurveParams3(); Check(Param!=null && Param.UMaxValue>Param.UMinValue,"Reference curve trim differs");
