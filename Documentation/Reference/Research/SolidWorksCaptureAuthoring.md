@@ -181,6 +181,13 @@ mapped to builder errors before their next batch charge. The report goes in the
 owner output directory. Review example differences as suggestions because API
 examples often use different geometry and options.
 
+  The scan rejects literal values outside selected documented domains for arc
+  direction, segment count, thin extrusion, boundary and loft types, and sketch
+  dimension schemes and placements. It does not evaluate variable expressions.
+  Valid body-selection and dimension-index alternatives and arbitrary line and
+  arc coordinates do not produce example-difference warnings. See the
+  [domain rules and limits](../../Changes/Research/Automation/SolidWorksPreflightLiteralDomains.md).
+
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
 cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryCheckerIsolation.md).

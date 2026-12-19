@@ -32,6 +32,29 @@ NAME = r'[A-Za-z_]\w*'
 STRING = r'"[^"\\]*"'
 INT = r'[+-]?(?:0[xX][\da-fA-F_]+|0[bB][01_]+|\d[\d_]*)[uUlL]*'
 NUMBER = r'[+-]?(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?[fFdDmM]?'
+LITERAL_DOMAINS = {
+    ("IFeatureManager", "FeatureExtrusionThin2", "RevThinDir"): {0, 1, 2, 3},
+    ("IFeatureManager", "FeatureExtrusionThin2", "CapEnds"): {0, 1},
+    ("IFeatureManager", "InsertNetBlend2", "Type"): {0, 1, 2, 3},
+    ("IFeatureManager", "InsertProtrusionBlend2", "StartMatchingType"): {0, 1, 2, 3, 4},
+    ("IFeatureManager", "InsertProtrusionBlend2", "EndMatchingType"): {0, 1, 2, 3, 4},
+    ("IFeatureManager", "InsertProtrusionBlend2", "ThinType"): {0, 1, 2, 3},
+    ("ISketchManager", "CreateArc", "Direction"): {-1, 1},
+    ("ISketchManager", "FullyDefineSketch", "HorizontalDimScheme"): {0, 1, 2},
+    ("ISketchManager", "FullyDefineSketch", "VerticalDimScheme"): {0, 1, 2},
+    ("ISketchManager", "FullyDefineSketch", "HorizontalDimPlacement"): {0, 1},
+    ("ISketchManager", "FullyDefineSketch", "VerticalDimPlacement"): {0, 1},
+    ("ISketchSegment", "EqualSegment", "SegmentPoints"): set(range(2, 101)),
+}
+EXAMPLE_DOMAINS = {
+    ("IPartDoc", "GetBodies2", "BodyType"): {0, 1},
+    ("IDisplayDimension", "GetDimension2", "Index"): {0, 1},
+}
+ARBITRARY_EXAMPLES = {
+    ("IPartDoc", "GetBodies2", "BVisibleOnly"),
+    *(("ISketchManager", "CreateArc", name) for name in ("XC", "YC", "Zc", "X1", "Y1", "Z1", "X2", "Y2", "Z2")),
+    *(("ISketchManager", "CreateLine", name) for name in ("X1", "Y1", "Z1", "X2", "Y2", "Z2")),
+}
 
 
 def split_text(value):
@@ -551,6 +574,12 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
             continue
         domains = {p["enum"] for p in params}
         number = integer(raw)
+        literal_domains = [LITERAL_DOMAINS.get((m["owner"], member, p["name"]))
+                           for m, p in zip(overloads, params)]
+        if number is not None and typed and all(domain is not None for domain in literal_domains):
+            if all(number not in domain for domain in literal_domains):
+                emit(path, code.lines[i], name, "error", "argument-domain", number,
+                     sorted(set().union(*literal_domains)), pages, member=member, parameter=params[0]["name"])
         if number is not None and len(domains) == 1:
             enum = next(iter(domains))
             if enum not in enums:
@@ -575,6 +604,13 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
                 continue
             actual = literal(ordered[index], enums)
             if actual is None:
+                continue
+            key = (method["owner"], member, method["params"][index]["name"])
+            domain = LITERAL_DOMAINS.get(key) or EXAMPLE_DOMAINS.get(key)
+            if typed and key in ARBITRARY_EXAMPLES:
+                continue
+            if typed and domain is not None and actual[0] == "number" and (
+                    key in LITERAL_DOMAINS or actual[1] in domain):
                 continue
             for example_page, example in method["examples"]:
                 if len(example) == len(method["params"]):
