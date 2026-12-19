@@ -62,6 +62,7 @@ public sealed partial class SolidWorksCapture
         var Sheets=Features(Document).Where(Feature=>Feature.GetTypeName2()=="SheetMetal").ToArray();
         Check(Sheets.Length==1 && Sheets[0].GetDefinition() is ISheetMetalFeatureData,"Find unique native sheet parameters");
         Sheets[0].Name="RecipeSheetParameters";
+        SheetBaseOwnsParameters(Document,false,0);
         SetSheetParameters(Document,NumberValue(MapValue(Program["operation"]),"thickness_mm"));
     }
 }

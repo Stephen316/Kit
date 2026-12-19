@@ -64,6 +64,29 @@ public sealed partial class SolidWorksCapture
             Tried.Add(Flag+(Modified?"":" unmodified")+" "+Floor()+" thickness "+Data.ReverseThickness+" direction "+Data.ReverseDirection);
         }
         Check(Floor()>=-1e-6,"Sheet base must thicken along +Z: "+string.Join("; ",Tried));
+        // reversing the side through ModifyDefinition drops the flange back to the default sheet parameters
+        double Thickness=NumberValue(MapValue(Program["operation"]),"thickness_mm");
+        if(Math.Abs(SheetBodyThickness(Document)-Thickness)>1e-6) SheetBaseOwnsParameters(Document,true,Thickness);
+        Check(Math.Abs(SheetBodyThickness(Document)-Thickness)<=1e-6,"Sheet base body thickness "+SheetBodyThickness(Document)+" differs from "+Thickness+" after "+string.Join("; ",Tried));
+    }
+    double SheetBodyVolume(IModelDoc2 Document)
+    {
+        return (Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single().GetMassProperties(1.0) as double[])[3]*1e9;
+    }
+    double SheetBodyThickness(IModelDoc2 Document)
+    {
+        var Box=MirrorBounds(Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single()); return Box[5]-Box[2];
+    }
+    // the flange overrides the sheet parameters when it owns its thickness, and defers to the sheet metal feature otherwise
+    void SheetBaseOwnsParameters(IModelDoc2 Document,bool Own,double Thickness)
+    {
+        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature"); var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
+        Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet base parameter owner"); bool Access=true;
+        try {
+            Data.OverrideDefaultSheetMetalParameters=Own; if(Own) Data.Thickness=Thickness*.001;
+            bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set sheet base parameter owner "+Own);
+        } finally { if(Access) Data.ReleaseSelectionAccess(); }
+        Rebuild(Document);
     }
     void SheetBaseEdit(IModelDoc2 Document,string Parameter,double Value)
     {
