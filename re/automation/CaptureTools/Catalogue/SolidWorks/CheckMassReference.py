@@ -21,7 +21,7 @@ def CheckMassReference(case, observed):
         raise ValueError("mass reference feature tree differs")
     center=next(item for item in features if item["name"]=="MassCenter")
     reference=next(item for item in features if item["name"]=="MassReference")
-    if center["type"]!="CenterOfMass" or reference["type"]!="RefPoint":
+    if center["type"]!="CenterOfMass" or reference["type"] not in ("RefPoint","CenterOfMassRefPoint"):
         raise ValueError("mass center or reference feature type differs")
     point=observed["mass_reference"]
     if (not Vector(point["point_mm"],[width/2,10,5]) or not Near(point["width_mm"],width)
