@@ -328,7 +328,7 @@ public sealed partial class SolidWorksCapture
                 EdgeDimension(Document,Edge(Sketch,Edges,"XY",1,0),"width_mm",Width);
                 EdgeDimension(Document,Edge(Sketch,Edges,"XY",0,0),"height_mm",Height);
                 Document.ClearSelection2(true); Select(First); Select(Opposite,true);
-                var Diagonal=SetName(Document.IAddDimension2(Width,Height,0),"diagonal_mm",Math.Sqrt(Width*Width+Height*Height));
+                var Diagonal=SetName(Document.IAddDimension2(Width,Height,0),"diagonal_mm",Math.Sqrt(Width*Width+Height*Height),false);
                 Diagonal.DrivenState=1;
                 Check(Diagonal.DrivenState==1,"Rectangle diagonal must be driven");
             } else if(Recipe=="dim-linked") {

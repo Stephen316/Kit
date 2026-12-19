@@ -75,8 +75,7 @@ public sealed partial class SolidWorksCapture
             IDimension Dimension=Display.GetDimension2(0);
             Check(Dimension!=null && Dimension.DrivenState==2,"Recipe circle diameter must be driving");
             Console.WriteLine("Recipe circle diameter before drive "+Dimension.SystemValue.ToString("R"));
-            Check(Dimension.SetSystemValue3(Diameter,1,null)==0,"Set recipe circle diameter");
-            Rebuild(Document);
+            SetDrivingDimension(Document,Dimension,"Set recipe circle diameter",Diameter);
             SetName(Display,"diameter_mm",Diameter);
         } else {
             double Length=Millimetres(Profile,"length_mm");

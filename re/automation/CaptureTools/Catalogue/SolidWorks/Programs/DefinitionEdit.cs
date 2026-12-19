@@ -98,7 +98,7 @@ public sealed partial class SolidWorksCapture
             }
         }
         var drivers = candidates.Where(dimension =>
-                dimension.DrivenState != (int)swDimensionDrivenState_e.swDimensionDriven &&
+                dimension.DrivenState == (int)swDimensionDrivenState_e.swDimensionDriving &&
                 DefinitionValueMatches(old, dimension.SystemValue))
             .GroupBy(dimension => dimension.FullName).Select(group => group.First()).ToArray();
         var named = drivers.Where(dimension => string.Equals(parameterName, dimension.Name, StringComparison.OrdinalIgnoreCase)).ToArray();
@@ -112,12 +112,25 @@ public sealed partial class SolidWorksCapture
         Check(drivers.Length == 1, label + ": requested " + requested + ", read back " + old +
             ", matching drivers " + drivers.Length + " of " +
             string.Join(", ", candidates.Select(item => item.FullName + "=" + item.SystemValue)));
-        int status = drivers[0].SetSystemValue3(requested,
-            (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
-        Check(status == (int)swSetValueReturnStatus_e.swSetValue_Successful,
-            label + ": driver " + drivers[0].FullName + " status " + status +
-            ", requested " + requested + ", read back " + drivers[0].SystemValue);
-        Rebuild(doc);
+        SetDrivingDimension(doc, drivers[0], label, requested);
         VerifyDefinitionValues(label, new object[] { requested }, new object[] { read() });
     }
+    static void SetDrivingDimension(IModelDoc2 doc, IDimension dimension, string label, double requested)
+    {
+        int state = dimension.DrivenState;
+        Check(state == (int)swDimensionDrivenState_e.swDimensionDriving,
+            label + ": driver " + dimension.FullName + " state " + state + ", requested " + requested + ", read back " + dimension.SystemValue);
+        int status = dimension.SetSystemValue3(requested, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
+        Check(status == (int)swSetValueReturnStatus_e.swSetValue_Successful,
+            label + ": driver " + dimension.FullName + " state " + state + " status " + status +
+            ", requested " + requested + ", read back " + dimension.SystemValue);
+        Rebuild(doc);
+        double actual = dimension.SystemValue;
+        state = dimension.DrivenState;
+        Check(status == (int)swSetValueReturnStatus_e.swSetValue_Successful &&
+            state == (int)swDimensionDrivenState_e.swDimensionDriving && DefinitionValueMatches(requested, actual),
+            label + ": driver " + dimension.FullName + " state " + state + " status " + status +
+            ", requested " + requested + ", read back " + actual);
+    }
+
 }

@@ -58,7 +58,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Parameter=="seed_width_mm" && Width>=40 && Width<=60,"Mass reference seed width outside supported domain");
         var Profile=Features(Document).Single(Item=>Item.Name=="SeedProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
-        Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Width*.001,1,null)==0,"Edit block seed width"); Rebuild(Document);
+        SetDrivingDimension(Document,Driver,"Edit block seed width",Width*.001);
     }
     Dictionary<string,object> MassReferenceMeasure(IModelDoc2 Document,string Label)
     {

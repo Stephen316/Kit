@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Parameter=="width_mm" && Width>=40 && Width<=50,"Planar surface width outside supported domain");
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
-        Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Width*.001,1,null)==0,"Edit planar surface profile width"); Rebuild(Document);
+        SetDrivingDimension(Document,Driver,"Edit planar surface profile width",Width*.001);
     }
     Dictionary<string,object> PlanarSurfaceMeasure(IModelDoc2 Document,string Label)
     {

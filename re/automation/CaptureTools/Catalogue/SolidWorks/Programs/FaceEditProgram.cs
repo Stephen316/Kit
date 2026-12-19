@@ -83,7 +83,7 @@ public sealed partial class SolidWorksCapture
         var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature");
         if(!Move) {
             var Driver=Feature.Parameter("D1") as IDimension; Check(Driver!=null,"Face offset driver missing");
-            Check(Driver.SetSystemValue3(Value*.001,1,null)==0,"Set face offset driver"); Rebuild(Document);
+            SetDrivingDimension(Document,Driver,"Set face offset driver",Value*.001);
             var Applied=Feature.GetDefinition() as IMoveFaceFeatureData;
             Check(Applied!=null && Math.Abs(Applied.Distance-Value*.001)<1e-12,"Face offset driver not applied"); return;
         }

@@ -90,8 +90,7 @@ public sealed partial class SolidWorksCapture
             Check(Parameter=="split_x_mm" && Value>=5 && Value<=35,"Split position outside supported domain");
             var Plane=Features(Document).Single(Found=>Found.Name=="SplitPlane");
             var Driver=Dimensions(Plane).Single(Found=>Found.Name=="split_x_mm");
-            Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Value*.001,1,null)==0,"Set split plane offset");
-            Rebuild(Document); return;
+            SetDrivingDimension(Document,Driver,"Set split plane offset",Value*.001); return;
         }
         if(IsFeaturePatternProgram(Program)) { FeaturePatternEdit(Document,Program,Parameter,Value); return; }
         if(IsReferenceProgram(Program)) { ReferenceProgramEdit(Document,Program,Parameter,Value); return; }
@@ -100,8 +99,8 @@ public sealed partial class SolidWorksCapture
             var Driver=SketchDriver(Owner,Program,Parameter);
             if(TextValue(MapValue(Program["profile"]),"recipe")=="sk-linear-pattern")
                 Check(Parameter=="spacing_mm" && Value>=5 && Value<=100,"Linear pattern spacing edit outside supported domain");
-            Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,"Set owned sketch driving dimension");
-            Rebuild(Document);
+            Check(Value>=1 && Value<=1000,"Sketch edit outside supported domain");
+            SetDrivingDimension(Document,Driver,"Set owned sketch driving dimension",Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001));
             return;
         }
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
@@ -175,9 +174,7 @@ public sealed partial class SolidWorksCapture
             Data=>Data.DefaultRadius=Value*.001,Data=>new object[]{Data.DefaultRadius},new object[]{Value*.001});
         } else {
             var Dimension=Dimensions(Feature).Single(Found=>Found.Name==FieldName);
-            Check(Dimension.DrivenState==2 && Dimension.SetSystemValue3(Value*(FieldName.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,
-                "Set owned recipe driving dimension");
-            Rebuild(Document);
+            SetDrivingDimension(Document,Dimension,"Set owned recipe driving dimension",Value*(FieldName.EndsWith("_deg")?Math.PI/180:.001));
         }
         double Actual=BindingValue(Feature,TextValue(Binding,"field"),FrameFlip);
         Check(Math.Abs(Actual-Value)<1e-7,"Native edited property requested "+Value+", read back "+Actual);

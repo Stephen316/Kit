@@ -52,7 +52,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Parameter=="diameter_mm" && Diameter>=4 && Diameter<=6,"Sweep diameter outside supported domain");
         var Profile=Features(Document).Single(Item=>Item.Name=="SweepProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="diameter_mm");
-        Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Diameter*.001,1,null)==0,"Edit sweep profile diameter"); Rebuild(Document);
+        SetDrivingDimension(Document,Driver,"Edit sweep profile diameter",Diameter*.001);
     }
     Dictionary<string,object> BossSweepMeasure(IModelDoc2 Document,string Label)
     {

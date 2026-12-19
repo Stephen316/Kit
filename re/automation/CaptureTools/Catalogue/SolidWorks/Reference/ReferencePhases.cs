@@ -89,13 +89,13 @@ public sealed partial class SolidWorksCapture
             double Initial=Dimension.SystemValue;
             double Requested=NumberValue(Edit,"value")*(Name=="angle_deg"?Math.PI/180:Name=="seed_radius_mm"?.002:.001);
             if(Name=="offset_mm") Requested=Math.Abs(Requested);
-            Check(Dimension.SetSystemValue3(Requested,1,null)==0,"Reference driving edit failed"); Rebuild(Document);
+            SetDrivingDimension(Document,Dimension,"Reference driving edit",Requested);
             Check(Math.Abs(Dimension.SystemValue-Requested)<1e-10,"Reference driving edit readback differs");
             Observations["edited"]=MeasureReference(Document,Recipe,"edited");
             Saves.Add(ReferenceSave(Document,DirectoryName,"E.SLDPRT","edited"));
             Saves.Add(ReferenceSave(Document,DirectoryName,"E.step","edited-step"));
             Saves.Add(ReferenceSave(Document,DirectoryName,"E.x_t","edited-parasolid"));
-            Check(Dimension.SetSystemValue3(Initial,1,null)==0,"Reference driving restore failed"); Rebuild(Document);
+            SetDrivingDimension(Document,Dimension,"Reference driving restore",Initial);
             Observations["restored"]=MeasureReference(Document,Recipe,"restored");
             Saves.Add(ReferenceSave(Document,DirectoryName,"B.SLDPRT","baseline-b"));
             var Target=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");

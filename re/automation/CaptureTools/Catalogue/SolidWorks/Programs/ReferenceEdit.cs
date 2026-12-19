@@ -14,8 +14,7 @@ public sealed partial class SolidWorksCapture
         var Owner=Features(Document).Single(Found=>Found.Name=="RecipeFeature");
         var Driver=Dimensions(Owner).Single(Found=>Found.Name==Parameter);
         double Requested=Value*(Parameter=="angle_deg"?Math.PI/180:.001);
-        Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Requested,1,null)==0,"Set owned reference driving dimension");
-        Rebuild(Document);
+        SetDrivingDimension(Document,Driver,"Set owned reference driving dimension",Requested);
         Check(Math.Abs(Driver.SystemValue-Requested)<1e-10,"Reference edit readback differs");
     }
 }

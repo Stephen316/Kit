@@ -42,9 +42,7 @@ public sealed partial class SolidWorksCapture
         double systemValue = userValue * (parameter == "angle_deg" ? Math.PI / 180 : .001);
         var dimension = AnnularDriver(doc, parameter);
         string name = dimension.FullName;
-        Check(dimension.SetSystemValue3(systemValue, 1, null) == 0,
-            "Annular driver edit failed " + name);
-        Rebuild(doc);
+        SetDrivingDimension(doc, dimension, "Annular driver edit", systemValue);
         var measured = AnnularDriver(doc, parameter);
         Check(measured.FullName == name && Math.Abs(measured.SystemValue - systemValue) < 1e-8,
             "Rebuilt annular driver differs " + name);

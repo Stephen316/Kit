@@ -100,13 +100,15 @@ public sealed partial class SolidWorksCapture
         Check(doc.Extension.SetUserPreferenceInteger(263,0,mode), "Set document units");
         Check(doc.Extension.GetUserPreferenceInteger(263,0) == mode, "Verify document units");
     }
-    static IDimension SetName(IDisplayDimension display, string name, double value)
+    static IDimension SetName(IDisplayDimension display, string name, double value, bool driving = true)
     {
         Check(display != null, "Create dimension " + name);
         var dimension = (IDimension)display.GetDimension2(0);
+        Check(dimension != null, "Missing native dimension " + name);
         dimension.Name = name;
         Check(dimension.Name == name, "Rename dimension " + name + ": " + dimension.Name);
-        Check(Math.Abs(dimension.SystemValue - value) < 1e-8, "Dimension " + name + " measured " + dimension.SystemValue + " expected " + value);
+        Check((!driving || dimension.DrivenState == (int)swDimensionDrivenState_e.swDimensionDriving) && Math.Abs(dimension.SystemValue - value) < 1e-8,
+            "Dimension " + name + " state " + dimension.DrivenState + " read back " + dimension.SystemValue + " requested " + value);
         return dimension;
     }
     static IDimension EdgeDimension(IModelDoc2 doc, ISketchSegment edge, string name, double value)
@@ -406,7 +408,19 @@ public sealed partial class SolidWorksCapture
         var equation = "\"" + dimension.Name + "@CutSketch\" = (\"" + parent + "\" - \"" + width + "\") / 2";
         Check(manager.Add2(-1,equation,true) >= 0,"Add " + equation);
     }
-    static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
+    static void Rebuild(IModelDoc2 doc)
+    {
+        bool ok = doc.GetType() == (int)swDocumentTypes_e.swDocPART
+            ? doc.ForceRebuild3(false)
+            : doc.Extension.Rebuild((int)swRebuildOptions_e.swRebuildAll);
+        if (ok) return;
+        object features, codes, warnings;
+        bool reported = doc.Extension.GetWhatsWrong(out features, out codes, out warnings);
+        var names = Array(features).Select(item => item is IFeature ? ((IFeature)item).Name : Convert.ToString(item)).ToArray();
+        throw new InvalidOperationException("Rebuild " + doc.GetTitle() + " failed; GetWhatsWrong=" + reported +
+            ", features=" + Json.Serialize(names) + ", codes=" + Json.Serialize(Array(codes)) +
+            ", warnings=" + Json.Serialize(Array(warnings)));
+    }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
         if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
