@@ -80,14 +80,25 @@ def Allowed(path):
             or (path.startswith("re/automation/") and file.name.startswith("Check") and file.suffix == ".py"))
 
 
-def Stage(root, base, allowed=Allowed):
+def Stage(root, base, allowed=Allowed, recipes=()):
     if Git(root, "rev-parse", "HEAD").stdout.strip() != base:
         raise ValueError("agent changed the worktree revision")
     if Git(root, "ls-files", "--others", "--ignored", "--exclude-standard").stdout:
         raise ValueError("agent left ignored worktree files")
     Git(root, "add", "--all", "--")
     ValidateDiff(root, base, "--cached", allowed=allowed)
+    General(root, base, recipes)
     Git(root, "diff", "--cached", "--check", base)
+
+
+# a repair must fix the shared mechanism, so naming one of its own recipes in new code marks a special case
+def General(root, base, recipes):
+    added = [line[1:] for line in Git(root, "diff", "--cached", "-U0", base, "--").stdout.splitlines()
+             if line.startswith("+") and not line.startswith("+++")]
+    named = sorted({recipe for recipe in recipes for line in added
+                    if re.search(r"""["']""" + re.escape(recipe) + r"""["']""", line)})
+    if named:
+        raise ValueError("repair special-cases recipes instead of fixing the shared mechanism: " + ", ".join(named))
 
 
 def ValidateDiff(root, *refs, allowed=Allowed):
