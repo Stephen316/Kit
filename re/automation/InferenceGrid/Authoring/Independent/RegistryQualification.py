@@ -210,6 +210,7 @@ def Charge(db, scope, batch):
 # one parallel native batch with per case receipts
 def Capture(db, scope, batch):
     from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([b[:2] for b in batch])[:16]
     folder.mkdir(parents=True, exist_ok=True)
@@ -217,7 +218,7 @@ def Capture(db, scope, batch):
                             WaitCheck=lambda: Check(scope))
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
-        Require(report["case"] == case, "native batch reordered cases")
+        Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
         WriteNew(scope["output"] / "Captures" / recipe / (role + ".json"), report)
         status = "rejected" if "native_rejection" in report else "reported"
         with db:
