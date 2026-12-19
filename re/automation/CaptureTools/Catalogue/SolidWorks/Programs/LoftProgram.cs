@@ -61,8 +61,8 @@ public sealed partial class SolidWorksCapture
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
         Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
         var Attempts=new List<string>();
-        // boundary insertion is tried across the documented selection forms; the documented solid boundary is a type 2 net blend asked to create a solid, open profiles only make a surface, and every outcome is reported
-        var Forms=Cut?new[]{new[]{3,1,1}}:Surface?new[]{new[]{2,0,0}}:new[]{new[]{2,0,1},new[]{1,1,1},new[]{0,1,1}};
+        // boundary insertion follows the documented examples: a boss net blend, or a surface net blend asked to create a solid, scoped to all bodies with unused thin values at -1; every outcome is reported
+        var Forms=Cut?new[]{new[]{3,1,1}}:Surface?new[]{new[]{2,0,0}}:new[]{new[]{1,1,1},new[]{2,0,1},new[]{0,1,1}};
         if(Boundary) { foreach(var Contour in new[]{false,true}) foreach(var Form in Forms) foreach(var Data in new[]{true,false}) {
             short Kind=(short)Form[0];
             if(Created!=null) break;
@@ -73,7 +73,7 @@ public sealed partial class SolidWorksCapture
             else Picked=First.Select2(false,8193) && Second.Select2(true,16385);
             if(Data) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
                 Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
-            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,1,Form[1]==1,true,Cut,true,false,0,0,false,0,false,false,0,false,0,false,Form[2]==1);
+            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,.0001,Form[1]==1,true,true,true,false,-1,-1,false,-1,false,false,-1,false,-1,true,Form[2]==1);
             Attempts.Add((Contour?"contour":"sketch")+"/"+string.Join("",Form)+"/"+(Data?"data":"bare")+"/"+(Picked?"picked":"unpicked")+"/"+(Created!=null?"made":"none"));
         } }
         else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);

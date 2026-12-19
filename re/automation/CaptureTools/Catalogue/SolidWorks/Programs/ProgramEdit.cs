@@ -49,8 +49,11 @@ public sealed partial class SolidWorksCapture
     static void EnsureFeatureLength(IModelDoc2 Document,IFeature[] Owners,Func<double> Read,double Old,double Requested,string Label)
     {
         if(Math.Abs(Read()-Requested)<1e-9) return;
-        var Drivers=Owners.SelectMany(Owner=>Dimensions(Owner)).Where(Found=>Found.DrivenState==2 && Math.Abs(Found.SystemValue-Old)<1e-9).ToArray();
-        Check(Drivers.Length==1 && Drivers[0].SetSystemValue3(Requested,1,null)==0,Label+" kept "+Read()+" with "+Drivers.Length+" matching drivers");
+        // feature owned values such as sheet thickness can report an unknown driven state, so only driven dimensions are excluded
+        var All=Owners.SelectMany(Owner=>Dimensions(Owner)).ToArray();
+        var Drivers=All.Where(Found=>Found.DrivenState!=1 && Math.Abs(Found.SystemValue-Old)<1e-9).ToArray();
+        Check(Drivers.Length==1 && Drivers[0].SetSystemValue3(Requested,1,null)==0,Label+" kept "+Read()+" with "+Drivers.Length+" matching drivers of "
+            +string.Join(",",All.Select(Found=>Found.FullName+"/"+Found.DrivenState+"/"+Found.SystemValue)));
         Rebuild(Document);
         Check(Math.Abs(Read()-Requested)<1e-9,Label+" kept "+Read()+" after its driver was set");
     }

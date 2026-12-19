@@ -57,6 +57,13 @@ public sealed partial class SolidWorksCapture
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
         Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" returned "+Inserted+" created "+Created.Length);
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        // the insert can store the default option for a fill, so the requested option is written through the definition and read back
+        var Data=Created[0].GetDefinition() as IDeleteFaceFeatureData; int Stored=Data.Options;
+        if(Stored!=Mode) {
+            Check(Data.AccessSelections(Document,null),"Access delete face option"); Data.Options=Mode;
+            Check(Created[0].ModifyDefinition(Data,Document,null),"Modify delete face option "+Stored+" to "+Mode); Rebuild(Document);
+            int Again=(Created[0].GetDefinition() as IDeleteFaceFeatureData).Options; Check(Again==Mode,"Delete face option kept "+Again+" from "+Stored+" for "+Mode);
+        }
     }
     Dictionary<string,object> FaceDeleteMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {

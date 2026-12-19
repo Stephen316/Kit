@@ -76,25 +76,31 @@ public sealed partial class SolidWorksCapture
     }
     // reference curve features do not all fill the batch array, so the sized and iterated accessors are asked in turn
     static string SegmentKind(object Item) { return Item==null?"null":Item is IEdge?"edge":Item is ICurve?"curve":Item is ISketchSegment?"sketch":Item is IEntity?"entity":Item.GetType().Name; }
-    static string SegmentKinds(object Value) { return Value==null?"null":string.Join("/",Array(Value).Select(SegmentKind)); }
-    // segment accessors differ by curve kind and document state, so each is tried and a reselected feature is the last resort
+    IEdge[] WalkSegments(IReferenceCurve Ref,int Count,List<string> Seen,string Tag)
+    {
+        var Walked=new List<IEdge>(); if(Ref==null) { Seen.Add(Tag+" none"); return Walked.ToArray(); }
+        var Batch=Array(Ref.GetSegments()).OfType<IEdge>().ToArray(); Seen.Add(Tag+" batch "+Batch.Length); if(Batch.Length==Count) return Batch;
+        for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add(Tag+" walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }
+        return Walked.ToArray();
+    }
+    // segment accessors differ by curve kind and document state, so each wrapper is tried, then a reselected feature, then a shown document
     IEdge[] ReferenceSegments(IModelDoc2 Document,IFeature Owner,int Count,List<string> Seen)
     {
         var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
         // hidden reference curves report a segment count but no segment edges in a background session
         Seen.Add("visible "+Ref.SetVisible(true)); Rebuild(Document);
-        var Raw=Ref.GetSegments(); Seen.Add("batch "+SegmentKinds(Raw));
-        var Batch=Array(Raw).OfType<IEdge>().ToArray(); if(Batch.Length==Count) return Batch;
-        var Walked=new List<IEdge>(); for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add("walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }
-        if(Walked.Count==Count) return Walked.ToArray();
+        var Edges=WalkSegments(Ref,Count,Seen,"typed"); if(Edges.Length==Count) return Edges;
+        Edges=WalkSegments(Owner.GetSpecificFeature() as IReferenceCurve,Count,Seen,"legacy"); if(Edges.Length==Count) return Edges;
         Document.ClearSelection2(true);
         if(Document.Extension.SelectByID2(Owner.Name,"REFCURVE",0,0,0,false,0,null,0)) {
             var Picked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObject6(1,-1) as IFeature;
-            var Again=Picked==null?null:Picked.GetSpecificFeature2() as IReferenceCurve; Seen.Add("selected "+(Again==null?"none":Again.GetSegmentCount().ToString()));
-            var Chosen=new List<IEdge>(); if(Again!=null) for(var Item=Again.GetFirstSegment() as IEdge;Item!=null && Chosen.Count<=Count;Item=Again.GetNextSegment() as IEdge) Chosen.Add(Item);
-            Document.ClearSelection2(true); if(Chosen.Count==Count) return Chosen.ToArray();
+            Edges=WalkSegments(Picked==null?null:Picked.GetSpecificFeature2() as IReferenceCurve,Count,Seen,"selected");
+            Document.ClearSelection2(true); if(Edges.Length==Count) return Edges;
         } else Seen.Add("select failed");
-        return Walked.ToArray();
+        // reference curve edges are built with the document graphics, so a hidden document is shown for one redraw
+        bool Shown=Document.Visible; Document.Visible=true; Document.GraphicsRedraw2(); Rebuild(Document);
+        try { return WalkSegments(NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2()),Count,Seen,"shown "+Shown); }
+        finally { Document.Visible=Shown; }
     }
     Dictionary<string,object> CurveMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {

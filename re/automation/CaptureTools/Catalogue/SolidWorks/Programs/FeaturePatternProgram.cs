@@ -60,23 +60,13 @@ public sealed partial class SolidWorksCapture
         var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
         Check(Endpoints!=null && Endpoints.Length==6,"Pattern axis has no native endpoints");
         Document.ClearSelection2(true); Check(Source.Select2(false,4) && Axis.Select2(true,1),"Select native pattern seed and axis");
-        // the definition takes its seed from the preselection, and assigning the feature array before the body flag crashes SOLIDWORKS
+        // every typed pattern definition setter has faulted SOLIDWORKS over RPC, so the preselected seed and axis feed the direct pattern inserts
         IFeature Pattern;
         if(Linear) {
-            var Data=Document.FeatureManager.CreateDefinition(6) as ILinearPatternFeatureData;
-            Check(Data!=null,"Create linear pattern definition");
-            Data.BodyPattern=false; Data.D1Axis=AxisRef; if(Data.GetPatternFeatureCount()!=1) Data.PatternFeatureArray=new object[]{Source};
-            Data.D1TotalInstances=Count; Data.D1Spacing=.015; Data.D1ReverseDirection=Endpoints[3]<Endpoints[0];
-            Data.D2TotalInstances=1; Data.GeometryPattern=false; Data.VarySketch=false;
-            Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
+            Pattern=Document.FeatureManager.FeatureLinearPattern5(Count,.015,1,0,Endpoints[3]<Endpoints[0],false,"NULL","NULL",false,false,false,false,false,false,false,false,false,false,0,0,false,false);
             Check(Pattern!=null && Pattern.GetTypeName2()=="LPattern" && Pattern.GetDefinition() is ILinearPatternFeatureData,"Create typed linear feature pattern");
         } else {
-            var Data=Document.FeatureManager.CreateDefinition(5) as ICircularPatternFeatureData;
-            Check(Data!=null,"Create circular pattern definition");
-            Data.BodyPattern=false; Data.Axis=AxisRef; if(Data.GetPatternFeatureCount()!=1) Data.PatternFeatureArray=new object[]{Source};
-            Data.TotalInstances=Count; Data.Spacing=2*Math.PI; Data.EqualSpacing=true; Data.Direction2=false;
-            Data.GeometryPattern=false; Data.VarySketch=false;
-            Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
+            Pattern=Document.FeatureManager.FeatureCircularPattern5(Count,2*Math.PI,false,"NULL",false,true,false,false,false,false,1,0,"NULL",false);
             Check(Pattern!=null && Pattern.GetTypeName2()=="CirPattern" && Pattern.GetDefinition() is ICircularPatternFeatureData,"Create typed circular feature pattern");
         }
         Pattern.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);

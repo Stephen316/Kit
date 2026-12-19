@@ -54,7 +54,7 @@ public sealed partial class SolidWorksCapture
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed flange face");
         double Before=SheetBodyVolume(Document);
-        Document.InsertSheetMetalBreakCorner(2,NumberValue(MapValue(Program["operation"]),"distance_mm")*.001);
+        Document.InsertSheetMetalBreakCorner(1,NumberValue(MapValue(Program["operation"]),"distance_mm")*.001);
         var Matches=Features(Document).Where(Item=>Item.GetTypeName2()=="BreakCorner").ToArray();
         Check(Matches.Length==1 && Matches[0].GetDefinition() is IBreakCornerFeatureData,"Create unique typed break corner");
         Matches[0].Name="BreakCornerFeature"; Document.ClearSelection2(true); Rebuild(Document);
