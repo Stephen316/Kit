@@ -7,6 +7,7 @@
 // to you under it immediately and permanently.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
 
@@ -33,6 +34,18 @@ public sealed partial class SolidWorksCapture
     {
         return Row("name",Body.Name,"mass_properties_si",Mass,"density_kg_m3",1.0,"volume_mm3",Mass[3]*1e9,"surface_area_mm2",Mass[4]*1e6,"center_of_mass_mm",Mass.Take(3).Select(Value=>Value*1000).ToArray(),"bounds_mm",MirrorBounds(Body),
             "face_count",Body.GetFaceCount(),"face_planar",Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>(NativeCast<ISurface>(Face.GetSurface())).IsPlane()).ToArray(),
-            "vertices_mm",Array(Body.GetVertices()).Cast<IVertex>().Select(Vertex=>Array(Vertex.GetPoint()).Select(Value=>Convert.ToDouble(Value)*1000).ToArray()).ToArray());
+            "vertices_mm",Array(Body.GetVertices()).Cast<IVertex>().Select(Vertex=>Array(Vertex.GetPoint()).Select(Value=>Convert.ToDouble(Value)*1000).ToArray()).ToArray(),
+            "curved_faces",Array(Body.GetFaces()).Cast<IFace2>().Where(Face=>!NativeCast<ISurface>(Face.GetSurface()).IsPlane()).Select(CurvedFaceWitness).ToArray());
+    }
+    // a curved face is judged by points evaluated on its own surface, since mass properties of approximated surfaces carry the approximation error
+    static object CurvedFaceWitness(IFace2 Face)
+    {
+        var Surface=NativeCast<ISurface>(Face.GetSurface()); var Box=Array(Face.GetUVBounds()).Select(Convert.ToDouble).ToArray();
+        var Points=new List<double[]>();
+        for(int I=0;I<=8;I++) for(int J=0;J<=2;J++) {
+            var At=Array(Surface.Evaluate(Box[0]+(Box[1]-Box[0])*I/8,Box[2]+(Box[3]-Box[2])*J/2,0,0)).Select(Convert.ToDouble).ToArray();
+            Points.Add(At.Take(3).Select(Value=>Value*1000).ToArray());
+        }
+        return Row("surface",Surface.Identity(),"area_mm2",Face.GetArea()*1e6,"points_mm",Points.ToArray());
     }
 }

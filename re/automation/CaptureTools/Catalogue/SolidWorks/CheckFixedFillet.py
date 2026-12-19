@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from math import pi, sqrt
+
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraftFace
@@ -14,8 +16,11 @@ from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraftFace
 def CheckFixedFillet(case, observed):
     expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
     bounds=expected["bounds_mm"][0]+expected["bounds_mm"][1]
-    if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or
-            not CheckBody(observed["result_body"],None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"])):
+    if observed["body_count"]!=1 or observed["surface_body_count"]!=0:
+        raise ValueError("fillet result geometry differs")
+    if method=="asymmetric":
+        CheckAsymmetricBody(observed["result_body"],bounds)
+    elif not CheckBody(observed["result_body"],None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]):
         raise ValueError("fillet result geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"SeedProfile","SeedFeature","RecipeFeature"}<=set(names)
@@ -49,3 +54,31 @@ def CheckFixedFillet(case, observed):
             CheckDraftFace(entry["faces"][0],*mapping[entry["index"]])
     if observed["units_code"]!=5:
         raise ValueError("fillet display units differ")
+
+
+# the asymmetric fillet face is an approximated elliptical cylinder, so its sampled points fix which edge took which distance and
+# how far the approximation strays, and mass properties are accepted within the volume and moment that deviation can move
+def CheckAsymmetricBody(body,bounds):
+    faces=body.get("curved_faces") if isinstance(body,dict) else None
+    if not isinstance(faces,list) or len(faces)!=1 or not Vector(body.get("bounds_mm"),bounds) or body.get("face_count")!=7:
+        raise ValueError("fillet result geometry differs")
+    points=faces[0]["points_mm"]
+    best=None
+    for ax,ay in ((4,2),(2,4)):
+        cx,cy=40-ax,20-ay
+        residual=max(abs(sqrt(((x-cx)/ax)**2+((y-cy)/ay)**2)-1)*max(ax,ay) for x,y,z in points)
+        if best is None or residual<best[0]:
+            best=(residual,ax,ay)
+    residual,ax,ay=best
+    if residual>0.01 or min(z for x,y,z in points)>1e-6 or max(z for x,y,z in points)<10-1e-6:
+        raise ValueError("asymmetric fillet surface is not the elliptical blend")
+    area=ax*ay*(1-pi/4)
+    region=[(ax*ay*(40-ax/2)-pi*ax*ay/4*(40-ax+4*ax/(3*pi)))/area,(ax*ay*(20-ay/2)-pi*ax*ay/4*(20-ay+4*ay/(3*pi)))/area,5]
+    removed=area*10; volume=8000-removed
+    center=[(8000*base-removed*c)/volume for base,c in zip([20,10,5],region)]
+    arc=pi*(3*(ax+ay)-sqrt((3*ax+ay)*(ax+3*ay)))/4
+    slack=(residual+1e-6)*arc*10
+    actual=body.get("volume_mm3"); mass=body.get("center_of_mass_mm")
+    if (type(actual) not in (int,float) or abs(actual-volume)>slack or not isinstance(mass,list) or len(mass)!=3
+            or any(abs(m-c)>slack*45/volume+1e-6 for m,c in zip(mass,center))):
+        raise ValueError("fillet result geometry differs")

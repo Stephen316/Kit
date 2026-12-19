@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from math import hypot
+
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 
@@ -15,8 +17,10 @@ def CheckCircularLoft(case, observed):
     if observed["body_count"]!=1 or observed["surface_body_count"]!=0 or observed["units_code"]!=5:
         raise ValueError("circular loft body census or units differ")
     body=observed["result_body"]
-    if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"])
-            or not Near(body["volume_mm3"],expected["volume_mm3"]) or body["face_count"]!=(4 if thin else 3)):
+    slack=LoftSlack(body,[(lambda z:10),(lambda z:11)] if thin else [(lambda z:10-z/2)])
+    if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or body["face_count"]!=(4 if thin else 3)
+            or not isinstance(body["volume_mm3"],(int,float)) or abs(body["volume_mm3"]-expected["volume_mm3"])>slack
+            or any(abs(m-c)>slack*20/expected["volume_mm3"]+1e-6 for m,c in zip(body["center_of_mass_mm"],expected["center_of_mass_mm"]))):
         raise ValueError("circular loft mass or bounds differ")
     tree=observed["feature_tree"]; names=[item["name"] for item in tree]
     required={"CircularProfileA","CircularProfileB","CircularLoftPlane","CircularLoftFeature"}
@@ -57,3 +61,19 @@ def CheckCircularLoft(case, observed):
         matches=[circle for circle in circles if Vector(circle["center_mm"],[0,0,z]) and Near(circle["radius_mm"],radius)
                  and (Vector(circle["axis"],[0,0,1]) or Vector(circle["axis"],[0,0,-1]))]
         if len(matches)!=1: raise ValueError("circular loft boundary circle differs")
+
+
+# a loft face may be an approximating spline, so each curved face is sampled against its intended radius law and the largest
+# deviation over the curved area bounds how far volume and centroid may move
+def LoftSlack(body,laws):
+    faces=body.get("curved_faces")
+    if not isinstance(faces,list) or len(faces)!=len(laws):
+        raise ValueError("circular loft curved face census differs")
+    deviation=0; area=0
+    for face in faces:
+        points=face["points_mm"]
+        error=min(max(abs(hypot(x,y)-law(z)) for x,y,z in points) for law in laws)
+        if error>0.01:
+            raise ValueError("circular loft surface strays from its radius law")
+        deviation=max(deviation,error); area+=face["area_mm2"]
+    return (deviation+1e-9)*area+1e-6

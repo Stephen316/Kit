@@ -159,11 +159,9 @@ public sealed partial class SolidWorksCapture
         Check(sketch != null, "Enter sketch");
         return sketch;
     }
-    static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
+    // builders fix their written geometry, but fixed segments, patterns and derived entities can leave points free, so each point the solver still reports under-constrained is fixed where it stands
+    static string FixFreePoints(IModelDoc2 doc, ISketch sketch, ref int status)
     {
-        int status = sketch.GetConstrainedStatus();
-        // builders fix their written geometry, but fixed segments, patterns and derived entities can leave points free, so each point the solver still reports under-constrained is fixed where it stands
-        string repaired = "";
         int fixedPoints = 0;
         bool dimensioned = Dimensions((IFeature)sketch).Any();
         var tried = new HashSet<int>();
@@ -172,19 +170,24 @@ public sealed partial class SolidWorksCapture
             var points = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Cast<ISketchPoint>().ToArray();
             var held = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>()
                 .Where(item => item.GetRelationType() == 17).SelectMany(item => (object[])item.GetEntities() ?? new object[0]).OfType<ISketchPoint>()
-                .Select(item => new[] { item.X, item.Y }).ToArray();
+                .Select(item => new[] { item.X, item.Y, item.Z }).ToArray();
             int index = Enumerable.Range(0, points.Length).Where(i => !tried.Contains(i))
-                .Where(i => points[i].Status == 2 || (!dimensioned && !held.Any(at => Math.Abs(at[0] - points[i].X) < 1e-12 && Math.Abs(at[1] - points[i].Y) < 1e-12)))
+                .Where(i => points[i].Status == 2 || (!dimensioned && !held.Any(at => Math.Abs(at[0] - points[i].X) < 1e-12 && Math.Abs(at[1] - points[i].Y) < 1e-12 && Math.Abs(at[2] - points[i].Z) < 1e-12)))
                 .DefaultIfEmpty(-1).First();
             if (index < 0) break;
             tried.Add(index);
             var loose = points[index];
-            if (Math.Abs(loose.X) < 1e-12 && Math.Abs(loose.Y) < 1e-12) SketchAnchor(doc, loose);
+            if (Math.Abs(loose.X) < 1e-12 && Math.Abs(loose.Y) < 1e-12 && Math.Abs(loose.Z) < 1e-12) SketchAnchor(doc, loose);
             else SketchRelation(doc, "sgFIXED", loose);
             fixedPoints++;
             status = sketch.GetConstrainedStatus();
         }
-        if (fixedPoints > 0) repaired += " after fixing " + fixedPoints + " points";
+        return fixedPoints > 0 ? " after fixing " + fixedPoints + " points" : "";
+    }
+    static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
+    {
+        int status = sketch.GetConstrainedStatus();
+        string repaired = FixFreePoints(doc, sketch, ref status);
         if (status != 3)
         {
             // the roster shows which operands lack relations, so any under-defined builder can be repaired from one failure

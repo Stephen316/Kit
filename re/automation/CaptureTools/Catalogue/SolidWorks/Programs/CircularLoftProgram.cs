@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         var Second=CircularLoftCircle(Document,Plane,"CircularProfileB",10,Thin?10:5); IFeature Centerline=null;
         if(!Thin) {
             var Sketch=BeginRelation3D(Document); var Segment=Document.SketchManager.CreateLine(0,0,0,0,0,.010); Check(Segment!=null,"Create loft centerline");
-            SketchRelation(Document,"sgFIXED",Segment); EndRelation3D(Document,Sketch,"CircularCenterline"); Centerline=NativeCast<IFeature>(Sketch);
+            SketchRelation(Document,"sgFIXED",Segment); int Status=Sketch.GetConstrainedStatus(); FixFreePoints(Document,Sketch,ref Status);
+            Check(Status==3,"Fully define loft centerline status "+Status); EndRelation3D(Document,Sketch,"CircularCenterline"); Centerline=NativeCast<IFeature>(Sketch);
         }
         Document.ClearSelection2(true); Check(First.Select2(false,1) && Second.Select2(true,1),"Select ordered loft circles");
         if(Centerline!=null) Check(Centerline.Select2(true,4),"Select exact loft centerline");
@@ -78,7 +79,7 @@ public sealed partial class SolidWorksCapture
         var Data=Owner.GetDefinition() as ILoftFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular loft controls");
         try {
             var Sources=Array(Data.Profiles); var Controls=Row("profile_count",Data.GetProfileCount(),"source_equalities",Sources.Select(Item=>Profiles.Select(Profile=>app.IsSame(Item,Profile)).ToArray()).ToArray(),
-                "guide_count",Data.GetGuideCurvesCount(),"closed",Data.Close,"thin",Data.IsThinFeature(),"thin_type",Thin?(object)Data.ThinWallType:null,"thickness_m",Thin?(object)Data.GetWallThickness(true):null,
+                "guide_count",Data.GetGuideCurvesCount(),"closed",Data.Close,"thin",Data.IsThinFeature(),"thin_type",Thin?(object)Data.ThinWallType:null,"thickness_m",Thin?(object)(Data.GetWallThickness(true)!=0?Data.GetWallThickness(true):Data.GetWallThickness(false)):null,
                 "start_tangency",Data.StartTangencyType,"end_tangency",Data.EndTangencyType,"centerline_present",Data.Centerline!=null);
             if(!Thin) {
                 var Centerline=Tree.Single(Feature=>Feature.Name=="CircularCenterline"); var CenterSketch=NativeCast<ISketch>(Centerline.GetSpecificFeature2());
