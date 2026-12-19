@@ -61,8 +61,10 @@ public sealed partial class SolidWorksCapture
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
         Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
         var Attempts=new List<string>();
-        // boundary insertion is tried across the documented selection forms and body types; every outcome is reported
-        if(Boundary) { foreach(var Contour in new[]{false,true}) foreach(var Kind in Cut?new short[]{3}:new short[]{0,1}) foreach(var Data in new[]{true,false}) {
+        // boundary insertion is tried across the documented selection forms; the documented solid boundary is a type 2 net blend asked to create a solid, open profiles only make a surface, and every outcome is reported
+        var Forms=Cut?new[]{new[]{3,1,1}}:Surface?new[]{new[]{2,0,0}}:new[]{new[]{2,0,1},new[]{1,1,1},new[]{0,1,1}};
+        if(Boundary) { foreach(var Contour in new[]{false,true}) foreach(var Form in Forms) foreach(var Data in new[]{true,false}) {
+            short Kind=(short)Form[0];
             if(Created!=null) break;
             Document.ClearSelection2(true); bool Picked;
             if(Contour) { var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager); Func<int,SelectData> Marked=Mark=>{ var Value=(SelectData)Manager.CreateSelectData(); Value.Mark=Mark; return Value; };
@@ -71,8 +73,8 @@ public sealed partial class SolidWorksCapture
             else Picked=First.Select2(false,8193) && Second.Select2(true,16385);
             if(Data) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
                 Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
-            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,1,true,true,Cut,true,false,0,0,false,0,false,false,0,false,0,false,true);
-            Attempts.Add((Contour?"contour":"sketch")+"/"+Kind+"/"+(Data?"data":"bare")+"/"+(Picked?"picked":"unpicked")+"/"+(Created!=null?"made":"none"));
+            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,1,Form[1]==1,true,Cut,true,false,0,0,false,0,false,false,0,false,0,false,Form[2]==1);
+            Attempts.Add((Contour?"contour":"sketch")+"/"+string.Join("",Form)+"/"+(Data?"data":"bare")+"/"+(Picked?"picked":"unpicked")+"/"+(Created!=null?"made":"none"));
         } }
         else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
         else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);

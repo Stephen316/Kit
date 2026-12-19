@@ -48,8 +48,12 @@ public sealed partial class SolidWorksCapture
             Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create mirror feature plane"); Plane.Name="PatternPlane";
             Document.ClearSelection2(true);
             Check(Plane.Select2(false,2) && Source.Select2(true,1),"Select exact mirror plane and source feature");
+            var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name)); int Marked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObjectCount2(-1);
             var MirrorFeature=Document.FeatureManager.InsertMirrorFeature2(false,false,false,false,0) as IFeature;
-            Check(MirrorFeature!=null && MirrorFeature.GetTypeName2()=="MirrorPattern" && MirrorFeature.GetDefinition() is IMirrorPatternFeatureData,"Create typed mirror feature pattern");
+            var Added=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).ToArray();
+            if(MirrorFeature==null && Added.Count(Feature=>Feature.GetTypeName2()=="MirrorPattern")==1) MirrorFeature=Added.Single(Feature=>Feature.GetTypeName2()=="MirrorPattern");
+            Check(MirrorFeature!=null && MirrorFeature.GetTypeName2()=="MirrorPattern" && MirrorFeature.GetDefinition() is IMirrorPatternFeatureData,"Create typed mirror feature pattern from "+Marked+" selections added "
+                +string.Join(",",Added.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2())));
             MirrorFeature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document); return;
         }
         var Axis=FeaturePatternAxis(Document,Linear);

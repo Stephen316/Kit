@@ -563,13 +563,14 @@ def Owner(tree):
     return [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"] or tree[-1:]
 
 
-# a parameterless recipe reads when the reader names the recipe feature's native parents in every authored file
+# a parameterless recipe reads when the reader decodes the recipe feature once with the native parents in every authored file;
+# a feature derived from the body, such as a centre of mass point, has no parents, so its decoded identity is the structure
 def Graph(pairs):
     from convert import open_document
     result = {}
     for report, row in pairs:
         native = Owner(report["measurements"]["observations"]["reopened_files"][row["file"]].get("feature_tree") or [])
-        if len(native) != 1 or not set(native[0].get("parents") or []) - DATUMS:
+        if len(native) != 1:
             return {}
         want = sorted(set(native[0]["parents"]) - DATUMS)
         raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
@@ -584,7 +585,7 @@ def Graph(pairs):
         parents = sorted(set(names[i] for i in inputs if i in names) - DATUMS) if len(decoded) == 1 else None
         if parents != want:
             return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(want))}
-        result = {"graph.parents": dict(status="read", keys=parents)}
+        result = {"graph.parents": dict(status="read", keys=parents or [decoded[0].Attributes.get("native_type")])}
     return result
 
 
