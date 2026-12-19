@@ -406,7 +406,7 @@ def Facts(reopened):
         for name, value in values.items():
             if not name.endswith(("_m", "_rad")):
                 continue
-            items = [(name, value)] if type(value) in (int, float) else [
+            items = [(name, value)] if type(value) in (int, float) and value != 0 else [
                 (name + "[" + str(i) + "]", v) for i, v in enumerate(value) if type(v) in (int, float) and v != 0
             ] if isinstance(value, list) else []
             for label, number in items:
@@ -420,7 +420,7 @@ def Sketches(raw):
     from convert import open_document
     document = open_document(raw, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
-    return {sketch.name: [e for e in sketch.entities if e.kind.value != "point"] for sketch in document.sketches}
+    return {sketch.name: [e for e in sketch.entities if e.kind.value not in ("point", "native")] for sketch in document.sketches}
 
 
 # a native sketch entity reads when exactly one reader entity of its kind and construction carries its geometry
@@ -452,18 +452,32 @@ def SketchFields(native, decoded):
     fields = {}
     for sketch in native:
         name = sketch["name"]
-        transform = sketch.get("model_to_sketch_transform")
-        if transform and transform[:9] != [1, 0, 0, 0, 1, 0, 0, 0, 1]:
-            fields["sketch." + name] = dict(status="held", reason="sketch frame comparison is not yet supported")
-            continue
+        transform = sketch.get("model_to_sketch_transform") or [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         got = decoded.get(name, [])
         for index, entity in enumerate(sketch["entities"]):
-            ok = entity.get("kind") in ("line", "arc", "circle") and Entity(entity, got)
-            fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind"))] = dict(status="read") if ok else dict(
+            local = Local(entity, transform)
+            ok = local is not None and local["kind"] in ("line", "arc", "circle") and Entity(local, got)
+            fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind") or entity.get("type"))] = dict(status="read") if ok else dict(
                 status="held", reason="reader does not decode the native sketch entity")
         if len(got) != len(sketch["entities"]):
             fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(got), len(sketch["entities"])))
     return fields
+
+
+# world observations map into sketch millimetres by the row vector convention p R + t that the native transform uses
+def Local(entity, transform):
+    if "kind" in entity:
+        return entity if transform[:9] == [1, 0, 0, 0, 1, 0, 0, 0, 1] else None
+    def place(point):
+        local = [sum(point[j] * transform[3 * j + i] for j in range(3)) + transform[9 + i] * 1000 for i in range(3)]
+        return local if abs(local[2]) <= 1e-7 else None
+    if entity.get("type") == 0:
+        ends = [place(entity["start_world_mm"]), place(entity["end_world_mm"])]
+        return None if None in ends else dict(kind="line", construction=entity["construction"], start_mm=ends[0], end_mm=ends[1])
+    if entity.get("type") == 1 and abs(entity["length_mm"] - 2 * math.pi * entity["radius_mm"]) <= 1e-6:
+        center = place(entity["center_world_mm"])
+        return None if center is None else dict(kind="circle", construction=entity["construction"], center_mm=center, radius_mm=entity["radius_mm"])
+    return None
 
 
 # a structural recipe reads when every native operation fact is decoded in every authored file
