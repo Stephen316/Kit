@@ -443,6 +443,12 @@ def Entity(native, decoded):
             ends = [[g.center.x + g.radius * math.cos(a), g.center.y + g.radius * math.sin(a)] for a in (g.start_angle, g.end_angle)]
             want = [native["start_mm"][:2], native["end_mm"][:2]]
             return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))
+        if native["kind"] == "ellipse":
+            center, major, minor = (native[k][:2] for k in ("center_mm", "major_mm", "minor_mm"))
+            axis = [major[0] - center[0], major[1] - center[1]]
+            cross = g.major_axis.x * axis[1] - g.major_axis.y * axis[0]
+            return (near([g.center.x, g.center.y], center) and abs(g.major_radius - math.dist(center, major)) <= 1e-7
+                    and abs(g.minor_radius - math.dist(center, minor)) <= 1e-7 and abs(cross) <= 1e-7)
         return False
     return sum(map(same, decoded)) == 1
 
@@ -456,7 +462,7 @@ def SketchFields(native, decoded):
         got = decoded.get(name, [])
         for index, entity in enumerate(sketch["entities"]):
             local = Local(entity, transform)
-            ok = local is not None and local["kind"] in ("line", "arc", "circle") and Entity(local, got)
+            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse") and Entity(local, got)
             fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind") or entity.get("type"))] = dict(status="read") if ok else dict(
                 status="held", reason="reader does not decode the native sketch entity")
         if len(got) != len(sketch["entities"]):
