@@ -41,7 +41,7 @@ public sealed partial class SolidWorksCapture
             var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
             var Edge=FilletSelection(Array(Body.GetEdges()).Cast<IEdge>(),Row("width_mm",40,"depth_mm",20,"height_mm",10));
             Document.ClearSelection2(true); Check(NativeCast<IEntity>(Edge).Select4(false,null),"Select written chamfer edge");
-            var Chamfer=Document.FeatureManager.InsertFeatureChamfer(0,2,0,0,0,.002,.002,0) as IFeature;
+            var Chamfer=Document.FeatureManager.InsertFeatureChamfer(0,2,.002,0,.002,0,0,0) as IFeature;
             Check(Chamfer!=null && Chamfer.GetTypeName2()=="Chamfer" && Chamfer.GetDefinition() is IChamferFeatureData2,"Create typed written chamfer");
             Chamfer.Name="PatchChamfer"; Document.ClearSelection2(true); Rebuild(Document);
             Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
@@ -53,9 +53,9 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         Document.ClearSelection2(true); Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact face for deletion");
         int Mode=Method=="delete"?0:Method=="patch"?1:2;
-        Check(Document.Extension.InsertDeleteFace(Mode),"Create native delete face");
+        bool Inserted=Document.Extension.InsertDeleteFace(Mode);
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
-        Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Find typed delete face feature");
+        Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" returned "+Inserted+" created "+Created.Length);
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> FaceDeleteMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

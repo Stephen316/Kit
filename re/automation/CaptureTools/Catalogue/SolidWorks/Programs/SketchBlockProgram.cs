@@ -37,6 +37,11 @@ public sealed partial class SolidWorksCapture
         foreach(var Edge in Edges) SketchRelation(Document,"sgFIXED",Edge);
         var Origin=NativeCast<MathPoint>(math.CreatePoint(new[]{0.0,0.0,0.0}));
         var Definition=Document.SketchManager.MakeSketchBlockFromSketch(Origin,NativeCast<Sketch>(Sketch));
+        if(Definition==null) {
+            Document.ClearSelection2(true);
+            foreach(var Edge in Edges) Check(Edge.Select4(true,null),"Select block definition segment");
+            Definition=Document.SketchManager.MakeSketchBlockFromSelected(Origin);
+        }
         Check(Definition!=null && Definition.GetFeature()!=null,"Create native sketch block definition"); Definition.GetFeature().Name="Tab";
         var Existing=Array(Definition.GetInstances()).Cast<ISketchBlockInstance>().ToArray();
         Check(Existing.Length==Definition.GetInstanceCount() && Existing.Length<=1,"Unexpected initial block instance roster");
