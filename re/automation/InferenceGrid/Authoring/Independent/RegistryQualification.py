@@ -415,6 +415,57 @@ def Facts(reopened):
     return facts
 
 
+# reader sketch entities in sketch millimetres keyed by sketch name
+def Sketches(raw):
+    from convert import open_document
+    document = open_document(raw, source_format="solidworks.sldprt", strict=True,
+                             include_brep=False, include_tessellation=False)
+    return {sketch.name: [e for e in sketch.entities if e.kind.value != "point"] for sketch in document.sketches}
+
+
+# a native sketch entity reads when exactly one reader entity of its kind and construction carries its geometry
+def Entity(native, decoded):
+    def near(a, b):
+        return all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
+    def same(entity):
+        g = entity.geometry
+        if entity.kind.value != native["kind"] or entity.construction is not native["construction"]:
+            return False
+        if native["kind"] == "line":
+            ends = [[g.start.x, g.start.y], [g.end.x, g.end.y]]
+            want = [native["start_mm"][:2], native["end_mm"][:2]]
+            return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))
+        if native["kind"] in ("arc", "circle"):
+            if not (near([g.center.x, g.center.y], native["center_mm"][:2]) and abs(g.radius - native["radius_mm"]) <= 1e-7):
+                return False
+            if native["kind"] == "circle":
+                return True
+            ends = [[g.center.x + g.radius * math.cos(a), g.center.y + g.radius * math.sin(a)] for a in (g.start_angle, g.end_angle)]
+            want = [native["start_mm"][:2], native["end_mm"][:2]]
+            return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))
+        return False
+    return sum(map(same, decoded)) == 1
+
+
+# every native sketch entity must decode once and the reader must invent no extra curves
+def SketchFields(native, decoded):
+    fields = {}
+    for sketch in native:
+        name = sketch["name"]
+        transform = sketch.get("model_to_sketch_transform")
+        if transform and transform[:9] != [1, 0, 0, 0, 1, 0, 0, 0, 1]:
+            fields["sketch." + name] = dict(status="held", reason="sketch frame comparison is not yet supported")
+            continue
+        got = decoded.get(name, [])
+        for index, entity in enumerate(sketch["entities"]):
+            ok = entity.get("kind") in ("line", "arc", "circle") and Entity(entity, got)
+            fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind"))] = dict(status="read") if ok else dict(
+                status="held", reason="reader does not decode the native sketch entity")
+        if len(got) != len(sketch["entities"]):
+            fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(got), len(sketch["entities"])))
+    return fields
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe):
     report = Load(scope["output"] / "Captures" / recipe / "structure.json")
@@ -426,12 +477,18 @@ def Structure(scope, recipe):
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc))
     fields = {}
+    for row in Rows(report):
+        reading = reopened[row["file"]]
+        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw)).items():
+            if fields.get(key, dict(status="read"))["status"] == "read":
+                fields[key] = value
     for name in sorted(rows[0]["facts"]):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
     if not fields:
-        return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts")
+        return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts or sketches")
     done = all(f["status"] == "read" for f in fields.values())
     return dict(status="read" if done else "partial", stage="structure", facts=len(fields), files=len(rows), fields=fields)
 
