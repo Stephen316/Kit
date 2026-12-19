@@ -532,8 +532,12 @@ def Graph(pairs):
         timeline = open_document(raw, source_format="solidworks.sldprt", strict=True,
                                  include_brep=False, include_tessellation=False).FeatureTimeline
         names = {f.EntityId: f.EntityName for f in timeline}
+        byid = {f.EntityId: f for f in timeline}
         decoded = [f for f in timeline if f.EntityName == native[0]["name"]]
-        parents = sorted(set(names[i] for i in decoded[0].InputFeatureIds) - DATUMS) if len(decoded) == 1 else None
+        # SOLIDWORKS lists a feature's consumed sketches together with each sketch's own parents
+        inputs = [i for f in decoded[:1] for i in f.InputFeatureIds]
+        inputs += [j for i in inputs if i in byid and byid[i].Attributes.get("native_type") == "Sketch" for j in byid[i].InputFeatureIds]
+        parents = sorted(set(names[i] for i in inputs if i in names) - DATUMS) if len(decoded) == 1 else None
         if parents != want:
             return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(want))}
         result = {"graph.parents": dict(status="read", keys=parents)}
