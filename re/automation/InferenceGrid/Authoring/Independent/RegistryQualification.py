@@ -245,28 +245,30 @@ def RepairRetries(db, scope):
     accepted = Read(repairs / "Accepted.json", {})
     records = {**accepted, **ready.get("repairs", {})}
     ancestry = {}
-    for ticket, row in records.items():
-        revision = row["commit"]
+    def contains(root, revision, pin):
         if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
-            continue
-        if revision not in ancestry:
-            ancestry[revision] = subprocess.run(
-                ["git", "-C", scope["root"], "merge-base", "--is-ancestor", revision, scope["revision"]],
+            return False
+        key = root, revision, pin
+        if key not in ancestry:
+            ancestry[key] = subprocess.run(
+                ["git", "-C", root, "merge-base", "--is-ancestor", revision, pin],
                 capture_output=True).returncode == 0
-        if ancestry[revision] and row.get("reader_changed"):
-            reader = scope["reader"]
-            pin = scope["settings"]["reader_revision"]
-            key = revision, pin
-            if key not in ancestry:
-                ancestry[key] = subprocess.run(
-                    ["git", "-C", reader, "merge-base", "--is-ancestor", revision, pin],
-                    capture_output=True).returncode == 0
-            if not ancestry[key]:
-                continue
-        if ancestry[revision]:
-            for recipe in row["recipes"]:
-                if not db.execute("select 1 from repair_retry where ticket=? and recipe=?", (ticket, recipe)).fetchone():
-                    eligible.setdefault(recipe, []).append(ticket)
+        return ancestry[key]
+
+    for ticket, row in records.items():
+        reader_sha = row.get("reader_sha")
+        if reader_sha and ticket not in ready.get("repairs", {}):
+            continue
+        owner_sha = row.get("owner_commit") if reader_sha else row["commit"]
+        if not contains(scope["root"], owner_sha, scope["revision"]):
+            continue
+        if row.get("reader_changed") and not contains(
+            scope["reader"], reader_sha or row["commit"], scope["settings"]["reader_revision"]
+        ):
+            continue
+        for recipe in row["recipes"]:
+            if not db.execute("select 1 from repair_retry where ticket=? and recipe=?", (ticket, recipe)).fetchone():
+                eligible.setdefault(recipe, []).append(ticket)
     return eligible
 
 

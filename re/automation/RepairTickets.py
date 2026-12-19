@@ -13,7 +13,7 @@ RULES = (
     ("API entry point crash", r"AccessViolationException|SEHException|0xc0000005|entry point|native crash|faulting (?:module|method)"),
     ("checker lookup or shape", r"native reading shape|Check\w+\.py|KeyError|IndexError|StopIteration|checker|roster"),
     ("measurement source", r"measurement|native fact|native report exposes|parameter.bindings|readback"),
-    ("reader structure", r"reader|decode|bound scalar|validation mismatch|feature tree|graph.parents"),
+    ("reader structure", r"reader|decode|bound scalar|scalar not read|validation mismatch|feature tree|feature owner|graph[.]parents"),
     ("capture infrastructure", r"\b(?:charged|budget|allowance|timeout|exhausted|orphan)\b|timed out|owned process|\b(?:desktop|cleanup|worker|batch)\b"),
 )
 MEMBER = re.compile(

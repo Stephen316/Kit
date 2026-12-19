@@ -63,6 +63,12 @@ def Worktree(repo, parent, prefix, revision):
             root.rmdir()
 
 
+def ReaderAllowed(path):
+    file = Path(path)
+    return (path.startswith("src/convert/adapters/solidworks/") and file.suffix == ".py"
+            and "Writing" not in file.parts and not file.name.startswith("Write"))
+
+
 def Allowed(path):
     capture = "re/automation/CaptureTools/"
     catalogue = capture + "Catalogue/SolidWorks/"
@@ -71,29 +77,27 @@ def Allowed(path):
                 or path in {catalogue + name + ".cs" for name in ("ConfiguredCapture", "SolidOwner", "AttachDiagnostics")}
                 or (file.parent.as_posix() in {catalogue + "Reference", catalogue + "Programs"} and file.suffix == ".cs"))
     return (compiled or (path.startswith(capture) and file.suffix == ".py")
-            or (path.startswith("re/automation/") and file.name.startswith("Check") and file.suffix == ".py")
-            or (path.startswith("src/convert/adapters/solidworks/") and file.suffix == ".py"
-                and "Writing" not in file.parts and not file.name.startswith("Write")))
+            or (path.startswith("re/automation/") and file.name.startswith("Check") and file.suffix == ".py"))
 
 
-def Stage(root, base):
+def Stage(root, base, allowed=Allowed):
     if Git(root, "rev-parse", "HEAD").stdout.strip() != base:
         raise ValueError("agent changed the worktree revision")
     if Git(root, "ls-files", "--others", "--ignored", "--exclude-standard").stdout:
         raise ValueError("agent left ignored worktree files")
     Git(root, "add", "--all", "--")
-    ValidateDiff(root, base, "--cached")
+    ValidateDiff(root, base, "--cached", allowed=allowed)
     Git(root, "diff", "--cached", "--check", base)
 
 
-def ValidateDiff(root, *refs):
+def ValidateDiff(root, *refs, allowed=Allowed):
     raw = Git(root, "diff", "--raw", "--no-renames", "-z", *refs, "--").stdout.rstrip("\0")
     if not raw:
         raise ValueError("empty repair diff")
     rows = raw.split("\0")
     for metadata, path in zip(rows[::2], rows[1::2], strict=True):
         modes = metadata[1:].split()[:2]
-        if not Allowed(path) or set(modes) - {"000000", "100644", "100755"}:
+        if not allowed(path) or set(modes) - {"000000", "100644", "100755"}:
             raise ValueError(f"repair path or mode is outside scope: {path}")
 
 

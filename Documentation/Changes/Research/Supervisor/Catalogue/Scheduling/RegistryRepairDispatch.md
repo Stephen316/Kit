@@ -26,12 +26,13 @@ It records the accepted commit on a local `repair/<ticket>` branch and writes
 the evidence counts to `Repairs/Accepted.json`. Read `Repairs/Dispatch.log` for
 model attempts, gate failures and integration results.
 
-The integrator cherry-picks each accepted repair onto the owner branch from
-the configured remote, compiles again and replays the checkers on the combined
-revision. It publishes only by fast-forward and records the deployed commit and
+The integrator cherry-picks each accepted owner repair onto the owner branch
+from the configured remote, compiles again and replays the checkers on the
+combined revision. It publishes only by fast-forward and records the deployed commit and
 recipes in `Repairs/Ready.json`. The owner retires each covered recipe once
-on startup when its pinned checkout contains the repair. Reader-source repairs
-also require a reader pin containing the integrated commit. The retry remains
+on startup when its pinned checkout contains the repair. Tickets classified
+as reader structure use the [reader repair route](RegistryReaderRepairRoute.md).
+The retry remains
 subject to the owner's configured capture allowance and batch admission.
 Handoff and native capture are still owned by the registry operator.
 

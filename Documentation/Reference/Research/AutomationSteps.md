@@ -3196,3 +3196,16 @@ one-time retry selection. Native feature acceptance remains in the owner loop.
 
 See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryRepairDispatch.md)
 for operation and the verification boundary.
+
+The follow-up `SW-RegistryReaderRepairRoute` delivers on
+`fix/repair-reader-route` above `codex/sw-owner-evidence`. The registry
+qualification owner retains native capture custody. The route depends on the
+configured reader pin, the owner's retained captures and an authorized
+fast-forward reader remote. Its exit condition is a scoped reader repair
+that passes offline replay and parameter comparison, produces a fresh pin,
+and selects its covered recipes for one retry after handoff.
+GitHub Projects synchronization was attempted through the CLI and GraphQL.
+The CLI returned an unknown owner type and GraphQL was rate-limited.
+
+See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryReaderRepairRoute.md)
+for operation, limitations and verification.
