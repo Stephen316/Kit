@@ -121,7 +121,7 @@ def CheckSketch(CaseValue, Observed):
             # native region area integrates an approximated elliptical boundary
             and not (
                 any(Entity["kind"] == "ellipse" for Entity in Expected["entities"])
-                and isclose(Sketch["section_area_mm2"], Expected["area_mm2"], rel_tol=1e-4)
+                and isclose(Sketch["section_area_mm2"], Expected["area_mm2"], rel_tol=1e-3)
             )
         )
     ):

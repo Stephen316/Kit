@@ -300,9 +300,13 @@ def Scalars(raw):
     return values
 
 
-# native bindings arrive keyed in recipe units or as listed driving dimensions in system units
-def Truth(recipe, bindings):
+# native bindings arrive keyed in recipe units, as listed driving dimensions in system units, or as face edit readback
+def Truth(recipe, reading):
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    bindings = reading.get("parameter_bindings")
+    fields = KRecipeBuilders[recipe].get("native_fields", {})
+    if bindings is None and "face_edit" in reading:
+        return {k: reading["face_edit"]["distance_m"] * 1000 for k, (_, field) in fields.items() if field == "face.distance"}
     if isinstance(bindings, dict):
         return {k: v["value"] for k, v in bindings.items()}
     units = KRecipeBuilders[recipe]["units"]
@@ -320,7 +324,7 @@ def Rows(report):
             continue
         raw = Path(archive["path"]).read_bytes()
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
-        truth = Truth(report["case"]["recipe"], reopened[name]["parameter_bindings"])
+        truth = Truth(report["case"]["recipe"], reopened[name])
         rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw)))
     Require(rows, "no authored files")
     return rows
