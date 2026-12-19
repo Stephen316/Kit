@@ -57,13 +57,25 @@ public sealed partial class SolidWorksCapture
         var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="DelFace").ToArray();
         Check(Created.Length==1 && Created[0].GetDefinition() is IDeleteFaceFeatureData,"Create native delete face mode "+Mode+" returned "+Inserted+" created "+Created.Length);
         Created[0].Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
-        // the insert can store the default option for a fill, so the requested option is written through the definition and read back
-        var Data=Created[0].GetDefinition() as IDeleteFaceFeatureData; int Stored=Data.Options;
+        int Stored=FaceDeleteOptions(Document,Created[0]);
         if(Stored!=Mode) {
-            Check(Data.AccessSelections(Document,null),"Access delete face option"); Data.Options=Mode;
-            Check(Created[0].ModifyDefinition(Data,Document,null),"Modify delete face option "+Stored+" to "+Mode); Rebuild(Document);
-            int Again=(Created[0].GetDefinition() as IDeleteFaceFeatureData).Options; Check(Again==Mode,"Delete face option kept "+Again+" from "+Stored+" for "+Mode);
+            var Data=Created[0].GetDefinition() as IDeleteFaceFeatureData;
+            Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face option");
+            bool Modified=false;
+            try {
+                Data.Options=Mode; Modified=Created[0].ModifyDefinition(Data,Document,null);
+                Check(Modified,"Modify delete face option "+Stored+" to "+Mode);
+            } finally { if(!Modified) Data.ReleaseSelectionAccess(); }
+            Rebuild(Document);
+            int Again=FaceDeleteOptions(Document,Created[0]); Check(Again==Mode,"Delete face option kept "+Again+" from "+Stored+" for "+Mode);
         }
+    }
+    int FaceDeleteOptions(IModelDoc2 Document,IFeature Feature)
+    {
+        var Data=Feature.GetDefinition() as IDeleteFaceFeatureData;
+        Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face option readback");
+        try { return Data.Options; }
+        finally { Data.ReleaseSelectionAccess(); }
     }
     Dictionary<string,object> FaceDeleteMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
