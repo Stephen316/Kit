@@ -64,7 +64,8 @@ public sealed partial class SolidWorksCapture
         else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
         else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
         else { Document.InsertLoftRefSurface2(false,false,false,1,0,0); Rebuild(Document); Created=Features(Document).SingleOrDefault(Item=>Item.GetTypeName2()=="BlendRefSurface"); }
-        Check(Created!=null && (Boundary?Created.GetDefinition() is IBoundaryBossFeatureData:Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend")),"Create typed loft feature");
+        Check(Created!=null,"Create loft feature returned none for "+(Boundary?"boundary ":"")+Method);
+        Check((Boundary?Created.GetDefinition() is IBoundaryBossFeatureData:Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend")),"Create typed loft feature "+Created.GetTypeName2());
         Created.Name="LoftFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> LoftPairMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
