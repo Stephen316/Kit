@@ -222,7 +222,9 @@ public sealed partial class SolidWorksCapture
             } else if(Recipe=="dim-ordinate") {
                 var Points=new[]{Manager.CreatePoint(0,0,0),Manager.CreatePoint(.010,0,0),Manager.CreatePoint(.025,0,0)};
                 Check(Points.All(Point=>Point!=null),"Create ordinate sketch points");
-                foreach(var Point in Points) SketchRelation(Document,"sgFIXED",Point);
+                // fixed dimensioned points would over define the sketch and raise a modal driven dimension prompt
+                SketchRelation(Document,"sgFIXED",Points[0]);
+                SketchRelation(Document,"sgHORIZPOINTS",Points[0],Points[1]); SketchRelation(Document,"sgHORIZPOINTS",Points[0],Points[2]);
                 Document.ClearSelection2(true); Select(Points[0]); Select(Points[1],true); Select(Points[2],true);
                 try { Check(Document.Extension.AddOrdinateDimension(3,0,-.015,0)==0,"Create horizontal ordinate dimension group"); }
                 finally { Document.SetPickMode(); }
