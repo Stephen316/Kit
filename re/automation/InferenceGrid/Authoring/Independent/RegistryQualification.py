@@ -300,6 +300,16 @@ def Scalars(raw):
     return values
 
 
+# native bindings arrive keyed in recipe units or as listed driving dimensions in system units
+def Truth(recipe, bindings):
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    if isinstance(bindings, dict):
+        return {k: v["value"] for k, v in bindings.items()}
+    units = KRecipeBuilders[recipe]["units"]
+    return {row["name"]: row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
+            for row in bindings if row.get("name") in units and row.get("driven_state") == 2}
+
+
 # binding rows pair native truth with reader scalars for each authored file
 def Rows(report):
     rows = []
@@ -310,7 +320,7 @@ def Rows(report):
             continue
         raw = Path(archive["path"]).read_bytes()
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
-        truth = {k: v["value"] for k, v in reopened[name]["parameter_bindings"].items()}
+        truth = Truth(report["case"]["recipe"], reopened[name]["parameter_bindings"])
         rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw)))
     Require(rows, "no authored files")
     return rows
@@ -409,7 +419,12 @@ def Results(scope, plans, held):
         elif path.exists():
             results[recipe] = Load(path)
         elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
-            WriteNew(path, Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe))
+            try:
+                result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe)
+            except Exception as exc:
+                results[recipe] = dict(status="held", stage="learn", reason=type(exc).__name__ + ": " + str(exc))
+                continue
+            WriteNew(path, result)
             results[recipe] = Load(path)
     return results
 
