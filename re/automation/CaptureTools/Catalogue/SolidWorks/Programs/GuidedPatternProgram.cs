@@ -32,6 +32,13 @@ public sealed partial class SolidWorksCapture
             && TextValue(Op,"effect")== (Method=="curve"?"adds":"removes") && TextValue(Op,"feature_name")=="GuidedPatternFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid guided pattern contract");
     }
+    static IFeature GuidedPatternOwner(IEnumerable<IFeature> Tree,string Name,Func<IFeature,bool> Type)
+    {
+        var Named=Tree.Where(Item=>Item.Name==Name).ToArray(); var Matches=Named.Where(Type).ToArray();
+        Check(Matches.Length==1,"Guided pattern owner "+Name+" expected one typed candidate; found "+Matches.Length+" among ["
+            +string.Join(",",Named.Select(Item=>Item.Name+":"+Item.GetTypeName2()))+"]");
+        return Matches[0];
+    }
     void GuidedPatternBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         string Method=TextValue(MapValue(Program["operation"]),"method"); bool Curve=Method=="curve";
@@ -40,7 +47,7 @@ public sealed partial class SolidWorksCapture
         var Profile=ProgramProfile(Document,Row("kind","circle","support","seed_top_face","origin_mm",new[]{X,Y,10.0},"diameter_mm",4),"XY","PatternSeedProfile",false);
         bool Flip=IsFrameFlip(NativeCast<ISketch>(Profile.GetSpecificFeature2()),"XY");
         Extrusion(Document,Profile,"PatternSeedFeature",Flip,Curve?.003:.005,!Curve,false); Rebuild(Document);
-        var Source=Features(Document).Single(Feature=>Feature.Name=="PatternSeedFeature"); IFeature Created=null;
+        var Source=GuidedPatternOwner(Features(Document),"PatternSeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2); IFeature Created=null;
         if(Curve) {
             var Edge=ReferenceEdge(Document,new[]{0.0,0.0,.010},new[]{.040,0.0,.010});
             var Start=(double[])NativeCast<IVertex>(Edge.GetStartVertex()).GetPoint();
@@ -88,8 +95,8 @@ public sealed partial class SolidWorksCapture
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
-        var Owner=Tree.Single(Feature=>Feature.Name=="GuidedPatternFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="PatternSeedFeature"); string Method=TextValue(MapValue(Program["operation"]),"method");
-        var SeedProfile=Tree.Single(Feature=>Feature.Name=="PatternSeedProfile"); var SeedSketch=NativeCast<ISketch>(SeedProfile.GetSpecificFeature2());
+        string Method=TextValue(MapValue(Program["operation"]),"method"); var Owner=GuidedPatternOwner(Tree,"GuidedPatternFeature",Feature=>Feature.GetTypeName2()==(Method=="curve"?"CurvePattern":Method=="sketch"?"SketchPattern":"TablePattern")); var Seed=GuidedPatternOwner(Tree,"PatternSeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2);
+        var SeedProfile=GuidedPatternOwner(Tree,"PatternSeedProfile",Feature=>Feature.GetSpecificFeature2() is ISketch); var SeedSketch=NativeCast<ISketch>(SeedProfile.GetSpecificFeature2());
         var SeedData=Seed.GetDefinition() as IExtrudeFeatureData2; Check(SeedData!=null && SeedData.AccessSelections(Document,null),"Access patterned seed feature");
         try { Reading["pattern_seed"]=Row("type",Seed.GetTypeName2(),"depth_m",SeedData.GetDepth(true),"end_condition",SeedData.GetEndCondition(true),
             "profile_fully_defined",SeedSketch.GetConstrainedStatus()==3,"profile",Array(SeedSketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }
@@ -105,18 +112,18 @@ public sealed partial class SolidWorksCapture
                     "second_direction",Data.Dir2Specified,"body_pattern",Data.BodyPattern,"geometry_pattern",Data.GeometryPattern,"vary_sketch",Data.VarySketch,"skipped_count",Data.GetSkippedItemCount());
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(Method=="sketch") {
-            var Locations=Tree.Single(Feature=>Feature.Name=="PatternLocations"); var Sketch=NativeCast<ISketch>(Locations.GetSpecificFeature2());
+            var Locations=GuidedPatternOwner(Tree,"PatternLocations",Feature=>Feature.GetSpecificFeature2() is ISketch); var Sketch=NativeCast<ISketch>(Locations.GetSpecificFeature2());
             var Data=Owner.GetDefinition() as ISketchPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sketch pattern sources");
             try {
                 var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray(); int SupportType=0; var Face=Sketch.GetReferenceEntity(ref SupportType) as IFace2;
-                Check(Face!=null,"Pattern locations support missing"); var Block=Tree.Single(Feature=>Feature.Name=="SeedFeature");
+                Check(Face!=null,"Pattern locations support missing"); var Block=GuidedPatternOwner(Tree,"SeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2);
                 Reading["pattern"]=Row("kind","sketch","source_equalities",Sources.Select(Item=>app.IsSame(Item,Seed)).ToArray(),"source_count",Data.GetPatternFeatureCount(),
                     "sketch_equalities",new[]{app.IsSame(Data.Sketch,Locations),app.IsSame(Data.Sketch,Sketch)},"centroid",Data.UseCentroid,"geometry_pattern",Data.GeometryPattern,"body_pattern",Data.BodyPattern,
                     "locations_fully_defined",Sketch.GetConstrainedStatus()==3,"points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>RelationPosition(Sketch,V(Point))).ToArray(),
                     "support",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Block)));
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Csys=Tree.Single(Feature=>Feature.Name=="PatternCoordinateSystem"); var CsysData=Csys.GetDefinition() as ICoordinateSystemFeatureData;
+            var Csys=GuidedPatternOwner(Tree,"PatternCoordinateSystem",Feature=>Feature.GetDefinition() is ICoordinateSystemFeatureData); var CsysData=Csys.GetDefinition() as ICoordinateSystemFeatureData;
             Check(CsysData!=null && CsysData.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access pattern coordinate system"); Dictionary<string,object> Frame;
             try { Frame=ReferenceTransform(CsysData.Transform); } finally { CsysData.ReleaseSelectionAccess(); }
             var Data=Owner.GetDefinition() as ITablePatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access table pattern sources");

@@ -3209,3 +3209,5 @@ The CLI returned an unknown owner type and GraphQL was rate-limited.
 
 See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryReaderRepairRoute.md)
 for operation, limitations and verification.
+
+Guided-pattern owner selection reports same-name typed candidates on ambiguity; see [the change entry](../../Changes/Research/Capture/GuidedPatternOwnerDiagnostics.md). Live capture remains necessary to identify and resolve historical anonymous lookup failures.
