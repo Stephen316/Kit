@@ -58,8 +58,16 @@ public sealed partial class SolidWorksCapture
         var Matches=Features(Document).Where(Item=>Item.GetTypeName2()=="BreakCorner").ToArray();
         Check(Matches.Length==1 && Matches[0].GetDefinition() is IBreakCornerFeatureData,"Create unique typed break corner");
         Matches[0].Name="BreakCornerFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        // a face-sourced break corner defaults to internal corners only, which a plain flange outline does not have
+        var Corner=Matches[0].GetDefinition() as IBreakCornerFeatureData; bool Internal=false;
+        if(SheetBodyVolume(Document)>=Before-1e-3 && Corner!=null && Corner.AccessSelections(Document,null)) {
+            bool Open=true;
+            try { Internal=Corner.InternalCornersOnly; Corner.InternalCornersOnly=false; bool Modified=Matches[0].ModifyDefinition(Corner,Document,null); Open=false; Check(Modified,"Include external break corners"); }
+            finally { if(Open) Corner.ReleaseSelectionAccess(); }
+            Rebuild(Document);
+        }
         bool Warning; int Error=Matches[0].GetErrorCode2(out Warning);
-        Check(SheetBodyVolume(Document)<Before-1e-3,"Break corner removed no material from "+Before+" mm3, error "+Error+" warning "+Warning);
+        Check(SheetBodyVolume(Document)<Before-1e-3,"Break corner removed no material from "+Before+" mm3, error "+Error+" warning "+Warning+" internal only "+Internal);
     }
     void SheetBreakCornerEdit(IModelDoc2 Document,string Parameter,double Distance)
     {

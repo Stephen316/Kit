@@ -26,10 +26,15 @@ public sealed partial class SolidWorksCapture
         return Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().Single();
     }
 
+    // a face named by its normal is the outermost one along that normal, so cut floors sharing the normal do not compete
     static IFace2 ReferenceFace(IModelDoc2 Document,double[] Normal)
     {
-        return Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>()
-            .Single(Face=>Face.Normal is double[] && ReferenceNear((double[])Face.Normal,Normal));
+        var Matches=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>()
+            .Where(Face=>Face.Normal is double[] && ReferenceNear((double[])Face.Normal,Normal)).ToArray();
+        if(Matches.Length<2) return Matches.Single();
+        Func<IFace2,double> Offset=Face=> { var Plane=((ISurface)Face.GetSurface()).PlaneParams as double[]; return Plane==null?double.NaN:Plane[3]*Normal[0]+Plane[4]*Normal[1]+Plane[5]*Normal[2]; };
+        double Outer=Matches.Max(Offset);
+        return Matches.Single(Face=>Math.Abs(Offset(Face)-Outer)<1e-9);
     }
 
     static IVertex ReferenceVertex(IModelDoc2 Document,double X,double Y,double Z)

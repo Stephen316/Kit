@@ -81,6 +81,8 @@ public sealed partial class SolidWorksCapture
     IEdge[] ReferenceSegments(IModelDoc2 Document,IFeature Owner,int Count,List<string> Seen)
     {
         var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
+        // hidden reference curves report a segment count but no segment edges in a background session
+        Seen.Add("visible "+Ref.SetVisible(true)); Rebuild(Document);
         var Raw=Ref.GetSegments(); Seen.Add("batch "+SegmentKinds(Raw));
         var Batch=Array(Raw).OfType<IEdge>().ToArray(); if(Batch.Length==Count) return Batch;
         var Walked=new List<IEdge>(); for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add("walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }

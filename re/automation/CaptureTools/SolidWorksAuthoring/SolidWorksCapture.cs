@@ -201,7 +201,8 @@ public sealed partial class SolidWorksCapture
         var manager = doc.FeatureManager;
         var feature = cut
             ? manager.FeatureCut4(true,false,reverse,through?1:0,0,depth,0,false,false,false,false,0,0,false,false,false,false,false,true,true,false,false,false,0,0,false,false)
-            : manager.FeatureExtrusion2(true,false,reverse,0,0,depth,0,false,false,false,false,0,0,false,false,false,false,false,true,true,0,0,false);
+            // a boss on an existing solid merges into it, as the interactive default does; a first boss has nothing to merge
+            : manager.FeatureExtrusion2(true,false,reverse,0,0,depth,0,false,false,false,false,0,0,false,false,false,false,true,true,true,0,0,false);
         Check(feature != null, "Create " + name);
         feature.Name = name;
         if (!through && !nativeDepthName) FeatureDimension(feature,cut?"cut_depth_mm":"depth_mm",depth);
