@@ -32,10 +32,23 @@ public sealed partial class SolidWorksCapture
     }
 
     // a fixed relation on a lone line segment leaves its endpoints free, so each endpoint is held directly
-    static void FixLine(IModelDoc2 Document,object Segment)
+    // a fixed relation on a segment leaves its defining points free, so every defining point is fixed, or anchored when it sits on the origin
+    static void FixSegment(IModelDoc2 Document,object Segment)
     {
-        var Line=SketchInterface<ISketchLine>(Segment);
-        foreach(var Point in new[]{Line.IGetStartPoint2(),Line.IGetEndPoint2()}) {
+        var Line=OptionalSketchInterface<ISketchLine>(Segment); var Arc=OptionalSketchInterface<ISketchArc>(Segment);
+        var Ellipse=OptionalSketchInterface<ISketchEllipse>(Segment); var Parabola=OptionalSketchInterface<ISketchParabola>(Segment);
+        var Spline=OptionalSketchInterface<ISketchSpline>(Segment);
+        var Points=Line!=null?new[]{Line.IGetStartPoint2(),Line.IGetEndPoint2()}
+            :Arc!=null?new[]{Arc.IGetCenterPoint2(),Arc.IGetStartPoint2(),Arc.IGetEndPoint2()}
+            :Ellipse!=null?new[]{Ellipse.IGetCenterPoint2(),Ellipse.IGetMajorPoint2(),Ellipse.IGetMinorPoint2(),Ellipse.IGetStartPoint2(),Ellipse.IGetEndPoint2()}
+            :Parabola!=null?new[]{Parabola.IGetFocalPoint2(),Parabola.IGetApexPoint2(),Parabola.IGetStartPoint2(),Parabola.IGetEndPoint2()}
+            :Spline!=null?Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray():new ISketchPoint[0];
+        Check(Points.Length>0,"Fix segment requires a known segment kind");
+        var Fixed=new List<double[]>();
+        foreach(var Point in Points.Where(Item=>Item!=null)) {
+            var At=new[]{Point.X,Point.Y};
+            if(Fixed.Any(Seen=>Math.Abs(Seen[0]-At[0])<1e-12 && Math.Abs(Seen[1]-At[1])<1e-12)) continue;
+            Fixed.Add(At);
             if(Math.Abs(Point.X)<1e-12 && Math.Abs(Point.Y)<1e-12) SketchAnchor(Document,Point);
             else SketchRelation(Document,"sgFIXED",Point);
         }
@@ -309,7 +322,7 @@ public sealed partial class SolidWorksCapture
                     SketchRelation(Document,"sgVERTPOINTS",Center,MinorPoint);
                     OriginDimension(Document,Sketch,MajorPoint,"XY",0,"major_mm",Millimetres(Params,"major_mm"));
                     OriginDimension(Document,Sketch,MinorPoint,"XY",1,"minor_mm",Millimetres(Params,"minor_mm"));
-                } else SketchRelation(Document,"sgFIXED",Segment);
+                } else FixSegment(Document,Segment);
             } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
                 int Kind=Recipe=="straight-slot"?0:Recipe=="centerpoint-straight-slot"?1:Recipe=="centerpoint-arc-slot"?2:3;
                 double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Kind==1?.010:.006;
@@ -325,7 +338,7 @@ public sealed partial class SolidWorksCapture
                 Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
                 if(Kind==0) {
                     var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
-                    FixLine(Document,Centre);
+                    FixSegment(Document,Centre);
                     var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
                     Check(Caps.Length==2,"Straight slot requires two arc caps");
                     Document.ClearSelection2(true); Select(Caps[0]);

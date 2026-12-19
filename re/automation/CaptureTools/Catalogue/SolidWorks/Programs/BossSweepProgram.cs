@@ -44,7 +44,7 @@ public sealed partial class SolidWorksCapture
     {
         var PathSketch=BeginSketch(Document,"XY",null); var Start=Transform(new[]{0.0,0.0,0.0},PathSketch.ModelToSketchTransform);
         var End=Transform(new[]{.030,0.0,0.0},PathSketch.ModelToSketchTransform); var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
-        Check(Line!=null,"Create straight sweep path"); FixLine(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
+        Check(Line!=null,"Create straight sweep path"); FixSegment(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"diameter_mm",NumberValue(MapValue(Program["profile"]),"diameter_mm")),"YZ","SweepProfile",false);
         Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select sweep profile and path with exact marks");
         var Added=Document.FeatureManager.InsertProtrusionSwept4(false,false,0,false,false,0,0,false,0,0,0,0,false,false,true,0,false,false,0,0);

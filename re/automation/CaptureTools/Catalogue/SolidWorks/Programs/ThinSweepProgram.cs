@@ -33,10 +33,10 @@ public sealed partial class SolidWorksCapture
     {
         var PathSketch=BeginSketch(Document,"XY",null); var Start=Transform(new[]{0.0,0.0,0.0},PathSketch.ModelToSketchTransform);
         var End=Transform(new[]{.030,0.0,0.0},PathSketch.ModelToSketchTransform); var PathLine=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
-        Check(PathLine!=null,"Create straight thin sweep path"); FixLine(Document,PathLine); var Path=EndSketch(Document,PathSketch,"SweepPath");
+        Check(PathLine!=null,"Create straight thin sweep path"); FixSegment(Document,PathLine); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var ProfileSketch=BeginSketch(Document,"YZ",null); Start=Transform(new[]{0.0,0.0,0.0},ProfileSketch.ModelToSketchTransform);
         End=Transform(new[]{0.0,.010,0.0},ProfileSketch.ModelToSketchTransform); var ProfileLine=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
-        Check(ProfileLine!=null,"Create open thin sweep profile"); FixLine(Document,ProfileLine); var Profile=EndSketch(Document,ProfileSketch,"SweepProfile");
+        Check(ProfileLine!=null,"Create open thin sweep profile"); FixSegment(Document,ProfileLine); var Profile=EndSketch(Document,ProfileSketch,"SweepProfile");
         Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select thin sweep profile and path with exact marks");
         var Added=Document.FeatureManager.InsertProtrusionSwept4(false,false,0,false,false,0,0,true,.001,0,0,0,false,false,true,0,false,false,0,0);
         Check(Added!=null && Added.GetTypeName2()=="Sweep" && Added.GetDefinition() is ISweepFeatureData,"Create typed thin sweep");

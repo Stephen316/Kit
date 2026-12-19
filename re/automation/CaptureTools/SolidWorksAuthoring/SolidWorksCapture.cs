@@ -155,13 +155,30 @@ public sealed partial class SolidWorksCapture
     static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
     {
         int status = sketch.GetConstrainedStatus();
+        // a sketch without dimensions is meant to be fully fixed, and fixed segments can leave their points free, so its points are fixed
+        string repaired = "";
+        if (status == 2 && !Dimensions((IFeature)sketch).Any())
+        {
+            var held = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>()
+                .Where(item => item.GetRelationType() == 17).SelectMany(item => (object[])item.GetEntities() ?? new object[0]).OfType<ISketchPoint>()
+                .Select(item => new[] { item.X, item.Y }).ToArray();
+            var loose = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Cast<ISketchPoint>()
+                .Where(point => !held.Any(at => Math.Abs(at[0] - point.X) < 1e-12 && Math.Abs(at[1] - point.Y) < 1e-12)).ToArray();
+            foreach (var point in loose)
+            {
+                if (Math.Abs(point.X) < 1e-12 && Math.Abs(point.Y) < 1e-12) SketchAnchor(doc, point);
+                else SketchRelation(doc, "sgFIXED", point);
+            }
+            status = sketch.GetConstrainedStatus();
+            repaired = " after fixing " + loose.Length + " points";
+        }
         if (status != 3)
         {
             // the roster shows which operands lack relations, so any under-defined builder can be repaired from one failure
             var segments = ((object[])sketch.GetSketchSegments() ?? new object[0]).Cast<ISketchSegment>().Select(item => item.GetType() + (item.ConstructionGeometry ? "c" : ""));
             var relations = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>().Select(item => item.GetRelationType().ToString());
             int points = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Length;
-            Check(false, name + " sketch constraint status " + status + " segments " + string.Join(",", segments) + " points " + points + " relations " + string.Join(",", relations));
+            Check(false, name + " sketch constraint status " + status + repaired + " segments " + string.Join(",", segments) + " points " + points + " relations " + string.Join(",", relations));
         }
         doc.ClearSelection2(true);
         doc.SketchManager.InsertSketch(true);

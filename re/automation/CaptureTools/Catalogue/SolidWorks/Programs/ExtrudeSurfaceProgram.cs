@@ -35,7 +35,7 @@ public sealed partial class SolidWorksCapture
         var Sketch=BeginSketch(Document,"XY",null); var Start=Transform(new[]{0.0,0.0,0.0},Sketch.ModelToSketchTransform);
         var End=Transform(new[]{.040,0.0,0.0},Sketch.ModelToSketchTransform);
         var Segment=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
-        Check(Segment!=null,"Create surface extrusion profile line"); FixLine(Document,Segment);
+        Check(Segment!=null,"Create surface extrusion profile line"); FixSegment(Document,Segment);
         var Profile=EndSketch(Document,Sketch,"SurfaceProfile"); bool Flip=IsFrameFlip(Sketch,"XY");
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select exact open surface profile");

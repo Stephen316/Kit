@@ -46,7 +46,7 @@ public sealed partial class SolidWorksCapture
         if(Line) Segments=new[]{ExactLine(Document,A[0],A[1],B[0],B[1])};
         else Segments=Array(Document.SketchManager.CreateCornerRectangle(A[0],A[1],0,B[0],B[1],0)).Cast<ISketchSegment>().ToArray();
         Check(Segments.Length==(Line?1:4) && Segments.All(Item=>Item!=null),"Create loft profile geometry");
-        foreach(var Segment in Segments) { if(Line) FixLine(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
+        foreach(var Segment in Segments) { if(Line) FixSegment(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
         return EndSketch(Document,Sketch,Name);
     }
     void LoftPairBuild(IModelDoc2 Document,Dictionary<string,object> Program)
