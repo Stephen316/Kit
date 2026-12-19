@@ -50,7 +50,7 @@ def CheckSheetBreakCorner(case, observed):
     if (data["type"]!=1 or not Near(data["distance_m"]*1000,distance) or data["centered_on_bend_lines"] is not False
             or data["internal_corners_only"] is not False or data["source_owner_equality"]!=1
             or not Vector(data["source_normal"],[0,0,1]) or not isinstance(plane,list) or len(plane)!=6
-            or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)
+            or not Vector(plane[:3],[0,0,-1]) or not Near(plane[5]*1000,1)
             or sheet["auto_relief"] is not True or sheet["relief_type"]!=1):
         raise ValueError("break corner native distance, source or seed differs")
     from math import sqrt
@@ -60,6 +60,6 @@ def CheckSheetBreakCorner(case, observed):
         offset=(x*(0 if x<0 else 40)+y*(0 if y<0 else 20)-distance)/sqrt(2)
         matches=[face for face in faces if Vector(face["normal"],normal) and Near(face["area_mm2"],distance*sqrt(2))
                  and isinstance(face["plane_params_m"],list) and len(face["plane_params_m"])==6
-                 and Vector(face["plane_params_m"][:3],normal)
+                 and Vector(face["plane_params_m"][:3],[-n for n in normal])
                  and Near(sum(n*p for n,p in zip(normal,face["plane_params_m"][3:]))*1000,offset)]
         if len(matches)!=1: raise ValueError("break corner chamfer faces differ")
