@@ -512,8 +512,7 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
                 continue
             flags = list(enums[enum]["members"].values())
             mask = all(p["mask"] for p in params) or (
-                all(p["name"].lower() in ("option", "options", "flags") for p in params)
-                and len(flags) > 1 and all(flag > 0 and flag & (flag - 1) == 0 for flag in flags)
+                len(flags) > 1 and all(flag > 0 and flag & (flag - 1) == 0 for flag in flags)
             )
             example_value = any(
                 integer(sample[slot]) == number

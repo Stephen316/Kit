@@ -43,7 +43,7 @@ def CheckSheetConvert(case, observed):
     sheet=observed["sheet"]; radius=sheet["bend_radius_m"]; k=sheet["k_factor"]
     if (sheet["is_sheet_metal"] is not True or sheet["cylindrical_face_count"]!=0 or not Near(sheet["sheet_thickness_m"],.001)
             or type(radius) not in (int,float) or not isfinite(radius) or radius<=0
-            or type(sheet["allowance_type"]) is not int or sheet["allowance_type"] not in (1,2,3,4,5,6)
+            or type(sheet["allowance_type"]) is not int or sheet["allowance_type"] not in (1,2,3,4,5)
             or type(k) not in (int,float) or not isfinite(k) or (sheet["allowance_type"]==2 and not 0<=k<=1)):
         raise ValueError("sheet conversion parameters or bend geometry differ")
     if observed["units_code"]!=5: raise ValueError("sheet conversion display units differ")
