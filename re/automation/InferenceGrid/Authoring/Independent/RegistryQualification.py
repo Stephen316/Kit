@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Qualify every parametric registry recipe through one planned capture and binding learner."""
 import json
+import itertools
 import math
 import os
 import sqlite3
@@ -148,6 +149,18 @@ def Plan(recipe, builder):
         except ValueError as exc:
             return dict(recipe=recipe, error=str(exc))
         return dict(recipe=recipe, seed=None, kind="structure", cases=dict(structure=case))
+    # a finite discrete domain smaller than the role set is captured exhaustively, one native case per legal value
+    names = sorted(builder["domains"])
+    if all(builder["units"].get(n) == "count" for n in names):
+        grid = list(itertools.product(*[range(int(builder["domains"][n][0]), int(builder["domains"][n][1]) + 1) for n in names]))
+        if 2 <= len(grid) < len(ROLES):
+            cases = {"enumerated_" + str(i): dict(recipe=recipe, parameters=dict(zip(names, values))) for i, values in enumerate(grid)}
+            try:
+                for case in cases.values():
+                    ValidateSolid(case)
+            except ValueError as exc:
+                return dict(recipe=recipe, error=str(exc))
+            return Distinct(dict(recipe=recipe, seed=None, kind="enumerated", cases=cases))
     reason = "no admissible plan"
     for seed in range(256):
         names = sorted(builder["domains"])
@@ -193,7 +206,7 @@ def Plans(scope):
         path = scope["output"] / "Plans" / (recipe + ".json")
         if not path.exists():
             WriteNew(path, Plan(recipe, builder))
-        elif "error" in Load(path):
+        elif "error" in Distinct(Load(path)):
             Publish(path, Plan(recipe, builder))
         plans[recipe] = Distinct(Load(path))
     return plans
@@ -379,19 +392,19 @@ def Field(training, validation, name):
 
 
 # a recipe qualifies when every native control binds and validates
-def Learn(scope, recipe):
-    reports = {role: Load(scope["output"] / "Captures" / recipe / (role + ".json")) for role in ROLES}
+def Learn(scope, recipe, roles=ROLES):
+    reports = {role: Load(scope["output"] / "Captures" / recipe / (role + ".json")) for role in roles}
     rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
     if rejected:
         return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
     try:
-        training = [row for role in ROLES[:2] for row in Rows(reports[role])]
-        validation = [row for role in ROLES[2:] for row in Rows(reports[role])]
+        training = [row for role in roles[:len(roles) // 2] for row in Rows(reports[role])]
+        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role])]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc))
     names = sorted(training[0]["truth"])
     if not names:
-        return Structure(scope, recipe, ROLES)
+        return Structure(scope, recipe, roles)
     fields = {name: Field(training, validation, name) for name in names}
     done = all(f["status"] == "qualified" for f in fields.values())
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
@@ -562,7 +575,7 @@ def Results(scope, plans, held):
             results[recipe] = Load(path)
         elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
             try:
-                result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe)
+                result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe, tuple(plan["cases"]))
             except Exception as exc:
                 results[recipe] = dict(status="held", stage="learn", reason=type(exc).__name__ + ": " + str(exc))
                 continue
