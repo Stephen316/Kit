@@ -34,7 +34,10 @@ public sealed partial class SolidWorksCapture
     IFeature PatchLine(IModelDoc2 Document,string Name,double[] A,double[] B)
     {
         var Sketch=BeginSketch(Document,"XY",null); var Start=Transform(A,Sketch.ModelToSketchTransform); var End=Transform(B,Sketch.ModelToSketchTransform);
-        var Segment=Document.SketchManager.CreateLine(Start[0],Start[1],0,End[0],End[1],0); Check(Segment!=null,"Create patch source line");
+        bool Prior=Document.SketchManager.AddToDB; ISketchSegment Segment;
+        try { Document.SketchManager.AddToDB=true; Segment=Document.SketchManager.CreateLine(Start[0],Start[1],0,End[0],End[1],0); }
+        finally { Document.SketchManager.AddToDB=Prior; }
+        Check(Segment!=null,"Create patch source line");
         SketchRelation(Document,"sgFIXED",Segment); return EndSketch(Document,Sketch,Name);
     }
     void SquarePatchBuild(IModelDoc2 Document,Dictionary<string,object> Program)

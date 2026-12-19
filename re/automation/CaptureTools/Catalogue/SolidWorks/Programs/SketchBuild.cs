@@ -237,8 +237,9 @@ public sealed partial class SolidWorksCapture
                 Check(Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null),"Set symmetric tolerance");
             } else if(Recipe=="dim-angular") {
                 double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
-                var Guide=SketchLine(Document,0,0,20,0);
-                var Target=SketchLine(Document,0,0,20*Math.Cos(Angle),20*Math.Sin(Angle));
+                bool Prior=Manager.AddToDB; ISketchSegment Guide, Target;
+                try { Manager.AddToDB=true; Guide=SketchLine(Document,0,0,20,0); Target=SketchLine(Document,0,0,20*Math.Cos(Angle),20*Math.Sin(Angle)); }
+                finally { Manager.AddToDB=Prior; }
                 SketchRelation(Document,"sgFIXED",Guide);
                 SketchAnchor(Document,SketchInterface<ISketchLine>(Target).IGetStartPoint2());
                 EdgeDimension(Document,Target,"line_length_mm",.020);
