@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed surface face");
         Document.InsertOffsetSurface(NumberValue(MapValue(Program["operation"]),"distance_mm")*.001,Normal[2]<0); Rebuild(Document);
         var Added=Features(Document).Where(Item=>!Before.Contains(Item.Name)).ToArray();
-        var FeaturesAdded=Added.Where(Item=>Item.GetTypeName2()=="OffsetRefSuface").ToArray();
+        var FeaturesAdded=Added.Where(Item=>Item.GetTypeName2()=="OffsetRefSurface").ToArray();
         Check(FeaturesAdded.Length==1 && FeaturesAdded[0].GetDefinition() is ISurfaceOffsetFeatureData,"Find unique typed offset surface among "
             +string.Join(",",Added.Select(Item=>Item.Name+":"+Item.GetTypeName2()+":"+(Item.GetDefinition()==null?"none":Item.GetDefinition().GetType().Name))));
         FeaturesAdded[0].Name="OffsetSurfaceFeature"; Document.ClearSelection2(true); Rebuild(Document);

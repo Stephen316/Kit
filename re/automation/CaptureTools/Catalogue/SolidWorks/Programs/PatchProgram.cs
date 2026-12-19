@@ -48,7 +48,7 @@ public sealed partial class SolidWorksCapture
         if(Method=="filled") {
             var Profile=ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",20,"height_mm",20),"XY","PatchProfile",false);
             Document.ClearSelection2(true); Check(Profile.Select2(false,1),"Select exact fill boundary sketch");
-            Created=Document.FeatureManager.InsertFillSurface2(2,0,new object[]{Profile},new[]{0},null,null);
+            Created=Document.FeatureManager.InsertFillSurface2(2,0,Dispatched(Profile),new[]{0},null,null);
             Check(Created!=null && Created.GetTypeName2()=="FillRefSurface" && Created.GetDefinition() is IFillSurfaceFeatureData,"Create typed filled surface");
         } else {
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};

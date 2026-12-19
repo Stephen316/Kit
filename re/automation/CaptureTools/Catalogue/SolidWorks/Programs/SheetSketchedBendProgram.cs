@@ -41,8 +41,8 @@ public sealed partial class SolidWorksCapture
         Rebuild(Document);
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); var Sketch=BeginSketch(Document,"XY",NativeCast<IEntity>(Face));
         var First=Transform(new[]{.020,0.0,.001},Sketch.ModelToSketchTransform); var Last=Transform(new[]{.020,.020,.001},Sketch.ModelToSketchTransform);
-        var Segment=Document.SketchManager.CreateLine(First[0],First[1],0,Last[0],Last[1],0);
-        Check(Segment!=null,"Create sketched bend line"); SketchRelation(Document,"sgFIXED",Segment);
+        var Segment=ExactLine(Document,First[0],First[1],Last[0],Last[1]);
+        Check(Segment!=null,"Create sketched bend line"); FixLine(Document,Segment);
         var Profile=EndSketch(Document,Sketch,"BendProfile"); Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select exact bend line sketch");
         Check(Document.Extension.SelectByRay(.010,.010,.010,0,0,-1,.00001,2,true,0,0),"Select fixed sheet side at x less than bend line");

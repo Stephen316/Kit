@@ -60,7 +60,7 @@ public sealed partial class SolidWorksCapture
         if(Linear) {
             var Data=Document.FeatureManager.CreateDefinition(6) as ILinearPatternFeatureData;
             Check(Data!=null,"Create linear pattern definition");
-            Data.D1Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.D1Axis=AxisRef; Data.PatternFeatureArray=Dispatched(Source); Data.BodyPattern=false;
             Data.D1TotalInstances=Count; Data.D1Spacing=.015; Data.D1ReverseDirection=Endpoints[3]<Endpoints[0];
             Data.D2TotalInstances=1; Data.GeometryPattern=false; Data.VarySketch=false;
             Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
@@ -68,7 +68,7 @@ public sealed partial class SolidWorksCapture
         } else {
             var Data=Document.FeatureManager.CreateDefinition(5) as ICircularPatternFeatureData;
             Check(Data!=null,"Create circular pattern definition");
-            Data.Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.Axis=AxisRef; Data.PatternFeatureArray=Dispatched(Source); Data.BodyPattern=false;
             Data.TotalInstances=Count; Data.Spacing=2*Math.PI; Data.EqualSpacing=true; Data.Direction2=false;
             Data.GeometryPattern=false; Data.VarySketch=false;
             Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;

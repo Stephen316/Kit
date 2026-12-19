@@ -35,9 +35,9 @@ public sealed partial class SolidWorksCapture
         var Sketch=BeginSketch(Document,"XZ",null);
         var Start=Transform(new[]{.010,0.0,0.0},Sketch.ModelToSketchTransform); var End=Transform(new[]{.010,0.0,.010},Sketch.ModelToSketchTransform);
         var AxisStart=Transform(new[]{0.0,0.0,0.0},Sketch.ModelToSketchTransform); var AxisEnd=Transform(new[]{0.0,0.0,.010},Sketch.ModelToSketchTransform);
-        var Segment=Document.SketchManager.CreateLine(Start[0],Start[1],0,End[0],End[1],0);
+        var Segment=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         var Axis=Document.SketchManager.CreateCenterLine(AxisStart[0],AxisStart[1],0,AxisEnd[0],AxisEnd[1],0);
-        Check(Segment!=null && Axis!=null,"Create revolved surface profile and axis"); SketchRelation(Document,"sgFIXED",Segment); SketchRelation(Document,"sgFIXED",Axis);
+        Check(Segment!=null && Axis!=null,"Create revolved surface profile and axis"); FixLine(Document,Segment); FixLine(Document,Axis);
         var Profile=EndSketch(Document,Sketch,"SurfaceProfile"); Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select exact surface revolution profile and axis");
         var Added=Document.FeatureManager.InsertRevolvedRefSurface(2*Math.PI,false,0,0);

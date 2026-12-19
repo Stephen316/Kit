@@ -20,7 +20,7 @@ def CheckOffsetSurface(case, observed):
         raise ValueError("offset surface feature tree differs")
     seed=next(item for item in features if item["name"]=="SeedSurface"); owner=next(item for item in features if item["name"]=="OffsetSurfaceFeature")
     if (seed["type"]!="PlanarSurface" or "SeedProfile" not in seed["parents"] or
-            owner["type"]!="OffsetRefSuface" or "SeedSurface" not in owner["parents"]):
+            owner["type"]!="OffsetRefSurface" or "SeedSurface" not in owner["parents"]):
         raise ValueError("offset surface feature or seed parent differs")
     profile=observed["seed_profile"]; lines=profile["entities"]
     if profile["fully_defined"] is not True or len(lines)!=4: raise ValueError("offset seed profile differs")
