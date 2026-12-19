@@ -496,8 +496,8 @@ KRecipeBuilders = {
     },
 }
 
-KRecipeBuilders["hole-support-qualification"] = {**KRecipeBuilders["hole-simple"], "applications": ("solidworks",), "modes": ("qualification",), "written_recipe_sha256": "8bc2fc0f89626d9c7bc2ad885e6935279a632ed6380593cc64d868888cff2a07"}
-KRecipeBuilders["hole-depth-qualification"] = {**KRecipeBuilders["hole-simple"], "supported_variants": (), "written_recipe_sha256": "8626b393e32c865dc55cdabce55a1aa4bb852980966e9fe848fb6b53ade5c870"}
+KRecipeBuilders["hole-support-qualification"] = {**KRecipeBuilders["hole-simple"], "applications": ("solidworks",), "modes": ("qualification",), "option_domains": {"seed_height_mm": (6, 50)}, "written_recipe_sha256": "8bc2fc0f89626d9c7bc2ad885e6935279a632ed6380593cc64d868888cff2a07"}
+KRecipeBuilders["hole-depth-qualification"] = {**KRecipeBuilders["hole-simple"], "supported_variants": (), "option_domains": {"hole_depth_mm": (2, 8)}, "written_recipe_sha256": "8626b393e32c865dc55cdabce55a1aa4bb852980966e9fe848fb6b53ade5c870"}
 
 # These research fixtures exercise document references without adding catalogue routes.
 KDocumentBuilders = {

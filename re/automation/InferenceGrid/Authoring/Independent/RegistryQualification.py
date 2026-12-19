@@ -151,7 +151,11 @@ def Plan(recipe, builder):
     reason = "no admissible plan"
     for seed in range(256):
         names = sorted(builder["domains"])
-        cases = {role: dict(recipe=recipe, parameters={n: Value(builder, n, seed, k, i) for i, n in enumerate(names)})
+        # option controls a builder declares are planned on the same schedule as its driving parameters
+        options = dict(domains=builder.get("option_domains", {}), defaults={}, units={})
+        cases = {role: dict(recipe=recipe, parameters={n: Value(builder, n, seed, k, i) for i, n in enumerate(names)},
+                            **({"options": {n: Value(options, n, seed, k, len(names) + i) for i, n in enumerate(sorted(options["domains"]))}}
+                               if options["domains"] else {}))
                  for k, role in enumerate(ROLES)}
         try:
             Separated(builder, cases)
