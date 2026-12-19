@@ -404,8 +404,14 @@ def Facts(reopened):
     facts = {}
     for block, values in blocks.items():
         for name, value in values.items():
-            if type(value) in (int, float) and name.endswith(("_m", "_rad")):
-                facts[block + "." + name] = value * 1000 if name.endswith("_m") else math.degrees(value)
+            if not name.endswith(("_m", "_rad")):
+                continue
+            items = [(name, value)] if type(value) in (int, float) else [
+                (name + "[" + str(i) + "]", v) for i, v in enumerate(value) if type(v) in (int, float) and v != 0
+            ] if isinstance(value, list) else []
+            for label, number in items:
+                if type(number) in (int, float):
+                    facts[block + "." + label] = number * 1000 if name.endswith("_m") else math.degrees(number)
     return facts
 
 

@@ -55,7 +55,8 @@ public sealed partial class SolidWorksCapture
         int Code=Method=="add"?15903:Method=="subtract"?15902:15901;
         var Feature=Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(A):null,
             Method=="subtract"?new object[]{B}:new object[]{A,B}) as IFeature;
-        Check(Feature!=null && Feature.GetTypeName2()=="CombineBodies" && Feature.GetDefinition() is ICombineBodiesFeatureData,"Create native combine feature");
+        Check(Feature!=null,"Create native combine feature returned none for "+Method);
+        Check(Feature.GetTypeName2()=="CombineBodies" && Feature.GetDefinition() is ICombineBodiesFeatureData,"Native combine feature type "+Feature.GetTypeName2());
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
 

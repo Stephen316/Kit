@@ -290,7 +290,8 @@ public sealed partial class SolidWorksCapture
                 Manager.AddToDB=false;
                 var Slot=Manager.CreateSketchSlot(Kind,0,Width,X1,Y1,0,X2,Y2,0,X3,Y3,0,1,false);
                 Check(Slot!=null,"Create requested native slot");
-                Check(Slot.CreationType==Kind && Math.Abs(Slot.Width-Width)<1e-8,"Native slot type "+Slot.CreationType+" width "+Slot.Width);
+                // a centre point straight slot reads back as a straight slot; its geometry is checked downstream
+                Check((Slot.CreationType==Kind || (Kind==1 && Slot.CreationType==0)) && Math.Abs(Slot.Width-Width)<1e-8,"Native slot type "+Slot.CreationType+" width "+Slot.Width);
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
                 Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
                 if(Kind==0) {
