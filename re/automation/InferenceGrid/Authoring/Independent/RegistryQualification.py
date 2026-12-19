@@ -112,7 +112,7 @@ def Value(builder, name, seed, index, position):
         return int(low + (seed + index) % (int(high) - int(low) + 1))
     if type(default) in (int, float) and default > 0:
         low, high = max(low, default * 0.5), min(high, default * 1.5)
-    fraction = 0.15 + 0.7 * ((0.37 + 0.618034 * (index + 1 + 5 * seed) + 0.41421 * position) % 1)
+    fraction = 0.15 + 0.7 * ((0.37 + 0.618034 * (index + 1 + 5 * seed) + 0.41421 * position * (1 + seed // 16)) % 1)
     return round(low + (high - low) * fraction, 4)
 
 
@@ -126,6 +126,17 @@ def Separated(builder, cases):
             Require(len(set(seen)) == len(seen), "planned control values collide")
 
 
+# every role must reach the native batch as a distinct configured case
+def Distinct(plan):
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    if "error" in plan:
+        return plan
+    pins = [Digest(ValidateSolid(case)) for case in plan["cases"].values()]
+    if len(set(pins)) != len(pins):
+        return dict(recipe=plan["recipe"], error="control domain cannot supply distinct held out cases")
+    return plan
+
+
 # one frozen plan per recipe with four parametric roles or one structural role
 def Plan(recipe, builder):
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
@@ -137,7 +148,7 @@ def Plan(recipe, builder):
             return dict(recipe=recipe, error=str(exc))
         return dict(recipe=recipe, seed=None, kind="structure", cases=dict(structure=case))
     reason = "no admissible plan"
-    for seed in range(16):
+    for seed in range(256):
         names = sorted(builder["domains"])
         cases = {role: dict(recipe=recipe, parameters={n: Value(builder, n, seed, k, i) for i, n in enumerate(names)})
                  for k, role in enumerate(ROLES)}
@@ -148,7 +159,10 @@ def Plan(recipe, builder):
         except ValueError as exc:
             reason = str(exc)
             continue
-        return dict(recipe=recipe, seed=seed, kind="parametric", cases=cases)
+        plan = Distinct(dict(recipe=recipe, seed=seed, kind="parametric", cases=cases))
+        if "error" not in plan:
+            return plan
+        reason = plan["error"]
     return dict(recipe=recipe, error=reason)
 
 
@@ -174,7 +188,9 @@ def Plans(scope):
         path = scope["output"] / "Plans" / (recipe + ".json")
         if not path.exists():
             WriteNew(path, Plan(recipe, builder))
-        plans[recipe] = Load(path)
+        elif "error" in Load(path):
+            Publish(path, Plan(recipe, builder))
+        plans[recipe] = Distinct(Load(path))
     return plans
 
 
@@ -225,6 +241,8 @@ def Charge(db, scope, batch):
 def Capture(db, scope, batch):
     from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
+    Require(len(set(pins)) == len(pins), "batch repeats a configured case")
     Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([b[:2] for b in batch])[:16]
     folder.mkdir(parents=True, exist_ok=True)
