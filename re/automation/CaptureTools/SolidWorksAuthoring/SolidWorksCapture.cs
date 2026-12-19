@@ -123,7 +123,15 @@ public sealed partial class SolidWorksCapture
         var transform = sketch.ModelToSketchTransform;
         var localOrigin = Transform(Vector(0,0,0),transform);
         var localUnit = Transform(worldDir,transform);
-        var display = Math.Abs(localUnit[0] - localOrigin[0]) > .5
+        bool horizontal = Math.Abs(localUnit[0] - localOrigin[0]) > .5;
+        // SOLIDWORKS cannot hold a zero length dimension, so a point on the origin axis is aligned with the origin instead
+        if (Math.Abs(value) < 1e-12)
+        {
+            doc.SketchAddConstraints(horizontal ? "sgVERTPOINTS" : "sgHORIZPOINTS");
+            doc.ClearSelection2(true);
+            return null;
+        }
+        var display = horizontal
             ? doc.IAddHorizontalDimension2(.072,.073,.074)
             : doc.IAddVerticalDimension2(.071,.073,.075);
         return SetName(display,name,value);
