@@ -42,7 +42,7 @@ public sealed partial class SolidWorksCapture
             && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid sheet base scope");
         CheckSheetBaseProgram(MapValue(Options["program"]),NumberValue(Params,"thickness_mm"),true);
     }
-    void SheetBaseBuild(IModelDoc2 Document,Dictionary<string,object> Program)
+    void SheetBaseBuild(IModelDoc2 Document,Dictionary<string,object> Program,double Radius=.001,double KFactor=.5)
     {
         var Profile=Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",40,"height_mm",20);
         var Sketch=ProgramProfile(Document,Profile,"XY","RecipeProfile",false);
@@ -51,10 +51,10 @@ public sealed partial class SolidWorksCapture
         const double Tolerance=1e-6;
         int Blind=(int)swEndConditions_e.swEndCondBlind;
         var Allowance=Document.FeatureManager.CreateCustomBendAllowance(); Check(Allowance!=null,"Create sheet bend allowance");
-        Allowance.Type=(int)swBendAllowanceTypes_e.swBendAllowanceKFactor; Allowance.KFactor=.5;
+        Allowance.Type=(int)swBendAllowanceTypes_e.swBendAllowanceKFactor; Allowance.KFactor=KFactor;
         Document.ClearSelection2(true); Check(Sketch.Select2(false,0),"Select exact base flange profile");
         var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(
-            Thickness*.001,ThickenDir:ReverseThickness,Radius:.001,ExtrudeDist1:0,ExtrudeDist2:0,
+            Thickness*.001,ThickenDir:ReverseThickness,Radius:Radius,ExtrudeDist1:0,ExtrudeDist2:0,
             FlipExtruDir:false,EndCondition1:Blind,EndCondition2:Blind,DirToUse:Blind,PCBA:Allowance,
             UseDefaultRelief:true,ReliefType:(int)swSheetMetalReliefTypes_e.swSheetMetalReliefRectangular,
             ReliefWidth:0,ReliefDepth:0,ReliefRatio:0,UseReliefRatio:false,Merge:false,UseFeatScope:false,UseAutoSelect:false);
@@ -72,21 +72,16 @@ public sealed partial class SolidWorksCapture
             new { Thickness=InitialThickness, Direction=!InitialDirection }
         }) {
             if(!(Bounds[2]<-Tolerance)) break;
-            Data=(IBaseFlangeFeatureData)Feature.GetDefinition();
-            Check(Data.AccessSelections(Document,null),"Access sheet base flange side"); bool Access=true;
-            try {
-                Data.ReverseThickness=Flags.Thickness;
-                Data.ReverseDirection=Flags.Direction;
-                bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false;
-                Check(Modified,"Set sheet base flange ReverseThickness="+Flags.Thickness+", ReverseDirection="+Flags.Direction);
-            } finally { if(Access) Data.ReleaseSelectionAccess(); }
-            Rebuild(Document);
+            EditDefinition<IBaseFlangeFeatureData>(Document,Feature,"Set sheet base flange side",
+                (DataToEdit,Doc,Component)=>DataToEdit.AccessSelections(Doc,Component),DataToEdit=>DataToEdit.ReleaseSelectionAccess(),
+                DataToEdit=>{ DataToEdit.ReverseThickness=Flags.Thickness; DataToEdit.ReverseDirection=Flags.Direction; },
+                Saved=>new object[]{Saved.ReverseThickness,Saved.ReverseDirection},new object[]{Flags.Thickness,Flags.Direction});
             Bounds=SheetBaseBounds(Document);
         }
         Check(Math.Abs(Bounds[2])<=Tolerance,"Sheet base must thicken along +Z from XY: measured floor "+Bounds[2]+" mm, expected 0 mm");
         // Direction edits can restore the sheet's default thickness.
         if(Math.Abs(Bounds[5]-Bounds[2]-Thickness)>Tolerance) {
-            SheetBaseOwnsParameters(Document,true,Thickness);
+            SetSheetThickness(Document,Thickness);
             Bounds=SheetBaseBounds(Document);
         }
         double MeasuredThickness=Bounds[5]-Bounds[2];
@@ -107,25 +102,27 @@ public sealed partial class SolidWorksCapture
     {
         var Box=SheetBaseBounds(Document); return Box[5]-Box[2];
     }
-    // the flange overrides the sheet parameters when it owns its thickness, and defers to the sheet metal feature otherwise
-    void SheetBaseOwnsParameters(IModelDoc2 Document,bool Own,double Thickness)
+    void SetSheetThickness(IModelDoc2 Document,double Thickness)
     {
-        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature"); var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet base parameter owner"); bool Access=true;
-        try {
-            Data.OverrideDefaultSheetMetalParameters=Own; if(Own) Data.Thickness=Thickness*.001;
-            bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set sheet base parameter owner "+Own);
-        } finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Tree=Features(Document);
+        var Flange=Tree.Single(Item=>Item.Name=="RecipeFeature");
+        var Sheet=Tree.Single(Item=>Item.GetTypeName2()=="SheetMetal");
+        double Requested=Thickness*.001;
+        EditDefinitionDimension(Document,new[]{Sheet,Flange},"Set sheet thickness",
+            ()=>SheetBodyThickness(Document)*.001,Requested,
+            "Thickness",()=>EditDefinition<IBaseFlangeFeatureData>(Document,Flange,"Set owning flange thickness",
+                (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+                Data=>{ Data.OverrideDefaultSheetMetalParameters=true; Data.Thickness=Requested; },
+                Data=>new object[]{Data.OverrideDefaultSheetMetalParameters,Data.Thickness},new object[]{true,Requested}));
+        VerifyDefinitionValues("Sheet, flange and body thickness",
+            new object[]{Requested,Requested,Requested},new object[]{
+                NativeCast<ISheetMetalFeatureData>(Sheet.GetDefinition()).Thickness,
+                NativeCast<IBaseFlangeFeatureData>(Flange.GetDefinition()).Thickness,SheetBodyThickness(Document)*.001});
     }
     void SheetBaseEdit(IModelDoc2 Document,string Parameter,double Value)
     {
         Check(Parameter=="thickness_mm" && Value>=1 && Value<=2,"Sheet thickness outside supported domain");
-        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature"); var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet base flange"); bool Access=true;
-        try { Data.Thickness=Value*.001; bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify sheet thickness"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        SetSheetThickness(Document,Value);
     }
     Dictionary<string,object> SheetBaseMeasure(IModelDoc2 Document,string Label)
     {

@@ -33,11 +33,8 @@ public sealed partial class SolidWorksCapture
     void SheetCrossBreakBuild(IModelDoc2 Document)
     {
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
-        var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal"); var Data=Sheet.GetDefinition() as ISheetMetalFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access seed sheet relief"); bool Access=true;
-        try { Data.UseAutoRelief=true; Data.AutoReliefType=1; bool Modified=Sheet.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set rectangular seed relief"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
+        SetRectangularSheetRelief(Document,Sheet);
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact cross-break seed face");
         var Cross=Document.FeatureManager.InsertCrossBreak(Math.PI/180,.001);

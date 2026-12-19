@@ -187,16 +187,30 @@ public sealed partial class SolidWorksCapture
         doc.ClearSelection2(true);
         try
         {
-            foreach (var segment in segments)
-                Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
-            foreach (var point in points)
-                Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
-            // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
-            Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
-                "Select finalizer origin datum");
-            doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
-                UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
-                VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
+            if (sketch.Is3D())
+            {
+                foreach (var segment in segments)
+                    if (segment.Status == under)
+                        Check(sketch.RelationManager.AddRelation(new object[] { segment }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
+                            "Fix free 3D sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in points)
+                    if (point.Status == under)
+                        Check(sketch.RelationManager.AddRelation(new object[] { point }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
+                            "Fix free 3D sketch point " + Json.Serialize(point.GetID()));
+            }
+            else
+            {
+                foreach (var segment in segments)
+                    Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in points)
+                    Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
+                // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
+                Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
+                    "Select finalizer origin datum");
+                doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
+                    UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
+                    VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
+            }
         }
         catch (COMException error)
         {

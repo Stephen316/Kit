@@ -46,13 +46,10 @@ public sealed partial class SolidWorksCapture
         double Angle=Radians(MapValue(Program["operation"]),"angle_deg");
         var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertMultiFaceDraft(Angle,true,false,0,false,false));
         Check(Feature!=null && Feature.GetTypeName2()=="Draft" && Feature.GetDefinition() is IDraftFeatureData2,"Create typed neutral plane draft");
-        Feature.Name="RecipeFeature";var Draft=NativeCast<IDraftFeatureData2>(Feature.GetDefinition());
-        Check(Draft.AccessSelections(Document,null),"Access explicit neutral draft source references");bool Access=true;
-        try {
-            Draft.Angle=Angle;Draft.ReverseDirection=true;Draft.FacePropagation=0;Draft.AllowReducedAngle=false;
-            bool Modified=Feature.ModifyDefinition(Draft,Document,null);Access=false;Check(Modified,"Bind typed neutral draft source faces");
-        } finally { if(Access) Draft.ReleaseSelectionAccess(); }
-        Document.ClearSelection2(true);Rebuild(Document);
+        Feature.Name="RecipeFeature";
+        EditDefinition<IDraftFeatureData2>(Document,Feature,"Bind typed neutral draft source faces",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{ Data.Angle=Angle; Data.ReverseDirection=true; Data.FacePropagation=0; Data.AllowReducedAngle=false; },Data=>new object[]{Data.Angle,Data.ReverseDirection,Data.FacePropagation,Data.AllowReducedAngle},new object[]{Angle,true,0,false});
     }
 
     object DraftReading(IModelDoc2 Document,IDraftFeatureData2 Draft)

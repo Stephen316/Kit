@@ -60,22 +60,17 @@ public sealed partial class SolidWorksCapture
         Check(Feature!=null && Feature.GetTypeName2()=="Scale" && Feature.GetDefinition() is IScaleFeatureData,
             "Create the typed uniform origin scale feature");
         Feature.Name=TextValue(MapValue(Program["operation"]),"feature_name");
-        var Scale=NativeCast<IScaleFeatureData>(Feature.GetDefinition());
-        Check(Scale.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access explicit scale source body");
-        bool Access=true;
-        try {
-            var SourceBodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
-            ScaleBodyIndex(SourceBodies.Select(Body=>Body.Name).ToArray());
-            Scale.Bodies=SourceBodies.Cast<object>().ToArray();
-            Scale.Type=ScaleAboutOrigin;
-            Scale.IsUniform=true;
-            Scale.ScaleUniform=Factor;
-            bool Modified=Feature.ModifyDefinition(Scale,Document,null);
-            Access=false;
-            Check(Modified,"Bind typed origin scale to the unique seed body");
-        } finally { if(Access) Scale.ReleaseSelectionAccess(); }
-        Document.ClearSelection2(true);
-        Rebuild(Document);
+        object[] Requested={ScaleAboutOrigin,true,Factor,null};
+        EditDefinition<IScaleFeatureData>(Document,Feature,"Bind typed origin scale to the unique seed body",
+            (Data,Doc,Component)=>Data.AccessSelections(NativeCast<ModelDoc2>(Doc),(Component2)Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{
+                var SourceBodies=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+                ScaleBodyIndex(SourceBodies.Select(Body=>Body.Name).ToArray());
+                Requested[3]=string.Join(",",SourceBodies.Select(Body=>Body.Name));
+                Data.Bodies=SourceBodies.Cast<object>().ToArray();
+                Data.Type=ScaleAboutOrigin; Data.IsUniform=true; Data.ScaleUniform=Factor;
+            },Data=>new object[]{Data.Type,Data.IsUniform,Data.ScaleUniform,
+                string.Join(",",Array(Data.Bodies).Cast<IBody2>().Select(Body=>Body.Name))},Requested);
     }
 
     object ScaleReading(IModelDoc2 Document,IScaleFeatureData Scale)

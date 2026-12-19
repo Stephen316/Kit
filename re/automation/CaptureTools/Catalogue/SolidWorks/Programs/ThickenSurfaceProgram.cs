@@ -59,11 +59,10 @@ public sealed partial class SolidWorksCapture
     void ThickenSurfaceEdit(IModelDoc2 Document,string Parameter,double Thickness)
     {
         Check(Parameter=="thickness_mm" && Thickness>=2 && Thickness<=3,"Thicken thickness outside supported domain");
-        var Owner=Features(Document).Single(Item=>Item.Name=="ThickenFeature"); var Data=Owner.GetDefinition() as IThickenFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access thicken surface edit"); bool Access=true;
-        try { Data.Thickness=Thickness*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify thicken thickness"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Owner=Features(Document).Single(Item=>Item.Name=="ThickenFeature");
+        EditDefinition<IThickenFeatureData>(Document,Owner,"Modify thicken thickness",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.Thickness=Thickness*.001,Data=>new object[]{Data.Thickness},new object[]{Thickness*.001});
     }
     Dictionary<string,object> ThickenSurfaceMeasure(IModelDoc2 Document,string Label)
     {

@@ -34,11 +34,8 @@ public sealed partial class SolidWorksCapture
     void SheetSketchedBendBuild(IModelDoc2 Document)
     {
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
-        var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal"); var Data=Sheet.GetDefinition() as ISheetMetalFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet seed relief"); bool Access=true;
-        try { Data.UseAutoRelief=true; Data.AutoReliefType=1; bool Modified=Sheet.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set rectangular seed relief"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal");
+        SetRectangularSheetRelief(Document,Sheet);
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); var Sketch=BeginSketch(Document,"XY",NativeCast<IEntity>(Face));
         var First=Transform(new[]{.020,0.0,.001},Sketch.ModelToSketchTransform); var Last=Transform(new[]{.020,.020,.001},Sketch.ModelToSketchTransform);
         var Segment=ExactLine(Document,First[0],First[1],Last[0],Last[1]);

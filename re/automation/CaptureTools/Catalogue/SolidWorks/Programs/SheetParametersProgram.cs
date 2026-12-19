@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -43,28 +44,44 @@ public sealed partial class SolidWorksCapture
             && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid sheet parameter scope");
         CheckSheetParametersProgram(MapValue(Options["program"]),NumberValue(Params,"thickness_mm"),true);
     }
+    static void SetRectangularSheetRelief(IModelDoc2 Document,IFeature Sheet)
+    {
+        int Relief=(int)swSheetMetalReliefTypes_e.swSheetMetalReliefRectangular;
+        EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set rectangular seed relief",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{ Data.UseAutoRelief=true; Data.AutoReliefType=Relief; },
+            Data=>new object[]{Data.UseAutoRelief,Data.AutoReliefType},new object[]{true,Relief});
+    }
     void SetSheetParameters(IModelDoc2 Document,double Thickness)
     {
         Check(Thickness>=1 && Thickness<=2,"Sheet parameter thickness outside supported domain");
-        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeSheetParameters"); var Data=Feature.GetDefinition() as ISheetMetalFeatureData;
-        double Old=SheetBodyThickness(Document)*.001;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet parameters"); bool Access=true;
-        try {
-            var Allowance=Data.GetCustomBendAllowance(); Check(Allowance!=null,"Access custom bend allowance");
-            Allowance.Type=2; Allowance.KFactor=.4; Data.SetCustomBendAllowance(Allowance); Data.BendRadius=.002; Data.Thickness=Thickness*.001;
-            Data.UseAutoRelief=true; Data.AutoReliefType=1;
-            bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify native sheet parameters");
-        } finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
-        EnsureFeatureLength(Document,new[]{Feature,Features(Document).Single(Item=>Item.Name=="RecipeFeature")},()=>SheetBodyThickness(Document)*.001,Old,Thickness*.001,"Modify native sheet parameters thickness");
+        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeSheetParameters");
+        int Type=(int)swBendAllowanceTypes_e.swBendAllowanceKFactor;
+        int Relief=(int)swSheetMetalReliefTypes_e.swSheetMetalReliefRectangular;
+        SetSheetThickness(Document,Thickness);
+        object[] Requested={Type,.4,.002,true,Relief,Thickness*.001};
+        if(!DefinitionValuesMatch(Requested,SheetParameterValues(NativeCast<ISheetMetalFeatureData>(Feature.GetDefinition()))))
+            EditDefinition<ISheetMetalFeatureData>(Document,Feature,"Modify native sheet parameters",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{
+                var Allowance=Data.GetCustomBendAllowance(); Check(Allowance!=null,"Access custom bend allowance");
+                Allowance.Type=Type; Allowance.KFactor=.4; Data.SetCustomBendAllowance(Allowance);
+                Data.BendRadius=.002; Data.UseAutoRelief=true; Data.AutoReliefType=Relief;
+            },SheetParameterValues,Requested);
+        VerifyDefinitionValues("Native sheet body thickness",new object[]{Thickness*.001},new object[]{SheetBodyThickness(Document)*.001});
+    }
+    static object[] SheetParameterValues(ISheetMetalFeatureData Data)
+    {
+        var Allowance=Data.GetCustomBendAllowance(); Check(Allowance!=null,"Read custom bend allowance");
+        return new object[]{Allowance.Type,Allowance.KFactor,Data.BendRadius,Data.UseAutoRelief,Data.AutoReliefType,Data.Thickness};
     }
     void SheetParametersBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
+        double Thickness=NumberValue(MapValue(Program["operation"]),"thickness_mm");
+        SheetBaseBuild(Document,Row("operation",Row("thickness_mm",Thickness)),.002,.4);
         var Sheets=Features(Document).Where(Feature=>Feature.GetTypeName2()=="SheetMetal").ToArray();
         Check(Sheets.Length==1 && Sheets[0].GetDefinition() is ISheetMetalFeatureData,"Find unique native sheet parameters");
         Sheets[0].Name="RecipeSheetParameters";
-        SheetBaseOwnsParameters(Document,false,0);
-        SetSheetParameters(Document,NumberValue(MapValue(Program["operation"]),"thickness_mm"));
+        SetSheetParameters(Document,Thickness);
     }
 }

@@ -168,6 +168,12 @@ one version is present. The scan reflects enum metadata without opening the
 application. Exit codes are 0 for no errors, 1 for reported errors, and 2 for
 unavailable inputs or a failed scan.
 
+For existing features, use the shared definition editor so the harness checks
+the committed values after rebuilding. Preflight recognizes edits through this
+helper and verifies that a new definition is passed to `CreateFeature`. Selection
+marks and coordinates belong to selection data and require no definition
+writeback. See the [writeback change entry](../../Changes/Research/Automation/SolidWorksDefinitionWriteback.md).
+
 Pass `--preflight` to
 [RegistryQualification.py](../../../re/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py)
 to log the report at owner startup. Pass `--preflight hold` to hold recipes

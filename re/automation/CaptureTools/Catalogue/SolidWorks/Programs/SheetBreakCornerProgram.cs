@@ -46,11 +46,8 @@ public sealed partial class SolidWorksCapture
     void SheetBreakCornerBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
-        var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal"); var SheetData=Sheet.GetDefinition() as ISheetMetalFeatureData;
-        Check(SheetData!=null && SheetData.AccessSelections(Document,null),"Access sheet seed relief"); bool Access=true;
-        try { SheetData.UseAutoRelief=true; SheetData.AutoReliefType=1; bool Modified=Sheet.ModifyDefinition(SheetData,Document,null); Access=false; Check(Modified,"Set rectangular seed relief"); }
-        finally { if(Access) SheetData.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal");
+        SetRectangularSheetRelief(Document,Sheet);
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed flange face");
         double Before=SheetBodyVolume(Document);
@@ -59,24 +56,21 @@ public sealed partial class SolidWorksCapture
         Check(Matches.Length==1 && Matches[0].GetDefinition() is IBreakCornerFeatureData,"Create unique typed break corner");
         Matches[0].Name="BreakCornerFeature"; Document.ClearSelection2(true); Rebuild(Document);
         // a face-sourced break corner defaults to internal corners only, which a plain flange outline does not have
-        var Corner=Matches[0].GetDefinition() as IBreakCornerFeatureData; bool Internal=false;
-        if(SheetBodyVolume(Document)>=Before-1e-3 && Corner!=null && Corner.AccessSelections(Document,null)) {
-            bool Open=true;
-            try { Internal=Corner.InternalCornersOnly; Corner.InternalCornersOnly=false; bool Modified=Matches[0].ModifyDefinition(Corner,Document,null); Open=false; Check(Modified,"Include external break corners"); }
-            finally { if(Open) Corner.ReleaseSelectionAccess(); }
-            Rebuild(Document);
-        }
+        bool Internal=NativeCast<IBreakCornerFeatureData>(Matches[0].GetDefinition()).InternalCornersOnly;
+        if(SheetBodyVolume(Document)>=Before-1e-3)
+            EditDefinition<IBreakCornerFeatureData>(Document,Matches[0],"Include external break corners",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.InternalCornersOnly=false,Data=>new object[]{Data.InternalCornersOnly},new object[]{false});
         bool Warning; int Error=Matches[0].GetErrorCode2(out Warning);
         Check(SheetBodyVolume(Document)<Before-1e-3,"Break corner removed no material from "+Before+" mm3, error "+Error+" warning "+Warning+" internal only "+Internal);
     }
     void SheetBreakCornerEdit(IModelDoc2 Document,string Parameter,double Distance)
     {
         Check(Parameter=="distance_mm" && Distance>=4 && Distance<=5,"Break corner distance outside supported domain");
-        var Feature=Features(Document).Single(Item=>Item.Name=="BreakCornerFeature"); var Data=Feature.GetDefinition() as IBreakCornerFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access break corner edit"); bool Access=true;
-        try { Data.Distance=Distance*.001; bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify break corner distance"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Owner=Features(Document).Single(Item=>Item.Name=="BreakCornerFeature");
+        EditDefinition<IBreakCornerFeatureData>(Document,Owner,"Modify break corner distance",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.Distance=Distance*.001,Data=>new object[]{Data.Distance},new object[]{Distance*.001});
     }
     Dictionary<string,object> SheetBreakCornerMeasure(IModelDoc2 Document,string Label)
     {

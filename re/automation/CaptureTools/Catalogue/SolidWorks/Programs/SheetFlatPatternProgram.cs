@@ -48,11 +48,11 @@ public sealed partial class SolidWorksCapture
         }
         var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
         Check(Flats.Length==1,"Find unique native flat pattern"); var Flat=Flats[0]; Flat.Name="FlatPatternFeature";
-        var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat pattern fixed face"); bool Access=true;
-        try {
-            var Face=ReferenceFace(Document,new[]{0.0,0,-1}); Data.FixedFace2=Face;
-            bool Modified=Flat.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set flat pattern fixed face");
-        } finally { if(Access) Data.ReleaseSelectionAccess(); }
+        IFace2 Face=null;
+        EditDefinition<IFlatPatternFeatureData>(Document,Flat,"Set flat pattern fixed face",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{ Face=ReferenceFace(Document,new[]{0.0,0,-1}); Data.FixedFace2=Face; },
+            Data=>new object[]{app.IsSame(Data.FixedFace2,Face)},new object[]{1});
         Check(Flat.SetSuppression2(1,1,null),"Unsuppress native flat pattern"); Rebuild(Document);
         if(TextValue(Program,"recipe_sha256")=="fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa") {
             var Children=new List<IFeature>(); Collect(Flat,Children,new HashSet<string>());

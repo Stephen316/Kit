@@ -63,13 +63,12 @@ public sealed partial class SolidWorksCapture
     void OffsetSurfaceEdit(IModelDoc2 Document,string Parameter,double Distance)
     {
         Check(Parameter=="distance_mm" && Distance>=5 && Distance<=8,"Offset surface distance outside supported domain");
-        var Owner=Features(Document).Single(Item=>Item.Name=="OffsetSurfaceFeature"); var Data=Owner.GetDefinition() as ISurfaceOffsetFeatureData;
-        Check(Data!=null,"Read OffsetSurfaceFeature definition"); double Old=Data.Distance;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access offset surface edit"); bool Access=true;
-        try { Data.Distance=Distance*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify offset surface distance"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
-        EnsureFeatureLength(Document,new[]{Owner},()=>((ISurfaceOffsetFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify offset surface distance");
+        var Owner=Features(Document).Single(Item=>Item.Name=="OffsetSurfaceFeature");
+        EditDefinition<ISurfaceOffsetFeatureData>(Document,Owner,"Modify offset surface distance",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.Distance=Distance*.001,Data=>new object[]{Data.Distance},new object[]{Distance*.001},
+            editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Modify offset surface distance",
+                ()=>NativeCast<ISurfaceOffsetFeatureData>(Owner.GetDefinition()).Distance,Distance*.001));
     }
     Dictionary<string,object> OffsetSurfaceMeasure(IModelDoc2 Document,string Label)
     {

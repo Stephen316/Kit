@@ -87,14 +87,13 @@ public sealed partial class SolidWorksCapture
             var Applied=Feature.GetDefinition() as IMoveFaceFeatureData;
             Check(Applied!=null && Math.Abs(Applied.Distance-Value*.001)<1e-12,"Face offset driver not applied"); return;
         }
-        var Data=Feature.GetDefinition() as IMoveFaceFeatureData;
-        Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access face edit"); bool Access=true;
-        try {
-            Check(Data.MoveType==(Move?1:0) && !Data.ReverseDirection,"Face edit mode differs");
-            if(Move) Data.TriadTranslationParameters=new[]{Value*.001,0.0,0.0}; else Data.Distance=Value*.001;
-            bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify native face edit");
-        } finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var translation=new[]{Value*.001,0.0,0.0};
+        EditDefinition<IMoveFaceFeatureData>(Document,Feature,"Modify native face edit",
+            (Data,Doc,Component)=>Data.AccessSelections(NativeCast<ModelDoc2>(Doc),(Component2)Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{
+                Check(Data.MoveType==(Move?1:0) && !Data.ReverseDirection,"Face edit mode differs");
+                if(Move) Data.TriadTranslationParameters=translation; else Data.Distance=Value*.001;
+            },Data=>new object[]{Move ? Data.TriadTranslationParameters : (object)Data.Distance},new object[]{Move ? translation : (object)(Value*.001)});
     }
     Dictionary<string,object> FaceEditMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {

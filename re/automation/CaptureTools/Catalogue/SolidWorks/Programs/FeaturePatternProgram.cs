@@ -78,18 +78,14 @@ public sealed partial class SolidWorksCapture
         string Method=TextValue(MapValue(Program["operation"]),"method");
         Check(Method=="linear"?(Value==2 || Value==3):(Value==3 || Value==4),"Pattern count edit is outside the pinned cohort");
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
-        if(Method=="linear") {
-            var Data=Owner.GetDefinition() as ILinearPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern for count edit");
-            bool Access=true;
-            try { Data.D1TotalInstances=(int)Value; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Apply linear instance count edit"); }
-            finally { if(Access) Data.ReleaseSelectionAccess(); }
-        } else {
-            var Data=Owner.GetDefinition() as ICircularPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern for count edit");
-            bool Access=true;
-            try { Data.TotalInstances=(int)Value; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Apply circular instance count edit"); }
-            finally { if(Access) Data.ReleaseSelectionAccess(); }
-        }
-        Rebuild(Document);
+        if(Method=="linear")
+            EditDefinition<ILinearPatternFeatureData>(Document,Owner,"Apply linear instance count edit",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.D1TotalInstances=(int)Value,Data=>new object[]{Data.D1TotalInstances},new object[]{(int)Value});
+        else
+            EditDefinition<ICircularPatternFeatureData>(Document,Owner,"Apply circular instance count edit",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.TotalInstances=(int)Value,Data=>new object[]{Data.TotalInstances},new object[]{(int)Value});
     }
 
     Dictionary<string,object> FeaturePatternMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

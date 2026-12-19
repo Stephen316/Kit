@@ -90,19 +90,15 @@ public sealed partial class SolidWorksCapture
 
     static void SetHoleScope(IModelDoc2 Document,IFeature Feature)
     {
-        var Hole=NativeAs<ISimpleHoleFeatureData2>(Feature.GetDefinition());
-        Check(Hole!=null && Hole.AccessSelections(Document,null),"Access explicit simple hole body scope");
-        bool Access=true;
-        try {
-            var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
-            Check(Bodies.Length==1 && Bodies[0].Name=="SeedBody","Hole scope requires its one generated seed body");
-            Hole.FeatureScope=true;
-            Hole.AutoSelect=false;
-            Hole.FeatureScopeBodies=Bodies.Cast<object>().ToArray();
-            bool Modified=Feature.ModifyDefinition(Hole,Document,null);
-            Access=false;
-            Check(Modified,"Bind typed simple hole to its generated seed body");
-        } finally { if(Access) Hole.ReleaseSelectionAccess(); }
+        EditDefinition<ISimpleHoleFeatureData2>(Document,Feature,"Bind typed simple hole to its generated seed body",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>{
+                var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+                Check(Bodies.Length==1 && Bodies[0].Name=="SeedBody","Hole scope requires its one generated seed body");
+                Data.FeatureScope=true; Data.AutoSelect=false; Data.FeatureScopeBodies=Bodies.Cast<object>().ToArray();
+            },Data=>new object[]{Data.FeatureScope,Data.AutoSelect,
+                string.Join(",",Array(Data.FeatureScopeBodies).Cast<IBody2>().Select(Body=>Body.Name))},
+            new object[]{true,false,"SeedBody"});
     }
 
     void DefineHoleProfile(IModelDoc2 Document)

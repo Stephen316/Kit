@@ -34,11 +34,8 @@ public sealed partial class SolidWorksCapture
     void SheetEdgeFlangeBuild(IModelDoc2 Document)
     {
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
-        var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal"); var Data=Sheet.GetDefinition() as ISheetMetalFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access seed sheet relief"); bool Access=true;
-        try { Data.UseAutoRelief=true; Data.AutoReliefType=1; bool Modified=Sheet.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set rectangular seed relief"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
+        SetRectangularSheetRelief(Document,Sheet);
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
         var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=> {
             var Ends=FilletEndpoints(Edge); return Ends!=null && ((FilletPoint(Ends[0],new[]{0.0,.020,.001}) && FilletPoint(Ends[1],new[]{.040,.020,.001})) ||

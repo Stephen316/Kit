@@ -384,11 +384,37 @@ def read_source(path):
     return path.read_text(encoding="utf-8-sig")
 
 
+def definition_commits(code, calls):
+    p = code.parts
+    commits = defaultdict(list)
+    for i, member, spans in calls:
+        if member in ("CreateFeature", "ModifyDefinition") and spans:
+            receiver = code.text(spans[0])
+            if re.fullmatch(NAME, receiver):
+                commits[receiver].append((i, member))
+    edits = {}
+    for i, word in enumerate(p):
+        if word != "EditDefinition" or p[i + 1:i + 2] != ["<"]:
+            continue
+        end = code.matches.get(i + 1)
+        if end != i + 3 or p[end + 1:end + 2] != ["("]:
+            continue
+        spans = code.arguments(end + 1)
+        if len(spans) < 8:
+            continue
+        start, stop = spans[5]
+        if p[start + 1:start + 2] == ["=>"]:
+            for position in range(start + 2, stop):
+                edits[position] = (p[start], p[i + 2])
+    return commits, edits
+
+
 def scan_csharp(path, methods, properties, enums, emit, readings):
     code = Code(read_source(path))
     p = code.parts
     scopes = list(functions(code))
     calls = list(code.calls())
+    commits, edits = definition_commits(code, calls)
     fields = {p[i + 1]: token for i, token in enumerate(p[:-2])
               if re.fullmatch(r'I[A-Z]\w+', token) and re.fullmatch(NAME, p[i + 1])
               and p[i + 2] == ';' and not any(first < i < end for _, first, _, end in scopes)}
@@ -404,12 +430,12 @@ def scan_csharp(path, methods, properties, enums, emit, readings):
         scope = scope_for.get(i)
         if scope != local or i == 0:
             local = scope
-            variables, aliases, row_variables = dict(fields), {}, {}
+            variables, aliases, row_variables, fresh = dict(fields), {}, {}, set()
             binder = Bindings(code, variables, methods, properties)
         name = scope[0] if scope else None
         if re.fullmatch(r'I[A-Z]\w+', word) and i + 2 < len(p) and re.fullmatch(NAME, p[i + 1]) and p[i + 2] in ("=", ";", ",", ")", "in"):
             variables[p[i + 1]] = word
-        if word in ("var", "int", "short", "object") and p[i + 2:i + 3] == ["="]:
+        if (word in ("var", "int", "short", "object") or re.fullmatch(r'I[A-Z]\w+', word)) and p[i + 2:i + 3] == ["="]:
             end = i + 3
             while end < len(p) and p[end] not in (";", ",", "}"):
                 end = max(end, code.matches.get(end, end)) + 1
@@ -421,6 +447,18 @@ def scan_csharp(path, methods, properties, enums, emit, readings):
                 aliases[p[i + 1]] = prop
             if p[i + 3:i + 5] == ["Row", "("]:
                 row_variables[p[i + 1]] = i + 4
+        if scope and re.fullmatch(NAME, word) and p[i + 1:i + 2] == ["="] and p[i - 1] != ".":
+            end = i + 2
+            while end < scope[3] and p[end] not in (";", ",", "}"):
+                end = max(end, code.matches.get(end, end)) + 1
+            expression = p[i + 2:end]
+            created = any(expression[offset:offset + 3] == [".", "CreateDefinition", "("]
+                          for offset in range(len(expression)))
+            alias = len(expression) in (1, 3) and expression[0] in fresh and expression[1:2] in ([], ["as"])
+            if created or alias:
+                fresh.add(word)
+            else:
+                fresh.discard(word)
         if i in calls_by_pos:
             member, spans = calls_by_pos[i]
             owner = binder.ending(i - 2)
@@ -434,12 +472,19 @@ def scan_csharp(path, methods, properties, enums, emit, readings):
             if candidates:
                 check_call(path, code, i, name, spans, candidates, enums, bool(owner), emit)
         if scope and i >= 2 and p[i - 1] == "." and p[i + 1:i + 2] in (["="], ["+="], ["-="], ["*="], ["/="]):
-            owner = binder.ending(i - 2)
-            if owner and re.search(r'Data\d*$', owner) and "ModifyDefinition" not in p[scope[2]:scope[3]]:
+            receiver = p[i - 2]
+            edit_receiver, edit_owner = edits.get(i, (None, None))
+            owner = edit_owner if receiver == edit_receiver else binder.ending(i - 2)
+            destination = "CreateFeature" if receiver in fresh else "ModifyDefinition"
+            committed = any(i < position < scope[3] and member == destination
+                            for position, member in commits[receiver])
+            if (owner and re.search(r'FeatureData\d*$', owner) and receiver != edit_receiver
+                    and not committed):
                 prop = api_property(properties, owner, word)
                 docs = methods.get("ModifyDefinition", ())
                 emit(path, code.lines[i], name, "warning", "definition-without-modify", f"{owner}.{word}",
-                     "ModifyDefinition in the same function", [prop["page"]] if prop else [m["page"] for m in docs])
+                     f"{destination} for this definition or EditDefinition for an existing feature",
+                     [prop["page"]] if prop else [m["page"] for m in docs])
         if i >= 1 and p[i - 1] == "Row" and word == "(":
             spans = code.arguments(i)
             rows.setdefault(i, ((), spans))

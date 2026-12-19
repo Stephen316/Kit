@@ -36,11 +36,8 @@ public sealed partial class SolidWorksCapture
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
         var Tree=Features(Document); Tree.Single(Feature=>Feature.Name=="RecipeFeature").Name="SeedSheet";
         Tree.Single(Feature=>Feature.Name=="RecipeProfile").Name="SeedProfile";
-        var Sheet=Tree.Single(Feature=>Feature.GetTypeName2()=="SheetMetal"); var Data=Sheet.GetDefinition() as ISheetMetalFeatureData;
-        Check(Data!=null && Data.AccessSelections(Document,null),"Access seed sheet relief"); bool Access=true;
-        try { Data.UseAutoRelief=true; Data.AutoReliefType=1; bool Modified=Sheet.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Set rectangular seed relief"); }
-        finally { if(Access) Data.ReleaseSelectionAccess(); }
-        Rebuild(Document);
+        var Sheet=Tree.Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
+        SetRectangularSheetRelief(Document,Sheet);
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); var Sketch=BeginSketch(Document,"XY",NativeCast<IEntity>(Face));
         var Edges=Rectangle(Document,Sketch,"XY",.040,.005,.050,.015,.001);
         foreach(var Edge in Edges) SketchRelation(Document,"sgFIXED",Edge);
