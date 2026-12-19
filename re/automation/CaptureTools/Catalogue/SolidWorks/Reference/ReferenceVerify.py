@@ -1,5 +1,6 @@
 from hashlib import sha256
 from json import loads
+from itertools import permutations
 from math import isclose, isfinite, sqrt
 from pathlib import Path
 
@@ -23,6 +24,12 @@ def near(actual, expected, tolerance, label):
     require(all(abs(a - b) <= tolerance for a, b in zip(actual, expected)), label + ': differs from independent expectation')
 
 
+# a plane is the same plane whichever way SOLIDWORKS orients its normal
+def near_axis(actual, expected, tolerance, label):
+    actual = numbers(actual, len(expected), label)
+    require(any(all(abs(a - sign * b) <= tolerance for a, b in zip(actual, expected)) for sign in (1, -1)), label + ': differs from independent expectation')
+
+
 def scalar(actual, expected, absolute, relative, label):
     require(type(actual) in (int, float) and isfinite(actual) and isclose(actual, expected, abs_tol=absolute, rel_tol=relative), label + ': differs from independent expectation')
 
@@ -34,36 +41,48 @@ def face_check(entity, point, normal, tolerance):
     scalar(sum((point[i] - plane[i+3] * 1000) * normal[i] for i in range(3)), 0, tolerance, 0, 'face location')
 
 
+# SOLIDWORKS returns defining references in its own order, so each expected entity must match a distinct native one
 def check_references(actual, expected, tolerance):
     require(len(actual) == len(expected), 'defining reference entity roster differs')
-    for entity, wanted in zip(actual, expected):
-        kind = wanted['kind']
-        if kind == 'face':
-            face_check(entity, wanted['point_mm'], wanted['normal'], tolerance)
-        elif kind == 'plane':
-            require(entity.get('kind') == 'reference_plane' or entity.get('type') == 'RefPlane', 'expected a native reference plane')
-            near(entity.get('normal'), wanted['normal'], 1e-7, 'support plane normal')
-            origin = numbers(entity.get('origin_mm'), 3, 'support plane origin')
-            scalar(sum((origin[i] - wanted['point_mm'][i])*wanted['normal'][i] for i in range(3)), 0, tolerance, 0, 'support plane incidence')
-        elif kind in ('point','vertex','sketch_point'):
-            if kind != 'point':
-                require(entity.get('kind') == kind, 'native reference entity type differs')
-            near(entity.get('point_mm'), wanted['point_mm'], tolerance, 'defining reference point')
-        elif kind == 'edge':
-            require(entity.get('kind') == 'edge', 'expected native edge reference')
-            start = numbers(entity.get('start_mm'), 3, 'edge start')
-            end = numbers(entity.get('end_mm'), 3, 'edge end')
-            forward = all(abs(a-b) <= tolerance for a,b in zip(start,wanted['start_mm']))
-            near(start, wanted['start_mm'] if forward else wanted['end_mm'], tolerance, 'edge start')
-            near(end, wanted['end_mm'] if forward else wanted['start_mm'], tolerance, 'edge end')
-        elif kind == 'cylinder':
-            require(entity.get('kind') == 'face' and entity.get('surface_kind') == 'cylinder', 'expected native cylindrical face')
-            values = numbers(entity.get('cylinder_params_m'), 7, 'cylinder parameters')
-            near(values[3:6], wanted['axis'], 1e-7, 'cylinder axis')
-            near(values[:2], [0,0], tolerance*.001, 'cylinder axis location')
-            scalar(values[6]*1000, wanted['radius_mm'], tolerance, 1e-9, 'cylinder radius')
-        else:
-            raise ValueError('unbound native reference entity expectation')
+    failures = []
+    for order in permutations(actual):
+        try:
+            for entity, wanted in zip(order, expected):
+                check_reference(entity, wanted, tolerance)
+            return
+        except ValueError as exc:
+            failures.append(str(exc))
+    require(False, failures[0] if failures else 'defining reference entity roster differs')
+
+
+def check_reference(entity, wanted, tolerance):
+    kind = wanted['kind']
+    if kind == 'face':
+        face_check(entity, wanted['point_mm'], wanted['normal'], tolerance)
+    elif kind == 'plane':
+        require(entity.get('kind') == 'reference_plane' or entity.get('type') == 'RefPlane', 'expected a native reference plane')
+        near_axis(entity.get('normal'), wanted['normal'], 1e-7, 'support plane normal')
+        origin = numbers(entity.get('origin_mm'), 3, 'support plane origin')
+        scalar(sum((origin[i] - wanted['point_mm'][i])*wanted['normal'][i] for i in range(3)), 0, tolerance, 0, 'support plane incidence')
+    elif kind in ('point','vertex','sketch_point'):
+        if kind != 'point':
+            require(entity.get('kind') == kind, 'native reference entity type differs')
+        near(entity.get('point_mm'), wanted['point_mm'], tolerance, 'defining reference point')
+    elif kind == 'edge':
+        require(entity.get('kind') == 'edge', 'expected native edge reference')
+        start = numbers(entity.get('start_mm'), 3, 'edge start')
+        end = numbers(entity.get('end_mm'), 3, 'edge end')
+        forward = all(abs(a-b) <= tolerance for a,b in zip(start,wanted['start_mm']))
+        near(start, wanted['start_mm'] if forward else wanted['end_mm'], tolerance, 'edge start')
+        near(end, wanted['end_mm'] if forward else wanted['start_mm'], tolerance, 'edge end')
+    elif kind == 'cylinder':
+        require(entity.get('kind') == 'face' and entity.get('surface_kind') == 'cylinder', 'expected native cylindrical face')
+        values = numbers(entity.get('cylinder_params_m'), 7, 'cylinder parameters')
+        near_axis(values[3:6], wanted['axis'], 1e-7, 'cylinder axis')
+        near(values[:2], [0,0], tolerance*.001, 'cylinder axis location')
+        scalar(values[6]*1000, wanted['radius_mm'], tolerance, 1e-9, 'cylinder radius')
+    else:
+        raise ValueError('unbound native reference entity expectation')
 
 
 def check_geometry(reading, expected):
@@ -103,7 +122,7 @@ def check_geometry(reading, expected):
     kind = geometry['kind']
     if kind == 'plane':
         origin = numbers(reference.get('origin_mm'), 3, 'plane origin')
-        near(reference.get('normal'), geometry['normal'], angular, 'plane normal')
+        near_axis(reference.get('normal'), geometry['normal'], angular, 'plane normal')
         scalar(sum((origin[i] - geometry['point_mm'][i]) * geometry['normal'][i] for i in range(3)), 0, linear, 0, 'plane incidence')
         check_references(definition['references'], geometry['reference_entities'], linear)
         constraints = definition.get('constraints')
