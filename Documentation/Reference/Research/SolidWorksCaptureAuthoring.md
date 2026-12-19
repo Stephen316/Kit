@@ -90,6 +90,9 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
+[Guided pattern preselection](../../Changes/Research/Workers/SolidWorks/GuidedPatternPreselection.md)
+describes seed selection for curve-, sketch-, and table-driven catalogue captures.
+
 [Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
 
 [Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.

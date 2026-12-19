@@ -48,7 +48,7 @@ public sealed partial class SolidWorksCapture
             var Data=Document.FeatureManager.CreateDefinition(103) as ICurveDrivenPatternFeatureData; Check(Data!=null,"Create curve pattern definition");
             Data.D1InstanceCount=3; Data.D1IsEqualSpaced=false; Data.D1Spacing=.015; Data.D1ReverseDirection=Start[0]>.020;
             Data.D1CurveMethod=0; Data.D1AlignmentMethod=1; Data.Dir2Specified=false; Data.D2InstanceCount=1;
-            Data.PatternFeatureArray=new object[]{Source}; Data.GeometryPattern=false; Data.BodyPattern=false; Data.VarySketch=false;
+            Data.GeometryPattern=false; Data.BodyPattern=false; Data.VarySketch=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
             Check(Created!=null && Created.GetTypeName2()=="CurvePattern" && Created.GetDefinition() is ICurveDrivenPatternFeatureData,"Create typed curve pattern");
         } else if(Method=="sketch") {
@@ -60,7 +60,7 @@ public sealed partial class SolidWorksCapture
             var Locations=EndSketch(Document,Sketch,"PatternLocations"); Document.ClearSelection2(true);
             Check(Source.Select2(false,4) && Locations.Select2(true,64),"Select sketch pattern source and locations");
             var Data=Document.FeatureManager.CreateDefinition(104) as ISketchPatternFeatureData; Check(Data!=null,"Create sketch pattern definition");
-            Data.UseCentroid=true; Data.PatternFeatureArray=new object[]{Source}; Data.GeometryPattern=false; Data.BodyPattern=false;
+            Data.UseCentroid=true; Data.GeometryPattern=false; Data.BodyPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
             Check(Created!=null && Created.GetTypeName2()=="SketchPattern" && Created.GetDefinition() is ISketchPatternFeatureData,"Create typed sketch pattern");
         } else {
@@ -71,7 +71,7 @@ public sealed partial class SolidWorksCapture
             var Csys=Document.FeatureManager.InsertCoordinateSystem(XFlip,false,ZFlip); Check(Csys!=null && Csys.GetTypeName2()=="CoordSys","Create pattern coordinate system"); Csys.Name="PatternCoordinateSystem";
             Document.ClearSelection2(true); Check(Source.Select2(false,4) && Csys.Select2(true,16),"Select table pattern source and coordinate system");
             var Data=Document.FeatureManager.CreateDefinition(106) as ITablePatternFeatureData; Check(Data!=null,"Create table pattern definition");
-            Data.UseCentroid=true; Data.PointArray=new[]{.015,.005,0.0,.025,.010,0.0}; Data.PatternFeatureArray=new object[]{Source}; Data.GeometryPattern=false;
+            Data.UseCentroid=true; Data.PointArray=new[]{.015,.005,0.0,.025,.010,0.0}; Data.GeometryPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
             Check(Created!=null && Created.GetTypeName2()=="TablePattern" && Created.GetDefinition() is ITablePatternFeatureData,"Create typed table pattern");
         }
