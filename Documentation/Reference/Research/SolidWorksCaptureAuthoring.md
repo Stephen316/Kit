@@ -90,6 +90,9 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
+[Sketch support and edit commands](../../Changes/Research/Inference/Capture/SketchSupportAndEditCommands.md)
+describes the offline sketch checks and the command diagnostics to inspect after a rejected capture.
+
 [Guided pattern preselection](../../Changes/Research/Workers/SolidWorks/GuidedPatternPreselection.md)
 describes seed selection for curve-, sketch-, and table-driven catalogue captures.
 

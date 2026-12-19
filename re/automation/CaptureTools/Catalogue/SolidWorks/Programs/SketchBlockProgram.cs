@@ -35,25 +35,38 @@ public sealed partial class SolidWorksCapture
     {
         var Sketch=BeginSketch(Document,"XY",null); var Edges=Rectangle(Document,Sketch,"XY",0,0,.010,.005,0);
         foreach(var Edge in Edges) SketchRelation(Document,"sgFIXED",Edge);
-        var Origin=NativeCast<MathPoint>(math.CreatePoint(new[]{0.0,0.0,0.0}));
-        var Definition=Document.SketchManager.MakeSketchBlockFromSketch(Origin,NativeCast<Sketch>(Sketch));
-        if(Definition==null) {
-            Document.ClearSelection2(true);
-            foreach(var Edge in Edges) Check(Edge.Select4(true,null),"Select block definition segment");
-            Definition=Document.SketchManager.MakeSketchBlockFromSelected(Origin);
-        }
-        Check(Definition!=null && Definition.GetFeature()!=null,"Create native sketch block definition"); Definition.GetFeature().Name="Tab";
+        var Manager=Document.SketchManager;
+        Check(Manager.GetSketchBlockDefinitionCount()==0,"Expected an empty block definition roster");
+        var AtOrigin=new[]{0.0,0.0,0.0};
+        var Origin=NativeCast<MathPoint>(math.CreatePoint(AtOrigin));
+        SelectSketchSegments(Document,Edges);
+        var Definition=RunSketchCommand(Document,"MakeSketchBlockFromSelected",()=>Manager.MakeSketchBlockFromSelected(Origin),
+            Result=>Result!=null,Edges.Length,(object)AtOrigin);
+        var Definitions=Array(Manager.GetSketchBlockDefinitions());
+        Check(Definitions.Length==1 && Manager.GetSketchBlockDefinitionCount()==1 && app.IsSame(Definitions[0],Definition)==1
+            && Definition.GetFeature()!=null,"Expected one native block definition before insertion");
+        Definition.GetFeature().Name="Tab";
         var Existing=Array(Definition.GetInstances()).Cast<ISketchBlockInstance>().ToArray();
         Check(Existing.Length==Definition.GetInstanceCount() && Existing.Length<=1,"Unexpected initial block instance roster");
         if(TextValue(MapValue(Program["operation"]),"mode")=="instances") {
-            if(Existing.Length==0) Check(Document.SketchManager.InsertSketchBlockInstance(Definition,Origin,1,0)!=null,"Insert first block instance");
+            if(Existing.Length==0) InsertFixedBlock(Document,Definition,Origin);
             else { var Point=(double[])Existing[0].InstancePosition.ArrayData; Check(Point.Length==3 && Point.All(Value=>Math.Abs(Value)<1e-9),"Existing block instance is not at origin"); }
             var Location=Transform(new[]{.020,0.0,0.0},Sketch.ModelToSketchTransform);
-            var Second=NativeCast<MathPoint>(math.CreatePoint(Location));
-            Check(Document.SketchManager.InsertSketchBlockInstance(Definition,Second,1,0)!=null,"Insert second block instance");
+            InsertFixedBlock(Document,Definition,NativeCast<MathPoint>(math.CreatePoint(Location)));
         }
         EndSketch(Document,Sketch,"HostSketch"); Document.ClearSelection2(true); Rebuild(Document);
     }
+    static void InsertFixedBlock(IModelDoc2 Document,SketchBlockDefinition Definition,MathPoint Position)
+    {
+        Document.ClearSelection2(true);
+        var Instance=RunSketchCommand(Document,"InsertSketchBlockInstance",
+            ()=>Document.SketchManager.InsertSketchBlockInstance(Definition,Position,1,0),
+            Result=>Result!=null,null,Definition.GetFeature().Name,Position.ArrayData,1.0,0.0);
+        Check(Instance.Select(false,null),"Select inserted block instance "+Instance.Name);
+        Document.SketchAddConstraints("sgFIXED");
+        Document.ClearSelection2(true);
+    }
+
     Dictionary<string,object> SketchBlockMeasure(IModelDoc2 Document,string Label)
     {
         var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);

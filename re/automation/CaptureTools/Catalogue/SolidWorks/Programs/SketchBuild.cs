@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -47,14 +48,14 @@ public sealed partial class SolidWorksCapture
         var Fixed=new List<double[]>();
         var ConicPointIds=new HashSet<string>();
         foreach(var Point in Points.Where(Item=>Item!=null)) {
-            var At=new[]{Point.X,Point.Y};
+            var At=new[]{Point.X,Point.Y,Point.Z};
             if(Ellipse!=null || Parabola!=null) {
                 if(!ConicPointIds.Add(string.Join(",",(int[])Point.GetID()))) continue;
             } else {
-                if(Fixed.Any(Seen=>Math.Abs(Seen[0]-At[0])<1e-12 && Math.Abs(Seen[1]-At[1])<1e-12)) continue;
+                if(Fixed.Any(Seen=>Seen.Zip(At,(A,B)=>Math.Abs(A-B)).All(Delta=>Delta<1e-12))) continue;
                 Fixed.Add(At);
             }
-            if(Math.Abs(Point.X)<1e-12 && Math.Abs(Point.Y)<1e-12) SketchAnchor(Document,Point);
+            if(At.All(Value=>Math.Abs(Value)<1e-12)) SketchAnchor(Document,Point);
             else SketchRelation(Document,"sgFIXED",Point);
         }
     }
@@ -106,7 +107,7 @@ public sealed partial class SolidWorksCapture
                 var First=Manager.CreateLine(0,0,0,.030,0,0);
                 var Second=Manager.CreateLine(.030,0,0,.030,.020,.010);
                 Check(First!=null && Second!=null,"Create 3D polyline");
-                SketchRelation(Document,"sgFIXED",First); SketchRelation(Document,"sgFIXED",Second);
+                FixSegment(Document,First); FixSegment(Document,Second);
             } else if(Recipe=="spline") {
                 var Curve=NativeCast<ISketchSegment>(Manager.CreateSpline(new[]{0.0,0.0,0.0,.010,.010,0.0,.020,0.0,0.0,.030,.010,0.0}));
                 Check(Curve!=null,"Create interpolation spline"); SketchRelation(Document,"sgFIXED",Curve);
@@ -146,10 +147,15 @@ public sealed partial class SolidWorksCapture
                 var Axis=SketchLine(Document,0,-10,0,20,true);
                 ISketchSegment Source;
                 if(Recipe=="sk-dynamic-mirror") {
-                    Document.ClearSelection2(true); Select(Axis);
-                    Check(Manager.SetDynamicMirror(true),"Enable dynamic sketch mirror");
+                    SelectSketchSegments(Document,new[]{Axis});
+                    RunSketchCommand(Document,"SetDynamicMirror",()=>Manager.SetDynamicMirror(true),Result=>Result,1,true);
                     try { Source=SketchLine(Document,5,0,15,10); }
-                    finally { Check(Manager.SetDynamicMirror(false),"Disable dynamic sketch mirror"); }
+                    catch {
+                        try { RunSketchCommand(Document,"SetDynamicMirror",()=>Manager.SetDynamicMirror(false),Result=>Result,null,false); }
+                        catch(InvalidOperationException) {}
+                        throw;
+                    }
+                    RunSketchCommand(Document,"SetDynamicMirror",()=>Manager.SetDynamicMirror(false),Result=>Result,null,false);
                 } else {
                     Source=SketchLine(Document,5,0,15,10);
                     Document.ClearSelection2(true);
@@ -163,18 +169,23 @@ public sealed partial class SolidWorksCapture
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
                 if(Recipe=="sk-path") {
-                    Document.ClearSelection2(true); foreach(var EdgeValue in Edges) Select(EdgeValue,true);
-                    Check(Manager.MakeSketchChain(),"Create native four-edge sketch path");
+                    SelectSketchSegments(Document,Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray());
+                    RunSketchCommand(Document,"MakeSketchChain",()=>Manager.MakeSketchChain(),Result=>Result,Edges.Length);
                     foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
                 } else {
                     Document.ClearSelection2(true);
-                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
-                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
-                    var EditedCorner=Recipe=="sk-chamfer"?Manager.CreateChamfer(2,.005,0):Manager.CreateFillet(Millimetres(Params,"radius_mm"),1);
-                    Check(EditedCorner!=null,"Create native sketch corner edit");
                     if(Recipe=="sk-chamfer") {
+                        Select(Corner(Sketch,"XY",.030,.020,0));
+                        const int Equal=(int)swSketchChamferType_e.swSketchChamfer_DistanceEqual;
+                        const double Distance=.005;
+                        RunSketchCommand(Document,"CreateChamfer",()=>Manager.CreateChamfer(Equal,Distance,0),Result=>Result!=null,null,Equal,Distance,0.0);
                         foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
                     } else {
+                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
+                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
+                        double FilletRadius=Millimetres(Params,"radius_mm");
+                        const int Corners=(int)swConstrainedCornerAction_e.swConstrainedCornerKeepGeometry;
+                        var EditedCorner=RunSketchCommand(Document,"CreateFillet",()=>Manager.CreateFillet(FilletRadius,Corners),Result=>Result!=null,2,FilletRadius,Corners);
                         SketchAnchor(Document,Corner(Sketch,"XY",0,0,0));
                         var Remaining=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
                         EdgeDimension(Document,Edge(Sketch,Remaining,"XY",1,0),"sketch_width_mm",.030);
@@ -192,17 +203,25 @@ public sealed partial class SolidWorksCapture
                     SketchLine(Document,0,20,20,0);
                     Manager.AddToDB=false; Document.ClearSelection2(true);
                     Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.015,.005,0,false,0,null,0),"Select trim side");
-                    Check(Manager.SketchTrim(0,0,0,0),"Trim selected line to intersection");
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.005,.005,0,true,0,null,0),"Select trim boundary");
+                    const int Trim=(int)swSketchTrimChoice_e.swSketchTrimTwoEntities;
+                    RunSketchCommand(Document,"SketchTrim",()=>Manager.SketchTrim(Trim,0,0,0),Result=>Result,2,Trim,0.0,0.0,0.0);
                 } else if(Recipe=="sk-extend") {
                     var Boundary=SketchLine(Document,20,0,20,20); SketchRelation(Document,"sgFIXED",Boundary);
                     SketchLine(Document,0,10,10,10);
                     Manager.AddToDB=false; Document.ClearSelection2(true);
                     Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.009,.010,0,false,0,null,0),"Select extend side");
-                    Check(Manager.SketchExtend(0,0,0),"Extend selected line to boundary");
+                    RunSketchCommand(Document,"SketchExtend",()=>Manager.SketchExtend(0,0,0),Result=>Result,1,0.0,0.0,0.0);
                 } else if(Recipe=="sk-split") {
-                    var Line=SketchLine(Document,0,0,30,0);
-                    Manager.AddToDB=false; Document.ClearSelection2(true); Select(Line);
-                    Line.SplitEntity(.015,0,0,0,0,0);
+                    SketchLine(Document,0,0,30,0);
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    const int Inference=(int)swUserPreferenceToggle_e.swSketchInference;
+                    bool PreviousInference=app.GetUserPreferenceToggle(Inference);
+                    app.SetUserPreferenceToggle(Inference,false);
+                    try {
+                        RunSketchCommand(Document,"SplitOpenSegment",()=>Manager.SplitOpenSegment(.015,0,0),
+                            Result=>Array(Result).Length==2 && Array(Result).All(Item=>Item is ISketchSegment),0,.015,0.0,0.0);
+                    } finally { app.SetUserPreferenceToggle(Inference,PreviousInference); }
                 } else {
                     var Selected=new List<ISketchSegment>();
                     if(Recipe=="sk-rotate") Selected.Add(SketchLine(Document,0,0,20,0));
@@ -217,10 +236,10 @@ public sealed partial class SolidWorksCapture
                     else if(Recipe=="sk-rotate") Document.Extension.RotateOrCopy(false,1,false,0,0,0,0,0,1,Math.PI/2);
                     else Document.Extension.ScaleOrCopy(false,1,0,0,0,2);
                 }
-                var Result=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                var EditedSegments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
                 int Expected=Recipe=="sk-copy"?8:Recipe=="sk-move" || Recipe=="sk-scale"?4:Recipe=="sk-rotate"?1:2;
-                Check(Result.Length==Expected,"Edited sketch segment count differs");
-                foreach(var Segment in Result) {
+                Check(EditedSegments.Length==Expected,"Edited sketch segment count differs");
+                foreach(var Segment in EditedSegments) {
                     if(Recipe=="sk-extend" && Math.Abs(Segment.GetLength()-.020)<1e-8) {
                         var Line=SketchInterface<ISketchLine>(Segment);
                         if(Math.Abs(Line.IGetStartPoint2().X-.020)<1e-8 && Math.Abs(Line.IGetEndPoint2().X-.020)<1e-8) continue;

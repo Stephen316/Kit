@@ -10,6 +10,7 @@ from math import isclose, isfinite, pi
 from json import dumps
 
 from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
+from CaptureTools.Catalogue.SolidWorks.CheckSketchSupport import CheckStandaloneSupport
 
 
 def Near(Actual, Expected):
@@ -109,6 +110,75 @@ def CheckFixedConic(Sketch, Entity):
         raise ValueError("fixed conic is missing a held defining point")
 
 
+def CheckSpatialEndpoints(Sketch):
+    Relations = Sketch["relations"]
+    for Entity in Sketch["entities"]:
+        for Side in ("start", "end"):
+            PointId = Entity[Side+"_id"]
+            AtOrigin = VectorNear(Entity[Side+"_mm"], [0, 0, 0])
+            if not any(
+                any(Operand.get("id") == PointId and "point_local_mm" in Operand for Operand in Relation["entities"])
+                and ((Relation["type"] == 17 and len(Relation["entities"]) == 1)
+                     or (AtOrigin and Relation["type"] == 9 and len(Relation["entities"]) == 2
+                         and all(VectorNear(Operand.get("point_local_mm"), [0, 0, 0]) for Operand in Relation["entities"])))
+                for Relation in Relations
+            ):
+                raise ValueError(f"spatial sketch endpoint {PointId!r} lacks its native holding relation")
+
+
+def LineLoops(lines):
+    remaining = list(lines)
+    loops = []
+    while remaining:
+        first = remaining.pop()
+        points = [first["start_mm"], first["end_mm"]]
+        ids = [first["id"]]
+        while not VectorNear(points[-1], points[0]):
+            matches = [(index, other) for index, edge in enumerate(remaining)
+                       for side, other in (("start_mm", "end_mm"), ("end_mm", "start_mm"))
+                       if VectorNear(edge[side], points[-1])]
+            if len(matches) != 1:
+                return []
+            index, other = matches[0]
+            edge = remaining.pop(index)
+            points.append(edge[other])
+            ids.append(edge["id"])
+        if len(ids) < 3 or any(VectorNear(a, b) for i, a in enumerate(points[:-1]) for b in points[i+1:-1]):
+            return []
+        loops.append((ids, points))
+    return loops
+
+
+def CheckRegions(Sketch, Expected):
+    count = Sketch["region_count"]
+    area = Sketch["section_area_mm2"]
+    expected_count = Expected["region_count"]
+    expected_area = Expected["area_mm2"]
+    loops = []
+    if count != expected_count and expected_count == 1 and all(e["kind"] == "line" for e in Sketch["entities"]):
+        boundary = [e for e in Sketch["entities"] if not e["construction"]]
+        construction = [e for e in Sketch["entities"] if e["construction"]]
+        loops = LineLoops(boundary)
+        if len(loops) == 1:
+            _, points = loops[0]
+            chords = [e for e in construction if all(
+                any(VectorNear(e[side], point) for point in points[:-1]) for side in ("start_mm", "end_mm")
+            ) and not any(
+                (VectorNear(e["start_mm"], a) and VectorNear(e["end_mm"], b))
+                or (VectorNear(e["start_mm"], b) and VectorNear(e["end_mm"], a))
+                for a,b in zip(points, points[1:])
+            )]
+            loop_area = abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(points, points[1:])))/2
+            if count == expected_count + len(chords) and Near(loop_area, expected_area) and Near(area, loop_area):
+                return
+    area_matches = area is None if expected_area is None else Near(area, expected_area) or (
+        type(area) in (int, float) and any(e["kind"] == "ellipse" for e in Expected["entities"])
+        and isclose(area, expected_area, rel_tol=1e-3)
+    )
+    if count != expected_count or not area_matches:
+        raise ValueError(f"standalone sketch regions {count}/{expected_count}, area {area}/{expected_area} mm?, matched loops {loops!r}")
+
+
 def CheckSketch(CaseValue, Observed):
     Expected = SketchGeometry(CaseValue["recipe"], CaseValue["parameters"])
     if (
@@ -120,13 +190,9 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch unexpectedly contains bodies or mass")
     Features = Observed["feature_tree"]
     Names = [Feature["name"] for Feature in Features]
-    if len(Names) != len(set(Names)) or not {
-        "Origin",
-        "Front Plane",
-        "Top Plane",
-        "Right Plane",
-        "RecipeProfile",
-    } <= set(Names):
+    if (len(Names) != len(set(Names)) or "RecipeProfile" not in Names
+            or sum(Feature["type"] == "OriginProfileFeature" for Feature in Features) != 1
+            or sum(Feature["type"] == "RefPlane" for Feature in Features) < 3):
         raise ValueError("standalone sketch lacks its native document owners")
     if any(
         Feature["suppressed"] is not False
@@ -138,28 +204,13 @@ def CheckSketch(CaseValue, Observed):
     if len(Observed["sketches"]) != 1:
         raise ValueError("standalone sketch owner is ambiguous")
     Sketch = Observed["sketches"][0]
-    if (
-        Sketch["name"] != "RecipeProfile"
-        or Sketch.get("is_3d", False) is not (CaseValue["recipe"] == "sketch-3d")
-        or Sketch["support_name"] != (None if CaseValue["recipe"] == "sketch-3d" else "Front Plane")
-        or Sketch["fully_defined"] is not True
-        or Sketch["constraint_status"] != 3
-    ):
-        raise ValueError("standalone sketch support or constraint state differs")
-    if (
-        Sketch["region_count"] != Expected["region_count"]
-        or (Expected["area_mm2"] is None and Sketch["section_area_mm2"] is not None)
-        or (
-            Expected["area_mm2"] is not None
-            and not Near(Sketch["section_area_mm2"], Expected["area_mm2"])
-            # native region area integrates an approximated elliptical boundary
-            and not (
-                any(Entity["kind"] == "ellipse" for Entity in Expected["entities"])
-                and isclose(Sketch["section_area_mm2"], Expected["area_mm2"], rel_tol=1e-3)
-            )
-        )
-    ):
-        raise ValueError("standalone sketch profile regions or area differ")
+    Owner = next(Feature for Feature in Features if Feature["name"] == "RecipeProfile")
+    Spatial = CaseValue["recipe"] == "sketch-3d"
+    if Sketch["name"] != Owner["name"]:
+        raise ValueError("standalone sketch owner differs")
+    CheckStandaloneSupport(Owner, Features, Sketch, Spatial)
+    if Sketch["fully_defined"] is not True or Sketch["constraint_status"] != 3:
+        raise ValueError(f"standalone sketch constraint status differs: {Sketch['constraint_status']}")
     Remaining = list(Sketch["entities"])
     for Entity in Expected["entities"]:
         Matches = [
@@ -172,6 +223,7 @@ def CheckSketch(CaseValue, Observed):
         Remaining.pop(Matches[0])
     if Remaining:
         raise ValueError("standalone sketch contains unexpected geometry")
+    CheckRegions(Sketch, Expected)
     if Expected["points_mm"]:
         if len(Sketch["points_mm"]) != len(Expected["points_mm"]) or not all(
             any(VectorNear(Point, Actual) for Actual in Sketch["points_mm"])
@@ -193,6 +245,8 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     if CaseValue["recipe"] in ("parabola", "partial-ellipse"):
         CheckFixedConic(Sketch, Expected["entities"][0])
+    elif Spatial:
+        CheckSpatialEndpoints(Sketch)
     elif (
         not CaseValue["parameters"]
         and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern")
@@ -241,7 +295,6 @@ def CheckSketch(CaseValue, Observed):
     Bindings = Observed["parameter_bindings"]
     if set(Bindings) != set(CaseValue["parameters"]):
         raise ValueError("standalone sketch driving dimension roster differs")
-    Owner = next(Feature for Feature in Features if Feature["name"] == "RecipeProfile")
     for Name, Value in CaseValue["parameters"].items():
         Binding = Bindings[Name]
         Drivers = [

@@ -10,6 +10,7 @@ from math import isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckSketchSupport import CheckFaceSupport
 
 
 def CheckFaceSketch(case, observed):
@@ -22,16 +23,12 @@ def CheckFaceSketch(case, observed):
             or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in features)):
         raise ValueError("face sketch feature tree differs")
     owner=next(item for item in features if item["name"]=="FaceSketch")
-    if owner["type"]!="ProfileFeature" or "SeedFeature" not in owner["parents"]:
-        raise ValueError("face sketch support parent differs")
-    sketch=observed["face_sketch"]; support=sketch["support"]; plane=support["plane_params_m"]; entities=sketch["entities"]
+    sketch=observed["face_sketch"]; entities=sketch["entities"]
+    CheckFaceSupport(owner, sketch)
     if (sketch["fully_defined"] is not True or sketch["is_3d"] is not False or len(entities)!=1
             or entities[0]["kind"]!="circle" or entities[0]["construction"] is not False
             or not Vector(entities[0]["center_mm"],[20,10,10]) or not Near(entities[0]["radius_mm"],3)):
         raise ValueError("face sketch circle differs")
-    if (support["owner_equality"]!=1 or not Vector(support["normal"],[0,0,1]) or not Near(support["area_mm2"],800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,10)):
-        raise ValueError("face sketch support differs")
     points=sketch["world_to_sketch_mm"]
     if (not isinstance(points,list) or len(points)!=5 or any(not isinstance(p,list) or len(p)!=3 or any(type(v) not in (int,float) or not isfinite(v) for v in p) for p in points)):
         raise ValueError("invalid face sketch transform")
