@@ -9,6 +9,7 @@
 from hashlib import sha256
 from pathlib import Path
 from sys import platform
+from traceback import format_exc
 
 from CaptureTools.Catalogue.SolidWorks.RunSolidPhase import RunSolidPhase
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import SolidBatchScale
@@ -20,7 +21,7 @@ from Records import digest, read_record
 
 
 # startup sharing remains bounded while every case retains independent artifacts and acceptance
-def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=None, *, Checkpoints=None, PrerequisiteFiles=None):
+def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=None, *, Checkpoints=None, PrerequisiteFiles=None, RepairEvidence=False):
     if platform != "win32":
         raise ValueError("SOLIDWORKS authoring requires an isolated Windows host")
     if (
@@ -83,9 +84,16 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
                 Evidence = (OutputPath / (PhaseName + Suffix)).read_bytes()
                 with (CaseOutput / (PhaseName + Suffix)).open("xb") as ReceiptFile:
                     ReceiptFile.write(Evidence)
+    if RepairEvidence:
+        from RepairTickets import Publish
     Reports = []
     for CaseValue, InputCase, CaseOutput in zip(Normal, Original, CasePaths, strict=True):
         Configured = str(CaseOutput / "ConfiguredCase.json")
+        RecipeOutput = CaseOutput / CaseValue["recipe"]
+        Evidence = {key: str(RecipeOutput / file) for key, file in
+                    (("receipt", "receipt.json"), ("measurements", "measurements.json"))
+                    if (RecipeOutput / file).is_file()}
+        Checker = CaseOutput / "Checker.json"
         Checkpoint = Checkpoints.reports.get(digest(CaseValue)) if Checkpoints is not None else None
         if Checkpoint is not None:
             Report = Checkpoint
@@ -97,10 +105,18 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
             try:
                 Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
             except ValueError as Error:
-                Reports.append({"case": InputCase, "native_rejection": str(Error), "verification_mode": HostConfig.get("verification_mode", "fresh_process")})
+                if RepairEvidence:
+                    Stack = format_exc()
+                    Publish(Checker, {"status": "rejected", "message": str(Error), "traceback": Stack})
+                    Evidence.update(checker=str(Checker), traceback=Stack)
+                Reports.append({"case": InputCase, "native_rejection": str(Error), "verification_mode": HostConfig.get("verification_mode", "fresh_process"),
+                                **({"repair_evidence": Evidence} if RepairEvidence else {})})
                 continue
+            if RepairEvidence:
+                Publish(Checker, {"status": "passed"})
+                Evidence["checker"] = str(Checker)
         if "native_rejection" in Report:
-            Reports.append({**Report, "case": InputCase})
+            Reports.append({**Report, "case": InputCase, **({"repair_evidence": Evidence} if RepairEvidence else {})})
             continue
         if Routine:
             receipt = read_record(CaseOutput / "Routine.json")
@@ -110,6 +126,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=N
         Reports.append({
             **Report,
             "case": InputCase,
+            **({"repair_evidence": Evidence} if RepairEvidence else {}),
             "native_batch": {
                 "manifest_sha256": ManifestPin,
                 "case_count": len(Normal),

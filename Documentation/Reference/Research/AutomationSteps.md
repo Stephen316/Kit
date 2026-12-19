@@ -3183,3 +3183,16 @@ The `surface-filled` and `boundary-surface` qualification routes bind their squa
 The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).
 
 The `loft-thin` and `loft-centerline` qualification routes bind circular source profiles and native wall or centerline controls to independent solid geometry checks. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CircularLoftQualification.md).
+
+## SOLIDWORKS registry repair dispatch
+
+The registry repair handoff belongs to the SOLIDWORKS qualification owner.
+Task `SW-RegistryRepairDispatch` delivers on `fix/repair-dispatch` above owner
+revision `bcbea16ac40c7b398786ba14d45a70d0976a7365`.
+It requires retained registry measurements, Windows capture compilation and
+a writable owner remote. Its exit condition is a failing recipe ticket that
+passes isolated agent dispatch, compilation, checker replay, integration and
+one-time retry selection. Native feature acceptance remains in the owner loop.
+
+See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryRepairDispatch.md)
+for operation and the verification boundary.

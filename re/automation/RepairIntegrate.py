@@ -1,0 +1,99 @@
+﻿import argparse
+import subprocess
+import time
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from RepairTickets import Publish, Read
+from RepairVerification import (OWNER, ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
+                                Replay, Sha, Snapshot, ValidateDiff, Worktree)
+
+
+def Fetch(args):
+    ref = "refs/kit/repair-owner"
+    Git(args.repo, "fetch", "--no-tags", "--no-write-fetch-head", args.remote, "refs/heads/" + OWNER + ":" + ref)
+    return Sha(Git(args.repo, "rev-parse", ref).stdout.strip())
+
+
+def Integrated(tree, owner, commit):
+    if Git(tree, "merge-base", "--is-ancestor", commit, owner, check=False).returncode == 0:
+        return commit
+    return Git(tree, "log", "-1", "--format=%H", "--fixed-strings",
+               "--grep=(cherry picked from commit " + commit + ")", owner).stdout.strip()
+
+
+def Ready(path, owner, repairs):
+    recipes = sorted({recipe for row in repairs.values() for recipe in row["recipes"]})
+    Publish(path, dict(sha=owner, recipes=recipes, repairs=repairs))
+
+
+def Integrate(args):
+    repairs = args.output / "Repairs"
+    with Lock(repairs / "Integrate.lock"):
+        accepted = Read(repairs / "Accepted.json", {})
+        path = repairs / "Ready.json"
+        ready = Read(path, {}).get("repairs", {})
+        if not (accepted.keys() - ready.keys()):
+            return
+        owner = Fetch(args)
+        with Worktree(args.repo, args.worktrees, "integrate", owner) as tree, TemporaryDirectory(prefix="kit-integrate-") as work:
+            scratch = Path(work)
+            snapshot = scratch / "Measurements.jsonl"
+            count = Snapshot(args.output, snapshot)
+            baseline = Replay(tree, snapshot, scratch / "Baseline.jsonl")
+            for identity, row in accepted.items():
+                try:
+                    commit, base = Sha(row["commit"]), Sha(row["base"])
+                    if done := Integrated(tree, owner, commit):
+                        if identity not in ready:
+                            ready[identity] = {**row, "commit": done, "repair_commit": commit}
+                        continue
+                    if Git(tree, "rev-parse", commit + "^").stdout.strip() != base:
+                        raise ValueError("accepted repair parent differs from its pinned owner")
+                    ValidateDiff(tree, base, commit)
+                    Git(tree, "cherry-pick", "-x", commit)
+                    Compile(tree, scratch, args.interop)
+                    replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
+                    Compare(baseline, replay, row["recipes"], count)
+                    revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
+                    Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    Git(tree, "cherry-pick", "--abort", check=False)
+                    Git(tree, "reset", "--hard", owner)
+                    Log(repairs, f"{identity} integration deferred: {error} {getattr(error, 'stderr', '') or ''}")
+                    continue
+                owner, baseline = revision, replay
+                ready[identity] = {**row, "commit": owner, "repair_commit": commit}
+                Ready(path, owner, ready)
+                Log(repairs, f"{identity} integrated {owner} replayed={count}")
+            if ready:
+                Ready(path, owner, ready)
+
+
+def Main():
+    parser = argparse.ArgumentParser(description="Publish accepted registry repairs to the owner branch")
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--repo", type=Path, default=ROOT)
+    parser.add_argument("--worktrees", type=Path, default=WORKTREES)
+    parser.add_argument("--interop", type=Path)
+    parser.add_argument("--remote", default="origin")
+    parser.add_argument("--poll-seconds", type=float)
+    args = parser.parse_args()
+    args.output = args.output.resolve(strict=True)
+    args.repo = args.repo.resolve(strict=True)
+    args.worktrees = args.worktrees.resolve()
+    if args.poll_seconds is None:
+        Integrate(args)
+        return
+    if args.poll_seconds <= 0:
+        parser.error("poll interval must be positive")
+    while True:
+        try:
+            Integrate(args)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            Log(args.output / "Repairs", f"integration pass failed: {error} {getattr(error, 'stderr', '') or ''}")
+        time.sleep(args.poll_seconds)
+
+
+if __name__ == "__main__":
+    Main()

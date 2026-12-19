@@ -9,6 +9,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import traceback
 from contextlib import closing
 from dataclasses import fields, is_dataclass
 from hashlib import sha256
@@ -148,7 +149,7 @@ def Plan(recipe, builder):
         try:
             ValidateSolid(case)
         except ValueError as exc:
-            return dict(recipe=recipe, error=str(exc))
+            return dict(recipe=recipe, case=case, error=str(exc), traceback=traceback.format_exc())
         return dict(recipe=recipe, seed=None, kind="structure", cases=dict(structure=case))
     # a finite discrete domain smaller than the role set is captured exhaustively, one native case per legal value
     names = sorted(builder["domains"])
@@ -160,9 +161,9 @@ def Plan(recipe, builder):
                 for case in cases.values():
                     ValidateSolid(case)
             except ValueError as exc:
-                return dict(recipe=recipe, error=str(exc))
+                return dict(recipe=recipe, cases=cases, error=str(exc), traceback=traceback.format_exc())
             return Distinct(dict(recipe=recipe, seed=None, kind="enumerated", cases=cases))
-    reason = "no admissible plan"
+    reason, stack = "no admissible plan", None
     for seed in range(256):
         names = sorted(builder["domains"])
         # option controls a builder declares are planned on the same schedule as its driving parameters
@@ -176,13 +177,13 @@ def Plan(recipe, builder):
             for case in cases.values():
                 ValidateSolid(case)
         except ValueError as exc:
-            reason = str(exc)
+            reason, stack = str(exc), traceback.format_exc()
             continue
         plan = Distinct(dict(recipe=recipe, seed=seed, kind="parametric", cases=cases))
         if "error" not in plan:
             return plan
-        reason = plan["error"]
-    return dict(recipe=recipe, error=reason)
+        reason, stack = plan["error"], None
+    return dict(recipe=recipe, cases=cases, error=reason, traceback=stack)
 
 
 # runnable solidworks recipes from the registry with parametric ones first
@@ -205,11 +206,14 @@ def Plans(scope):
     plans = {}
     for recipe, builder in Recipes(scope["settings"].get("recipes"), scope["settings"].get("structure", False)):
         path = scope["output"] / "Plans" / (recipe + ".json")
-        if not path.exists():
-            WriteNew(path, Plan(recipe, builder))
-        elif "error" in Distinct(Load(path)):
-            Publish(path, Plan(recipe, builder))
-        plans[recipe] = Distinct(Load(path))
+        try:
+            if not path.exists():
+                WriteNew(path, Plan(recipe, builder))
+            elif "error" in Distinct(Load(path)):
+                Publish(path, Plan(recipe, builder))
+            plans[recipe] = Distinct(Load(path))
+        except (ValueError, KeyError, TypeError) as exc:
+            plans[recipe] = dict(recipe=recipe, error=str(exc), traceback=traceback.format_exc())
     return plans
 
 
@@ -222,6 +226,7 @@ def Ledger(scope):
                "charged real, primary key(recipe, role))")
     db.execute("create table if not exists retired(recipe text, role text, request text, status text, "
                "charged real, retired real)")
+    db.execute("create table if not exists repair_retry(ticket text, recipe text, primary key(ticket,recipe))")
     return db
 
 
@@ -231,17 +236,56 @@ def Tools():
                                    text=True).strip()
 
 
-# recipes rejected under older capture tools retry once under the current tools and keep the old receipts
-def Retire(db, scope, preflight_held):
-    for recipe in sorted({r for (r,) in db.execute("select recipe from charge where status='rejected'").fetchall()}):
-        if recipe in preflight_held:
+def RepairRetries(db, scope):
+    from RepairTickets import Read
+
+    repairs = scope["output"] / "Repairs"
+    eligible = {}
+    ready = Read(repairs / "Ready.json", {})
+    accepted = Read(repairs / "Accepted.json", {})
+    records = {**accepted, **ready.get("repairs", {})}
+    ancestry = {}
+    for ticket, row in records.items():
+        revision = row["commit"]
+        if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+            continue
+        if revision not in ancestry:
+            ancestry[revision] = subprocess.run(
+                ["git", "-C", scope["root"], "merge-base", "--is-ancestor", revision, scope["revision"]],
+                capture_output=True).returncode == 0
+        if ancestry[revision] and row.get("reader_changed"):
+            reader = scope["reader"]
+            pin = scope["settings"]["reader_revision"]
+            key = revision, pin
+            if key not in ancestry:
+                ancestry[key] = subprocess.run(
+                    ["git", "-C", reader, "merge-base", "--is-ancestor", revision, pin],
+                    capture_output=True).returncode == 0
+            if not ancestry[key]:
+                continue
+        if ancestry[revision]:
+            for recipe in row["recipes"]:
+                if not db.execute("select 1 from repair_retry where ticket=? and recipe=?", (ticket, recipe)).fetchone():
+                    eligible.setdefault(recipe, []).append(ticket)
+    return eligible
+
+
+# recipes rejected under older capture tools or covered by a deployed repair retry once
+def Retire(db, scope, plans=None):
+    repairs = RepairRetries(db, scope)
+    rejected = {r for (r,) in db.execute("select recipe from charge where status='rejected'")}
+    retry = set()
+    for recipe in sorted(rejected | repairs.keys()):
+        if recipe in scope["preflight_held"] or plans is not None and recipe not in plans:
             continue
         folder = scope["output"] / "Captures" / recipe
         receipts = sorted(folder.glob("*.json"))
-        if all(Load(p).get("capture_tools") == scope["tools"] for p in receipts if "native_rejection" in Load(p)):
+        tickets = sorted(repairs.get(recipe, ()))
+        if not tickets and all(Load(p).get("capture_tools") == scope["tools"]
+                               for p in receipts if "native_rejection" in Load(p)):
             continue
-        retired = folder / "Retired" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-        retired.mkdir(parents=True)
+        retired = folder / "Retired" / (("repair-" + Digest(tickets)[:24]) if tickets else str(time.time_ns()))
+        retired.mkdir(parents=True, exist_ok=True)
         for path in receipts:
             os.replace(path, retired / path.name)
         for path in sorted((scope["output"] / "Results").glob("*/" + recipe + ".json")):
@@ -249,6 +293,9 @@ def Retire(db, scope, preflight_held):
         with db:
             db.execute("insert into retired select *, ? from charge where recipe=?", (time.time(), recipe))
             db.execute("delete from charge where recipe=?", (recipe,))
+            db.executemany("insert into repair_retry values(?,?)", [(ticket, recipe) for ticket in tickets])
+        retry.add(recipe)
+    return retry
 
 
 # charged roles without a receipt stay held for owner recovery
@@ -294,7 +341,7 @@ def Capture(db, scope, batch):
     folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
     reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
-                            WaitCheck=lambda: Check(scope))
+                            WaitCheck=lambda: Check(scope), RepairEvidence=True)
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
         Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
@@ -392,7 +439,7 @@ def Field(training, validation, name):
         key = Bind(training, name)
         return dict(status="qualified", key=key, training=len(training), validation=Validate(validation, name, key))
     except (ValueError, KeyError) as exc:
-        return dict(status="held", reason=str(exc))
+        return dict(status="held", reason=str(exc), traceback=traceback.format_exc())
 
 
 # a recipe qualifies when every native control binds and validates
@@ -405,7 +452,7 @@ def Learn(scope, recipe, roles=ROLES):
         training = [row for role in roles[:len(roles) // 2] for row in Rows(reports[role])]
         validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role])]
     except (ValueError, KeyError, OSError) as exc:
-        return dict(status="held", stage="read", reason=str(exc))
+        return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     names = sorted(training[0]["truth"])
     if not names:
         return Structure(scope, recipe, roles)
@@ -598,12 +645,13 @@ def Structure(scope, recipe, names=("structure",)):
     reports = [Load(scope["output"] / "Captures" / recipe / (name + ".json")) for name in names]
     rejected = [r["native_rejection"] for r in reports if "native_rejection" in r]
     if rejected:
-        return dict(status="held", stage="capture", reason=str(rejected[0]))
+        return dict(status="held", stage="capture", reason=str(rejected[0]),
+                    roles={name: report["native_rejection"] for name, report in zip(names, reports) if "native_rejection" in report})
     try:
         pairs = [(report, row) for report in reports for row in Rows(report)]
         rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
     except (ValueError, KeyError, OSError) as exc:
-        return dict(status="held", stage="read", reason=str(exc))
+        return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     fields = {}
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
@@ -629,21 +677,31 @@ def Results(scope, plans, held):
     for recipe, plan in plans.items():
         path = scope["output"] / "Results" / (scope["settings"]["reader_revision"][:12] + "-" + scope["revision"][:8]) / (recipe + ".json")
         if "error" in plan:
-            results[recipe] = dict(status="held", stage="plan", reason=plan["error"])
+            results[recipe] = dict(status="held", stage="plan", reason=plan["error"], traceback=plan.get("traceback"))
         elif recipe in scope["preflight_held"]:
             results[recipe] = dict(status="held", stage="preflight", reason=scope["preflight_held"][recipe])
         elif recipe in held:
-            results[recipe] = dict(status="held", stage="charge", reason=held[recipe])
+            crash = scope["output"] / "Results" / "Crash" / (recipe + ".json")
+            recorded = Load(crash) if crash.exists() else {}
+            results[recipe] = recorded if recorded.get("revision") == scope["revision"] else dict(
+                status="held", stage="charge", reason=held[recipe])
         elif path.exists():
             results[recipe] = Load(path)
         elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
             try:
                 result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe, tuple(plan["cases"]))
             except Exception as exc:
-                results[recipe] = dict(status="held", stage="learn", reason=type(exc).__name__ + ": " + str(exc))
-                continue
+                result = dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
+                              traceback=traceback.format_exc())
             WriteNew(path, result)
             results[recipe] = Load(path)
+        else:
+            folder = scope["output"] / "Captures" / recipe
+            rejected = {p.stem: rejection for p in sorted(folder.glob("*.json"))
+                        if (rejection := Load(p).get("native_rejection")) is not None}
+            if rejected:
+                results[recipe] = dict(status="rejected", stage="capture", roles=rejected,
+                                       reason=next(iter(rejected.values())))
     return results
 
 
@@ -684,6 +742,19 @@ def PreflightHolds(scope, mode, docs, dll):
             for recipe, locations in held.items()}
 
 
+def Progress(db, scope, plans, held, crashes, state):
+    from RepairTickets import Tickets
+
+    results = Results(scope, plans, held)
+    results.update(crashes)
+    if state == "drained":
+        for recipe in plans.keys() - results.keys():
+            results[recipe] = dict(status="exhausted", stage="charge",
+                                   reason="registry allowance or batch capacity exhausted before all roles reported")
+    Tickets(db, scope, plans, results)
+    Summary(scope, plans, results, state)
+
+
 # batches run until the plan or allowance is exhausted then results are learned
 def Run(config, preflight=None, api_docs=None, swconst=None):
     scope = Scope(config)
@@ -694,15 +765,33 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
     scope["tools"] = Tools()
     plans = Plans(scope)
     with closing(Ledger(scope)) as db:
-        Retire(db, scope, scope["preflight_held"])
-        held = {**Orphans(db, scope), **scope["preflight_held"]}
-        Summary(scope, plans, Results(scope, plans, held), "capturing")
+        retry = Retire(db, scope, plans)
+        plans = dict(sorted(plans.items(), key=lambda row: row[0] not in retry))
+        held, crashes = Orphans(db, scope), {}
+        Progress(db, scope, plans, held, crashes, "capturing")
         stop = scope["output"] / "Stop.json"
         while not stop.exists() and (batch := Next(db, scope, plans, held)):
             Check(scope)
-            Capture(db, scope, batch)
-            Summary(scope, plans, Results(scope, plans, held), "capturing")
-        Summary(scope, plans, Results(scope, plans, held), "stopped" if stop.exists() else "drained")
+            try:
+                Capture(db, scope, batch)
+            except Exception as exc:
+                stack = traceback.format_exc()
+                held.update(Orphans(db, scope))
+                for recipe, role, case in batch:
+                    if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
+                        held[recipe] = str(exc)
+                        crash = crashes.setdefault(recipe, dict(status="crashed", stage="capture", reason=str(exc),
+                                                                 traceback=stack, roles={}))
+                        crash["roles"][role] = case
+                for recipe in {row[0] for row in batch} & crashes.keys():
+                    path = scope["output"] / "Results" / "Crash" / (recipe + ".json")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    Publish(path, dict(crashes[recipe], revision=scope["revision"]))
+                Progress(db, scope, plans, held, crashes, "capturing")
+                Check(scope)
+            else:
+                Progress(db, scope, plans, held, crashes, "capturing")
+        Progress(db, scope, plans, held, crashes, "stopped" if stop.exists() else "drained")
 
 
 if __name__ == "__main__":
