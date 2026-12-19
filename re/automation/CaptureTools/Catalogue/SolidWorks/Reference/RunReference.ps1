@@ -68,6 +68,7 @@ Test-ReferenceSource
 $Catalogue = Join-Path $Repository 're/automation/CaptureTools/Catalogue/SolidWorks'
 $WebExtensions = Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
 Add-Type -Path $Interop.FullName
+$Constants=Join-Path (Split-Path $Interop.FullName) 'SolidWorks.Interop.swconst.dll'; Add-Type -Path $Constants
 $Programs = @(Get-ChildItem -LiteralPath (Join-Path $Catalogue 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 $Collectors = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.cs' -File | Sort-Object FullName | ForEach-Object FullName)
 $CompiledSources = @((Join-Path $Repository 're/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs'),
@@ -78,7 +79,7 @@ foreach ($CompiledPath in $CompiledSources) {
         throw ('Native compile source is absent or ambiguous in receipt: ' + $Relative)
     }
 }
-Add-Type -Path $CompiledSources -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
+Add-Type -Path $CompiledSources -ReferencedAssemblies @($Interop.FullName,$Constants, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 [SolidWorksCapture]::CheckReferenceManifest($CaseFile)
 Test-ReferenceSource
 if ($CompileOnly) { Write-Output 'Compiled trusted reference collector without starting a CAD application'; return }

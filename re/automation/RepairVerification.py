@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 import subprocess
@@ -13,7 +13,6 @@ from RepairTickets import Read
 ROOT = Path(__file__).resolve().parents[2]
 WORKTREES = Path("D:/KitRuns/SW-AUTO-PIPELINE/RepairWorktrees")
 OWNER = "codex/sw-owner-evidence"
-CSC = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 INSTALL = Path(r"C:\Program Files\SOLIDWORKS Corp")
 COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
@@ -105,17 +104,12 @@ def Compile(root, temporary, interop=None):
                                                      for n in ("sldworks", "swconst"))), None)
     if interop is None:
         raise ValueError("matching SOLIDWORKS interop references are unavailable")
-    capture = root / "re/automation/CaptureTools"
-    catalogue = capture / "Catalogue/SolidWorks"
-    sources = [capture / "SolidWorksAuthoring/SolidWorksCapture.cs",
-               *(catalogue / (name + ".cs") for name in ("ConfiguredCapture", "SolidOwner", "AttachDiagnostics")),
-               *sorted(catalogue.glob("Reference/*.cs")), *sorted(catalogue.glob("Programs/*.cs"))]
-    references = [interop / f"SolidWorks.Interop.{name}.dll" for name in ("sldworks", "swconst")]
-    references.extend(CSC.parent / (name + ".dll") for name in ("System.Core", "System.Numerics", "System.Web.Extensions"))
-    compiler = subprocess.run([CSC, "-nologo", "-target:library", "-out:" + str(temporary / "Capture.dll"),
-                               *("-reference:" + str(path) for path in references), *sources],
-                              capture_output=True, text=True, timeout=180)
-    if compiler.returncode:
+    # the capture workers compile through Add-Type, so the gate runs that same route rather than csc
+    compiler = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                               str(root / "re/automation/CaptureTools/CompileCheck.ps1"),
+                               "-InteropAssembly", str(interop / "SolidWorks.Interop.sldworks.dll")],
+                              capture_output=True, text=True, timeout=300)
+    if compiler.returncode or "compiled" not in compiler.stdout:
         raise ValueError("C# compilation failed:\n" + compiler.stdout + compiler.stderr)
 
 

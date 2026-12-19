@@ -23,9 +23,10 @@ if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -n
 $WebExtensions=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
 Add-Type -Path (Join-Path $PSScriptRoot 'AttachDiagnostics.cs') -ReferencedAssemblies @('System.Core.dll',$WebExtensions)
 Add-Type -Path $Interop.FullName
+$Constants=Join-Path (Split-Path $Interop.FullName) 'SolidWorks.Interop.swconst.dll'; Add-Type -Path $Constants
 $ProgramSources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll','System.Numerics.dll',$WebExtensions)
+    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName,$Constants,'System.Core.dll','System.Numerics.dll',$WebExtensions)
 $Application=$null
 try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed before attachment" }
