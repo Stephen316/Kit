@@ -62,3 +62,5 @@ The integrator repeated both gates and fast-forwarded a local bare remote to
 after reading that revision and archived their original rejected receipts.
 A second ledger copy verified one-time recharging from orphaned and exhausted
 states. The test stopped at the charge boundary before invoking native capture.
+
+Repair commit subjects, evidence bodies and trailers are described in [Registry repair commit messages](RegistryRepairCommitMessages.md).

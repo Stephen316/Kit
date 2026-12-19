@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import subprocess
 import time
 from pathlib import Path
@@ -75,8 +75,10 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 Compile(tree, scratch, args.interop)
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                 Compare(baseline, replay, row["recipes"], count)
-                title = Git(tree, "show", "-s", "--format=%s", commit).stdout.strip()
-                Git(tree, "commit", "-m", title, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
+                message = Git(tree, "show", "-s", "--format=%B", commit).stdout.strip()
+                if message.endswith(COAUTHOR):
+                    message = message[:-len(COAUTHOR)].rstrip()
+                Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
                 revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                 Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
             except (OSError, ValueError, subprocess.SubprocessError) as error:
