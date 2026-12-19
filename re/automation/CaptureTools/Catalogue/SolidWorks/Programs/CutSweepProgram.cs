@@ -34,8 +34,8 @@ public sealed partial class SolidWorksCapture
         ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
         var Face=ReferenceFace(Document,new[]{0.0,0,1}); var PathSketch=BeginSketch(Document,"XY",NativeCast<IEntity>(Face));
         var Start=Transform(new[]{0.0,.010,.010},PathSketch.ModelToSketchTransform); var End=Transform(new[]{.040,.010,.010},PathSketch.ModelToSketchTransform);
-        var Line=Document.SketchManager.CreateLine(Start[0],Start[1],0,End[0],End[1],0);
-        Check(Line!=null,"Create top-face sweep path"); SketchRelation(Document,"sgFIXED",Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
+        var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
+        Check(Line!=null,"Create top-face sweep path"); FixLine(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{10.0,10.0,0.0},"diameter_mm",4),"YZ","SweepProfile",false);
         Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select cut sweep profile and path with exact marks");
         var Added=Document.FeatureManager.InsertCutSwept5(false,false,0,false,false,0,0,false,0,0,0,0,false,true,0,false,false,false,false,false,0,0);

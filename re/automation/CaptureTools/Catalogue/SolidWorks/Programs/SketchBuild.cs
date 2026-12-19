@@ -23,6 +23,24 @@ public sealed partial class SolidWorksCapture
         Document.SketchAddConstraints(Kind);
     }
 
+    // inference would add relations that make held endpoints redundant, so lone held lines skip it
+    static ISketchSegment ExactLine(IModelDoc2 Document,double X1,double Y1,double X2,double Y2)
+    {
+        bool Prior=Document.SketchManager.AddToDB;
+        try { Document.SketchManager.AddToDB=true; return Document.SketchManager.CreateLine(X1,Y1,0,X2,Y2,0); }
+        finally { Document.SketchManager.AddToDB=Prior; }
+    }
+
+    // a fixed relation on a lone line segment leaves its endpoints free, so each endpoint is held directly
+    static void FixLine(IModelDoc2 Document,object Segment)
+    {
+        var Line=SketchInterface<ISketchLine>(Segment);
+        foreach(var Point in new[]{Line.IGetStartPoint2(),Line.IGetEndPoint2()}) {
+            if(Math.Abs(Point.X)<1e-12 && Math.Abs(Point.Y)<1e-12) SketchAnchor(Document,Point);
+            else SketchRelation(Document,"sgFIXED",Point);
+        }
+    }
+
     static void SketchAnchor(IModelDoc2 Document,ISketchPoint Point)
     {
         Document.ClearSelection2(true); Origin(Document); Select(Point,true);
@@ -297,7 +315,7 @@ public sealed partial class SolidWorksCapture
                 Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
                 if(Kind==0) {
                     var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
-                    SketchRelation(Document,"sgFIXED",Centre);
+                    FixLine(Document,Centre);
                     var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
                     Check(Caps.Length==2,"Straight slot requires two arc caps");
                     Document.ClearSelection2(true); Select(Caps[0]);

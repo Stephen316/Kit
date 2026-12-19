@@ -39,7 +39,7 @@ public sealed partial class SolidWorksCapture
         finally { Document.SketchManager.AddToDB=Prior; }
         Check(Segment!=null,"Create patch source line");
         var Line=SketchInterface<ISketchLine>(Segment);
-        SketchRelation(Document,"sgFIXED",Line.IGetStartPoint2()); SketchRelation(Document,"sgFIXED",Line.IGetEndPoint2());
+        FixLine(Document,Line);
         return EndSketch(Document,Sketch,Name);
     }
     void SquarePatchBuild(IModelDoc2 Document,Dictionary<string,object> Program)
