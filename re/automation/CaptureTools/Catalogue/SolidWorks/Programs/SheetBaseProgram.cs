@@ -52,6 +52,11 @@ public sealed partial class SolidWorksCapture
         var Feature=Document.FeatureManager.InsertSheetMetalBaseFlange2(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,!Flip,.001,0,0,false,0,0,0,Allowance,true,0,0,0,0,false,false,false,false);
         Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange" && Feature.GetDefinition() is IBaseFlangeFeatureData,"Create typed sheet base flange");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        // the creation flag does not settle the thickening side, so the built body is measured and its thickness reversed if it went below the sketch
+        Func<double> Floor=()=>MirrorBounds(Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single())[2];
+        if(Floor()<-1e-6) { var Data=(IBaseFlangeFeatureData)Feature.GetDefinition(); Check(Data.AccessSelections(Document,null),"Access sheet base flange side");
+            Data.ReverseThickness=!Data.ReverseThickness; Check(Feature.ModifyDefinition(Data,Document,null),"Reverse sheet base thickness"); Rebuild(Document); }
+        Check(Floor()>=-1e-6,"Sheet base must thicken along +Z: floor "+Floor());
     }
     void SheetBaseEdit(IModelDoc2 Document,string Parameter,double Value)
     {

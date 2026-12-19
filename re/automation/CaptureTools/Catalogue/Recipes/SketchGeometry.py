@@ -51,6 +51,8 @@ def SketchGeometry(Recipe, Params):
         for Index in range(4):
             X=5+Index*Params["spacing_mm"]
             Arc((X,5),(X+2,5),(X+2,5),2,2*pi,True)
+        # SOLIDWORKS carries the pattern spacing on a construction line from the seed to the second instance
+        Entities.append(dict(kind="line",start_mm=[5,5,0],end_mm=[5+Params["spacing_mm"],5,0],construction=True,length_mm=Params["spacing_mm"]))
         Area,Regions=16*pi,4
     elif Recipe == "sketch-planar":
         Base,Height=Params["base_mm"],Params["height_mm"]
