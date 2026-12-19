@@ -64,10 +64,12 @@ public sealed partial class SolidWorksCapture
     {
         Check(Parameter=="distance_mm" && Distance>=5 && Distance<=8,"Offset surface distance outside supported domain");
         var Owner=Features(Document).Single(Item=>Item.Name=="OffsetSurfaceFeature"); var Data=Owner.GetDefinition() as ISurfaceOffsetFeatureData;
+        Check(Data!=null,"Read OffsetSurfaceFeature definition"); double Old=Data.Distance;
         Check(Data!=null && Data.AccessSelections(Document,null),"Access offset surface edit"); bool Access=true;
         try { Data.Distance=Distance*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify offset surface distance"); }
         finally { if(Access) Data.ReleaseSelectionAccess(); }
         Rebuild(Document);
+        EnsureFeatureLength(Document,Owner,()=>((ISurfaceOffsetFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify offset surface distance");
     }
     Dictionary<string,object> OffsetSurfaceMeasure(IModelDoc2 Document,string Label)
     {

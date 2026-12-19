@@ -64,10 +64,12 @@ public sealed partial class SolidWorksCapture
     {
         Check(Parameter=="distance_mm" && Distance>=10 && Distance<=20,"Surface extension distance outside supported domain");
         var Owner=Features(Document).Single(Item=>Item.Name=="ExtendSurfaceFeature"); var Data=Owner.GetDefinition() as ISurfaceExtendFeatureData;
+        Check(Data!=null,"Read ExtendSurfaceFeature definition"); double Old=Data.Distance;
         Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extension edit"); bool Access=true;
         try { Data.Distance=Distance*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify surface extension distance"); }
         finally { if(Access) Data.ReleaseSelectionAccess(); }
         Rebuild(Document);
+        EnsureFeatureLength(Document,Owner,()=>((ISurfaceExtendFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify surface extension distance");
     }
     Dictionary<string,object> ExtendSurfaceMeasure(IModelDoc2 Document,string Label)
     {
