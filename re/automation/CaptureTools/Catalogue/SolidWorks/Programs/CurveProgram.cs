@@ -9,6 +9,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
+using SolidWorks.Interop.swconst;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -61,7 +63,7 @@ public sealed partial class SolidWorksCapture
         }
         Rebuild(Document);
         var Added=Features(Document).Where(Feature=>Feature.GetTypeName2()==(Method=="xyz"?"CurveInFile":Method=="composite"?"CompositeCurve":Method=="ref-points"?"3DSplineCurve":"Helix")).ToArray();
-        Check(Added.Length==1 && Added[0].GetSpecificFeature2() is IReferenceCurve,"Create typed reference curve");
+        Check(Added.Length==1,"Create reference curve");
         Added[0].Name="CurveFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     IEdge[] CurveSourceEdges(IModelDoc2 Document)
@@ -74,36 +76,140 @@ public sealed partial class SolidWorksCapture
     {
         return new[]{ReferenceVertex(Document,0,0,.010),ReferenceVertex(Document,.040,.020,.010)};
     }
-    // reference curve features do not all fill the batch array, so the sized and iterated accessors are asked in turn
-    static string SegmentKind(object Item) { return Item==null?"null":Item is IEdge?"edge":Item is ICurve?"curve":Item is ISketchSegment?"sketch":Item is IEntity?"entity":Item.GetType().Name; }
-    IEdge[] WalkSegments(IReferenceCurve Ref,int Count,List<string> Seen,string Tag)
+    static string CurveValueKind(object Value)
     {
-        var Walked=new List<IEdge>(); if(Ref==null) { Seen.Add(Tag+" none"); return Walked.ToArray(); }
-        for(var Edge=Ref.IGetFirstSegment();Edge!=null && Walked.Count<=Count;Edge=Ref.IGetNextSegment()) Walked.Add(Edge);
-        Seen.Add(Tag+" typed walk "+Walked.Count); if(Walked.Count==Count) return Walked.ToArray();
-        Walked.Clear();
-        var Batch=Array(Ref.GetSegments()).OfType<IEdge>().ToArray(); Seen.Add(Tag+" batch "+Batch.Length); if(Batch.Length==Count) return Batch;
-        for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add(Tag+" walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }
-        return Walked.ToArray();
+        if(Value==null) return "null";
+        var Types=new List<string>();
+        if(Value is IReferenceCurve) Types.Add("IReferenceCurve");
+        if(Value is IEdge) Types.Add("IEdge");
+        if(Value is ICurve) Types.Add("ICurve");
+        if(Value is IBody2) Types.Add("IBody2");
+        if(Value is ISketchSegment) Types.Add("ISketchSegment");
+        if(Value is ICompositeCurveFeatureData) Types.Add("ICompositeCurveFeatureData");
+        if(Value is IHelixFeatureData) Types.Add("IHelixFeatureData");
+        if(Value is ICurveDrivenPatternFeatureData) Types.Add("ICurveDrivenPatternFeatureData");
+        if(Value is IReferencePointCurveFeatureData) Types.Add("IReferencePointCurveFeatureData");
+        if(Value is IFreePointCurveFeatureData) Types.Add("IFreePointCurveFeatureData");
+        return Value.GetType().FullName+(Types.Count==0?"":" ["+string.Join(", ",Types)+"]");
     }
-    // segment accessors differ by curve kind and document state, so each wrapper is tried, then a reselected feature, then a shown document
-    IEdge[] ReferenceSegments(IModelDoc2 Document,IFeature Owner,int Count,List<string> Seen)
+    static bool CurveReadFailure(Exception Error)
     {
-        var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
-        // hidden reference curves report a segment count but no segment edges in a background session
-        Seen.Add("visible "+Ref.SetVisible(true)); Rebuild(Document);
-        var Edges=WalkSegments(Ref,Count,Seen,"typed"); if(Edges.Length==Count) return Edges;
-        Edges=WalkSegments(Owner.GetSpecificFeature() as IReferenceCurve,Count,Seen,"legacy"); if(Edges.Length==Count) return Edges;
-        Document.ClearSelection2(true);
-        if(Document.Extension.SelectByID2(Owner.Name,"REFCURVE",0,0,0,false,0,null,0)) {
-            var Picked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObject6(1,-1) as IFeature;
-            Edges=WalkSegments(Picked==null?null:Picked.GetSpecificFeature2() as IReferenceCurve,Count,Seen,"selected");
-            Document.ClearSelection2(true); if(Edges.Length==Count) return Edges;
-        } else Seen.Add("select failed");
-        // reference curve edges are built with the document graphics, so a hidden document is shown for one redraw
-        bool Shown=Document.Visible; Document.Visible=true; Document.GraphicsRedraw2(); Rebuild(Document);
-        try { return WalkSegments(NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2()),Count,Seen,"shown "+Shown); }
-        finally { Document.Visible=Shown; }
+        return Error is COMException || Error is InvalidCastException || Error is InvalidOperationException || Error is NotSupportedException;
+    }
+    static object CurveRead(List<string> Seen,string Route,Func<object> Read)
+    {
+        try {
+            var Value=Read();
+            Seen.Add(Route+" returned "+(Value is int?Value.ToString():CurveValueKind(Value)));
+            return Value;
+        } catch(Exception Error) {
+            if(!CurveReadFailure(Error)) throw;
+            Seen.Add(Route+" failed ("+Error.GetType().Name+" 0x"+Error.HResult.ToString("X8")+"): "+Error.Message);
+            return null;
+        }
+    }
+    static object[] CurveWalk(int Count,Func<object> First,Func<object> Next)
+    {
+        Check(Count>0,"A positive segment count is required for iteration");
+        var Items=new List<object>();
+        for(var Item=First();Item!=null;Item=Next()) {
+            Items.Add(Item);
+            if(Items.Count>Count) break;
+        }
+        return Items.ToArray();
+    }
+    static object[] CurveBodyEdges(object Raw,List<string> Seen)
+    {
+        var Body=Raw as IBody2;
+        Check(Body!=null,"No feature body");
+        int Kind=Body.GetType(); Seen.Add("IBody2.GetType returned "+Kind);
+        Check(Kind==(int)swBodyType_e.swWireBody,"Feature body is not a wire body");
+        return CurveItems(CurveRead(Seen,"IBody2.GetEdges",()=>Body.GetEdges()));
+    }
+    static object[] CurveItems(object Raw)
+    {
+        var Values=Raw as System.Array;
+        return Values!=null?Values.Cast<object>().ToArray():Raw==null?new object[0]:new[]{Raw};
+    }
+    static bool CurveFinite(double Value) { return !double.IsNaN(Value) && !double.IsInfinity(Value); }
+    static double[] CurvePoint(object Value)
+    {
+        var Data=Value as double[];
+        Check(Data!=null && Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
+        return Data.Take(3).Select(Coordinate=>Coordinate*1000).ToArray();
+    }
+    static Dictionary<string,object> MeasureCurveSegment(object Raw,List<string> Seen)
+    {
+        var Edge=Raw as IEdge;
+        var Curve=Raw as ICurve;
+        double Start,End;
+        if(Edge!=null) {
+            Curve=CurveRead(Seen,"IEdge.GetCurve",()=>Edge.GetCurve()) as ICurve
+                ?? CurveRead(Seen,"IEdge.IGetCurve",()=>Edge.IGetCurve()) as ICurve;
+            Check(Curve!=null,"Edge has no usable curve");
+            var Param=Edge.GetCurveParams3();
+            Check(Param!=null,"IEdge.GetCurveParams3 returned null");
+            Start=Param.UMinValue; End=Param.UMaxValue;
+        } else {
+            Check(Curve!=null,"Expected an edge or a curve");
+            bool Closed,Periodic;
+            Check(Curve.GetEndParams(out Start,out End,out Closed,out Periodic),"ICurve.GetEndParams returned false");
+        }
+        Check(CurveFinite(Start) && CurveFinite(End) && End>Start,"Invalid curve trim ["+Start+", "+End+"]");
+        double Length=Curve.GetLength3(Start,End)*1000;
+        Check(CurveFinite(Length) && Length>0,"Invalid curve length: "+Length);
+        var Samples=Enumerable.Range(0,161).Select(Index=>CurvePoint(Curve.Evaluate2(
+            Index==160?End:Start+(End-Start)*Index/160.0,0))).ToArray();
+        var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
+        var Closest=Targets.Select(Target=>CurvePoint(Edge!=null?Edge.GetClosestPointOn(Target[0],Target[1],Target[2])
+            :Curve.GetClosestPointOn(Target[0],Target[1],Target[2]))).ToArray();
+        return Row("raw_type",CurveValueKind(Raw),"trim",new[]{Start,End},"endpoints_mm",new[]{Samples[0],Samples[160]},
+            "length_mm",Length,"samples_mm",Samples,"closest_mm",Closest);
+    }
+    static Dictionary<string,object>[] CurveRoute(List<string> Seen,int? Count,string Route,Func<object[]> Read)
+    {
+        try {
+            var Items=Read();
+            Seen.Add(Route+" returned "+Items.Length+" item(s): "+string.Join(", ",Items.Select(CurveValueKind)));
+            Check(Items.Length>0 && (!Count.HasValue || Items.Length==Count.Value),"Segment count differs");
+            var Segments=Items.Select(Item=>MeasureCurveSegment(Item,Seen)).ToArray();
+            Seen.Add(Route+" measured "+Segments.Length+" segment(s)");
+            return Segments;
+        } catch(Exception Error) {
+            if(!CurveReadFailure(Error)) throw;
+            Seen.Add(Route+" rejected ("+Error.GetType().Name+" 0x"+Error.HResult.ToString("X8")+"): "+Error.Message);
+            return null;
+        }
+    }
+    static void ReadReferenceSegments(IFeature Owner,Dictionary<string,object> Reading)
+    {
+        var Seen=new List<string>();
+        var Specific=CurveRead(Seen,"IFeature.GetSpecificFeature2",()=>Owner.GetSpecificFeature2());
+        var Ref=Specific as IReferenceCurve;
+        int? Count=Ref==null?null:CurveRead(Seen,"IReferenceCurve.GetSegmentCount",()=>Ref.GetSegmentCount()) as int?;
+        Dictionary<string,object>[] Segments=null;
+        if(Ref!=null) {
+            Segments=CurveRoute(Seen,Count,"IReferenceCurve.IGetFirstSegment/IGetNextSegment",
+                    ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.IGetFirstSegment(),()=>Ref.IGetNextSegment()))
+                ?? CurveRoute(Seen,Count,"IReferenceCurve.GetSegments",
+                    ()=>CurveItems(CurveRead(Seen,"GetSegments payload",()=>Ref.GetSegments())))
+                ?? CurveRoute(Seen,Count,"IReferenceCurve.GetFirstSegment/GetNextSegment",
+                    ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.GetFirstSegment(),()=>Ref.GetNextSegment()));
+        } else Seen.Add("IReferenceCurve segment accessors unavailable");
+        Segments=Segments
+            ?? CurveRoute(Seen,Count,"IFeature.GetBody/IBody2.GetEdges",
+                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.GetBody",()=>Owner.GetBody()),Seen))
+            ?? CurveRoute(Seen,Count,"IFeature.IGetBody/IBody2.GetEdges",
+                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.IGetBody",()=>Owner.IGetBody()),Seen))
+            ?? CurveRoute(Seen,Count,"IFeature.GetSpecificFeature2 as geometry",
+                ()=>Specific is IBody2?CurveBodyEdges(Specific,Seen):CurveItems(Specific));
+        if(Segments==null) CurveRead(Seen,"IFeature.GetDefinition (input controls)",()=>Owner.GetDefinition());
+        Check(Segments!=null,"Reference curve geometry unavailable for "+Owner.GetTypeName2()+" (native count "
+            +(Count.HasValue?Count.Value.ToString():"unavailable")+"): "+string.Join("; ",Seen));
+        Reading["curve_segments"]=Segments;
+        Reading["curve_segment_count"]=Segments.Length;
+        Reading["curve_native_segment_count"]=Count;
+        Reading["curve_segment_routes"]=Seen.ToArray();
     }
     Dictionary<string,object> CurveMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
@@ -113,16 +219,8 @@ public sealed partial class SolidWorksCapture
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
-        var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature"); var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
-        int Count=Ref.GetSegmentCount(); var Seen=new List<string>(); var Edges=ReferenceSegments(Document,Owner,Count,Seen);
-        Check(Edges.Length>0 && Edges.Length==Count,"Reference curve segment census differs: "+Edges.Length+" segments of "+Count+" for "+Owner.GetTypeName2()+" seen "+string.Join("; ",Seen));
-        var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
-        Reading["curve_segments"]=Edges.Select(Edge=> {
-            var Curve=NativeCast<ICurve>(Edge.GetCurve()); var Param=Edge.GetCurveParams3(); Check(Param!=null && Param.UMaxValue>Param.UMinValue,"Reference curve trim differs");
-            return Row("length_mm",Curve.GetLength3(Param.UMinValue,Param.UMaxValue)*1000,
-                "samples_mm",Enumerable.Range(0,161).Select(Index=>((double[])Curve.Evaluate2(Param.UMinValue+(Param.UMaxValue-Param.UMinValue)*Index/160.0,0)).Take(3).Select(Value=>Value*1000).ToArray()).ToArray(),
-                "closest_mm",Targets.Select(Target=>((double[])Edge.GetClosestPointOn(Target[0],Target[1],Target[2])).Take(3).Select(Value=>Value*1000).ToArray()).ToArray());
-        }).ToArray();
+        var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature");
+        ReadReferenceSegments(Owner,Reading);
         if(Method=="composite") {
             var Expected=CurveSourceEdges(Document); var Data=Owner.GetDefinition() as ICompositeCurveFeatureData;
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access composite curve sources");
