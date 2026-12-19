@@ -19,8 +19,8 @@ def CheckCircularLoft(case, observed):
     body=observed["result_body"]
     slack=LoftSlack(body,[(lambda z:10),(lambda z:11)] if thin else [(lambda z:10-z/2)])
     if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or body["face_count"]!=(4 if thin else 3)
-            or not isinstance(body["volume_mm3"],(int,float)) or abs(body["volume_mm3"]-expected["volume_mm3"])>slack
-            or any(abs(m-c)>slack*20/expected["volume_mm3"]+1e-6 for m,c in zip(body["center_of_mass_mm"],expected["center_of_mass_mm"]))):
+            or not isinstance(observed["volume_mm3"],(int,float)) or abs(observed["volume_mm3"]-expected["volume_mm3"])>slack
+            or any(abs(m-c)>slack*20/expected["volume_mm3"]+1e-6 for m,c in zip(observed["center_of_mass_mm"],expected["center_of_mass_mm"]))):
         raise ValueError("circular loft mass or bounds differ")
     tree=observed["feature_tree"]; names=[item["name"] for item in tree]
     required={"CircularProfileA","CircularProfileB","CircularLoftPlane","CircularLoftFeature"}

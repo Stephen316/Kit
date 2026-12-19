@@ -601,6 +601,8 @@ public sealed partial class SolidWorksCapture
             var mass = (IMassProperty2)extension.CreateMassProperty2();
             Check(mass != null,"Create mass properties");
             mass.UseSystemUnits=true;
+            // default accuracy moves exact analytic volumes by up to 1e-4 relative, so mass is measured at the higher level
+            mass.AccuracyLevel=2;
             Check(mass.Recalculate(),"Recalculate mass properties");
             row["volume_mm3"]=mass.Volume*1e9;
             row["center_of_mass_mm"]=Scale((double[])mass.CenterOfMass,1000);

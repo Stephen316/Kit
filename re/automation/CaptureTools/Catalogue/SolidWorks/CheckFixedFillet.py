@@ -19,7 +19,7 @@ def CheckFixedFillet(case, observed):
     if observed["body_count"]!=1 or observed["surface_body_count"]!=0:
         raise ValueError("fillet result geometry differs")
     if method=="asymmetric":
-        CheckAsymmetricBody(observed["result_body"],bounds)
+        CheckAsymmetricBody(observed["result_body"],observed,bounds)
     elif not CheckBody(observed["result_body"],None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]):
         raise ValueError("fillet result geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
@@ -58,7 +58,7 @@ def CheckFixedFillet(case, observed):
 
 # the asymmetric fillet face is an approximated elliptical cylinder, so its sampled points fix which edge took which distance and
 # how far the approximation strays, and mass properties are accepted within the volume and moment that deviation can move
-def CheckAsymmetricBody(body,bounds):
+def CheckAsymmetricBody(body,document,bounds):
     faces=body.get("curved_faces") if isinstance(body,dict) else None
     if not isinstance(faces,list) or len(faces)!=1 or not Vector(body.get("bounds_mm"),bounds) or body.get("face_count")!=7:
         raise ValueError("fillet result geometry differs")
@@ -78,7 +78,7 @@ def CheckAsymmetricBody(body,bounds):
     center=[(8000*base-removed*c)/volume for base,c in zip([20,10,5],region)]
     arc=pi*(3*(ax+ay)-sqrt((3*ax+ay)*(ax+3*ay)))/4
     slack=(residual+1e-6)*arc*10
-    actual=body.get("volume_mm3"); mass=body.get("center_of_mass_mm")
+    actual=document.get("volume_mm3"); mass=document.get("center_of_mass_mm")
     if (type(actual) not in (int,float) or abs(actual-volume)>slack or not isinstance(mass,list) or len(mass)!=3
             or any(abs(m-c)>slack*45/volume+1e-6 for m,c in zip(mass,center))):
         raise ValueError("fillet result geometry differs")

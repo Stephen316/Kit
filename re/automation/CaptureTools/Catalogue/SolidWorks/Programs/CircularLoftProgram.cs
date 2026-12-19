@@ -59,6 +59,13 @@ public sealed partial class SolidWorksCapture
         Check(Created!=null && Created.GetTypeName2()=="Blend" && Created.GetDefinition() is ILoftFeatureData,"Create typed circular loft");
         Created.Name="CircularLoftFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
+    // the loft wall accessor can read zero for a built thin loft, so the feature's only dimension, its wall, is read when it does
+    static double LoftWallThickness(ILoftFeatureData Data,IFeature Owner)
+    {
+        double Forward=Data.GetWallThickness(true), Reverse=Data.GetWallThickness(false); if(Forward!=0 || Reverse!=0) return Forward!=0?Forward:Reverse;
+        var Walls=Dimensions(Owner).ToArray(); Check(Walls.Length==1,"Circular loft wall has "+Walls.Length+" dimensions");
+        return Walls[0].SystemValue;
+    }
     Dictionary<string,object> CircularLoftMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         bool Thin=TextValue(MapValue(Program["operation"]),"method")=="thin"; var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);
@@ -79,7 +86,7 @@ public sealed partial class SolidWorksCapture
         var Data=Owner.GetDefinition() as ILoftFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular loft controls");
         try {
             var Sources=Array(Data.Profiles); var Controls=Row("profile_count",Data.GetProfileCount(),"source_equalities",Sources.Select(Item=>Profiles.Select(Profile=>app.IsSame(Item,Profile)).ToArray()).ToArray(),
-                "guide_count",Data.GetGuideCurvesCount(),"closed",Data.Close,"thin",Data.IsThinFeature(),"thin_type",Thin?(object)Data.ThinWallType:null,"thickness_m",Thin?(object)(Data.GetWallThickness(true)!=0?Data.GetWallThickness(true):Data.GetWallThickness(false)):null,
+                "guide_count",Data.GetGuideCurvesCount(),"closed",Data.Close,"thin",Data.IsThinFeature(),"thin_type",Thin?(object)Data.ThinWallType:null,"thickness_m",Thin?(object)LoftWallThickness(Data,Owner):null,"wall_api_m",Thin?(object)new[]{Data.GetWallThickness(true),Data.GetWallThickness(false)}:null,
                 "start_tangency",Data.StartTangencyType,"end_tangency",Data.EndTangencyType,"centerline_present",Data.Centerline!=null);
             if(!Thin) {
                 var Centerline=Tree.Single(Feature=>Feature.Name=="CircularCenterline"); var CenterSketch=NativeCast<ISketch>(Centerline.GetSpecificFeature2());
