@@ -353,6 +353,9 @@ def Capture(db, scope, batch):
         stack = traceback.format_exc()
         reports = [dict(case=ValidateSolid(case), native_rejection=f"{type(exc).__name__}: {exc}",
                         rejection_stage="capture infrastructure", traceback=stack) for _, _, case in batch]
+        scope["infrastructure_streak"] = scope.get("infrastructure_streak", 0) + 1
+    else:
+        scope["infrastructure_streak"] = 0
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
         Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
@@ -360,6 +363,11 @@ def Capture(db, scope, batch):
         status = "rejected" if "native_rejection" in report else "reported"
         with db:
             db.execute("update charge set status=? where recipe=? and role=?", (status, recipe, role))
+    # a systemic failure would reject every remaining recipe in seconds, so the owner stops for diagnosis instead
+    if scope["infrastructure_streak"] >= 2:
+        Publish(scope["output"].parent.parent / "Alert.json",
+                dict(reason="capture infrastructure failed in consecutive batches", batch=str(folder), error=reports[0]["native_rejection"]))
+        raise SystemExit("capture infrastructure failed in consecutive batches")
 
 
 # reader scalars normalized to recipe units by owner and name
