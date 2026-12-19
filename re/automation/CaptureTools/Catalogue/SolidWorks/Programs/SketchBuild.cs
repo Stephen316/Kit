@@ -100,13 +100,18 @@ public sealed partial class SolidWorksCapture
                 Check(Manager.CreateLinearSketchStepAndRepeat(4,1,Millimetres(Params,"spacing_mm"),0,0,0,"",true,false,false,false,false),"Create linear sketch pattern");
             } else if(Recipe=="sketch-planar") {
                 double Base=Millimetres(Params,"base_mm"), Height=Millimetres(Params,"height_mm");
-                Manager.AddToDB=false;
-                var A=SketchLine(Document,0,0,Base*1000,0);
-                var B=SketchLine(Document,Base*1000,0,0,Height*1000);
-                var C=SketchLine(Document,0,Height*1000,0,0);
-                SketchAnchor(Document,Corner(Sketch,"XY",0,0,0));
-                EdgeDimension(Document,A,"base_mm",Base);
-                EdgeDimension(Document,C,"height_mm",Height);
+                // inference snaps near square triangles, so the corners are joined by explicit relations
+                var A=SketchInterface<ISketchLine>(ExactLine(Document,0,0,Base,0));
+                var B=SketchInterface<ISketchLine>(ExactLine(Document,Base,0,0,Height));
+                var C=SketchInterface<ISketchLine>(ExactLine(Document,0,Height,0,0));
+                SketchAnchor(Document,A.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",A.IGetEndPoint2(),B.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),A.IGetStartPoint2());
+                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
+                SketchRelation(Document,"sgVERTICAL",(ISketchSegment)C);
+                EdgeDimension(Document,(ISketchSegment)A,"base_mm",Base);
+                EdgeDimension(Document,(ISketchSegment)C,"height_mm",Height);
             } else if(Recipe=="sk-segment") {
                 var Source=SketchLine(Document,0,0,30,0);
                 Manager.AddToDB=false;

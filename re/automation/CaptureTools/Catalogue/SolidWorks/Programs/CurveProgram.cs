@@ -83,7 +83,9 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature"); var Ref=NativeCast<IReferenceCurve>(Owner.GetSpecificFeature2());
-        var Edges=Array(Ref.GetSegments()).Cast<IEdge>().ToArray(); Check(Edges.Length>0 && Edges.Length==Ref.GetSegmentCount(),"Reference curve segment census differs");
+        var Raw=Array(Ref.GetSegments()); int Count=Ref.GetSegmentCount();
+        Check(Raw.Length>0 && Raw.Length==Count,"Reference curve segment census differs: "+Raw.Length+" segments of "+Count+" for "+Owner.GetTypeName2()+" "+(Raw.Length>0?Raw[0].GetType().Name:"none"));
+        var Edges=Raw.Cast<IEdge>().ToArray();
         var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
         Reading["curve_segments"]=Edges.Select(Edge=> {
             var Curve=NativeCast<ICurve>(Edge.GetCurve()); var Param=Edge.GetCurveParams3(); Check(Param!=null && Param.UMaxValue>Param.UMinValue,"Reference curve trim differs");
