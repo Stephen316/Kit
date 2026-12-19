@@ -66,8 +66,10 @@ public sealed partial class SolidWorksCapture
         if(Feature==null) { Rebuild(Document); var Fresh=SeedPair(Document); Feature=Combine(Fresh[0],Fresh[1]); }
         if(Feature==null) {
             var Fresh=SeedPair(Document); Document.ClearSelection2(true);
-            Check(Fresh[0].Select2(false,null) && Fresh[1].Select2(true,null),"Select combine seed bodies");
-            Feature=Document.FeatureManager.InsertCombineFeature(Code,null,null) as IFeature;
+            // the documented selection path needs mark 1 on the subtract target, mark 2 on every tool body and an empty tool array
+            Func<int,SelectData> Marked=Mark=>{ var Data=(SelectData)NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Data.Mark=Mark; return Data; };
+            Check(Fresh[0].Select2(false,Marked(Method=="subtract"?1:2)) && Fresh[1].Select2(true,Marked(2)),"Select combine seed bodies");
+            Feature=Document.FeatureManager.InsertCombineFeature(Code,null,new object[0]) as IFeature;
         }
         Check(Feature!=null,"Create native combine feature returned none for "+Method+" after fresh bodies and selection");
         Check(Feature.GetTypeName2()=="CombineBodies" && Feature.GetDefinition() is ICombineBodiesFeatureData,"Native combine feature type "+Feature.GetTypeName2());

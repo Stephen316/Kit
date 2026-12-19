@@ -57,6 +57,9 @@ public sealed partial class SolidWorksCapture
             int[] Order={0,2,1,3}; int[] Marks={8193,16385,8194,16386}; Document.ClearSelection2(true);
             for(int Index=0;Index<4;Index++) { var SelectData=(SelectData)NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); SelectData.Mark=Marks[Index];
                 Check(Segments[Order[Index]].Select4(Index!=0,SelectData),"Select exact boundary direction curve"); }
+            // SOLIDWORKS faults on a boundary surface unless every curve and both curve sets carry net blend data first.
+            for(short Direction=0;Direction<2;Direction++) { for(short Curve=0;Curve<2;Curve++) Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,0,0,1,true);
+                Document.FeatureManager.SetNetBlendDirectionData(Direction,32,0,false,false); }
             Created=Document.FeatureManager.InsertNetBlend2(2,2,2,false,1,false,false,false,true,false,0,0,false,0,false,false,0,false,0,false,false);
             Check(Created!=null && Created.GetDefinition() is IBoundaryBossFeatureData,"Create typed boundary surface");
         }

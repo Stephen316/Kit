@@ -49,10 +49,12 @@ public sealed partial class SolidWorksCapture
     {
         if(TextValue(MapValue(Program["profile"]),"recipe")!="dim-linked" || Parameter!="len_mm")
             return Dimensions(Owner).Single(Found=>Found.Name==Parameter);
-        var Candidates=new List<IDimension>(); var Named=new List<IDimension>();
+        var Candidates=new List<IDimension>(); var Named=new List<IDimension>(); var Seen=new List<string>();
         for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
-            var Display=(IDisplayDimension)Item;
-            if(!Display.IsLinked || Display.GetLinkedText()!="SharedSketchLength") continue;
+            var Display=(IDisplayDimension)Item; string Text=Display.IsLinked?Display.GetLinkedText():null;
+            Seen.Add(((IDimension)Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
+            // linked values can come back qualified, so the shared name is matched as a prefix
+            if(!Display.IsLinked || Text==null || !Text.StartsWith("SharedSketchLength")) continue;
             if(((IDimension)Display.GetDimension2(0)).Name==Parameter) Named.Add((IDimension)Display.GetDimension2(0));
             var Annotation=Display.GetAnnotation() as IAnnotation;
             if(Annotation==null) continue;
@@ -65,7 +67,7 @@ public sealed partial class SolidWorksCapture
                 Candidates.Add((IDimension)Display.GetDimension2(0));
         }
         if(Candidates.Count!=1 && Named.Count==1) return Named[0];
-        Check(Candidates.Count==1,"Linked driver must own the origin line: candidates "+Candidates.Count+" named "+Named.Count);
+        Check(Candidates.Count==1,"Linked driver must own the origin line: candidates "+Candidates.Count+" named "+Named.Count+" seen "+string.Join(";",Seen));
         return Candidates[0];
     }
 

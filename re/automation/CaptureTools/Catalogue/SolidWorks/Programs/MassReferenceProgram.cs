@@ -68,10 +68,16 @@ public sealed partial class SolidWorksCapture
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
-        var Owner=Tree.Single(Feature=>Feature.Name=="MassReference"); var Point=Owner.GetSpecificFeature2() as IRefPoint;
-        Check(Point!=null,"Read typed mass reference point"); var Reference=Point.GetRefPoint(); Check(Reference!=null,"Mass reference point coordinates missing");
+        var Owner=Tree.Single(Feature=>Feature.Name=="MassReference"); object Specific=Owner.GetSpecificFeature2(); var Point=Specific as IRefPoint; string Source="specific";
+        // a CenterOfMassRefPoint feature does not expose IRefPoint through GetSpecificFeature2, so the selected point entity is read instead
+        if(Point==null) { Document.ClearSelection2(true); Owner.Select2(false,0); var Selected=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObject6(1,-1);
+            Point=Selected as IRefPoint; Source="selection"; if(Point==null && Selected is IFeature) { Point=((IFeature)Selected).GetSpecificFeature2() as IRefPoint; Source="selected_feature"; } Document.ClearSelection2(true); }
+        double[] Coordinates=null;
+        if(Point!=null) { var Reference=Point.GetRefPoint(); Check(Reference!=null,"Mass reference point coordinates missing"); Coordinates=(double[])Reference.ArrayData; }
+        else if(Specific is ICenterOfMass) { Coordinates=(double[])((ICenterOfMass)Specific).GetCoordinates(); Source="center_of_mass"; }
+        Check(Coordinates!=null,"Read typed mass reference point: specific "+(Specific==null?"null":"untyped")+" type "+Owner.GetTypeName2());
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
-        Reading["mass_reference"]=Row("point_mm",Scale((double[])Reference.ArrayData,1000),"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState);
+        Reading["mass_reference"]=Row("point_mm",Scale(Coordinates,1000),"point_source",Source,"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState);
         return Reading;
     }
 }
