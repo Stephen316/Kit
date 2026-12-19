@@ -55,7 +55,7 @@ def Agent(args, root, evidence, log, model):
         raise MemoryError("free physical memory fell below 6 GiB before agent launch")
     argv = args.agent_command or [
         str(CODEX), "--ask-for-approval", "never", "exec", "--sandbox", "workspace-write",
-        "--no-subagents", "--ignore-user-config", "--ephemeral", "-m", model,
+        "--no-subagents", "--ephemeral", "-m", model,
         "-c", 'model_reasoning_effort="medium"', "--cd", str(root), "-",
     ]
     environment = {key: value for key, value in os.environ.items()
