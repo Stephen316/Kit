@@ -410,6 +410,12 @@ def Learn(scope, recipe, roles=ROLES):
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
 
 
+# SOLIDWORKS packs mixed vectors, so each component carries its own unit and unit directions are not facts
+LAYOUTS = {"plane_params_m": lambda block: ("dir",) * 3 + ("m",) * 3,
+           "translation_m": lambda block: ("dir" if block.get("move_type") == 2 else "m",) * 3,
+           "rotation": lambda block: ("m",) * 3 + ("rad",) * 3}
+
+
 # native operation facts normalized to the reader length and angle units
 def Facts(reopened):
     features = Owner(reopened.get("feature_tree") or [])
@@ -420,14 +426,16 @@ def Facts(reopened):
     facts = {}
     for block, values in blocks.items():
         for name, value in values.items():
-            if not name.endswith(("_m", "_rad")):
+            if name not in LAYOUTS and not name.endswith(("_m", "_rad")):
                 continue
-            items = [(name, value)] if type(value) in (int, float) and value != 0 else [
-                (name + "[" + str(i) + "]", v) for i, v in enumerate(value) if type(v) in (int, float) and v != 0
+            unit = "m" if name.endswith("_m") else "rad"
+            items = [(name, value, unit)] if type(value) in (int, float) and value != 0 else [
+                (name + "[" + str(i) + "]", v, LAYOUTS[name](values)[i] if name in LAYOUTS else unit)
+                for i, v in enumerate(value) if type(v) in (int, float) and v != 0
             ] if isinstance(value, list) else []
-            for label, number in items:
-                if type(number) in (int, float):
-                    facts[block + "." + label] = number * 1000 if name.endswith("_m") else math.degrees(number)
+            for label, number, part in items:
+                if part != "dir":
+                    facts[block + "." + label] = number * 1000 if part == "m" else math.degrees(number)
     return facts
 
 
