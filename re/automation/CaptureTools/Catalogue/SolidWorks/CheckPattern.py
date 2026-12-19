@@ -62,7 +62,10 @@ def CheckPatternAxis(method, feature, features, native, count):
             or native["body_pattern"] is not False or native["vary_sketch"] is not False or native["skipped_count"]!=0
             or native["source_names"]!=["PatternSeedFeature"] or native["source_equalities"]!=[1] or native["axis_equality"]!=1):
         raise ValueError("native pattern type, count, scope or source differs")
-    points=native["axis_endpoints_m"]
+    witness=native.get("axis_witness")
+    if witness is not None and not isinstance(witness,dict):
+        raise ValueError("pattern axis witness is incomplete")
+    points=witness.get("endpoints_m") if witness is not None else native.get("axis_endpoints_m")
     if not isinstance(points,list) or len(points)!=6 or any(type(v) not in (int,float) or not isfinite(v) for v in points):
         raise ValueError("pattern axis endpoints are incomplete")
     axis_index=0 if method=="linear" else 2

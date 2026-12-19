@@ -137,7 +137,7 @@ public sealed partial class SolidWorksCapture
                     "reverse",Data.D1ReverseDirection,"second_count",Data.D2TotalInstances,"geometry_pattern",Data.GeometryPattern,
                     "body_pattern",Data.BodyPattern,"vary_sketch",Data.VarySketch,"skipped_count",Data.GetSkippedItemCount(),
                     "source_names",Sources.Select(Feature=>Feature.Name).ToArray(),"source_equalities",Sources.Select(Feature=>app.IsSame(Feature,Seed)).ToArray(),
-                    "axis_equality",app.IsSame(Data.D1Axis,AxisObject),"axis_endpoints_m",AxisObject.GetRefAxisParams());
+                    "axis_equality",app.IsSame(Data.D1Axis,AxisObject),"axis_witness",Row("endpoints_m",AxisObject.GetRefAxisParams()));
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
             var Data=Owner.GetDefinition() as ICircularPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern references");
@@ -147,7 +147,7 @@ public sealed partial class SolidWorksCapture
                     "spacing_rad",Data.Spacing,"direction2",Data.Direction2,"geometry_pattern",Data.GeometryPattern,
                     "body_pattern",Data.BodyPattern,"vary_sketch",Data.VarySketch,"skipped_count",Data.GetSkippedItemCount(),
                     "source_names",Sources.Select(Feature=>Feature.Name).ToArray(),"source_equalities",Sources.Select(Feature=>app.IsSame(Feature,Seed)).ToArray(),
-                    "axis_equality",app.IsSame(Data.Axis,AxisObject),"axis_endpoints_m",AxisObject.GetRefAxisParams());
+                    "axis_equality",app.IsSame(Data.Axis,AxisObject),"axis_witness",Row("endpoints_m",AxisObject.GetRefAxisParams()));
             } finally { Data.ReleaseSelectionAccess(); }
         }
         return Reading;
