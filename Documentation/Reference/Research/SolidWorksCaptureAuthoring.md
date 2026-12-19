@@ -149,3 +149,25 @@ The 2026-12-10 [restoration entry](../../Changes/Research/Workers/SolidWorks/Ope
 Its incident script refuses changed identities and must not serve as a later general restart command.
 The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
 The [status-reader gotcha](../../Gotchas/Research/Supervisor/CaptureGuard/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.
+
+## Offline API preflight
+
+Run the static scan against the extracted SOLIDWORKS API help and installed
+`SolidWorks.Interop.swconst.dll` before assigning native capture:
+
+```powershell
+python -B re/automation/CaptureTools/Preflight.py --api-docs C:/KitPrivate/SolidWorksApiHelp --output C:/Temp/Preflight.json
+```
+
+Set `KIT_SOLIDWORKS_API_DOCS` to reuse the help directory. Use `--swconst` or
+`KIT_SOLIDWORKS_SWCONST` to select the matching installed assembly when more than
+one version is present. The scan reflects enum metadata without opening the
+application. Exit codes are 0 for no errors, 1 for reported errors, and 2 for
+unavailable inputs or a failed scan.
+
+Pass `--preflight` to
+[RegistryQualification.py](../../../re/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py)
+to log the report at owner startup. Pass `--preflight hold` to hold recipes
+mapped to builder errors before their next batch charge. The report goes in the
+owner output directory. Review example differences as suggestions because API
+examples often use different geometry and options.

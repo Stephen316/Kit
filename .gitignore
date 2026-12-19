@@ -1155,3 +1155,8 @@ hs_err_pid*
 /ReviewOutput/
 /ReviewCoverage/
 /ReviewBlobCache/
+
+# Local SolidWorks preflight inputs and findings
+/re/automation/CaptureTools/PreflightApi.json
+/re/automation/CaptureTools/PreflightEnums.json
+/re/automation/CaptureTools/Preflight.json

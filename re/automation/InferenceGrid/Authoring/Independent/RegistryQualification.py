@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Qualify every parametric registry recipe through one planned capture and binding learner."""
+import argparse
 import json
 import itertools
 import math
@@ -231,8 +232,10 @@ def Tools():
 
 
 # recipes rejected under older capture tools retry once under the current tools and keep the old receipts
-def Retire(db, scope):
+def Retire(db, scope, preflight_held):
     for recipe in sorted({r for (r,) in db.execute("select recipe from charge where status='rejected'").fetchall()}):
+        if recipe in preflight_held:
+            continue
         folder = scope["output"] / "Captures" / recipe
         receipts = sorted(folder.glob("*.json"))
         if all(Load(p).get("capture_tools") == scope["tools"] for p in receipts if "native_rejection" in Load(p)):
@@ -627,6 +630,8 @@ def Results(scope, plans, held):
         path = scope["output"] / "Results" / (scope["settings"]["reader_revision"][:12] + "-" + scope["revision"][:8]) / (recipe + ".json")
         if "error" in plan:
             results[recipe] = dict(status="held", stage="plan", reason=plan["error"])
+        elif recipe in scope["preflight_held"]:
+            results[recipe] = dict(status="held", stage="preflight", reason=scope["preflight_held"][recipe])
         elif recipe in held:
             results[recipe] = dict(status="held", stage="charge", reason=held[recipe])
         elif path.exists():
@@ -653,17 +658,44 @@ def Summary(scope, plans, results, state):
         results={k: {f: v.get(f) for f in ("status", "stage", "reason")} for k, v in results.items()}))
 
 
+def PreflightHolds(scope, mode, docs, dll):
+    if mode is None:
+        return {}
+    from CaptureTools.Preflight import references, run
+    output = scope["output"] / "Preflight.json"
+    try:
+        report = run(*references(docs, dll), output)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        if mode == "hold":
+            raise
+        print(f"Preflight warning: {exc}", file=sys.stderr, flush=True)
+        return {}
+    counts = report["counts"]
+    print(f'Preflight warning: {counts["errors"]} errors, {counts["warnings"]} warnings in {output}',
+          file=sys.stderr, flush=True)
+    held = {}
+    if mode == "hold":
+        for finding in report["findings"]:
+            if finding["severity"] != "error" or not finding["builder"]:
+                continue
+            for recipe in finding["recipes"]:
+                held.setdefault(recipe, []).append(f'{finding["file"]}:{finding["line"]}')
+    return {recipe: "SolidWorks API preflight: " + ", ".join(sorted(set(locations)))
+            for recipe, locations in held.items()}
+
+
 # batches run until the plan or allowance is exhausted then results are learned
-def Run(config):
+def Run(config, preflight=None, api_docs=None, swconst=None):
     scope = Scope(config)
+    scope["preflight_held"] = PreflightHolds(scope, preflight, api_docs, swconst)
     sys.path.insert(0, str(scope["reader"] / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(scope["reader"] / "src"), "unexpected reader")
     scope["tools"] = Tools()
     plans = Plans(scope)
     with closing(Ledger(scope)) as db:
-        Retire(db, scope)
-        held = Orphans(db, scope)
+        Retire(db, scope, scope["preflight_held"])
+        held = {**Orphans(db, scope), **scope["preflight_held"]}
         Summary(scope, plans, Results(scope, plans, held), "capturing")
         stop = scope["output"] / "Stop.json"
         while not stop.exists() and (batch := Next(db, scope, plans, held)):
@@ -675,4 +707,10 @@ def Run(config):
 
 if __name__ == "__main__":
     sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
-    Run(Path(sys.argv[1]).resolve(strict=True))
+    from CaptureTools.Preflight import add_reference_options
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("--preflight", nargs="?", const="warn", choices=("warn", "hold"))
+    add_reference_options(parser)
+    args = parser.parse_args()
+    Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
