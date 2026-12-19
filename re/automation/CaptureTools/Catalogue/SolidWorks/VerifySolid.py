@@ -136,7 +136,11 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
     ):
         raise ValueError("SOLIDWORKS before and after controls disagree")
     Archives = []
-    ExpectedFiles = CheckSolidReads(CaseValue, Observed)
+    # a checker meeting a reading it does not expect rejects that case instead of stopping the whole batch
+    try:
+        ExpectedFiles = CheckSolidReads(CaseValue, Observed)
+    except (KeyError, IndexError, TypeError, AttributeError, StopIteration) as Error:
+        raise ValueError(f"native reading shape differs: {type(Error).__name__} {Error}") from Error
     NativeFiles = Receipt["native_files"]
     Names = [NativeFile["file"] for NativeFile in NativeFiles]
     if (

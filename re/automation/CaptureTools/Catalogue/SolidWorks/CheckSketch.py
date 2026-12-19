@@ -183,7 +183,10 @@ def CheckSketch(CaseValue, Observed):
                     Points[tuple(Position)] = dumps(Entity[Side+"_id"], sort_keys=True)
         AxisId = dumps(Axis["id"], sort_keys=True)
         for First, Second in (((5,0,0),(-5,0,0)), ((15,10,0),(-15,10,0))):
-            ExpectedIds = sorted((Points[First], Points[Second]))
+            Found = [[Id for Position, Id in Points.items() if all(abs(A - B) < 1e-6 for A, B in zip(Position, Target))] for Target in (First, Second)]
+            if any(len(Ids) != 1 for Ids in Found):
+                raise ValueError("mirror endpoints differ from the written geometry")
+            ExpectedIds = sorted(Ids[0] for Ids in Found)
             Matches = [R for R in Sketch["relations"] if R["type"] == 11
                 and sorted(dumps(E["id"], sort_keys=True) for E in R["entities"] if "point_local_mm" in E) == ExpectedIds
                 and [dumps(E["id"], sort_keys=True) for E in R["entities"] if "segment_type" in E] == [AxisId]
