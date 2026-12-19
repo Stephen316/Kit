@@ -15,7 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     static void AddNativeRelation(ISketch Sketch,int Kind,params object[] Entities)
     {
-        var Relation=Sketch.RelationManager.AddRelation(Dispatched(Entities),Kind);
+        var Relation=Sketch.RelationManager.AddRelation(Entities,Kind);
         Check(Relation!=null && Relation.GetRelationType()==Kind,"Create requested native relation "+Kind);
     }
     ISketchPoint RelationPoint(IModelDoc2 Document,double X,double Y,double Z=0)

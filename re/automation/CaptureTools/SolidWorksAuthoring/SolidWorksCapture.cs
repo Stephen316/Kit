@@ -56,7 +56,6 @@ public sealed partial class SolidWorksCapture
         return Vector(u,v,n);
     }
     // SOLIDWORKS object arrays take IDispatch operands; typed interface pointers in a plain array can fault the server
-    static object[] Dispatched(params object[] items) { return items.Select(item => (object)new System.Runtime.InteropServices.DispatchWrapper(item)).ToArray(); }
     // the last passed step names where a native server fault struck, for every builder at once
     static string LastStep = "";
     static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); LastStep = failure; }

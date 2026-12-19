@@ -60,7 +60,7 @@ public sealed partial class SolidWorksCapture
         string Method=TextValue(MapValue(Program["operation"]),"method");
         int Code=Method=="add"?15903:Method=="subtract"?15902:15901;
         Func<IBody2,IBody2,IFeature> Combine=(Main,Tool)=>Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(Main):null,
-            Method=="subtract"?Dispatched(Tool):Dispatched(Main,Tool)) as IFeature;
+            Method=="subtract"?new object[]{Tool}:new object[]{Main,Tool}) as IFeature;
         var Feature=Combine(A,B);
         // renamed seed bodies can leave stale pointers, so the pair is found again after a rebuild
         if(Feature==null) { Rebuild(Document); var Fresh=SeedPair(Document); Feature=Combine(Fresh[0],Fresh[1]); }

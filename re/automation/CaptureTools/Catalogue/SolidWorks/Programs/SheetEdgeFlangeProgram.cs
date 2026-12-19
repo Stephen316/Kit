@@ -46,7 +46,7 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
         var Definition=Document.FeatureManager.CreateDefinition(37) as IEdgeFlangeFeatureData; Check(Definition!=null,"Create edge flange definition");
-        Definition.Edges=Dispatched(Edges[0]); Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
+        Definition.Edges=new object[]{Edges[0]}; Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
         Definition.OffsetType=0; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
         Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
         var Result=Document.FeatureManager.CreateFeature(Definition) as IFeature;
