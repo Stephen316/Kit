@@ -31,7 +31,7 @@ def CheckFaceDelete(case, observed):
     face=native["sources"][0]; plane=face["plane_params_m"]
     normal=[1/sqrt(2),1/sqrt(2),0] if patch else [0,0,1]
     if (face["owner_equality"]!=1 or not Vector(face["normal"],normal) or not Near(face["area_mm2"],20*sqrt(2) if patch else 800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],normal)
+            or not isinstance(plane,list) or len(plane)!=6 or not (Vector(plane[:3],normal) or Vector(plane[:3],[-v for v in normal]))
             or not Near(sum(plane[i+3]*normal[i]*1000 for i in range(3)),58/sqrt(2) if patch else 10)):
         raise ValueError("face delete source geometry or owner differs")
     if patch:

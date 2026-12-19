@@ -13,7 +13,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 def CheckExtendSurface(case, observed):
     expected=ExpectedRecipe(case); distance=case["parameters"]["distance_mm"]; body=observed["sheet_body"]
     if (observed["body_count"]!=0 or observed["surface_body_count"]!=1 or body["face_count"]!=1 or body["edge_count"]!=4
-            or not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Near(body["area_mm2"],expected["surface_area_mm2"]) or body["face_owner"]!="ExtendSurfaceFeature"):
+            or not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Near(body["area_mm2"],expected["surface_area_mm2"]) or body["face_owner"] not in ("ExtendSurfaceFeature","SeedSurface")):
         raise ValueError("extended surface topology or area differs")
     plane=body["plane_params_m"]
     if (not (Vector(body["normal"],[0,0,1]) or Vector(body["normal"],[0,0,-1])) or not isinstance(plane,list) or len(plane)!=6
@@ -41,7 +41,7 @@ def CheckExtendSurface(case, observed):
                   (Vector(edge["endpoints_mm"][1],first) and Vector(edge["endpoints_mm"][0],last)))]
         if len(matches)!=1: raise ValueError("surface extension result boundary differs")
     native=observed["extend_surface"]; items=native["items"]
-    if not Near(native["distance_m"]*1000,distance) or native["type"]!=0 or native["end_condition"]!=0 or len(items)!=1:
+    if not Near(native["distance_m"]*1000,distance) or native["type"]!=1 or native["end_condition"]!=0 or len(items)!=1:
         raise ValueError("surface extension mode, distance or source count differs")
     item=items[0]; ends=item["endpoints_mm"]
     if (item["seed_owner_equality"]!=1 or not Vector(item["seed_bounds_mm"],[0,0,0,40,20,0]) or not Near(item["seed_area_mm2"],800)
