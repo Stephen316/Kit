@@ -497,7 +497,7 @@ def Structure(scope, recipe):
 def Results(scope, plans, held):
     results = {}
     for recipe, plan in plans.items():
-        path = scope["output"] / "Results" / scope["settings"]["reader_revision"][:12] / (recipe + ".json")
+        path = scope["output"] / "Results" / (scope["settings"]["reader_revision"][:12] + "-" + scope["revision"][:8]) / (recipe + ".json")
         if "error" in plan:
             results[recipe] = dict(status="held", stage="plan", reason=plan["error"])
         elif recipe in held:
