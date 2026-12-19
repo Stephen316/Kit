@@ -126,9 +126,16 @@ def Separated(builder, cases):
             Require(len(set(seen)) == len(seen), "planned control values collide")
 
 
-# one frozen four role plan per recipe or the last native refusal
+# one frozen plan per recipe with four parametric roles or one structural role
 def Plan(recipe, builder):
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    if not builder.get("domains"):
+        case = dict(recipe=recipe, parameters={})
+        try:
+            ValidateSolid(case)
+        except ValueError as exc:
+            return dict(recipe=recipe, error=str(exc))
+        return dict(recipe=recipe, seed=None, kind="structure", cases=dict(structure=case))
     reason = "no admissible plan"
     for seed in range(16):
         names = sorted(builder["domains"])
@@ -141,27 +148,29 @@ def Plan(recipe, builder):
         except ValueError as exc:
             reason = str(exc)
             continue
-        return dict(recipe=recipe, seed=seed, cases=cases)
+        return dict(recipe=recipe, seed=seed, kind="parametric", cases=cases)
     return dict(recipe=recipe, error=reason)
 
 
-# runnable parametric solidworks recipes from the registry
-def Recipes(selected):
+# runnable solidworks recipes from the registry with parametric ones first
+def Recipes(selected, scope_structure):
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     rows = []
     for recipe, builder in sorted(KRecipeBuilders.items()):
-        if "solidworks" not in builder.get("applications", ("solidworks",)) or not builder.get("domains"):
+        if "solidworks" not in builder.get("applications", ("solidworks",)):
+            continue
+        if not builder.get("domains") and not scope_structure:
             continue
         if selected and recipe not in selected:
             continue
         rows.append((recipe, builder))
-    return rows
+    return sorted(rows, key=lambda row: not row[1].get("domains"))
 
 
 # plans are frozen once so retries never shift the evidence
 def Plans(scope):
     plans = {}
-    for recipe, builder in Recipes(scope["settings"].get("recipes")):
+    for recipe, builder in Recipes(scope["settings"].get("recipes"), scope["settings"].get("structure", False)):
         path = scope["output"] / "Plans" / (recipe + ".json")
         if not path.exists():
             WriteNew(path, Plan(recipe, builder))
@@ -196,7 +205,7 @@ def Next(db, scope, plans, held):
     for recipe, plan in plans.items():
         if "error" in plan or recipe in held:
             continue
-        roles = [role for role in ROLES if (recipe, role) not in charged]
+        roles = [role for role in plan["cases"] if (recipe, role) not in charged]
         if roles and len(batch) + len(roles) <= min(remaining, scope["settings"]["batch"]):
             batch += [(recipe, role, plan["cases"][role]) for role in roles]
     return batch
@@ -314,6 +323,36 @@ def Learn(scope, recipe):
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
 
 
+# native operation facts normalized to the reader length and angle units
+def Facts(reopened):
+    features = [f for f in reopened["feature_tree"] if f["name"] == "RecipeFeature"]
+    Require(len(features) == 1, "native report has no single recipe feature")
+    facts = {}
+    for name, value in (features[0].get("operation") or {}).items():
+        if type(value) in (int, float) and name.endswith(("_m", "_rad")):
+            facts[name] = value * 1000 if name.endswith("_m") else math.degrees(value)
+    return facts
+
+
+# a structural recipe reads when every native operation fact is decoded in every authored file
+def Structure(scope, recipe):
+    report = Load(scope["output"] / "Captures" / recipe / "structure.json")
+    if "native_rejection" in report:
+        return dict(status="held", stage="capture", reason=str(report["native_rejection"]))
+    try:
+        reopened = report["measurements"]["observations"]["reopened_files"]
+        rows = [dict(row, facts=Facts(reopened[row["file"]])) for row in Rows(report)]
+    except (ValueError, KeyError, OSError) as exc:
+        return dict(status="held", stage="read", reason=str(exc))
+    fields = {}
+    for name in sorted(rows[0]["facts"]):
+        keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
+                                                     and Close(r["values"][k], r["facts"][name]) for r in rows)]
+        fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
+    done = all(f["status"] == "read" for f in fields.values())
+    return dict(status="read" if done else "partial", stage="structure", facts=len(fields), files=len(rows), fields=fields)
+
+
 # results are learned once per reader revision after all four roles report
 def Results(scope, plans, held):
     results = {}
@@ -325,8 +364,8 @@ def Results(scope, plans, held):
             results[recipe] = dict(status="held", stage="charge", reason=held[recipe])
         elif path.exists():
             results[recipe] = Load(path)
-        elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in ROLES):
-            WriteNew(path, Learn(scope, recipe))
+        elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
+            WriteNew(path, Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe))
             results[recipe] = Load(path)
     return results
 
