@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -159,47 +161,82 @@ public sealed partial class SolidWorksCapture
         Check(sketch != null, "Enter sketch");
         return sketch;
     }
-    // builders fix their written geometry, but fixed segments, patterns and derived entities can leave points free, so each point the solver still reports under-constrained is fixed where it stands
-    static string FixFreePoints(IModelDoc2 doc, ISketch sketch, ref int status)
+    const string FinalizerDimensionPrefix = "KitFinalize_";
+
+    static string SketchConstraintFailure(ISketch sketch, string name, swConstrainedStatus_e status)
     {
-        int fixedPoints = 0;
-        bool dimensioned = Dimensions((IFeature)sketch).Any();
-        var tried = new HashSet<int>();
-        while (status == 2)
-        {
-            var points = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Cast<ISketchPoint>().ToArray();
-            var held = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>()
-                .Where(item => item.GetRelationType() == 17).SelectMany(item => (object[])item.GetEntities() ?? new object[0]).OfType<ISketchPoint>()
-                .Select(item => new[] { item.X, item.Y, item.Z }).ToArray();
-            int index = Enumerable.Range(0, points.Length).Where(i => !tried.Contains(i))
-                .Where(i => points[i].Status == 2 || (!dimensioned && !held.Any(at => Math.Abs(at[0] - points[i].X) < 1e-12 && Math.Abs(at[1] - points[i].Y) < 1e-12 && Math.Abs(at[2] - points[i].Z) < 1e-12)))
-                .DefaultIfEmpty(-1).First();
-            if (index < 0) break;
-            tried.Add(index);
-            var loose = points[index];
-            if (Math.Abs(loose.X) < 1e-12 && Math.Abs(loose.Y) < 1e-12 && Math.Abs(loose.Z) < 1e-12) SketchAnchor(doc, loose);
-            else SketchRelation(doc, "sgFIXED", loose);
-            fixedPoints++;
-            status = sketch.GetConstrainedStatus();
-        }
-        return fixedPoints > 0 ? " after fixing " + fixedPoints + " points" : "";
+        var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>()
+            .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
+            .Select(item => (swSketchSegments_e)item.GetType() + Json.Serialize(item.GetID()) + "=" + (swConstrainedStatus_e)item.Status);
+        var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>()
+            .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
+            .Select(item => "point" + Json.Serialize(item.GetID()) + "=" + (swConstrainedStatus_e)item.Status);
+        var remaining = segments.Concat(points).ToArray();
+        return name + " sketch constraint status " + (int)status + " (" + status + "); remaining entities: " +
+            (remaining.Length == 0 ? "none reported by the entity solver" : string.Join(", ", remaining));
     }
+
+    static void DefineFreeSketchEntities(IModelDoc2 doc, ISketch sketch, IFeature feature, string name)
+    {
+        const int under = (int)swConstrainedStatus_e.swUnderConstrained;
+        var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => item.Status == under).ToArray();
+        var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => item.Status == under).ToArray();
+        if (segments.Length + points.Length == 0) return;
+
+        var before = Dimensions(feature).ToDictionary(d => d.Name, d => new { d.DrivenState, d.SystemValue });
+        doc.ClearSelection2(true);
+        try
+        {
+            foreach (var segment in segments)
+                Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
+            foreach (var point in points)
+                Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
+            // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
+            Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
+                "Select finalizer origin datum");
+            doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
+                UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
+                VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
+        }
+        catch (COMException error)
+        {
+            throw new InvalidOperationException(SketchConstraintFailure(sketch, name,
+                (swConstrainedStatus_e)sketch.GetConstrainedStatus()), error);
+        }
+        finally { doc.ClearSelection2(true); }
+
+        var after = Dimensions(feature).ToDictionary(d => d.Name);
+        foreach (var entry in before)
+        {
+            IDimension dimension;
+            Check(after.TryGetValue(entry.Key, out dimension) && dimension.DrivenState == entry.Value.DrivenState &&
+                Math.Abs(dimension.SystemValue - entry.Value.SystemValue) < 1e-8,
+                name + " finalization changed authored dimension " + entry.Key);
+        }
+        foreach (var entry in after.Where(entry => !before.ContainsKey(entry.Key)))
+        {
+            string tag = FinalizerDimensionPrefix + entry.Key;
+            entry.Value.Name = tag;
+            Check(entry.Value.Name == tag, "Tag finalizer dimension " + tag);
+        }
+    }
+
     static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
     {
-        int status = sketch.GetConstrainedStatus();
-        string repaired = FixFreePoints(doc, sketch, ref status);
-        if (status != 3)
-        {
-            // the roster shows which operands lack relations, so any under-defined builder can be repaired from one failure
-            var segments = ((object[])sketch.GetSketchSegments() ?? new object[0]).Cast<ISketchSegment>().Select(item => item.GetType() + (item.ConstructionGeometry ? "c" : ""));
-            var relations = ((object[])sketch.RelationManager.GetRelations(0) ?? new object[0]).Cast<ISketchRelation>().Select(item => item.GetRelationType().ToString());
-            int points = ((object[])sketch.GetSketchPoints2() ?? new object[0]).Length;
-            Check(false, name + " sketch constraint status " + status + repaired + " segments " + string.Join(",", segments) + " points " + points + " relations " + string.Join(",", relations));
-        }
-        doc.ClearSelection2(true);
-        doc.SketchManager.InsertSketch(true);
         var feature = (IFeature)sketch;
+        var status = (swConstrainedStatus_e)sketch.GetConstrainedStatus();
+        if (status == swConstrainedStatus_e.swUnderConstrained)
+        {
+            DefineFreeSketchEntities(doc, sketch, feature, name);
+            status = (swConstrainedStatus_e)sketch.GetConstrainedStatus();
+        }
+        if (status != swConstrainedStatus_e.swFullyConstrained)
+            throw new InvalidOperationException(SketchConstraintFailure(sketch, name, status));
+        doc.ClearSelection2(true);
+        if (sketch.Is3D()) doc.SketchManager.Insert3DSketch(true);
+        else doc.SketchManager.InsertSketch(true);
         feature.Name = name;
+        Check(feature.Name == name && doc.GetActiveSketch2() == null, "Close finalized sketch " + name);
         return feature;
     }
     ISketchSegment[] Rectangle(IModelDoc2 doc, ISketch sketch, string basis, double a, double b, double c, double d, double n)

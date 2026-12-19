@@ -3070,6 +3070,8 @@ The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inf
 
 The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/Sketches/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.
 
+The [SOLIDWORKS sketch finalizer](../../Changes/Research/Inference/Sketches/SolidWorksSketchFinalization.md) uses solver-reported point and segment status to dimension the remaining freedom. Measurements retain finalizer dimensions under the `KitFinalize_` prefix for inspection during capture and reopen.
+
 The [ellipse and parabola sketch builders](../../Changes/Research/Inference/Sketches/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.
 
 The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/Sketches/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.

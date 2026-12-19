@@ -452,10 +452,10 @@ public sealed partial class SolidWorksCapture
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);
             }
         } finally { Manager.AddToDB=Previous; }
-        if(Recipe=="sketch-3d") { EndRelation3D(Document,Sketch,"RecipeProfile"); return; }
         var Owner=EndSketch(Document,Sketch,"RecipeProfile");
         if(Recipe=="sk-linear-pattern") {
-            var Candidates=Dimensions(Owner).Where(Dimension=>Dimension.DrivenState==2 && Math.Abs(Dimension.SystemValue-Millimetres(Params,"spacing_mm"))<1e-8).ToArray();
+            var Candidates=Dimensions(Owner).Where(Dimension=>!Dimension.Name.StartsWith(FinalizerDimensionPrefix,StringComparison.Ordinal)
+                && Dimension.DrivenState==2 && Math.Abs(Dimension.SystemValue-Millimetres(Params,"spacing_mm"))<1e-8).ToArray();
             Check(Candidates.Length==1,"Linear pattern spacing must have exactly one native driving dimension");
             Candidates[0].Name="spacing_mm";
             Check(Candidates[0].Name=="spacing_mm","Name the native linear pattern spacing driver");

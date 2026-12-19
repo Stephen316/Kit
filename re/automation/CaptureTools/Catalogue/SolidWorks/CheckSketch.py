@@ -275,8 +275,9 @@ def CheckSketch(CaseValue, Observed):
         ExpectedIds = {dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Position)), sort_keys=True): Position[0] for Position in Expected}
         # sketch ordinates report the group type and attach each member to the datum and its own point; the datum member is
         # driven at zero and the others drive the points the horizontal relations leave free
-        Ordinate = [D for D in Owner["dimensions"] if D["dimension_type"] in (1,7)]
-        if len(Ordinate) != 3 or len(Owner["dimensions"]) != 3:
+        Authored = [D for D in Owner["dimensions"] if not D["name"].startswith("KitFinalize_")]
+        Ordinate = [D for D in Authored if D["dimension_type"] in (1,7)]
+        if len(Ordinate) != 3 or len(Authored) != 3:
             raise ValueError("horizontal ordinate dimension roster differs")
         Datum = dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Expected[0])), sort_keys=True)
         Seen = set()
