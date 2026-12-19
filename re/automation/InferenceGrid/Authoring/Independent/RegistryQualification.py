@@ -313,7 +313,8 @@ def Scalars(raw):
             continue
         value = p.value.value * (1000 if p.value.unit == "m" else 180 / math.pi if p.value.unit == "rad" else 1)
         key = names.get(p.owner_id, str(p.owner_id)) + "/" + p.name
-        Require(key not in values, "duplicate reader scalar " + key)
+        # SOLIDWORKS gives linked dimensions one shared name, so a repeated key is one value when every copy agrees
+        Require(key not in values or Close(values[key], value), "duplicate reader scalar " + key)
         values[key] = value
     owners = {p.owner_id for p in document.parameters if p.role.value == "driving"}
     for step in document.feature_timeline:

@@ -60,11 +60,12 @@ public sealed partial class SolidWorksCapture
         var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
         Check(Endpoints!=null && Endpoints.Length==6,"Pattern axis has no native endpoints");
         Document.ClearSelection2(true); Check(Source.Select2(false,4) && Axis.Select2(true,1),"Select native pattern seed and axis");
+        // the definition takes its seed from the preselection, and assigning the feature array before the body flag crashes SOLIDWORKS
         IFeature Pattern;
         if(Linear) {
             var Data=Document.FeatureManager.CreateDefinition(6) as ILinearPatternFeatureData;
             Check(Data!=null,"Create linear pattern definition");
-            Data.D1Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.BodyPattern=false; Data.D1Axis=AxisRef; if(Data.GetPatternFeatureCount()!=1) Data.PatternFeatureArray=new object[]{Source};
             Data.D1TotalInstances=Count; Data.D1Spacing=.015; Data.D1ReverseDirection=Endpoints[3]<Endpoints[0];
             Data.D2TotalInstances=1; Data.GeometryPattern=false; Data.VarySketch=false;
             Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
@@ -72,7 +73,7 @@ public sealed partial class SolidWorksCapture
         } else {
             var Data=Document.FeatureManager.CreateDefinition(5) as ICircularPatternFeatureData;
             Check(Data!=null,"Create circular pattern definition");
-            Data.Axis=AxisRef; Data.PatternFeatureArray=new object[]{Source}; Data.BodyPattern=false;
+            Data.BodyPattern=false; Data.Axis=AxisRef; if(Data.GetPatternFeatureCount()!=1) Data.PatternFeatureArray=new object[]{Source};
             Data.TotalInstances=Count; Data.Spacing=2*Math.PI; Data.EqualSpacing=true; Data.Direction2=false;
             Data.GeometryPattern=false; Data.VarySketch=false;
             Pattern=Document.FeatureManager.CreateFeature(Data) as IFeature;
