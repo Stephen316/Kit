@@ -49,7 +49,7 @@ public sealed partial class SolidWorksCapture
             } else {
                 var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),Row("width_mm",40,"depth_mm",20,"height_mm",10));
                 Check(NativeCast<IEntity>(Edge).Select4(false,Selection),"Select exact seed edge");
-                Feature=Document.FeatureManager.InsertFeatureChamfer(0,2,0,0,0,.002,.003,0) as IFeature;
+                Feature=Document.FeatureManager.InsertFeatureChamfer(0,2,.002,0,.003,0,0,0) as IFeature;
             }
             Check(Feature!=null && Feature.GetTypeName2()=="Chamfer" && Feature.GetDefinition() is IChamferFeatureData2,"Create typed direct chamfer");
         } else {

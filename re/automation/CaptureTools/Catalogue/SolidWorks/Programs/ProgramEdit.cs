@@ -65,7 +65,7 @@ public sealed partial class SolidWorksCapture
                 Candidates.Add((IDimension)Display.GetDimension2(0));
         }
         if(Candidates.Count!=1 && Named.Count==1) return Named[0];
-        Check(Candidates.Count==1,"Linked driver must own the origin line");
+        Check(Candidates.Count==1,"Linked driver must own the origin line: candidates "+Candidates.Count+" named "+Named.Count);
         return Candidates[0];
     }
 

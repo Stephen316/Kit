@@ -80,7 +80,14 @@ public sealed partial class SolidWorksCapture
     {
         bool Move=TextValue(MapValue(Program["operation"]),"method")=="translate";
         Check(Parameter==(Move?"dx_mm":"distance_mm") && Value>=1 && Value<=10,"Face edit outside supported domain");
-        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature"); var Data=Feature.GetDefinition() as IMoveFaceFeatureData;
+        var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature");
+        if(!Move) {
+            var Driver=Feature.Parameter("D1") as IDimension; Check(Driver!=null,"Face offset driver missing");
+            Check(Driver.SetSystemValue3(Value*.001,1,null)==0,"Set face offset driver"); Rebuild(Document);
+            var Applied=Feature.GetDefinition() as IMoveFaceFeatureData;
+            Check(Applied!=null && Math.Abs(Applied.Distance-Value*.001)<1e-12,"Face offset driver not applied"); return;
+        }
+        var Data=Feature.GetDefinition() as IMoveFaceFeatureData;
         Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access face edit"); bool Access=true;
         try {
             Check(Data.MoveType==(Move?1:0) && !Data.ReverseDirection,"Face edit mode differs");

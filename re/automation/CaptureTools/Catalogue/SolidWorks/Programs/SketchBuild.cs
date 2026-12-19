@@ -243,7 +243,10 @@ public sealed partial class SolidWorksCapture
                 SketchAnchor(Document,SketchInterface<ISketchLine>(Target).IGetStartPoint2());
                 EdgeDimension(Document,Target,"line_length_mm",.020);
                 Document.ClearSelection2(true); Select(Guide); Select(Target,true);
-                SetName(Document.IAddDimension2(.012*Math.Cos(Angle/2),.012*Math.Sin(Angle/2),0),"angle_deg",Angle);
+                var AngleDisplay=Document.IAddDimension2(.012*Math.Cos(Angle/2),.012*Math.Sin(Angle/2),0);
+                Check(AngleDisplay!=null,"Create angular sketch dimension");
+                var AngleDimension=SetName(AngleDisplay,"angle_deg",Angle);
+                Check(AngleDimension.DrivenState==2,"Angular sketch dimension driven state "+AngleDimension.DrivenState+" type "+AngleDisplay.Type2);
             } else if(Recipe=="dim-radius") {
                 double Radius=Millimetres(Params,"radius_mm"), Angle=2*Math.PI/3;
                 var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Angle),Radius*Math.Sin(Angle),0,1);
@@ -285,7 +288,8 @@ public sealed partial class SolidWorksCapture
                 double X3=Kind==0?.030:Kind==1?.015:0, Y3=Kind<=1?Width/2:.020;
                 Manager.AddToDB=false;
                 var Slot=Manager.CreateSketchSlot(Kind,0,Width,X1,Y1,0,X2,Y2,0,X3,Y3,0,1,false);
-                Check(Slot!=null && Slot.CreationType==Kind && Math.Abs(Slot.Width-Width)<1e-8,"Create requested native slot");
+                Check(Slot!=null,"Create requested native slot");
+                Check(Slot.CreationType==Kind && Math.Abs(Slot.Width-Width)<1e-8,"Native slot type "+Slot.CreationType+" width "+Slot.Width);
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
                 Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
                 if(Kind==0) {

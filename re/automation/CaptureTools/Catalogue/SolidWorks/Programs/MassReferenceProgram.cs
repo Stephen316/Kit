@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true); var Center=Document.FeatureManager.InsertCenterOfMass();
         Check(Center!=null && Center.GetTypeName2()=="CenterOfMass","Create center of mass feature"); Center.Name="MassCenter";
         var Point=Document.FeatureManager.InsertCenterOfMassReferencePoint();
-        Check(Point!=null && Point.GetSpecificFeature2() is IRefPoint,"Create typed center of mass reference point");
+        Check(Point!=null,"Create center of mass reference point");
+        Check(Point.GetTypeName2()=="RefPoint" || Point.GetSpecificFeature2() is IRefPoint,"Type center of mass reference point "+Point.GetTypeName2());
         Point.Name="MassReference"; Document.ClearSelection2(true); Rebuild(Document);
     }
     void MassReferenceEdit(IModelDoc2 Document,string Parameter,double Width)

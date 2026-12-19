@@ -39,7 +39,11 @@ def MatchEntity(Actual, Expected):
     if (
         Actual["kind"] != Expected["kind"]
         or Actual["construction"] is not Expected["construction"]
-        or not Near(Actual["length_mm"], Expected["length_mm"])
+        or not (
+            Near(Actual["length_mm"], Expected["length_mm"])
+            # native elliptical curve length is a numerical integral
+            or (Expected["kind"] == "ellipse" and isclose(Actual["length_mm"], Expected["length_mm"], rel_tol=1e-7))
+        )
     ):
         return False
     if Expected["kind"] in ("ellipse", "parabola"):
