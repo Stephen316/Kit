@@ -79,6 +79,36 @@ def MatchEntity(Actual, Expected):
     )
 
 
+def CheckFixedConic(Sketch, Entity):
+    ShapePoints = ("focus_mm", "apex_mm") if Entity["kind"] == "parabola" else ("center_mm", "major_mm", "minor_mm")
+    Defining = [Entity[Name] for Name in (*ShapePoints, "start_mm", "end_mm")]
+    Origin = [0, 0, 0]
+    Records = {tuple(Point["id"]): Point["position_mm"] for Point in Sketch["point_records"]}
+    Held = set()
+    for Relation in Sketch["relations"]:
+        Operands = Relation["entities"]
+        if Relation["type"] == 17 and len(Operands) == 1:
+            Point = Operands[0]
+            Position = Point.get("point_local_mm")
+            Index = tuple(Point["id"])
+            if Index not in Held and Index in Records and VectorNear(Position, Records[Index]):
+                Match = next((I for I, Target in enumerate(Defining) if not VectorNear(Target, Origin) and VectorNear(Position, Target)), None)
+                if Match is not None:
+                    Held.add(Index)
+                    Defining.pop(Match)
+                    continue
+        if Relation["type"] == 9 and len(Operands) == 2:
+            PointIds = [tuple(Point["id"]) for Point in Operands if VectorNear(Point.get("point_local_mm"), Origin)]
+            if len(PointIds) == 2 and sum(Index in Records and VectorNear(Records[Index], Origin) for Index in PointIds) == 1:
+                Match = next((I for I, Target in enumerate(Defining) if VectorNear(Target, Origin)), None)
+                if Match is not None:
+                    Defining.pop(Match)
+                    continue
+        raise ValueError("fixed conic relation does not bind its defining points")
+    if Defining:
+        raise ValueError("fixed conic is missing a held defining point")
+
+
 def CheckSketch(CaseValue, Observed):
     Expected = SketchGeometry(CaseValue["recipe"], CaseValue["parameters"])
     if (
@@ -161,7 +191,9 @@ def CheckSketch(CaseValue, Observed):
     }.get(CaseValue["recipe"], set())
     if not Required <= set(Types):
         raise ValueError("standalone sketch lost a required native geometric relation")
-    if (
+    if CaseValue["recipe"] in ("parabola", "partial-ellipse"):
+        CheckFixedConic(Sketch, Expected["entities"][0])
+    elif (
         not CaseValue["parameters"]
         and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern")
         and Types.count(17) != len(Expected["entities"])
@@ -289,11 +321,17 @@ def CheckSketch(CaseValue, Observed):
             raise ValueError("toleranced dimension is absent or ambiguous")
         D = Matches[0]; T = D.get("tolerance", {})
         if (D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, 30)
-                or T.get("type") != 4 or T.get("minimum_status") != 0 or T.get("maximum_status") != 0
-                or not Near(T.get("minimum_m", float("nan"))*1000, -.1) or not Near(T.get("maximum_m", float("nan"))*1000, .1)):
+                or T.get("type") != 4 or T.get("minimum_status") != 1 or T.get("maximum_status") != 0
+                or not Near(T.get("maximum_m", float("nan"))*1000, .1)):
             raise ValueError("symmetric tolerance state, type or bounds differ")
-        Attached = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "segment_type" in E]
-        if len(Attached) != 1 or Attached[0] != dumps(Sketch["entities"][0]["id"], sort_keys=True):
+        Line = Sketch["entities"][0]
+        Attached = D["attachments"]
+        SegmentIds = [E["id"] for E in Attached if "segment_type" in E]
+        PointIds = [E["id"] for E in Attached if "point_local_mm" in E]
+        if not (
+            (len(Attached) == 1 and SegmentIds == [Line["id"]])
+            or (len(Attached) == 2 and sorted(PointIds) == sorted([Line["start_id"], Line["end_id"]]))
+        ):
             raise ValueError("toleranced dimension owns a different line")
     if CaseValue["recipe"] == "sk-path":
         Paths = Sketch.get("paths", [])

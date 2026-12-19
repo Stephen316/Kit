@@ -45,10 +45,15 @@ public sealed partial class SolidWorksCapture
             :Spline!=null?Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray():new ISketchPoint[0];
         Check(Points.Length>0,"Fix segment requires a known segment kind");
         var Fixed=new List<double[]>();
+        var ConicPointIds=new HashSet<string>();
         foreach(var Point in Points.Where(Item=>Item!=null)) {
             var At=new[]{Point.X,Point.Y};
-            if(Fixed.Any(Seen=>Math.Abs(Seen[0]-At[0])<1e-12 && Math.Abs(Seen[1]-At[1])<1e-12)) continue;
-            Fixed.Add(At);
+            if(Ellipse!=null || Parabola!=null) {
+                if(!ConicPointIds.Add(string.Join(",",(int[])Point.GetID()))) continue;
+            } else {
+                if(Fixed.Any(Seen=>Math.Abs(Seen[0]-At[0])<1e-12 && Math.Abs(Seen[1]-At[1])<1e-12)) continue;
+                Fixed.Add(At);
+            }
             if(Math.Abs(Point.X)<1e-12 && Math.Abs(Point.Y)<1e-12) SketchAnchor(Document,Point);
             else SketchRelation(Document,"sgFIXED",Point);
         }

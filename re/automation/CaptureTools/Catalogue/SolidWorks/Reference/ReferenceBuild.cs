@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -163,8 +164,11 @@ public sealed partial class SolidWorksCapture
                     var Edge=ReferenceEdge(Document,new[]{0.0,0,0},new[]{Width,0,0});
                     ReferenceSelect(Document,Edge,false,0);
                     // the centre-of-edge point type serves arcs, so a straight edge midpoint is the point half way along the curve
-                    referenceCalls.Add(Row("method","IFeatureManager.IInsertReferencePoint","arguments",new object[]{2,1,.5,1}));
-                    var Midpoint=Document.FeatureManager.IInsertReferencePoint(2,1,.5,1);
+                    int PointType=(int)swRefPointType_e.swRefPointAlongCurve;
+                    int AlongCurveType=(int)swRefPointAlongCurveType_e.swRefPointAlongCurvePercentage;
+                    const double MidpointPercent=50;
+                    referenceCalls.Add(Row("method","IFeatureManager.IInsertReferencePoint","arguments",new object[]{PointType,AlongCurveType,MidpointPercent,1}));
+                    var Midpoint=Document.FeatureManager.IInsertReferencePoint(PointType,AlongCurveType,MidpointPercent,1);
                     Check(Midpoint!=null,"Create live edge midpoint"); Midpoint.Name="ReferenceMidpoint";
                     Document.ClearSelection2(true);
                     ReferenceSelect(Document,Edge,false,0); ReferenceSelect(Document,Midpoint,true,1);
@@ -172,10 +176,12 @@ public sealed partial class SolidWorksCapture
                 } else if(Recipe=="plane-tangent" || Recipe=="plane-projected") {
                     var Side=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>().Single(Face=>((ISurface)Face.GetSurface()).IsCylinder());
                     if(Recipe=="plane-tangent") {
-                        // a tangent plane parallel to a datum has two solutions, so the cylinder is picked on the intended +X side
-                        Check(Document.Extension.SelectByID2("","FACE",Millimetres(Params,"seed_radius_mm"),0,Height/2,false,0,null,0),"Select tangent cylinder side");
+                        // the cylindrical face pick can resolve to the negative tangent branch even at +X, so request the flipped tangent solution
+                        ReferenceSelect(Document,Side,false,0);
                         Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,true,1,null,0),"Select tangent parallel reference");
-                        ReferencePlane(Document,32,0,1,0,0,0);
+                        int Tangent=(int)(swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Tangent
+                            | swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip);
+                        ReferencePlane(Document,Tangent,0,1,0,0,0);
                     } else {
                         Document.SketchManager.Insert3DSketch(true);
                         var Active=(ISketch)Document.SketchManager.ActiveSketch;
