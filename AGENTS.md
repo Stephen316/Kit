@@ -21,6 +21,8 @@ then building the writer. Put both documents in every sub-agent brief for CAD wo
 
 For decoding challenges, agents MUST use the research automation pipeline for supported capture, deterministic comparison, inference and evidence tracking. Investigate unresolved findings and implement decoder rules from the recorded evidence. Validate changes through deterministic checks; a detected pattern alone is not a proven rule. Report missing automation capabilities explicitly
 
+Capture and decode automation must cover every vendor feature, so repairs are made per failure class, never per recipe. Trace each failing recipe to its class, such as a wrong enum value, a wrong API argument shape, a faulting API entry point, a brittle checker lookup or the wrong measurement source, and fix the mechanism shared by every recipe in that class. Failures found during capture or decoding go to the repair agents that the qualification owner dispatches for each failing feature, with that feature's evidence; their verified fixes return to the loop without manual patching. Prevent failures before capture with offline preflight checks: compare API calls with the vendor API documentation and its examples, numeric constants with the vendor enums, and checker expectations with the reading schema.
+
 ## Planning and scope claims
 
 Agents MUST follow the [agent planning workflow](Documentation/Planning/AgentWorkflow.md)

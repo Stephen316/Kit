@@ -13,10 +13,19 @@ using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
 {
-    static void AddNativeRelation(ISketch Sketch,int Kind,params object[] Entities)
+    // SketchRelationManager.AddRelation crashes the attached SOLIDWORKS process, so relations use the
+    // documented selection route: IModelDoc2.SketchAddConstraints with the swConstraintType_e name.
+    void AddNativeRelation(ISketch Sketch,int Kind,params object[] Entities)
     {
-        var Relation=Sketch.RelationManager.AddRelation(Entities,Kind);
-        Check(Relation!=null && Relation.GetRelationType()==Kind,"Create requested native relation "+Kind);
+        Func<int> Count=()=>Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Count(Relation=>Relation.GetRelationType()==Kind);
+        var Before=Count();
+        var Document=app.IActiveDoc2; var Name=Enum.GetName(typeof(SolidWorks.Interop.swconst.swConstraintType_e),Kind);
+        Check(Name!=null,"Name native relation "+Kind);
+        Document.ClearSelection2(true);
+        foreach(var Entity in Entities) Check(Entity is IEntity?((IEntity)Entity).Select4(true,null):Entity is ISketchSegment?((ISketchSegment)Entity).Select4(true,null):((ISketchPoint)Entity).Select4(true,null),"Select native relation operand");
+        Document.SketchAddConstraints(Name.Replace("swConstraintType_","sg"));
+        Document.ClearSelection2(true);
+        Check(Count()==Before+1,"Create requested native relation "+Name);
     }
     ISketchPoint RelationPoint(IModelDoc2 Document,double X,double Y,double Z=0)
     {
