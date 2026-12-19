@@ -447,6 +447,44 @@ def Sketches(raw):
     return {sketch.name: [e for e in sketch.entities if e.kind.value not in ("point", "native")] for sketch in document.sketches}
 
 
+# a clamped b-spline evaluates by de Boor from its distinct knots and multiplicities
+def Spline(geometry):
+    knots = [k for k, m in zip(geometry.knots, geometry.multiplicities) for _ in range(m)]
+    poles = [(v.x, v.y) for v in geometry.control_points]
+    degree = geometry.degree
+    def point(u, P=poles, p=degree, U=knots):
+        span = max(i for i in range(p, len(P)) if U[i] <= u) if u < U[len(P)] else len(P) - 1
+        d = [list(P[j]) for j in range(span - p, span + 1)]
+        for r in range(1, p + 1):
+            for j in range(p, r - 1, -1):
+                a = (u - U[j + span - p]) / (U[j + 1 + span - r] - U[j + span - p])
+                d[j] = [(1 - a) * d[j - 1][t] + a * d[j][t] for t in (0, 1)]
+        return d[p]
+    derivative = [tuple(degree * (poles[i + 1][t] - poles[i][t]) / (knots[i + degree + 1] - knots[i + 1]) for t in (0, 1)) for i in range(len(poles) - 1)]
+    def speed(u):
+        if degree == 1:
+            return math.hypot(*derivative[max(i for i in range(len(derivative)) if knots[i + 1] <= u) if u < knots[-1] else -1])
+        return math.hypot(*point(u, derivative, degree - 1, knots[1:-1]))
+    nodes = [(-0.9602898564975363, 0.1012285362903763), (-0.7966664774136267, 0.2223810344533745), (-0.5255324099163290, 0.3137066458778873),
+             (-0.1834346424956498, 0.3626837833783620), (0.1834346424956498, 0.3626837833783620), (0.5255324099163290, 0.3137066458778873),
+             (0.7966664774136267, 0.2223810344533745), (0.9602898564975363, 0.1012285362903763)]
+    length = 0.0
+    for left, right in zip(geometry.knots, geometry.knots[1:]):
+        for piece in range(16):
+            a, b = left + (right - left) * piece / 16, left + (right - left) * (piece + 1) / 16
+            length += sum(w * speed((a + b) / 2 + (b - a) / 2 * x) for x, w in nodes) * (b - a) / 2
+    def distance(target):
+        low, high = knots[0], knots[-1]
+        best = min((low + (high - low) * i / 4000 for i in range(4001)), key=lambda u: math.dist(point(u), target))
+        step = (high - low) / 4000
+        for _ in range(60):
+            left, right = max(low, best - step), min(high, best + step)
+            best = min((left, (left + best) / 2, best, (best + right) / 2, right), key=lambda u: math.dist(point(u), target))
+            step /= 2
+        return math.dist(point(best), target)
+    return point(knots[0]), point(knots[-1]), length, distance
+
+
 # a native sketch entity reads when exactly one reader entity of its kind and construction carries its geometry
 def Entity(native, decoded):
     def near(a, b):
@@ -473,6 +511,12 @@ def Entity(native, decoded):
             cross = g.major_axis.x * axis[1] - g.major_axis.y * axis[0]
             return (near([g.center.x, g.center.y], center) and abs(g.major_radius - math.dist(center, major)) <= 1e-7
                     and abs(g.minor_radius - math.dist(center, minor)) <= 1e-7 and abs(cross) <= 1e-7)
+        # a spline reads when its decoded curve keeps the native end points, passes every native fit point and matches the native length
+        if native["kind"] == "spline":
+            fits = [f[:2] for f in native["fit_points_mm"]]
+            start, end, length, distance = Spline(g)
+            return ((near(start, fits[0]) and near(end, fits[-1])) or (near(start, fits[-1]) and near(end, fits[0]))) \
+                and abs(length - native["length_mm"]) <= 1e-6 and all(distance(f) <= 1e-6 for f in fits)
         return False
     return sum(map(same, decoded)) == 1
 
@@ -486,7 +530,7 @@ def SketchFields(native, decoded):
         got = decoded.get(name, [])
         for index, entity in enumerate(sketch["entities"]):
             local = Local(entity, transform)
-            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse") and Entity(local, got)
+            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse", "spline") and Entity(local, got)
             fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind") or entity.get("type"))] = dict(status="read") if ok else dict(
                 status="held", reason="reader does not decode the native sketch entity")
         if len(got) != len(sketch["entities"]):
