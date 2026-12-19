@@ -73,11 +73,12 @@ public sealed partial class SolidWorksCapture
                 string Suffix="edit-"+Parameter+"-"+Value.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
                 string FileName=Filename(Recipe,Suffix);
                 var EditedProgram=MapValue(Edit["program"]);
-                ProgramEdit(Document,Program,Parameter,Value);
+                // features that consume other features' results can regenerate one rebuild behind a driver edit, so edits settle with a second rebuild
+                ProgramEdit(Document,Program,Parameter,Value); Rebuild(Document);
                 var Changed=ProgramMeasure(Document,Suffix,EditedProgram);
                 Saves.Add(Save(Document,Path.Combine(DirectoryName,FileName),true));
                 Programs[FileName]=EditedProgram;
-                ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter));
+                ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter)); Rebuild(Document);
                 Edits.Add(Row("parameter",Parameter,"value",Value,"edited",Changed,"restored",ProgramMeasure(Document,"restored "+Parameter,Program),"saved_file",FileName));
             }
         } finally { CloseSaved(Document,Baseline,Opened,BaselinePin); }

@@ -47,6 +47,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Thickness>=1 && Thickness<=2,"Sheet parameter thickness outside supported domain");
         var Feature=Features(Document).Single(Item=>Item.Name=="RecipeSheetParameters"); var Data=Feature.GetDefinition() as ISheetMetalFeatureData;
+        double Old=SheetBodyThickness(Document)*.001;
         Check(Data!=null && Data.AccessSelections(Document,null),"Access sheet parameters"); bool Access=true;
         try {
             var Allowance=Data.GetCustomBendAllowance(); Check(Allowance!=null,"Access custom bend allowance");
@@ -55,6 +56,7 @@ public sealed partial class SolidWorksCapture
             bool Modified=Feature.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify native sheet parameters");
         } finally { if(Access) Data.ReleaseSelectionAccess(); }
         Rebuild(Document);
+        EnsureFeatureLength(Document,new[]{Feature,Features(Document).Single(Item=>Item.Name=="RecipeFeature")},()=>SheetBodyThickness(Document)*.001,Old,Thickness*.001,"Modify native sheet parameters thickness");
     }
     void SheetParametersBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {

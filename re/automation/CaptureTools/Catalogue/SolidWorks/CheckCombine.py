@@ -15,6 +15,12 @@ def Near(actual, expected):
     return type(actual) in (int,float) and isfinite(actual) and isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-6)
 
 
+# a suppressed flat pattern suppresses the sketches and folder SolidWorks files beneath it, so those may be suppressed too
+def FlatPatternMember(feature):
+    return feature["type"] in ("FlatPattern","FoldUpDownSketchFolder") or (
+        feature["type"]=="ProfileFeature" and feature["name"].startswith(("Bounding-Box","Bend-Lines")))
+
+
 def Vector(actual, expected):
     return isinstance(actual,list) and len(actual)==len(expected) and all(Near(a,b) for a,b in zip(actual,expected))
 

@@ -9,7 +9,7 @@
 from math import pi
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetEdgeFlange(case, observed):
@@ -19,7 +19,7 @@ def CheckSheetEdgeFlange(case, observed):
         raise ValueError("edge flange solid geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"RecipeProfile","RecipeFeature","EdgeFlangeFeature"}<=set(names)
-            or any((f["suppressed"] is not False and f["type"]!="FlatPattern") or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("edge flange feature tree differs")
     base=next(f for f in features if f["name"]=="RecipeFeature"); owner=next(f for f in features if f["name"]=="EdgeFlangeFeature")
     if (base["type"]!="SMBaseFlange" or "RecipeProfile" not in base["parents"] or owner["type"]!="EdgeFlange"

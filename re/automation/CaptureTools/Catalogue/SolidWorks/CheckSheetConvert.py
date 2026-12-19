@@ -9,7 +9,7 @@
 from math import isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetConvert(case, observed):
@@ -19,7 +19,7 @@ def CheckSheetConvert(case, observed):
         raise ValueError("sheet conversion solid differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"SeedProfile","SeedFeature","RecipeFeature"}<=set(names)
-            or any((f["suppressed"] is not False and f["type"]!="FlatPattern") or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("sheet conversion feature tree differs")
     owner=next(f for f in features if f["name"]=="RecipeFeature"); seed=next(f for f in features if f["name"]=="SeedFeature")
     if (owner["type"]!="SolidToSheetMetal" or "SeedFeature" not in owner["parents"] or seed["type"]!="Extrusion"

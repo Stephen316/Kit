@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetBase(case, observed):
@@ -17,7 +17,7 @@ def CheckSheetBase(case, observed):
         raise ValueError("sheet base solid differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"RecipeProfile","RecipeFeature"}<=set(names)
-            or any((f["suppressed"] is not False and f["type"]!="FlatPattern") or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("sheet base feature tree differs")
     owner=next(f for f in features if f["name"]=="RecipeFeature")
     if (owner["type"]!="SMBaseFlange" or "RecipeProfile" not in owner["parents"]

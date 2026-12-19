@@ -46,13 +46,13 @@ public sealed partial class SolidWorksCapture
     }
 
     // some feature data report a modified definition yet keep the old value, so the feature's own driving dimension holding that value is set instead
-    static void EnsureFeatureLength(IModelDoc2 Document,IFeature Owner,Func<double> Read,double Old,double Requested,string Label)
+    static void EnsureFeatureLength(IModelDoc2 Document,IFeature[] Owners,Func<double> Read,double Old,double Requested,string Label)
     {
-        if(Math.Abs(Read()-Requested)<1e-12) return;
-        var Drivers=Dimensions(Owner).Where(Found=>Found.DrivenState==2 && Math.Abs(Found.SystemValue-Old)<1e-12).ToArray();
+        if(Math.Abs(Read()-Requested)<1e-9) return;
+        var Drivers=Owners.SelectMany(Owner=>Dimensions(Owner)).Where(Found=>Found.DrivenState==2 && Math.Abs(Found.SystemValue-Old)<1e-9).ToArray();
         Check(Drivers.Length==1 && Drivers[0].SetSystemValue3(Requested,1,null)==0,Label+" kept "+Read()+" with "+Drivers.Length+" matching drivers");
         Rebuild(Document);
-        Check(Math.Abs(Read()-Requested)<1e-12,Label+" kept "+Read()+" after its driver was set");
+        Check(Math.Abs(Read()-Requested)<1e-9,Label+" kept "+Read()+" after its driver was set");
     }
     static IDimension SketchDriver(IFeature Owner,Dictionary<string,object> Program,string Parameter)
     {

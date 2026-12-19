@@ -69,7 +69,7 @@ public sealed partial class SolidWorksCapture
         try { Data.Distance=Distance*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify offset surface distance"); }
         finally { if(Access) Data.ReleaseSelectionAccess(); }
         Rebuild(Document);
-        EnsureFeatureLength(Document,Owner,()=>((ISurfaceOffsetFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify offset surface distance");
+        EnsureFeatureLength(Document,new[]{Owner},()=>((ISurfaceOffsetFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify offset surface distance");
     }
     Dictionary<string,object> OffsetSurfaceMeasure(IModelDoc2 Document,string Label)
     {

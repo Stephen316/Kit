@@ -69,7 +69,7 @@ public sealed partial class SolidWorksCapture
         try { Data.Distance=Distance*.001; bool Modified=Owner.ModifyDefinition(Data,Document,null); Access=false; Check(Modified,"Modify surface extension distance"); }
         finally { if(Access) Data.ReleaseSelectionAccess(); }
         Rebuild(Document);
-        EnsureFeatureLength(Document,Owner,()=>((ISurfaceExtendFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify surface extension distance");
+        EnsureFeatureLength(Document,new[]{Owner},()=>((ISurfaceExtendFeatureData)Owner.GetDefinition()).Distance,Old,Distance*.001,"Modify surface extension distance");
     }
     Dictionary<string,object> ExtendSurfaceMeasure(IModelDoc2 Document,string Label)
     {

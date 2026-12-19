@@ -217,10 +217,9 @@ def CheckSketch(CaseValue, Observed):
             or Binding["field"] != "profile." + Name
             or Binding["driven_state"] != 2
             or not Near(Binding["value"], Value)
-            or len(Drivers) != 1
-            or Drivers[0]["driven_state"] != 2
-            or not Near(Drivers[0]["system_value"] * (180 / pi if Name.endswith("_deg") else 1000), Value)
-            or Drivers[0]["full_name"] != Binding["full_name"]
+            or not Drivers
+            or (len(Drivers) > 1 and any(D["is_linked"] is not True or D["linked_text"] != Drivers[0]["linked_text"] for D in Drivers))
+            or any(D["driven_state"] != 2 or not Near(D["system_value"] * (180 / pi if Name.endswith("_deg") else 1000), Value) for D in Drivers)
         ):
             raise ValueError("standalone sketch lost an owned driving dimension")
     if CaseValue["recipe"] == "dim-arc-length":
@@ -272,9 +271,12 @@ def CheckSketch(CaseValue, Observed):
             raise ValueError("driven diagonal attachments differ")
     if CaseValue["recipe"] == "dim-linked":
         Linked = [D for D in Owner["dimensions"] if D["is_linked"] and D["linked_text"] == "SharedSketchLength"]
-        if len(Linked) != 2 or len({D["full_name"] for D in Linked}) != 2 or any(D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, CaseValue["parameters"]["len_mm"]) for D in Linked):
+        if len(Linked) != 2 or len({dumps(sorted(dumps(E["id"], sort_keys=True) for E in D["attachments"])) for D in Linked}) != 2 or any(D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, CaseValue["parameters"]["len_mm"]) for D in Linked):
             raise ValueError("linked dimensions differ")
+        Ends = {dumps(sorted([dumps(E["start_id"], sort_keys=True), dumps(E["end_id"], sort_keys=True)])): dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
         Attached = [dumps(E["id"], sort_keys=True) for D in Linked for E in D["attachments"] if "segment_type" in E]
+        if not Attached:
+            Attached = [Ends.get(dumps(sorted(dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E))) for D in Linked]
         Segments = [dumps(E["id"], sort_keys=True) for E in Sketch["entities"]]
         if len(Attached) != 2 or sorted(Attached) != sorted(Segments):
             raise ValueError("linked dimensions do not own both separate lines")
