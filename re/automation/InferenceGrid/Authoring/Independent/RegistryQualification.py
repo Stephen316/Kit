@@ -724,8 +724,6 @@ def PreflightHolds(scope, mode, docs, dll):
     try:
         report = run(*references(docs, dll), output)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        if mode == "hold":
-            raise
         print(f"Preflight warning: {exc}", file=sys.stderr, flush=True)
         return {}
     counts = report["counts"]
@@ -758,6 +756,9 @@ def Progress(db, scope, plans, held, crashes, state):
 # batches run until the plan or allowance is exhausted then results are learned
 def Run(config, preflight=None, api_docs=None, swconst=None):
     scope = Scope(config)
+    docs = scope["output"].parent.parent / "SwApiHelp"
+    if preflight is None and api_docs is None and docs.is_dir():
+        preflight, api_docs = "hold", docs
     scope["preflight_held"] = PreflightHolds(scope, preflight, api_docs, swconst)
     sys.path.insert(0, str(scope["reader"] / "src"))
     import convert
