@@ -25,7 +25,7 @@ def CheckBodyOps(case, observed):
         x=case["parameters"]["split_x_mm"]
         binding=observed["parameter_bindings"]["split_x_mm"]
         if (feature["type"]!="Split" or "SplitPlane" not in feature["parents"] or native["kind"]!="split"
-                or native["consume"] is not True or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
+                or native["consume"] is not False or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
                 or native["result_count"]!=2 or binding["owner"]!="SplitPlane" or binding["field"]!="split_x_mm"
                 or binding["driven_state"]!=2 or not Near(binding["value"],x)):
             raise ValueError("split feature tool, result or driver differs")

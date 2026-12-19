@@ -30,7 +30,8 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             var Bodies=Pieces.Select(Body=>new DispatchWrapper(Body)).ToArray();
             var Origins=new[]{new DispatchWrapper(null),new DispatchWrapper(null)};
-            Feature=Document.FeatureManager.PostSplitBody2(Bodies,true,Origins,new[]{"",""},"") as IFeature;
+            // consuming the cut bodies removes both pieces from the part even when neither is saved, so the split keeps them
+            Feature=Document.FeatureManager.PostSplitBody2(Bodies,false,Origins,new[]{"",""},"") as IFeature;
             Check(Feature!=null && Feature.GetTypeName2()=="Split" && Feature.GetDefinition() is ISplitBodyFeatureData,"Create typed split feature");
         } else if(Method=="delete") {
             var Bodies=TwoBlockSeed(Document);

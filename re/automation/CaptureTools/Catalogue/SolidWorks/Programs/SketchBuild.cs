@@ -274,8 +274,14 @@ public sealed partial class SolidWorksCapture
                 var Dimension=EdgeDimension(Document,Segment,"tolerance_length_mm",.030);
                 var Tolerance=Dimension.Tolerance;
                 Check(Tolerance!=null,"Sketch dimension tolerance unavailable");
-                Tolerance.Type=4;
-                Check(Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null),"Set symmetric tolerance");
+                // tolerance writes differ by configuration scope and API generation, so each is tried until the dimension reads back symmetric
+                var Tried=new List<string>();
+                Tolerance.Type=4; Tried.Add("type "+Tolerance.Type);
+                bool Set=Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null); Tried.Add("this "+Set);
+                if(!Set) { Set=Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,2,null); Tried.Add("all "+Set); }
+                if(!Set) { Set=Dimension.SetToleranceType(4) && Dimension.SetToleranceValues(-.0001,.0001); Tried.Add("legacy "+Set+" type "+Dimension.GetToleranceType()); }
+                Tolerance=Dimension.Tolerance;
+                Check(Set && Tolerance.Type==4 && Math.Abs(Tolerance.GetMaxValue()-.0001)<1e-12,"Set symmetric tolerance: "+string.Join("; ",Tried));
             } else if(Recipe=="dim-angular") {
                 double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
                 bool Prior=Manager.AddToDB; ISketchSegment Guide, Target;
