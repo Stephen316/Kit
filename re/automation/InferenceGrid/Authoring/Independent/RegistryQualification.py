@@ -486,6 +486,27 @@ def Local(entity, transform):
     return None
 
 
+# a parameterless recipe reads when the reader names the recipe feature's native parents in every authored file
+def Graph(pairs):
+    from convert import open_document
+    result = {}
+    for report, row in pairs:
+        tree = report["measurements"]["observations"]["reopened_files"][row["file"]].get("feature_tree") or []
+        native = [f for f in tree if f["name"] == "RecipeFeature"]
+        if len(native) != 1 or not native[0].get("parents"):
+            return {}
+        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        timeline = open_document(raw, source_format="solidworks.sldprt", strict=True,
+                                 include_brep=False, include_tessellation=False).FeatureTimeline
+        names = {f.EntityId: f.EntityName for f in timeline}
+        decoded = [f for f in timeline if f.EntityName == "RecipeFeature"]
+        parents = sorted(names[i] for i in decoded[0].InputFeatureIds) if len(decoded) == 1 else None
+        if parents != sorted(native[0]["parents"]):
+            return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(sorted(native[0]["parents"])))}
+        result = {"graph.parents": dict(status="read", keys=parents)}
+    return result
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe, names=("structure",)):
     reports = [Load(scope["output"] / "Captures" / recipe / (name + ".json")) for name in names]
@@ -508,6 +529,8 @@ def Structure(scope, recipe, names=("structure",)):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
+    if not fields:
+        fields = Graph(pairs)
     if not fields:
         return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts or sketches")
     done = all(f["status"] == "read" for f in fields.values())
