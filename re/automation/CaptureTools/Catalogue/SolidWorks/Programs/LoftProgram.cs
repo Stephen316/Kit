@@ -70,7 +70,8 @@ public sealed partial class SolidWorksCapture
             if(Contour) { var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager); Func<int,SelectData> Marked=Mark=>{ var Value=(SelectData)Manager.CreateSelectData(); Value.Mark=Mark; return Value; };
                 var A=Array(NativeCast<ISketch>(First.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray(); var B=Array(NativeCast<ISketch>(Second.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray();
                 Picked=A.Length==1 && B.Length==1 && A[0].Select2(false,Marked(8193)) && B[0].Select2(true,Marked(16385)); }
-            else Picked=First.Select2(false,8193) && Second.Select2(true,16385);
+            else Picked=Document.Extension.SelectByID2(First.Name,"SKETCH",0,0,0,false,8193,null,0)
+                && Document.Extension.SelectByID2(Second.Name,"SKETCH",0,0,0,true,16385,null,0);
             if(Data) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
                 Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
             if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,.0001,Form[1]==1,true,true,true,false,-1,-1,false,-1,false,false,-1,false,-1,true,Form[2]==1);
