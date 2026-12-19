@@ -270,7 +270,7 @@ def Capture(db, scope, batch):
     pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
     Require(len(set(pins)) == len(pins), "batch repeats a configured case")
     Charge(db, scope, batch)
-    folder = scope["output"] / "Batches" / Digest([b[:2] for b in batch])[:16]
+    folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
     reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
                             WaitCheck=lambda: Check(scope))
@@ -307,6 +307,8 @@ def Truth(recipe, reading):
     fields = KRecipeBuilders[recipe].get("native_fields", {})
     if bindings is None and "face_edit" in reading:
         return {k: reading["face_edit"]["distance_m"] * 1000 for k, (_, field) in fields.items() if field == "face.distance"}
+    if bindings is None:
+        return {}
     if isinstance(bindings, dict):
         return {k: v["value"] for k, v in bindings.items()}
     units = KRecipeBuilders[recipe]["units"]
@@ -383,12 +385,17 @@ def Learn(scope, recipe):
 
 # native operation facts normalized to the reader length and angle units
 def Facts(reopened):
-    features = [f for f in reopened["feature_tree"] if f["name"] == "RecipeFeature"]
+    tree = reopened.get("feature_tree") or []
+    features = [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"]
     Require(len(features) == 1, "native report has no single recipe feature")
+    blocks = {"operation": features[0].get("operation") or {}}
+    blocks.update({k: v for k, v in reopened.items() if isinstance(v, dict)
+                   and k not in ("result_body", "open_status", "parameter_bindings")})
     facts = {}
-    for name, value in (features[0].get("operation") or {}).items():
-        if type(value) in (int, float) and name.endswith(("_m", "_rad")):
-            facts[name] = value * 1000 if name.endswith("_m") else math.degrees(value)
+    for block, values in blocks.items():
+        for name, value in values.items():
+            if type(value) in (int, float) and name.endswith(("_m", "_rad")):
+                facts[block + "." + name] = value * 1000 if name.endswith("_m") else math.degrees(value)
     return facts
 
 
@@ -407,6 +414,8 @@ def Structure(scope, recipe):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
+    if not fields:
+        return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts")
     done = all(f["status"] == "read" for f in fields.values())
     return dict(status="read" if done else "partial", stage="structure", facts=len(fields), files=len(rows), fields=fields)
 
