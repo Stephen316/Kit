@@ -387,7 +387,7 @@ def Learn(scope, recipe):
         return dict(status="held", stage="read", reason=str(exc))
     names = sorted(training[0]["truth"])
     if not names:
-        return dict(status="held", stage="truth", reason="native report binds no controls")
+        return Structure(scope, recipe, ROLES)
     fields = {name: Field(training, validation, name) for name in names}
     done = all(f["status"] == "qualified" for f in fields.values())
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
@@ -396,7 +396,7 @@ def Learn(scope, recipe):
 # native operation facts normalized to the reader length and angle units
 def Facts(reopened):
     tree = reopened.get("feature_tree") or []
-    features = [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"]
+    features = [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"] or tree[-1:]
     Require(len(features) == 1, "native report has no single recipe feature")
     blocks = {"operation": features[0].get("operation") or {}}
     blocks.update({k: v for k, v in reopened.items() if isinstance(v, dict)
@@ -487,18 +487,19 @@ def Local(entity, transform):
 
 
 # a structural recipe reads when every native operation fact is decoded in every authored file
-def Structure(scope, recipe):
-    report = Load(scope["output"] / "Captures" / recipe / "structure.json")
-    if "native_rejection" in report:
-        return dict(status="held", stage="capture", reason=str(report["native_rejection"]))
+def Structure(scope, recipe, names=("structure",)):
+    reports = [Load(scope["output"] / "Captures" / recipe / (name + ".json")) for name in names]
+    rejected = [r["native_rejection"] for r in reports if "native_rejection" in r]
+    if rejected:
+        return dict(status="held", stage="capture", reason=str(rejected[0]))
     try:
-        reopened = report["measurements"]["observations"]["reopened_files"]
-        rows = [dict(row, facts=Facts(reopened[row["file"]])) for row in Rows(report)]
+        pairs = [(report, row) for report in reports for row in Rows(report)]
+        rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc))
     fields = {}
-    for row in Rows(report):
-        reading = reopened[row["file"]]
+    for report, row in pairs:
+        reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
         raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
         for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw)).items():
             if fields.get(key, dict(status="read"))["status"] == "read":
