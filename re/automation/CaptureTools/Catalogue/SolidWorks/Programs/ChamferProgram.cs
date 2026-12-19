@@ -10,10 +10,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
-    const int AngleDistanceChamferType=1;
 
     static void CheckChamferProgram(Dictionary<string,object> Program)
     {
@@ -51,11 +51,33 @@ public sealed partial class SolidWorksCapture
         object EdgeObject=Edge;
         Check(((IEntity)EdgeObject).Select4(false,Selection),"Select unique semantic seed edge for chamfer");
         var Operation=MapValue(Program["operation"]);
-        var Feature=Document.FeatureManager.InsertFeatureChamfer(0,AngleDistanceChamferType,
-            Millimetres(Operation,"distance_mm"),Math.PI/4,0,0,0,0);
-        Check(Feature!=null,"Create typed angle-distance chamfer");
+        var Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferAngleDistance,Millimetres(Operation,"distance_mm"),Math.PI/4);
         Feature.Name=TextValue(Operation,"feature_name");
         Document.ClearSelection2(true);
+    }
+
+    IFeature InsertDirectChamfer(IModelDoc2 Document,swChamferType_e Type,double First,double Second,double Third=0)
+    {
+        bool Vertex=Type==swChamferType_e.swChamferVertex;
+        bool Angle=Type==swChamferType_e.swChamferAngleDistance;
+        const int Options=0;
+        double Width=Vertex?0:First, Radians=Angle?Second:0, OtherDistance=Vertex || Angle?0:Second;
+        double Vertex1=Vertex?First:0, Vertex2=Vertex?Second:0;
+        string Call=ProgramCall("IFeatureManager.InsertFeatureChamfer",Vertex?"vertex distances":Angle?"width and angle":"edge width and other distance (measured)",
+            Options,(int)Type,Width,Radians,OtherDistance,Vertex1,Vertex2,Third);
+        var Feature=Document.FeatureManager.InsertFeatureChamfer(Options,(int)Type,Width,Radians,OtherDistance,Vertex1,Vertex2,Third);
+        var Data=Feature==null?null:Feature.GetDefinition() as IChamferFeatureData2;
+        Check(Feature!=null && Feature.GetTypeName2()=="Chamfer" && Data!=null && Data.Type==(int)Type,
+            "Chamfer returned "+(Feature==null?"null":Feature.GetTypeName2())+": "+Call);
+        Check(Data.AccessSelections(Document,null),"Access created chamfer: "+Call);
+        try {
+            double A=Vertex?Data.GetVertexChamferDistance(0):Data.GetEdgeChamferDistance(0);
+            double B=Vertex?Data.GetVertexChamferDistance(1):Angle?Data.EdgeChamferAngle:Data.GetEdgeChamferDistance(1);
+            double C=Vertex?Data.GetVertexChamferDistance(2):0;
+            Check(Math.Abs(A-First)<1e-8 && Math.Abs(B-Second)<1e-8 && Math.Abs(C-Third)<1e-8,
+                "Chamfer readback "+A+", "+B+", "+C+" differs: "+Call);
+        } finally { Data.ReleaseSelectionAccess(); }
+        return Feature;
     }
 
     static object ChamferReading(IModelDoc2 Document,IChamferFeatureData2 Chamfer)

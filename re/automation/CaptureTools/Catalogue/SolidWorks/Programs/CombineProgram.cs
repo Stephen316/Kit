@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -50,29 +51,44 @@ public sealed partial class SolidWorksCapture
             else if(Math.Abs(Bounds[0]-20)<1e-6 && Math.Abs(Bounds[3]-60)<1e-6) { Check(B==null,"Ambiguous BodyB"); B=Body; }
             else Check(false,"Unexpected combine seed bounds");
         }
-        Check(A!=null && B!=null,"Combine seed bodies are incomplete"); A.Name="BodyA"; B.Name="BodyB";
+        Check(A!=null && B!=null,"Combine seed bodies are incomplete");
+        if(A.Name!="BodyA") A.Name="BodyA";
+        if(B.Name!="BodyB") B.Name="BodyB";
         return new[]{A,B};
     }
 
     void CombineBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        var Sources=TwoBlockSeed(Document); var A=Sources[0]; var B=Sources[1];
+        TwoBlockSeed(Document);
+        var Sources=SeedPair(Document);
         string Method=TextValue(MapValue(Program["operation"]),"method");
-        int Code=Method=="add"?15903:Method=="subtract"?15902:15901;
-        Func<IBody2,IBody2,IFeature> Combine=(Main,Tool)=>Document.FeatureManager.InsertCombineFeature(Code,Method=="subtract"?NativeCast<Body2>(Main):null,
-            Method=="subtract"?new object[]{Tool}:new object[]{Main,Tool}) as IFeature;
-        var Feature=Combine(A,B);
-        // renamed seed bodies can leave stale pointers, so the pair is found again after a rebuild
-        if(Feature==null) { Rebuild(Document); var Fresh=SeedPair(Document); Feature=Combine(Fresh[0],Fresh[1]); }
-        if(Feature==null) {
-            var Fresh=SeedPair(Document); Document.ClearSelection2(true);
-            // the documented selection path needs mark 1 on the subtract target, mark 2 on every tool body and an empty tool array
-            Func<int,SelectData> Marked=Mark=>{ var Data=(SelectData)NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Data.Mark=Mark; return Data; };
-            Check(Fresh[0].Select2(false,Marked(Method=="subtract"?1:2)) && Fresh[1].Select2(true,Marked(2)),"Select combine seed bodies");
-            Feature=Document.FeatureManager.InsertCombineFeature(Code,null,new object[0]) as IFeature;
+        bool Subtract=Method=="subtract";
+        int Code=(int)(Subtract?swBodyOperationType_e.SWBODYCUT:Method=="add"?swBodyOperationType_e.SWBODYADD:swBodyOperationType_e.SWBODYINTERSECT);
+        int Stored=(int)(Subtract?swCombineBodiesOperationType_e.swCombineBodiesOperationSubtract:
+            Method=="add"?swCombineBodiesOperationType_e.swCombineBodiesOperationAdd:swCombineBodiesOperationType_e.swCombineBodiesOperationCommon);
+        int FirstMark=Subtract?1:2;
+        string Call=ProgramCall("IFeatureManager.InsertCombineFeature","marked bodies, C# example null ToolVar",
+            Code,null,null,Sources[0].Name,FirstMark,Sources[1].Name,2);
+        Document.ClearSelection2(true);
+        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        for(int Index=0;Index<Sources.Length;Index++) {
+            var Pick=Manager.CreateSelectData(); Pick.Mark=Index==0?FirstMark:2;
+            Check(Sources[Index].Select2(Index!=0,Pick),"Select combine operand: "+Call);
         }
-        Check(Feature!=null,"Create native combine feature returned none for "+Method+" after fresh bodies and selection");
-        Check(Feature.GetTypeName2()=="CombineBodies" && Feature.GetDefinition() is ICombineBodiesFeatureData,"Native combine feature type "+Feature.GetTypeName2());
+        Check(Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==FirstMark
+            && Manager.GetSelectedObjectMark(2)==2,"Combine selection marks differ: "+Call);
+        var Feature=Document.FeatureManager.InsertCombineFeature(Code,null,null) as IFeature;
+        var Data=Feature==null?null:Feature.GetDefinition() as ICombineBodiesFeatureData;
+        Check(Feature!=null && Feature.GetTypeName2()=="CombineBodies" && Data!=null && Data.OperationType==Stored,
+            "Combine type or operation differs (returned "+(Feature==null?"null":Feature.GetTypeName2())+"): "+Call);
+        Check(Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access created combine operands: "+Call);
+        try {
+            var Tools=Array(Data.BodiesToCombine).Cast<IBody2>().Select(Body=>Body.Name).OrderBy(Name=>Name);
+            var Main=Data.MainBody as IBody2;
+            Check(Data.GetBodiesToCombineCount()==(Subtract?1:2)
+                && Tools.SequenceEqual(Subtract?new[]{"BodyB"}:new[]{"BodyA","BodyB"})
+                && (Subtract?Main!=null && Main.Name=="BodyA":Main==null),"Combine decoded operands differ: "+Call);
+        } finally { Data.ReleaseSelectionAccess(); }
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
 

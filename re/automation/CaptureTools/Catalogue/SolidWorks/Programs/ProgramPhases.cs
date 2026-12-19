@@ -14,8 +14,18 @@ using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
 {
+    readonly List<Dictionary<string,object>> programCalls=new List<Dictionary<string,object>>();
+
+    string ProgramCall(string Method,string Variant,params object[] Arguments)
+    {
+        var Call=Row("method",Method,"variant",Variant,"arguments",Arguments);
+        programCalls.Add(Call);
+        return Json.Serialize(Call);
+    }
+
     IModelDoc2 BuildCase(Dictionary<string,object> Program,Dictionary<string,object> Options)
     {
+        programCalls.Clear();
         var Document=BuildProgram(Program,TextValue(Options,"basis"),Convert.ToInt32(Options["direction"])==-1);
         try { Units(Document,TextValue(Options,"variant")=="units-inch"?3:5); return Document; }
         catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
@@ -31,7 +41,9 @@ public sealed partial class SolidWorksCapture
         var Program=ProgramData();
         var Document=BuildCase(Program,configuredOptions);
         try {
-            Observed["baseline"]=ProgramMeasure(Document,"as built",Program);
+            var Baseline=ProgramMeasure(Document,"as built",Program);
+            if(programCalls.Count!=0) Baseline["authoring_api_calls"]=programCalls.ToArray();
+            Observed["baseline"]=Baseline;
             var Saved=Save(Document,Path.Combine(DirectoryName,Filename(Recipe,"baseline-a")),false);
             Write(Path.Combine(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
         } catch(Exception failure) {
@@ -88,7 +100,9 @@ public sealed partial class SolidWorksCapture
             var VariantProgram=MapValue(Variant["program"]);
             Document=BuildCase(VariantProgram,MapValue(Variant["options"]));
             try {
-                Variants.Add(Row("variant",Name,"reading",ProgramMeasure(Document,Name,VariantProgram)));
+                var Reading=ProgramMeasure(Document,Name,VariantProgram);
+                if(programCalls.Count!=0) Reading["authoring_api_calls"]=programCalls.ToArray();
+                Variants.Add(Row("variant",Name,"reading",Reading));
                 Saves.Add(Save(Document,Path.Combine(DirectoryName,FileName),false));
                 Programs[FileName]=VariantProgram;
             } finally { Close(Document); }

@@ -8,18 +8,43 @@ public sealed partial class SolidWorksCapture
 {
     List<Dictionary<string,object>> referenceCalls;
 
-    void ReferencePlane(IModelDoc2 Document,int First,double FirstValue,int Second,double SecondValue,int Third,double ThirdValue)
+    IFeature ReferencePlane(IModelDoc2 Document,int First,double FirstValue,int Second,double SecondValue,int Third,double ThirdValue)
     {
         var Manager=(ISelectionMgr)Document.SelectionManager;
-        var Selections=Enumerable.Range(1,Manager.GetSelectedObjectCount2(-1)).Select(Index=>Row("index",Index,"mark",Manager.GetSelectedObjectMark(Index),
-            "entity",ReferenceEntity(Document,Manager.GetSelectedObject6(Index,-1)))).ToArray();
-        referenceCalls.Add(Row("method","IFeatureManager.InsertRefPlane","arguments",new object[]{First,FirstValue,Second,SecondValue,Third,ThirdValue},"selections",Selections));
-        Document.FeatureManager.InsertRefPlane(First,FirstValue,Second,SecondValue,Third,ThirdValue);
+        var Indices=Enumerable.Range(1,Manager.GetSelectedObjectCount2(-1)).ToArray();
+        var Marks=Indices.Select(Index=>Manager.GetSelectedObjectMark(Index)).ToArray();
+        var Selections=Indices.Select(Index=>Row("index",Index,"mark",Marks[Index-1],
+            "entity",ReferenceEntity(Document,Manager.GetSelectedObject6(Index,-1)),
+            "pick_m",Manager.GetSelectionPoint2(Index,-1))).ToArray();
+        var Call=Row("method","IFeatureManager.InsertRefPlane","arguments",new object[]{First,FirstValue,Second,SecondValue,Third,ThirdValue},
+            "selections",Selections,"variant",(First & (int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip)!=0?"flipped first constraint":"unflipped first constraint");
+        referenceCalls.Add(Call);
+        string Trace=Json.Serialize(Call);
+        Check(Marks.SequenceEqual(Enumerable.Range(0,Third!=0?3:Second!=0?2:1)),"Reference plane selection marks differ: "+Trace);
+        var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
+        var Returned=Document.FeatureManager.InsertRefPlane(First,FirstValue,Second,SecondValue,Third,ThirdValue);
+        var Added=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="RefPlane").ToArray();
+        Check(Returned!=null && Added.Length==1 && Added[0].GetSpecificFeature2() is IRefPlane,
+            "Reference plane returned "+(Returned==null?"null":"an object")+", new plane count "+Added.Length+": "+Trace);
+        var Data=Added[0].GetDefinition() as IRefPlaneFeatureData;
+        Check(Data!=null && Data.AccessSelections(Document,null),"Access created plane definition: "+Trace);
+        try { Check(Data.GetSelectionsCount()==Marks.Length,"Reference plane definition selection count differs: "+Trace); }
+        finally { Data.ReleaseSelectionAccess(); }
+        return Added[0];
+    }
+
+    void VerifyReferencePlaneLocation(IFeature Feature,double X)
+    {
+        var Frame=ReferenceTransform(((IRefPlane)Feature.GetSpecificFeature2()).Transform);
+        var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
+        Check(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
+            && Math.Abs(Origin[0]-X*1000)<1e-6,
+            "Reference plane is not on the requested X="+X+" m branch, actual "+Json.Serialize(Frame)+": "+Json.Serialize(referenceCalls.Last()));
     }
 
     static bool ReferenceNear(double[] First,double[] Second)
     {
-        return First.Length==Second.Length && First.Zip(Second,(A,B)=>Math.Abs(A-B)).All(Value=>Value<1e-8);
+        return First!=null && Second!=null && First.Length==Second.Length && First.Zip(Second,(A,B)=>Math.Abs(A-B)).All(Value=>Value<1e-8);
     }
 
     static IBody2 ReferenceBody(IModelDoc2 Document)
@@ -140,26 +165,26 @@ public sealed partial class SolidWorksCapture
                     ReferenceSelect(Document,ReferenceVertex(Document,0,0,Height),false,0);
                     ReferenceSelect(Document,ReferenceVertex(Document,Width,0,Height),true,1);
                     ReferenceSelect(Document,ReferenceVertex(Document,0,Depth,Height),true,2);
-                    ReferencePlane(Document,4,0,4,0,4,0);
+                    Target=ReferencePlane(Document,4,0,4,0,4,0);
                 } else if(Recipe=="plane-coincident") {
                     ReferenceSelect(Document,ReferenceFace(Document,new[]{0.0,0,1}),false,0);
-                    ReferencePlane(Document,4,0,0,0,0,0);
+                    Target=ReferencePlane(Document,4,0,0,0,0,0);
                 } else if(Recipe=="plane-offset") {
                     Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select native Front plane");
                     double Offset=Millimetres(Params,"offset_mm");
-                    ReferencePlane(Document,8|(Offset<0?256:0),Math.Abs(Offset),0,0,0,0);
+                    Target=ReferencePlane(Document,8|(Offset<0?256:0),Math.Abs(Offset),0,0,0,0);
                 } else if(Recipe=="plane-mid") {
                     ReferenceSelect(Document,ReferenceFace(Document,new[]{0.0,0,1}),false,0);
                     ReferenceSelect(Document,ReferenceFace(Document,new[]{0.0,0,-1}),true,1);
-                    ReferencePlane(Document,128,0,128,0,0,0);
+                    Target=ReferencePlane(Document,128,0,128,0,0,0);
                 } else if(Recipe=="plane-angle") {
                     ReferenceSelect(Document,ReferenceFace(Document,new[]{0.0,0,1}),false,0);
                     ReferenceSelect(Document,ReferenceEdge(Document,new[]{0.0,0,Height},new[]{Width,0,Height}),true,1);
-                    ReferencePlane(Document,16|256,NumberValue(Params,"angle_deg")*Math.PI/180,4,0,0,0);
+                    Target=ReferencePlane(Document,16|256,NumberValue(Params,"angle_deg")*Math.PI/180,4,0,0,0);
                 } else if(Recipe=="plane-parallel") {
                     Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select native Front plane");
                     ReferenceSelect(Document,ReferenceVertex(Document,Width,Depth,Height),true,1);
-                    ReferencePlane(Document,1,0,4,0,0,0);
+                    Target=ReferencePlane(Document,1,0,4,0,0,0);
                 } else if(Recipe=="plane-perpendicular") {
                     var Edge=ReferenceEdge(Document,new[]{0.0,0,0},new[]{Width,0,0});
                     ReferenceSelect(Document,Edge,false,0);
@@ -169,19 +194,30 @@ public sealed partial class SolidWorksCapture
                     const double MidpointPercent=50;
                     referenceCalls.Add(Row("method","IFeatureManager.IInsertReferencePoint","arguments",new object[]{PointType,AlongCurveType,MidpointPercent,1}));
                     var Midpoint=Document.FeatureManager.IInsertReferencePoint(PointType,AlongCurveType,MidpointPercent,1);
-                    Check(Midpoint!=null,"Create live edge midpoint"); Midpoint.Name="ReferenceMidpoint";
+                    var PointFeature=Midpoint==null?null:Midpoint.GetSpecificFeature2() as IRefPoint;
+                    Check(Midpoint!=null && Midpoint.GetTypeName2()=="RefPoint" && PointFeature!=null
+                        && ReferenceNear((double[])PointFeature.GetRefPoint().ArrayData,new[]{Width/2,0,0}),
+                        "Edge reference point is not at the live midpoint: "+Json.Serialize(referenceCalls.Last()));
+                    Midpoint.Name="ReferenceMidpoint";
                     Document.ClearSelection2(true);
                     ReferenceSelect(Document,Edge,false,0); ReferenceSelect(Document,Midpoint,true,1);
-                    ReferencePlane(Document,2,0,4,0,0,0);
+                    Target=ReferencePlane(Document,(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Perpendicular,0,
+                        (int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Coincident,0,0,0);
                 } else if(Recipe=="plane-tangent" || Recipe=="plane-projected") {
                     var Side=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>().Single(Face=>((ISurface)Face.GetSurface()).IsCylinder());
                     if(Recipe=="plane-tangent") {
-                        // the cylindrical face pick can resolve to the negative tangent branch even at +X, so request the flipped tangent solution
                         ReferenceSelect(Document,Side,false,0);
+                        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                        double Radius=Millimetres(Params,"seed_radius_mm");
+                        referenceCalls.Add(Row("method","ISelectionMgr.SetSelectionPoint2","variant","positive X cylinder pick",
+                            "arguments",new object[]{1,0,Radius,0,Height/2}));
+                        Check(Manager.SetSelectionPoint2(1,0,Radius,0,Height/2)
+                            && ReferenceNear((double[])Manager.GetSelectionPoint2(1,0),new[]{Radius,0,Height/2}),
+                            "Set tangent face pick: "+Json.Serialize(referenceCalls.Last()));
                         Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,true,1,null,0),"Select tangent parallel reference");
-                        int Tangent=(int)(swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Tangent
-                            | swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip);
-                        ReferencePlane(Document,Tangent,0,1,0,0,0);
+                        int Tangent=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Tangent;
+                        int Parallel=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Parallel;
+                        Target=ReferencePlane(Document,Tangent,0,Parallel,0,0,0);
                     } else {
                         Document.SketchManager.Insert3DSketch(true);
                         var Active=(ISketch)Document.SketchManager.ActiveSketch;
@@ -192,14 +228,15 @@ public sealed partial class SolidWorksCapture
                         ((IFeature)Active).Name="ProjectionPoint";
                         ReferenceSelect(Document,Point,false,0); ReferenceSelect(Document,Side,true,1);
                         // the coincident bit would pin the plane through the source point and override the projection
-                        ReferencePlane(Document,64|1024,0,32,0,0,0);
+                        Target=ReferencePlane(Document,64|1024,0,32,0,0,0);
                     }
                 } else if(Recipe=="plane-view") {
                     Document.ShowNamedView2("*Front",1);
                     ReferenceSelect(Document,ReferenceVertex(Document,Width,Depth,Height),false,0);
-                    ReferencePlane(Document,4096|4,0,0,0,0,0);
+                    Target=ReferencePlane(Document,4096|4,0,0,0,0,0);
                 } else throw new InvalidOperationException("Unbound reference recipe "+Recipe);
-                Target=ReferenceCreated(Document,Before,"RefPlane");
+                if(Recipe=="plane-perpendicular") VerifyReferencePlaneLocation(Target,Width/2);
+                if(Recipe=="plane-tangent") VerifyReferencePlaneLocation(Target,Millimetres(Params,"seed_radius_mm"));
             }
             Check(Target!=null,"Reference API returned no feature for "+Recipe);
             Target.Name="RecipeFeature";

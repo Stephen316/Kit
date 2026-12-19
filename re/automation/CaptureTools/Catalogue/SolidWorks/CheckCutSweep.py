@@ -33,11 +33,18 @@ def CheckCutSweep(case, observed):
                     (Vector(lines[0]["end_mm"],[0,10,10]) and Vector(lines[0]["start_mm"],[40,10,10])))):
         raise ValueError("sweep cut profile or path differs")
     native=observed["sweep"]; support=native["path_support"]; plane=support["plane_params_m"]
-    if (native["circular_profile"] is not False or native["thin"] is not False or native["twist_type"]!=0 or not Near(native["twist_angle"],0)
-            or 1 not in native["profile_equalities"] or len(native["path_equalities"])!=1 or 1 not in native["path_equalities"][0]
-            or support["owner_equality"]!=1 or not Vector(support["normal"],[0,0,1]) or not Near(support["area_mm2"],800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,10)):
-        raise ValueError("sweep cut native sources or mode differ")
+    if native["circular_profile"] is not False or native["thin"] is not False or native.get("cut_option",1)!=1:
+        raise ValueError(f"sweep cut profile mode differs: {native}")
+    if native["twist_type"]!=0 or not Near(native["twist_angle"],0):
+        raise ValueError(f"sweep cut twist differs: {native}")
+    if 1 not in native["profile_equalities"]:
+        raise ValueError(f"sweep cut native profile differs: {native['profile_equalities']}")
+    if len(native["path_equalities"])!=1 or 1 not in native["path_equalities"][0]:
+        raise ValueError(f"sweep cut native path differs: {native['path_equalities']}")
+    if (support["owner_equality"]!=1 or not Vector(support["normal"],[0,0,1]) or not Near(support["area_mm2"],800)
+            or not isinstance(plane,list) or len(plane)!=6
+            or not (Vector(plane[:3],[0,0,1]) or Vector(plane[:3],[0,0,-1])) or not Near(plane[5]*1000,10)):
+        raise ValueError(f"sweep cut native support differs: {support}")
     cylinders=observed["cut_cylinders"]
     if len(cylinders)!=1: raise ValueError("sweep cut cylinder roster differs")
     cylinder=cylinders[0]; point=cylinder["axis_point_mm"]

@@ -14,6 +14,57 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
+    ISketchSegment[] CreateMeasuredSlot(ISketchManager Manager,ISketch Sketch,swSketchSlotCreationType_e Mode,double Width)
+    {
+        bool Three=Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_3pointarc;
+        bool ArcMode=Three || Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_arc;
+        bool CenterLine=Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_center_line;
+        const int LengthType=(int)swSketchSlotLengthType_e.swSketchSlotLengthType_CenterCenter;
+        double X1=Three?-.020:0;
+        double X2=ArcMode?.020:CenterLine?.015:.030, X3=0, Y3=ArcMode?.020:0;
+        int Direction=Three?-1:1;
+        string Call=ProgramCall("ISketchManager.CreateSketchSlot",Mode.ToString(),
+            (int)Mode,LengthType,Width,X1,0,0,X2,0,0,X3,Y3,0,Direction,false);
+        var Slot=Manager.CreateSketchSlot((int)Mode,LengthType,Width,X1,0,0,X2,0,0,X3,Y3,0,Direction,false);
+        Check(Slot!=null,"Create sketch slot: "+Call);
+        var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+        var Spine=Segments.Where(Segment=>Segment.ConstructionGeometry).ToArray();
+        Check(Segments.Length==5 && Spine.Length==1,"Slot entity roster differs: "+Call);
+        bool ExpectedType=Slot.CreationType==(int)Mode
+            || CenterLine && Slot.CreationType==(int)swSketchSlotCreationType_e.swSketchSlotCreationType_line
+            || Three && Slot.CreationType==(int)swSketchSlotCreationType_e.swSketchSlotCreationType_arc;
+        Check(ExpectedType && Slot.LengthType==LengthType && Math.Abs(Slot.Width-Width)<1e-8,
+            "Slot definition returned type "+Slot.CreationType+", length mode "+Slot.LengthType+", width "+Slot.Width+": "+Call);
+        if(ArcMode) {
+            var Arc=OptionalSketchInterface<ISketchArc>(Spine[0]);
+            double Diagonal=.020/Math.Sqrt(2);
+            var Start=new[]{Three?-.020:.020,0,0}; var End=new[]{Three?.020:0,Three?0:.020,0};
+            Check(Arc!=null && ReferenceNear(V(Arc.IGetCenterPoint2()),new[]{0.0,0,0})
+                && Math.Abs(Arc.GetRadius()-.020)<1e-8
+                && ((ReferenceNear(V(Arc.IGetStartPoint2()),Start) && ReferenceNear(V(Arc.IGetEndPoint2()),End))
+                    || (ReferenceNear(V(Arc.IGetStartPoint2()),End) && ReferenceNear(V(Arc.IGetEndPoint2()),Start)))
+                && ReferenceNear(SketchArcMidpoint(Spine[0],Arc),Three?new[]{0.0,.020,0}:new[]{Diagonal,Diagonal,0}),
+                "Slot spine center, endpoints or through-point differs: "+Call);
+        }
+        return Segments;
+    }
+
+    void SetSymmetricTolerance(IModelDoc2 Document,IDimension Dimension,double Magnitude)
+    {
+        const int Type=(int)swTolType_e.swTolSYMMETRIC;
+        const int Scope=(int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration;
+        string Call=ProgramCall("IDimensionTolerance.SetValues2","current configuration, C# example empty names",
+            Dimension.FullName,Document.ConfigurationManager.ActiveConfiguration.Name,Type,-Magnitude,Magnitude,Scope,"");
+        var Tolerance=Dimension.Tolerance;
+        Check(Tolerance!=null,"Missing dimension tolerance: "+Call);
+        Tolerance.Type=Type;
+        Check(Tolerance.Type==Type && Tolerance.SetValues2(-Magnitude,Magnitude,Scope,""),"Set symmetric tolerance: "+Call);
+        var Reading=SymmetricToleranceReading(Dimension.Tolerance);
+        Check(Reading!=null && Reading["symmetric_magnitude_m"] is double
+            && Math.Abs((double)Reading["symmetric_magnitude_m"]-Magnitude)<1e-12,
+            "Read symmetric tolerance "+Json.Serialize(Reading)+": "+Call);
+    }
+
     static void SketchRelation(IModelDoc2 Document,string Kind,params object[] Entities)
     {
         Document.ClearSelection2(true);
@@ -296,16 +347,7 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgHORIZONTAL",Segment);
                 SketchAnchor(Document,SketchInterface<ISketchLine>(Segment).IGetStartPoint2());
                 var Dimension=EdgeDimension(Document,Segment,"tolerance_length_mm",.030);
-                var Tolerance=Dimension.Tolerance;
-                Check(Tolerance!=null,"Sketch dimension tolerance unavailable");
-                // tolerance writes differ by configuration scope and API generation, so each is tried until the dimension reads back symmetric
-                var Tried=new List<string>();
-                Tolerance.Type=4; Tried.Add("type "+Tolerance.Type);
-                bool Set=Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null); Tried.Add("this "+Set);
-                if(!Set) { Set=Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,2,null); Tried.Add("all "+Set); }
-                if(!Set) { Set=Dimension.SetToleranceType(4) && Dimension.SetToleranceValues(-.0001,.0001); Tried.Add("legacy "+Set+" type "+Dimension.GetToleranceType()); }
-                Tolerance=Dimension.Tolerance;
-                Check(Set && Tolerance.Type==4 && Math.Abs(Tolerance.GetMaxValue()-.0001)<1e-12,"Set symmetric tolerance: "+string.Join("; ",Tried));
+                SetSymmetricTolerance(Document,Dimension,.0001);
             } else if(Recipe=="dim-angular") {
                 double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
                 bool Prior=Manager.AddToDB; ISketchSegment Guide, Target;
@@ -354,19 +396,13 @@ public sealed partial class SolidWorksCapture
                     OriginDimension(Document,Sketch,MinorPoint,"XY",1,"minor_mm",Millimetres(Params,"minor_mm"));
                 } else FixSegment(Document,Segment);
             } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
-                int Kind=Recipe=="straight-slot"?0:Recipe=="centerpoint-straight-slot"?1:Recipe=="centerpoint-arc-slot"?2:3;
-                double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Kind==1?.010:.006;
-                double X1=Kind==3?-.020:0, Y1=0;
-                double X2=Kind==0?.030:Kind==1?.015:.020, Y2=0;
-                double X3=Kind==0?.030:Kind==1?.015:0, Y3=Kind<=1?Width/2:.020;
+                var Mode=Recipe=="straight-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_line
+                    :Recipe=="centerpoint-straight-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_center_line
+                    :Recipe=="centerpoint-arc-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_arc:swSketchSlotCreationType_e.swSketchSlotCreationType_3pointarc;
+                double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Recipe=="centerpoint-straight-slot"?.010:.006;
                 Manager.AddToDB=false;
-                var Slot=Manager.CreateSketchSlot(Kind,0,Width,X1,Y1,0,X2,Y2,0,X3,Y3,0,1,false);
-                Check(Slot!=null,"Create requested native slot");
-                // a centre point straight slot reads back as a straight slot; its geometry is checked downstream
-                Check((Slot.CreationType==Kind || (Kind==1 && Slot.CreationType==0)) && Math.Abs(Slot.Width-Width)<1e-8,"Native slot type "+Slot.CreationType+" width "+Slot.Width);
-                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
-                Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
-                if(Kind==0) {
+                var Segments=CreateMeasuredSlot(Manager,Sketch,Mode,Width);
+                if(Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_line) {
                     var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
                     FixSegment(Document,Centre);
                     var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();

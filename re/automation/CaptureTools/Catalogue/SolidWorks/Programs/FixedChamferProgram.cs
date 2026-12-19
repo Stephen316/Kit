@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -45,13 +46,12 @@ public sealed partial class SolidWorksCapture
                 var Vertices=Array(Bodies[0].GetVertices()).Cast<IVertex>().Where(Vertex=>FilletPoint((double[])Vertex.GetPoint(),new[]{.040,.020,.010})).ToArray();
                 Check(Vertices.Length==1,"Vertex chamfer source must be unique");
                 Check(NativeCast<IEntity>(Vertices[0]).Select4(false,Selection),"Select exact seed vertex");
-                Feature=Document.FeatureManager.InsertFeatureChamfer(0,3,0,0,0,.002,.002,.002) as IFeature;
+                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferVertex,.002,.002,.002);
             } else {
                 var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),Row("width_mm",40,"depth_mm",20,"height_mm",10));
                 Check(NativeCast<IEntity>(Edge).Select4(false,Selection),"Select exact seed edge");
-                Feature=Document.FeatureManager.InsertFeatureChamfer(0,2,.003,0,.002,0,0,0) as IFeature;
+                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferDistanceDistance,.003,.002);
             }
-            Check(Feature!=null && Feature.GetTypeName2()=="Chamfer" && Feature.GetDefinition() is IChamferFeatureData2,"Create typed direct chamfer");
         } else {
             Check(Method=="offset-face" || Method=="face-face","Unsupported fixed chamfer method");
             if(Method=="offset-face") {

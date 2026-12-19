@@ -70,3 +70,5 @@ A successful compile and measured native phases remain required.
 The complete native compiler diagnostic pass identified one further coordinate-system selection signature mismatch.
 That definition now receives the concrete `ModelDoc2` interface required by the installed interop.
 Other selection calls keep their existing signatures.
+
+[The catalogue API shape repairs](SolidworksApiShapeRepairs.md) describe the marked plane preflight and recorded native branches.

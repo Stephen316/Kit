@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -23,6 +24,25 @@ public sealed partial class SolidWorksCapture
     static T OptionalSketchInterface<T>(object Value) where T:class
     {
         return Value as T;
+    }
+
+    static Dictionary<string,object> SymmetricToleranceReading(IDimensionTolerance Tolerance)
+    {
+        if(Tolerance==null || Tolerance.Type!=(int)swTolType_e.swTolSYMMETRIC) return null;
+        double Minimum,Maximum;
+        int MinStatus=Tolerance.GetMinValue2(out Minimum), MaxStatus=Tolerance.GetMaxValue2(out Maximum);
+        double Magnitude=MaxStatus==0 && (MinStatus==1 || MinStatus==0 && Math.Abs(Minimum+Maximum)<1e-12)
+            ?Maximum:double.NaN;
+        return Row("type",Tolerance.Type,"minimum_m",Minimum,"maximum_m",Maximum,
+            "minimum_status",MinStatus,"maximum_status",MaxStatus,"symmetric_magnitude_m",double.IsNaN(Magnitude)?null:(object)Magnitude);
+    }
+
+    static double[] SketchArcMidpoint(ISketchSegment Segment,ISketchArc Arc)
+    {
+        var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
+        int Direction=Arc.GetRotationDir(); Check(Direction==1 || Direction==-1,"Invalid sketch arc direction");
+        double Angle=Math.Atan2(Start.Y-Centre.Y,Start.X-Centre.X)+Direction*Segment.GetLength()/(2*Arc.GetRadius());
+        return new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z};
     }
 
     static object[] SketchDimensionReports(IFeature Feature)
@@ -39,13 +59,8 @@ public sealed partial class SolidWorksCapture
                 "system_value",Dimension.SystemValue,"dimension_type",Display.Type2,
                 "attachments",Attached.Select(DescribeEntity).ToArray(),"is_linked",Display.IsLinked,
                 "linked_text",Display.IsLinked?Display.GetLinkedText():null);
-            var Tolerance=Dimension.Tolerance;
-            if(Tolerance!=null && Tolerance.Type==4) {
-                double Minimum,Maximum;
-                int MinStatus=Tolerance.GetMinValue2(out Minimum), MaxStatus=Tolerance.GetMaxValue2(out Maximum);
-                Data["tolerance"]=Row("type",Tolerance.Type,"minimum_m",Minimum,"maximum_m",Maximum,
-                                      "minimum_status",MinStatus,"maximum_status",MaxStatus);
-            }
+            var Tolerance=SymmetricToleranceReading(Dimension.Tolerance);
+            if(Tolerance!=null) Data["tolerance"]=Tolerance;
             Rows.Add(Data);
         }
         return Rows.ToArray();
@@ -107,10 +122,7 @@ public sealed partial class SolidWorksCapture
                         Entity["start_mm"]=Scale(Transform(V(Arc.IGetStartPoint2()),Inverse),1000);
                         Entity["end_mm"]=Scale(Transform(V(Arc.IGetEndPoint2()),Inverse),1000);
                         Entity["start_id"]=Arc.IGetStartPoint2().GetID(); Entity["end_id"]=Arc.IGetEndPoint2().GetID();
-                        var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
-                        int Direction=Arc.GetRotationDir(); Check(Direction==1 || Direction==-1,"Invalid sketch arc direction");
-                        double Angle=Math.Atan2(Start.Y-Centre.Y,Start.X-Centre.X)+Direction*Segment.GetLength()/(2*Arc.GetRadius());
-                        Entity["midpoint_mm"]=Scale(Transform(new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z},Inverse),1000);
+                        Entity["midpoint_mm"]=Scale(Transform(SketchArcMidpoint(Segment,Arc),Inverse),1000);
                     }
                 }
                 Entities.Add(Entity);

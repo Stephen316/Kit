@@ -37,10 +37,7 @@ public sealed partial class SolidWorksCapture
         var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         Check(Line!=null,"Create top-face sweep path"); FixSegment(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{10.0,10.0,0.0},"diameter_mm",4),"YZ","SweepProfile",false);
-        Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select cut sweep profile and path with exact marks");
-        var Added=Document.FeatureManager.InsertCutSwept5(false,false,0,false,false,0,0,false,0,0,0,0,false,true,0,false,false,false,false,false,0,0);
-        Check(Added!=null && Added.GetTypeName2()=="SweepCut" && Added.GetDefinition() is ISweepFeatureData,"Create typed sweep cut");
-        Added.Name="CutSweepFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        InsertSketchSweep(Document,Profile,Path,"CutSweepFeature",true,0);
     }
     Dictionary<string,object> CutSweepMeasure(IModelDoc2 Document,string Label)
     {
@@ -61,12 +58,11 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep cut source selections");
         try {
-            object ProfileSource=Data.Profile, PathSource=Data.Path; var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
             int RefType=0; var Face=PathSketch.GetReferenceEntity(ref RefType) as IFace2; Check(Face!=null,"Sweep cut path support missing"); var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Sweep cut support must be planar");
-            Reading["sweep"]=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),"twist_type",Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-                "profile_equalities",new[]{app.IsSame(ProfileSource,Profile),app.IsSame(ProfileSource,ProfileSketch)},
-                "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>new[]{app.IsSame(Item,Path),app.IsSame(Item,PathSketch)}.Concat(PathSegments.Select(Segment=>app.IsSame(Item,Segment))).ToArray()).ToArray(),
-                "path_support",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",Plane.PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed)));
+            var Sweep=SweepDefinitionReading(Data,Profile,Path,true);
+            Sweep["path_support"]=Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
+                "plane_params_m",Plane.PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed));
+            Reading["sweep"]=Sweep;
         } finally { Data.ReleaseSelectionAccess(); }
         return Reading;
     }

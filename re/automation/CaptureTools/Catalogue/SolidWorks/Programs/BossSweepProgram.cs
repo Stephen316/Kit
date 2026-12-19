@@ -46,10 +46,7 @@ public sealed partial class SolidWorksCapture
         var End=Transform(new[]{.030,0.0,0.0},PathSketch.ModelToSketchTransform); var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         Check(Line!=null,"Create straight sweep path"); FixSegment(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"diameter_mm",NumberValue(MapValue(Program["profile"]),"diameter_mm")),"YZ","SweepProfile",false);
-        Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select sweep profile and path with exact marks");
-        var Added=Document.FeatureManager.InsertProtrusionSwept4(false,false,0,false,false,0,0,false,0,0,0,0,false,false,true,0,false,false,0,0);
-        Check(Added!=null && Added.GetTypeName2()=="Sweep" && Added.GetDefinition() is ISweepFeatureData,"Create typed sweep boss");
-        Added.Name="SweepFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        InsertSketchSweep(Document,Profile,Path,"SweepFeature",false,0);
     }
     void BossSweepEdit(IModelDoc2 Document,string Parameter,double Diameter)
     {
@@ -80,12 +77,8 @@ public sealed partial class SolidWorksCapture
             return Result;
         }).ToArray();
         var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep source selections");
-        try {
-            object ProfileSource=Data.Profile, PathSource=Data.Path; var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
-            Reading["sweep"]=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),"twist_type",Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-                "profile_equalities",new[]{app.IsSame(ProfileSource,Profile),app.IsSame(ProfileSource,ProfileSketch)},
-                "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>new[]{app.IsSame(Item,Path),app.IsSame(Item,PathSketch)}.Concat(PathSegments.Select(Segment=>app.IsSame(Item,Segment))).ToArray()).ToArray());
-        } finally { Data.ReleaseSelectionAccess(); }
+        try { Reading["sweep"]=SweepDefinitionReading(Data,Profile,Path,false); }
+        finally { Data.ReleaseSelectionAccess(); }
         return Reading;
     }
 }

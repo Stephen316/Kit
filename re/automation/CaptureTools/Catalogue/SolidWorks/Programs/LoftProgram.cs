@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -49,6 +50,44 @@ public sealed partial class SolidWorksCapture
         foreach(var Segment in Segments) { if(Line) FixSegment(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
         return EndSketch(Document,Sketch,Name);
     }
+    IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
+    {
+        const int FirstMark=8193, SecondMark=16385;
+        const short GlobalInfluence=0, Direction1=0, Direction2=1;
+        const short NoTangency=(short)swTangencyType_e.swTangencyNone;
+        const double TessellationFactor=1;
+        short Type=(short)(Cut?3:0);
+        string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
+            Type,2,0,false,TessellationFactor,true,true,false,true,false,-1,-1,false,-1,false,false,-1,false,-1,true,false,
+            First.Name,FirstMark,Second.Name,SecondMark,
+            new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
+        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        Check(Document.Extension.SelectByID2(First.Name,"SKETCH",0,0,0,false,FirstMark,null,0)
+            && Document.Extension.SelectByID2(Second.Name,"SKETCH",0,0,0,true,SecondMark,null,0)
+            && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==FirstMark
+            && Manager.GetSelectedObjectMark(2)==SecondMark,"Boundary profile selection differs: "+Call);
+        var FeaturesManager=Document.FeatureManager;
+        FeaturesManager.SetNetBlendCurveData(Direction1,0,NoTangency,0,1,true);
+        FeaturesManager.SetNetBlendCurveData(Direction1,1,NoTangency,0,1,true);
+        FeaturesManager.SetNetBlendDirectionData(Direction1,GlobalInfluence,0,false,false);
+        FeaturesManager.SetNetBlendDirectionData(Direction2,GlobalInfluence,0,false,false);
+        var Feature=FeaturesManager.InsertNetBlend2(Type,2,0,false,TessellationFactor,true,true,false,true,false,
+            -1,-1,false,-1,false,false,-1,false,-1,true,false);
+        var Data=Feature==null?null:Feature.GetDefinition() as IBoundaryBossFeatureData;
+        Check(Feature!=null && Feature.GetTypeName2()=="NetBlend" && Data!=null,
+            "Boundary returned "+(Feature==null?"null":Feature.GetTypeName2())+": "+Call);
+        Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
+        try {
+            var Sources=Array(Data.D1Curves); var Profiles=new[]{First,Second};
+            Check(Data.GetCurvesCount(0)==2 && Data.GetCurvesCount(1)==0 && Sources.Length==2 && !Data.IsThinFeature()
+                && Enumerable.Range(0,2).All(Index=>Data.GetGuideTangencyType(0,Index)==NoTangency
+                    && (app.IsSame(Sources[Index],Profiles[Index])==1
+                        || app.IsSame(Sources[Index],Profiles[Index].GetSpecificFeature2())==1)),
+                "Boundary native profiles or controls differ: "+Call);
+        } finally { Data.ReleaseSelectionAccess(); }
+        return Feature;
+    }
+
     void LoftPairBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         string Method=TextValue(MapValue(Program["operation"]),"method"); bool Boundary=TextValue(MapValue(Program["operation"]),"kind")=="boundary_pair"; bool Cut=Method=="cut", Surface=Method=="surface";
@@ -59,29 +98,17 @@ public sealed partial class SolidWorksCapture
         var Plane=Document.FeatureManager.InsertRefPlane(8,Cut?.004:.010,0,0,0,0) as IFeature;
         Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create loft offset plane"); Plane.Name="LoftPlane";
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
-        Document.ClearSelection2(true); Check(First.Select2(false,Boundary?8193:1) && Second.Select2(true,Boundary?16385:1),"Select ordered loft profiles"); IFeature Created=null;
-        var Attempts=new List<string>();
-        // boundary insertion follows the documented examples: a boss net blend, or a surface net blend asked to create a solid, scoped to all bodies with unused thin values at -1; every outcome is reported
-        var Forms=Cut?new[]{new[]{3,1,1}}:Surface?new[]{new[]{2,0,0}}:new[]{new[]{1,1,1},new[]{2,0,1},new[]{0,1,1}};
-        if(Boundary) { foreach(var Contour in new[]{false,true}) foreach(var Form in Forms) foreach(var Data in new[]{true,false}) {
-            short Kind=(short)Form[0];
-            if(Created!=null) break;
-            Document.ClearSelection2(true); bool Picked;
-            if(Contour) { var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager); Func<int,SelectData> Marked=Mark=>{ var Value=(SelectData)Manager.CreateSelectData(); Value.Mark=Mark; return Value; };
-                var A=Array(NativeCast<ISketch>(First.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray(); var B=Array(NativeCast<ISketch>(Second.GetSpecificFeature2()).GetSketchContours()).Cast<ISketchContour>().ToArray();
-                Picked=A.Length==1 && B.Length==1 && A[0].Select2(false,Marked(8193)) && B[0].Select2(true,Marked(16385)); }
-            else Picked=Document.Extension.SelectByID2(First.Name,"SKETCH",0,0,0,false,8193,null,0)
-                && Document.Extension.SelectByID2(Second.Name,"SKETCH",0,0,0,true,16385,null,0);
-            if(Data) { Document.FeatureManager.SetNetBlendCurveData(0,0,0,0,1,true); Document.FeatureManager.SetNetBlendCurveData(0,1,0,0,1,true);
-                Document.FeatureManager.SetNetBlendDirectionData(0,32,0,false,false); Document.FeatureManager.SetNetBlendDirectionData(1,32,0,false,false); }
-            if(Picked) Created=Document.FeatureManager.InsertNetBlend2(Kind,2,0,false,.0001,Form[1]==1,true,true,true,false,-1,-1,false,-1,false,false,-1,false,-1,true,Form[2]==1);
-            Attempts.Add((Contour?"contour":"sketch")+"/"+string.Join("",Form)+"/"+(Data?"data":"bare")+"/"+(Picked?"picked":"unpicked")+"/"+(Created!=null?"made":"none"));
-        } }
-        else if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
-        else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
-        else { Document.InsertLoftRefSurface2(false,false,false,1,0,0); Rebuild(Document); Created=Features(Document).SingleOrDefault(Item=>Item.GetTypeName2()=="BlendRefSurface"); }
-        Check(Created!=null,"Create loft feature returned none for "+(Boundary?"boundary ":"")+Method+" "+string.Join(";",Attempts));
-        Check((Boundary?Created.GetDefinition() is IBoundaryBossFeatureData:Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend")),"Create typed loft feature "+Created.GetTypeName2());
+        Document.ClearSelection2(true);
+        IFeature Created=null;
+        if(Boundary) Created=InsertSolidBoundary(Document,First,Second,Cut);
+        else {
+            Check(First.Select2(false,1) && Second.Select2(true,1),"Select ordered loft profiles");
+            if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
+            else if(Cut) Created=Document.FeatureManager.InsertCutBlend(false,false,false,1,0,0,false,0,0,0,true,true);
+            else { Document.InsertLoftRefSurface2(false,false,false,1,0,0); Rebuild(Document); Created=Features(Document).SingleOrDefault(Item=>Item.GetTypeName2()=="BlendRefSurface"); }
+            Check(Created!=null && Created.GetTypeName2()==(Cut?"BlendCut":Surface?"BlendRefSurface":"Blend"),
+                "Create typed loft feature for "+Method);
+        }
         Created.Name="LoftFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> LoftPairMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

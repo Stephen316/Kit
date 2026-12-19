@@ -37,10 +37,7 @@ public sealed partial class SolidWorksCapture
         var ProfileSketch=BeginSketch(Document,"YZ",null); Start=Transform(new[]{0.0,0.0,0.0},ProfileSketch.ModelToSketchTransform);
         End=Transform(new[]{0.0,.010,0.0},ProfileSketch.ModelToSketchTransform); var ProfileLine=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         Check(ProfileLine!=null,"Create open thin sweep profile"); FixSegment(Document,ProfileLine); var Profile=EndSketch(Document,ProfileSketch,"SweepProfile");
-        Document.ClearSelection2(true); Check(Profile.Select2(false,1) && Path.Select2(true,4),"Select thin sweep profile and path with exact marks");
-        var Added=Document.FeatureManager.InsertProtrusionSwept4(false,false,0,false,false,0,0,true,.001,0,0,0,false,false,true,0,false,false,0,0);
-        Check(Added!=null && Added.GetTypeName2()=="Sweep" && Added.GetDefinition() is ISweepFeatureData,"Create typed thin sweep");
-        Added.Name="ThinSweepFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        InsertSketchSweep(Document,Profile,Path,"ThinSweepFeature",false,.001);
     }
     Dictionary<string,object> ThinSweepMeasure(IModelDoc2 Document,string Label)
     {
@@ -61,12 +58,8 @@ public sealed partial class SolidWorksCapture
         Reading["sweep_profiles"]=Row("profile_fully_defined",ProfileSketch.GetConstrainedStatus()==3,"profile",ProfileSegments.Select(RelationEntity).ToArray(),
             "path_fully_defined",PathSketch.GetConstrainedStatus()==3,"path",PathSegments.Select(RelationEntity).ToArray());
         var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access thin sweep source selections");
-        try {
-            object ProfileSource=Data.Profile, PathSource=Data.Path; var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
-            Reading["sweep"]=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),"thin_type",Data.ThinWallType,"thickness_m",Data.GetWallThickness(true),"twist_type",Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-                "profile_equalities",new[]{app.IsSame(ProfileSource,Profile),app.IsSame(ProfileSource,ProfileSketch)}.Concat(ProfileSegments.Select(Segment=>app.IsSame(ProfileSource,Segment))).ToArray(),
-                "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>new[]{app.IsSame(Item,Path),app.IsSame(Item,PathSketch)}.Concat(PathSegments.Select(Segment=>app.IsSame(Item,Segment))).ToArray()).ToArray());
-        } finally { Data.ReleaseSelectionAccess(); }
+        try { Reading["sweep"]=SweepDefinitionReading(Data,Profile,Path,false); }
+        finally { Data.ReleaseSelectionAccess(); }
         return Reading;
     }
 }
