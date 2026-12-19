@@ -239,16 +239,20 @@ def CheckSketch(CaseValue, Observed):
         if len(Points) != 3 or any(sum(VectorNear(P["position_mm"], ExpectedValue) for P in Points) != 1 for ExpectedValue in Expected):
             raise ValueError("ordinate point identities differ")
         ExpectedIds = {dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Position)), sort_keys=True): Position[0] for Position in Expected}
+        # sketch ordinates report the group type and attach each member to the datum and its own point; the datum member is
+        # driven at zero and the others drive the points the horizontal relations leave free
         Ordinate = [D for D in Owner["dimensions"] if D["dimension_type"] in (1,7)]
-        if len(Ordinate) != 3 or sum(D["dimension_type"] == 7 for D in Ordinate) < 2:
+        if len(Ordinate) != 3 or len(Owner["dimensions"]) != 3:
             raise ValueError("horizontal ordinate dimension roster differs")
+        Datum = dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Expected[0])), sort_keys=True)
         Seen = set()
         for D in Ordinate:
             Ids = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E]
-            if len(Ids) != 1 or Ids[0] not in ExpectedIds or Ids[0] in Seen:
+            Own = [Id for Id in Ids if Id != Datum] or [Datum]
+            if len(Ids) != 2 or Datum not in Ids or len(Own) != 1 or Own[0] not in ExpectedIds or Own[0] in Seen:
                 raise ValueError("ordinate dimension point attachment differs")
-            Seen.add(Ids[0]); Value = ExpectedIds[Ids[0]]
-            if not Near(D["system_value"]*1000, Value) or (Value and D["driven_state"] != 1) or (not Value and D["driven_state"] not in (0,1)):
+            Seen.add(Own[0]); Value = ExpectedIds[Own[0]]
+            if not Near(D["system_value"]*1000, Value) or (Value and D["driven_state"] != 2) or (not Value and D["driven_state"] not in (0,1)):
                 raise ValueError("ordinate reference dimension value or state differs")
     if CaseValue["recipe"] == "dim-driven":
         Diagonals = [D for D in Owner["dimensions"] if D["name"] == "diagonal_mm"]
