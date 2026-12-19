@@ -44,3 +44,20 @@ and point `RepairIntegrate.py --remote` at a local bare repository.
 
 See the [automation register](../../../../../Reference/Research/AutomationSteps.md#solidworks-registry-repair-dispatch)
 for the scope and recorded verification.
+
+## Verification
+
+A Windows smoke run used 360 copied registry measurement files and seeded a
+temporary ledger from two retained native rejection receipts. It copied that
+ledger before invoking the owner retry code. `boundary-boss` and
+`boundary-cut` produced one class ticket for
+`SolidWorksCapture.LoftPairBuild`.
+
+The fake agent introduced a checker regression on the first attempt. The
+gate rejected it. The fallback made a one-file C# edit that compiled and
+preserved all 360 replay outcomes, including 207 passing measurements.
+The integrator repeated both gates and fast-forwarded a local bare remote to
+`3f73a97df048624c2b63bfafb78a322894bb8840`. The owner queued both recipes
+after reading that revision and archived their original rejected receipts.
+A second ledger copy verified one-time recharging from orphaned and exhausted
+states. The test stopped at the charge boundary before invoking native capture.

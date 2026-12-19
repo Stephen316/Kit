@@ -4,13 +4,13 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from RepairTickets import Publish, Read
-from RepairVerification import (OWNER, ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
+from RepairTickets import Identity, Publish, Read
+from RepairVerification import (COAUTHOR, OWNER, ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
                                 Replay, Sha, Snapshot, ValidateDiff, Worktree)
 
 
 def Fetch(args):
-    ref = "refs/kit/repair-owner"
+    ref = "refs/kit/repair-owner/" + Identity([str(args.output), args.remote])
     Git(args.repo, "fetch", "--no-tags", "--no-write-fetch-head", args.remote, "refs/heads/" + OWNER + ":" + ref)
     return Sha(Git(args.repo, "rev-parse", ref).stdout.strip())
 
@@ -51,10 +51,12 @@ def Integrate(args):
                     if Git(tree, "rev-parse", commit + "^").stdout.strip() != base:
                         raise ValueError("accepted repair parent differs from its pinned owner")
                     ValidateDiff(tree, base, commit)
-                    Git(tree, "cherry-pick", "-x", commit)
+                    Git(tree, "cherry-pick", "--no-commit", commit)
                     Compile(tree, scratch, args.interop)
                     replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                     Compare(baseline, replay, row["recipes"], count)
+                    title = Git(tree, "show", "-s", "--format=%s", commit).stdout.strip()
+                    Git(tree, "commit", "-m", title, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
                     revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                     Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
                 except (OSError, ValueError, subprocess.SubprocessError) as error:

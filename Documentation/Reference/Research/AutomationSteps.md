@@ -3189,7 +3189,7 @@ The `loft-thin` and `loft-centerline` qualification routes bind circular source 
 The registry repair handoff belongs to the SOLIDWORKS qualification owner.
 Task `SW-RegistryRepairDispatch` delivers on `fix/repair-dispatch` above owner
 revision `bcbea16ac40c7b398786ba14d45a70d0976a7365`.
-It requires retained registry measurements, Windows capture compilation and
+It uses the retained registry measurements, Windows capture compilation and
 a writable owner remote. Its exit condition is a failing recipe ticket that
 passes isolated agent dispatch, compilation, checker replay, integration and
 one-time retry selection. Native feature acceptance remains in the owner loop.

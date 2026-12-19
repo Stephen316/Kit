@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from RepairTickets import Publish, Read
-from RepairVerification import (ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
+from RepairVerification import (COAUTHOR, ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
                                 Replay, Snapshot, Stage, Worktree)
 
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
@@ -106,7 +106,7 @@ def Attempt(args, repairs, ticket, number):
             if Git(tree, "write-tree").stdout.strip() != staged:
                 raise ValueError("the verified index changed during replay")
             Git(tree, "commit", "-m", f"fix: repair registry failure {identity}",
-                "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+                "-m", COAUTHOR)
             if Git(tree, "rev-parse", "HEAD^{tree}").stdout.strip() != staged:
                 raise ValueError("committed tree differs from the verified index")
             commit = Git(tree, "rev-parse", "HEAD").stdout.strip()
