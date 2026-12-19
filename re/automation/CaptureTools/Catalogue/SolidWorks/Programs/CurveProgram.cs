@@ -79,6 +79,9 @@ public sealed partial class SolidWorksCapture
     IEdge[] WalkSegments(IReferenceCurve Ref,int Count,List<string> Seen,string Tag)
     {
         var Walked=new List<IEdge>(); if(Ref==null) { Seen.Add(Tag+" none"); return Walked.ToArray(); }
+        for(var Edge=Ref.IGetFirstSegment();Edge!=null && Walked.Count<=Count;Edge=Ref.IGetNextSegment()) Walked.Add(Edge);
+        Seen.Add(Tag+" typed walk "+Walked.Count); if(Walked.Count==Count) return Walked.ToArray();
+        Walked.Clear();
         var Batch=Array(Ref.GetSegments()).OfType<IEdge>().ToArray(); Seen.Add(Tag+" batch "+Batch.Length); if(Batch.Length==Count) return Batch;
         for(var Item=Ref.GetFirstSegment();Item!=null && Walked.Count<=Count;Item=Ref.GetNextSegment()) { var Edge=Item as IEdge; Seen.Add(Tag+" walk "+SegmentKind(Item)); if(Edge==null) break; Walked.Add(Edge); }
         return Walked.ToArray();
