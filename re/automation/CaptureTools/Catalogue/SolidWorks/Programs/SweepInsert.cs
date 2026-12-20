@@ -26,22 +26,39 @@ public sealed partial class SolidWorksCapture
             && Manager.GetSelectedObjectMark(2)==4,"Sweep profile/path marks differ: "+Call);
     }
 
-    int[] SweepSourceEqualities(object Source,IFeature Feature)
+    int[] SweepSourceEqualities(object Source,IFeature Feature,List<object> Evidence)
     {
         var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
-        return new[]{app.IsSame(Source,Feature),app.IsSame(Source,Sketch)}
-            .Concat(Array(Sketch.GetSketchSegments()).Select(Segment=>app.IsSame(Source,Segment)==(int)swObjectEquality.swObjectSame
-                ?(int)swObjectEquality.swObjectSame:app.IsSame(Source,NativeCast<ISketchSegment>(Segment).GetCurve()))).ToArray();
+        var Matches=new List<int>{app.IsSame(Source,Feature),app.IsSame(Source,Sketch)};
+        var Segments=new List<int>();
+        var Curves=new List<int?>();
+        foreach(var Segment in Array(Sketch.GetSketchSegments())) {
+            int Same=app.IsSame(Source,Segment);
+            int? Curve=Same==(int)swObjectEquality.swObjectSame?null:(int?)app.IsSame(Source,NativeCast<ISketchSegment>(Segment).GetCurve());
+            Segments.Add(Same);
+            Curves.Add(Curve);
+            Matches.Add(Curve??Same);
+        }
+        var Types=new List<string>();
+        if(Source is IFeature) Types.Add("IFeature");
+        if(Source is ISketch) Types.Add("ISketch");
+        if(Source is ISketchSegment) Types.Add("ISketchSegment");
+        if(Source is ICurve) Types.Add("ICurve");
+        if(Source is IEdge) Types.Add("IEdge");
+        Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"segments",Segments,"curves",Curves));
+        return Matches.ToArray();
     }
 
     Dictionary<string,object> SweepDefinitionReading(ISweepFeatureData Data,IFeature Profile,IFeature Path,bool Cut)
     {
         object ProfileSource=Data.Profile, PathSource=Data.Path;
         var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
+        var ProfileChecks=new List<object>(); var PathChecks=new List<object>();
         var Read=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),
             "twist_type",(int)Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-            "profile_equalities",ProfileSource==null?new int[0]:SweepSourceEqualities(ProfileSource,Profile),
-            "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>SweepSourceEqualities(Item,Path)).ToArray());
+            "profile_equalities",ProfileSource==null?new int[0]:SweepSourceEqualities(ProfileSource,Profile,ProfileChecks),
+            "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>SweepSourceEqualities(Item,Path,PathChecks)).ToArray(),
+            "profile_checks",ProfileChecks,"path_checks",PathChecks);
         if(Cut) Read["cut_option"]=Data.GetCutSweepOption();
         if(Data.IsThinFeature()) {
             Read["thin_type"]=(int)Data.ThinWallType;

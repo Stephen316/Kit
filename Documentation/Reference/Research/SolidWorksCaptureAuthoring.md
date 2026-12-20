@@ -266,3 +266,4 @@ For curve samples and spline derivatives, inspect the
 before interpreting geometric values.
 For parabola length discrepancies, compare the [native speed samples](../../Changes/Research/Supervisor/Runtime/ParabolaLengthEvidence.md)
 with the retained segment measurement before attributing the difference.
+For a sweep source mismatch, inspect the [separate segment and curve comparisons](../../Changes/Research/Supervisor/Runtime/SweepIdentityEvidence.md).
