@@ -50,7 +50,11 @@ def NextDocumentBatch(documents, reports, *, limit=KSolidBatchCases):
         source = Path(row["path"])
         if not source.is_absolute() or source.name != name or source.is_symlink():
             raise ValueError("invalid baseline location")
-        content = source.read_bytes()
+        try:
+            content = source.read_bytes()
+        except OSError as error:
+            failed[key] = f"verified baseline unavailable: {type(error).__name__}"
+            continue
         if sha256(content).hexdigest() != row["sha256"]:
             raise ValueError("baseline changed after capture")
         CheckPrerequisiteSource(source, content, *key, "part")

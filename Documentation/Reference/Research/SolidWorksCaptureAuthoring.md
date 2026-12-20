@@ -231,3 +231,7 @@ Use [explicit sketch controls](../../Changes/Research/Capture/SolidWorks/SketchC
 for qualification cases that share a feature with a primary recipe.
 See [shared feature keys](../../Gotchas/Research/Recipes/Readback/SharedFeatureKeys.md)
 before resuming an older campaign.
+
+For assembly and drawing requests, follow the
+[document planning procedure](../../Changes/Research/Capture/SolidWorks/DocumentDispatch.md)
+and check [document prerequisites](../../Gotchas/Research/Recipes/Readback/DocumentPrerequisites.md).
