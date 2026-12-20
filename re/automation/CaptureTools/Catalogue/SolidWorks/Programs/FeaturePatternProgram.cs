@@ -121,7 +121,7 @@ public sealed partial class SolidWorksCapture
                     "plane_equality",app.IsSame(Data.Plane,Plane)==1 || app.IsSame(Data.Plane,Plane.GetSpecificFeature2())==1,
                     "face_count",Data.GetMirrorFaceCount());
             } finally { Data.ReleaseSelectionAccess(); }
-            return Reading;
+            return FeaturePatternBindings(Reading,Program,Owner);
         }
         var Axis=Tree.Single(Feature=>Feature.Name=="PatternAxis"); var AxisObject=Axis.GetSpecificFeature2() as IRefAxis;
         Check(AxisObject!=null,"Pattern axis is not a native reference axis");
@@ -146,6 +146,22 @@ public sealed partial class SolidWorksCapture
                     "axis_equality",app.IsSame(Data.Axis,AxisObject),"axis_witness",Row("endpoints_m",AxisObject.GetRefAxisParams()));
             } finally { Data.ReleaseSelectionAccess(); }
         }
+        return FeaturePatternBindings(Reading,Program,Owner);
+    }
+
+    Dictionary<string,object> FeaturePatternBindings(Dictionary<string,object> Reading,Dictionary<string,object> Program,IFeature Owner)
+    {
+        var Native=MapValue(Reading["pattern"]);
+        var Bindings=new Dictionary<string,object>();
+        foreach(var Binding in MapValue(Program["bindings"])) {
+            var Contract=MapValue(Binding.Value);
+            string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
+            object Value;
+            Check(OwnerName==Owner.Name,"Pattern binding must belong to the measured feature");
+            Check(Native.TryGetValue(FieldName,out Value) && (Value is int || Value is double),"Pattern binding requires a measured numeric field");
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",Value);
+        }
+        Reading["parameter_bindings"]=Bindings;
         return Reading;
     }
 }
