@@ -131,22 +131,32 @@ public sealed partial class SolidWorksCapture
         try {
             var Extension=Document.Extension;
             var Reference=Extension.GetPersistReference3(Source) as byte[];
-            if(Reference==null || Reference.Length==0) return false;
-            int State;
-            var Resolved=Extension.GetObjectByPersistReference3(Reference,out State) as IFeature;
-            return State==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok
-                && Resolved!=null && Resolved.GetID()==Profile.GetID();
+            if(Reference!=null && Reference.Length>0) {
+                int State;
+                var Resolved=Extension.GetObjectByPersistReference3(Reference,out State) as IFeature;
+                if(State==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok
+                    && Resolved!=null) return Resolved.GetID()==Profile.GetID();
+            }
+        } catch(COMException) { }
+        try {
+            var Actual=Array(Source.GetSketchSegments());
+            var Expected=Array(Sketch.GetSketchSegments());
+            return Actual.Length>0 && Actual.Length==Expected.Length
+                && Expected.All(Item=>Actual.Count(Member=>BoundaryObjectMatches(Document,Member,Item))==1)
+                && Actual.All(Member=>Expected.Count(Item=>BoundaryObjectMatches(Document,Member,Item))==1);
         } catch(COMException) { return false; }
     }
     bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
-        if(!BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch) || Source.GetType()!=Expected.GetType()) return false;
+        if(Source.GetType()!=Expected.GetType()) return false;
+        if(BoundaryObjectMatches(Document,Source,Expected)) return true;
         var ID=Array(Source.GetID()); var ExpectedID=Array(Expected.GetID());
-        return ID.Length==2 && ExpectedID.Length==2 && ID.Select(Convert.ToInt32).SequenceEqual(ExpectedID.Select(Convert.ToInt32));
+        return ID.Length==2 && ExpectedID.Length==2 && ID.Select(Convert.ToInt32).SequenceEqual(ExpectedID.Select(Convert.ToInt32))
+            && BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch);
     }
     bool BoundaryRegionMatches(IModelDoc2 Document,ISketchRegion Region,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
     {
-        if(!BoundarySketchMatches(Document,Region.Sketch,Profile,Sketch) || Segments.Length==0) return false;
+        if(Segments.Length==0) return false;
         var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
         if(Contours.Length==0 || Contours.Any(Contour=>!Contour.IsClosed())) return false;
         var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments()).Cast<ISketchSegment>()).ToArray();
@@ -158,7 +168,8 @@ public sealed partial class SolidWorksCapture
             && ExpectedEdges.All(Expected=>ActualEdges.Count(Item=>BoundaryObjectMatches(Document,Item,Expected))==1)
             && ActualEdges.All(Item=>ExpectedEdges.Count(Expected=>BoundaryObjectMatches(Document,Item,Expected))==1)) return true;
         var Regions=Array(Sketch.GetSketchRegions()).Cast<ISketchRegion>().ToArray();
-        return Contours.Length==1 && Regions.Length==1 && Regions[0].GetEdgesCount()==ActualEdges.Length;
+        return Contours.Length==1 && Regions.Length==1 && Regions[0].GetEdgesCount()==ActualEdges.Length
+            && (BoundaryObjectMatches(Document,Region,Regions[0]) || BoundarySketchMatches(Document,Region.Sketch,Profile,Sketch));
     }
     bool BoundaryProfileMatches(IModelDoc2 Document,object Source,IFeature Profile,ISketch Sketch)
     {
@@ -175,10 +186,10 @@ public sealed partial class SolidWorksCapture
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
         if(Region!=null) return BoundaryRegionMatches(Document,Region,Profile,Sketch,Segments);
         if(Contour!=null) {
-            if(!BoundarySketchMatches(Document,Contour.Sketch,Profile,Sketch)) return false;
             var Members=Array(Contour.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
             return Members.Length>0 && Members.Length==Segments.Length
-                && Segments.All(Expected=>Members.Count(Item=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))==1);
+                && Segments.All(Expected=>Members.Count(Item=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))==1)
+                && Members.All(Item=>Segments.Count(Expected=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))==1);
         }
         if(Segments.Length!=1) return false;
         if(Segment!=null) return BoundarySegmentMatches(Document,Segment,Segments[0],Profile,Sketch);
