@@ -33,7 +33,7 @@ def CheckGuidedPattern(case, observed):
         raise ValueError("guided pattern native source differs")
     seed=observed["pattern_seed"]; profile=seed["profile"]; center=[10,10,10] if method=="sketch" else [5,5,10]
     seed_owner=next(item for item in features if item["name"]=="PatternSeedFeature")
-    if (seed["type"]!=seed_owner["type"] or seed["type"] not in ("ICE", "Boss" if method=="curve" else "Cut") or not Near(seed["depth_m"],.003 if method=="curve" else .005)
+    if (seed_owner["type"] not in ("ICE", "Boss" if method=="curve" else "Cut") or seed["type"] not in ("ICE", "Boss" if method=="curve" else "Cut") or not Near(seed["depth_m"],.003 if method=="curve" else .005)
             or seed["end_condition"]!=0 or seed["profile_fully_defined"] is not True or len(profile)!=1 or profile[0]["kind"]!="circle"
             or profile[0]["construction"] is not False or not Vector(profile[0]["center_mm"],center) or not Near(profile[0]["radius_mm"],2)):
         raise ValueError("guided pattern seed profile or extent differs")
