@@ -15,6 +15,12 @@ def CheckFeatureInsert(case, observed):
         raise ValueError("SOLIDWORKS inserted definition readback roster differs")
     for name, argument in operation["readback"].items():
         expected = operation["arguments"][argument] if isinstance(argument, str) else argument
+        if (operation["owner"] == "IFeatureManager"
+                and operation["member"] == "InsertRuledSurfaceFromEdge2"
+                and name == "Type" and argument == "Type"):
+            if type(expected) is not int or expected not in range(5):
+                raise ValueError("SOLIDWORKS ruled surface insertion type is invalid")
+            expected += 1
         actual = definitions[name]
         equal = actual == expected and type(actual) is type(expected)
         if type(expected) is float:
