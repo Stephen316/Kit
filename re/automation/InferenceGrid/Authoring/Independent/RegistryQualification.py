@@ -295,7 +295,8 @@ def Retire(db, scope, plans=None):
     repairs = RepairRetries(db, scope)
     rejected = {r for (r,) in db.execute("select recipe from charge where status='rejected'")}
     retry = set()
-    for recipe in sorted(rejected | repairs.keys()):
+    outstanding = {r for (r,) in db.execute("select distinct recipe from charge where status='charged'")}
+    for recipe in sorted((rejected | repairs.keys()) - outstanding):
         if recipe in scope["preflight_held"] or plans is not None and recipe not in plans:
             continue
         folder = scope["output"] / "Captures" / recipe
