@@ -203,17 +203,24 @@ public sealed partial class SolidWorksCapture
                 doc.SketchAddConstraints("sgFIXED");
                 doc.ClearSelection2(true);
             }
-            if (sketch.Is3D())
+            // IRelationManager.AddRelation disconnects SOLIDWORKS; the selection route is the stable way to add a fix.
+            Action<Func<bool>, string> fix = (select, label) =>
             {
-                foreach (var segment in segments)
-                    if (segment.Status == under)
-                        Check(sketch.RelationManager.AddRelation(new object[] { segment }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
-                            "Fix free 3D sketch segment " + Json.Serialize(segment.GetID()));
-                foreach (var point in points)
-                    if (point.Status == under)
-                        Check(sketch.RelationManager.AddRelation(new object[] { point }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
-                            "Fix free 3D sketch point " + Json.Serialize(point.GetID()));
-            }
+                doc.ClearSelection2(true);
+                Check(select(), label);
+                doc.SketchAddConstraints("sgFIXED");
+                doc.ClearSelection2(true);
+            };
+            Action<string> residual = label =>
+            {
+                if (sketch.GetConstrainedStatus() != (int)swConstrainedStatus_e.swUnderConstrained) return;
+                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => item.Status == under).ToArray())
+                    fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => item.Status == under).ToArray())
+                    fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
+            };
+            if (sketch.Is3D())
+                residual("free 3D");
             else if (segments.Length + points.Length != 0)
             {
                 foreach (var segment in segments)
@@ -226,14 +233,8 @@ public sealed partial class SolidWorksCapture
                 doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
                     UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
                     VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
-                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>())
-                    if (segment.Status == under)
-                        Check(sketch.RelationManager.AddRelation(new object[] { segment }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
-                            "Fix residual sketch segment " + Json.Serialize(segment.GetID()));
-                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>())
-                    if (point.Status == under)
-                        Check(sketch.RelationManager.AddRelation(new object[] { point }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
-                            "Fix residual sketch point " + Json.Serialize(point.GetID()));
+                doc.ClearSelection2(true);
+                residual("residual");
             }
         }
         catch (COMException error)
