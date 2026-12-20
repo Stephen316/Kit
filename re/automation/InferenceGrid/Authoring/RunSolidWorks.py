@@ -40,7 +40,6 @@ if job.get("inputs"):
     Runner(root,config["revision"])
     data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
                runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"))
-    Runner(root,config["revision"])
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",

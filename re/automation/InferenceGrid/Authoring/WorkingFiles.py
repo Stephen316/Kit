@@ -1072,10 +1072,18 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 report["held_case_bindings"] = BindHeld(run,learning,reader,current_challenge)
         except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as exc:
             errors["held case bindings"] = str(exc)
-    report["state"] = "held" if errors else "research"
-    Save(index, report)
     Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
                               for key, reason in errors.items()])
+    if catalogue is not None:
+        if Hash(Path(reader["scalar_catalogue"])) != reader["scalar_catalogue_sha256"]:
+            raise ValueError("scalar catalogue changed during working read")
+        CheckHistory(reader["scalar_catalogue"], catalogue)
+    if runner_revision:
+        from WorkingResume import Runner
+        Runner(Path(__file__).resolve().parents[4], runner_revision)
+        report["verified_runner_revision"] = runner_revision
+    report["state"] = "held" if errors else "research"
+    Save(index, report)
     return report
 
 

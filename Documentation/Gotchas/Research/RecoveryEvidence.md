@@ -1,0 +1,15 @@
+# Preserving a first-phase witness
+
+Recovery used to retain the first record while moving the whole witness directory.
+A second attempt could then lose the file referenced by its own baseline. Pin that
+file with the first-phase evidence and archive the remaining children separately.
+
+In batch `8e6b7efa6491447d`, both sweep recipes failed after mark checks and
+before insertion. The shared predicate discarded the comparisons and could skip
+the path. Inspect both comparison lists before attributing failure to either pick.
+
+A working-file run previously published a research index before checking the
+runner revision. A supervised handoff during the 12-file replay left that index
+on disk when the final check failed. Require the verified revision in addition
+to terminal state. An earlier index or a strict checkpoint alone does not prove
+that a working run finished.

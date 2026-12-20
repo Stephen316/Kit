@@ -22,9 +22,19 @@ public sealed partial class SolidWorksCapture
             && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0);
         Check(Selected && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==1
             && Manager.GetSelectedObjectMark(2)==4,"Sweep profile/path marks differ: "+Call);
-        Check(SweepSourceEqualities(Manager.GetSelectedObject6(1,1),Profile,new List<object>()).Contains(1)
-            && SweepSourceEqualities(Manager.GetSelectedObject6(1,4),Path,new List<object>()).Contains(1),
-            "Sweep selected objects differ: "+Call);
+        VerifySweepPicks(Manager,Profile,Path,Call);
+    }
+
+    void VerifySweepPicks(ISelectionMgr Manager,IFeature Profile,IFeature Path,string Call)
+    {
+        var Profiles=new List<object>();
+        var Paths=new List<object>();
+        var ProfileMatches=SweepSourceEqualities(Manager.GetSelectedObject6(1,1),Profile,Profiles);
+        var PathMatches=SweepSourceEqualities(Manager.GetSelectedObject6(1,4),Path,Paths);
+        Check(ProfileMatches.Contains(1) && PathMatches.Contains(1),
+            "Sweep selected objects differ: "+Json.Serialize(Row(
+                "profile_match",ProfileMatches.Contains(1),"path_match",PathMatches.Contains(1),
+                "profile_mark_1",Profiles,"path_mark_4",Paths))+" "+Call);
     }
 
     int[] SweepSourceEqualities(object Source,IFeature Feature,List<object> Evidence)

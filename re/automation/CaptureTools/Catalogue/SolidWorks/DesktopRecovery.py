@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
 from hashlib import sha256
+import json
+import re
 from pathlib import Path
 from secrets import token_hex
 
@@ -45,6 +47,7 @@ class DesktopGroup:
             self.sources[configuration]=sha256(configuration.read_bytes()).hexdigest()
             self.directories.append((output,directory))
         self.baselines={}
+        self.witnesses={}
         self.failures=[]
 
     def check_sources(self):
@@ -55,15 +58,45 @@ class DesktopGroup:
             if path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=pin:
                 raise ValueError('catalogue recovery source changed')
 
+    def check_witnesses(self):
+        for path,(size,digest) in self.witnesses.items():
+            parent=path.parent
+            if (parent.is_symlink() or parent.is_junction() or not parent.is_dir()
+                or parent.resolve(strict=True)!=parent or path.is_symlink() or path.is_junction()
+                or not path.is_file() or path.resolve(strict=True)!=path
+                or path.stat().st_size!=size or sha256(path.read_bytes()).hexdigest()!=digest):
+                raise ValueError('catalogue first-phase curve witness changed')
+
     def capture_pins(self):
         pins={}
+        witnesses={}
         for output,directory in self.directories:
             recipe=directory.name
-            for path in (directory/(recipe+'-solidworks-baseline-a.SLDPRT'),directory/'first.json',
+            record=directory/'first.json'
+            if record.is_symlink():
+                raise ValueError('catalogue first-phase evidence is linked')
+            first_bytes=record.read_bytes()
+            pins[record]=sha256(first_bytes).hexdigest()
+            for path in (directory/(recipe+'-solidworks-baseline-a.SLDPRT'),
                          output/'first-owner.json',output/'first-native.json'):
                 if path.is_symlink():
                     raise ValueError('catalogue first-phase evidence is linked')
                 pins[path]=sha256(path.read_bytes()).hexdigest()
+            if b'"curve_segment_snapshot"' in first_bytes:
+                try:
+                    save=json.loads(first_bytes)['observations']['baseline']['curve_segment_snapshot']['save']
+                    name=save['file']
+                    size=save['size_bytes']
+                    digest=save['sha256']
+                except (KeyError,TypeError,ValueError) as error:
+                    raise ValueError('invalid first-phase curve witness in '+str(record)) from error
+                if (not isinstance(name,str) or not re.fullmatch(r'[0-9a-f]{16}\.SLDPRT',name)
+                    or type(size) is not int or size<=0
+                    or not isinstance(digest,str)):
+                    raise ValueError('catalogue first-phase curve witness identity differs')
+                path=directory/'curve-witnesses'/name
+                witnesses[path]=(size,digest)
+                pins[path]=digest
             timing=output/'first-timings.json'
             if timing.exists():
                 pins[timing]=sha256(timing.read_bytes()).hexdigest()
@@ -76,10 +109,14 @@ class DesktopGroup:
                     self.sources[path]=item['sha256']
                 else:
                     pins[path]=item['sha256']
+        self.witnesses=witnesses
+        self.check_witnesses()
         self.baselines=pins
 
     def archive(self,phase):
         self.check_sources()
+        if phase=='second':
+            self.check_witnesses()
         archive=self.session.root/('f-'+token_hex(4))
         archive.mkdir()
         moved=[]
@@ -88,7 +125,18 @@ class DesktopGroup:
             if directory.exists():
                 if directory.is_symlink() or directory.is_junction() or directory.resolve().parent!=output.resolve():
                     raise ValueError('catalogue recovery recipe directory changed ownership')
-                candidates=[directory] if phase=='first' else [path for path in directory.iterdir() if path not in self.baselines]
+                if phase=='first':
+                    candidates=[directory]
+                else:
+                    for path in directory.iterdir():
+                        if path in self.baselines:
+                            continue
+                        if any(witness.parent==path for witness in self.witnesses):
+                            if path.is_symlink() or path.is_junction() or not path.is_dir():
+                                raise ValueError('catalogue recovery witness directory changed ownership')
+                            candidates.extend(child for child in path.iterdir() if child not in self.baselines)
+                        else:
+                            candidates.append(path)
             candidates.extend(output/(stage+suffix) for stage in (('first','second') if phase=='first' else ('second',))
                               for suffix in ('-owner.json','-native.json','-timings.json'))
             target=archive/str(index)
@@ -99,6 +147,9 @@ class DesktopGroup:
                 if path.is_symlink() or path.is_junction() or (path.is_dir() and any(child.is_symlink() or child.is_junction() for child in path.rglob('*'))):
                     raise ValueError('catalogue recovery refuses linked artifacts')
                 destination=target/path.name
+                if path.parent.name=='curve-witnesses':
+                    destination=target/'curve-witnesses'/path.name
+                    destination.parent.mkdir(exist_ok=True)
                 path.rename(destination)
                 moved.append({'from':str(path),'to':str(destination)})
         write_private(archive/'Recovery.json',{'manifest':str(self.path),'phase':phase,'attempts':self.attempts,
@@ -108,6 +159,8 @@ class DesktopGroup:
     def run(self,phase):
         while True:
             self.check_sources()
+            if phase=='second':
+                self.check_witnesses()
             if phase=='second' and (not self.baselines or any(not path.exists() or path.is_symlink()
                 or sha256(path.read_bytes()).hexdigest()!=pin for path,pin in self.baselines.items())):
                 raise ValueError('catalogue verifier inputs changed before owned launch')
@@ -138,6 +191,7 @@ class DesktopGroup:
                 self.archive('first' if phase=='first' or changed else 'second')
                 if changed:
                     self.baselines={}
+                    self.witnesses={}
                     self.run('first')
                 continue
             self.check_sources()
@@ -148,7 +202,9 @@ class DesktopGroup:
                         receipt.write((folder/(phase+suffix)).read_bytes())
             if phase=='first':
                 self.capture_pins()
-            elif any(not path.exists() or path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=pin
+            else:
+                self.check_witnesses()
+            if phase=='second' and any(not path.exists() or path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=pin
                      for path,pin in self.baselines.items()):
                 raise ValueError('catalogue successful verifier changed its first-phase evidence')
             write_private(self.path.with_suffix('.Recovery.json'),{'status':phase+'-completed','attempts':self.attempts,
