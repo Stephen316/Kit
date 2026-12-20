@@ -14,27 +14,40 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
-    void SelectSweepSources(IModelDoc2 Document,IFeature Profile,IFeature Path,bool Cut,string Call)
+    void SelectSweepSources(IModelDoc2 Document,IFeature Profile,IFeature Path,string Call)
     {
         Document.ClearSelection2(true);
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        bool Selected=Cut
-            ? Profile.Select2(false,1) && Path.Select2(true,4)
-            : Document.Extension.SelectByID2(Profile.Name,"SKETCH",0,0,0,false,1,null,0)
-                && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0);
+        bool Selected=Document.Extension.SelectByID2(Profile.Name,"SKETCH",0,0,0,false,1,null,0)
+            && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0);
         Check(Selected && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==1
             && Manager.GetSelectedObjectMark(2)==4,"Sweep profile/path marks differ: "+Call);
+        Check(SweepSourceEqualities(Manager.GetSelectedObject6(1,1),Profile,new List<object>()).Contains(1)
+            && SweepSourceEqualities(Manager.GetSelectedObject6(1,4),Path,new List<object>()).Contains(1),
+            "Sweep selected objects differ: "+Call);
     }
 
     int[] SweepSourceEqualities(object Source,IFeature Feature,List<object> Evidence)
     {
+        if(Source==null) return new int[0];
         var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
-        var Matches=new List<int>{app.IsSame(Source,Feature),app.IsSame(Source,Sketch)};
+        int FeatureEquality=app.IsSame(Source,Feature), SketchEquality=app.IsSame(Source,Sketch);
+        var Matches=new List<int>{FeatureEquality,SketchEquality};
+        IFeature SourceFeature=Source as IFeature;
+        if(Source is ISketchSegment) SourceFeature=(Source as ISketchSegment).GetSketch() as IFeature;
+        if(Source is ISketchContour) SourceFeature=(Source as ISketchContour).Sketch as IFeature;
+        if(Source is ISketchRegion) SourceFeature=(Source as ISketchRegion).Sketch as IFeature;
+
+        int? SourceId=SourceFeature==null?(int?)null:SourceFeature.GetID();
+        int FeatureId=Feature.GetID();
+        if(SourceId.HasValue) Matches.Add(SourceId.Value==FeatureId?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame);
+        var Edge=Source as IEdge;
+        object SourceCurve=Edge==null?Source:Edge.GetCurve();
         var Segments=new List<int>();
         var Curves=new List<int?>();
         foreach(var Segment in Array(Sketch.GetSketchSegments())) {
             int Same=app.IsSame(Source,Segment);
-            int? Curve=Same==(int)swObjectEquality.swObjectSame?null:(int?)app.IsSame(Source,NativeCast<ISketchSegment>(Segment).GetCurve());
+            int? Curve=Same==(int)swObjectEquality.swObjectSame || SourceCurve==null?null:(int?)app.IsSame(SourceCurve,NativeCast<ISketchSegment>(Segment).GetCurve());
             Segments.Add(Same);
             Curves.Add(Curve);
             Matches.Add(Curve??Same);
@@ -45,26 +58,55 @@ public sealed partial class SolidWorksCapture
         if(Source is ISketchSegment) Types.Add("ISketchSegment");
         if(Source is ICurve) Types.Add("ICurve");
         if(Source is IEdge) Types.Add("IEdge");
-        Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"segments",Segments,"curves",Curves));
+        if(Source is ISketchContour) Types.Add("ISketchContour");
+        if(Source is ISketchRegion) Types.Add("ISketchRegion");
+        if(Source is IFace2) Types.Add("IFace2");
+        Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"feature_equality",FeatureEquality,"sketch_equality",SketchEquality,"source_feature_id",SourceId,"expected_feature_id",FeatureId,"segments",Segments,"curves",Curves));
         return Matches.ToArray();
     }
 
-    Dictionary<string,object> SweepDefinitionReading(ISweepFeatureData Data,IFeature Profile,IFeature Path,bool Cut)
+    int[][] SweepSourceReadings(object Source,IFeature Feature,ISelectionMgr Selection,int Mark,List<object> Checks)
     {
-        object ProfileSource=Data.Profile, PathSource=Data.Path;
-        var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
-        var ProfileChecks=new List<object>(); var PathChecks=new List<object>();
-        var Read=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),
-            "twist_type",(int)Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-            "profile_equalities",ProfileSource==null?new int[0]:SweepSourceEqualities(ProfileSource,Profile,ProfileChecks),
-            "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>SweepSourceEqualities(Item,Path,PathChecks)).ToArray(),
-            "profile_checks",ProfileChecks,"path_checks",PathChecks);
-        if(Cut) Read["cut_option"]=Data.GetCutSweepOption();
-        if(Data.IsThinFeature()) {
-            Read["thin_type"]=(int)Data.ThinWallType;
-            Read["thickness_m"]=Data.GetWallThickness(true);
-        }
-        return Read;
+        var Items=Source is System.Array?Array(Source):new[]{Source};
+        var DefinitionChecks=new List<object>(); var MarkedChecks=new List<object>();
+        var Definition=Items.Select(Item=>SweepSourceEqualities(Item,Feature,DefinitionChecks)).ToArray();
+        var Marked=Enumerable.Range(1,Selection.GetSelectedObjectCount2(Mark))
+            .Select(Index=>SweepSourceEqualities(Selection.GetSelectedObject6(Index,Mark),Feature,MarkedChecks)).ToArray();
+        bool DefinitionMatches=Definition.Length>0 && Definition.All(Matches=>Matches.Contains(1));
+        bool MarkedMatches=Marked.Length>0 && Marked.All(Matches=>Matches.Contains(1));
+        Checks.Add(Row("definition",DefinitionChecks,"definition_equalities",Definition,
+            "marked",MarkedChecks,"marked_equalities",Marked,"mark",Mark,
+            "identity_source",DefinitionMatches?"definition":MarkedMatches?"access_selections":"unmatched"));
+        return DefinitionMatches?Definition:MarkedMatches?Marked:Definition;
+    }
+
+    Dictionary<string,object> SweepDefinitionReading(IModelDoc2 Document,IFeature Owner,IFeature Profile,IFeature Path,bool Cut,
+        bool Surface=false,Action<Dictionary<string,object>> Extra=null)
+    {
+        Document.ClearSelection2(true);
+        var Data=Owner.GetDefinition() as ISweepFeatureData;
+        Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep source selections");
+        try {
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            var ProfileChecks=new List<object>(); var PathChecks=new List<object>();
+            var ProfileMatches=SweepSourceReadings(Data.Profile,Profile,Selection,1,ProfileChecks);
+            var PathMatches=SweepSourceReadings(Data.Path,Path,Selection,4,PathChecks);
+            var Read=Row("circular_profile",Data.CircularProfile,
+                "twist_type",(int)Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
+                "profile_equalities",ProfileMatches.Length>0 && ProfileMatches.All(Matches=>Matches.Contains(1))
+                    ?ProfileMatches.SelectMany(Matches=>Matches).ToArray():new int[0],
+                "path_equalities",PathMatches,"profile_checks",ProfileChecks,"path_checks",PathChecks);
+            if(Cut) Read["cut_option"]=Data.GetCutSweepOption();
+            if(!Surface) {
+                Read["thin"]=Data.IsThinFeature();
+                if(Data.IsThinFeature()) {
+                    Read["thin_type"]=(int)Data.ThinWallType;
+                    Read["thickness_m"]=Data.GetWallThickness(true);
+                }
+            }
+            if(Extra!=null) Extra(Read);
+            return Read;
+        } finally { Data.ReleaseSelectionAccess(); }
     }
 
     void InsertSketchSweep(IModelDoc2 Document,IFeature Profile,IFeature Path,string Name,bool Cut,double Thickness)
@@ -74,61 +116,47 @@ public sealed partial class SolidWorksCapture
         const int OneDirection=(int)swThinWallType_e.swThinWallOneDirection;
         bool Thin=Thickness>0;
         var Manager=Document.FeatureManager;
-        const int PathDirection=(int)swSweepDirection_e.swSweepDirection1;
-        const int BossDefinition=(int)swFeatureNameID_e.swFmSweep;
-        string Call=Cut
-            ? ProgramCall("IFeatureManager.InsertCutSwept5","object-selected sketch cut",Profile.Name,1,Path.Name,4,
-                false,false,Follow,false,false,NoTangency,NoTangency,Thin,Thickness,0,OneDirection,0,
-                false,true,0,false,false,false,false,false,0,PathDirection)
-            : ProgramCall("IFeatureManager.CreateFeature","selected sketch sweep",
-                BossDefinition,Thin,Thickness,Follow,OneDirection,Profile.Name,1,Path.Name,4);
+        int DefinitionId=(int)(Cut?swFeatureNameID_e.swFmSweepCut:swFeatureNameID_e.swFmSweep);
+        bool Merge=!Cut && Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Length==0;
+        string Call=ProgramCall("IFeatureManager.CreateFeature","selected sketch sweep",
+            DefinitionId,Thin,Thickness,Follow,OneDirection,Merge,Profile.Name,1,Path.Name,4);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
-        SelectSweepSources(Document,Profile,Path,Cut,Call);
-        IFeature Added;
-        if(Cut) {
-            Added=Manager.InsertCutSwept5(false,false,Follow,false,false,NoTangency,NoTangency,
-                Thin,Thickness,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection);
-        } else {
-            var Definition=Manager.CreateDefinition(BossDefinition) as ISweepFeatureData;
-            Check(Definition!=null,"Create sweep definition: "+Call);
-            Definition.CircularProfile=false;
-            Definition.AlignWithEndFaces=false;
-            Definition.TwistControlType=(short)Follow;
-            Definition.StartTangencyType=(short)NoTangency;
-            Definition.EndTangencyType=(short)NoTangency;
-            Definition.ThinFeature=Thin;
-            if(Thin) {
-                Definition.ThinWallType=(short)OneDirection;
-                Definition.SetWallThickness(true,Thickness);
-            }
-            Definition.FeatureScope=true;
-            Definition.AutoSelect=true;
-            Definition.Merge=false;
-            Added=Manager.CreateFeature(Definition);
+        SelectSweepSources(Document,Profile,Path,Call);
+        var Definition=Manager.CreateDefinition(DefinitionId) as ISweepFeatureData;
+        Check(Definition!=null,"Create sweep definition: "+Call);
+        Definition.CircularProfile=false;
+        Definition.TangentPropagation=false;
+        Definition.AlignWithEndFaces=false;
+        Definition.TwistControlType=(short)Follow;
+        Definition.PathAlignmentType=NoTangency;
+        Definition.MaintainTangency=false;
+        Definition.AdvancedSmoothing=false;
+        Definition.StartTangencyType=(short)NoTangency;
+        Definition.EndTangencyType=(short)NoTangency;
+        Definition.ThinFeature=Thin;
+        if(Thin) {
+            Definition.SetWallThickness(true,Thickness);
+            Definition.ThinWallType=(short)OneDirection;
         }
+        Definition.FeatureScope=true;
+        Definition.AutoSelect=true;
+        Definition.MergeSmoothFaces=true;
+        if(!Cut) Definition.Merge=Merge;
+        IFeature Added=Manager.CreateFeature(Definition);
         var NewTypes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).Select(Feature=>Feature.GetTypeName2()).ToArray();
         Check(Added!=null,"Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call);
         Check(Added.GetTypeName2()==(Cut?"SweepCut":"Sweep"),
             "Sweep returned type "+Added.GetTypeName2()+", new types "+string.Join(",",NewTypes)+": "+Call);
-        if(Cut) {
-            Check(Added.GetDefinition() is ISweepFeatureData,"Read sweep cut definition: "+Call);
-            Added.Name=Name;
-            Document.ClearSelection2(true);
-            Rebuild(Document);
-        }
-        var Data=Added.GetDefinition() as ISweepFeatureData;
-        Check(Data!=null,"Read sweep definition: "+Call);
-        Check(Data.AccessSelections(Document,null),"Access sweep definition: "+Call);
-        try {
-            var Read=SweepDefinitionReading(Data,Profile,Path,Cut);
-            var PathMatches=(int[][])Read["path_equalities"];
-            Check(!(bool)Read["circular_profile"] && (bool)Read["thin"]==Thin && (int)Read["twist_type"]==Follow
-                && Math.Abs((double)Read["twist_angle"])<1e-8 && ((int[])Read["profile_equalities"]).Contains(1)
-                && PathMatches.Length==1 && PathMatches[0].Contains(1)
-                && (!Cut || (int)Read["cut_option"]==(int)swCutSweepOption_e.swProfileSweep)
-                && (!Thin || (int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8),
-                "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);
-        } finally { Data.ReleaseSelectionAccess(); }
-        if(!Cut) { Added.Name=Name; Document.ClearSelection2(true); Rebuild(Document); }
+        Added.Name=Name;
+        Document.ClearSelection2(true);
+        Rebuild(Document);
+        var Read=SweepDefinitionReading(Document,Added,Profile,Path,Cut);
+        var PathMatches=(int[][])Read["path_equalities"];
+        Check(!(bool)Read["circular_profile"] && (bool)Read["thin"]==Thin && (int)Read["twist_type"]==Follow
+            && Math.Abs((double)Read["twist_angle"])<1e-8 && ((int[])Read["profile_equalities"]).Contains(1)
+            && PathMatches.Length>0 && PathMatches.All(Matches=>Matches.Contains(1))
+            && (!Cut || (int)Read["cut_option"]==(int)swCutSweepOption_e.swProfileSweep)
+            && (!Thin || (int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8),
+            "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);
     }
 }

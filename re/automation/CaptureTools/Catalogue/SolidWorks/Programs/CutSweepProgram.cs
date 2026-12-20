@@ -56,14 +56,11 @@ public sealed partial class SolidWorksCapture
             var P=(double[])Item.Surface.CylinderParams; return Row("area_mm2",Item.Face.GetArea()*1e6,"owner_equality",app.IsSame(Item.Face.GetFeature(),Owner),
                 "axis_point_mm",P.Take(3).Select(Value=>Value*1000).ToArray(),"axis",P.Skip(3).Take(3).ToArray(),"radius_mm",P[6]*1000);
         }).ToArray();
-        var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep cut source selections");
-        try {
+        Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,true,false,Sweep=> {
             int RefType=0; var Face=PathSketch.GetReferenceEntity(ref RefType) as IFace2; Check(Face!=null,"Sweep cut path support missing"); var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Sweep cut support must be planar");
-            var Sweep=SweepDefinitionReading(Data,Profile,Path,true);
             Sweep["path_support"]=Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",Plane.PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed));
-            Reading["sweep"]=Sweep;
-        } finally { Data.ReleaseSelectionAccess(); }
+        });
         return Reading;
     }
 }

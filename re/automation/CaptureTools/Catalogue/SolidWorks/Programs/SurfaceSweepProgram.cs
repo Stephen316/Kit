@@ -61,13 +61,7 @@ public sealed partial class SolidWorksCapture
         Reading["surface"]=Row("bounds_mm",MirrorBounds(Body),"face_count",Faces.Length,"edge_count",Edges.Length,"area_mm2",Face.GetArea()*1e6,
             "normal",Face.Normal,"plane_params_m",Plane.PlaneParams,"face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray());
-        var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access surface sweep source selections");
-        try {
-            object ProfileSource=Data.Profile, PathSource=Data.Path; var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
-            Reading["sweep"]=Row("circular_profile",Data.CircularProfile,"twist_type",Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
-                "profile_equalities",new[]{app.IsSame(ProfileSource,Profile),app.IsSame(ProfileSource,ProfileSketch)}.Concat(ProfileSegments.Select(Segment=>app.IsSame(ProfileSource,Segment))).ToArray(),
-                "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>new[]{app.IsSame(Item,Path),app.IsSame(Item,PathSketch)}.Concat(PathSegments.Select(Segment=>app.IsSame(Item,Segment))).ToArray()).ToArray());
-        } finally { Data.ReleaseSelectionAccess(); }
+        Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,false,true);
         return Reading;
     }
 }

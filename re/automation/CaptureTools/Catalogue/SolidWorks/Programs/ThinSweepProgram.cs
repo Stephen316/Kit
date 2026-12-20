@@ -57,9 +57,7 @@ public sealed partial class SolidWorksCapture
         var ProfileSegments=Array(ProfileSketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray(); var PathSegments=Array(PathSketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
         Reading["sweep_profiles"]=Row("profile_fully_defined",ProfileSketch.GetConstrainedStatus()==3,"profile",ProfileSegments.Select(RelationEntity).ToArray(),
             "path_fully_defined",PathSketch.GetConstrainedStatus()==3,"path",PathSegments.Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access thin sweep source selections");
-        try { Reading["sweep"]=SweepDefinitionReading(Data,Profile,Path,false); }
-        finally { Data.ReleaseSelectionAccess(); }
+        Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,false);
         return Reading;
     }
 }

@@ -76,9 +76,7 @@ public sealed partial class SolidWorksCapture
             else Result["kind"]="other";
             return Result;
         }).ToArray();
-        var Data=Owner.GetDefinition() as ISweepFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep source selections");
-        try { Reading["sweep"]=SweepDefinitionReading(Data,Profile,Path,false); }
-        finally { Data.ReleaseSelectionAccess(); }
+        Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,false);
         return Reading;
     }
 }
