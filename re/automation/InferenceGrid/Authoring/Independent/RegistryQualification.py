@@ -430,6 +430,7 @@ def Charge(db, scope, batch):
         Require(used + len(batch) <= scope["budget"], "registry allowance exhausted")
         for recipe, role, case in batch:
             db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", time.time()))
+        Publish(scope["output"] / "ScalarExposurePending.json", dict(owner=scope["revision"], pid=os.getpid()))
 
 
 # one parallel native batch with per case receipts
@@ -1244,6 +1245,8 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
                 state = "stopped"
         scope["progress"] = (plans, held.copy(), crashes.copy(), state)
         Summary(scope, plans, results, state)
+        if state == "drained" and not db.execute("select 1 from charge where status='charged' limit 1").fetchone():
+            (scope["output"] / "ScalarExposurePending.json").unlink(missing_ok=True)
     if tickets and state == "capturing":
         Tickets(db, scope, plans, results)
 

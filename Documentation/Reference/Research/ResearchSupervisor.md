@@ -809,3 +809,4 @@ The [ordered sketch relation observations](../../Changes/Research/Capture/SolidW
 [Desktop capacity admission](../../Changes/Research/Supervisor/Runtime/RegistryCapacityAdmission.md) checks each batch before the owner charges cases. A timeout leaves the ledger unchanged.
 
 Keep [scalar source history](../../Changes/Research/Readers/SolidWorks/Readback/ScalarSourceHistory.md) with the registry output when retaining or restoring capture evidence.
+Preserve the [pending capture marker](../../Changes/Research/Supervisor/Runtime/PendingScalarHistory.md) until the owner drains and reconciles unreported part saves.

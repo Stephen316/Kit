@@ -139,6 +139,16 @@ def History(output, current):
         return [row[0] for row in db.execute("select digest from sources order by digest")]
 
 
+def RequirePublished(root):
+    try:
+        (root / "ScalarExposurePending.json").lstat()
+    except FileNotFoundError:
+        return
+    except OSError as exc:
+        raise ValueError("scalar capture history unavailable") from exc
+    raise ValueError("pending scalar capture history, republish after drain")
+
+
 def CheckHistory(catalogue_path, catalogue):
     path = Path(catalogue_path).absolute()
     if path.parent.parent.name != "Scalars":
@@ -146,6 +156,7 @@ def CheckHistory(catalogue_path, catalogue):
             raise ValueError("scalar catalogue outside its registry")
         return
     root = path.parents[2]
+    RequirePublished(root)
     database = root / "ScalarExposure.sqlite3"
     seal = root / "ScalarExposure.json"
     if not database.exists() and not seal.exists() and "exposure_checkpoint" not in catalogue:
@@ -157,5 +168,6 @@ def CheckHistory(catalogue_path, catalogue):
         with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
             if Checkpoint(db) != checkpoint:
                 raise ValueError("unpublished scalar source history")
+        RequirePublished(root)
     except (OSError, sqlite3.Error) as exc:
         raise ValueError("scalar source history unavailable") from exc
