@@ -56,7 +56,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
     }
 
-    IFeature InsertDirectChamfer(IModelDoc2 Document,swChamferType_e Type,double First,double Second,double Third=0)
+    IFeature InsertDirectChamfer(IModelDoc2 Document,swChamferType_e Type,double First,double Second,double Third=0,bool Unordered=false)
     {
         bool Vertex=Type==swChamferType_e.swChamferVertex;
         bool Angle=Type==swChamferType_e.swChamferAngleDistance;
@@ -74,7 +74,7 @@ public sealed partial class SolidWorksCapture
             double A=Vertex?Data.GetVertexChamferDistance(0):Data.GetEdgeChamferDistance(0);
             double B=Vertex?Data.GetVertexChamferDistance(1):Angle?Data.EdgeChamferAngle:Data.GetEdgeChamferDistance(1);
             double C=Vertex?Data.GetVertexChamferDistance(2):0;
-            Check(Math.Abs(A-First)<1e-8 && Math.Abs(B-Second)<1e-8 && Math.Abs(C-Third)<1e-8,
+            Check((Unordered ? Math.Abs(Math.Min(A,B)-Math.Min(First,Second))<1e-8 && Math.Abs(Math.Max(A,B)-Math.Max(First,Second))<1e-8 : Math.Abs(A-First)<1e-8 && Math.Abs(B-Second)<1e-8) && Math.Abs(C-Third)<1e-8,
                 "Chamfer readback "+A+", "+B+", "+C+" differs: "+Call);
         } finally { Data.ReleaseSelectionAccess(); }
         return Feature;

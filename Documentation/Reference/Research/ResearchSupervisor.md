@@ -789,3 +789,5 @@ The owner can also vary the offset-face chamfer distance and the separate radius
 ### Working parts from the drained registry
 
 Run `RunSolidWorks.py --config <registry-output>/ScalarRunner.json <file-or-directory>` from the owner revision. The offline runner attaches typed scalar research candidates to strict part receipts. See [typed catalogue](../../Changes/Research/Readers/TypedScalarCatalogue.md). A separate centerpoint slot recipe varies its width while the original fixed recipe remains available.
+
+Integer operation modes such as thin-wall mode participate in selector identity. Two-distance chamfer intervention captures vary one requested side at a time and remain excluded from field learning. The sketch segmentation builder checks the number and length of resulting lines before fixing them.

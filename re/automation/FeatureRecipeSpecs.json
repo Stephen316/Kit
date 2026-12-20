@@ -3684,6 +3684,52 @@
       ]
     },
     {
+      "id": "chamfer-distance-study-first",
+      "name": "Capture-only chamfer distance intervention first",
+      "entries": {
+        "solidworks": [
+          "family:chamfer:distance-distance-chamfer"
+        ],
+        "fusion": [
+          "api:adsk.fusion.ChamferFeature"
+        ]
+      },
+      "seed": "block",
+      "build": [
+        "Capture native indexed distances and geometry for insertion pair [4, 2]; do not infer direction ownership."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 1,
+        "effect": "removes",
+        "check": "Record indexed readback and vertices for both saves; no qualification."
+      },
+      "variations": []
+    },
+    {
+      "id": "chamfer-distance-study-second",
+      "name": "Capture-only chamfer distance intervention second",
+      "entries": {
+        "solidworks": [
+          "family:chamfer:distance-distance-chamfer"
+        ],
+        "fusion": [
+          "api:adsk.fusion.ChamferFeature"
+        ]
+      },
+      "seed": "block",
+      "build": [
+        "Capture native indexed distances and geometry for insertion pair [3, 1]; do not infer direction ownership."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 1,
+        "effect": "removes",
+        "check": "Record indexed readback and vertices for both saves; no qualification."
+      },
+      "variations": []
+    },
+    {
       "id": "chamfer-vertex",
       "name": "Vertex chamfer",
       "entries": {

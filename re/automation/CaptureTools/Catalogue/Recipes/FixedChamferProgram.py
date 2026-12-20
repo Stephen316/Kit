@@ -27,8 +27,12 @@ def FixedChamferProgram(case, descriptor):
     if digest!=SEED_PIN:
         raise ValueError("written block seed changed")
     face=case["recipe"] in ("chamfer-face-face","chamfer-offset-face")
-    operation={"kind":"fixed_chamfer","method":case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"}
+    from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
+    pair=KChamferStudyPairs.get(case["recipe"])
+    operation={"kind":"fixed_chamfer","method":"distance-distance" if pair else case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"}
     bindings={}
+    if pair:
+        operation.update(capture_only=True,study_distances_mm=pair)
     if face:
         operation["distance_mm"]=case["parameters"]["distance_mm"]
         bindings={"distance_mm":{"owner":"RecipeFeature","field":"face_chamfer.distance"}}

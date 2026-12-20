@@ -32,6 +32,8 @@ def Operation(definition):
         value = getattr(definition, field.name)
         if isinstance(value, Enum):
             result[field.name] = [type(value).__name__, value.name]
+        elif type(value) is int and field.name.lower().endswith(("mode", "kind", "type", "condition")):
+            result[field.name] = ["choice", value]
         elif value is None or isinstance(value, bool):
             result[field.name] = value
         elif isinstance(value, str):

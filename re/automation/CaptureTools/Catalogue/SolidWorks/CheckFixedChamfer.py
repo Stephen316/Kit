@@ -29,11 +29,22 @@ def ExpectedVertices(method, distance=2):
 
 
 def CheckFixedChamfer(case, observed):
-    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
+    op=case["options"]["program"]["operation"]
+    study=op.get("method")=="distance-distance" and op.get("capture_only") is True
+    expected=ExpectedRecipe({"recipe":case["recipe"]} if study else case); method=expected["semantic"]["method"]
     body=observed["result_body"]; bounds=expected["bounds_mm"][0]+expected["bounds_mm"][1]
-    if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or
-            not CheckBody(body,None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]) or
-            not MirrorPoints(body["vertices_mm"],ExpectedVertices(method,case["parameters"].get("distance_mm",2)))):
+    if study:
+        a,b=op["study_distances_mm"]
+        removed=5*a*b; volume=8000-removed
+        geometry=False
+        for dx,dy in ((a,b),(b,a)):
+            center=[(8000*20-removed*(40-dx/3))/volume,(8000*10-removed*(20-dy/3))/volume,5]
+            corners=[p for p in product((0,40),(0,20),(0,10)) if not (p[0]==40 and p[1]==20)]
+            corners += [(40-dx,20,z) for z in (0,10)] + [(40,20-dy,z) for z in (0,10)]
+            geometry |= CheckBody(body,None,bounds,center,volume) and MirrorPoints(body["vertices_mm"],corners)
+    else:
+        geometry=CheckBody(body,None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]) and MirrorPoints(body["vertices_mm"],ExpectedVertices(method,case["parameters"].get("distance_mm",2)))
+    if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or not geometry):
         raise ValueError("chamfer result geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"SeedProfile","SeedFeature","RecipeFeature"}<=set(names)
@@ -51,9 +62,9 @@ def CheckFixedChamfer(case, observed):
                 raise ValueError("vertex chamfer source or distances differ")
         else:
             if (native["kind"]!="chamfer" or native["type"]!=2 or
-                    sorted(round(native[key]*1000,6) for key in ("distance1_m","distance2_m"))!=[2,3]
+                    sorted(round(native[key]*1000,6) for key in ("distance1_m","distance2_m"))!=sorted(op["study_distances_mm"] if study else [2,3])
                     or native["tangent_propagation"] is not False or native["equal_distance"] is not False
-                    or native["flipped"] is not False or native["keep_features"] is not False):
+                    or type(native["flipped"]) is not bool or (not study and native["flipped"] is not False) or native["keep_features"] is not False):
                 raise ValueError("distance chamfer definition differs")
     else:
         if (feature["type"] not in ("Fillet","Chamfer") or native["kind"]!=method or native["profile_type"]!=3

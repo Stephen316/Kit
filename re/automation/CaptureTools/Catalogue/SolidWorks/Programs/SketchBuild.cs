@@ -185,8 +185,14 @@ public sealed partial class SolidWorksCapture
             } else if(Recipe=="sk-segment") {
                 var Source=SketchLine(Document,0,0,30,0);
                 Manager.AddToDB=false;
-                Check(Source.EqualSegment(2,3),"Segment line into three native segments");
-                foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+                double ExpectedLength=Source.GetLength()/3;
+                Check(ExpectedLength>0 && !double.IsInfinity(ExpectedLength) && !double.IsNaN(ExpectedLength),"Segment source length must be finite and positive");
+                Check(Source.EqualSegment((int)swSketchSegmentType_e.swSketchSegmentType_sketchsegments,2),"Segment line into three native segments");
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                Check(Segments.Length==3 && Segments.All(Segment=>!Segment.ConstructionGeometry
+                    && OptionalSketchInterface<ISketchLine>(Segment)!=null && Math.Abs(Segment.GetLength()-ExpectedLength)<1e-8),
+                    "Segment operation must produce three equal lines");
+                foreach(var Segment in Segments) SketchRelation(Document,"sgFIXED",Segment);
             } else if(Recipe=="sk-circular-pattern") {
                 var Source=Manager.CreateCircleByRadius(.010,0,0,.002);
                 Check(Source!=null,"Create circular pattern seed");

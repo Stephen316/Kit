@@ -531,7 +531,15 @@ def Truth(recipe, reading):
 
 
 # binding rows pair native truth with reader scalars for each authored file
+def CaptureOnly(report):
+    case = report["case"]
+    operation = case.get("options", {}).get("program", {}).get("operation", {})
+    from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
+    return case["recipe"] in KChamferStudyPairs or operation.get("capture_only") is True
+
+
 def Rows(report):
+    Require(not CaptureOnly(report), "capture-only study requires independent ownership evidence")
     rows = []
     reopened = report["measurements"]["observations"]["reopened_files"]
     for archive in report["archives"]:
@@ -951,6 +959,9 @@ def Summary(scope, plans, results, state):
     for result in results.values():
         counts[result["status"]] = counts.get(result["status"], 0) + 1
     if state == "drained":
+        from InferenceGrid.Authoring.Independent.ChamferCorrelation import RECIPES, Study
+        if set(RECIPES) & plans.keys():
+            Publish(scope["output"] / "ChamferStudy.json", Study(scope["output"]))
         rules = [dict(recipe=recipe, field=name, **field["selector"],
                       training_sources=result["training_sources"], validation_sources=result["validation_sources"])
                  for recipe, result in sorted(results.items()) if result["status"] == "qualified"

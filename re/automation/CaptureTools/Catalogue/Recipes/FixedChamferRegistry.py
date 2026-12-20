@@ -21,3 +21,7 @@ for name in ("chamfer-face-face", "chamfer-offset-face"):
     native_fields={"distance_mm": ("RecipeFeature", "face_chamfer.distance")},
     written_edit=None,
 )
+
+KChamferStudyPairs = {'chamfer-distance-study-first': [4, 2], 'chamfer-distance-study-second': [3, 1]}
+KFixedChamferBuilders['chamfer-distance-study-first'] = {**KFixedChamferBuilders["chamfer-distance-distance"], "written_recipe_sha256": 'f1a8473ebee8bb1c82b04472c964043a7eea216b6002c93ce779f6d7dedf4e1c'}
+KFixedChamferBuilders['chamfer-distance-study-second'] = {**KFixedChamferBuilders["chamfer-distance-distance"], "written_recipe_sha256": 'a315111164536f40bd925184cfa167485317e30d93f2056507b80ecf57b10d43'}
