@@ -45,6 +45,45 @@ public sealed partial class SolidWorksCapture
         return new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z};
     }
 
+    static Dictionary<string,object> ParabolaLengthEvidence(ICurve Curve,double[] StartPoint,double[] EndPoint)
+    {
+        double Start,End;
+        bool Closed,Periodic;
+        if(!Curve.GetEndParams(out Start,out End,out Closed,out Periodic) || Closed || Periodic ||
+           !CurveFinite(Start) || !CurveFinite(End) || !CurveFinite(End-Start) || End<=Start)
+            return Row("status","unavailable","reason","no finite open interval");
+        var First=CheckedCurveEvaluation(Curve.Evaluate2(Start,2),2);
+        var Last=CheckedCurveEvaluation(Curve.Evaluate2(End,2),2);
+        Func<double[],double[],bool> Same=(A,B)=>Math.Sqrt(Enumerable.Range(0,3).Sum(I=>(A[I]-B[I])*(A[I]-B[I])))<=1e-10;
+        if(!(Same(First,StartPoint) && Same(Last,EndPoint) || Same(First,EndPoint) && Same(Last,StartPoint)))
+            return Row("status","unavailable","reason","curve domain differs from segment",
+                "curve_endpoints_m",new[]{First.Take(3).ToArray(),Last.Take(3).ToArray()});
+        var Nodes=new[]{0.1834346424956498,0.5255324099163290,0.7966664774136267,0.9602898564975363};
+        var Weights=new[]{0.3626837833783620,0.3137066458778873,0.2223810344533745,0.1012285362903763};
+        var Samples=new List<object>();
+        var Lengths=new List<double>();
+        foreach(int Panels in new[]{2,4}) {
+            double Half=(End-Start)/(2*Panels),Length=0;
+            for(int Panel=0;Panel<Panels;Panel++)
+                for(int I=0;I<Nodes.Length;I++)
+                    foreach(int Sign in new[]{-1,1}) {
+                        double T=Start+Half*(2*Panel+1+Sign*Nodes[I]);
+                        if(!(T>Start && T<End)) return Row("status","unavailable","reason","collapsed parameter interval");
+                        var Value=CheckedCurveEvaluation(Curve.Evaluate2(T,2),2);
+                        var Derivative=Value.Skip(3).Take(3).ToArray();
+                        double Speed=Math.Sqrt(Derivative.Sum(X=>X*X));
+                        if(!CurveFinite(Speed) || Speed<=0) return Row("status","unavailable","reason","invalid curve speed");
+                        Length+=Half*Weights[I]*Speed;
+                        Samples.Add(Row("parameter",T,"point_m",Value.Take(3).ToArray(),
+                            "derivative_m",Derivative,"weight",Half*Weights[I],"panels",Panels));
+                    }
+            if(!CurveFinite(Length*1000) || Length<=0) return Row("status","unavailable","reason","invalid integral");
+            Lengths.Add(Length*1000);
+        }
+        return Row("status","diagnostic","interval",new[]{Start,End},"samples",Samples,
+            "two_panel_mm",Lengths[0],"four_panel_mm",Lengths[1],"difference_mm",Math.Abs(Lengths[1]-Lengths[0]));
+    }
+
     static object[] SketchDimensionReports(IFeature Feature)
     {
         var Rows=new List<object>();
@@ -106,8 +145,10 @@ public sealed partial class SolidWorksCapture
                 } else if(Parabola!=null) {
                     Entity["apex_mm"]=Scale(Transform(V(Parabola.IGetApexPoint2()),Inverse),1000);
                     Entity["focus_mm"]=Scale(Transform(V(Parabola.IGetFocalPoint2()),Inverse),1000);
-                    Entity["start_mm"]=Scale(Transform(V(Parabola.IGetStartPoint2()),Inverse),1000);
-                    Entity["end_mm"]=Scale(Transform(V(Parabola.IGetEndPoint2()),Inverse),1000);
+                    var Start=V(Parabola.IGetStartPoint2()); var End=V(Parabola.IGetEndPoint2());
+                    Entity["start_mm"]=Scale(Transform(Start,Inverse),1000);
+                    Entity["end_mm"]=Scale(Transform(End,Inverse),1000);
+                    Entity["length_diagnostic"]=ParabolaLengthEvidence(SketchInterface<ICurve>(Segment.GetCurve()),Start,End);
                 } else if(Spline!=null) {
                     var Points=Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray();
                     Check(Points.Length==Spline.GetPointCount(),"Spline point count differs");

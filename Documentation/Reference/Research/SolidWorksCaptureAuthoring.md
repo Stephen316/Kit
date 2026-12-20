@@ -264,3 +264,5 @@ when the repair queue contains only failure records.
 For curve samples and spline derivatives, inspect the
 [evaluation status](../../Changes/Research/Supervisor/Runtime/CurveEvaluationStatus.md)
 before interpreting geometric values.
+For parabola length discrepancies, compare the [native speed samples](../../Changes/Research/Supervisor/Runtime/ParabolaLengthEvidence.md)
+with the retained segment measurement before attributing the difference.
