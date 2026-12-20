@@ -257,3 +257,5 @@ before interpreting local IDs or comparing owner observations.
 
 For rejected measurements, check [native ticket routing](../../Changes/Research/Supervisor/Runtime/NativeTicketRouting.md)
 against the active repair index.
+For recurring rejections, check the [request retry limit](../../Changes/Research/Supervisor/Runtime/RepeatedRequestHold.md)
+before expecting a new deployment to schedule another capture.

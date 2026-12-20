@@ -332,14 +332,20 @@ def RepairRetries(db, scope):
     return eligible
 
 
-# recipes rejected under older capture tools or covered by a deployed repair retry once
+# A tool tree change alone cannot release a request that has already failed twice.
 def Retire(db, scope, plans=None):
     repairs = RepairRetries(db, scope)
     rejected = {r for (r,) in db.execute("select recipe from charge where status='rejected'")}
+    repeated = {r for (r,) in db.execute(
+        "select distinct c.recipe from charge c join retired h using(recipe, role, request) "
+        "where c.status='rejected' and h.status='rejected'"
+    )}
     retry = set()
     outstanding = {r for (r,) in db.execute("select distinct recipe from charge where status='charged'")}
     for recipe in sorted((rejected | repairs.keys()) - outstanding):
         if recipe in scope["preflight_held"] or plans is not None and recipe not in plans:
+            continue
+        if recipe in repeated and recipe not in repairs:
             continue
         folder = scope["output"] / "Captures" / recipe
         receipts = sorted(folder.glob("*.json"))
