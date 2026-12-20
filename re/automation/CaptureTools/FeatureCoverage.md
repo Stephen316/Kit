@@ -6,8 +6,8 @@ Before counts the existing builders. After includes the configured insert recipe
 
 | Registry | Recipes | Covered | Uncovered | Not applicable |
 | --- | ---: | ---: | ---: | ---: |
-| Before | 168 | 64 | 100 | 105 |
-| After | 173 | 69 | 95 | 105 |
+| Before | 168 | 64 | 124 | 81 |
+| After | 183 | 79 | 109 | 81 |
 
 ## Covered
 
@@ -27,6 +27,7 @@ Before counts the existing builders. After includes the configured insert recipe
 - `SketchHole` — `hole-depth-qualification`, `hole-simple`, `hole-support-qualification`
 - `Split` — `split-body`
 - `Thicken` — `thicken`
+- `ThickenCut` — `surface-thicken-cut`
 
 ### Miscellaneous
 
@@ -35,6 +36,7 @@ Before counts the existing builders. After includes the configured insert recipe
 
 ### Pattern
 
+- `APattern` — `pattern-fill-perforation`
 - `CirPattern` — `pattern-circular`
 - `CurvePattern` — `pattern-curve`
 - `LPattern` — `pattern-linear`
@@ -59,6 +61,8 @@ Before counts the existing builders. After includes the configured insert recipe
 - `Fold` — `sm-fold`
 - `Hem` — `sm-hem-open`
 - `Jog` — `sm-jog`
+- `LoftedBend` — `sm-lofted-bend`
+- `Rip` — `sm-rip`
 - `SM3dBend` — `sm-sketched-bend`
 - `SMBaseFlange` — `sm-base-flange`, `sm-tab`
 - `SheetMetal` — `sm-parameters`
@@ -71,7 +75,9 @@ Before counts the existing builders. After includes the configured insert recipe
 - `3DSplineCurve` — `curve-ref-points`
 - `CompositeCurve` — `curve-composite`
 - `Helix` — `curve-helix`, `curve-spiral`
+- `PLine` — `split-line-projected`
 - `ProfileFeature` — `center-rectangle`, `centerline`, `centerpoint-arc`, `centerpoint-arc-slot`, `centerpoint-straight-slot`, `dim-angular`, `dim-arc-length`, `dim-driven`, `dim-linked`, `dim-ordinate`, `dim-radius`, `dim-tolerance`, `ellipse`, `line`, `midpoint-line`, `parabola`, `parallelogram`, `partial-ellipse`, `perimeter-circle`, `polygon`, `rel-along-axis`, `rel-coincident`, `rel-collinear`, `rel-concentric`, `rel-equal`, `rel-equal-curvature`, `rel-fixed`, `rel-horizontal`, `rel-midpoint`, `rel-normal`, `rel-parallel`, `rel-perpendicular`, `rel-pierce`, `rel-symmetric`, `rel-tangent`, `rel-vertical`, `sk-chamfer`, `sk-circular-pattern`, `sk-convert`, `sk-copy`, `sk-dynamic-mirror`, `sk-extend`, `sk-fillet`, `sk-linear-pattern`, `sk-mirror`, `sk-move`, `sk-path`, `sk-rotate`, `sk-scale`, `sk-segment`, `sk-split`, `sk-trim`, `sketch-closed`, `sketch-construction`, `sketch-multi`, `sketch-on-face`, `sketch-open`, `sketch-planar`, `sketch-point`, `spline`, `straight-slot`, `tangent-arc`, `three-point-arc`, `three-point-arc-slot`, `three-point-center-rectangle`, `three-point-corner-rectangle`
+- `RefCurve` — `curve-project-face`
 - `RefPoint` — `ref-point`
 - `SketchBlockDef` — `sk-block-definition`
 - `SketchBlockInst` — `sk-block-instance`
@@ -96,10 +102,14 @@ Before counts the existing builders. After includes the configured insert recipe
 - `ExtendRefSurface` — `surface-extend`
 - `ExtruRefSurface` — `extrude-surface`
 - `FillRefSurface` — `surface-filled`
+- `FlattenSurface` — `surface-flatten`
 - `OffsetRefSurface` — `surface-offset`
 - `PlanarSurface` — `surface-planar`
 - `RadiateRefSurface` — `surface-radiate`
 - `RevolvRefSurf` — `revolve-surface`
+- `RuledSrfFromEdge` — `surface-ruled-edge`
+- `SewRefSurface` — `surface-knit`
+- `SurfCut` — `surface-cut`
 - `SweepRefSurface` — `sweep-surface`
 
 ### Unclassified
@@ -119,6 +129,7 @@ Before counts the existing builders. After includes the configured insert recipe
 - `CreateAssemFeat`
 - `Deform`
 - `EdgeMerge`
+- `HoleSeries` — [Part document evidence](https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Hole_Series_Overview.htm)
 - `HoleWzd`
 - `Imported`
 - `MacroFeature`
@@ -128,14 +139,36 @@ Before counts the existing builders. After includes the configured insert recipe
 - `ReplaceFace`
 - `Round fillet corner`
 - `Sculpt`
+- `Shape`
 - `SplitBody`
 - `Stock`
-- `ThickenCut`
 - `VarFillet`
+
+### Drawing
+
+- `BomFeat` — [Part document evidence](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_creating_boms_parts_assemblies.htm)
+- `LiveSection` — [Part document evidence](https://help.solidworks.com/2024/English/SolidWorks/sldworks/t_instant3d_live_section_planes.htm)
 
 ### Folder
 
+- `BlockFolder`
+- `CommentsFolder`
+- `CosmeticWeldSubFolder`
+- `CutListFolder`
+- `FeatSolidBodyFolder`
+- `FeatSurfaceBodyFolder`
 - `FtrFolder`
+- `InsertedFeatureFolder`
+- `MateReferenceGroupFolder`
+- `ProfileFtrFolder`
+- `RefAxisFtrFolder`
+- `RefPlaneFtrFolder`
+- `SketchSliceFolder`
+- `SolidBodyFolder`
+- `SubAtomFolder`
+- `SubWeldFolder`
+- `SurfaceBodyFolder`
+- `TemplateFlatPattern`
 
 ### Imported file
 
@@ -144,9 +177,11 @@ Before counts the existing builders. After includes the configured insert recipe
 ### Miscellaneous
 
 - `Attribute`
+- `BlockDef`
 - `GridFeature`
 - `LibraryFeature`
 - `Sensor`
+- `ViewBodyFeature`
 
 ### Mold
 
@@ -160,7 +195,6 @@ Before counts the existing builders. After includes the configured insert recipe
 
 ### Pattern
 
-- `APattern`
 - `DimPattern`
 
 ### Scenes, lights, and cameras
@@ -177,23 +211,20 @@ Before counts the existing builders. After includes the configured insert recipe
 - `CornerTrim`
 - `FlattenBends`
 - `FormToolInstance`
-- `LoftedBend`
 - `NormalCut`
 - `OneBend`
 - `ProcessBends`
-- `Rip`
 - `SMGusset`
 - `SMMiteredFlange`
 - `SketchBend`
 - `SweptFlange`
 - `TabAndSlot`
+- `TemplateSheetMetal`
 - `ToroidalBend`
 
 ### Sketch and curve
 
 - `ImportedCurve`
-- `PLine`
-- `RefCurve`
 - `ReferenceCurve`
 - `SketchBitmap`
 
@@ -208,12 +239,8 @@ Before counts the existing builders. After includes the configured insert recipe
 
 ### Surface
 
-- `FlattenSurface`
 - `MidRefSurface`
 - `RefSurface`
-- `RuledSrfFromEdge`
-- `SewRefSurface`
-- `SurfCut`
 - `TrimRefSurface`
 - `UnTrimRefSurf`
 
@@ -246,138 +273,105 @@ Before counts the existing builders. After includes the configured insert recipe
 
 ### Applied feature
 
-- `HoleSeries` — Assembly document or component feature. This qualification registry plans part documents
-- `MirrorCompFeat` — Assembly document or component feature. This qualification registry plans part documents
-- `Shape` — Documented as obsolete
+- `MirrorCompFeat` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_HIDD_DVE_MIRROR_SUBASSEMBLY_FIRST_PAGE.htm))
 
 ### Assembly
 
-- `AsmExploder` — Assembly document or component feature. This qualification registry plans part documents
-- `CompExplodeStep` — Assembly document or component feature. This qualification registry plans part documents
-- `ExplodeLineProfileFeature` — Assembly document or component feature. This qualification registry plans part documents
-- `InContextFeatHolder` — Assembly document or component feature. This qualification registry plans part documents
-- `MagneticGroundPlane` — Assembly document or component feature. This qualification registry plans part documents
-- `MateCamTangent` — Assembly document or component feature. This qualification registry plans part documents
-- `MateCoincident` — Assembly document or component feature. This qualification registry plans part documents
-- `MateConcentric` — Assembly document or component feature. This qualification registry plans part documents
-- `MateDistanceDim` — Assembly document or component feature. This qualification registry plans part documents
-- `MateGearDim` — Assembly document or component feature. This qualification registry plans part documents
-- `MateHinge` — Assembly document or component feature. This qualification registry plans part documents
-- `MateInPlace` — Assembly document or component feature. This qualification registry plans part documents
-- `MateLimitDistanceDim` — Assembly document or component feature. This qualification registry plans part documents
-- `MateLinearCoupler` — Assembly document or component feature. This qualification registry plans part documents
-- `MateLock` — Assembly document or component feature. This qualification registry plans part documents
-- `MateParallel` — Assembly document or component feature. This qualification registry plans part documents
-- `MatePerpendicular` — Assembly document or component feature. This qualification registry plans part documents
-- `MatePlanarAngleDim` — Assembly document or component feature. This qualification registry plans part documents
-- `MateProfileCenter` — Assembly document or component feature. This qualification registry plans part documents
-- `MateRackPinionDim` — Assembly document or component feature. This qualification registry plans part documents
-- `MateScrew` — Assembly document or component feature. This qualification registry plans part documents
-- `MateSlot` — Assembly document or component feature. This qualification registry plans part documents
-- `MateSymmetric` — Assembly document or component feature. This qualification registry plans part documents
-- `MateTangent` — Assembly document or component feature. This qualification registry plans part documents
-- `MateUniversalJoint` — Assembly document or component feature. This qualification registry plans part documents
-- `MateWidth` — Assembly document or component feature. This qualification registry plans part documents
-- `PosGroupFolder` — Assembly document or component feature. This qualification registry plans part documents
-- `Reference` — Assembly document or component feature. This qualification registry plans part documents
-- `ReferencePattern` — Assembly document or component feature. This qualification registry plans part documents
-- `SmartComponentFeature` — Assembly document or component feature. This qualification registry plans part documents
+- `AsmExploder` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `CompExplodeStep` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `ExplodeLineProfileFeature` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `InContextFeatHolder` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MagneticGroundPlane` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateCamTangent` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateCoincident` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateConcentric` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateDistanceDim` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateGearDim` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateHinge` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateInPlace` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateLimitDistanceDim` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateLinearCoupler` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateLock` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateParallel` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MatePerpendicular` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MatePlanarAngleDim` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateProfileCenter` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateRackPinionDim` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateScrew` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateSlot` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateSymmetric` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateTangent` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateUniversalJoint` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `MateWidth` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `PosGroupFolder` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `Reference` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `ReferencePattern` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `SmartComponentFeature` — Assembly feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
 
 ### Drawing
 
-- `BendTableAchor` — Drawing document feature. This qualification registry plans part documents
-- `BomFeat` — Drawing document feature. This qualification registry plans part documents
-- `BomTemplate` — Drawing document feature. This qualification registry plans part documents
-- `DetailCircle` — Drawing document feature. This qualification registry plans part documents
-- `DrBreakoutSectionLine` — Drawing document feature. This qualification registry plans part documents
-- `DrSectionLine` — Drawing document feature. This qualification registry plans part documents
-- `FamilyTableFeat` — Drawing document feature. This qualification registry plans part documents
-- `GeneralTableAnchor` — Drawing document feature. This qualification registry plans part documents
-- `HoleTableAnchor` — Drawing document feature. This qualification registry plans part documents
-- `LiveSection` — Drawing document feature. This qualification registry plans part documents
-- `PunchTableAnchor` — Drawing document feature. This qualification registry plans part documents
-- `RevisionTableAnchor` — Drawing document feature. This qualification registry plans part documents
-- `WeldTableAnchor` — Drawing document feature. This qualification registry plans part documents
-- `WeldmentTableAnchor` — Drawing document feature. This qualification registry plans part documents
-
-### Folder
-
-- `BlockFolder` — Documented as obsolete
-- `CommentsFolder` — Container or system folder. This census counts directly authored feature targets
-- `CosmeticWeldSubFolder` — Container or system folder. This census counts directly authored feature targets
-- `CutListFolder` — Container or system folder. This census counts directly authored feature targets
-- `FeatSolidBodyFolder` — Container or system folder. This census counts directly authored feature targets
-- `FeatSurfaceBodyFolder` — Container or system folder. This census counts directly authored feature targets
-- `InsertedFeatureFolder` — Container or system folder. This census counts directly authored feature targets
-- `MateReferenceGroupFolder` — Container or system folder. This census counts directly authored feature targets
-- `ProfileFtrFolder` — Container or system folder. This census counts directly authored feature targets
-- `RefAxisFtrFolder` — Container or system folder. This census counts directly authored feature targets
-- `RefPlaneFtrFolder` — Container or system folder. This census counts directly authored feature targets
-- `SketchSliceFolder` — Container or system folder. This census counts directly authored feature targets
-- `SolidBodyFolder` — Container or system folder. This census counts directly authored feature targets
-- `SubAtomFolder` — Container or system folder. This census counts directly authored feature targets
-- `SubWeldFolder` — Container or system folder. This census counts directly authored feature targets
-- `SurfaceBodyFolder` — Container or system folder. This census counts directly authored feature targets
-- `TemplateFlatPattern` — Container or system folder. This census counts directly authored feature targets
-
-### Miscellaneous
-
-- `BlockDef` — Documented as obsolete
-- `ViewBodyFeature` — Documented as obsolete
+- `BendTableAchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `BomTemplate` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `DetailCircle` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `DrBreakoutSectionLine` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `DrSectionLine` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `FamilyTableFeat` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `GeneralTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `HoleTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `PunchTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `RevisionTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `WeldTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
+- `WeldmentTableAnchor` — Drawing feature in the API type table ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html))
 
 ### Motion and simulation
 
-- `AEM3DContact` — Motion-study feature. This qualification registry plans part documents
-- `AEMGravity` — Motion-study feature. This qualification registry plans part documents
-- `AEMLinearDamper` — Motion-study feature. This qualification registry plans part documents
-- `AEMLinearMotor` — Motion-study feature. This qualification registry plans part documents
-- `AEMLinearSpring` — Motion-study feature. This qualification registry plans part documents
-- `AEMRotationalMotor` — Motion-study feature. This qualification registry plans part documents
-- `AEMTorque` — Motion-study feature. This qualification registry plans part documents
-- `AEMTorsionalDamper` — Motion-study feature. This qualification registry plans part documents
-- `AEMTorsionalSpring` — Motion-study feature. This qualification registry plans part documents
-- `SimPlotFeature` — Motion-study feature. This qualification registry plans part documents
-- `SimPlotXAxisFeature` — Motion-study feature. This qualification registry plans part documents
-- `SimPlotYAxisFeature` — Motion-study feature. This qualification registry plans part documents
-- `SimResultFolder` — Motion-study feature. This qualification registry plans part documents
+- `AEM3DContact` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMGravity` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMLinearDamper` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMLinearMotor` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMLinearSpring` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMRotationalMotor` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMTorque` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMTorsionalDamper` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMTorsionalSpring` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `SimPlotFeature` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `SimPlotXAxisFeature` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `SimPlotYAxisFeature` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `SimResultFolder` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
 
 ### Pattern
 
-- `DerivedCirPattern` — Assembly document or component feature. This qualification registry plans part documents
-- `DerivedHolePattern` — Assembly document or component feature. This qualification registry plans part documents
-- `DerivedLPattern` — Assembly document or component feature. This qualification registry plans part documents
-- `LocalChainPattern` — Assembly document or component feature. This qualification registry plans part documents
-- `LocalCirPattern` — Assembly document or component feature. This qualification registry plans part documents
-- `LocalCurvePattern` — Assembly document or component feature. This qualification registry plans part documents
-- `LocalLPattern` — Assembly document or component feature. This qualification registry plans part documents
-- `LocalSketchPattern` — Assembly document or component feature. This qualification registry plans part documents
+- `DerivedCirPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_DERIVED.htm))
+- `DerivedHolePattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm))
+- `DerivedLPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_DERIVED.htm))
+- `LocalChainPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/r_Assembly_Toolbar.htm))
+- `LocalCirPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm))
+- `LocalCurvePattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_CURVE.htm))
+- `LocalLPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm))
+- `LocalSketchPattern` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_SKETCH.htm))
 
 ### Reference geometry
 
-- `GroundPlane` — Assembly document or component feature. This qualification registry plans part documents
-
-### Sheet metal
-
-- `TemplateSheetMetal` — Container or system folder. This census counts directly authored feature targets
+- `GroundPlane` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/r_ground_plane_propertymanager.htm))
 
 ### Unclassified
 
-- `AEMLinearForce` — Motion-study feature. This qualification registry plans part documents
-- `AEMLinearMotionSpring` — Motion-study feature. This qualification registry plans part documents
-- `AEMTorsionalMotionSpring` — Motion-study feature. This qualification registry plans part documents
-- `AbsoluteView` — Drawing document feature. This qualification registry plans part documents
-- `AuxiliaryView` — Drawing document feature. This qualification registry plans part documents
-- `BeltAndChain` — Assembly document or component feature. This qualification registry plans part documents
-- `CenterMark` — Drawing document feature. This qualification registry plans part documents
-- `DetailView` — Drawing document feature. This qualification registry plans part documents
-- `DrSheet` — Drawing document feature. This qualification registry plans part documents
-- `HoleTableFeature` — Drawing document feature. This qualification registry plans part documents
-- `MateController` — Assembly document or component feature. This qualification registry plans part documents
-- `RelativeView` — Drawing document feature. This qualification registry plans part documents
-- `RevisionTableFeature` — Drawing document feature. This qualification registry plans part documents
-- `SectionAssemView` — Drawing document feature. This qualification registry plans part documents
-- `SectionPartView` — Drawing document feature. This qualification registry plans part documents
-- `UnfoldedView` — Drawing document feature. This qualification registry plans part documents
+- `AEMLinearForce` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMLinearMotionSpring` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AEMTorsionalMotionSpring` — Assembly motion-study feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm))
+- `AbsoluteView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `AuxiliaryView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `BeltAndChain` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_Creating_a_Belt_Chain_Assembly_Feature.htm))
+- `CenterMark` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `DetailView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `DrSheet` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `HoleTableFeature` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `MateController` — Assembly document or component feature ([SOLIDWORKS Help](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_assembly_mate_controller_add_position.htm))
+- `RelativeView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `RevisionTableFeature` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `SectionAssemView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `SectionPartView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
+- `UnfoldedView` — Drawing view, sheet, markup, or table enum ([SOLIDWORKS Help](https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html))
 
 ## API cross-reference
 
@@ -408,7 +402,7 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.FeatureCut2` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
 | `IFeatureManager.FeatureCut3` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
 | `IFeatureManager.FeatureCut4` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
-| `IFeatureManager.FeatureCutThicken` | documented interface candidates | `Thicken`, `ThickenCut` |
+| `IFeatureManager.FeatureCutThicken` | configured | `Thicken`, `ThickenCut` |
 | `IFeatureManager.FeatureCutThin` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
 | `IFeatureManager.FeatureCutThin2` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
 | `IFeatureManager.FeatureDimensionPattern` | no type link in help |  |
@@ -420,7 +414,7 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.FeatureExtrusion3` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
 | `IFeatureManager.FeatureExtrusionThin` | no type link in help |  |
 | `IFeatureManager.FeatureExtrusionThin2` | documented interface candidates | `BaseBody`, `Boss`, `BossThin`, `Cut`, `CutThin`, `Extrusion` |
-| `IFeatureManager.FeatureFillPattern` | documented interface candidates | `APattern` |
+| `IFeatureManager.FeatureFillPattern` | configured | `APattern` |
 | `IFeatureManager.FeatureFillet` | documented interface candidates | `Fillet`, `Round fillet corner`, `VarFillet` |
 | `IFeatureManager.FeatureFillet2` | documented interface candidates | `Fillet`, `Round fillet corner`, `VarFillet` |
 | `IFeatureManager.FeatureFillet3` | documented interface candidates | `Fillet`, `Round fillet corner`, `VarFillet` |
@@ -482,7 +476,7 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.InsertFilletBeadFeature2` | documented interface candidates | `EndCap`, `Gusset`, `WeldBeadFeat`, `WeldMemberFeat`, `WeldmentFeature` |
 | `IFeatureManager.InsertFilletBeadFeature3` | documented interface candidates | `WeldBeadFeat` |
 | `IFeatureManager.InsertFlattenSurface` | documented interface candidates | `FlattenSurface` |
-| `IFeatureManager.InsertFlattenSurface2` | documented interface candidates | `FlattenSurface` |
+| `IFeatureManager.InsertFlattenSurface2` | configured | `FlattenSurface` |
 | `IFeatureManager.InsertFlexFeature` | no type link in help |  |
 | `IFeatureManager.InsertFormToolFeature` | no type link in help |  |
 | `IFeatureManager.InsertFreeform` | no type link in help |  |
@@ -527,11 +521,11 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.InsertRevolvedRefSurface` | documented interface candidates | `RevCut`, `Revolution`, `RevolutionThin`, `RevolvRefSurf` |
 | `IFeatureManager.InsertRib` | documented interface candidates | `Rib` |
 | `IFeatureManager.InsertRuledSurfaceFromEdge` | no type link in help |  |
-| `IFeatureManager.InsertRuledSurfaceFromEdge2` | documented interface candidates | `RuledSrfFromEdge` |
+| `IFeatureManager.InsertRuledSurfaceFromEdge2` | configured | `RuledSrfFromEdge` |
 | `IFeatureManager.InsertSaveOutBodies` | no type link in help |  |
 | `IFeatureManager.InsertScale` | documented interface candidates | `Scale` |
 | `IFeatureManager.InsertSecurityNote` | documented interface candidates | `MacroFeature` |
-| `IFeatureManager.InsertSewRefSurface` | documented interface candidates | `SewRefSurface` |
+| `IFeatureManager.InsertSewRefSurface` | configured | `SewRefSurface` |
 | `IFeatureManager.InsertSheetMetal3dBend` | documented interface candidates | `FlattenBends`, `ProcessBends`, `SheetMetal` |
 | `IFeatureManager.InsertSheetMetalBaseFlange` | documented interface candidates | `SMBaseFlange`, `SheetMetal` |
 | `IFeatureManager.InsertSheetMetalBaseFlange2` | documented interface candidates | `SMBaseFlange`, `SheetMetal` |
@@ -544,7 +538,7 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.InsertSheetMetalHem` | documented interface candidates | `Hem`, `SheetMetal` |
 | `IFeatureManager.InsertSheetMetalHem2` | configured | `Hem`, `SheetMetal` |
 | `IFeatureManager.InsertSheetMetalLoftedBend` | documented interface candidates | `Blend`, `BlendCut`, `LoftedBend`, `SheetMetal` |
-| `IFeatureManager.InsertSheetMetalLoftedBend2` | documented interface candidates | `Blend`, `BlendCut`, `LoftedBend`, `SheetMetal` |
+| `IFeatureManager.InsertSheetMetalLoftedBend2` | configured | `Blend`, `BlendCut`, `LoftedBend`, `SheetMetal` |
 | `IFeatureManager.InsertSheetMetalMiterFlange` | documented interface candidates | `SMMiteredFlange`, `SheetMetal` |
 | `IFeatureManager.InsertSlicing` | no type link in help |  |
 | `IFeatureManager.InsertSplitLineIntersect` | documented interface candidates | `PLine` |
@@ -573,5 +567,9 @@ The extract omits the enum pages. The census uses installed interop enum values 
 | `IFeatureManager.InsertWeldmentTrimFeature2` | documented interface candidates | `WeldCornerFeat` |
 | `IFeatureManager.InsertWrapFeature` | documented interface candidates | `Emboss` |
 | `IFeatureManager.InsertWrapFeature2` | configured | `Emboss` |
+| `IModelDoc2.InsertCutSurface` | configured | `SurfCut` |
 | `IModelDoc2.InsertDome` | configured | `Dome` |
+| `IModelDoc2.InsertProjectedSketch2` | configured | `RefCurve` |
 | `IModelDoc2.InsertRadiateSurface` | configured | `RadiateRefSurface` |
+| `IModelDoc2.InsertRip` | configured | `Rip` |
+| `IModelDoc2.InsertSplitLineProject` | configured | `PLine` |

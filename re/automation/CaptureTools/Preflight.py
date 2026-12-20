@@ -810,8 +810,8 @@ def check_insert_recipes(methods, properties, enums, emit):
                   [m["page"] for m in api_methods(methods, spec["member"], spec["owner"])])
             continue
         method = candidates[0]
-        if method["returns"] not in ("void", "Feature", "IFeature"):
-            error("return", method["returns"], "Feature or void", [method["page"]])
+        if method["returns"].removeprefix("System.") not in ("void", "Feature", "IFeature", "object"):
+            error("return", method["returns"], "Feature, COM object or void", [method["page"]])
         for parameter in method["params"]:
             value = arguments[parameter["name"]]
             kind = parameter["type"].removeprefix("System.")
@@ -828,10 +828,15 @@ def check_insert_recipes(methods, properties, enums, emit):
         controlled = {item["property"] for item in spec["controls"].values()}
         for name, argument in spec["readback"].items():
             prop = api_property(properties, spec["definition"], name)
-            if prop is None or argument not in arguments:
+            if prop is None or isinstance(argument, str) and argument not in arguments:
                 error("readback", [spec["definition"], name, argument], "documented property and configured argument")
-            elif name in controlled and prop["type"].removeprefix("System.") != "double":
-                error("control", [name, prop["type"]], "double", [prop["page"]])
+                continue
+            kind = prop["type"].removeprefix("System.")
+            value = arguments[argument] if isinstance(argument, str) else argument
+            if type(value) not in allowed.get(kind, ()):
+                error("readback-type", [name, value], kind, [prop["page"]])
+            if name in controlled and kind != "double":
+                error("control", [name, kind], "double", [prop["page"]])
         for name, control in spec["controls"].items():
             argument = spec["readback"].get(control["property"])
             if spec["arguments"].get(argument) != "$" + name:

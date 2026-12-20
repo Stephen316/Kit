@@ -1,15 +1,15 @@
 {
   "after": {
-    "covered": 69,
-    "not-applicable": 105,
-    "recipes": 173,
-    "uncovered": 95
+    "covered": 79,
+    "not-applicable": 81,
+    "recipes": 183,
+    "uncovered": 109
   },
   "before": {
     "covered": 64,
-    "not-applicable": 105,
+    "not-applicable": 81,
     "recipes": 168,
-    "uncovered": 100
+    "uncovered": 124
   },
   "creation_members": {
     "IFeatureManager.CreateCoordinateSystem": {
@@ -357,9 +357,11 @@
       "interfaces": [
         "IThickenFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~FeatureCutThicken.html",
-      "recipes": [],
+      "recipes": [
+        "surface-thicken-cut"
+      ],
       "type_candidates": [
         "Thicken",
         "ThickenCut"
@@ -499,9 +501,11 @@
       "interfaces": [
         "IFillPatternFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~FeatureFillPattern.html",
-      "recipes": [],
+      "recipes": [
+        "pattern-fill-perforation"
+      ],
       "type_candidates": [
         "APattern"
       ]
@@ -1142,9 +1146,11 @@
       "interfaces": [
         "ISurfaceFlattenFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertFlattenSurface2.html",
-      "recipes": [],
+      "recipes": [
+        "surface-flatten"
+      ],
       "type_candidates": [
         "FlattenSurface"
       ]
@@ -1587,9 +1593,11 @@
       "interfaces": [
         "IRuledSurfaceFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertRuledSurfaceFromEdge2.html",
-      "recipes": [],
+      "recipes": [
+        "surface-ruled-edge"
+      ],
       "type_candidates": [
         "RuledSrfFromEdge"
       ]
@@ -1627,9 +1635,11 @@
       "interfaces": [
         "ISurfaceKnitFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertSewRefSurface.html",
-      "recipes": [],
+      "recipes": [
+        "surface-knit"
+      ],
       "type_candidates": [
         "SewRefSurface"
       ]
@@ -1791,9 +1801,11 @@
         "ILoftedBendsFeatureData",
         "ISheetMetalFeatureData"
       ],
-      "link_status": "documented interface candidates",
+      "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeatureManager~InsertSheetMetalLoftedBend2.html",
-      "recipes": [],
+      "recipes": [
+        "sm-lofted-bend"
+      ],
       "type_candidates": [
         "Blend",
         "BlendCut",
@@ -2071,6 +2083,19 @@
         "Emboss"
       ]
     },
+    "IModelDoc2.InsertCutSurface": {
+      "interfaces": [
+        "ISurfaceCutFeatureData"
+      ],
+      "link_status": "configured",
+      "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~InsertCutSurface.html",
+      "recipes": [
+        "surface-cut"
+      ],
+      "type_candidates": [
+        "SurfCut"
+      ]
+    },
     "IModelDoc2.InsertDome": {
       "interfaces": [
         "IDomeFeatureData2"
@@ -2084,6 +2109,19 @@
         "Dome"
       ]
     },
+    "IModelDoc2.InsertProjectedSketch2": {
+      "interfaces": [
+        "IProjectionCurveFeatureData"
+      ],
+      "link_status": "configured",
+      "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~InsertProjectedSketch2.html",
+      "recipes": [
+        "curve-project-face"
+      ],
+      "type_candidates": [
+        "RefCurve"
+      ]
+    },
     "IModelDoc2.InsertRadiateSurface": {
       "interfaces": [
         "ISurfaceRadiateFeatureData"
@@ -2095,6 +2133,32 @@
       ],
       "type_candidates": [
         "RadiateRefSurface"
+      ]
+    },
+    "IModelDoc2.InsertRip": {
+      "interfaces": [
+        "IRipFeatureData"
+      ],
+      "link_status": "configured",
+      "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~InsertRip.html",
+      "recipes": [
+        "sm-rip"
+      ],
+      "type_candidates": [
+        "Rip"
+      ]
+    },
+    "IModelDoc2.InsertSplitLineProject": {
+      "interfaces": [
+        "ISplitLineFeatureData"
+      ],
+      "link_status": "configured",
+      "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~InsertSplitLineProject.html",
+      "recipes": [
+        "split-line-projected"
+      ],
+      "type_candidates": [
+        "PLine"
       ]
     }
   },
@@ -2332,13 +2396,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEM3DContact"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulation3DContactFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2349,13 +2414,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMGravity"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationGravityFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2366,13 +2432,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMLinearDamper"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationDamperFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2382,11 +2449,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmAEMLinearForce"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2396,11 +2464,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmAEMLinearMotionSpring"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2411,13 +2480,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMLinearMotor"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationMotorFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2428,13 +2498,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMLinearSpring"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationLinearSpringFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2445,13 +2516,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMRotationalMotor"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationMotorFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2462,13 +2534,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMTorque"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationForceFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2479,13 +2552,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMTorsionalDamper"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "ISimulationDamperFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2495,11 +2569,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmAEMTorsionalMotionSpring"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2510,16 +2585,19 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmAEMTorsionalSpring"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
     "APattern": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.FeatureFillPattern"
+      ],
       "documented_name": "APattern",
       "evidence": [
         "IFeature.GetTypeName2",
@@ -2532,8 +2610,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "pattern-fill-perforation"
+      ],
+      "status": "covered"
     },
     "AbsoluteView": {
       "configured_members": [],
@@ -2541,11 +2621,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmAbsoluteView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2604,11 +2685,12 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelEXPLVIEWS"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2636,11 +2718,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmAuxiliaryView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2668,11 +2751,12 @@
         "swFeatureNameID_e.swFmBeltAndChain",
         "swSelectType_e.swSelBELTCHAINFEATS"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_Creating_a_Belt_Chain_Assembly_Feature.htm",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2682,13 +2766,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2772,9 +2857,9 @@
       "group": "Miscellaneous",
       "interfaces": [],
       "obsolete": true,
-      "reason": "Documented as obsolete",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "BlockFolder": {
       "configured_members": [],
@@ -2786,9 +2871,9 @@
       "group": "Folder",
       "interfaces": [],
       "obsolete": true,
-      "reason": "Documented as obsolete",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "BodyExplodeStep": {
       "configured_members": [],
@@ -2810,7 +2895,8 @@
       "evidence": [
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmBomTableFeature",
-        "swSelectType_e.swSelBOMFEATURES"
+        "swSelectType_e.swSelBOMFEATURES",
+        "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_creating_boms_parts_assemblies.htm"
       ],
       "family": "drawing",
       "group": "Drawing",
@@ -2818,9 +2904,9 @@
         "IBomFeature"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "BomTemplate": {
       "configured_members": [],
@@ -2829,13 +2915,14 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelBOMTEMPS"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -2952,11 +3039,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmCenterMark"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3053,9 +3141,9 @@
         "ICommentFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "CompExplodeStep": {
       "configured_members": [],
@@ -3064,11 +3152,12 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelEXPLSTEPS"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3193,9 +3282,9 @@
         "ICosmeticWeldBeadFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "CreateAssemFeat": {
       "configured_members": [],
@@ -3298,9 +3387,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "CutThin": {
       "configured_members": [],
@@ -3376,13 +3465,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_DERIVED.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "IDerivedPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3392,13 +3482,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "IDerivedPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3409,13 +3500,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmDerivedLPattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_DERIVED.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "IDerivedPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3427,13 +3519,14 @@
         "swFeatureNameID_e.swFmDetailCircle",
         "swSelectType_e.swSelDETAILCIRCLES"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "IDetailCircle"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3443,11 +3536,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmDetailView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3510,6 +3604,7 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
@@ -3517,7 +3612,7 @@
         "IDrSection"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3528,13 +3623,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmDrSectionLine"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "IDrSection"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3544,11 +3640,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmDrSheet"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3649,13 +3746,14 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelEXPLLINES"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ISketch"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3723,13 +3821,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "IFamilyTableFeature"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3745,9 +3844,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "FeatSurfaceBodyFolder": {
       "configured_members": [],
@@ -3761,9 +3860,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "FillRefSurface": {
       "configured_members": [],
@@ -3845,7 +3944,9 @@
       "status": "uncovered"
     },
     "FlattenSurface": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.InsertFlattenSurface2"
+      ],
       "documented_name": "FlattenSurface",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -3857,8 +3958,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "surface-flatten"
+      ],
+      "status": "covered"
     },
     "Fold": {
       "configured_members": [],
@@ -3917,13 +4020,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -3948,13 +4052,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmGroundPlane"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/r_ground_plane_propertymanager.htm",
       "family": "reference geometry",
       "group": "Reference Geometry",
       "interfaces": [
         "IGroundPlaneFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4019,7 +4124,8 @@
       "documented_name": "HoleSeries",
       "evidence": [
         "IFeature.GetTypeName2",
-        "swSelectType_e.swSelHOLESERIES"
+        "swSelectType_e.swSelHOLESERIES",
+        "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Hole_Series_Overview.htm"
       ],
       "family": "applied feature",
       "group": "Body",
@@ -4027,9 +4133,9 @@
         "IHoleSeriesFeatureData2"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "HoleTableAnchor": {
       "configured_members": [],
@@ -4037,13 +4143,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4053,11 +4160,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmHoleTableFeature"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4117,11 +4225,12 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelINCONTEXTFEAT"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4137,9 +4246,9 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "Jog": {
       "configured_members": [],
@@ -4199,7 +4308,8 @@
       "configured_members": [],
       "documented_name": "LiveSection",
       "evidence": [
-        "IFeature.GetTypeName2"
+        "IFeature.GetTypeName2",
+        "https://help.solidworks.com/2024/English/SolidWorks/sldworks/t_instant3d_live_section_planes.htm"
       ],
       "family": "drawing",
       "group": "Drawing",
@@ -4207,9 +4317,9 @@
         "IRefPlane"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "LocalChainPattern": {
       "configured_members": [],
@@ -4218,13 +4328,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmLocalChainPattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/r_Assembly_Toolbar.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "IChainPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4235,13 +4346,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmLocalCirPattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "ILocalCircularPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4252,13 +4364,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmLocalCurvePattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_CURVE.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "ILocalCurvePatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4269,13 +4382,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmLocalLPattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_component_patterns.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "ILocalLinearPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4286,18 +4400,21 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmLocalSketchPattern"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_COMPPAT_SKETCH.htm",
       "family": "pattern",
       "group": "Body",
       "interfaces": [
         "ILocalSketchPatternFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
     "LoftedBend": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.InsertSheetMetalLoftedBend2"
+      ],
       "documented_name": "LoftedBend",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -4309,8 +4426,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "sm-lofted-bend"
+      ],
+      "status": "covered"
     },
     "MBimport": {
       "configured_members": [],
@@ -4350,11 +4469,12 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4365,13 +4485,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateCamTangent"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ICamFollowerMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4382,13 +4503,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateCoincident"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ICoincidentMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4399,13 +4521,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateConcentric"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IConcentricMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4415,11 +4538,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmMateController"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_assembly_mate_controller_add_position.htm",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4430,13 +4554,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateDistanceDim"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IDistanceMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4447,13 +4572,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateGearDim"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IGearMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4464,13 +4590,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateHinge"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IHingeMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4480,13 +4607,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IMate2"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4496,13 +4624,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IDistanceMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4513,13 +4642,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateLinearCoupler"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ILinearCouplerMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4530,13 +4660,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateLock"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ILockMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4547,13 +4678,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateParallel"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IParallelMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4564,13 +4696,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMatePerpendicular"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IPerpendicularMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4581,13 +4714,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMatePlanarAngleDim"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IAngleMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4598,13 +4732,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateProfileCenter"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IProfileCenterMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4615,13 +4750,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateRackPinionDim"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IRackPinionMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4653,9 +4789,9 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "MateScrew": {
       "configured_members": [],
@@ -4664,13 +4800,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateScrew"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IScrewMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4681,13 +4818,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateSlot"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ISlotMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4698,13 +4836,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateSymmetric"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ISymmetricMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4715,13 +4854,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateTangent"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ITangentMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4732,13 +4872,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateUniversalJoint"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IUniversalJointMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4749,13 +4890,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMateWidth"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IWidthMateFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -4782,13 +4924,14 @@
         "IFeature.GetTypeName2",
         "swFeatureNameID_e.swFmMirrorComponent"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/HIDD_DVE_HIDD_DVE_MIRROR_SUBASSEMBLY_FIRST_PAGE.htm",
       "family": "applied feature",
       "group": "Body",
       "interfaces": [
         "IMirrorComponentFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly document or component feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5020,7 +5163,9 @@
       "status": "uncovered"
     },
     "PLine": {
-      "configured_members": [],
+      "configured_members": [
+        "IModelDoc2.InsertSplitLineProject"
+      ],
       "documented_name": "PLine",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -5032,8 +5177,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "split-line-projected"
+      ],
+      "status": "covered"
     },
     "PlanarSurface": {
       "configured_members": [],
@@ -5075,13 +5222,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IMateReference"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5198,9 +5346,9 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "PrtExploder": {
       "configured_members": [],
@@ -5238,13 +5386,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5301,12 +5450,14 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "RefCurve": {
-      "configured_members": [],
+      "configured_members": [
+        "IModelDoc2.InsertProjectedSketch2"
+      ],
       "documented_name": "RefCurve",
       "evidence": [
         "IFeature.GetTypeName2",
@@ -5320,8 +5471,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "curve-project-face"
+      ],
+      "status": "covered"
     },
     "RefPlane": {
       "configured_members": [],
@@ -5365,9 +5518,9 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "RefPoint": {
       "configured_members": [],
@@ -5412,13 +5565,14 @@
         "swFeatureNameID_e.swFmReference",
         "swSelectType_e.swSelCOMPONENTS"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IComponent2"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5443,13 +5597,14 @@
         "IFeature.GetTypeName2",
         "swSelectType_e.swSelCOMPPATTERN"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "IComponent2"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5459,11 +5614,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmRelativeView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5508,13 +5664,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5524,11 +5681,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmRevisionTableFeature"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5605,7 +5763,9 @@
       "status": "uncovered"
     },
     "Rip": {
-      "configured_members": [],
+      "configured_members": [
+        "IModelDoc2.InsertRip"
+      ],
       "documented_name": "Rip",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -5617,8 +5777,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "sm-rip"
+      ],
+      "status": "covered"
     },
     "Round fillet corner": {
       "configured_members": [],
@@ -5637,7 +5799,9 @@
       "status": "uncovered"
     },
     "RuledSrfFromEdge": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.InsertRuledSurfaceFromEdge2"
+      ],
       "documented_name": "RuledSrfFromEdge",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -5649,8 +5813,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "surface-ruled-edge"
+      ],
+      "status": "covered"
     },
     "SM3dBend": {
       "configured_members": [],
@@ -5764,11 +5930,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmSectionAssemView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5778,11 +5945,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmSectionPartView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5803,7 +5971,9 @@
       "status": "uncovered"
     },
     "SewRefSurface": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.InsertSewRefSurface"
+      ],
       "documented_name": "SewRefSurface",
       "evidence": [
         "IFeature.GetTypeName2"
@@ -5815,8 +5985,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "surface-knit"
+      ],
+      "status": "covered"
     },
     "Shape": {
       "configured_members": [],
@@ -5828,9 +6000,9 @@
       "group": "Body",
       "interfaces": [],
       "obsolete": true,
-      "reason": "Documented as obsolete",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "SheetMetal": {
       "configured_members": [],
@@ -5892,13 +6064,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "IMotionPlotFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5908,13 +6081,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "IMotionPlotAxisFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5924,13 +6098,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "IMotionPlotAxisFeatureData"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -5940,13 +6115,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_starting_new_motion_study.htm",
       "family": "motion and simulation",
       "group": "Motion and Simulation",
       "interfaces": [
         "IMotionStudyResults"
       ],
       "obsolete": false,
-      "reason": "Motion-study feature. This qualification registry plans part documents",
+      "reason": "Assembly motion-study feature",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -6074,9 +6250,9 @@
         "IFeatureFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "SmartComponentFeature": {
       "configured_members": [],
@@ -6084,13 +6260,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "assembly",
       "group": "Assembly",
       "interfaces": [
         "ISmartComponentFeatureData"
       ],
       "obsolete": false,
-      "reason": "Assembly document or component feature. This qualification registry plans part documents",
+      "reason": "Assembly feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -6107,9 +6284,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "SolidToSheetMetal": {
       "configured_members": [],
@@ -6417,9 +6594,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "SubWeldFolder": {
       "configured_members": [],
@@ -6433,12 +6610,14 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "SurfCut": {
-      "configured_members": [],
+      "configured_members": [
+        "IModelDoc2.InsertCutSurface"
+      ],
       "documented_name": "SurfCut",
       "evidence": [
         "IFeature.GetTypeName2",
@@ -6451,8 +6630,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "surface-cut"
+      ],
+      "status": "covered"
     },
     "SurfaceBodyFolder": {
       "configured_members": [],
@@ -6467,9 +6648,9 @@
         "IBodyFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "Sweep": {
       "configured_members": [],
@@ -6604,9 +6785,9 @@
         "IFlatPatternFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "TemplateSheetMetal": {
       "configured_members": [],
@@ -6620,9 +6801,9 @@
         "ISheetMetalFolder"
       ],
       "obsolete": false,
-      "reason": "Container or system folder. This census counts directly authored feature targets",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "Thicken": {
       "configured_members": [],
@@ -6644,7 +6825,9 @@
       "status": "covered"
     },
     "ThickenCut": {
-      "configured_members": [],
+      "configured_members": [
+        "IFeatureManager.FeatureCutThicken"
+      ],
       "documented_name": "ThickenCut",
       "evidence": [
         "IFeature.GetTypeName2",
@@ -6657,8 +6840,10 @@
       ],
       "obsolete": false,
       "reason": null,
-      "recipes": [],
-      "status": "uncovered"
+      "recipes": [
+        "surface-thicken-cut"
+      ],
+      "status": "covered"
     },
     "ToroidalBend": {
       "configured_members": [],
@@ -6730,11 +6915,12 @@
       "evidence": [
         "swFeatureNameID_e.swFmUnfoldedView"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html",
       "family": "unclassified",
       "group": null,
       "interfaces": [],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing view, sheet, markup, or table enum",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -6765,9 +6951,9 @@
       "group": "Miscellaneous",
       "interfaces": [],
       "obsolete": true,
-      "reason": "Documented as obsolete",
+      "reason": null,
       "recipes": [],
-      "status": "not-applicable"
+      "status": "uncovered"
     },
     "WeldBeadFeat": {
       "configured_members": [],
@@ -6825,13 +7011,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },
@@ -6858,13 +7045,14 @@
       "evidence": [
         "IFeature.GetTypeName2"
       ],
+      "exclusion_source": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html",
       "family": "drawing",
       "group": "Drawing",
       "interfaces": [
         "ITableAnchor"
       ],
       "obsolete": false,
-      "reason": "Drawing document feature. This qualification registry plans part documents",
+      "reason": "Drawing feature in the API type table",
       "recipes": [],
       "status": "not-applicable"
     },

@@ -209,4 +209,11 @@ Add reviewed scalar insert contracts to
 when the available seed and selection kinds cover the feature's prerequisites.
 A control ties a documented insert argument in metres to a writable definition
 property. Run API preflight before authoring to check signatures, enum arguments
-and readback properties. See the [change entry](../../Changes/Research/Automation/SolidWorksRegistryFeatureCoverage.md).
+and readback properties.
+
+Use the ordered `setup` list for named offset planes, profiles on those planes,
+planar or lofted seed surfaces, and shelled block seeds. A marked selection can
+target a vertex by model coordinates or a surface body by its creating feature.
+Declare the expected solid and surface body counts, with `solid_bodies` defaulting
+to one. The owner uses two training and two held-out validation roles for
+continuous controls. See the [shared insert family change](../../Changes/Research/Automation/SolidWorksSharedInsertFamilies.md).

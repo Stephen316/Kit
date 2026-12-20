@@ -19,7 +19,12 @@ public sealed partial class SolidWorksCapture
     static readonly Dictionary<string,Type> InsertOwners=new Dictionary<string,Type> {
         {"InsertDome",typeof(IModelDoc2)}, {"InsertRadiateSurface",typeof(IModelDoc2)},
         {"InsertWrapFeature2",typeof(IFeatureManager)}, {"InsertSheetMetalHem2",typeof(IFeatureManager)},
-        {"InsertCosmeticThread3",typeof(IFeatureManager)}
+        {"InsertCosmeticThread3",typeof(IFeatureManager)},
+        {"InsertSheetMetalLoftedBend2",typeof(IFeatureManager)}, {"InsertRip",typeof(IModelDoc2)},
+        {"InsertRuledSurfaceFromEdge2",typeof(IFeatureManager)}, {"InsertFlattenSurface2",typeof(IFeatureManager)},
+        {"InsertSewRefSurface",typeof(IFeatureManager)}, {"FeatureCutThicken",typeof(IFeatureManager)},
+        {"InsertCutSurface",typeof(IModelDoc2)}, {"InsertProjectedSketch2",typeof(IModelDoc2)},
+        {"InsertSplitLineProject",typeof(IModelDoc2)}
     };
 
     static MethodInfo InsertMethod(Dictionary<string,object> Op)
@@ -69,8 +74,8 @@ public sealed partial class SolidWorksCapture
             InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType);
         foreach(var Read in Readback) {
             var Property=Definition.GetProperty(Read.Key);
-            Check(Property!=null && Property.CanRead && Arguments.ContainsKey((string)Read.Value),"Unknown feature insert readback");
-            InsertArgument(Arguments[(string)Read.Value],Property.PropertyType);
+            Check(Property!=null && Property.CanRead,"Unknown feature insert readback");
+            InsertArgument(Read.Value is string?Arguments[(string)Read.Value]:Read.Value,Property.PropertyType);
         }
         var Controls=MapValue(Op["controls"]); var Bindings=MapValue(Program["bindings"]);
         Check(Controls.Count==Bindings.Count,"Feature insert bindings must match controls");
@@ -105,24 +110,90 @@ public sealed partial class SolidWorksCapture
 
     static object InsertSelection(IModelDoc2 Document,Dictionary<string,object> Spec)
     {
-        switch(TextValue(Spec,"kind")) {
-            case "face": return ReferenceFace(Document,InsertVector(Spec,"normal"));
-            case "face_edge": return Array(ReferenceFace(Document,InsertVector(Spec,"normal")).GetEdges()).Cast<IEdge>().Single();
-            case "edge": return ReferenceEdge(Document,InsertVector(Spec,"start_m"),InsertVector(Spec,"end_m"));
-            case "feature": return Features(Document).Single(Feature=>Feature.Name==TextValue(Spec,"name"));
+        string Kind=TextValue(Spec,"kind");
+        if(Kind=="feature") return Features(Document).Single(Feature=>Feature.Name==TextValue(Spec,"name"));
+        if(Kind=="face") return ReferenceFace(Document,InsertVector(Spec,"normal"));
+        if(Kind=="face_edge") return Array(ReferenceFace(Document,InsertVector(Spec,"normal")).GetEdges()).Cast<IEdge>().Single();
+        if(Kind=="edge") return ReferenceEdge(Document,InsertVector(Spec,"start_m"),InsertVector(Spec,"end_m"));
+        string BodyType=Spec.ContainsKey("body_type")?TextValue(Spec,"body_type"):"solid";
+        Check(BodyType=="solid" || BodyType=="surface","Unknown feature insert body type");
+        var Bodies=Array(((IPartDoc)Document).GetBodies2(BodyType=="solid"?0:1,false)).Cast<IBody2>();
+        if(Spec.ContainsKey("feature")) {
+            var Feature=Features(Document).Single(Item=>Item.Name==TextValue(Spec,"feature"));
+            return Array(Feature.GetFaces()).Cast<IFace2>().Select(Face=>(IBody2)Face.GetBody()).Distinct().Single();
+        }
+        var Body=Bodies.Single();
+        switch(Kind) {
+            case "vertex":
+                var Point=InsertVector(Spec,"point_m");
+                return Array(Body.GetVertices()).Cast<IVertex>().Single(Vertex=>ReferenceNear((double[])Vertex.GetPoint(),Point));
+            case "single_face": return Array(Body.GetFaces()).Cast<IFace2>().Single();
+            case "body": return Body;
             default: throw new ArgumentException("Unknown feature insert selection");
         }
     }
 
+    void InsertSetup(IModelDoc2 Document,Dictionary<string,object> Step)
+    {
+        string Kind=TextValue(Step,"kind"), Name=TextValue(Step,"name");
+        Document.ClearSelection2(true);
+        if(Kind=="plane") {
+            double Offset=NumberValue(Step,"offset_mm");
+            Check(Offset!=0 && Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"from")).Select2(false,0),
+                "Select feature insert offset plane reference");
+            int Constraint=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Distance;
+            if(Offset<0) Constraint|=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip;
+            var Plane=Document.FeatureManager.InsertRefPlane(Constraint,Math.Abs(Offset)*.001,0,0,0,0) as IFeature;
+            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create feature insert offset plane");
+            Plane.Name=Name;
+        } else if(Kind=="rectangle_sketch") {
+            var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));
+            var Start=InsertVector(Step,"start_mm"); var End=InsertVector(Step,"end_mm");
+            Check(Start.Length==3 && End.Length==3 && Start[2]==End[2],"Insert sketch must lie on its XY plane");
+            LoftSketch(Document,Plane,null,Name,Start[2],Start[0],Start[1],End[0],End[1],false);
+        } else if(Kind=="polyline_sketch") {
+            var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));
+            Check(Plane.Select2(false,0),"Select insert polyline plane");
+            Document.SketchManager.InsertSketch(true);
+            var Sketch=Document.SketchManager.ActiveSketch as ISketch;
+            Check(Sketch!=null,"Enter insert polyline sketch");
+            var Points=Array(Step["points_mm"]).Select(Point=>Transform(Array(Point).Select(Value=>Convert.ToDouble(Value)*.001).ToArray(),
+                Sketch.ModelToSketchTransform)).ToArray();
+            Check(Points.Length>=2 && Points.All(Point=>Math.Abs(Point[2])<1e-8),"Insert polyline must lie on its plane");
+            var Segments=Points.Zip(Points.Skip(1),(A,B)=>ExactLine(Document,A[0],A[1],B[0],B[1])).ToArray();
+            foreach(var Segment in Segments) FixSegment(Document,Segment);
+            EndSketch(Document,Sketch,Name);
+        } else if(Kind=="planar_surface" || Kind=="loft_surface") {
+            var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
+            var Profiles=Array(Step["profiles"]).Cast<string>().ToArray();
+            for(int Index=0;Index<Profiles.Length;Index++)
+                Check(Features(Document).Single(Feature=>Feature.Name==Profiles[Index]).Select2(Index>0,1),"Select insert surface profile");
+            if(Kind=="planar_surface") Check(Document.InsertPlanarRefSurface(),"Create planar insert surface");
+            else Document.InsertLoftRefSurface2(false,false,false,1,0,0);
+            Rebuild(Document);
+            ReferenceCreated(Document,Before,Kind=="planar_surface"?"PlanarSurface":"BlendRefSurface").Name=Name;
+        } else if(Kind=="shell") {
+            var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
+            ReferenceSelect(Document,ReferenceFace(Document,InsertVector(Step,"normal")),false,1);
+            Document.InsertFeatureShell(Millimetres(Step,"thickness_mm"),false);
+            Rebuild(Document);
+            ReferenceCreated(Document,Before,"Shell").Name=Name;
+        } else throw new ArgumentException("Unknown feature insert setup step");
+        Document.ClearSelection2(true);
+        Rebuild(Document);
+    }
+
     void FeatureInsertBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
-        var Seed=MapValue(Program["seed"]); var Op=MapValue(Program["operation"]);
-        if(TextValue(Seed,"kind")=="sheet") {
+        var Seed=Program["seed"] as Dictionary<string,object>; var Op=MapValue(Program["operation"]);
+        if(Seed!=null && TextValue(Seed,"kind")=="sheet") {
             SheetBaseBuild(Document,Row("operation",Seed));
             var Base=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SMBaseFlange");
             Base.Name="InsertSheetSeed";
         }
-        else ProgramSeed(Document,Seed,"XY");
+        else if(Seed!=null) ProgramSeed(Document,Seed,"XY");
+        if(Op.ContainsKey("setup"))
+            foreach(var Step in Array(Op["setup"]).Select(MapValue)) InsertSetup(Document,Step);
         if(Program["profile"]!=null)
             ProgramProfile(Document,MapValue(Program["profile"]),"XY","InsertProfile",false);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
@@ -130,7 +201,10 @@ public sealed partial class SolidWorksCapture
         var Selections=Array(Op["selections"]).Select(MapValue).ToArray();
         for(int Index=0;Index<Selections.Length;Index++) {
             var Spec=Selections[Index];
-            ReferenceSelect(Document,InsertSelection(Document,Spec),Index>0,(int)Spec["mark"]);
+            var Entity=InsertSelection(Document,Spec);
+            var Body=Entity as IBody2;
+            if(Body!=null) Check(Body.Select(Index>0,(int)Spec["mark"]),"Select feature insert body");
+            else ReferenceSelect(Document,Entity,Index>0,(int)Spec["mark"]);
         }
         var Method=InsertMethod(Op); var Arguments=MapValue(Op["arguments"]);
         var Values=Method.GetParameters().Select(Parameter=>InsertArgument(Arguments[Parameter.Name],Parameter.ParameterType)).ToArray();

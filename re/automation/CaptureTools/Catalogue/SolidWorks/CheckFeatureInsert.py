@@ -14,7 +14,7 @@ def CheckFeatureInsert(case, observed):
     if definitions.keys() != operation["readback"].keys():
         raise ValueError("SOLIDWORKS inserted definition readback roster differs")
     for name, argument in operation["readback"].items():
-        expected = operation["arguments"][argument]
+        expected = operation["arguments"][argument] if isinstance(argument, str) else argument
         actual = definitions[name]
         equal = actual == expected and type(actual) is type(expected)
         if type(expected) is float:
@@ -23,7 +23,10 @@ def CheckFeatureInsert(case, observed):
             raise ValueError(f"SOLIDWORKS inserted definition differs at {name}: {actual!r} != {expected!r}")
     surface_faces = observed["surface_face_counts"]
     solid_faces = observed["solid_face_counts"]
-    if (observed["body_count"] != 1 or observed["body_fault_count"] != 0 or len(solid_faces) != 1 or solid_faces[0] <= 0
-            or not isfinite(observed["volume_mm3"]) or observed["volume_mm3"] <= 0
-            or len(surface_faces) != operation["surface_bodies"] or any(count <= 0 for count in surface_faces)):
+    solids = operation.get("solid_bodies", 1)
+    volume = observed["volume_mm3"]
+    valid_volume = volume is None if solids == 0 else volume is not None and isfinite(volume) and volume > 0
+    if (observed["body_count"] != solids or observed["body_fault_count"] != 0 or len(solid_faces) != solids
+            or len(surface_faces) != operation["surface_bodies"] or not (solid_faces or surface_faces)
+            or any(count <= 0 for count in [*solid_faces, *surface_faces]) or not valid_volume):
         raise ValueError("SOLIDWORKS inserted feature has invalid body measurements")

@@ -17,6 +17,8 @@ from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
 from CaptureTools.Preflight import add_reference_options, plain, references, vendor_enums, write_json
 
 TYPE_PAGE = "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFeature~GetTypeName2.html"
+API_HELP = "https://help.solidworks.com/2024/english/api/sldworksapi/"
+DESIGN_HELP = "https://help.solidworks.com/2025/english/SolidWorks/sldworks/"
 ENUM_NAMES = ("swFeatureNameID_e", "swSelectType_e")
 DATA_NAME = r"I[A-Za-z0-9]+FeatureData\d*"
 
@@ -71,8 +73,23 @@ SELECT_ALIASES = {
     "WELDMENTTABLEFEATS": "WeldmentTableFeat",
 }
 OUTSIDE_PART = {
-    "DerivedCirPattern", "DerivedHolePattern", "DerivedLPattern", "GroundPlane", "HoleSeries", "MateController", "BeltAndChain",
-    "LocalChainPattern", "LocalCirPattern", "LocalCurvePattern", "LocalLPattern", "LocalSketchPattern", "MirrorCompFeat",
+    "DerivedCirPattern": "HIDD_DVE_COMPPAT_DERIVED.htm",
+    "DerivedHolePattern": "c_component_patterns.htm",
+    "DerivedLPattern": "HIDD_DVE_COMPPAT_DERIVED.htm",
+    "GroundPlane": "r_ground_plane_propertymanager.htm",
+    "MateController": "t_assembly_mate_controller_add_position.htm",
+    "BeltAndChain": "t_Creating_a_Belt_Chain_Assembly_Feature.htm",
+    "LocalChainPattern": "r_Assembly_Toolbar.htm",
+    "LocalCirPattern": "c_component_patterns.htm",
+    "LocalCurvePattern": "HIDD_DVE_COMPPAT_CURVE.htm",
+    "LocalLPattern": "c_component_patterns.htm",
+    "LocalSketchPattern": "HIDD_DVE_COMPPAT_SKETCH.htm",
+    "MirrorCompFeat": "HIDD_DVE_HIDD_DVE_MIRROR_SUBASSEMBLY_FIRST_PAGE.htm",
+}
+PART_DOCUMENT = {
+    "BomFeat": DESIGN_HELP + "t_creating_boms_parts_assemblies.htm",
+    "HoleSeries": DESIGN_HELP + "c_Hole_Series_Overview.htm",
+    "LiveSection": "https://help.solidworks.com/2024/English/SolidWorks/sldworks/t_instant3d_live_section_planes.htm",
 }
 DRAWING_ENUM = {
     "AbsoluteView", "AuxiliaryView", "CenterMark", "DetailView", "DrSheet", "HoleTableFeature", "RelativeView",
@@ -139,16 +156,18 @@ def family(name, group):
 
 def exclusion(name, row):
     group = row["group"]
-    if row["obsolete"]:
-        return "Documented as obsolete"
-    if group == "Assembly" or name in OUTSIDE_PART:
-        return "Assembly document or component feature. This qualification registry plans part documents"
-    if group == "Drawing" or name in DRAWING_ENUM:
-        return "Drawing document feature. This qualification registry plans part documents"
+    if name in PART_DOCUMENT:
+        return None
+    if name in OUTSIDE_PART:
+        return "Assembly document or component feature", DESIGN_HELP + OUTSIDE_PART[name]
+    if group == "Assembly":
+        return "Assembly feature in the API type table", API_HELP + TYPE_PAGE
+    if group == "Drawing":
+        return "Drawing feature in the API type table", API_HELP + TYPE_PAGE
+    if name in DRAWING_ENUM:
+        return "Drawing view, sheet, markup, or table enum", API_HELP + "SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFeatureNameID_e.html"
     if group == "Motion and Simulation" or name.startswith(("AEM", "SimPlot")):
-        return "Motion-study feature. This qualification registry plans part documents"
-    if (group == "Folder" and name != "FtrFolder") or name == "TemplateSheetMetal":
-        return "Container or system folder. This census counts directly authored feature targets"
+        return "Assembly motion-study feature", DESIGN_HELP + "t_starting_new_motion_study.htm"
     return None
 
 
@@ -241,11 +260,16 @@ def census(docs, constants):
                                  if member["type_candidates"] else "no type link in help")
     for name, row in rows.items():
         recipes = sorted(baseline[name] + added[name])
+        if name in PART_DOCUMENT:
+            row["evidence"].append(PART_DOCUMENT[name])
+        reason, source = (None, None) if recipes else exclusion(name, row) or (None, None)
         row["configured_members"] = sorted(key for key, entries in insert_recipes.items()
                                            if any(target == name for target, _, _ in entries))
         row.update(family=family(name, row["group"]), recipes=recipes,
-                   status="covered" if recipes else "not-applicable" if exclusion(name, row) else "uncovered",
-                   reason=None if recipes else exclusion(name, row))
+                   status="covered" if recipes else "not-applicable" if reason else "uncovered",
+                   reason=reason)
+        if source:
+            row["exclusion_source"] = source
     counts = dict(Counter(row["status"] for row in rows.values()))
     before = Counter("covered" if baseline[name] else "not-applicable" if exclusion(name, row) else "uncovered"
                      for name, row in rows.items())
@@ -275,6 +299,10 @@ def markdown(report):
         for name, row in report["features"].items():
             if row["status"] == status:
                 details = ", ".join(f"`{recipe}`" for recipe in row["recipes"]) or row["reason"]
+                if row.get("exclusion_source"):
+                    details += f" ([SOLIDWORKS Help]({row['exclusion_source']}))"
+                if name in PART_DOCUMENT and not details:
+                    details = f"[Part document evidence]({PART_DOCUMENT[name]})"
                 families[row["family"]].append(f"- `{name}`" + (f" — {details}" if details else ""))
         for heading, items in sorted(families.items()):
             lines += [f"### {heading.capitalize()}", "", *items, ""]

@@ -2,6 +2,7 @@
 
 import json
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 
 
@@ -11,9 +12,51 @@ SEEDS = {
     "cylinder": dict(kind="cylinder", diameter_mm=20, height_mm=10),
     "sheet": dict(kind="sheet", thickness_mm=1),
 }
+DATUM_PLANES = {"Front Plane", "Top Plane", "Right Plane"}
+
+
+def points(values, minimum):
+    return len(values) >= minimum and all(
+        len(point) == 3 and all(type(value) in (float, int) and isfinite(value) for value in point)
+        for point in values
+    )
+
+
+def check_setup(row):
+    planes = set(DATUM_PLANES)
+    sketches, surfaces = set(), set()
+    names = planes | {"SeedFeature", "SeedProfile", "InsertSheetSeed", "InsertProfile"}
+    for step in row.get("setup", []):
+        kind, name = step["kind"], step["name"]
+        if not name or name in names:
+            raise ValueError(f"{row['id']}: duplicate or empty setup name {name!r}")
+        if kind == "plane" and step["from"] in planes and isfinite(step["offset_mm"]) and step["offset_mm"] != 0:
+            planes.add(name)
+        elif kind == "polyline_sketch" and step["plane"] in planes and points(step["points_mm"], 2):
+            sketches.add(name)
+        elif kind == "rectangle_sketch" and step["plane"] in planes and points([step["start_mm"], step["end_mm"]], 2):
+            sketches.add(name)
+        elif kind in ("planar_surface", "loft_surface"):
+            profiles = step["profiles"]
+            if len(profiles) != (1 if kind == "planar_surface" else 2) or not set(profiles) <= sketches:
+                raise ValueError(f"{row['id']}: invalid surface profiles for {name}")
+            surfaces.add(name)
+        elif kind != "shell" or row["seed"] != "block" or not points([step["normal"]], 1) or step["thickness_mm"] <= 0:
+            raise ValueError(f"{row['id']}: invalid setup step {name}")
+        names.add(name)
+    counts = (row.get("solid_bodies", 1), row["surface_bodies"])
+    if any(type(count) is not int or count < 0 for count in counts) or not any(counts):
+        raise ValueError(f"{row['id']}: invalid body counts")
+    for selection in row["selections"]:
+        kind = selection["kind"]
+        if kind == "feature" and selection["name"] not in names:
+            raise ValueError(f"{row['id']}: unknown selected feature {selection['name']}")
+        if kind == "body" and "feature" in selection and selection["feature"] not in surfaces:
+            raise ValueError(f"{row['id']}: unknown surface owner {selection['feature']}")
 
 
 def descriptor(row):
+    check_setup(row)
     controls = row["controls"]
     return dict(
         applications=("solidworks",), modes=("qualification",), operation="feature_insert",
@@ -50,9 +93,11 @@ def insert_program(case, builder):
     operation = {name: row[name] for name in (
         "owner", "member", "type", "definition", "selections", "readback", "surface_bodies",
     )}
+    operation.update({name: row[name] for name in ("solid_bodies", "setup") if name in row})
     operation.update(kind="feature_insert", arguments=arguments,
                      controls={name: control["property"] for name, control in row["controls"].items()})
     return dict(schema=1, recipe_sha256=builder["written_recipe_sha256"],
-                seed=SEEDS[row["seed"]], profile=row.get("profile"), operation=operation,
+                seed=None if row["seed"] is None else SEEDS[row["seed"]],
+                profile=row.get("profile"), operation=operation,
                 bindings={name: dict(owner=owner, field=field)
                           for name, (owner, field) in builder["native_fields"].items()})
