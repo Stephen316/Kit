@@ -73,9 +73,10 @@ public sealed partial class SolidWorksCapture
         const short NoTangency=(short)swTangencyType_e.swTangencyNone;
         const short ThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
         const double TessellationFactor=1, InactiveLength=0;
+        const bool ForceNonRational=false;
         short Type=(short)(Cut?3:0);
         string Call=ProgramCall("IFeatureManager.InsertNetBlend",Cut?"cut; global influence":"base; global influence",
-            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true,
+            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -89,7 +90,7 @@ public sealed partial class SolidWorksCapture
         FeaturesManager.SetNetBlendDirectionData(Direction1,GlobalInfluence,0,false,false);
         FeaturesManager.SetNetBlendDirectionData(Direction2,GlobalInfluence,0,false,false);
         var Feature=FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
-            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true);
+            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational);
         var Data=BoundaryDefinition(Document,Feature,Call);
         Check(Feature.GetTypeName2()=="NetBlend","Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
