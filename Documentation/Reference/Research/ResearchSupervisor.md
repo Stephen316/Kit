@@ -811,3 +811,5 @@ The [ordered sketch relation observations](../../Changes/Research/Capture/SolidW
 Keep [scalar source history](../../Changes/Research/Readers/SolidWorks/Readback/ScalarSourceHistory.md) with the registry output when retaining or restoring capture evidence.
 Preserve the [pending capture marker](../../Changes/Research/Supervisor/Runtime/PendingScalarHistory.md) until the owner drains and reconciles unreported part saves.
 Keep the original allowance database for [receipt recovery](../../Changes/Research/Supervisor/Runtime/BoundReceiptRecovery.md) after a writer exits between file creation and charge settlement.
+
+Check [retry archive exclusions](../../Changes/Research/RetryArchives.md) for both [recovery layouts](../../Gotchas/Research/RetryArchives.md) before treating a saved part as independent.

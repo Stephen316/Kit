@@ -65,7 +65,7 @@ def Entries(path):
     return json.loads(raw), sha256(raw).hexdigest()
 
 
-def Paths(folder, pattern):
+def Paths(folder, *patterns):
     if folder.is_symlink() or folder.is_junction():
         raise ValueError("redirected scalar evidence")
     try:
@@ -73,15 +73,16 @@ def Paths(folder, pattern):
             children = list(listing)
     except FileNotFoundError:
         return
-    name, _, tail = pattern.partition("/")
+    parts = [pattern.partition("/") for pattern in patterns]
     for entry in children:
-        if not fnmatchcase(entry.name.lower(), name.lower()):
+        tails = {tail for name, _, tail in parts if fnmatchcase(entry.name.lower(), name.lower())}
+        if not tails:
             continue
         if entry.is_symlink() or entry.is_junction():
             raise ValueError("redirected scalar evidence")
-        if tail and entry.is_dir():
-            yield from Paths(Path(entry.path), tail)
-        elif not tail and entry.is_file():
+        if entry.is_dir() and tails - {""}:
+            yield from Paths(Path(entry.path), *(tails - {""}))
+        elif "" in tails and entry.is_file():
             yield Path(entry.path)
 
 
@@ -107,12 +108,16 @@ def Receipts(output, db):
             report, origin = Entries(path)
             if not isinstance(report, dict) or ("archives" not in report and "native_rejection" not in report):
                 raise ValueError("unknown capture receipt: " + str(path))
-            Add(db, (a["sha256"] for a in report.get("archives", [])), origin)
+            for key in ("archives", "curve_geometry_witnesses"):
+                Add(db, (a["sha256"] for a in report.get(key, [])), origin)
 
 
 def Batches(output, db):
     declared, files = set(), set()
-    for path in Paths(output / "Batches", "*/Native/Case*/*/*"):
+    # First-phase recovery moves the recipe folder. Second-phase recovery moves its children.
+    roots = ("*/Native/Case*/*", "*/Native/f-*/*/*", "*/Native/f-*/*")
+    patterns = [root + suffix for root in roots for suffix in ("/*", "/curve-witnesses/*.SLDPRT")]
+    for path in Paths(output / "Batches", *patterns):
         if path.suffix.lower() == ".sldprt" and not path.name.startswith("~$"):
             files.add(path)
         if path.name.lower() != "receipt.json":
