@@ -81,7 +81,7 @@ public sealed partial class SolidWorksCapture
             var Entities=Array(Data.Entities); Check(Entities.Length==1 && Entities[0] is IFace2,"Break corner requires one source face");
             var Face=(IFace2)Entities[0]; var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Break corner source must be planar");
             Reading["break_corner"]=Row("type",Data.BreakType,"distance_m",Data.Distance,"centered_on_bend_lines",Data.CenteredOnBendLines,
-                "internal_corners_only",Data.InternalCornersOnly,"source_normal",Face.Normal,"source_plane_m",Surface.PlaneParams,"source_owner_equality",app.IsSame(Face.GetFeature(),Seed));
+                "internal_corners_only",Data.InternalCornersOnly,"source_normal",Face.Normal,"plane_params_m",Surface.PlaneParams,"source_owner_equality",app.IsSame(Face.GetFeature(),Seed));
         } finally { Data.ReleaseSelectionAccess(); }
         var Part=NativeCast<IPartDoc>(Document); var Body=Array(Part.GetBodies2(0,false)).Cast<IBody2>().Single();
         Reading["break_corner_faces"]=Array(Body.GetFaces()).Cast<IFace2>().Where(Face=>NativeCast<ISurface>(Face.GetSurface()).IsPlane()).Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams)).ToArray();

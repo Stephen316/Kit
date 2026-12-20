@@ -60,7 +60,7 @@ public sealed partial class SolidWorksCapture
             var Parent=Face.GetFeature() as IFeature;
             Reading["sketched_bend"]=Row("angle_rad",Data.BendAngle,"position_type",Data.PositionType,"reverse",Data.ReverseDirection,
                 "default_radius",Data.UseDefaultBendRadius,"radius_m",Data.BendRadius,"default_allowance",Data.UseDefaultBendAllowance,
-                "fixed_point_mm",Scale(Transform(new[]{X,Y,Z},Sketch.ModelToSketchTransform.IInverse()),1000),"fixed_normal",Face.Normal,"fixed_plane_m",Surface.PlaneParams,"fixed_owner",Parent==null?null:Parent.Name);
+                "fixed_point_mm",Scale(Transform(new[]{X,Y,Z},Sketch.ModelToSketchTransform.IInverse()),1000),"fixed_normal",Face.Normal,"plane_params_m",Surface.PlaneParams,"fixed_owner",Parent==null?null:Parent.Name);
         } finally { Data.ReleaseSelectionAccess(); }
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
         Reading["bend_cylinders"]=Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>new { Face, Surface=NativeCast<ISurface>(Face.GetSurface()) }).Where(Item=>Item.Surface.IsCylinder()).Select(Item=> {

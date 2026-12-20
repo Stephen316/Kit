@@ -46,7 +46,7 @@ def CheckSheetBreakCorner(case, observed):
     owner=next((f for f in features if f["name"]=="BreakCornerFeature"),None)
     if owner is None or owner["type"]!="BreakCorner" or "RecipeFeature" not in owner["parents"]:
         raise ValueError("break corner feature or seed parent differs")
-    data=observed["break_corner"]; plane=data["source_plane_m"]; distance=case["parameters"]["distance_mm"]
+    data=observed["break_corner"]; plane=data["plane_params_m"] if "plane_params_m" in data else data["source_plane_m"]; distance=case["parameters"]["distance_mm"]
     if (data["type"]!=1 or not Near(data["distance_m"]*1000,distance) or data["centered_on_bend_lines"] is not False
             or data["internal_corners_only"] is not False or data["source_owner_equality"]!=1
             or not Vector(data["source_normal"],[0,0,1]) or not isinstance(plane,list) or len(plane)!=6

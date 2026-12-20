@@ -61,7 +61,7 @@ public sealed partial class SolidWorksCapture
             Reading["jog"]=Row("angle_rad",Data.JogAngle,"position_type",Data.JogPositionType,"reverse",Data.ReverseDirection,
                 "default_radius",Data.UseDefaultBendRadius,"radius_m",Data.BendRadius,"default_allowance",Data.UseDefaultBendAllowance,
                 "offset_m",Data.OffsetDistance,"offset_type",Data.OffsetType,"dimension_position",Data.DimensionPositionType,"fixed_projected_length",Data.FixProjectedLength,
-                "fixed_point_mm",Point.Select(Value=>Value*1000).ToArray(),"fixed_normal",Face.Normal,"fixed_plane_m",Surface.PlaneParams,"fixed_owner",Parent==null?null:Parent.Name);
+                "fixed_point_mm",Point.Select(Value=>Value*1000).ToArray(),"fixed_normal",Face.Normal,"plane_params_m",Surface.PlaneParams,"fixed_owner",Parent==null?null:Parent.Name);
         } finally { Data.ReleaseSelectionAccess(); }
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
         Reading["bend_cylinders"]=Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>new { Face, Surface=NativeCast<ISurface>(Face.GetSurface()) }).Where(Item=>Item.Surface.IsCylinder()).Select(Item=> {
