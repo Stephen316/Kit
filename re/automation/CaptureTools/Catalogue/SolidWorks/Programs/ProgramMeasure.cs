@@ -15,6 +15,22 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        var Reading=ProgramMeasureCore(Document,Label,Program);
+        if(!Reading.ContainsKey("parameter_bindings")) {
+            var Bindings=new Dictionary<string,object>();
+            foreach(var Binding in MapValue(Program["bindings"])) {
+                var Contract=MapValue(Binding.Value);
+                string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
+                var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
+                Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName));
+            }
+            Reading["parameter_bindings"]=Bindings;
+        }
+        return Reading;
+    }
+
+    Dictionary<string,object> ProgramMeasureCore(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
+    {
         if(IsFeatureInsertProgram(Program)) return FeatureInsertMeasure(Document,Label,Program);
         if(IsSheetFoldProgram(Program)) return TextValue(MapValue(Program["operation"]),"mode")=="fold"?SheetFoldMeasure(Document,Label):SheetUnfoldMeasure(Document,Label);
         if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);

@@ -20,6 +20,21 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldPath=="corner.distance" && Definition is IBreakCornerFeatureData) return ((IBreakCornerFeatureData)Definition).Distance*1000;
+        if(FieldPath=="sheet.thickness") {
+            if(Definition is IBaseFlangeFeatureData) return ((IBaseFlangeFeatureData)Definition).Thickness*1000;
+            if(Definition is ISheetMetalFeatureData) return ((ISheetMetalFeatureData)Definition).Thickness*1000;
+        }
+        if(FieldPath=="surface.distance") {
+            if(Definition is ISurfaceOffsetFeatureData) return ((ISurfaceOffsetFeatureData)Definition).Distance*1000;
+            if(Definition is ISurfaceExtendFeatureData) return ((ISurfaceExtendFeatureData)Definition).Distance*1000;
+        }
+        if(FieldPath=="surface.thickness" && Definition is IThickenFeatureData) return ((IThickenFeatureData)Definition).Thickness*1000;
+        if(FieldPath=="face.distance" && Definition is IMoveFaceFeatureData) {
+            var Move=(IMoveFaceFeatureData)Definition;
+            Check(Move.MoveType==0 || Move.MoveType==1,"Face distance binding requires offset or translation");
+            return (Move.MoveType==1?((double[])Move.TriadTranslationParameters)[0]:Move.Distance)*1000;
+        }
         if(FieldName=="angle_deg" && Definition is IDraftFeatureData2) return ((IDraftFeatureData2)Definition).Angle*180/Math.PI;
         if(FieldName=="factor" && Definition is IScaleFeatureData) return ((IScaleFeatureData)Definition).ScaleUniform;
         if(FieldName=="dx_mm" && Definition is IMoveCopyBodyFeatureData) {
