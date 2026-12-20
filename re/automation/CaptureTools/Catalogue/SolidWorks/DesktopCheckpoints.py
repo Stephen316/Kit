@@ -126,7 +126,14 @@ class CatalogueCheckpoints:
                 for path in paths:
                     if path not in pins:
                         pins[path] = file_pin(path)
-                reports[digest(case)] = verify_case(case, output)
+                report = verify_case(case, output)
+                for witness in report.get("curve_geometry_witnesses", []):
+                    path = owned_path(capture, Path(witness["path"]).relative_to(capture))
+                    pin = file_pin(path)
+                    if pin != witness["sha256"]:
+                        raise ValueError("catalogue checkpoint curve witness differs")
+                    pins[path] = pin
+                reports[digest(case)] = report
         record = {
             "schema": 1,
             "binding_sha256": digest(self.binding),

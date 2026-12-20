@@ -185,6 +185,9 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
         "native_owners": Owners,
         "native_lifetimes": Lifetimes,
     }
+    if CaseValue["options"].get("program", {}).get("operation", {}).get("kind") == "reference_curve":
+        from CaptureTools.Catalogue.SolidWorks.CheckReferenceCurve import VerifyCurveSnapshots
+        Accepted["curve_geometry_witnesses"] = VerifyCurveSnapshots(Observed, RecipePath)
     if DocumentKind != "part":
         Accepted["recipe_scope"] = {
             "document_kind": DocumentKind, "demonstrator_only": True,

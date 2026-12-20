@@ -7,9 +7,37 @@
 # to you under it immediately and permanently.
 
 from math import atan2, cos, hypot, isfinite, pi, sin, sqrt
+from hashlib import sha256
+from pathlib import Path
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
+
+
+def VerifyCurveSnapshots(observed, directory):
+    readings=[observed["baseline"],observed["fresh_reopen"]["measurements"],observed["unchanged_rebuild"]]
+    readings.extend(reading for edit in observed["edits"] for reading in (edit["edited"],edit["restored"]))
+    readings.extend(variant["reading"] for variant in observed["variants"])
+    readings.extend(observed["reopened_files"].values())
+    witnesses=[]
+    for reading in readings:
+        snapshot=reading.get("curve_segment_snapshot")
+        if snapshot is None:
+            continue
+        save=snapshot["save"]
+        name=save["file"]
+        if Path(name).name!=name or Path(name).suffix!=".SLDPRT":
+            raise ValueError("reference curve snapshot name differs")
+        path=directory/"curve-witnesses"/name
+        if path.resolve(strict=True)!=path or path.is_symlink() or path.parent.is_symlink():
+            raise ValueError("reference curve snapshot path differs")
+        content=path.read_bytes()
+        if len(content)!=save["size_bytes"] or sha256(content).hexdigest()!=save["sha256"]:
+            raise ValueError("reference curve snapshot bytes differ")
+        witnesses.append({**save,"path":str(path)})
+    if len({item["path"] for item in witnesses})!=len(witnesses):
+        raise ValueError("reference curve snapshot repeated between measurements")
+    return witnesses
 
 
 def CheckReferenceCurve(case, observed):
@@ -28,6 +56,16 @@ def CheckReferenceCurve(case, observed):
     if owner["type"]!={"xyz":"CurveInFile","helix":"Helix","spiral":"Helix","composite":"CompositeCurve","ref-points":"3DSplineCurve"}[method]:
         raise ValueError("reference curve native feature type differs")
     segments=observed["curve_segments"]
+    snapshot=observed.get("curve_segment_snapshot")
+    if snapshot is not None:
+        save=snapshot["save"]
+        if (snapshot["basis"]!="saved_current_native_state" or snapshot["open_status"]!={"errors":0,"warnings":0}
+                or snapshot["feature_name"]!=owner["name"] or snapshot["feature_type"]!=owner["type"]
+                or snapshot["source_native_segment_count"]!=observed["curve_native_segment_count"]
+                or snapshot["native_segment_count"]!=len(segments) or observed["curve_segment_count"]!=len(segments)
+                or (observed["curve_native_segment_count"] is not None and observed["curve_native_segment_count"]!=len(segments))
+                or save["save_errors"]!=0 or save["save_warnings"]!=0):
+            raise ValueError("reference curve snapshot identity or census differs")
     if method in ("composite","ref-points"):
         controls=observed["curve_controls"]; equalities=controls["source_equalities"]
         expected_count=3 if method=="composite" else 2

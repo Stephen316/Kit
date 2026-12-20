@@ -516,7 +516,7 @@ public sealed partial class SolidWorksCapture
             throw;
         }
     }
-    IModelDoc2 Open(string path, out object status, bool readOnly = false)
+    IModelDoc2 Open(string path, out object status, bool readOnly = false, bool nestedWitness = false)
     {
         int documentType=DocumentType(path);
         string pin=Hash(path);
@@ -530,13 +530,16 @@ public sealed partial class SolidWorksCapture
             var clock=System.Diagnostics.Stopwatch.StartNew();
             Exception operationFailure=null;
             try {
-                if(DesktopReopenDirectory!=null) CheckFreshOpen(path);
+                if(nestedWitness) {
+                    Check(app.GetDocumentCount()==initialDocuments && app.GetOpenDocumentByName(path)==null,
+                        "Witness document already open or document count changed "+path);
+                } else if(DesktopReopenDirectory!=null) CheckFreshOpen(path);
                 doc=app.OpenDoc6(path,documentType,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
                     "Open "+path+": errors "+errors+", warnings "+warnings);
                 Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
                     "Open returned a different document "+path);
-                if(DesktopReopenDirectory!=null)
+                if(DesktopReopenDirectory!=null || nestedWitness)
                     Check(app.GetDocumentCount()==initialDocuments+1,"Open did not add exactly one document "+path);
                 Check(Hash(path)==pin,"Open changed saved bytes "+path);
                 status=Row("errors",errors,"warnings",warnings);

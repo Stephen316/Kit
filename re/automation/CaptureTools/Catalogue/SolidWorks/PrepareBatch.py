@@ -128,6 +128,10 @@ def CheckBatchPaths(CaseValue, CaseOutput):
             for Edit in Program["edits"]
         )
         Suffixes.extend(Variant["name"] for Variant in Program["variants"])
+        if Program.get("operation", {}).get("kind") == "reference_curve":
+            WitnessPath = CaseOutput / Recipe / "curve-witnesses" / ("0" * 16 + ".SLDPRT")
+            if len(str(WitnessPath).encode("utf-16-le")) // 2 >= 260:
+                raise ValueError("SOLIDWORKS curve witness path exceeds the application limit")
     else:
         Suffixes.extend(
             "edit-" + Parameter + "-" + "0" * 32

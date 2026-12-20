@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using SolidWorks.Interop.swconst;
@@ -205,21 +206,20 @@ public sealed partial class SolidWorksCapture
             return null;
         }
     }
-    static void ReadReferenceSegments(IFeature Owner,Dictionary<string,object> Reading,string Label,string Method)
+    static Dictionary<string,object>[] TryReferenceSegments(IFeature Owner,List<string> Seen,List<string> Routes,out int? Count)
     {
-        var Seen=new List<string>();
-        var Routes=new List<string>();
         var Specific=CurveRead(Seen,"IFeature.GetSpecificFeature2",()=>Owner.GetSpecificFeature2(),Routes,"specific");
         var Ref=Specific as IReferenceCurve;
-        int? Count=Ref==null?null:CurveRead(Seen,"IReferenceCurve.GetSegmentCount",()=>Ref.GetSegmentCount()) as int?;
+        Count=Ref==null?null:CurveRead(Seen,"IReferenceCurve.GetSegmentCount",()=>Ref.GetSegmentCount()) as int?;
+        int NativeCount=Count.GetValueOrDefault();
         Dictionary<string,object>[] Segments=null;
         if(Ref!=null) {
             Segments=CurveRoute(Seen,Routes,Count,"typed","IReferenceCurve.IGetFirstSegment/IGetNextSegment",
-                    ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.IGetFirstSegment(),()=>Ref.IGetNextSegment()))
+                    ()=>CurveWalk(NativeCount,()=>Ref.IGetFirstSegment(),()=>Ref.IGetNextSegment()))
                 ?? CurveRoute(Seen,Routes,Count,"array","IReferenceCurve.GetSegments",
                     ()=>CurveItems(CurveRead(Seen,"GetSegments payload",()=>Ref.GetSegments(),Routes,"array.raw")))
                 ?? CurveRoute(Seen,Routes,Count,"iter","IReferenceCurve.GetFirstSegment/GetNextSegment",
-                    ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.GetFirstSegment(),()=>Ref.GetNextSegment()));
+                    ()=>CurveWalk(NativeCount,()=>Ref.GetFirstSegment(),()=>Ref.GetNextSegment()));
         } else {
             Seen.Add("IReferenceCurve segment accessors unavailable");
             Routes.Add("ref=unavailable");
@@ -232,11 +232,86 @@ public sealed partial class SolidWorksCapture
             ?? CurveRoute(Seen,Routes,Count,"direct","IFeature.GetSpecificFeature2 as geometry",
                 ()=>Specific is IBody2?CurveBodyEdges(Specific,Seen,Routes,"direct"):CurveItems(Specific));
         if(Segments==null) CurveRead(Seen,"IFeature.GetDefinition (input controls)",()=>Owner.GetDefinition(),Routes,"def");
+        return Segments;
+    }
+    Dictionary<string,object>[] ReadSavedReferenceSegments(IModelDoc2 Document,IFeature Owner,int? Count,
+        Dictionary<string,object> Reading,List<string> Seen,List<string> Routes)
+    {
+        Check(Document.GetType()==(int)swDocumentTypes_e.swDocPART,"Reference curve snapshot requires a part");
+        string Name=Owner.Name, Kind=Owner.GetTypeName2(), SourcePath=Document.GetPathName();
+        string Configuration=Document.ConfigurationManager.ActiveConfiguration.Name;
+        var Active=app.IActiveDoc2;
+        int Documents=app.GetDocumentCount();
+        var DirectoryName=Path.Combine(output,TextValue(configuredCase,"recipe"),"curve-witnesses");
+        Directory.CreateDirectory(DirectoryName);
+        string PathName=Path.Combine(DirectoryName,Guid.NewGuid().ToString("N").Substring(0,16)+".SLDPRT");
+        Document.ClearSelection2(true);
+        var Saved=Save(Document,PathName,true);
+        string Pin=TextValue(Saved,"sha256");
+        Check(Document.GetPathName()==SourcePath && app.GetDocumentCount()==Documents,"Curve snapshot changed source identity");
+        var Witness=Row("basis","saved_current_native_state","save",Saved,"configuration",Configuration,
+            "feature_name",Name,"feature_type",Kind,"source_native_segment_count",Count);
+        Reading["curve_segment_snapshot"]=Witness;
+        object Status;
+        IModelDoc2 Snapshot=null;
+        Exception Failure=null;
         try {
+            Snapshot=Open(PathName,out Status,false,true);
+            Witness["open_status"]=Status;
+            Check(Snapshot.ConfigurationManager.ActiveConfiguration.Name==Configuration,"Curve snapshot configuration differs");
+            var CopyOwner=Features(Snapshot).Single(Feature=>Feature.Name==Name && Feature.GetTypeName2()==Kind);
+            bool Warning;
+            Check(!CopyOwner.IsSuppressed() && CopyOwner.GetErrorCode2(out Warning)==0 && !Warning,"Curve snapshot owner has errors");
+            var CopySeen=new List<string>();
+            var CopyRoutes=new List<string>();
+            int? CopyCount;
+            var Segments=TryReferenceSegments(CopyOwner,CopySeen,CopyRoutes,out CopyCount);
+            Seen.AddRange(CopySeen.Select(Item=>"snapshot: "+Item));
+            Routes.AddRange(CopyRoutes.Select(Item=>"snapshot."+Item));
+            Witness["native_segment_count"]=CopyCount;
+            if(Segments==null || !CopyCount.HasValue || CopyCount.Value!=Segments.Length
+                || (Count.HasValue && CopyCount!=Count)) {
+                Seen.Add("Saved reference curve segment census differs");
+                Routes.Add("snapshot.count=mismatch");
+                return null;
+            }
+            Check(Hash(PathName)==Pin,"Curve snapshot bytes changed during measurement");
+            return Segments;
+        } catch(Exception Error) {
+            Failure=Error;
+            throw;
+        } finally {
+            RunDocumentCleanup(()=>{
+                try {
+                    if(Snapshot!=null) CloseFailedOpen(Snapshot,PathName,Documents);
+                } finally {
+                    if(Active!=null && !Object.ReferenceEquals(app.IActiveDoc2,Active)) {
+                        int Error=0;
+                        var Activated=app.ActivateDoc3(Active.GetTitle(),false,(int)swRebuildOnActivation_e.swDontRebuildActiveDoc,ref Error);
+                        Check(Activated!=null && Error==0 && Object.ReferenceEquals(Activated,Active),"Restore active document after curve snapshot");
+                    }
+                }
+                Check(Hash(PathName)==Pin && Document.GetPathName()==SourcePath && app.GetDocumentCount()==Documents
+                    && Document.ConfigurationManager.ActiveConfiguration.Name==Configuration,
+                    "Curve snapshot cleanup changed document identity or saved bytes");
+            },Cleanup=>{
+                if(Failure==null) throw Cleanup;
+                Failure.Data["curve_snapshot_cleanup_failure"]=Cleanup.ToString();
+            });
+        }
+    }
+    void ReadReferenceSegments(IModelDoc2 Document,IFeature Owner,Dictionary<string,object> Reading,string Label,string Method)
+    {
+        var Seen=new List<string>();
+        var Routes=new List<string>();
+        int? Count;
+        var Segments=TryReferenceSegments(Owner,Seen,Routes,out Count);
+        try {
+            if(Segments==null) Segments=ReadSavedReferenceSegments(Document,Owner,Count,Reading,Seen,Routes);
             Check(Segments!=null,"Reference curve geometry unavailable ["+Label+"/"+Method+
                 " native="+(Count.HasValue?Count.Value.ToString(CultureInfo.InvariantCulture):"?")+" "+
                 string.Join(" ",Routes)+"] Details: "+string.Join("; ",Seen));
-        } catch(InvalidOperationException failure) {
+        } catch(Exception failure) {
             failure.Data["curve_geometry_failure"]=Row("label",Label,"method",Method,"native_segment_count",Count,
                 "routes",Routes.ToArray(),"details",Seen.ToArray(),"partial_reading",Reading);
             throw;
@@ -255,7 +330,7 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature");
-        ReadReferenceSegments(Owner,Reading,Label,Method);
+        ReadReferenceSegments(Document,Owner,Reading,Label,Method);
         if(Method=="composite") {
             var Expected=CurveSourceEdges(Document); var Data=Owner.GetDefinition() as ICompositeCurveFeatureData;
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access composite curve sources");
