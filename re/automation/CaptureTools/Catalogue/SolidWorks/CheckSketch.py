@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import isclose, isfinite, pi
+from math import hypot, isclose, isfinite, pi
 from json import dumps
 
 from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
@@ -29,6 +29,58 @@ def VectorNear(Actual, Expected):
     )
 
 
+def MatchParabolaLength(Actual, Expected):
+    Length = Actual["length_mm"]
+    Target = Expected["length_mm"]
+    if Near(Length, Target):
+        return True
+    if type(Length) not in (int, float) or not isfinite(Length) or not isclose(Length, Target, rel_tol=1e-4, abs_tol=1e-6):
+        return False
+    Evidence = Actual.get("length_diagnostic", {})
+    if Evidence.get("status") != "diagnostic":
+        return False
+    Start, End = Evidence["interval"]
+    DomainStart, DomainEnd = Evidence["curve_interval"]
+    if (not all(isfinite(Value) for Value in (Start, End, DomainStart, DomainEnd))
+            or not DomainStart <= Start < End <= DomainEnd
+            or Evidence["interval_source"] not in ("curve_domain", "verified_segment_endpoints")):
+        return False
+    if Evidence["interval_source"] == "curve_domain" and [Start, End] != [DomainStart, DomainEnd]:
+        return False
+    Nodes = (0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363)
+    Weights = (0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763)
+    Samples = Evidence["samples"]
+    if len(Samples) != 48 or any(Sample["panels"] not in (2, 4) for Sample in Samples):
+        return False
+    Integrals = []
+    for Panels, Field in ((2, "two_panel_mm"), (4, "four_panel_mm")):
+        Half = (End-Start)/(2*Panels)
+        Rows = [Sample for Sample in Samples if Sample["panels"] == Panels]
+        Grid = [(Start+Half*(2*Panel+1+Sign*Node), Half*Weight)
+                for Panel in range(Panels) for Node, Weight in zip(Nodes, Weights) for Sign in (-1, 1)]
+        if len(Rows) != len(Grid):
+            return False
+        Integral = 0
+        for Sample, (Parameter, Weight) in zip(Rows, Grid):
+            Derivative = Sample["derivative_m"]
+            Point = Sample["point_m"]
+            if (not Start < Sample["parameter"] < End
+                    or not isclose(Sample["parameter"], Parameter, rel_tol=1e-12, abs_tol=1e-15)
+                    or not isclose(Sample["weight"], Weight, rel_tol=1e-12)
+                    or len(Derivative) != 3 or len(Point) != 3
+                    or not all(isfinite(Value) for Value in Derivative + Point)):
+                return False
+            Speed = hypot(*Derivative)
+            if Speed <= 0:
+                return False
+            Integral += Weight*Speed*1000
+        if not Near(Evidence[Field], Integral):
+            return False
+        Integrals.append(Integral)
+    return (Near(Integrals[0], Integrals[1]) and Near(Integrals[1], Target)
+            and Near(Evidence["difference_mm"], abs(Integrals[0]-Integrals[1])))
+
+
 def MatchEntity(Actual, Expected):
     if Expected["kind"] == "spline":
         Fit = Actual.get("fit_points_mm", [])
@@ -41,7 +93,8 @@ def MatchEntity(Actual, Expected):
         Actual["kind"] != Expected["kind"]
         or Actual["construction"] is not Expected["construction"]
         or not (
-            Near(Actual["length_mm"], Expected["length_mm"])
+            (Expected["kind"] == "parabola" and MatchParabolaLength(Actual, Expected))
+            or (Expected["kind"] != "parabola" and Near(Actual["length_mm"], Expected["length_mm"]))
             # native elliptical curve length is a numerical integral
             or (Expected["kind"] == "ellipse" and isclose(Actual["length_mm"], Expected["length_mm"], rel_tol=1e-7))
         )

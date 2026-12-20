@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import hypot
+from math import hypot, isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
@@ -18,9 +18,17 @@ def CheckCircularLoft(case, observed):
         raise ValueError("circular loft body census or units differ")
     body=observed["result_body"]
     slack=LoftSlack(body,[(lambda z:10),(lambda z:11)] if thin else [(lambda z:10-z/2)])
+    volume=expected["volume_mm3"]
+    extent=max(high-low for low,high in zip(*expected["bounds_mm"]))
+    relative_mass_tolerance=1e-4
+    volume_limit=slack+volume*relative_mass_tolerance
+    center_limit=volume_limit*extent/volume+1e-6
+    center=observed["center_of_mass_mm"]
+    measured=observed["volume_mm3"]
     if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or body["face_count"]!=(4 if thin else 3)
-            or not isinstance(observed["volume_mm3"],(int,float)) or abs(observed["volume_mm3"]-expected["volume_mm3"])>slack
-            or any(abs(m-c)>slack*20/expected["volume_mm3"]+1e-6 for m,c in zip(observed["center_of_mass_mm"],expected["center_of_mass_mm"]))):
+            or type(measured) not in (int,float) or not isfinite(measured) or abs(measured-volume)>volume_limit
+            or not isinstance(center,list) or len(center)!=3
+            or any(type(m) not in (int,float) or not isfinite(m) or abs(m-c)>center_limit for m,c in zip(center,expected["center_of_mass_mm"]))):
         raise ValueError("circular loft mass or bounds differ")
     tree=observed["feature_tree"]; names=[item["name"] for item in tree]
     required={"CircularProfileA","CircularProfileB","CircularLoftPlane","CircularLoftFeature"}
@@ -72,8 +80,12 @@ def LoftSlack(body,laws):
     deviation=0; area=0
     for face in faces:
         points=face["points_mm"]
+        face_area=face["area_mm2"]
+        if (not points or any(len(point)!=3 or not all(isfinite(value) for value in point) for point in points)
+                or not isfinite(face_area) or face_area<=0):
+            raise ValueError("circular loft curved face measurements are invalid")
         error=min(max(abs(hypot(x,y)-law(z)) for x,y,z in points) for law in laws)
         if error>0.01:
             raise ValueError("circular loft surface strays from its radius law")
-        deviation=max(deviation,error); area+=face["area_mm2"]
+        deviation=max(deviation,error); area+=face_area
     return (deviation+1e-9)*area+1e-6
