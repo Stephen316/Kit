@@ -84,7 +84,7 @@ def NativeFolders(output):
             case = Read(path)
             if case:
                 folders.setdefault(case["recipe"], []).append(path.parent)
-        except (ValueError, KeyError):
+        except (OSError, ValueError, KeyError, TypeError):
             continue
     return folders
 
@@ -162,11 +162,16 @@ def Ticket(db, scope, recipe, plan, result, folders):
 def Tickets(db, scope, plans, results):
     repairs = scope["output"] / "Repairs"
     folders = NativeFolders(scope["output"])
-    tickets, groups = {}, {}
+    tickets, groups, errors = {}, {}, {}
     for recipe, result in results.items():
         if result["status"] not in FAILURES:
             continue
-        ticket = Ticket(db, scope, recipe, plans[recipe], result, folders)
+        try:
+            ticket = Ticket(db, scope, recipe, plans[recipe], result, folders)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError, OSError) as exc:
+            import traceback
+            errors[recipe] = dict(error=str(exc), traceback=traceback.format_exc())
+            continue
         tickets[recipe] = ticket["id"]
         if ticket["member"]:
             key = (ticket["class"], ticket["member"], ticket["owner_commit"], ticket["reader_commit"])
@@ -181,4 +186,5 @@ def Tickets(db, scope, plans, results):
         Publish(path, dict(id=identity, recipes=recipes, tickets=rows, owner_commit=owner,
                            reader_commit=reader, member=member, **{"class": classification}))
         classes.append(identity)
+    Publish(repairs / "TicketErrors.json", dict(revision=scope["revision"], errors=errors))
     Publish(repairs / "Classes.json", dict(tickets=tickets, classes=classes))

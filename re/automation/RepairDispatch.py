@@ -139,6 +139,10 @@ def Pending(repairs, accepted):
     return tickets
 
 
+class ProviderDeferred(Exception):
+    pass
+
+
 def Agent(args, root, evidence, log, model):
     from WindowsProcess import WindowsProcess
     from WindowsResources import host_resources
@@ -163,6 +167,8 @@ def Agent(args, root, evidence, log, model):
         try:
             status = process.wait(args.timeout)
             process.finish()
+            if status == 75 and args.agent_command:
+                raise ProviderDeferred()
             if status:
                 raise ValueError(f"agent exited {status}")
         finally:
@@ -332,7 +338,13 @@ def Dispatch(args):
         running, attempts = {}, Read(repairs / "DispatchState.json", {})
         accepted = Read(repairs / "Accepted.json", {})
         census_task, census_owner, coverage, census_retry = None, None, [], 0
+        retry_path = repairs / "ProviderRetry.json"
         while True:
+            if (args.output / "PauseRepairs.json").exists() or Read(retry_path, {}).get("after", 0) > time.time():
+                if args.once:
+                    return
+                time.sleep(args.poll_seconds)
+                continue
             paths = (repairs / "Attempts").glob("*/Verified.json")
             for path in paths:
                 identity = path.parent.name
@@ -414,7 +426,10 @@ def Dispatch(args):
             for task in completed:
                 try:
                     task.result()
-                except MemoryError:
+                except (MemoryError, ProviderDeferred) as exc:
+                    if isinstance(exc, ProviderDeferred):
+                        Publish(retry_path, dict(after=time.time() + 1800))
+                        Log(repairs, "provider unavailable, retaining attempt for later")
                     identity = running[task]["id"]
                     attempts[identity] -= 1
                     Publish(repairs / "DispatchState.json", attempts)

@@ -784,36 +784,40 @@ def ComputeResult(scope, recipe, plan):
 def Results(scope, plans, held):
     results = {}
     for recipe, plan in plans.items():
-        if "error" in plan:
-            results[recipe] = dict(status="held", stage="plan", reason=plan["error"], traceback=plan.get("traceback"))
-        elif recipe in scope["preflight_held"]:
-            results[recipe] = dict(status="held", stage="preflight", reason=scope["preflight_held"][recipe])
-        elif recipe in held:
-            crash = scope["output"] / "Results" / "Crash" / (recipe + ".json")
-            recorded = Load(crash) if crash.exists() else {}
-            results[recipe] = recorded if recorded.get("revision") == scope["revision"] else dict(
-                status="held", stage="charge", reason=held[recipe])
-        elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
-            future = scope["futures"].get(recipe)
-            if future is None:
-                future = scope["executor"].submit(ComputeResult, scope, recipe, plan)
-                scope["futures"][recipe] = future
-                future.add_done_callback(lambda f: ResultReady(scope))
-            if future.done():
-                try:
-                    results[recipe] = future.result()
-                except Exception as exc:
-                    results[recipe] = dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
-                                           traceback="".join(traceback.format_exception(exc)))
+        try:
+            if "error" in plan:
+                results[recipe] = dict(status="held", stage="plan", reason=plan["error"], traceback=plan.get("traceback"))
+            elif recipe in scope["preflight_held"]:
+                results[recipe] = dict(status="held", stage="preflight", reason=scope["preflight_held"][recipe])
+            elif recipe in held:
+                crash = scope["output"] / "Results" / "Crash" / (recipe + ".json")
+                recorded = Load(crash) if crash.exists() else {}
+                results[recipe] = recorded if recorded.get("revision") == scope["revision"] else dict(
+                    status="held", stage="charge", reason=held[recipe])
+            elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
+                future = scope["futures"].get(recipe)
+                if future is None:
+                    future = scope["executor"].submit(ComputeResult, scope, recipe, plan)
+                    scope["futures"][recipe] = future
+                    future.add_done_callback(lambda f: ResultReady(scope))
+                if future.done():
+                    try:
+                        results[recipe] = future.result()
+                    except Exception as exc:
+                        results[recipe] = dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
+                                               traceback="".join(traceback.format_exception(exc)))
+                else:
+                    results[recipe] = dict(status="pending result", stage="learn")
             else:
-                results[recipe] = dict(status="pending result", stage="learn")
-        else:
-            folder = scope["output"] / "Captures" / recipe
-            rejected = {p.stem: rejection for p in sorted(folder.glob("*.json"))
-                        if (rejection := Load(p).get("native_rejection")) is not None}
-            if rejected:
-                results[recipe] = dict(status="rejected", stage="capture", roles=rejected,
-                                       reason=next(iter(rejected.values())))
+                folder = scope["output"] / "Captures" / recipe
+                rejected = {p.stem: rejection for p in sorted(folder.glob("*.json"))
+                            if (rejection := Load(p).get("native_rejection")) is not None}
+                if rejected:
+                    results[recipe] = dict(status="rejected", stage="capture", roles=rejected,
+                                           reason=next(iter(rejected.values())))
+        except (OSError, ValueError, KeyError, AttributeError, TypeError, IndexError) as exc:
+            results[recipe] = dict(status="crashed", stage="receipt", reason=str(exc),
+                                   traceback=traceback.format_exc())
     return results
 
 

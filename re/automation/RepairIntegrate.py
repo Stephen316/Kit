@@ -184,6 +184,9 @@ def Main():
     if args.poll_seconds <= 0:
         parser.error("poll interval must be positive")
     while True:
+        if (args.output / "PauseRepairs.json").exists():
+            time.sleep(args.poll_seconds)
+            continue
         try:
             Integrate(args)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
