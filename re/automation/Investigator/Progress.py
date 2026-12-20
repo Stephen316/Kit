@@ -113,6 +113,7 @@ class Progress:
             old_tree = git(self.root, "rev-parse", previous["controller_revision"] + ":src/convert/adapters/solidworks")
             new_tree = git(self.root, "rev-parse", self.spec["controller_revision"] + ":src/convert/adapters/solidworks")
             changed = git(self.root, "diff", "--name-only", previous["controller_revision"], self.spec["controller_revision"], "--",
+                "re/automation/PatternControls.py",
                 "re/automation/Investigator/Evidence.py", "re/automation/Investigator/NativeDepth.py", "re/automation/CatalogueReplay.py",
                 "re/automation/GapRepair", ":(glob)re/automation/Inference*.py")
             if old_tree == new_tree and not changed and captures == self.owned and all(previous.get(key) == self.spec.get(key) for key in ("catalogues", "native_revision", "host_sha256", "repairs")):
@@ -121,6 +122,7 @@ class Progress:
         if tool in {"capture", "capture_status", "wait_capture", "native_recipes"}:
             fields = ("native_root", "native_revision", "host", "host_sha256")
             changed = git(self.root, "diff", "--name-only", previous["controller_revision"], self.spec["controller_revision"], "--",
+                "re/automation/PatternControls.py",
                 "re/automation/Investigator/Native.py", "re/automation/Investigator/NativeWorker.py",
                 "re/automation/CaptureTools", "re/automation/InferenceGrid")
             if changed or captures != self.owned or any(previous.get(key) != self.spec.get(key) for key in fields):

@@ -242,3 +242,6 @@ for the current relation limitation.
 
 Compare [edit commands and measured bindings](../../Gotchas/Research/Recipes/Readback/MillimetreEditReadback.md)
 separately when checking saved edits and restores.
+
+On investigator resume, check [pattern decision reuse](../../Changes/Research/Investigator/PatternDecisionReuse.md)
+before relying on retained capability results.
