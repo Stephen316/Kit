@@ -23,6 +23,7 @@ COVERAGE_SOURCES = {
     CAPTURE + "Catalogue/SolidWorks/CheckFeatureInsert.py",
 }
 API_DOCS = Path("D:/KitRuns/SW-AUTO-PIPELINE/SwApiHelp")
+REQUIRED_DOCUMENTS = ("Documentation/Reference/Operations", "re/Playbook")
 COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 
@@ -68,6 +69,8 @@ def Worktree(repo, parent, prefix, revision, paths=()):
             if paths:
                 Git(root, "sparse-checkout", "set", "--cone", "--", *paths)
                 Git(root, "checkout", "--quiet", "--detach", Sha(revision))
+            elif Git(root, "config", "--get", "core.sparseCheckout", check=False).stdout.strip() == "true":
+                Git(root, "sparse-checkout", "add", "--", *REQUIRED_DOCUMENTS)
             yield root
         finally:
             Git(repo, "worktree", "remove", "--force", str(root))

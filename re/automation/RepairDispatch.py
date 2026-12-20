@@ -32,6 +32,12 @@ Leave the changes for the dispatcher to verify and commit. Do not commit or push
 Finish with SUMMARY: <conventional commit subject> on its own line, followed by a short
 body explaining the root cause and evidence.
 """
+REFERENCE = f"""
+The decompiled SOLIDWORKS API help is at {API_DOCS}; read the member pages there before
+guessing an API parameter, return or enum. Enum values can be read by reflection from
+SolidWorks.Interop.swconst.dll under C:\\Program Files\\SOLIDWORKS Corp.
+"""
+BRIEF += REFERENCE
 
 
 READER_BRIEF = """Repair the shared SOLIDWORKS reader failure in the ticket. Read AGENTS.md,
@@ -53,7 +59,7 @@ ReaderRepairExplanations.json as a JSON object mapping every change ID from
 ReaderDiff.json to a nonempty explanation grounded in the native evidence.
 Use {} if there are no parameter differences. Remove the two audit outputs
 ReaderCandidate.json and ReaderDiff.json before handing back the worktree.
-"""
+""" + REFERENCE
 
 
 COVERAGE_BRIEF = """Add SOLIDWORKS part registry coverage for the shared insert family in the ticket.
@@ -69,7 +75,7 @@ Never launch SOLIDWORKS, access secrets, or touch D:/Cg27A or live D:/KitRuns st
 No unit tests or comments except for hacks. Work only in this worktree and remove any
 local verification artifacts before handing it back. Do not commit or push.
 Finish with SUMMARY: <conventional commit subject> on its own line, then a short evidence summary.
-"""
+""" + REFERENCE
 
 
 def CoverageTickets(report, owner, api_docs):
