@@ -237,7 +237,12 @@ public sealed partial class SolidWorksCapture
         EditDefinition<object>(Document,Owner,"Edit inserted feature "+Property.Name,
             (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
             Data=>Release.Invoke(Data,null), Data=>Property.SetValue(Data,Requested,null),
-            Data=>new[]{Property.GetValue(Data,null)},new object[]{Requested});
+            Data=>new[]{Property.GetValue(Data,null)},new object[]{Requested},
+            editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Edit inserted feature "+Property.Name,
+                ()=>Convert.ToDouble(ReadDefinition<object>(Owner,Document,null,"Read inserted feature "+Property.Name,
+                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
+                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)})[0],CultureInfo.InvariantCulture),
+                Requested,Property.Name));
     }
 
     Dictionary<string,object> FeatureInsertMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
