@@ -66,6 +66,27 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
         return Data;
     }
+    void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
+    {
+        Check(Directions.Length==2,"Boundary requires two direction sets");
+        Document.ClearSelection2(true);
+        var Marks=new List<int>();
+        for(int Direction=0;Direction<Directions.Length;Direction++) {
+            for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
+                int Mark=(Surface?0:8192*(Curve+1))+Direction+1;
+                Check(Document.Extension.SelectByID2(Directions[Direction][Curve].Name,"SKETCH",0,0,0,Marks.Count!=0,Mark,null,0),"Select boundary direction curve");
+                Marks.Add(Mark);
+            }
+        }
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        Check(Selection.GetSelectedObjectCount2(-1)==Marks.Count
+            && Enumerable.Range(0,Marks.Count).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
+        for(short Direction=0;Direction<Directions.Length;Direction++) {
+            for(short Curve=0;Curve<Directions[Direction].Length;Curve++)
+                Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true);
+            Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false);
+        }
+    }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
         const int FirstMark=8193, SecondMark=16385;
@@ -79,16 +100,8 @@ public sealed partial class SolidWorksCapture
             Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
-        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        Check(Document.Extension.SelectByID2(First.Name,"SKETCH",0,0,0,false,FirstMark,null,0)
-            && Document.Extension.SelectByID2(Second.Name,"SKETCH",0,0,0,true,SecondMark,null,0)
-            && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==FirstMark
-            && Manager.GetSelectedObjectMark(2)==SecondMark,"Boundary profile selection differs: "+Call);
+        SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var FeaturesManager=Document.FeatureManager;
-        FeaturesManager.SetNetBlendCurveData(Direction1,0,NoTangency,0,1,true);
-        FeaturesManager.SetNetBlendCurveData(Direction1,1,NoTangency,0,1,true);
-        FeaturesManager.SetNetBlendDirectionData(Direction1,GlobalInfluence,0,false,false);
-        FeaturesManager.SetNetBlendDirectionData(Direction2,GlobalInfluence,0,false,false);
         var Feature=FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
             InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational);
         var Data=BoundaryDefinition(Document,Feature,Call);

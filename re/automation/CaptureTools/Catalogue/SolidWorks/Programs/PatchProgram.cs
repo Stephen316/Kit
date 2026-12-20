@@ -54,16 +54,10 @@ public sealed partial class SolidWorksCapture
         } else {
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
-            int[] Order={0,2,1,3}; int[] Marks={8193,16385,8194,16386}; Document.ClearSelection2(true);
-            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-            for(int Index=0;Index<Profiles.Length;Index++) {
-                Check(Document.Extension.SelectByID2(Profiles[Order[Index]].Name,"SKETCH",0,0,0,Index!=0,Marks[Index],null,0),"Select exact boundary direction curve");
-            }
-            Check(Selection.GetSelectedObjectCount2(-1)==Profiles.Length && Enumerable.Range(0,Profiles.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
-            // SOLIDWORKS faults on a boundary surface unless every curve and both curve sets carry net blend data first.
-            for(short Direction=0;Direction<2;Direction++) { for(short Curve=0;Curve<2;Curve++) Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,0,0,1,true);
-                Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false); }
-            Created=Document.FeatureManager.InsertNetBlend2(2,2,2,false,1,false,false,false,true,false,0,0,false,0,false,false,0,false,0,false,false);
+            var Directions=new[]{new[]{Profiles[0],Profiles[2]},new[]{Profiles[1],Profiles[3]}};
+            SelectNetBlendProfiles(Document,Directions,true);
+            Created=Document.FeatureManager.InsertNetBlend(2,(short)Directions[0].Length,(short)Directions[1].Length,false,1,false,false,false,true,false,0,0,false,
+                (short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
             BoundaryDefinition(Document,Created,"Create typed boundary surface");
         }
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
