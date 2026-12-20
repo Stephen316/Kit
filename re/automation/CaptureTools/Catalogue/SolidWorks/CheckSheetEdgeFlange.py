@@ -40,7 +40,8 @@ def CheckSheetEdgeFlange(case, observed):
             or sheet["auto_relief"] is not True or sheet["relief_type"]!=1):
         raise ValueError("edge flange sheet parameters differ")
     flange=observed["edge_flange"]
-    if (not Near(flange["angle_rad"],pi/2) or not Near(flange["length_m"],.010) or flange["length_type"]!=1 or flange["position_type"]!=1
+    if (type(flange.get("offset_type")) is not int or flange["offset_type"]!=1
+            or not Near(flange["angle_rad"],pi/2) or not Near(flange["length_m"],.010) or flange["length_type"]!=1 or flange["position_type"]!=1
             or flange["default_radius"] is not True or not Near(flange["radius_m"],.001)
             or flange["default_allowance"] is not True or flange["default_relief"] is not True
             or flange["edge_count"]!=1 or len(flange["edges"])!=1):

@@ -10,9 +10,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
+    const int BlindFlangeOffset=(int)swFlangeOffsetTypes_e.swFlangeOffsetBlind;
+
     static bool IsSheetEdgeFlangeProgram(Dictionary<string,object> Program)
     {
         object Value; return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="sheet_edge_flange";
@@ -45,7 +48,7 @@ public sealed partial class SolidWorksCapture
         string Stage="create_definition";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
             "CreateDefinition",37,"edges",1,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
-            "use_default_bend_radius",true,"offset_type",0,"offset_distance_m",.010,"offset_dim_type",1,"position_type",1,
+            "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",1,"position_type",1,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
@@ -80,7 +83,7 @@ public sealed partial class SolidWorksCapture
             int EdgeError=Definition.AddEdges(Edges.Cast<object>().ToArray(),Sketches.ToArray());
             Check(EdgeError==0,"AddEdges failed with swEdgeFlangeError_e="+EdgeError);
             Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
-            Definition.OffsetType=0; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
+            Definition.OffsetType=BlindFlangeOffset; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
             Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
             Stage="create_feature";
             object RawResult=Document.FeatureManager.CreateFeature(Definition);
@@ -127,7 +130,9 @@ public sealed partial class SolidWorksCapture
         var Data=Owner.GetDefinition() as IEdgeFlangeFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access edge flange source");
         try {
             var Edges=Array(Data.Edges).Cast<IEdge>().ToArray(); var SeedBody=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
-            Reading["edge_flange"]=Row("angle_rad",Data.BendAngle,"length_m",Data.OffsetDistance,"length_type",Data.OffsetDimType,
+            int OffsetType=Data.OffsetType;
+            Check(OffsetType==BlindFlangeOffset,"Edge flange end condition differs from blind: "+OffsetType);
+            Reading["edge_flange"]=Row("offset_type",OffsetType,"angle_rad",Data.BendAngle,"length_m",Data.OffsetDistance,"length_type",Data.OffsetDimType,
                 "position_type",Data.PositionType,"default_radius",Data.UseDefaultBendRadius,"radius_m",Data.BendRadius,
                 "default_allowance",Data.UseDefaultBendAllowance,"default_relief",Data.UseDefaultBendRelief,"edge_count",Data.GetEdgeCount(),
                 "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),

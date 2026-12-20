@@ -270,3 +270,5 @@ For a sweep source mismatch, inspect the [separate segment and curve comparisons
 For filled squares, relation operand ownership and section failures, see the
 [sketch capture checks](../../Changes/Research/Supervisor/Runtime/FilledPatchCapture.md)
 and [driven height observation](../../Gotchas/Research/Supervisor/Runtime/DrivenPatchHeight.md).
+For the shared sheet-metal builder, check the [blind flange length](../../Changes/Research/Supervisor/Runtime/BlindFlangeLength.md)
+and [flange end condition](../../Gotchas/Research/Supervisor/Runtime/FlangeEndCondition.md).

@@ -337,7 +337,7 @@ def FailureRecord(error, running, attempts):
     trace = error.__traceback__
     while trace is not None:
         code = trace.tb_frame.f_code
-        if code.co_filename == __file__ and code.co_name != "DispatchState":
+        if code.co_filename == __file__:
             frames.append(dict(file="RepairDispatch.py", function=code.co_name, line=trace.tb_lineno))
         trace = trace.tb_next
     outstanding = []

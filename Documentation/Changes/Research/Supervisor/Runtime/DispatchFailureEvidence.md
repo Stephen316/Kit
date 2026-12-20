@@ -19,3 +19,8 @@ lock after the original JSON error propagated. Both the normal append and a
 directory in place of the log file passed. Neither output contained the injected
 payload. The initiating live failure is unknown. A service running an older
 revision requires a supervised rollout to emit these records.
+
+A separate startup replay with corrupt dispatch state recorded the local
+initialization frame and no attempts. The command exited unsuccessfully,
+preserved the input, then exited cleanly on a valid empty state without
+changing the earlier diagnostic.
