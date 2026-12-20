@@ -72,11 +72,14 @@ def Load(path):
 
 
 def Stages(qualification, snapshot):
+    from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
     results = {}
     scope = {"output": snapshot}
     for path in sorted((snapshot / "Plans").glob("*.json")):
         plan = Load(path)
         recipe = path.stem
+        if recipe in KChamferStudyPairs:
+            continue
         roles = tuple(plan.get("cases", {}))
         if "error" in plan or not roles or not all(
             (snapshot / "Captures" / recipe / (role + ".json")).is_file() for role in roles

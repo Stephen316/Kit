@@ -1,14 +1,14 @@
 {
   "after": {
-    "covered": 79,
+    "covered": 80,
     "not-applicable": 81,
-    "recipes": 183,
+    "recipes": 196,
     "uncovered": 109
   },
   "before": {
-    "covered": 64,
+    "covered": 65,
     "not-applicable": 81,
-    "recipes": 168,
+    "recipes": 177,
     "uncovered": 124
   },
   "creation_members": {
@@ -2116,7 +2116,11 @@
       "link_status": "configured",
       "page": "SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~InsertProjectedSketch2.html",
       "recipes": [
-        "curve-project-face"
+        "curve-project-face",
+        "curve-project-plane-a",
+        "curve-project-plane-b",
+        "curve-project-source-a",
+        "curve-project-source-b"
       ],
       "type_candidates": [
         "RefCurve"
@@ -3083,6 +3087,8 @@
       "recipes": [
         "chamfer-angle-distance",
         "chamfer-distance-distance",
+        "chamfer-distance-study-first",
+        "chamfer-distance-study-second",
         "chamfer-face-face",
         "chamfer-offset-face",
         "chamfer-vertex"
@@ -5105,8 +5111,23 @@
       "reason": null,
       "recipes": [
         "boundary-boss",
-        "boundary-cut",
         "boundary-surface"
+      ],
+      "status": "covered"
+    },
+    "NetBlendCut": {
+      "configured_members": [],
+      "documented_name": null,
+      "evidence": [
+        "Registry capture contract"
+      ],
+      "family": "unclassified",
+      "group": null,
+      "interfaces": [],
+      "obsolete": false,
+      "reason": null,
+      "recipes": [
+        "boundary-cut"
       ],
       "status": "covered"
     },
@@ -5270,6 +5291,7 @@
         "centerpoint-arc",
         "centerpoint-arc-slot",
         "centerpoint-straight-slot",
+        "centerpoint-straight-slot-width",
         "dim-angular",
         "dim-arc-length",
         "dim-driven",
@@ -5281,9 +5303,15 @@
         "line",
         "midpoint-line",
         "parabola",
+        "parabola-focus-3",
+        "parabola-focus-7",
         "parallelogram",
+        "parallelogram-width",
         "partial-ellipse",
+        "partial-ellipse-major",
+        "partial-ellipse-seam",
         "perimeter-circle",
+        "perimeter-circle-radius",
         "polygon",
         "rel-along-axis",
         "rel-coincident",
@@ -5472,7 +5500,11 @@
       "obsolete": false,
       "reason": null,
       "recipes": [
-        "curve-project-face"
+        "curve-project-face",
+        "curve-project-plane-a",
+        "curve-project-plane-b",
+        "curve-project-source-a",
+        "curve-project-source-b"
       ],
       "status": "covered"
     },

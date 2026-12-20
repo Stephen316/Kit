@@ -9,17 +9,19 @@ from interchange.Features.FeatureKinds import NativeFeature, ScaleFeature
 
 
 # dimension units are normalized to the research pipeline's millimetres and degrees
-# while unknown units retain their explicit spelling
-# the caller can distinguish dimensionless ratios from unspecified quantities
+# and unsupported units are held before serialization
+# empty unit remains distinct from ratio and count
 def NormalizeScalar(quantity):
     value = quantity.value
     if type(value) not in (int, float) or not math.isfinite(value):
         return None
     unit = quantity.unit
     if unit == 'm':
-        return 'mm', value * 1000
-    if unit == 'rad':
-        return 'deg', value * 180 / math.pi
+        unit, value = 'mm', value * 1000
+    elif unit == 'rad':
+        unit, value = 'deg', value * (180 / math.pi)
+    if unit not in ('', 'mm', 'deg', 'ratio', 'count') or not math.isfinite(value):
+        return None
     return unit, value
 
 
@@ -37,12 +39,16 @@ def Operation(definition):
         elif value is None or isinstance(value, bool):
             result[field.name] = value
         elif isinstance(value, str):
-            result[field.name] = ["text", bool(value)]
+            reference = field.name.endswith(("Id", "_id", "_reference"))
+            result[field.name] = ["reference", bool(value)] if reference else ["text", value]
         elif all(hasattr(value, axis) for axis in "xyz"):
-            result[field.name] = [type(value).__name__, [getattr(value, axis) != 0 for axis in "xyz"]]
+            components = [getattr(value, axis) for axis in "xyz"]
+            if not all(type(v) in (int, float) and math.isfinite(v) for v in components):
+                return None
+            result[field.name] = [type(value).__name__, [(v > 0) - (v < 0) for v in components]]
         else:
             result[field.name] = type(value).__name__
-    return json.dumps(result, sort_keys=True, separators=(",", ":"))
+    return json.dumps({"version": 2, "fields": result}, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
 def TypedScalars(document):

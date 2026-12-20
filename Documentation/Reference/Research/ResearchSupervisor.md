@@ -799,3 +799,5 @@ Partial ellipse comparison requires measured endpoints and arc length in additio
 Use the [training operand comparison](../../Changes/Research/Readers/TrainingOperandComparison.md) to compare raw sketch operands without exposing validation cases.
 
 See [native capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) for boundary feature identity, sweep rebuild checks, curve failure stages and partial ellipse length comparison.
+
+Use the [version 2 projection procedure](../../Changes/Research/Readers/SolidWorks/ScalarProjectionScope.md) for new catalogues. Chamfer study captures are separate from reader scores.

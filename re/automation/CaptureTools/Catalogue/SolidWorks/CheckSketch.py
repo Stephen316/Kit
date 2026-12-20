@@ -80,9 +80,20 @@ def MatchEntity(Actual, Expected):
     )
 
 
-def CheckFixedConic(Sketch, Entity):
-    ShapePoints = ("focus_mm", "apex_mm") if Entity["kind"] == "parabola" else ("center_mm", "major_mm", "minor_mm")
-    Defining = [Entity[Name] for Name in (*ShapePoints, "start_mm", "end_mm")]
+def CheckFixedConic(Sketch, Entity, Measured, RequirePointIds=False):
+    ShapePoints = ("focus", "apex") if Entity["kind"] == "parabola" else ("center", "major", "minor")
+    Roles = (*ShapePoints, "start", "end")
+    if RequirePointIds or any(Role + "_id" in Measured for Role in Roles):
+        ById = {}
+        for Role in Roles:
+            Index = tuple(Measured[Role + "_id"])
+            Position = Measured[Role + "_mm"]
+            if Index in ById and not VectorNear(Position, ById[Index]):
+                raise ValueError("fixed conic point identity has inconsistent positions")
+            ById[Index] = Position
+        Defining = list(ById.items())
+    else:
+        Defining = [(None, Entity[Role + "_mm"]) for Role in Roles]
     Origin = [0, 0, 0]
     Records = {tuple(Point["id"]): Point["position_mm"] for Point in Sketch["point_records"]}
     Held = set()
@@ -93,16 +104,21 @@ def CheckFixedConic(Sketch, Entity):
             Position = Point.get("point_local_mm")
             Index = tuple(Point["id"])
             if Index not in Held and Index in Records and VectorNear(Position, Records[Index]):
-                Match = next((I for I, Target in enumerate(Defining) if not VectorNear(Target, Origin) and VectorNear(Position, Target)), None)
+                Match = next((I for I, (OwnerId, Target) in enumerate(Defining)
+                              if OwnerId in (None, Index) and not VectorNear(Target, Origin)
+                              and VectorNear(Position, Target)), None)
                 if Match is not None:
                     Held.add(Index)
                     Defining.pop(Match)
                     continue
         if Relation["type"] == 9 and len(Operands) == 2:
             PointIds = [tuple(Point["id"]) for Point in Operands if VectorNear(Point.get("point_local_mm"), Origin)]
-            if len(PointIds) == 2 and sum(Index in Records and VectorNear(Records[Index], Origin) for Index in PointIds) == 1:
-                Match = next((I for I, Target in enumerate(Defining) if VectorNear(Target, Origin)), None)
+            Anchored = [Index for Index in PointIds if Index in Records and VectorNear(Records[Index], Origin)]
+            if len(PointIds) == 2 and len(Anchored) == 1 and Anchored[0] not in Held:
+                Match = next((I for I, (OwnerId, Target) in enumerate(Defining)
+                              if OwnerId in (None, Anchored[0]) and VectorNear(Target, Origin)), None)
                 if Match is not None:
+                    Held.add(Anchored[0])
                     Defining.pop(Match)
                     continue
         raise ValueError("fixed conic relation does not bind its defining points")
@@ -247,7 +263,8 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     first = Expected["entities"][0] if Expected["entities"] else {}
     if first.get("kind") == "parabola" or (first.get("kind") == "ellipse" and "start_mm" in first):
-        CheckFixedConic(Sketch, first)
+        RequirePointIds = CaseValue["recipe"] in ("partial-ellipse-major", "partial-ellipse-seam")
+        CheckFixedConic(Sketch, first, Sketch["entities"][0], RequirePointIds)
     elif Spatial:
         CheckSpatialEndpoints(Sketch)
     elif (

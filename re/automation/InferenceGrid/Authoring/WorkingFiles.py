@@ -433,6 +433,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
         raise ValueError("reader checkout changed")
     catalogue = None
     if "scalar_catalogue" in reader:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from Independent.MatchScalars import MatchScalars
         raw = Path(reader["scalar_catalogue"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != reader["scalar_catalogue_sha256"]:

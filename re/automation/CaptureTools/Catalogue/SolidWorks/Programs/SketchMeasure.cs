@@ -92,13 +92,16 @@ public sealed partial class SolidWorksCapture
                     Entity["end_mm"]=RelationPosition(Sketch,V(Line.IGetEndPoint2()));
                     Entity["start_id"]=Line.IGetStartPoint2().GetID(); Entity["end_id"]=Line.IGetEndPoint2().GetID();
                 } else if(Ellipse!=null) {
-                    Entity["center_mm"]=Scale(Transform(V(Ellipse.IGetCenterPoint2()),Inverse),1000);
-                    Entity["major_mm"]=Scale(Transform(V(Ellipse.IGetMajorPoint2()),Inverse),1000);
-                    Entity["minor_mm"]=Scale(Transform(V(Ellipse.IGetMinorPoint2()),Inverse),1000);
+                    var Center=Ellipse.IGetCenterPoint2(); var Major=Ellipse.IGetMajorPoint2(); var Minor=Ellipse.IGetMinorPoint2();
+                    Entity["center_mm"]=Scale(Transform(V(Center),Inverse),1000);
+                    Entity["major_mm"]=Scale(Transform(V(Major),Inverse),1000);
+                    Entity["minor_mm"]=Scale(Transform(V(Minor),Inverse),1000);
                     var Start=Ellipse.IGetStartPoint2(); var End=Ellipse.IGetEndPoint2();
                     if(Start!=null && End!=null) {
                         Entity["start_mm"]=Scale(Transform(V(Start),Inverse),1000);
                         Entity["end_mm"]=Scale(Transform(V(End),Inverse),1000);
+                        Entity["center_id"]=Center.GetID(); Entity["major_id"]=Major.GetID(); Entity["minor_id"]=Minor.GetID();
+                        Entity["start_id"]=Start.GetID(); Entity["end_id"]=End.GetID();
                     }
                 } else if(Parabola!=null) {
                     Entity["apex_mm"]=Scale(Transform(V(Parabola.IGetApexPoint2()),Inverse),1000);

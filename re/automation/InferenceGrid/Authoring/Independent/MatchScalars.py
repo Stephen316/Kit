@@ -12,8 +12,8 @@ _HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 
 
 # malformed diagnostic input must fail before any candidate is emitted
-def _text(value, label, *, empty=False):
-    if not isinstance(value, str) or (not value and not empty):
+def _text(value, label):
+    if not isinstance(value, str) or not value:
         raise ValueError('invalid ' + label)
     return value
 
@@ -44,6 +44,9 @@ def MatchScalars(rows, catalogue, source_sha, reader_revision):
     _sha(reader_revision, 'reader_revision', _HEX40)
     if not isinstance(catalogue, dict) or catalogue.get('reader_revision') != reader_revision:
         raise ValueError('reader revision mismatch')
+    if catalogue.get('scalar_schema_version') != 2:
+        raise ValueError('scalar schema version mismatch; requalify catalogue')
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     rules = catalogue.get('rules')
     if not isinstance(rows, list) or not isinstance(rules, list):
         raise ValueError('rows and rules must be lists')
@@ -54,7 +57,8 @@ def MatchScalars(rows, catalogue, source_sha, reader_revision):
             raise ValueError('invalid row')
         for key in ('owner', 'definition', 'native_type', 'operation', 'parameter'):
             _text(row.get(key), 'row ' + key)
-        _text(row.get('unit'), 'row unit', empty=True)
+        if row.get('unit') not in ('', 'mm', 'deg', 'ratio', 'count'):
+            raise ValueError('invalid row unit')
         value = row.get('value')
         if type(value) not in (int, float) or not math.isfinite(value):
             raise ValueError('invalid row value')
@@ -70,7 +74,9 @@ def MatchScalars(rows, catalogue, source_sha, reader_revision):
             raise ValueError('invalid rule')
         for key in ('recipe', 'field', 'definition', 'native_type', 'operation', 'parameter'):
             _text(rule.get(key), 'rule ' + key)
-        _text(rule.get('unit'), 'rule unit', empty=True)
+        units = KRecipeBuilders.get(rule['recipe'], {}).get('units', {})
+        if rule['field'] not in units or rule.get('unit') != units[rule['field']] or rule['unit'] not in ('', 'mm', 'deg', 'ratio', 'count'):
+            raise ValueError('invalid rule field or unit')
         training = _sources(rule, 'training_sources')
         validation = _sources(rule, 'validation_sources')
         if training & validation:
@@ -79,15 +85,24 @@ def MatchScalars(rows, catalogue, source_sha, reader_revision):
         target = (rule['recipe'], rule['field'])
         targets.setdefault(selector, set()).add(target)
         checked_rules.append((rule, selector, target, training | validation))
-    if any(source_sha in exposed for _, _, _, exposed in checked_rules):
+    history = catalogue.get("exposed_sources")
+    if not isinstance(history, list):
+        raise ValueError("missing catalogue source history")
+    known = {_sha(pin, "exposed source", _HEX64) for pin in history}
+    if any(not exposed <= known for _, _, _, exposed in checked_rules):
+        raise ValueError("incomplete catalogue source history")
+    if source_sha in known:
         return []
+    owners = {}
+    for row in checked_rows:
+        owners.setdefault(_selector(row), set()).add(row['owner'])
     candidates = []
     emitted = set()
     for row in checked_rows:
         if row['definition'] in ('NativeFeature', 'NativeFeatureDefinition'):
             continue
         selector = _selector(row)
-        if len(targets.get(selector, ())) != 1:
+        if len(owners[selector]) != 1 or len(targets.get(selector, ())) != 1:
             continue
         for rule, rule_selector, target, exposed in checked_rules:
             if selector != rule_selector or source_sha in exposed:

@@ -143,14 +143,16 @@ public sealed partial class SolidWorksCapture
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
         if(Profile.ContainsKey("fixed_ellipse_angles_deg")) {
-            var Angles=Array(Profile["fixed_ellipse_angles_deg"]).Select(Convert.ToDouble).ToArray();
+            var Angles=Array(Profile["fixed_ellipse_angles_deg"]);
             var Expected=Recipe=="partial-ellipse-major"?new[]{0.0,270.0}:Recipe=="partial-ellipse-seam"?new[]{315.0,45.0}:new double[0];
-            Check(Expected.Length==2 && Names.Length==0 && Angles.SequenceEqual(Expected),"Invalid fixed ellipse angles");
+            Check(Expected.Length==2 && Names.Length==0 && Angles.Length==Expected.Length
+                && Angles.All(Angle=>Angle is int || Angle is double)
+                && Angles.Select(Convert.ToDouble).SequenceEqual(Expected),"Invalid fixed ellipse angles");
         } else Check(Recipe!="partial-ellipse-major" && Recipe!="partial-ellipse-seam","Missing fixed ellipse angles");
-        if(Profile.ContainsKey("fixed_focus_mm")) {
-            double Focus=NumberValue(Profile,"fixed_focus_mm");
-            Check(!double.IsNaN(Focus) && !double.IsInfinity(Focus) && Focus>=1 && Focus<=100 && Names.Length==0,"Invalid fixed parabola focus");
-        }
+        double? ExpectedFocus=Recipe=="parabola-focus-3"?3.0:Recipe=="parabola-focus-7"?7.0:(double?)null;
+        Check(Profile.ContainsKey("fixed_focus_mm")==ExpectedFocus.HasValue,"Unexpected or missing fixed parabola focus");
+        if(ExpectedFocus.HasValue)
+            Check(NumberValue(Profile,"fixed_focus_mm")==ExpectedFocus.Value,"Invalid fixed parabola focus");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);
