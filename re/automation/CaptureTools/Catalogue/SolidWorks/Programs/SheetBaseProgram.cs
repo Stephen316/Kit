@@ -110,10 +110,10 @@ public sealed partial class SolidWorksCapture
         double Requested=Thickness*.001;
         EditDefinitionDimension(Document,new[]{Sheet,Flange},"Set sheet thickness",
             ()=>SheetBodyThickness(Document)*.001,Requested,
-            "Thickness",()=>EditDefinition<IBaseFlangeFeatureData>(Document,Flange,"Set owning flange thickness",
+            "Thickness",()=>EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set sheet parameter thickness",
                 (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-                Data=>{ Data.OverrideDefaultSheetMetalParameters=true; Data.Thickness=Requested; },
-                Data=>new object[]{Data.OverrideDefaultSheetMetalParameters,Data.Thickness},new object[]{true,Requested}));
+                Data=>Data.Thickness=Requested,
+                Data=>new object[]{Data.Thickness},new object[]{Requested}));
         VerifyDefinitionValues("Sheet, flange and body thickness",
             new object[]{Requested,Requested,Requested},new object[]{
                 NativeCast<ISheetMetalFeatureData>(Sheet.GetDefinition()).Thickness,
