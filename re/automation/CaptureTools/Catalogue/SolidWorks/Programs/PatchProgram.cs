@@ -53,10 +53,12 @@ public sealed partial class SolidWorksCapture
         } else {
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),P[Index],P[(Index+1)%4])).ToArray();
-            var Segments=Profiles.Select(Profile=>Array(NativeCast<ISketch>(Profile.GetSpecificFeature2()).GetSketchSegments()).Cast<ISketchSegment>().Single()).ToArray();
             int[] Order={0,2,1,3}; int[] Marks={8193,16385,8194,16386}; Document.ClearSelection2(true);
-            for(int Index=0;Index<4;Index++) { var SelectData=(SelectData)NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); SelectData.Mark=Marks[Index];
-                Check(Segments[Order[Index]].Select4(Index!=0,SelectData),"Select exact boundary direction curve"); }
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            for(int Index=0;Index<Profiles.Length;Index++) {
+                Check(Document.Extension.SelectByID2(Profiles[Order[Index]].Name,"SKETCH",0,0,0,Index!=0,Marks[Index],null,0),"Select exact boundary direction curve");
+            }
+            Check(Selection.GetSelectedObjectCount2(-1)==Profiles.Length && Enumerable.Range(0,Profiles.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
             // SOLIDWORKS faults on a boundary surface unless every curve and both curve sets carry net blend data first.
             for(short Direction=0;Direction<2;Direction++) { for(short Curve=0;Curve<2;Curve++) Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,0,0,1,true);
                 Document.FeatureManager.SetNetBlendDirectionData(Direction,32,0,false,false); }
@@ -94,7 +96,7 @@ public sealed partial class SolidWorksCapture
             var Data=Owner.GetDefinition() as IBoundaryBossFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=Array(Data.D1Curves); var Second=Array(Data.D2Curves);
-                Func<object,int[]> Matches=Item=>Profiles.Select((Profile,Index)=>Math.Max(app.IsSame(Item,Profile),app.IsSame(Item,Segments[Index][0]))).ToArray();
+                Func<object,int[]> Matches=Item=>Profiles.Select((Profile,Index)=>Math.Max(app.IsSame(Item,Profile),Math.Max(app.IsSame(Item,Sketches[Index]),app.IsSame(Item,Segments[Index][0])))).ToArray();
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
                     "d1_equalities",First.Select(Matches).ToArray(),"d2_equalities",Second.Select(Matches).ToArray(),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
