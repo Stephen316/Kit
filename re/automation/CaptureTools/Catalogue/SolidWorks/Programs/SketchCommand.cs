@@ -82,7 +82,7 @@ public sealed partial class SolidWorksCapture
         object FinalRoster=null;
         try {
             Check(Sketch!=null,"Sketch is not active");
-            Check(app.UserControl && !app.UserControlBackground && app.Visible && Document.Visible
+            Check(app.UserControl && app.Visible && Document.Visible
                 && Object.ReferenceEquals(app.IActiveDoc2,Document) && View!=null,
                 "Sketch command requires a foreground active document and model view: application_visible="+app.Visible+
                 " document_visible="+Document.Visible+" user_control="+app.UserControl+
