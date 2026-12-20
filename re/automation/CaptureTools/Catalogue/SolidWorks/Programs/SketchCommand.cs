@@ -57,6 +57,24 @@ public sealed partial class SolidWorksCapture
 
     static void SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
     {
+        var Manager=Document.SketchManager;
+        var Sketch=Manager.ActiveSketch as ISketch;
+        Check(Sketch!=null,"Sketch segment selection requires an active sketch");
+        if(!Sketch.Is3D()) {
+            var Feature=NativeCast<IFeature>(Sketch);
+            bool Previous=Manager.AddToDB;
+            try {
+                Manager.AddToDB=false;
+                Document.ClearSelection2(true);
+                Manager.InsertSketch(true);
+                Check(Manager.ActiveSketch==null,"Close sketch before command selection");
+                Check(Feature.Select2(false,0),"Select sketch for command edit session");
+                Document.EditSketch();
+                var Active=Manager.ActiveSketch as ISketch;
+                Check(Active!=null && NativeCast<IFeature>(Active).Name==Feature.Name,
+                    "Restore sketch command edit session");
+            } finally { Manager.AddToDB=Previous; }
+        }
         Document.ClearSelection2(true);
         foreach(var Segment in Segments) Select(Segment,true);
     }
