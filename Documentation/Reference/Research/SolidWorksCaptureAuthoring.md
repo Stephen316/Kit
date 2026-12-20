@@ -276,3 +276,5 @@ For an edge association error, inspect [typed flange inputs](../../Changes/Resea
 and [array marshaling](../../Gotchas/Research/Supervisor/Runtime/FlangeArrayMarshalling.md).
 For cross-break evidence, distinguish the [parent roster](../../Changes/Research/Supervisor/Runtime/CrossBreakParentRoster.md)
 from [source face identity](../../Gotchas/Research/Supervisor/Runtime/CrossBreakFaceIdentity.md).
+For sweep receipts, verify [source agreement](../../Changes/Research/Supervisor/Runtime/SweepSourceAgreement.md)
+and check for [selection fallback](../../Gotchas/Research/Supervisor/Runtime/SweepSelectionFallback.md).

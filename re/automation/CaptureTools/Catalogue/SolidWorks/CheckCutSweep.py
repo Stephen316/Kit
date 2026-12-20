@@ -9,6 +9,7 @@
 from math import pi
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckSweepSources import CheckSweepSources
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
 
 
@@ -33,6 +34,7 @@ def CheckCutSweep(case, observed):
                     (Vector(lines[0]["end_mm"],[0,10,10]) and Vector(lines[0]["start_mm"],[40,10,10])))):
         raise ValueError("sweep cut profile or path differs")
     native=observed["sweep"]; support=native["path_support"]; plane=support["plane_params_m"]
+    CheckSweepSources(native)
     if native["circular_profile"] is not False or native["thin"] is not False or native.get("cut_option",1)!=1:
         raise ValueError(f"sweep cut profile mode differs: {native}")
     if native["twist_type"]!=0 or not Near(native["twist_angle"],0):

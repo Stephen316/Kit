@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckSweepSources import CheckSweepSources
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 
 
@@ -37,6 +38,7 @@ def CheckSurfaceSweep(case, observed):
                      (Vector(lines[0]["end_mm"],first) and Vector(lines[0]["start_mm"],last)))):
             raise ValueError("surface sweep profile or path geometry differs")
     native=observed["sweep"]
+    CheckSweepSources(native)
     if (native["circular_profile"] is not False or native["twist_type"]!=0 or not Near(native["twist_angle"],0)
             or 1 not in native["profile_equalities"] or len(native["path_equalities"])!=1 or 1 not in native["path_equalities"][0]):
         raise ValueError("surface sweep native profile, path or mode differs")
