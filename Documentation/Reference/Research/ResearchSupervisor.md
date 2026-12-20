@@ -813,4 +813,6 @@ Preserve the [pending capture marker](../../Changes/Research/Supervisor/Runtime/
 Keep the original allowance database for [receipt recovery](../../Changes/Research/Supervisor/Runtime/BoundReceiptRecovery.md) after a writer exits between file creation and charge settlement.
 
 Check [retry archive exclusions](../../Changes/Research/RetryArchives.md) for both [recovery layouts](../../Gotchas/Research/RetryArchives.md) before treating a saved part as independent.
+Owner-only repair integration uses a [scoped checkout](../../Changes/Research/RecoveryEvidence.md) when worktree-local configuration is already enabled. Coverage batches retain the previous checkout path.
+
 Require the [verified runner revision](../../Changes/Research/RecoveryEvidence.md) before using [interrupted working results](../../Gotchas/Research/RecoveryEvidence.md).

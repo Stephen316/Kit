@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import RepairReader
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (API_DOCS, COAUTHOR, INSERT_RECIPES, OWNER, ROOT, WORKTREES,
+from RepairVerification import (API_DOCS, COAUTHOR, INSERT_RECIPES, OWNER, REQUIRED_DOCUMENTS, ROOT, WORKTREES,
                                 Compare, Compile, CoverageAdded, CoverageAllowed, CoverageChecks,
                                 CoverageRecipes, Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot,
                                 ValidateDiff, Worktree)
@@ -82,7 +82,12 @@ def ApplyCoverage(tree, owner, base, commit, row):
 
 def IntegrateOwner(args, path, owner, pending, ready, reader):
     repairs = path.parent
-    with Worktree(args.repo, args.worktrees, "integrate", owner) as tree, TemporaryDirectory(prefix="kit-integrate-") as work:
+    paths = ()
+    if (all(row.get("kind") != "coverage" for row in pending.values())
+            and Git(args.repo, "config", "--local", "--bool", "--get", "extensions.worktreeConfig",
+                    check=False).stdout.strip() == "true"):
+        paths = ("re/automation", "src", *REQUIRED_DOCUMENTS)
+    with Worktree(args.repo, args.worktrees, "integrate", owner, paths) as tree, TemporaryDirectory(prefix="kit-integrate-") as work:
         scratch = Path(work)
         snapshot = scratch / "Measurements.jsonl"
         count = Snapshot(args.output, snapshot)

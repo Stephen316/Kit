@@ -29,7 +29,8 @@ COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 def Git(root, *args, check=True):
     return subprocess.run(["git", "-c", "core.longpaths=true", "-C", root, *args], check=check, capture_output=True,
-                          text=True, encoding="utf-8", timeout=1800 if args[:2] in (("worktree", "add"), ("worktree", "remove")) else 180)
+                          text=True, encoding="utf-8", timeout=1800 if args[:2] in (("worktree", "add"), ("worktree", "remove"),
+                                                         ("sparse-checkout", "set"), ("checkout", "--quiet")) else 180)
 
 
 def Sha(value):

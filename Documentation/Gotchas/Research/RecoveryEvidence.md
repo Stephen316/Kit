@@ -24,3 +24,11 @@ An earlier successful summary could survive a failed runner check on resume.
 The working launcher now marks the index running before that check and sets
 aside previous side files. A text summary alone cannot establish completion,
 including after an interruption between file replacements.
+
+The full integration checkout materializes historical evidence before it
+starts replay. During concurrent capture and repair work the checkout was
+still writing after twenty minutes. Its elapsed time alone cannot identify a
+stuck verifier. Inspect the active Git child and the integration log before
+scheduling another run. Sparse integration requires existing worktree
+configuration isolation and keeps the measured inputs external to the
+checkout.

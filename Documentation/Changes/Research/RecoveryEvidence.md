@@ -44,3 +44,23 @@ index running and moves the prior text summary and retry list to sibling files
 ending in `.previous`. It renders results before checking the final pins and
 writes both side files before the terminal index. Use that index and the
 current process exit status together.
+
+An offline CLI replay held the running index on a bad initial pin and on
+interrupted exposure publication. A successful retry reused the strict read.
+The separate twelve-input fresh and resumed runs reproduced eleven projected
+values and two exact exclusions.
+
+For owner repairs without coverage additions, the integrator now checks out
+the automation sources, SDK, operations documentation and playbook when Git
+already has worktree-local configuration enabled. Coverage batches and
+repositories without that extension retain the previous checkout path. Sparse
+staging and checkout use the worktree preparation timeout. No service restart
+or live configuration change is implicit.
+
+On a private local remote, the integrator deferred an out-of-scope change,
+applied the pending curve change, compiled it, replayed 374 retained reports
+and published only the eligible repair. The resulting tree matched the
+ordinary Git merge, the common configuration stayed unchanged and the
+temporary checkout was removed. Full and sparse baseline replays matched on
+those reports, with 223 passes and 151 rejections. This does not measure live
+disk performance or qualify curve geometry.
