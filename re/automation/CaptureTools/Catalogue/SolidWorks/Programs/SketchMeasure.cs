@@ -55,9 +55,25 @@ public sealed partial class SolidWorksCapture
         var First=CheckedCurveEvaluation(Curve.Evaluate2(Start,2),2);
         var Last=CheckedCurveEvaluation(Curve.Evaluate2(End,2),2);
         Func<double[],double[],bool> Same=(A,B)=>Math.Sqrt(Enumerable.Range(0,3).Sum(I=>(A[I]-B[I])*(A[I]-B[I])))<=1e-10;
-        if(!(Same(First,StartPoint) && Same(Last,EndPoint) || Same(First,EndPoint) && Same(Last,StartPoint)))
-            return Row("status","unavailable","reason","curve domain differs from segment",
-                "curve_endpoints_m",new[]{First.Take(3).ToArray(),Last.Take(3).ToArray()});
+        if(Same(StartPoint,EndPoint)) return Row("status","unavailable","reason","coincident segment endpoints");
+        var Domain=new[]{Start,End};
+        var Endpoints=new[]{First.Take(3).ToArray(),Last.Take(3).ToArray()};
+        string Method="curve_domain";
+        if(!(Same(First,StartPoint) && Same(Last,EndPoint) || Same(First,EndPoint) && Same(Last,StartPoint))) {
+            var Parameters=new List<double>();
+            foreach(var Point in new[]{StartPoint,EndPoint}) {
+                var Closest=Curve.GetClosestPointOn(Point[0],Point[1],Point[2]) as double[];
+                if(Closest==null || Closest.Length!=5 || !Same(Closest,Point) || !CurveFinite(Closest[3])
+                    || Closest[3]<Start || Closest[3]>End
+                    || !Same(CheckedCurveEvaluation(Curve.Evaluate2(Closest[3],2),2),Point))
+                    return Row("status","unavailable","reason","segment parameter not verified",
+                        "curve_endpoints_m",Endpoints,"curve_interval",Domain);
+                Parameters.Add(Closest[3]);
+            }
+            Start=Parameters.Min(); End=Parameters.Max();
+            if(End<=Start) return Row("status","unavailable","reason","collapsed segment interval");
+            Method="verified_segment_endpoints";
+        }
         var Nodes=new[]{0.1834346424956498,0.5255324099163290,0.7966664774136267,0.9602898564975363};
         var Weights=new[]{0.3626837833783620,0.3137066458778873,0.2223810344533745,0.1012285362903763};
         var Samples=new List<object>();
@@ -81,6 +97,7 @@ public sealed partial class SolidWorksCapture
             Lengths.Add(Length*1000);
         }
         return Row("status","diagnostic","interval",new[]{Start,End},"samples",Samples,
+            "interval_source",Method,"curve_interval",Domain,"curve_endpoints_m",Endpoints,
             "two_panel_mm",Lengths[0],"four_panel_mm",Lengths[1],"difference_mm",Math.Abs(Lengths[1]-Lengths[0]));
     }
 

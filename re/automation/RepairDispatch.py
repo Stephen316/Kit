@@ -117,10 +117,41 @@ def CoveragePending(tickets, repairs, running, attempts, accepted, limit):
             yield ticket
 
 
+def PendingCapturePins(repairs, accepted, current):
+    ready = Read(repairs / "Ready.json", {}).get("repairs", {})
+    covered = set()
+    for identity, row in accepted.items():
+        integrated = ready.get(identity, {})
+        if (integrated.get("repair_commit") == row.get("commit") or row.get("reader_sha") or row.get("kind") == "coverage"
+                or len(row["recipes"]) < 2 or not re.fullmatch(r"[0-9a-f]{24}", identity)):
+            continue
+        refreshed = {r: pin for r, pin in row["recipes"].items() if r in current and current[r] != pin}
+        if not refreshed:
+            continue
+        group = Read(repairs / "Classes" / identity / "Ticket.json", {})
+        if group.get("recipes") != row["recipes"] or Identity(row["recipes"]) != identity:
+            continue
+        for previous in group.get("tickets", []):
+            recipe = previous.get("recipe")
+            if recipe not in refreshed or previous.get("stage") != "capture":
+                continue
+            if Identity({k: v for k, v in previous.items() if k != "id"}) != refreshed[recipe]:
+                continue
+            ticket = Read(repairs / recipe / "Ticket.json", {})
+            candidate = {k: v for k, v in ticket.items() if k != "id"}
+            if ticket.get("id") != current[recipe] or Identity(candidate) != current[recipe]:
+                continue
+            candidate.update(owner_commit=previous["owner_commit"], capture_tools=previous["capture_tools"])
+            if Identity(candidate) == refreshed[recipe]:
+                covered.add((recipe, current[recipe]))
+    return covered
+
+
 def Pending(repairs, accepted):
     index = Read(repairs / "Classes.json", {})
     current = index.get("tickets", {})
     covered = {item for row in accepted.values() for item in row["recipes"].items()}
+    covered.update(PendingCapturePins(repairs, accepted, current))
     tickets, claimed = [], set()
     for identity in index.get("classes", []):
         ticket = Read(repairs / "Classes" / identity / "Ticket.json")

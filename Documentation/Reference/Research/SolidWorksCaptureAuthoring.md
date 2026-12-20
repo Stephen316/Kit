@@ -278,3 +278,5 @@ For cross-break evidence, distinguish the [parent roster](../../Changes/Research
 from [source face identity](../../Gotchas/Research/Supervisor/Runtime/CrossBreakFaceIdentity.md).
 For sweep receipts, verify [source agreement](../../Changes/Research/Supervisor/Runtime/SweepSourceAgreement.md)
 and check for [selection fallback](../../Gotchas/Research/Supervisor/Runtime/SweepSelectionFallback.md).
+Check [parabola intervals](../../Changes/Research/Supervisor/Runtime/ParabolaSegmentInterval.md) against the [underlying domain](../../Gotchas/Research/Supervisor/Runtime/UntrimmedParabolaDomain.md).
+For [refreshed tickets](../../Gotchas/Research/Supervisor/Runtime/RefreshedCaptureTickets.md), inspect [pending capture groups](../../Changes/Research/Supervisor/Runtime/PendingCaptureGroups.md).
