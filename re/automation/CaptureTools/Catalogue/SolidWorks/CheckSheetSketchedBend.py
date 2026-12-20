@@ -17,7 +17,7 @@ def CheckSheetSketchedBend(case, observed):
         raise ValueError("sheet base solid differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"RecipeProfile","RecipeFeature"}<=set(names)
-            or any((f["suppressed"] is not False and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and not FlatPatternMember(f, features)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("sheet base feature tree differs")
     owner=next(f for f in features if f["name"]=="RecipeFeature")
     if (owner["type"]!="SMBaseFlange" or "RecipeProfile" not in owner["parents"]
