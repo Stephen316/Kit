@@ -687,6 +687,8 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
                             "reopened control differs from the planned baseline")
         structure = Structure(scope, recipe, reports, snapshot, roles)
         if structure["status"] != "read":
+            if recipe == "sk-linear-pattern" and structure["status"] == "partial":
+                structure["fields"].update(fields)
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
     if done:
@@ -699,11 +701,17 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
     if not done and set(training_rows) == set(ROLES[:2]):
         from InferenceGrid.Authoring.Independent.TrainingContrast import TrainingEvidence
         contrast = TrainingEvidence({role: reports[role] for role in training_rows}, training_rows, fields, snapshot)
-    return dict(status="qualified" if done else "partial", stage="learn", fields=fields,
+    result = dict(status="qualified" if done else "partial", stage="learn", fields=fields,
                 training_contrast=contrast,
                 training_sources=sorted({row["source"] for row in training}),
                 validation_sources=sorted({row["source"] for row in validation}),
                 **({"structure": structure} if measured else {}))
+    if recipe == "sk-linear-pattern":
+        fields["sketch.pattern_relation"] = PatternRelationHold()
+        result["status"] = "partial"
+        if done:
+            result["reason"] = fields["sketch.pattern_relation"]["reason"]
+    return result
 
 
 # SOLIDWORKS packs mixed vectors, so each component carries its own unit and unit directions are not facts
@@ -972,6 +980,10 @@ SKETCH_VARIANTS = (
 )
 
 
+def PatternRelationHold():
+    return dict(status="held", reason="pattern subtype and decoded operand bindings are unverified")
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     reports = [reports[name] for name in names]
@@ -999,9 +1011,8 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
     # The current curve projection carries neither pattern operands nor a complete relation inventory.
     from PatternControls import NEGATIVE_CONTROLS
-    if recipe == "sk-circular-pattern":
-        fields["sketch.pattern_relation"] = dict(
-            status="held", reason="pattern subtype and decoded operand bindings are unverified")
+    if recipe in ("sk-circular-pattern", "sk-linear-pattern"):
+        fields["sketch.pattern_relation"] = PatternRelationHold()
     elif recipe in NEGATIVE_CONTROLS:
         fields["sketch.pattern_relation"] = dict(
             status="held", reason="absence of a decoded pattern requires a complete relation inventory")

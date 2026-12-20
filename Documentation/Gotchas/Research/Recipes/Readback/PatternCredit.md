@@ -10,3 +10,9 @@ Keep structural relation evidence separate from scalar and geometry checks.
 Use the recipe identity when aggregating retained control samples, including
 plans without a separate control roster. Their shared feature label can
 otherwise inflate the pattern's verified capture count.
+
+Four linear training saves had three native type-57 relations each, with
+no corresponding decoded operands. Type 57 also appeared in the circular
+samples. A successful spacing edit cannot distinguish these subtypes.
+Check the bound scalar path as well as structural replay. A reader-only
+repair cannot clear an unconditional comparison hold in the owner.

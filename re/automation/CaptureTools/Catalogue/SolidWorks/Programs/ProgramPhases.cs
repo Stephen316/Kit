@@ -93,6 +93,11 @@ public sealed partial class SolidWorksCapture
                 ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter)); Rebuild(Document);
                 Edits.Add(Row("parameter",Parameter,"value",Value,"edited",Changed,"restored",ProgramMeasure(Document,"restored "+Parameter,Program),"saved_file",FileName));
             }
+        } catch(Exception failure) {
+            var CurveFailure=failure.Data["curve_geometry_failure"] as Dictionary<string,object>;
+            if(CurveFailure!=null && TextValue(CurveFailure,"label")=="unchanged rebuild" && Observed.ContainsKey("fresh_reopen"))
+                CurveFailure["fresh_reopen"]=Observed["fresh_reopen"];
+            throw;
         } finally { CloseSaved(Document,Baseline,Opened,BaselinePin); }
         MarkStage("variant_generation");
         foreach(var Variant in Array(Program["variants"]).Cast<Dictionary<string,object>>()) {

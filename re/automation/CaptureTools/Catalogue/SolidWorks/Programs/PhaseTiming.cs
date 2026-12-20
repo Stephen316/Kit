@@ -24,11 +24,14 @@ public sealed partial class SolidWorksCapture
     {
         string failedStage=completed?null:StageName;
         MarkStage(null);
-        Write(Path.Combine(output,phase+"-timings.json"),Row("phase",phase,"completed",completed,
+        var Receipt=Row("phase",phase,"completed",completed,
             "pid",StageProcessId,"stages",StageTimings,"failed_stage",failedStage,
             "failure",failure==null?null:(failure.TargetSite!=null&&failure.TargetSite.Name=="Check"?"":"after step "+LastStep+": ")+failure.ToString(),
             "document_cleanup_failures",failure==null?null:failure.Data["document_cleanup_failures"],
-            "revolution_probe",failure==null?null:failure.Data["revolution_probe"]));
+            "revolution_probe",failure==null?null:failure.Data["revolution_probe"]);
+        if(failure!=null && failure.Data.Contains("curve_geometry_failure"))
+            Receipt["curve_geometry_failure"]=failure.Data["curve_geometry_failure"];
+        Write(Path.Combine(output,phase+"-timings.json"),Receipt);
     }
 
     void FinishConfiguredStages(string phase,bool completed,Exception failure,Action restore)

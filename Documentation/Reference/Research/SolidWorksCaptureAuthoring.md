@@ -245,3 +245,6 @@ separately when checking saved edits and restores.
 
 On investigator resume, check [pattern decision reuse](../../Changes/Research/Investigator/PatternDecisionReuse.md)
 before relying on retained capability results.
+
+For failed reference curves, inspect [the rebuild evidence](../../Changes/Research/Capture/SolidWorks/CurveRebuildEvidence.md)
+before attributing the failure to opening the file.

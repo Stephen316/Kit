@@ -220,9 +220,15 @@ public sealed partial class SolidWorksCapture
             ?? CurveRoute(Seen,Routes,Count,"direct","IFeature.GetSpecificFeature2 as geometry",
                 ()=>Specific is IBody2?CurveBodyEdges(Specific,Seen,Routes,"direct"):CurveItems(Specific));
         if(Segments==null) CurveRead(Seen,"IFeature.GetDefinition (input controls)",()=>Owner.GetDefinition(),Routes,"def");
-        Check(Segments!=null,"Reference curve geometry unavailable ["+Label+"/"+Method+
-            " native="+(Count.HasValue?Count.Value.ToString(CultureInfo.InvariantCulture):"?")+" "+
-            string.Join(" ",Routes)+"] Details: "+string.Join("; ",Seen));
+        try {
+            Check(Segments!=null,"Reference curve geometry unavailable ["+Label+"/"+Method+
+                " native="+(Count.HasValue?Count.Value.ToString(CultureInfo.InvariantCulture):"?")+" "+
+                string.Join(" ",Routes)+"] Details: "+string.Join("; ",Seen));
+        } catch(InvalidOperationException failure) {
+            failure.Data["curve_geometry_failure"]=Row("label",Label,"method",Method,"native_segment_count",Count,
+                "routes",Routes.ToArray(),"details",Seen.ToArray(),"partial_reading",Reading);
+            throw;
+        }
         Reading["curve_segments"]=Segments;
         Reading["curve_segment_count"]=Segments.Length;
         Reading["curve_native_segment_count"]=Count;

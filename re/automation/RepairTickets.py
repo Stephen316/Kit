@@ -180,8 +180,16 @@ def Tickets(db, scope, plans, results):
     failures = {recipe: result for recipe, result in results.items() if result["status"] in FAILURES}
     folders = NativeFolders(scope["output"], scope.setdefault("case_index", {})) if failures else {}
     tickets, groups, errors = {}, {}, {}
+    owner_holds = {}
     for recipe, result in failures.items():
         try:
+            fields = result.get("fields") or {}
+            relation = fields.get("sketch.pattern_relation")
+            if (result["status"] == "partial" and relation and relation.get("status") == "held"
+                    and all(field.get("status") in ("qualified", "read") for name, field in fields.items()
+                            if name != "sketch.pattern_relation")):
+                owner_holds[recipe] = relation
+                continue
             ticket = Ticket(db, scope, recipe, plans[recipe], result, folders)
         except (ValueError, TypeError, KeyError, AttributeError, IndexError, OSError) as exc:
             import traceback
@@ -202,4 +210,4 @@ def Tickets(db, scope, plans, results):
                            reader_commit=reader, member=member, **{"class": classification}))
         classes.append(identity)
     Publish(repairs / "TicketErrors.json", dict(revision=scope["revision"], errors=errors))
-    Publish(repairs / "Classes.json", dict(tickets=tickets, classes=classes))
+    Publish(repairs / "Classes.json", dict(tickets=tickets, classes=classes, owner_holds=owner_holds))
