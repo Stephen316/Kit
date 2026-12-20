@@ -53,7 +53,7 @@ public sealed partial class SolidWorksCapture
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
         const int FirstMark=8193, SecondMark=16385;
-        const short GlobalInfluence=0, Direction1=0, Direction2=1;
+        const short GlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence, Direction1=0, Direction2=1;
         const short NoTangency=(short)swTangencyType_e.swTangencyNone;
         const short ThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
         const double TessellationFactor=1, InactiveLength=0;
