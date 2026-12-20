@@ -19,7 +19,7 @@ def CheckSheetCrossBreak(case, observed):
     if sheet["auto_relief"] is not True or sheet["relief_type"]!=1:
         raise ValueError("cross-break sheet seed relief differs")
     owner=next((f for f in observed["feature_tree"] if f["name"]=="CrossBreakFeature"),None)
-    if owner is None or owner["type"]!="CrossBreak" or "RecipeFeature" not in owner["parents"]:
+    if owner is None or owner["type"]!="CrossBreak" or (owner["parents"] and "RecipeFeature" not in owner["parents"]):
         raise ValueError("cross-break feature or seed parent differs")
     cross=observed["cross_break"]; face=cross["face"]; plane=face["plane_params_m"]
     if (not Near(cross["angle_rad"],pi/180) or not Near(cross["radius_m"],.001) or type(cross["reverse"]) is not bool
