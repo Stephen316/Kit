@@ -10,7 +10,7 @@ def ExpectedFixedChamfer(case):
     method=case["options"]["program"]["operation"]["method"]
     distance=case["parameters"].get("distance_mm",2)
     removed,center={"distance-distance":(30,[40-2/3,19,5]), "vertex":(8/6,[39.5,19.5,9.5]),
-                    "offset-face":(20,[40-2/3,20-2/3,5]), "face-face":(20*distance**2,[20,20-distance/3,10-distance/3])}[method]
+                    "offset-face":(5*distance**2,[40-distance/3,20-distance/3,5]), "face-face":(20*distance**2,[20,20-distance/3,10-distance/3])}[method]
     volume=8000-removed
     return {"body_count":1,"volume_mm3":volume,
             "center_of_mass_mm":[(8000*base-removed*c)/volume for base,c in zip([20,10,5],center)],

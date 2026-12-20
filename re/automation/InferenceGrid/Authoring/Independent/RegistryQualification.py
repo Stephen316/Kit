@@ -474,8 +474,10 @@ def MeasuredControls(fields, reading):
             values[name] = reading["face_edit"]["distance_m"] * 1000
         elif field == "face_chamfer.distance" and "chamfer" in reading:
             native = reading["chamfer"]
-            Require(native["kind"] == "face-face" and native["asymmetric"] is False
-                    and len(native["face_set1"]) == len(native["face_set2"]) == 1, "ambiguous face chamfer")
+            faces = native["kind"] == "face-face" and len(native["face_set1"]) == len(native["face_set2"]) == 1
+            edge = native["kind"] == "offset-face" and len(native["selected_edges_mm"]) == 1
+            Require((faces or edge) and native["asymmetric"] is False and native["profile_type"] == 3,
+                    "ambiguous face chamfer")
             values[name] = native["distance_m"] * 1000
         elif field == "surface.distance":
             blocks = [reading[k] for k in ("extend_surface", "offset_surface") if k in reading]

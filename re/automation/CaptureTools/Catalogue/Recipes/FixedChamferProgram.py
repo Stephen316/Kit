@@ -26,7 +26,7 @@ def FixedChamferProgram(case, descriptor):
     digest=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     if digest!=SEED_PIN:
         raise ValueError("written block seed changed")
-    face=case["recipe"]=="chamfer-face-face"
+    face=case["recipe"] in ("chamfer-face-face","chamfer-offset-face")
     operation={"kind":"fixed_chamfer","method":case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"}
     bindings={}
     if face:

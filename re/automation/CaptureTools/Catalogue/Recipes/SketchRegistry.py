@@ -506,6 +506,14 @@ KSketchBuilders = {
         "written_edit": None,
         "written_recipe_sha256": "e9dc9421ec7c226717f45e224eb7c2482213848c64c071318228500067b7b44e",
     },
+    "perimeter-circle-radius": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"radius_mm": 10}, "units": {"radius_mm": "mm"},
+        "domains": {"radius_mm": (2.0, 40.0)}, "native_fields": {"radius_mm": ("RecipeProfile", "profile.radius_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("radius_mm", 15), "written_recipe_sha256": "2f2c3275506bbf05df017d3b80cfae99f38b5b28fda8dd64777845b609a5b2d5",
+    },
     "perimeter-circle": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

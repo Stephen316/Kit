@@ -985,6 +985,34 @@
       }
     },
     {
+      "id": "perimeter-circle-radius",
+      "name": "Three-point circle with driving radius",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:perimeter-circle"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a circle through (radius_mm, 0), (0, radius_mm) and (-radius_mm, 0); anchor its center and add a driving radial dimension."
+      ],
+      "parameters": {
+        "radius_mm": 10
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure the reopened circle center, radius, circumference, region area, and the driving dimension."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "radius_mm",
+        "value": 15,
+        "volume_mm3": null
+      }
+    },
+    {
       "id": "perimeter-circle",
       "name": "Circle through three points",
       "entries": {

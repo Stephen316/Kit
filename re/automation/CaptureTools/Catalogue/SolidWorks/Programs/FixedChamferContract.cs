@@ -30,7 +30,7 @@ public sealed partial class SolidWorksCapture
         Check(Program.Keys.OrderBy(Value=>Value).SequenceEqual(Keys.OrderBy(Value=>Value)),"Invalid fixed chamfer program fields");
         string Pin; Check(FixedChamferPins.TryGetValue(Recipe,out Pin) && TextValue(Program,"recipe_sha256")==Pin,"Unbound fixed chamfer source");
         var Seed=MapValue(Program["seed"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
-        bool Face=Recipe=="chamfer-face-face";
+        bool Face=Recipe=="chamfer-face-face" || Recipe=="chamfer-offset-face";
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Seed.Count==2 && TextValue(Seed,"kind")=="block"
             && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd","Unbound block seed");
         Check(Profile.Count==2 && TextValue(Profile,"kind")=="block_seed" && TextValue(Profile,"recipe")==Recipe
@@ -53,7 +53,7 @@ public sealed partial class SolidWorksCapture
     static void CheckFixedChamferCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Params=MapValue(Case["parameters"]); string Recipe=TextValue(Case,"recipe");
-        bool Face=Recipe=="chamfer-face-face";
+        bool Face=Recipe=="chamfer-face-face" || Recipe=="chamfer-offset-face";
         Check(Params.Count==(Face?1:0) && Options.Count==4 && TextValue(Options,"basis")=="XY"
             && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid fixed chamfer case scope");
         CheckFixedChamferProgram(MapValue(Options["program"]),Recipe,Face?NumberValue(Params,"distance_mm"):0,true);

@@ -481,6 +481,15 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetEndPoint2());
                 Document.ClearSelection2(true); Select(Segment);
                 SetName(Document.IAddRadialDimension2(.04,.02,0),"arc_radius_mm",.01);
+            } else if(Recipe=="perimeter-circle-radius") {
+                double Radius=NumberValue(Params,"radius_mm");
+                var Segment=SketchPerimeter(Manager,new[]{Radius,0.0},new[]{0.0,Radius},new[]{-Radius,0.0});
+                Check(Segment!=null,"Create native dimensioned perimeter circle");
+                var Circle=SketchInterface<ISketchArc>(Segment);
+                SketchAnchor(Document,Circle.IGetCenterPoint2());
+                Document.ClearSelection2(true); Select(Segment);
+                var Dimension=SetName(Document.IAddRadialDimension2(Radius*.0015,Radius*.0015,0),"radius_mm",Radius*.001);
+                Check(Dimension.DrivenState==2,"Perimeter circle radius must be driving");
             } else if(Recipe=="perimeter-circle" || Recipe=="three-point-arc") {
                 var Segment=Recipe=="perimeter-circle"
                     ? SketchPerimeter(Manager,new[]{10.0,0.0},new[]{0.0,10.0},new[]{-10.0,0.0})

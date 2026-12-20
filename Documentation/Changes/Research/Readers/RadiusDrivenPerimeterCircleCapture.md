@@ -1,0 +1,7 @@
+﻿# Radius-driven perimeter circle research capture
+
+The SOLIDWORKS research catalogue adds `perimeter-circle-radius`, a separate XY sketch recipe with an origin-anchored circle and one driving `radius_mm` dimension. The capture helper computes a circumcircle from three points and creates a native circle by center and radius. The control accepts 2–40 mm, defaults to 10 mm, and edits the default to 15 mm. Existing `perimeter-circle` inputs retain their fixed geometry and original recipe identity.
+
+The existing native measurement and checker paths compare the reopened circle's radius, center, circumference, region area, and driving dimension against each case. Capture and edit controls through the regular catalogue workflow with an isolated output directory and pinned checkout. These are research cases and do not establish native conversion acceptance or a reader decoding rule.
+
+Offline verification compiled cases at 2, 10, 39, and 40 mm, checked that each receives a distinct in-domain edit, and rejected values 1 and 41 mm. Retained fixed circle and parabola cases compiled unchanged. The full authoring source set, including the staged C# files, compiled against the installed interop assemblies; the C# configuration validator accepted all four compiled cases. No SOLIDWORKS process was started. Native authoring, constraint solving, reopen measurements, and checker results remain unverified.

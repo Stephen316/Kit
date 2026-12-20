@@ -61,6 +61,7 @@ public sealed partial class SolidWorksCapture
         {"three-point-corner-rectangle",new string[0]},
         {"three-point-center-rectangle",new string[0]},
         {"parallelogram",new string[0]},
+        {"perimeter-circle-radius",new[]{"radius_mm"}},
         {"perimeter-circle",new string[0]},
         {"three-point-arc",new string[0]},
         {"tangent-arc",new string[0]},
@@ -114,6 +115,7 @@ public sealed partial class SolidWorksCapture
         {"three-point-corner-rectangle","bddcfde9df356ca5dde23d670291e8d355d7b7d32159a6d06e7a198355640db2"},
         {"three-point-center-rectangle","9a5fe5b0e58165f484300edac32e53bed166b09dfb56fefc895bcb95506e0656"},
         {"parallelogram","e9dc9421ec7c226717f45e224eb7c2482213848c64c071318228500067b7b44e"},
+        {"perimeter-circle-radius","2f2c3275506bbf05df017d3b80cfae99f38b5b28fda8dd64777845b609a5b2d5"},
         {"perimeter-circle","573fba4822cb84c2e285901695d4e108a7d573bda9100298847481779fc07c31"},
         {"three-point-arc","8b6cd466fa524f004fd74b572e32f6b310c8765fcd71be82f66966d11624ffb0"},
         {"tangent-arc","dca4cafd702db9ade71c39d236e13222868b7f39181b9262fdb6251489a1c893"},
@@ -148,6 +150,7 @@ public sealed partial class SolidWorksCapture
         if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
         if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
+        if(Recipe=="perimeter-circle-radius") Check(NumberValue(Params,"radius_mm")>=2 && NumberValue(Params,"radius_mm")<=40,"Circle radius outside supported domain");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");
         Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");
         Check(Array(Program["variants"]).Length<=1,"Sketch program has unexpected variants");

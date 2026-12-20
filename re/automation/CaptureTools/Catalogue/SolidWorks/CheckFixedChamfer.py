@@ -17,7 +17,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckMirror import MirrorPoints
 def ExpectedVertices(method, distance=2):
     corners=list(product((0,40),(0,20),(0,10)))
     if method in ("distance-distance","offset-face"):
-        dx,dy=(2,3) if method=="distance-distance" else (2,2)
+        dx,dy=(2,3) if method=="distance-distance" else (distance,distance)
         corners=[p for p in corners if not (p[0]==40 and p[1]==20)]
         corners += [(40-dx,20,z) for z in (0,10)] + [(40,20-dy,z) for z in (0,10)]
     elif method=="vertex":
