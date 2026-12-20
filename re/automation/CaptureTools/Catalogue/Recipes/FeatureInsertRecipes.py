@@ -57,6 +57,9 @@ def check_setup(row):
 
 def descriptor(row):
     check_setup(row)
+    source_hash = sha256(json.dumps(
+        row, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
+    ).encode("utf-8")).hexdigest()
     if (row["owner"], row["member"]) == ("IFeatureManager", "FeatureCutThicken"):
         surfaces = {step["name"] for step in row.get("setup", [])
                     if step["kind"] in ("planar_surface", "loft_surface")}
@@ -84,9 +87,7 @@ def descriptor(row):
                        for name, control in controls.items()},
         basis=("XY",), direction=(1,), supported_variants=(), unsupported_variants=(),
         written_edit=None, insert=row,
-        written_recipe_sha256=sha256(json.dumps(
-            row, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
-        ).encode("utf-8")).hexdigest(),
+        written_recipe_sha256=source_hash,
     )
 
 
