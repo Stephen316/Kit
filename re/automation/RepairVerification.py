@@ -14,6 +14,15 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKTREES = Path("D:/KitRuns/SW-AUTO-PIPELINE/RepairWorktrees")
 OWNER = "codex/sw-owner-evidence"
 INSTALL = Path(r"C:\Program Files\SOLIDWORKS Corp")
+CAPTURE = "re/automation/CaptureTools/"
+INSERT_RECIPES = CAPTURE + "Catalogue/Recipes/FeatureInsertRecipes.json"
+COVERAGE_SOURCES = {
+    INSERT_RECIPES,
+    INSERT_RECIPES.removesuffix(".json") + ".py",
+    CAPTURE + "Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs",
+    CAPTURE + "Catalogue/SolidWorks/CheckFeatureInsert.py",
+}
+API_DOCS = Path("D:/KitRuns/SW-AUTO-PIPELINE/SwApiHelp")
 COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 
@@ -92,8 +101,11 @@ def Stage(root, base, allowed=Allowed, recipes=()):
 
 
 # a repair must fix the shared mechanism, so naming one of its own recipes in new code marks a special case
-def General(root, base, recipes):
-    added = [line[1:] for line in Git(root, "diff", "--cached", "-U0", base, "--").stdout.splitlines()
+def General(root, base, recipes, data=()):
+    if not recipes:
+        return
+    paths = [":(exclude,literal)" + path for path in data]
+    added = [line[1:] for line in Git(root, "diff", "--cached", "-U0", base, "--", *paths).stdout.splitlines()
              if line.startswith("+") and not line.startswith("+++")]
     named = sorted({recipe for recipe in recipes for line in added
                     if re.search(r"""["']""" + re.escape(recipe) + r"""["']""", line)})
@@ -112,6 +124,71 @@ def ValidateDiff(root, *refs, allowed=Allowed):
             raise ValueError(f"repair path or mode is outside scope: {path}")
 
 
+def CoverageAllowed(path):
+    return path in COVERAGE_SOURCES
+
+
+def CoverageAdded(before, after, types):
+    if not isinstance(after, dict) or before.keys() != after.keys() or any(
+        before[key] != after[key] for key in before.keys() - {"recipes"}
+    ):
+        raise ValueError("coverage must preserve the recipe catalogue schema")
+    old = {row["id"]: row for row in before["recipes"]}
+    new = {row["id"]: row for row in after["recipes"]}
+    if len(new) != len(after["recipes"]) or any(new.get(key) != row for key, row in old.items()):
+        raise ValueError("coverage must preserve existing recipes and use unique IDs")
+    added = new.keys() - old.keys()
+    if not added or any(new[key]["type"] not in types for key in added):
+        raise ValueError("coverage must add recipes targeting uncovered types in its family")
+    return [row for row in after["recipes"] if row["id"] in added]
+
+
+def CoverageRecipes(root, base, types):
+    before = json.loads(Git(root, "show", f"{base}:{INSERT_RECIPES}").stdout)
+    after = Read(root / INSERT_RECIPES)
+    added = CoverageAdded(before, after, types)
+    ids = json.loads(CapturePython(root, "-c", """
+import json
+from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+
+print(json.dumps(sorted(KRecipeBuilders)))
+"""))
+    General(root, base, ids, data=(INSERT_RECIPES,))
+    return sorted(row["id"] for row in added)
+
+
+def CapturePython(root, *args):
+    env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+    env["PYTHONPATH"] = str(root / "re/automation")
+    run = subprocess.run([sys.executable, "-B", *map(str, args)], cwd=root, env=env,
+                         capture_output=True, text=True, timeout=300)
+    if run.returncode:
+        raise ValueError("capture verification failed:\n" + run.stdout + run.stderr)
+    return run.stdout.strip()
+
+
+def CoverageChecks(root, temporary, args, recipes):
+    CapturePython(root, "-c", """
+import sys
+from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import load_builders
+from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+
+loaded = load_builders()
+for recipe in sys.argv[1:]:
+    if KRecipeBuilders.get(recipe) != loaded[recipe]:
+        raise ValueError(f"insert recipe is shadowed in the registry: {recipe}")
+    ValidateSolid(dict(recipe=recipe))
+""", *recipes)
+    output = temporary / "CoveragePreflight.json"
+    options = ["--swconst", args.interop / "SolidWorks.Interop.swconst.dll"] if args.interop else []
+    CapturePython(root, root / CAPTURE / "Preflight.py", "--api-docs", args.api_docs, "--output", output, *options)
+    counts = Read(output)["counts"]
+    if counts["errors"] != 0:
+        raise ValueError(f"coverage preflight errors: {counts['errors']}")
+    return dict(recipes_loaded=len(recipes), preflight=counts, compile=Compile(root, temporary, args.interop))
+
+
 def Compile(root, temporary, interop=None):
     if interop is None:
         candidates = sorted(INSTALL.glob("SOLIDWORKS*/api/redist"))
@@ -124,8 +201,9 @@ def Compile(root, temporary, interop=None):
                                str(root / "re/automation/CaptureTools/CompileCheck.ps1"),
                                "-InteropAssembly", str(interop / "SolidWorks.Interop.sldworks.dll")],
                               capture_output=True, text=True, timeout=300)
-    if compiler.returncode or "compiled" not in compiler.stdout:
+    if compiler.returncode or "compiled" not in compiler.stdout.splitlines():
         raise ValueError("C# compilation failed:\n" + compiler.stdout + compiler.stderr)
+    return "compiled"
 
 
 def Snapshot(output, path):

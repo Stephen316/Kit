@@ -204,9 +204,22 @@ def Recipes(selected, scope_structure):
 
 
 # plans are frozen once so retries never shift the evidence
+def SelectedRecipes(scope):
+    from RepairTickets import Read
+
+    selected = scope["settings"].get("recipes")
+    if not selected:
+        return selected
+    ready = Read(scope["output"] / "Repairs" / "Ready.json", {})
+    return set(selected) | {recipe for row in ready.get("repairs", {}).values()
+                            if row.get("kind") == "coverage"
+                            and Contains(scope["root"], row["commit"], scope["revision"])
+                            for recipe in row["recipes"]}
+
+
 def Plans(scope):
     plans = {}
-    for recipe, builder in Recipes(scope["settings"].get("recipes"), scope["settings"].get("structure", False)):
+    for recipe, builder in Recipes(SelectedRecipes(scope), scope["settings"].get("structure", False)):
         path = scope["output"] / "Plans" / (recipe + ".json")
         try:
             if not path.exists():
@@ -238,6 +251,13 @@ def Tools():
                                    text=True).strip()
 
 
+def Contains(root, revision, pin):
+    if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        return False
+    return subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", revision, pin],
+                          capture_output=True).returncode == 0
+
+
 def RepairRetries(db, scope):
     from RepairTickets import Read
 
@@ -248,13 +268,9 @@ def RepairRetries(db, scope):
     records = {**accepted, **ready.get("repairs", {})}
     ancestry = {}
     def contains(root, revision, pin):
-        if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
-            return False
         key = root, revision, pin
         if key not in ancestry:
-            ancestry[key] = subprocess.run(
-                ["git", "-C", root, "merge-base", "--is-ancestor", revision, pin],
-                capture_output=True).returncode == 0
+            ancestry[key] = Contains(root, revision, pin)
         return ancestry[key]
 
     for ticket, row in records.items():

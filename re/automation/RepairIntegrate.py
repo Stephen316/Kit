@@ -1,4 +1,5 @@
 import argparse
+import json
 import subprocess
 import time
 from pathlib import Path
@@ -6,8 +7,10 @@ from tempfile import TemporaryDirectory
 
 import RepairReader
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (COAUTHOR, OWNER, ROOT, WORKTREES, Compare, Compile, Git, Lock, Log,
-                                ReaderAllowed, Replay, Sha, Snapshot, ValidateDiff, Worktree)
+from RepairVerification import (API_DOCS, COAUTHOR, INSERT_RECIPES, OWNER, ROOT, WORKTREES,
+                                Compare, Compile, CoverageAdded, CoverageAllowed, CoverageChecks,
+                                CoverageRecipes, Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot,
+                                ValidateDiff, Worktree)
 
 
 def Fetch(args, repo, branch):
@@ -54,6 +57,29 @@ def IntegrateReader(args, owner, row):
     return dict(reader_sha=commit, reader=str(pin))
 
 
+def ApplyCoverage(tree, owner, base, commit, row):
+    ValidateDiff(tree, base, commit, allowed=CoverageAllowed)
+    before = json.loads(Git(tree, "show", f"{base}:{INSERT_RECIPES}").stdout)
+    after = json.loads(Git(tree, "show", f"{commit}:{INSERT_RECIPES}").stdout)
+    added = CoverageAdded(before, after, row["features"])
+    if {item["id"] for item in added} != row["recipes"].keys():
+        raise ValueError("coverage commit differs from accepted recipes")
+    result = Git(tree, "cherry-pick", "--no-commit", commit, check=False)
+    if result.returncode:
+        conflicts = Git(tree, "diff", "--name-only", "--diff-filter=U", "-z").stdout.rstrip("\0").split("\0")
+        if conflicts != [INSERT_RECIPES]:
+            raise ValueError("coverage cherry-pick failed: " + result.stdout + result.stderr)
+        current = json.loads(Git(tree, "show", f"{owner}:{INSERT_RECIPES}").stdout)
+        current["recipes"].extend(added)
+        (tree / INSERT_RECIPES).write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+        Git(tree, "add", "--", INSERT_RECIPES)
+    recipes = CoverageRecipes(tree, owner, row["features"])
+    if set(recipes) != row["recipes"].keys():
+        raise ValueError("integrated coverage differs from accepted recipes")
+    Git(tree, "diff", "--cached", "--check", owner)
+    return recipes
+
+
 def IntegrateOwner(args, path, owner, pending, ready, reader):
     repairs = path.parent
     with Worktree(args.repo, args.worktrees, "integrate", owner) as tree, TemporaryDirectory(prefix="kit-integrate-") as work:
@@ -70,9 +96,13 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                     continue
                 if Git(tree, "rev-parse", commit + "^").stdout.strip() != base:
                     raise ValueError("accepted repair parent differs from its pinned owner")
-                ValidateDiff(tree, base, commit)
-                Git(tree, "cherry-pick", "--no-commit", commit)
-                Compile(tree, scratch, args.interop)
+                if row.get("kind") == "coverage":
+                    recipes = ApplyCoverage(tree, owner, base, commit, row)
+                    CoverageChecks(tree, scratch, args, recipes)
+                else:
+                    ValidateDiff(tree, base, commit)
+                    Git(tree, "cherry-pick", "--no-commit", commit)
+                    Compile(tree, scratch, args.interop)
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                 Compare(baseline, replay, row["recipes"], count)
                 message = Git(tree, "show", "-s", "--format=%B", commit).stdout.strip()
@@ -81,7 +111,7 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
                 revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                 Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
-            except (OSError, ValueError, subprocess.SubprocessError) as error:
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 Git(tree, "cherry-pick", "--abort", check=False)
                 Git(tree, "reset", "--hard", owner)
                 Log(repairs, f"{identity} integration deferred: {error} {getattr(error, 'stderr', '') or ''}")
@@ -131,12 +161,16 @@ def Main():
     parser.add_argument("--registry-config", type=Path)
     parser.add_argument("--reader-pins", type=Path, default=Path("D:/KitRuns/ReaderPins"))
     parser.add_argument("--interop", type=Path)
+    parser.add_argument("--api-docs", type=Path, default=API_DOCS)
     parser.add_argument("--remote", default="origin")
     parser.add_argument("--poll-seconds", type=float)
     args = parser.parse_args()
     args.output = args.output.resolve(strict=True)
     args.repo = args.repo.resolve(strict=True)
     args.worktrees = args.worktrees.resolve()
+    args.api_docs = args.api_docs.resolve()
+    if args.interop:
+        args.interop = args.interop.resolve()
     args.reader_pins = args.reader_pins.resolve()
     if args.poll_seconds is None:
         Integrate(args)
@@ -146,7 +180,7 @@ def Main():
     while True:
         try:
             Integrate(args)
-        except (OSError, ValueError, subprocess.SubprocessError) as error:
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
             Log(args.output / "Repairs", f"integration pass failed: {error} {getattr(error, 'stderr', '') or ''}")
         time.sleep(args.poll_seconds)
 

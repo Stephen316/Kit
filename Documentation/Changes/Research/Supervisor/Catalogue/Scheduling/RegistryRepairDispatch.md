@@ -35,6 +35,8 @@ as reader structure use the [reader repair route](RegistryReaderRepairRoute.md).
 The retry remains
 subject to the owner's configured capture allowance and batch admission.
 Handoff and native capture are still owned by the registry operator.
+[Automated feature discovery](RegistryFeatureDiscovery.md) uses available repair
+agent slots to expand the part recipe registry.
 
 Offline checker replay and compilation establish repair eligibility. Native
 recapture and qualification establish whether the repaired feature works.
