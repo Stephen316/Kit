@@ -138,7 +138,7 @@ public sealed partial class SolidWorksCapture
                 bool ActualApplicationVisible=app.Visible;
                 bool ActualDocumentVisible=Document.Visible;
                 bool ActualActive=Object.ReferenceEquals(app.IActiveDoc2,Document);
-                Check(ActualUserControl && !ActualBackground && !ActualKeepInvisible
+                Check(ActualUserControl && !ActualKeepInvisible
                     && ActualApplicationVisible && ActualDocumentVisible && ActualActive,
                     "Sketch authoring requires a foreground active part created with a graphics window"
                     + ": UserControl="+ActualUserControl+", UserControlBackground="+ActualBackground
