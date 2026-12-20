@@ -108,16 +108,24 @@ public sealed partial class SolidWorksCapture
         var Flange=Tree.Single(Item=>Item.Name=="RecipeFeature");
         var Sheet=Tree.Single(Item=>Item.GetTypeName2()=="SheetMetal");
         double Requested=Thickness*.001;
-        EditDefinitionDimension(Document,new[]{Sheet,Flange},"Set sheet thickness",
-            ()=>SheetBodyThickness(Document)*.001,Requested,
-            "Thickness",()=>EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set sheet parameter thickness",
-                (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-                Data=>Data.Thickness=Requested,
-                Data=>new object[]{Data.Thickness},new object[]{Requested}));
+        EditSheetThickness(Document,Sheet,Flange,()=>SheetBodyThickness(Document)*.001,Requested);
         VerifyDefinitionValues("Sheet, flange and body thickness",
             new object[]{Requested,Requested,Requested},new object[]{
                 NativeCast<ISheetMetalFeatureData>(Sheet.GetDefinition()).Thickness,
                 NativeCast<IBaseFlangeFeatureData>(Flange.GetDefinition()).Thickness,SheetBodyThickness(Document)*.001});
+    }
+    static void EditSheetThickness(IModelDoc2 Document,IFeature Sheet,IFeature Owner,Func<double> Read,double Requested)
+    {
+        EditDefinitionDimension(Document,new[]{Sheet,Owner},"Set sheet thickness",
+            Read,Requested,
+            "Thickness",()=>EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set sheet parameter thickness",
+                (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+                Data=>Data.Thickness=Requested,
+                Data=>new object[]{Data.Thickness},new object[]{Requested}));
+        VerifyDefinitionValues("Sheet and feature thickness",
+            new object[]{Requested,Requested},new object[]{
+                NativeCast<ISheetMetalFeatureData>(Sheet.GetDefinition()).Thickness,
+                Read()});
     }
     void SheetBaseEdit(IModelDoc2 Document,string Parameter,double Value)
     {

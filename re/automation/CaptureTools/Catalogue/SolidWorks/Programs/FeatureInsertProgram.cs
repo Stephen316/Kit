@@ -239,6 +239,12 @@ public sealed partial class SolidWorksCapture
         var Property=Type.GetProperty(TextValue(MapValue(Op["controls"]),Parameter));
         var Access=Type.GetMethod("AccessSelections"); var Release=Type.GetMethod("ReleaseSelectionAccess");
         double Requested=Value/1000;
+        if(Type==typeof(ILoftedBendsFeatureData) && Property.Name=="Thickness") {
+            var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
+            EditSheetThickness(Document,Sheet,Owner,()=>Convert.ToDouble(Property.GetValue(Owner.GetDefinition(),null),
+                CultureInfo.InvariantCulture),Requested);
+            return;
+        }
         EditDefinition<object>(Document,Owner,"Edit inserted feature "+Property.Name,
             (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
             Data=>Release.Invoke(Data,null), Data=>Property.SetValue(Data,Requested,null),
