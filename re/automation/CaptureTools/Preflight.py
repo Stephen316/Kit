@@ -39,6 +39,7 @@ LITERAL_DOMAINS = {
     ("IFeatureManager", "FeatureExtrusionThin2", "CapEnds"): {0, 1},
     ("IFeatureManager", "InsertNetBlend2", "Type"): {0, 1, 2, 3},
     ("IFeatureManager", "InsertNetBlend2", "ThinSolidType"): {0, 1, 2, 3},
+    ("IFeatureManager", "SetNetBlendDirectionData", "InfluenceType"): {0, 1, 2, 3},
     ("IFeatureManager", "InsertSheetMetalBaseFlange2", "DirToUse"): {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11},
     ("IFeatureManager", "InsertSheetMetalBaseFlange2", "ReliefType"): {1, 2, 3, 4, 5},
     ("IFeatureManager", "InsertProtrusionBlend2", "StartMatchingType"): {0, 1, 2, 3, 4},
