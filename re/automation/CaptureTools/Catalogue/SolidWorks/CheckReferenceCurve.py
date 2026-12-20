@@ -6,12 +6,37 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import atan2, cos, hypot, isfinite, pi, sin, sqrt
+from math import asinh, atan2, dist, hypot, isclose, isfinite, pi, sqrt
 from hashlib import sha256
 from pathlib import Path
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
+
+
+def CheckCurveSnapshotContinuity(observed, rebuilt):
+    if "curve_segment_snapshot" in rebuilt or rebuilt["open_status"]!={"errors":0,"warnings":0}:
+        raise ValueError("saved curve snapshot lacks a direct rebuilt archive witness")
+    for key in ("configuration", "feature_tree", "curve_controls", "curve_profile",
+                "body_count", "surface_body_count", "curve_native_segment_count"):
+        if observed.get(key) != rebuilt.get(key):
+            raise ValueError("saved curve snapshot state differs from rebuilt archive")
+    segments=observed["curve_segments"]
+    direct=rebuilt["curve_segments"]
+    if len(segments)!=len(direct):
+        raise ValueError("saved curve snapshot segment census differs from rebuilt archive")
+    remaining=list(direct)
+    for segment in segments:
+        matches=[]
+        for index,witness in enumerate(remaining):
+            samples=segment["samples_mm"]; other=witness["samples_mm"]
+            if (Near(segment["length_mm"],witness["length_mm"]) and len(samples)==len(other)
+                    and (all(Vector(a,b) for a,b in zip(samples,other))
+                         or all(Vector(a,b) for a,b in zip(samples,reversed(other))))):
+                matches.append(index)
+        if len(matches)!=1:
+            raise ValueError("saved curve snapshot geometry differs from rebuilt archive")
+        remaining.pop(matches[0])
 
 
 def VerifyCurveSnapshots(observed, directory):
@@ -56,14 +81,18 @@ def CheckReferenceCurve(case, observed):
     if owner["type"]!={"xyz":"CurveInFile","helix":"Helix","spiral":"Helix","composite":"CompositeCurve","ref-points":"3DSplineCurve"}[method]:
         raise ValueError("reference curve native feature type differs")
     segments=observed["curve_segments"]
+    if (observed["curve_segment_count"]!=len(segments)
+            or observed["curve_native_segment_count"] not in (None,len(segments))):
+        raise ValueError("reference curve native segment census differs")
     snapshot=observed.get("curve_segment_snapshot")
     if snapshot is not None:
         save=snapshot["save"]
         if (snapshot["basis"]!="saved_current_native_state" or snapshot["open_status"]!={"errors":0,"warnings":0}
+                or snapshot["configuration"]!=observed["configuration"]
                 or snapshot["feature_name"]!=owner["name"] or snapshot["feature_type"]!=owner["type"]
                 or snapshot["source_native_segment_count"]!=observed["curve_native_segment_count"]
+                or observed["curve_native_segment_count"] is None
                 or snapshot["native_segment_count"]!=len(segments) or observed["curve_segment_count"]!=len(segments)
-                or (observed["curve_native_segment_count"] is not None and observed["curve_native_segment_count"]!=len(segments))
                 or save["save_errors"]!=0 or save["save_warnings"]!=0):
             raise ValueError("reference curve snapshot identity or census differs")
     if method in ("composite","ref-points"):
@@ -120,17 +149,40 @@ def CheckReferenceCurve(case, observed):
             or not Near(controls["revolutions"],5 if method=="helix" else 3) or not Near(controls["start_angle"],0)
             or controls["reverse"] is not False or controls["clockwise"] is not True or controls["taper"] is not False or controls["variable_pitch"] is not False):
         raise ValueError("reference curve native controls differ")
+    start_radius=circle[0]["radius_mm"]
+    start_z=circle[0]["center_mm"][2]
+    pitch=controls["pitch_m"]*1000
+    turns=controls["revolutions"]
     if method=="helix":
-        if not Near(controls["height_m"],.010) or not Near(segment["length_mm"],5*sqrt((20*pi)**2+4)):
+        if not Near(controls["height_m"],.010):
             raise ValueError("helix height or length differs")
-        samples=sorted(samples,key=lambda point:point[2])
+        if samples[0][2]>samples[-1][2]: samples=list(reversed(samples))
         if not Vector(samples[0],[10,0,10]) or not Vector(samples[-1],[10,0,20]): raise ValueError("helix endpoints differ")
-        for x,y,z in samples:
-            angle=-2*pi*(z-10)/2
-            if not Near(x,10*cos(angle)) or not Near(y,10*sin(angle)): raise ValueError("helix measured geometry differs")
+        length=turns*hypot(2*pi*start_radius,pitch)
     else:
-        samples=sorted(samples,key=lambda point:hypot(point[0],point[1]))
+        if hypot(*samples[0][:2])>hypot(*samples[-1][:2]): samples=list(reversed(samples))
         if not Vector(samples[0],[5,0,0]) or not Vector(samples[-1],[20,0,0]): raise ValueError("spiral endpoints differ")
-        for x,y,z in samples:
-            radius=hypot(x,y); angle=-2*pi*(radius-5)/5
-            if not Near(z,0) or not Near(x,radius*cos(angle)) or not Near(y,radius*sin(angle)): raise ValueError("spiral measured geometry differs")
+        slope=pitch/(2*pi)
+        def primitive(radius):
+            return (radius*hypot(radius,slope)+slope*slope*asinh(radius/slope))/(2*slope)
+        length=primitive(start_radius+pitch*turns)-primitive(start_radius)
+    measured_length=segment["length_mm"]
+    if (not isclose(measured_length,length,rel_tol=1e-4,abs_tol=1e-6)
+            or measured_length<sum(dist(a,b) for a,b in zip(samples,samples[1:]))-1e-6):
+        raise ValueError("reference curve analytic length differs")
+    angle=0
+    previous=atan2(samples[0][1],samples[0][0])
+    for x,y,z in samples:
+        current=atan2(y,x)
+        step=(previous-current+pi)%(2*pi)-pi
+        if step < -1e-9:
+            raise ValueError("reference curve reverses winding")
+        angle+=step
+        previous=current
+        radius=hypot(x,y)
+        advance=pitch*angle/(2*pi)
+        residual=hypot(radius-start_radius,z-start_z-advance) if method=="helix" else hypot(radius-start_radius-advance,z-start_z)
+        if residual>0.01:
+            raise ValueError("reference curve measured geometry differs")
+    if not Near(angle,2*pi*controls["revolutions"]):
+        raise ValueError("reference curve winding count differs")

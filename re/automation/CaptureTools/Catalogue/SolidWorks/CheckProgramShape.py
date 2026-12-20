@@ -15,7 +15,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 
 # written recipes require measured native semantics beyond coincident solid geometry
-def CheckProgramShape(CaseValue, Observed, *, as_built=False):
+def CheckProgramShape(CaseValue, Observed, *, as_built=False, rebuilt_archive=None):
     if CaseValue["options"]["program"]["operation"]["kind"] == "feature_insert":
         from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckFeatureInsert
         return CheckFeatureInsert(CaseValue, Observed)
@@ -41,9 +41,12 @@ def CheckProgramShape(CaseValue, Observed, *, as_built=False):
         from CaptureTools.Catalogue.SolidWorks.CheckLoftPair import CheckLoftPair
         return CheckLoftPair(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "reference_curve":
-        from CaptureTools.Catalogue.SolidWorks.CheckReferenceCurve import CheckReferenceCurve
+        from CaptureTools.Catalogue.SolidWorks.CheckReferenceCurve import CheckReferenceCurve, CheckCurveSnapshotContinuity
         if "curve_segment_snapshot" in Observed:
-            raise ValueError("saved curve snapshot cannot verify geometry of the original measurement state")
+            if rebuilt_archive is None:
+                raise ValueError("saved curve snapshot lacks a direct rebuilt archive witness")
+            CheckReferenceCurve(CaseValue, rebuilt_archive)
+            CheckCurveSnapshotContinuity(Observed, rebuilt_archive)
         return CheckReferenceCurve(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "guided_pattern":
         from CaptureTools.Catalogue.SolidWorks.CheckGuidedPattern import CheckGuidedPattern
