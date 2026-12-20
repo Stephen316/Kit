@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using SolidWorks.Interop.swconst;
@@ -96,14 +97,17 @@ public sealed partial class SolidWorksCapture
     {
         return Error is COMException || Error is InvalidCastException || Error is InvalidOperationException || Error is NotSupportedException;
     }
-    static object CurveRead(List<string> Seen,string Route,Func<object> Read)
+    static object CurveRead(List<string> Seen,string Route,Func<object> Read,List<string> Routes=null,string Key=null)
     {
         try {
             var Value=Read();
             Seen.Add(Route+" returned "+(Value is int?Value.ToString():CurveValueKind(Value)));
+            if(Routes!=null) Routes.Add(Key+"="+(Value==null?"null":Value is int
+                ?((int)Value).ToString(CultureInfo.InvariantCulture):"obj"));
             return Value;
         } catch(Exception Error) {
             if(!CurveReadFailure(Error)) throw;
+            if(Routes!=null) Routes.Add(Key+"=!"+Error.HResult.ToString("X8"));
             Seen.Add(Route+" failed ("+Error.GetType().Name+" 0x"+Error.HResult.ToString("X8")+"): "+Error.Message);
             return null;
         }
@@ -118,13 +122,14 @@ public sealed partial class SolidWorksCapture
         }
         return Items.ToArray();
     }
-    static object[] CurveBodyEdges(object Raw,List<string> Seen)
+    static object[] CurveBodyEdges(object Raw,List<string> Seen,List<string> Routes,string Key)
     {
         var Body=Raw as IBody2;
         Check(Body!=null,"No feature body");
         int Kind=Body.GetType(); Seen.Add("IBody2.GetType returned "+Kind);
+        Routes.Add(Key+".type="+Kind.ToString(CultureInfo.InvariantCulture));
         Check(Kind==(int)swBodyType_e.swWireBody,"Feature body is not a wire body");
-        return CurveItems(CurveRead(Seen,"IBody2.GetEdges",()=>Body.GetEdges()));
+        return CurveItems(CurveRead(Seen,"IBody2.GetEdges",()=>Body.GetEdges(),Routes,Key+".edges"));
     }
     static object[] CurveItems(object Raw)
     {
@@ -166,46 +171,58 @@ public sealed partial class SolidWorksCapture
         return Row("raw_type",CurveValueKind(Raw),"trim",new[]{Start,End},"endpoints_mm",new[]{Samples[0],Samples[160]},
             "length_mm",Length,"samples_mm",Samples,"closest_mm",Closest);
     }
-    static Dictionary<string,object>[] CurveRoute(List<string> Seen,int? Count,string Route,Func<object[]> Read)
+    static Dictionary<string,object>[] CurveRoute(List<string> Seen,List<string> Routes,int? Count,
+        string Key,string Route,Func<object[]> Read)
     {
+        string ItemsRead="?", Stage="read";
         try {
             var Items=Read();
+            ItemsRead=Items.Length.ToString(CultureInfo.InvariantCulture);
             Seen.Add(Route+" returned "+Items.Length+" item(s): "+string.Join(", ",Items.Select(CurveValueKind)));
+            Stage="count";
             Check(Items.Length>0 && (!Count.HasValue || Items.Length==Count.Value),"Segment count differs");
+            Stage="measure";
             var Segments=Items.Select(Item=>MeasureCurveSegment(Item,Seen)).ToArray();
             Seen.Add(Route+" measured "+Segments.Length+" segment(s)");
+            Routes.Add(Key+"="+ItemsRead+"/ok");
             return Segments;
         } catch(Exception Error) {
             if(!CurveReadFailure(Error)) throw;
+            Routes.Add(Key+"="+ItemsRead+"/"+Stage+"!"+Error.HResult.ToString("X8"));
             Seen.Add(Route+" rejected ("+Error.GetType().Name+" 0x"+Error.HResult.ToString("X8")+"): "+Error.Message);
             return null;
         }
     }
-    static void ReadReferenceSegments(IFeature Owner,Dictionary<string,object> Reading)
+    static void ReadReferenceSegments(IFeature Owner,Dictionary<string,object> Reading,string Label,string Method)
     {
         var Seen=new List<string>();
-        var Specific=CurveRead(Seen,"IFeature.GetSpecificFeature2",()=>Owner.GetSpecificFeature2());
+        var Routes=new List<string>();
+        var Specific=CurveRead(Seen,"IFeature.GetSpecificFeature2",()=>Owner.GetSpecificFeature2(),Routes,"specific");
         var Ref=Specific as IReferenceCurve;
         int? Count=Ref==null?null:CurveRead(Seen,"IReferenceCurve.GetSegmentCount",()=>Ref.GetSegmentCount()) as int?;
         Dictionary<string,object>[] Segments=null;
         if(Ref!=null) {
-            Segments=CurveRoute(Seen,Count,"IReferenceCurve.IGetFirstSegment/IGetNextSegment",
+            Segments=CurveRoute(Seen,Routes,Count,"typed","IReferenceCurve.IGetFirstSegment/IGetNextSegment",
                     ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.IGetFirstSegment(),()=>Ref.IGetNextSegment()))
-                ?? CurveRoute(Seen,Count,"IReferenceCurve.GetSegments",
-                    ()=>CurveItems(CurveRead(Seen,"GetSegments payload",()=>Ref.GetSegments())))
-                ?? CurveRoute(Seen,Count,"IReferenceCurve.GetFirstSegment/GetNextSegment",
+                ?? CurveRoute(Seen,Routes,Count,"array","IReferenceCurve.GetSegments",
+                    ()=>CurveItems(CurveRead(Seen,"GetSegments payload",()=>Ref.GetSegments(),Routes,"array.raw")))
+                ?? CurveRoute(Seen,Routes,Count,"iter","IReferenceCurve.GetFirstSegment/GetNextSegment",
                     ()=>CurveWalk(Count.GetValueOrDefault(),()=>Ref.GetFirstSegment(),()=>Ref.GetNextSegment()));
-        } else Seen.Add("IReferenceCurve segment accessors unavailable");
+        } else {
+            Seen.Add("IReferenceCurve segment accessors unavailable");
+            Routes.Add("ref=unavailable");
+        }
         Segments=Segments
-            ?? CurveRoute(Seen,Count,"IFeature.GetBody/IBody2.GetEdges",
-                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.GetBody",()=>Owner.GetBody()),Seen))
-            ?? CurveRoute(Seen,Count,"IFeature.IGetBody/IBody2.GetEdges",
-                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.IGetBody",()=>Owner.IGetBody()),Seen))
-            ?? CurveRoute(Seen,Count,"IFeature.GetSpecificFeature2 as geometry",
-                ()=>Specific is IBody2?CurveBodyEdges(Specific,Seen):CurveItems(Specific));
-        if(Segments==null) CurveRead(Seen,"IFeature.GetDefinition (input controls)",()=>Owner.GetDefinition());
-        Check(Segments!=null,"Reference curve geometry unavailable for "+Owner.GetTypeName2()+" (native count "
-            +(Count.HasValue?Count.Value.ToString():"unavailable")+"): "+string.Join("; ",Seen));
+            ?? CurveRoute(Seen,Routes,Count,"body","IFeature.GetBody/IBody2.GetEdges",
+                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.GetBody",()=>Owner.GetBody(),Routes,"body.raw"),Seen,Routes,"body"))
+            ?? CurveRoute(Seen,Routes,Count,"ibody","IFeature.IGetBody/IBody2.GetEdges",
+                ()=>CurveBodyEdges(CurveRead(Seen,"IFeature.IGetBody",()=>Owner.IGetBody(),Routes,"ibody.raw"),Seen,Routes,"ibody"))
+            ?? CurveRoute(Seen,Routes,Count,"direct","IFeature.GetSpecificFeature2 as geometry",
+                ()=>Specific is IBody2?CurveBodyEdges(Specific,Seen,Routes,"direct"):CurveItems(Specific));
+        if(Segments==null) CurveRead(Seen,"IFeature.GetDefinition (input controls)",()=>Owner.GetDefinition(),Routes,"def");
+        Check(Segments!=null,"Reference curve geometry unavailable ["+Label+"/"+Method+
+            " native="+(Count.HasValue?Count.Value.ToString(CultureInfo.InvariantCulture):"?")+" "+
+            string.Join(" ",Routes)+"] Details: "+string.Join("; ",Seen));
         Reading["curve_segments"]=Segments;
         Reading["curve_segment_count"]=Segments.Length;
         Reading["curve_native_segment_count"]=Count;
@@ -220,7 +237,7 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature");
-        ReadReferenceSegments(Owner,Reading);
+        ReadReferenceSegments(Owner,Reading,Label,Method);
         if(Method=="composite") {
             var Expected=CurveSourceEdges(Document); var Data=Owner.GetDefinition() as ICompositeCurveFeatureData;
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access composite curve sources");

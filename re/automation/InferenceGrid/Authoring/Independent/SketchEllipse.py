@@ -1,5 +1,5 @@
 ﻿# SPDX-License-Identifier: MIT
-from math import cos, dist, hypot, isfinite, pi, sin
+from math import cos, dist, floor, fsum, hypot, isfinite, pi, sin
 
 
 TOLERANCE = 1e-6
@@ -14,11 +14,33 @@ def _point(value):
 
 
 def _integral(a, b, major, minor):
-    count = 2048
-    h = (b-a)/count
     def speed(t):
-        return hypot(major*sin(t), minor*cos(t))
-    return h/3*(speed(a)+speed(b)+sum((4 if i % 2 else 2)*speed(a+i*h) for i in range(1,count)))
+        return hypot(major * sin(t), minor * cos(t))
+
+    def estimate(lo, hi):
+        return (hi - lo) * (speed(lo) + 4 * speed((lo + hi) / 2) + speed(hi)) / 6
+
+    def refine(lo, hi, whole, tolerance, depth):
+        mid = (lo + hi) / 2
+        left, right = estimate(lo, mid), estimate(mid, hi)
+        correction = (left + right - whole) / 15
+        if abs(correction) <= tolerance:
+            return left + right + correction
+        if depth == 0:
+            raise ValueError("ellipse arc length did not converge")
+        return (refine(lo, mid, left, tolerance / 2, depth - 1)
+                + refine(mid, hi, right, tolerance / 2, depth - 1))
+
+    quarter = pi / 2
+    cuts = [a]
+    for index in range(floor(a / quarter) + 1, floor(b / quarter) + 1):
+        split = index * quarter
+        if a < split < b:
+            cuts.append(split)
+    cuts.append(b)
+    tolerance = TOLERANCE / (32 * (len(cuts) - 1))
+    return fsum(refine(lo, hi, estimate(lo, hi), tolerance, 24)
+                for lo, hi in zip(cuts, cuts[1:]))
 
 
 def PartialEllipse(native, entity):

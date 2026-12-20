@@ -14,13 +14,15 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
-    void SelectSweepSources(IModelDoc2 Document,IFeature Profile,IFeature Path,string Call)
+    void SelectSweepSources(IModelDoc2 Document,IFeature Profile,IFeature Path,bool Cut,string Call)
     {
         Document.ClearSelection2(true);
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        Check(Document.Extension.SelectByID2(Profile.Name,"SKETCH",0,0,0,false,1,null,0)
-            && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0)
-            && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==1
+        bool Selected=Cut
+            ? Profile.Select2(false,1) && Path.Select2(true,4)
+            : Document.Extension.SelectByID2(Profile.Name,"SKETCH",0,0,0,false,1,null,0)
+                && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0);
+        Check(Selected && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==1
             && Manager.GetSelectedObjectMark(2)==4,"Sweep profile/path marks differ: "+Call);
     }
 
@@ -55,32 +57,50 @@ public sealed partial class SolidWorksCapture
         const int OneDirection=(int)swThinWallType_e.swThinWallOneDirection;
         bool Thin=Thickness>0;
         var Manager=Document.FeatureManager;
-        int DefinitionId=(int)(Cut?swFeatureNameID_e.swFmSweepCut:swFeatureNameID_e.swFmSweep);
-        string Call=ProgramCall("IFeatureManager.CreateFeature","selected sketch sweep",
-            DefinitionId,Thin,Thickness,Follow,OneDirection,Profile.Name,1,Path.Name,4);
-        SelectSweepSources(Document,Profile,Path,Call);
+        const int PathDirection=(int)swSweepDirection_e.swSweepDirection1;
+        const int BossDefinition=(int)swFeatureNameID_e.swFmSweep;
+        string Call=Cut
+            ? ProgramCall("IFeatureManager.InsertCutSwept5","object-selected sketch cut",Profile.Name,1,Path.Name,4,
+                false,false,Follow,false,false,NoTangency,NoTangency,Thin,Thickness,0,OneDirection,0,
+                false,true,0,false,false,false,false,false,0,PathDirection)
+            : ProgramCall("IFeatureManager.CreateFeature","selected sketch sweep",
+                BossDefinition,Thin,Thickness,Follow,OneDirection,Profile.Name,1,Path.Name,4);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
-        var Definition=Manager.CreateDefinition(DefinitionId) as ISweepFeatureData;
-        Check(Definition!=null,"Create sweep definition: "+Call);
-        Definition.CircularProfile=false;
-        Definition.AlignWithEndFaces=false;
-        Definition.TwistControlType=(short)Follow;
-        Definition.StartTangencyType=(short)NoTangency;
-        Definition.EndTangencyType=(short)NoTangency;
-        Definition.ThinFeature=Thin;
-        if(Thin) {
-            Definition.ThinWallType=(short)OneDirection;
-            Definition.SetWallThickness(true,Thickness);
+        SelectSweepSources(Document,Profile,Path,Cut,Call);
+        IFeature Added;
+        if(Cut) {
+            Added=Manager.InsertCutSwept5(false,false,Follow,false,false,NoTangency,NoTangency,
+                Thin,Thickness,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection);
+        } else {
+            var Definition=Manager.CreateDefinition(BossDefinition) as ISweepFeatureData;
+            Check(Definition!=null,"Create sweep definition: "+Call);
+            Definition.CircularProfile=false;
+            Definition.AlignWithEndFaces=false;
+            Definition.TwistControlType=(short)Follow;
+            Definition.StartTangencyType=(short)NoTangency;
+            Definition.EndTangencyType=(short)NoTangency;
+            Definition.ThinFeature=Thin;
+            if(Thin) {
+                Definition.ThinWallType=(short)OneDirection;
+                Definition.SetWallThickness(true,Thickness);
+            }
+            Definition.FeatureScope=true;
+            Definition.AutoSelect=true;
+            Definition.Merge=false;
+            Added=Manager.CreateFeature(Definition);
         }
-        Definition.FeatureScope=true;
-        Definition.AutoSelect=true;
-        if(!Cut) Definition.Merge=false;
-        IFeature Added=Manager.CreateFeature(Definition);
         var NewTypes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).Select(Feature=>Feature.GetTypeName2()).ToArray();
         Check(Added!=null,"Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call);
-        var Data=Added.GetDefinition() as ISweepFeatureData;
-        Check(Added.GetTypeName2()==(Cut?"SweepCut":"Sweep") && Data!=null,
+        Check(Added.GetTypeName2()==(Cut?"SweepCut":"Sweep"),
             "Sweep returned type "+Added.GetTypeName2()+", new types "+string.Join(",",NewTypes)+": "+Call);
+        if(Cut) {
+            Check(Added.GetDefinition() is ISweepFeatureData,"Read sweep cut definition: "+Call);
+            Added.Name=Name;
+            Document.ClearSelection2(true);
+            Rebuild(Document);
+        }
+        var Data=Added.GetDefinition() as ISweepFeatureData;
+        Check(Data!=null,"Read sweep definition: "+Call);
         Check(Data.AccessSelections(Document,null),"Access sweep definition: "+Call);
         try {
             var Read=SweepDefinitionReading(Data,Profile,Path,Cut);
@@ -92,6 +112,6 @@ public sealed partial class SolidWorksCapture
                 && (!Thin || (int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8),
                 "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);
         } finally { Data.ReleaseSelectionAccess(); }
-        Added.Name=Name; Document.ClearSelection2(true); Rebuild(Document);
+        if(!Cut) { Added.Name=Name; Document.ClearSelection2(true); Rebuild(Document); }
     }
 }

@@ -39,7 +39,7 @@ OPERATION_TYPES = {
     "thicken_surface": "Thicken", "thin_sweep": "Sweep",
 }
 RECIPE_TYPES = {
-    "boundary-surface": "NetBlend", "surface-filled": "FillRefSurface",
+    "boundary-cut": "NetBlendCut", "boundary-surface": "NetBlend", "surface-filled": "FillRefSurface",
     "copy-body": "MoveCopyBody", "delete-body": "DeleteBody", "split-body": "Split",
     "curve-composite": "CompositeCurve", "curve-helix": "Helix", "curve-spiral": "Helix",
     "curve-ref-points": "3DSplineCurve", "curve-xyz": "CurveInFile",

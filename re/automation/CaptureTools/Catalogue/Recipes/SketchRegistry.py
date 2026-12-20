@@ -205,6 +205,22 @@ KSketchBuilders = {
         "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
         "written_edit": None, "written_recipe_sha256": "300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808",
     },
+    "partial-ellipse-major": {
+        "fixed_ellipse_angles_deg": (0, 270),
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "058e335957594e9d55ec760c2f4c19a35202f3dccf485e17fd65095bdbd12b5d",
+    },
+    "partial-ellipse-seam": {
+        "fixed_ellipse_angles_deg": (315, 45),
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "b40e9c31d5c8c45297cb13c94d96f67019f49b7e66d9829ead39c518aef457f2",
+    },
     "parabola-focus-3": {
         "fixed_focus_mm": 3,
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",

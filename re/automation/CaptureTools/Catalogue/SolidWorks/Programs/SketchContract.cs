@@ -40,6 +40,8 @@ public sealed partial class SolidWorksCapture
         {"dim-radius",new[]{"radius_mm"}},
         {"ellipse",new[]{"major_mm","minor_mm"}},
         {"partial-ellipse",new string[0]},
+        {"partial-ellipse-major",new string[0]},
+        {"partial-ellipse-seam",new string[0]},
         {"parabola-focus-3",new string[0]},
         {"parabola-focus-7",new string[0]},
         {"parabola",new string[0]},
@@ -96,6 +98,8 @@ public sealed partial class SolidWorksCapture
         {"dim-radius","785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872"},
         {"ellipse","0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8"},
         {"partial-ellipse","300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808"},
+        {"partial-ellipse-major","058e335957594e9d55ec760c2f4c19a35202f3dccf485e17fd65095bdbd12b5d"},
+        {"partial-ellipse-seam","b40e9c31d5c8c45297cb13c94d96f67019f49b7e66d9829ead39c518aef457f2"},
         {"parabola-focus-3","87b564d9e566b02162cd02e512d0292775a87bfa7a386fb8dd1828a1a4c28657"},
         {"parabola-focus-7","4d241e833d5b4fdcd8714e63d96c81c729c20031e807d88a36ca3227f24dda4d"},
         {"parabola","76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48"},
@@ -135,9 +139,14 @@ public sealed partial class SolidWorksCapture
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null,"Invalid standalone sketch schema or seed");
         var Profile=MapValue(Program["profile"]); var Operation=MapValue(Program["operation"]);
         string Recipe=TextValue(Profile,"recipe"); string[] Names;
-        Check(Profile.Count==(Profile.ContainsKey("fixed_focus_mm")?6:5) && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
+        Check(Profile.Count==(Profile.ContainsKey("fixed_focus_mm") || Profile.ContainsKey("fixed_ellipse_angles_deg")?6:5) && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
+        if(Profile.ContainsKey("fixed_ellipse_angles_deg")) {
+            var Angles=Array(Profile["fixed_ellipse_angles_deg"]).Select(Convert.ToDouble).ToArray();
+            var Expected=Recipe=="partial-ellipse-major"?new[]{0.0,270.0}:Recipe=="partial-ellipse-seam"?new[]{315.0,45.0}:new double[0];
+            Check(Expected.Length==2 && Names.Length==0 && Angles.SequenceEqual(Expected),"Invalid fixed ellipse angles");
+        } else Check(Recipe!="partial-ellipse-major" && Recipe!="partial-ellipse-seam","Missing fixed ellipse angles");
         if(Profile.ContainsKey("fixed_focus_mm")) {
             double Focus=NumberValue(Profile,"fixed_focus_mm");
             Check(!double.IsNaN(Focus) && !double.IsInfinity(Focus) && Focus>=1 && Focus<=100 && Names.Length==0,"Invalid fixed parabola focus");

@@ -124,7 +124,7 @@ def SketchGeometry(Recipe, Params):
         Arc((0,0),(Radius,0),(Radius*cos(2*pi/3),Radius*sin(2*pi/3)),Radius,2*pi/3)
         Entities[-1]["midpoint_mm"] = [Radius/2, Radius*sin(pi/3), 0]
         Line((0,0),(-5,10*sin(2*pi/3)), True)
-    elif Recipe in ("ellipse", "partial-ellipse"):
+    elif Recipe in ("ellipse", "partial-ellipse") or "fixed_ellipse_angles_deg" in KSketchBuilders.get(Recipe, {}):
         Major = Params.get("major_mm", 20)
         Minor = Params.get("minor_mm", 10)
         Count = 2048
@@ -137,6 +137,14 @@ def SketchGeometry(Recipe, Params):
                       major_mm=[Major,0,0], minor_mm=[0,Minor,0], length_mm=Quarter*(4 if Full else 1))
         if not Full:
             Entity.update(start_mm=[Major,0,0], end_mm=[0,Minor,0])
+        if "fixed_ellipse_angles_deg" in KSketchBuilders.get(Recipe, {}):
+            Start, End = (value*pi/180 for value in KSketchBuilders[Recipe]["fixed_ellipse_angles_deg"])
+            Sweep = (End-Start) % (2*pi)
+            Step = Sweep / Count
+            Entity.update(start_mm=[Major*cos(Start),Minor*sin(Start),0],
+                          end_mm=[Major*cos(End),Minor*sin(End),0],
+                          length_mm=Step/3*(Speed(Start)+Speed(Start+Sweep)+sum(
+                              (4 if i % 2 else 2)*Speed(Start+i*Step) for i in range(1,Count))))
         Entities.append(Entity)
         Area, Regions = (pi*Major*Minor, 1) if Full else (None, 0)
     elif "fixed_focus_mm" in KSketchBuilders.get(Recipe, {}):

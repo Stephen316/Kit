@@ -3211,3 +3211,7 @@ See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/S
 for operation, limitations and verification.
 
 Guided-pattern owner selection reports same-name typed candidates on ambiguity; see [the change entry](../../Changes/Research/Capture/GuidedPatternOwnerDiagnostics.md). Live capture remains necessary to identify and resolve historical anonymous lookup failures.
+
+## SW-AUTO-PIPELINE capture readback
+
+The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.

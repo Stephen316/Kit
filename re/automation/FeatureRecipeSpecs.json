@@ -1182,6 +1182,48 @@
       "variations": []
     },
     {
+      "id": "partial-ellipse-major",
+      "name": "Partial ellipse major",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:partial-ellipse"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw the 20 by 10 mm partial ellipse counterclockwise from 0 to 270 degrees."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Reopen and measure the ellipse axes, endpoints, arc length, constraints, and zero regions."
+      },
+      "variations": []
+    },
+    {
+      "id": "partial-ellipse-seam",
+      "name": "Partial ellipse seam crossing",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:partial-ellipse"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw the 20 by 10 mm partial ellipse counterclockwise from 315 to 45 degrees."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Reopen and measure the ellipse axes, endpoints, arc length, constraints, and zero regions."
+      },
+      "variations": []
+    },
+    {
       "id": "parabola-focus-3",
       "name": "Parabola focus 3 mm",
       "entries": {

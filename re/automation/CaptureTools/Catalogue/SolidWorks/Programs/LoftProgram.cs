@@ -66,12 +66,12 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
         return Data;
     }
-    IFeature InsertBoundary(IModelDoc2 Document,Func<IFeature> Insert,string Context)
+    IFeature InsertBoundary(IModelDoc2 Document,Func<IFeature> Insert,string ExpectedType,string Context)
     {
         var Before=new HashSet<int>(Features(Document).Select(Item=>Item.GetID()));
         var Returned=Insert();
         var Added=Features(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
-        var Boundaries=Added.Where(Item=>Item.GetTypeName2()=="NetBlend").ToArray();
+        var Boundaries=Added.Where(Item=>Item.GetTypeName2()==ExpectedType).ToArray();
         string State=Context+"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
         Check(Boundaries.Length<=1,"Boundary insertion created ambiguous features: "+State);
         var Feature=Returned ?? Boundaries.SingleOrDefault();
@@ -114,19 +114,27 @@ public sealed partial class SolidWorksCapture
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
+        string ExpectedType=Cut?"NetBlendCut":"NetBlend";
         var FeaturesManager=Document.FeatureManager;
         var Feature=InsertBoundary(Document,()=>FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
-            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational),Call);
+            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational),ExpectedType,Call);
         var Data=BoundaryDefinition(Document,Feature,Call);
-        Check(Feature.GetTypeName2()=="NetBlend","Boundary returned "+Feature.GetTypeName2()+": "+Call);
+        Check(Feature.GetTypeName2()==ExpectedType,"Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
             var Sources=Array(Data.D1Curves); var Profiles=new[]{First,Second};
-            Check(Data.GetCurvesCount(0)==2 && Data.GetCurvesCount(1)==0 && Sources.Length==2 && !Data.IsThinFeature()
-                && Enumerable.Range(0,2).All(Index=>Data.GetGuideTangencyType(0,Index)==NoTangency
-                    && (app.IsSame(Sources[Index],Profiles[Index])==1
-                        || app.IsSame(Sources[Index],Profiles[Index].GetSpecificFeature2())==1)),
-                "Boundary native profiles or controls differ: "+Call);
+            var Primary=Data.GetCurvesCount(0); var Secondary=Data.GetCurvesCount(1);
+            Check(Primary==2 && Secondary==0 && Sources.Length==2,
+                "Boundary profile counts differ: primary="+Primary+" secondary="+Secondary+" sources="+Sources.Length+" "+Call);
+            Check(!Data.IsThinFeature(),"Boundary unexpectedly thin: "+Call);
+            for(int Index=0;Index<2;Index++) {
+                var Tangency=Data.GetGuideTangencyType(0,Index);
+                Check(Tangency==NoTangency,"Boundary tangency differs: index="+Index+" value="+Tangency+" "+Call);
+                var ProfileMatch=app.IsSame(Sources[Index],Profiles[Index]);
+                if(ProfileMatch==1) continue;
+                var SketchMatch=app.IsSame(Sources[Index],Profiles[Index].GetSpecificFeature2());
+                Check(SketchMatch==1,"Boundary owner differs: index="+Index+" profile="+ProfileMatch+" sketch="+SketchMatch+" "+Call);
+            }
         } finally { Data.ReleaseSelectionAccess(); }
         return Feature;
     }

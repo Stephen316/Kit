@@ -797,3 +797,5 @@ The perimeter circle, centerpoint slot and parallelogram controls must agree wit
 Partial ellipse comparison requires measured endpoints and arc length in addition to the planar axes. Edge flange capture failures identify the failed creation or rebuild phase. Neither diagnostic establishes a qualified decoder rule.
 
 Use the [training operand comparison](../../Changes/Research/Readers/TrainingOperandComparison.md) to compare raw sketch operands without exposing validation cases.
+
+See [native capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) for boundary feature identity, sweep rebuild checks, curve failure stages and partial ellipse length comparison.

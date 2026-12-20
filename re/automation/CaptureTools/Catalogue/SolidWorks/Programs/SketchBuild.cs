@@ -380,7 +380,7 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",Arc.IGetEndPoint2(),Guide);
                 Document.ClearSelection2(true); Select(Segment);
                 SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Radius);
-            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola" || Profile.ContainsKey("fixed_focus_mm")) {
+            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Profile.ContainsKey("fixed_ellipse_angles_deg") || Recipe=="parabola" || Profile.ContainsKey("fixed_focus_mm")) {
                 ISketchSegment Segment;
                 if(Recipe=="parabola" || Profile.ContainsKey("fixed_focus_mm")) {
                     double Focus=Profile.ContainsKey("fixed_focus_mm")?Millimetres(Profile,"fixed_focus_mm"):.005;
@@ -390,8 +390,15 @@ public sealed partial class SolidWorksCapture
                     double Major=Recipe=="ellipse"?Millimetres(Params,"major_mm"):.020;
                     double Minor=Recipe=="ellipse"?Millimetres(Params,"minor_mm"):.010;
                     Check(Minor<Major,"Ellipse axes must remain strictly ordered");
+                    double StartX=Major, StartY=0, EndX=0, EndY=Minor;
+                    if(Profile.ContainsKey("fixed_ellipse_angles_deg")) {
+                        var Angles=Array(Profile["fixed_ellipse_angles_deg"]).Select(Convert.ToDouble).ToArray();
+                        double Start=Angles[0]*Math.PI/180, End=Angles[1]*Math.PI/180;
+                        StartX=Major*Math.Cos(Start); StartY=Minor*Math.Sin(Start);
+                        EndX=Major*Math.Cos(End); EndY=Minor*Math.Sin(End);
+                    }
                     Segment=Recipe=="ellipse" ? Manager.CreateEllipse(0,0,0,Major,0,0,0,Minor,0)
-                        : Manager.CreateEllipticalArc(0,0,0,Major,0,0,0,Minor,0,Major,0,0,0,Minor,0,1);
+                        : Manager.CreateEllipticalArc(0,0,0,Major,0,0,0,Minor,0,StartX,StartY,0,EndX,EndY,0,1);
                 }
                 Check(Segment!=null,"Create native conic segment");
                 if(Recipe=="ellipse") {
