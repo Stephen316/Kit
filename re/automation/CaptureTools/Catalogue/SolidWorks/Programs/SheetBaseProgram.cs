@@ -118,10 +118,25 @@ public sealed partial class SolidWorksCapture
     {
         EditDefinitionDimension(Document,new[]{Sheet,Owner},"Set sheet thickness",
             Read,Requested,
-            "Thickness",()=>EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set sheet parameter thickness",
+            "Thickness",()=>{
+                if(Owner.GetDefinition() is IBaseFlangeFeatureData) {
+                    EditDefinition<IBaseFlangeFeatureData>(Document,Owner,"Set base flange thickness",
+                        (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+                        Data=>{
+                            if(!Data.UseGaugeTable)
+                                Check(!Data.UseMaterialSheetMetalParameters,"Base flange thickness is controlled by material parameters");
+                            Data.OverrideDefaultSheetMetalParameters=true;
+                            if(Data.UseGaugeTable) Data.OverrideThickness=true;
+                            Data.Thickness=Requested;
+                        },
+                        Data=>new object[]{Data.Thickness},new object[]{Requested});
+                    return;
+                }
+                EditDefinition<ISheetMetalFeatureData>(Document,Sheet,"Set sheet parameter thickness",
                 (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
                 Data=>Data.Thickness=Requested,
-                Data=>new object[]{Data.Thickness},new object[]{Requested}));
+                Data=>new object[]{Data.Thickness},new object[]{Requested});
+            });
         VerifyDefinitionValues("Sheet and feature thickness",
             new object[]{Requested,Requested},new object[]{
                 NativeCast<ISheetMetalFeatureData>(Sheet.GetDefinition()).Thickness,
