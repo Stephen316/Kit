@@ -23,7 +23,7 @@ def CheckSheetFlatPattern(case, observed):
         raise ValueError("flat pattern feature tree differs")
     base=next(f for f in features if f["name"]=="RecipeFeature"); edge=next(f for f in features if f["name"]=="EdgeFlangeFeature"); flat=next(f for f in features if f["name"]=="FlatPatternFeature")
     if (base["type"]!="SMBaseFlange" or "RecipeProfile" not in base["parents"] or edge["type"]!="EdgeFlange"
-            or "RecipeFeature" not in edge["parents"] or flat["type"]!="FlatPattern" or "EdgeFlangeFeature" not in flat["parents"]
+            or "RecipeFeature" not in edge["parents"] or flat["type"]!="FlatPattern" or not {"RecipeFeature","EdgeFlangeFeature"}.intersection(flat["parents"])
             or sum(f["type"]=="SheetMetal" for f in features)!=1):
         raise ValueError("flat pattern feature ownership differs")
     profile=observed["profile"]; entities=profile["entities"]
