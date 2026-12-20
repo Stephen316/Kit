@@ -968,7 +968,7 @@ def Graph(pairs, snapshot):
 SKETCH_VARIANTS = (
     "partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam",
     "parabola", "parabola-focus-3", "parabola-focus-7",
-    "sk-rectangle-circles-independent", "sk-rectangle-circles-lines",
+    "sk-rectangle-circles-independent", "sk-rectangle-circles-lines", "sk-circular-pattern",
 )
 
 
@@ -997,6 +997,14 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
+    # The current curve projection carries neither pattern operands nor a complete relation inventory.
+    from PatternControls import NEGATIVE_CONTROLS
+    if recipe == "sk-circular-pattern":
+        fields["sketch.pattern_relation"] = dict(
+            status="held", reason="pattern subtype and decoded operand bindings are unverified")
+    elif recipe in NEGATIVE_CONTROLS:
+        fields["sketch.pattern_relation"] = dict(
+            status="held", reason="absence of a decoded pattern requires a complete relation inventory")
     if not fields:
         fields = Graph(pairs, snapshot)
     if not fields:
@@ -1008,7 +1016,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 

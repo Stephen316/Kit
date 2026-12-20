@@ -235,3 +235,7 @@ before resuming an older campaign.
 For assembly and drawing requests, follow the
 [document planning procedure](../../Changes/Research/Capture/SolidWorks/DocumentDispatch.md)
 and check [document prerequisites](../../Gotchas/Research/Recipes/Readback/DocumentPrerequisites.md).
+
+See [pattern evidence](../../Changes/Research/Capture/SolidWorks/PatternEvidence.md)
+for control counts and [pattern credit](../../Gotchas/Research/Recipes/Readback/PatternCredit.md)
+for the current relation limitation.

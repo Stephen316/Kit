@@ -1,6 +1,7 @@
 import json
 import re
 from collections import Counter
+from PatternControls import NEGATIVE_CONTROLS
 from pathlib import Path
 
 from CatalogueReplay import capture_inputs, choose_cases, json_bytes, pinned_file, sha256
@@ -233,8 +234,14 @@ class Evidence:
         return {**result, "host_holdout_sha256": digest(sorted(self.excluded_cases()))}
 
     def overview(self):
-        return {"features": [{"feature": key, "native_verified_cases": len(value)}
-                             for key, value in sorted(self.index.items())],
+        features = []
+        for feature, rows in sorted(self.index.items()):
+            counts = Counter(selection["case"]["recipe"] for _, _, selection in rows
+                             if selection["case"]["recipe"] in NEGATIVE_CONTROLS)
+            features.append({"feature": feature,
+                             "native_verified_cases": len(rows) - sum(counts.values()),
+                             **({"native_verified_controls": dict(sorted(counts.items()))} if counts else {})})
+        return {"features": features,
                 "raw_assets": "local_only", "validation_samples": "withheld from agent"}
 
     def failures(self, feature):

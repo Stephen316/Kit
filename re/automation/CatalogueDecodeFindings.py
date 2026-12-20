@@ -16,6 +16,7 @@ import sqlite3
 
 from InferenceInputs import checksum, parse_metadata, read_file, sha256
 from ReadScoreboard import PermanentReason
+from PatternControls import NEGATIVE_CONTROLS
 
 
 def read_record(path, limit, expected=None):
@@ -41,11 +42,18 @@ def submissions(plan, roster):
         applications = set()
         for case in entry["samples"]:
             sample = plan["samples"][case]
-            applications.add(sample["application"])
+            application = sample["application"]
+            applications.add(application)
             case_id = sample["case"]["id"]
-            if case_id in cases or case != f"{sample['application']}:{case_id}":
+            if case_id in cases or case != f"{application}:{case_id}":
                 raise ValueError("the submission roster contains an inconsistent case identity")
-            cases[case_id] = case, sample["feature"]
+            feature = sample["feature"]
+            feature_plan = plan.get("features", {}).get(application, {}).get(feature, {})
+            recipe = sample["case"].get("recipe")
+            is_control = application == "solidworks" and recipe in NEGATIVE_CONTROLS
+            if case in feature_plan.get("control_samples", []) and not is_control:
+                raise ValueError(f"{case}: control role disagrees with recipe identity")
+            cases[case_id] = case, feature, recipe, is_control
         if len(applications) != 1:
             raise ValueError("the submission roster mixes applications for one decode job")
         application = applications.pop()
@@ -199,6 +207,7 @@ class Feature:
 
 def collect(directories, since, until):
     features = {}
+    negative_controls = {}
     sources = []
     for directory in directories:
         plan, plan_digest = read_record(directory / "AuthoringPlan.json", 32 * 1024 * 1024)
@@ -214,15 +223,19 @@ def collect(directories, since, until):
         for row in rows:
             application, cases, dependencies = jobs[row["job_id"]]
             records, digest, revision = accepted_result(store / "objects", row, application, dependencies)
-            for (case, feature), reads in case_records(records, application, cases):
+            for (case, feature, recipe, is_control), reads in case_records(records, application, cases):
                 exemplar = {
                     "directory": str(directory), "job": row["job_id"], "case": case,
                     "generation": row["generation"], "attempt": row["number"],
                     "decoder_revision": revision, "receipt_sha256": row["receipt"],
                     "result_sha256": digest,
                 }
-                features.setdefault((application, feature), Feature()).add(reads, case, exemplar)
-    return {
+                if is_control:
+                    bucket = negative_controls.setdefault((application, feature, recipe), Feature())
+                else:
+                    bucket = features.setdefault((application, feature), Feature())
+                bucket.add(reads, case, exemplar)
+    report = {
         "schema_version": 1,
         "scope": "offline_catalogue_decoder_findings",
         "qualification": "not_assessed",
@@ -232,6 +245,12 @@ def collect(directories, since, until):
             for key in sorted(features)
         ],
     }
+    if negative_controls:
+        report["negative_controls"] = [
+            {"application": application, "feature": feature, "recipe": recipe, **bucket.report()}
+            for (application, feature, recipe), bucket in sorted(negative_controls.items())
+        ]
+    return report
 
 
 def utc_time(value):

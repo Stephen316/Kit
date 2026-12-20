@@ -11,6 +11,7 @@ from InferenceGrid.Authoring.ReadCases import KRecipeModes, MakeCase, ReadOverri
 from InferenceGrid.Authoring.RecipeGrid import ExpandCaseGrid
 from InferenceGrid.Authoring.RecipeState import RecipeState
 from Records import digest
+from PatternControls import NEGATIVE_CONTROLS
 
 
 # aliases share authored samples while distinct parameter choices retain independent native evidence
@@ -52,7 +53,7 @@ def BuildAuthorPlan(
             continue
         Entry = Features[Application][Selection["feature"]]
         # Independent circles exercise false positives and never prove a pattern was decoded.
-        if CaseValue["recipe"] in ("sk-rectangle-circles-independent", "sk-rectangle-circles-lines"):
+        if CaseValue["recipe"] in NEGATIVE_CONTROLS:
             Controls = Entry.setdefault("control_samples", [])
             if Identity not in Controls:
                 Controls.append(Identity)
