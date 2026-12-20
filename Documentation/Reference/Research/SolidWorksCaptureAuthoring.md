@@ -187,6 +187,8 @@ examples often use different geometry and options.
   Valid body-selection and dimension-index alternatives and arbitrary line and
   arc coordinates do not produce example-difference warnings. See the
   [domain rules and limits](../../Changes/Research/Automation/SolidWorksPreflightLiteralDomains.md).
+  The [warning triage inventory](SolidWorksPreflightWarningTriage.md) records the
+  baseline groups and the remaining unreviewed calls.
 
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned

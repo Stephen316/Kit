@@ -45,6 +45,7 @@ LITERAL_DOMAINS = {
     ("ISketchManager", "FullyDefineSketch", "HorizontalDimPlacement"): {0, 1},
     ("ISketchManager", "FullyDefineSketch", "VerticalDimPlacement"): {0, 1},
     ("ISketchSegment", "EqualSegment", "SegmentPoints"): set(range(2, 101)),
+    ("ISketchSegment", "EqualSegment", "SketchType"): {1, 2},
 }
 EXAMPLE_DOMAINS = {
     ("IPartDoc", "GetBodies2", "BodyType"): {0, 1},
@@ -54,6 +55,13 @@ ARBITRARY_EXAMPLES = {
     ("IPartDoc", "GetBodies2", "BVisibleOnly"),
     *(("ISketchManager", "CreateArc", name) for name in ("XC", "YC", "Zc", "X1", "Y1", "Z1", "X2", "Y2", "Z2")),
     *(("ISketchManager", "CreateLine", name) for name in ("X1", "Y1", "Z1", "X2", "Y2", "Z2")),
+    *(("ISketchManager", "CreateCenterLine", name) for name in ("X1", "Y1", "Z1", "X2", "Y2", "Z2")),
+    *(("ISketchManager", "Create3PointArc", name) for name in ("X1", "Y1", "Z1", "X2", "Y2", "Z2", "X3", "Y3", "Z3")),
+    *(("ISketchManager", "CreatePoint", name) for name in ("X", "Y", "Z")),
+    *(("IModelDoc2", "InsertCurveFilePoint", name) for name in ("X", "Y", "Z")),
+    *(("IModelDocExtension", "SelectByID2", name) for name in ("X", "Y", "Z")),
+    *(("IModelDocExtension", "AddOrdinateDimension", name) for name in ("LocX", "LocY", "LocZ")),
+    *(("ISketchManager", "SplitOpenSegment", name) for name in ("X", "Y", "Z")),
 }
 
 
@@ -456,7 +464,7 @@ def scan_csharp(path, methods, properties, enums, emit, readings):
             variables, aliases, row_variables, fresh = dict(fields), {}, {}, set()
             binder = Bindings(code, variables, methods, properties)
         name = scope[0] if scope else None
-        if re.fullmatch(r'I[A-Z]\w+', word) and i + 2 < len(p) and re.fullmatch(NAME, p[i + 1]) and p[i + 2] in ("=", ";", ",", ")", "in"):
+        if (word == "string" or re.fullmatch(r'I[A-Z]\w+', word)) and i + 2 < len(p) and re.fullmatch(NAME, p[i + 1]) and p[i + 2] in ("=", ";", ",", ")", "in"):
             variables[p[i + 1]] = word
         if (word in ("var", "int", "short", "object") or re.fullmatch(r'I[A-Z]\w+', word)) and p[i + 2:i + 3] == ["="]:
             end = i + 3
