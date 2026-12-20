@@ -41,11 +41,7 @@ public sealed partial class SolidWorksCapture
             var Curve=NativeCast<ICurve>(Segment.GetCurve()); double Start,End; bool Closed,Periodic;
             Check(Curve.GetEndParams(out Start,out End,out Closed,out Periodic) && !Closed && !Periodic,"Curvature spline must be open");
             Entity["ends"]=new[]{Start,End}.Select(Parameter=> {
-                var Values=(double[])Curve.Evaluate2(Parameter,2);
-                if(Values==null) throw new InvalidOperationException("Missing spline derivatives");
-                Check(Values.Length==9 && Values.All(Number=>!double.IsNaN(Number) && !double.IsInfinity(Number)),
-                    "Invalid spline derivative evaluation: length="+Values.Length+", nonfinite_indices="+
-                    string.Join(",",Values.Select((Number,Index)=>new{Number,Index}).Where(Item=>double.IsNaN(Item.Number) || double.IsInfinity(Item.Number)).Select(Item=>Item.Index)));
+                var Values=CheckedCurveEvaluation(Curve.Evaluate2(Parameter,2),2);
                 var Tangent=Values.Skip(3).Take(3).ToArray(); var Second=Values.Skip(6).Take(3).ToArray();
                 var Cross=new[]{Tangent[1]*Second[2]-Tangent[2]*Second[1],Tangent[2]*Second[0]-Tangent[0]*Second[2],Tangent[0]*Second[1]-Tangent[1]*Second[0]};
                 double Speed=Math.Sqrt(Tangent.Sum(Number=>Number*Number)); Check(Speed>1e-12,"Degenerate spline tangent");

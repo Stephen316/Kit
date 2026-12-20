@@ -261,3 +261,6 @@ For recurring rejections, check the [request retry limit](../../Changes/Research
 before expecting a new deployment to schedule another capture.
 Check the [owner replay requirements](../../Changes/Research/Supervisor/Runtime/OwnerReplayFloor.md)
 when the repair queue contains only failure records.
+For curve samples and spline derivatives, inspect the
+[evaluation status](../../Changes/Research/Supervisor/Runtime/CurveEvaluationStatus.md)
+before interpreting geometric values.

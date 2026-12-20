@@ -137,6 +137,18 @@ public sealed partial class SolidWorksCapture
         return Values!=null?Values.Cast<object>().ToArray():Raw==null?new object[0]:new[]{Raw};
     }
     static bool CurveFinite(double Value) { return !double.IsNaN(Value) && !double.IsInfinity(Value); }
+    static double[] CheckedCurveEvaluation(object Raw,int Derivatives)
+    {
+        var Values=Raw as double[];
+        int Count=3*(Derivatives+1);
+        if(Values==null || Values.Length!=Count+1)
+            throw new InvalidOperationException("Invalid ICurve.Evaluate2 length: expected "+(Count+1)+", received "+(Values==null?"null":Values.Length.ToString()));
+        long Status=BitConverter.DoubleToInt64Bits(Values[Count]) & 0xffffffffL;
+        if(Status!=1) throw new InvalidOperationException("ICurve.Evaluate2 failed: packed status "+Status);
+        for(int Index=0;Index<Count;Index++)
+            if(!CurveFinite(Values[Index])) throw new InvalidOperationException("Nonfinite ICurve.Evaluate2 component "+Index);
+        return Values;
+    }
     static double[] CurvePoint(object Value)
     {
         var Data=Value as double[];
@@ -163,8 +175,8 @@ public sealed partial class SolidWorksCapture
         Check(CurveFinite(Start) && CurveFinite(End) && End>Start,"Invalid curve trim ["+Start+", "+End+"]");
         double Length=Curve.GetLength3(Start,End)*1000;
         Check(CurveFinite(Length) && Length>0,"Invalid curve length: "+Length);
-        var Samples=Enumerable.Range(0,161).Select(Index=>CurvePoint(Curve.Evaluate2(
-            Index==160?End:Start+(End-Start)*Index/160.0,0))).ToArray();
+        var Samples=Enumerable.Range(0,161).Select(Index=>CurvePoint(CheckedCurveEvaluation(Curve.Evaluate2(
+            Index==160?End:Start+(End-Start)*Index/160.0,0),0))).ToArray();
         var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
         var Closest=Targets.Select(Target=>CurvePoint(Edge!=null?Edge.GetClosestPointOn(Target[0],Target[1],Target[2])
             :Curve.GetClosestPointOn(Target[0],Target[1],Target[2]))).ToArray();
