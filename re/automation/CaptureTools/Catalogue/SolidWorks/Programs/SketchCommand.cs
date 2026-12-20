@@ -17,6 +17,7 @@ public sealed partial class SolidWorksCapture
     {
         public readonly int Type;
         public readonly string Id;
+        public double[] PickPoint;
 
         public SketchCommandSegment(ISketchSegment Segment)
         {
@@ -118,19 +119,33 @@ public sealed partial class SolidWorksCapture
                 segment_type=Segment==null?(int?)null:Segment.GetType(),
                 id=Segment==null?null:Json.Serialize(Segment.GetID()),
                 name=Segment==null?null:Segment.GetName(),
+                pick_point=Segment==null || Index>Roster.Segments.Length || Roster.Segments[Index-1].PickPoint==null
+                    ?null:SketchCommandPickPoint(Selection,Sketch,Index),
                 owner=Feature==null?null:Feature.Name,
                 same_owner=Feature!=null && app.IsSame(Feature,Roster.Owner)==Same
             };
         }).ToArray();
         if(Actual.Length!=Roster.Segments.Length || !Actual.Select((Pick,Index)=>
             Pick.mark==0 && Pick.selection_type==(int)swSelectType_e.swSelSKETCHSEGS && Pick.same_owner
-            && Pick.segment_type==Roster.Segments[Index].Type && Pick.id==Roster.Segments[Index].Id).All(Matches=>Matches))
+            && Pick.segment_type==Roster.Segments[Index].Type && Pick.id==Roster.Segments[Index].Id
+            && (Roster.Segments[Index].PickPoint==null || SketchCommandPointMatches(Pick.pick_point,Roster.Segments[Index].PickPoint))).All(Matches=>Matches))
             throw new InvalidOperationException("Final ordered sketch selection differs in "+Roster.Owner.Name+
                 " expected="+Json.Serialize(Roster.Segments)+" actual="+Json.Serialize(Actual));
         return Actual;
     }
 
-    static SketchCommandRoster SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
+    static double[] SketchCommandPickPoint(ISelectionMgr Selection,ISketch Sketch,int Index)
+    {
+        return (Sketch.Is3D()?Selection.GetSelectionPoint2(Index,-1):Selection.GetSelectionPointInSketchSpace2(Index,-1)) as double[];
+    }
+
+    static bool SketchCommandPointMatches(double[] Actual,double[] Expected)
+    {
+        return Actual!=null && Actual.Length==3 && Expected.Length==3
+            && Actual.Zip(Expected,(A,B)=>Math.Abs(A-B)<1e-8).All(Matches=>Matches);
+    }
+
+    SketchCommandRoster SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
     {
         var Manager=Document.SketchManager;
         var Sketch=Manager.ActiveSketch as ISketch;
@@ -170,7 +185,8 @@ public sealed partial class SolidWorksCapture
                     double Start,End; bool Closed,Periodic;
                     Check(Curve.GetEndParams(out Start,out End,out Closed,out Periodic)
                         && CurveFinite(Start) && CurveFinite(End),"Get command segment parameter range: "+Name);
-                    Point=CheckedCurveEvaluation(Curve.Evaluate2(Start+(End-Start)/2,0),0);
+                    Point=CheckedCurveEvaluation(Curve.Evaluate2(Start+(End-Start)/2,0),0).Take(3).ToArray();
+                    Identities[Index].PickPoint=Point;
                 }
                 Check(Document.Extension.SelectByID2(Name,"SKETCHSEGMENT",Point[0],Point[1],Point[2],Index!=0,0,null,0),
                     "Select command sketch segment by name: "+Name);
@@ -181,6 +197,14 @@ public sealed partial class SolidWorksCapture
                     && Json.Serialize(Selected.GetID())==Identities[Index].Id
                     && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName,
                     "Command sketch segment selection identity differs: "+Name);
+                if(Identities[Index].PickPoint!=null) {
+                    var ModelPoint=Current.Is3D()?Point:Transform(Point,Current.ModelToSketchTransform.IInverse());
+                    Check(Selection.SetSelectionPoint2(Index+1,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]),
+                        "Set command sketch segment model-space pick point: "+Name);
+                    var ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
+                    Check(SketchCommandPointMatches(ActualPoint,Point),"Command sketch segment pick point differs: "+Name
+                        +" expected="+Json.Serialize(Point)+" actual="+Json.Serialize(ActualPoint));
+                }
             }
             return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities);
         } finally { if(Previous) Manager.AddToDB=true; }
