@@ -63,7 +63,8 @@ public sealed partial class SolidWorksCapture
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
             Data=>{
                 var faces=Array(Data.GetDeletedFaces());
-                Check(faces.Length==1 && Data.SetDeletedFaces(faces),"Rebind the exact delete face source");
+                Check(faces.Length==1,"Read delete face sources: expected 1, got "+faces.Length+", reported "+Data.GetDeletedFacesCount()+", option "+Data.Options);
+                Check(Data.SetDeletedFaces(faces),"Rebind delete face sources: SetDeletedFaces returned false for "+faces.Length+" face(s), option "+Data.Options);
                 Data.Options=Mode;
             },Data=>new object[]{Data.Options,Data.GetDeletedFacesCount()},new object[]{Mode,1});
     }
