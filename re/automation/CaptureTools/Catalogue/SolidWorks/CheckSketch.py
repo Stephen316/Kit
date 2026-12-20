@@ -195,6 +195,35 @@ def CheckRegions(Sketch, Expected):
         raise ValueError(f"standalone sketch regions {count}/{expected_count}, area {area}/{expected_area} mm?, matched loops {loops!r}")
 
 
+def CheckPatternCircles(Sketch):
+    # The linear spacing line can share the seed circle's local ID.
+    def CircleId(Entity, TypeKey):
+        Id = Entity.get("id")
+        if (type(Entity.get(TypeKey)) is not int or Entity[TypeKey] != 1
+                or not isinstance(Id, list) or len(Id) != 2 or any(type(N) is not int for N in Id)):
+            raise ValueError("invalid native pattern circle reference")
+        return tuple(Id)
+
+    Circles = [CircleId(E, "type") for E in Sketch["entities"] if E["kind"] == "circle"]
+    if not Circles or len(set(Circles)) != len(Circles):
+        raise ValueError("ambiguous native pattern circle identity")
+    Related = set()
+    for Relation in Sketch["relations"]:
+        if Relation["type"] != 57:
+            continue
+        # swSketchRelationEntityType_Arc is 4, while swSketchARC is 1.
+        Types = Relation.get("entity_types")
+        if (Types != [4, 4] or any(type(T) is not int for T in Types)
+                or len(Relation["entities"]) != 2):
+            raise ValueError("pattern relation requires two native arc operands")
+        Pair = {CircleId(E, "segment_type") for E in Relation["entities"]}
+        if len(Pair) != 2 or not Pair.issubset(Circles):
+            raise ValueError("pattern relation requires distinct observed circles")
+        Related.update(Pair)
+    if Related != set(Circles):
+        raise ValueError("sketch pattern relation does not bind every circle")
+
+
 def CheckSketch(CaseValue, Observed):
     from CaptureTools.Catalogue.SolidWorks.SketchControlMeasures import CheckControls
     CheckControls(CaseValue["recipe"], Observed, CaseValue["parameters"])
@@ -278,11 +307,7 @@ def CheckSketch(CaseValue, Observed):
         if any(Relation["type"] == 57 for Relation in Sketch["relations"]):
             raise ValueError("independent circles acquired a native pattern relation")
     if CaseValue["recipe"] in ("sk-circular-pattern", "sk-linear-pattern"):
-        Patterned = [R for R in Sketch["relations"] if R["type"] == 57]
-        Ids = {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
-        Related = {dumps(E["id"], sort_keys=True) for R in Patterned for E in R["entities"] if "segment_type" in E}
-        if not Patterned or not Ids <= Related:
-            raise ValueError("sketch pattern relation does not bind every circle")
+        CheckPatternCircles(Sketch)
     if CaseValue["recipe"] in ("sk-mirror", "sk-dynamic-mirror"):
         Axis = next(E for E in Sketch["entities"] if E["construction"])
         Points = {}

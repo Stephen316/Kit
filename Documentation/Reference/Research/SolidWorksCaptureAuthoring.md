@@ -251,3 +251,6 @@ before attributing the failure to opening the file.
 
 During handoff, follow [registry stop behavior](../../Changes/Research/Supervisor/Runtime/StopTicketScan.md)
 when a historical ticket scan is still running.
+
+Check [pattern circle operands](../../Changes/Research/Capture/SolidWorks/PatternCircleOperands.md)
+before interpreting local IDs or comparing owner observations.
