@@ -38,7 +38,7 @@ public sealed partial class SolidWorksCapture
         }
     }
 
-    static T RunSketchCommand<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
+    T RunSketchCommand<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
         int? UnmarkedSegments,params object[] Arguments)
     {
         return RunSketchCommandCore(Document,Member,Invoke,Accepted,UnmarkedSegments,null,Arguments);
@@ -65,11 +65,13 @@ public sealed partial class SolidWorksCapture
         }
     }
 
-    static T RunSketchCommandCore<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
+    T RunSketchCommandCore<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
         int? UnmarkedSegments,Func<object> VerifyRoster,object[] Arguments)
     {
         var Manager=Document.SketchManager;
         bool Previous=Manager.AddToDB;
+        var View=Document.IActiveView;
+        bool Graphics=View!=null && View.EnableGraphicsUpdate;
         var Selection=(ISelectionMgr)Document.SelectionManager;
         var Picks=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=>new {
             mark=Selection.GetSelectedObjectMark(Index),
@@ -80,6 +82,12 @@ public sealed partial class SolidWorksCapture
         object FinalRoster=null;
         try {
             Check(Sketch!=null,"Sketch is not active");
+            Check(app.Visible && Document.Visible && Object.ReferenceEquals(app.IActiveDoc2,Document) && View!=null,
+                "Sketch command requires a visible active document and model view: application_visible="+app.Visible+
+                " document_visible="+Document.Visible);
+            View.EnableGraphicsUpdate=true;
+            if(VerifyRoster==null) View.Activate();
+            Check(View.EnableGraphicsUpdate,"Sketch command requires graphics updates");
             if(Previous) Manager.AddToDB=false;
             if(UnmarkedSegments.HasValue) {
                 Check(Picks.Length==UnmarkedSegments.Value && Picks.All(Pick=>
@@ -110,7 +118,10 @@ public sealed partial class SolidWorksCapture
                     Row("mark",Pick.mark,"type",Pick.type.ToString(),"type_code",(int)Pick.type)).ToArray())+
                 (FinalRoster==null?"":" final roster="+Json.Serialize(FinalRoster))+
                 " return="+Result+" segments="+Segments+" HRESULT=0x"+Failure.HResult.ToString("X8")+" reason="+Failure.Message,Failure);
-        } finally { if(Previous) Manager.AddToDB=true; }
+        } finally {
+            try { if(View!=null) View.EnableGraphicsUpdate=Graphics; }
+            finally { if(Previous) Manager.AddToDB=true; }
+        }
     }
 
     object VerifySketchCommandRoster(IModelDoc2 Document,SketchCommandRoster Roster)

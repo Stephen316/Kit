@@ -10,12 +10,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
     IModelDoc2 BuildProgram(Dictionary<string,object> Program,string BasisName,bool Reverse)
     {
         if(IsReferenceProgram(Program)) return BuildReference(ReferenceProgramCase(Program));
+        if(IsSketchProgram(Program)) return BuildSketchPart(SketchPart=>SketchBuild(SketchPart,Program));
+        if(IsSketchBlockProgram(Program)) return BuildSketchPart(SketchPart=>SketchBlockBuild(SketchPart,Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
@@ -29,7 +32,6 @@ public sealed partial class SolidWorksCapture
             if(IsLoftPairProgram(Program)) { LoftPairBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsGuidedPatternProgram(Program)) { GuidedPatternBuild(Document,Program); Rebuild(Document); return Document; }
-            if(IsSketchBlockProgram(Program)) { SketchBlockBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCutSweepProgram(Program)) { CutSweepBuild(Document); Rebuild(Document); return Document; }
             if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document); Rebuild(Document); return Document; }
             if(IsSurfaceSweepProgram(Program)) { SurfaceSweepBuild(Document); Rebuild(Document); return Document; }
@@ -59,11 +61,6 @@ public sealed partial class SolidWorksCapture
             if(IsBodyOpsProgram(Program)) { BodyOpsBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCombineProgram(Program)) { CombineBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
-            if(IsSketchProgram(Program)) {
-                SketchBuild(Document,Program);
-                Rebuild(Document);
-                return Document;
-            }
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);
@@ -113,6 +110,50 @@ public sealed partial class SolidWorksCapture
             Rebuild(Document);
             return Document;
         } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
+    }
+
+    IModelDoc2 BuildSketchPart(Action<IModelDoc2> Build)
+    {
+        const int Part=(int)swDocumentTypes_e.swDocPART;
+        bool ApplicationVisible=app.Visible;
+        bool PartVisible=app.GetDocumentVisible(Part);
+        bool Background=app.UserControlBackground;
+        bool UserControl=app.UserControl;
+        IModelDoc2 Document=null;
+        try {
+            try {
+                app.Visible=true;
+                app.DocumentVisible(true,Part);
+                Document=app.INewDocument2(template,0,0,0);
+                Check(Document!=null,"Create typed sketch part");
+                Check(app.Visible && Document.Visible && Object.ReferenceEquals(app.IActiveDoc2,Document),
+                    "Sketch authoring requires a visible active part created with a graphics window");
+                Units(Document,5);
+                Build(Document);
+                Rebuild(Document);
+            } finally {
+                try {
+                    if(Document!=null && (!ApplicationVisible || !PartVisible)) {
+                        Document.Visible=false;
+                        if(Document.Visible) throw new InvalidOperationException("Restore hidden sketch document after authoring");
+                    }
+                } finally {
+                    try { app.DocumentVisible(PartVisible,Part); }
+                    finally {
+                        if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                        if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                        if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                    }
+                }
+            }
+            Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
+                && app.UserControlBackground==Background && app.UserControl==UserControl,
+                "Restore sketch authoring visibility and background lifetime");
+            return Document;
+        } catch(Exception failure) {
+            if(Document!=null) CloseAfterFailure(Document,failure);
+            throw;
+        }
     }
 
     void ProgramSeed(IModelDoc2 Document,Dictionary<string,object> Seed,string BasisName)

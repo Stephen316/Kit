@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
         }
         EndSketch(Document,Sketch,"HostSketch"); Document.ClearSelection2(true); Rebuild(Document);
     }
-    static void InsertFixedBlock(IModelDoc2 Document,SketchBlockDefinition Definition,MathPoint Position)
+    void InsertFixedBlock(IModelDoc2 Document,SketchBlockDefinition Definition,MathPoint Position)
     {
         Document.ClearSelection2(true);
         var Instance=RunSketchCommand(Document,"InsertSketchBlockInstance",
