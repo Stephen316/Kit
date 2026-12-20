@@ -686,14 +686,13 @@ public sealed partial class SolidWorksCapture
             "configuration",doc.IGetActiveConfiguration().Name,"body_count",bodies,"volume_mm3",null,"center_of_mass_mm",null);
         if (bodies > 0)
         {
-            var mass = (IMassProperty2)extension.CreateMassProperty2();
-            Check(mass != null,"Create mass properties");
-            mass.UseSystemUnits=true;
-            // default accuracy moves exact analytic volumes by up to 1e-4 relative, so mass is measured at the higher level
-            mass.AccuracyLevel=2;
-            Check(mass.Recalculate(),"Recalculate mass properties");
-            row["volume_mm3"]=mass.Volume*1e9;
-            row["center_of_mass_mm"]=Scale((double[])mass.CenterOfMass,1000);
+            int status;
+            var mass = extension.GetMassProperties2(2,out status,false) as double[];
+            Check(status==0 && mass!=null && mass.Length==12
+                && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
+                && mass[3]>0,"Measure complete model mass properties at maximum accuracy");
+            row["volume_mm3"]=mass[3]*1e9;
+            row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }
         if (!scanSketches) return row;
         var tree=new List<object>();
