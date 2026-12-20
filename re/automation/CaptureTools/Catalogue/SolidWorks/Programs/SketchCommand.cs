@@ -145,6 +145,25 @@ public sealed partial class SolidWorksCapture
             && Actual.Zip(Expected,(A,B)=>Math.Abs(A-B)<1e-8).All(Matches=>Matches);
     }
 
+    static double[] SketchSegmentPickPoint(ISketchSegment Segment)
+    {
+        var Line=OptionalSketchInterface<ISketchLine>(Segment);
+        if(Line!=null) {
+            var First=Line.IGetStartPoint2(); var Last=Line.IGetEndPoint2();
+            Check(First!=null && Last!=null,"Missing sketch line endpoints: "+Segment.GetName());
+            var Start=V(First); var End=V(Last);
+            Check(Start.All(CurveFinite) && End.All(CurveFinite) && Segment.GetLength()>0,
+                "Invalid sketch line endpoints: "+Segment.GetName());
+            return Start.Zip(End,(A,B)=>A+(B-A)/2).ToArray();
+        }
+        var Curve=Segment.GetCurve() as ICurve;
+        if(Curve==null) return null;
+        double Lower,Upper; bool Closed,Periodic;
+        Check(Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
+            && CurveFinite(Lower) && CurveFinite(Upper),"Get command segment parameter range: "+Segment.GetName());
+        return CheckedCurveEvaluation(Curve.Evaluate2(Lower+(Upper-Lower)/2,0),0).Take(3).ToArray();
+    }
+
     SketchCommandRoster SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
     {
         var Manager=Document.SketchManager;
@@ -179,15 +198,8 @@ public sealed partial class SolidWorksCapture
                 var Segment=Resolved[Index];
                 string Name=Segment.GetName();
                 Check(!String.IsNullOrEmpty(Name),"Command sketch segment has no selection name");
-                var Point=new double[3];
-                var Curve=Segment.GetCurve() as ICurve;
-                if(Curve!=null) {
-                    double Start,End; bool Closed,Periodic;
-                    Check(Curve.GetEndParams(out Start,out End,out Closed,out Periodic)
-                        && CurveFinite(Start) && CurveFinite(End),"Get command segment parameter range: "+Name);
-                    Point=CheckedCurveEvaluation(Curve.Evaluate2(Start+(End-Start)/2,0),0).Take(3).ToArray();
-                    Identities[Index].PickPoint=Point;
-                }
+                Identities[Index].PickPoint=SketchSegmentPickPoint(Segment);
+                var Point=Identities[Index].PickPoint??new double[3];
                 Check(Document.Extension.SelectByID2(Name,"SKETCHSEGMENT",Point[0],Point[1],Point[2],Index!=0,0,null,0),
                     "Select command sketch segment by name: "+Name);
                 var Selected=Selection.GetSelectedObject6(Index+1,-1) as ISketchSegment;
