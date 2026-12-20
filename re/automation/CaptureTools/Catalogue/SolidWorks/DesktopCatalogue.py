@@ -384,26 +384,30 @@ class CatalogueDesktop:
         return folder
 
 
+def ReopenCount(case):
+    program=case["options"].get("program")
+    return 2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
+
+
 def RetainedCount(rows,phase):
     if phase=="first":
         return 1+len(rows)
-    count=1
-    for row in rows:
-        case=read_record(Path(row["configuration"]))
-        program=case["options"].get("program")
-        count+=2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
-    return count
+    return 1+sum(ReopenCount(read_record(Path(row["configuration"]))) for row in rows)
+
+
+def InitialRequirements(author_count,reopen_count):
+    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,startup_estimates,workload_key
+    estimates=[startup_estimates(workload_key(operation,count))
+               for operation,count in (("author",author_count),("reopen",reopen_count))]
+    return tuple(MEMORY_RESERVE+max(values) for values in zip(*estimates))
 
 
 def PlanDesktopGroups(root,manifest,size,canaries=()):
-    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,startup_estimates,workload_key
+    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status
     memory=memory_status()
     def fits(rows):
-        for phase,operation in (("first","author"),("second","reopen")):
-            rss,commit=startup_estimates(workload_key(operation,RetainedCount(rows,phase)))
-            if memory["available_physical_bytes"]<MEMORY_RESERVE+rss or memory["available_commit_bytes"]<MEMORY_RESERVE+commit:
-                return False
-        return True
+        rss,commit=InitialRequirements(RetainedCount(rows,"first"),RetainedCount(rows,"second"))
+        return memory["available_physical_bytes"]>=rss and memory["available_commit_bytes"]>=commit
     partitions=[]
     isolated = {row["configuration"] for row in canaries}
     for row in [*canaries, *(row for row in manifest["cases"] if row["configuration"] not in isolated)]:

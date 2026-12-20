@@ -20,6 +20,11 @@ def check_scope(scope, source, features):
 
 def check_owners(identity, returned=()):
     version = identity["schema"]
+    if version in {"kit-sketch-identity/1", "kit-sketch-identity/2"}:
+        for sketch in identity["sketches"]:
+            for relation in sketch["relations"]:
+                if "current_observation" in relation or "definition_observation" in relation:
+                    raise ValueError("legacy inventory cannot claim ordered observations")
     if version == "kit-sketch-identity/1":
         def reject(value):
             if isinstance(value, dict):
@@ -33,7 +38,7 @@ def check_owners(identity, returned=()):
         reject(identity)
         reject(list(returned))
         return
-    if version != "kit-sketch-identity/2" or identity.get("document_scope") != "containing_result.source_sha256":
+    if version not in {"kit-sketch-identity/2", "kit-sketch-identity/3"} or identity.get("document_scope") != "containing_result.source_sha256":
         raise ValueError("owner inventory document scope missing")
     features = {}
     for feature in identity["features"]:
@@ -82,8 +87,31 @@ def check_owners(identity, returned=()):
                 entity(segment["start"], name)
                 entity(segment["end"], name)
         for relation in sketch["relations"]:
-            for operand in relation["operands"]:
-                entity(operand)
+            if version == "kit-sketch-identity/3":
+                for key, stage in (("current_observation", "GetEntities"), ("definition_observation", "GetDefinitionEntities2")):
+                    observation = relation[key]
+                    status = observation.get("status")
+                    fields = {"status", "stage", "items"}
+                    if status == "api_error":
+                        fields |= {"error_class", "hresult"}
+                        if not isinstance(observation.get("error_class"), str) or not observation["error_class"] or type(observation.get("hresult")) is not int:
+                            raise ValueError("operand call error lacks diagnostics")
+                    if (status not in {"observed", "null_result", "unexpected_result", "api_error"}
+                        or set(observation) != fields or observation.get("stage") not in ({stage, stage + ".enumerate"} if status == "api_error" else {stage})
+                        or not isinstance(observation.get("items"), list) or (status != "observed" and observation["items"])):
+                        raise ValueError("invalid operand observation")
+                    for operand in observation["items"]:
+                        if operand.get("domain") == "observation_gap":
+                            if (set(operand) != {"domain", "stage", "error_class", "hresult"} or operand["stage"] != stage + ".entity"
+                                or not isinstance(operand["error_class"], str) or not operand["error_class"] or type(operand["hresult"]) is not int):
+                                raise ValueError("invalid ordered entity gap")
+                        else:
+                            entity(operand)
+                if relation["operands"] != relation["current_observation"]["items"]:
+                    raise ValueError("current operand compatibility view differs")
+            else:
+                for operand in relation["operands"]:
+                    entity(operand)
         for value in [*sketch["contours"], *sketch["regions"]]:
             profile(value, name)
     for feature in identity["features"]:

@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "SketchIdentity"))
 from Verify import check_inventory, entity_key
+from OwnerScope import check_owners
 
 
 def canonical(value):
@@ -17,31 +18,55 @@ def canonical(value):
 
 def native_graph(identity):
     check_inventory(identity)
+    check_owners(identity)
     sketches = {}
     counts = Counter(sketches=len(identity["sketches"]), features=len(identity["features"]))
     for sketch in identity["sketches"]:
         points = {entity_key(point) for point in sketch["points"]}
         segments = {entity_key(row["entity"]) for row in sketch["segments"]}
-        relations = []
-        for relation in sketch["relations"]:
+        roster = [*sketch["points"], *(row["entity"] for row in sketch["segments"])]
+        def operands_for(items, prefix):
             operands = []
-            for operand in relation["operands"]:
+            for operand in items:
                 if operand["domain"] in {"point", "segment"}:
                     key = entity_key(operand)
-                    if key not in (points if key[0] == "point" else segments):
-                        operands.append(("outside_local_roster", *key))
-                        counts["unresolved_relation_operands"] += 1
-                        counts["out_of_roster_relation_operands"] += 1
+                    candidates = [item for item in roster if item["domain"] == operand["domain"] and item["id"] == operand["id"]]
+                    scope = operand.get("owner_scope", {})
+                    sketch_scope = sketch.get("owner_scope", {})
+                    same_scope = (identity["schema"] in {"kit-sketch-identity/2", "kit-sketch-identity/3"}
+                                  and operand.get("owner_association") != "synthesized_origin"
+                                  and scope.get("status") == "observed" and sketch_scope.get("status") == "observed"
+                                  and scope.get("feature_name") == sketch_scope.get("feature_name")
+                                  and scope.get("feature_type") == sketch_scope.get("feature_type"))
+                    if len(candidates) == 1 and same_scope and entity_key(candidates[0]) == key:
+                        operands.append(("same_scope_id_candidate", *key))
+                        counts[prefix + "local_id_pair_candidates"] += 1
                     else:
-                        operands.append(key)
-                        counts["local_id_pair_candidates"] += 1
+                        reason = ("ambiguous_id" if len(candidates) > 1 else "outside_local_roster" if not candidates else "owner_unavailable_or_different")
+                        operands.append((reason, *key, json.dumps(canonical(scope), sort_keys=True), operand.get("owner_association", "")))
+                        counts[prefix + "unresolved_relation_operands"] += 1
+                        counts[prefix + reason + "_relation_operands"] += 1
                 else:
-                    operands.append(("external_or_unsupported",))
-                    counts["unresolved_relation_operands"] += 1
+                    operands.append((operand["domain"], operand.get("stage", ""), operand.get("error_class", ""), operand.get("hresult", 0)))
+                    counts[prefix + "unresolved_relation_operands"] += 1
+            return operands
+        relations = []
+        for relation in sketch["relations"]:
+            operands = operands_for(relation["operands"], "")
+            definition = relation.get("definition_observation") if identity["schema"] == "kit-sketch-identity/3" else None
+            if identity["schema"] == "kit-sketch-identity/3":
+                for name in ("current", "definition"):
+                    counts[name + "_observation_" + relation[name + "_observation"]["status"]] += 1
+            definition_view = {"status": "not_recorded"} if definition is None else {
+                "status": definition["status"], "stage": definition["stage"],
+                "operands": operands_for(definition["items"], "definition_")}
+            if definition is not None and definition["status"] == "api_error":
+                definition_view.update(error_class=definition["error_class"], hresult=definition["hresult"])
             parameter = relation["parameter"]
             counts["display_parameter_joins"] += parameter["status"] == "observed"
             relations.append({"type": relation["type"], "entity_types": relation["entity_types"],
-                              "operands": operands, "parameter": canonical(parameter)})
+                              "operands": operands, "current_observation": canonical({key: value for key, value in (relation["current_observation"] if identity["schema"] == "kit-sketch-identity/3" else {"status": "not_recorded"}).items() if key != "items"}),
+                              "definition_observation": definition_view, "parameter": canonical(parameter)})
         contours = [sorted(entity_key(entity) for entity in contour["segments"]) for contour in sketch["contours"]]
         sketches[sketch["owner"]] = {
             "points": sorted(points),

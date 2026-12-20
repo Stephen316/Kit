@@ -218,6 +218,7 @@ def SelectedRecipes(scope):
 
 
 def Plans(scope):
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     plans = {}
     for recipe, builder in Recipes(SelectedRecipes(scope), scope["settings"].get("structure", False)):
         path = scope["output"] / "Plans" / (recipe + ".json")
@@ -239,7 +240,11 @@ def Plans(scope):
                 Publish(path, candidate)
             elif "error" in Distinct(Load(path)):
                 Publish(path, Plan(recipe, builder))
-            plans[recipe] = Distinct(Load(path))
+            plan = Distinct(Load(path))
+            if "error" not in plan:
+                for case in plan["cases"].values():
+                    Require(ValidateSolid(case)["recipe"] == recipe, "frozen case belongs to another recipe")
+            plans[recipe] = plan
         except Exception as exc:
             plans[recipe] = dict(recipe=recipe, error=str(exc), traceback=traceback.format_exc())
     return plans
@@ -384,6 +389,33 @@ def Next(db, scope, plans, held):
     return batch
 
 
+def AwaitCapacity(scope, batch, stop):
+    if "desktop_workers" not in scope["host"]:
+        return True
+    from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import WaitSeconds
+    from CaptureTools.Catalogue.SolidWorks.DesktopCatalogue import InitialRequirements, ReopenCount
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from EncoderRoundTrip.DesktopCapacity import memory_status
+    largest = max(ReopenCount(ValidateSolid(case)) for _, _, case in batch)
+    rss, commit = InitialRequirements(2, 1 + largest)
+    deadline = time.monotonic() + WaitSeconds(scope["host"])
+    while not stop.exists():
+        memory = memory_status()
+        if memory["available_physical_bytes"] >= rss and memory["available_commit_bytes"] >= commit:
+            return True
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            Publish(scope["output"].parent.parent / "Alert.json",
+                    dict(reason="desktop capacity unavailable before charge", headroom=memory,
+                         required_physical_bytes=rss, required_commit_bytes=commit))
+            raise SystemExit("desktop capacity unavailable before charge")
+        time.sleep(min(5, remaining))
+        if stop.exists():
+            return False
+        Admitted(scope["guard_path"].parent, scope["status_raw"])
+    return False
+
+
 # charges commit before the native process can observe the cases
 def Charge(db, scope, batch):
     with db:
@@ -400,6 +432,8 @@ def Capture(db, scope, batch):
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
     Require(len(set(pins)) == len(pins), "batch repeats a configured case")
+    if (scope["output"] / "Stop.json").exists():
+        return
     Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
@@ -933,7 +967,7 @@ def ComputeResult(scope, recipe, plan):
     return result
 
 
-def Results(scope, plans, held):
+def Results(scope, plans, held, *, schedule=True):
     results = {}
     for recipe, plan in plans.items():
         try:
@@ -948,6 +982,8 @@ def Results(scope, plans, held):
                     status="held", stage="charge", reason=held[recipe])
             elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
                 future = scope["futures"].get(recipe)
+                if future is None and not schedule:
+                    continue
                 if future is None:
                     future = scope["executor"].submit(ComputeResult, scope, recipe, plan)
                     scope["futures"][recipe] = future
@@ -977,7 +1013,7 @@ def ResultReady(scope):
     with scope["result_lock"]:
         if "progress" in scope:
             plans, held, crashes, state = scope["progress"]
-            results = Results(scope, plans, held)
+            results = Results(scope, plans, held, schedule=False)
             results.update(crashes)
             if state == "drained":
                 for recipe in plans.keys() - results.keys():
@@ -1086,6 +1122,11 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
         while not stop.exists() and (batch := Next(db, scope, plans, held)):
             Check(scope)
             try:
+                if not AwaitCapacity(scope, batch, stop):
+                    break
+                Check(scope)
+                if stop.exists():
+                    break
                 Capture(db, scope, batch)
             except Exception as exc:
                 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT

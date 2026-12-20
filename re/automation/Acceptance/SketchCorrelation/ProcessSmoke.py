@@ -51,7 +51,8 @@ def main():
     assert b"\r" not in output.read_bytes()
     assert all(value not in contents for value in ("PRIVATE_", str(root), str(directory), '"id":', '"token":', '"full_name":'))
     assert published["native_to_archive_bijection"] is False
-    assert published["runs"][0]["results"][0]["native_counts"]["out_of_roster_relation_operands"] == 1
+    assert published["runs"][0]["results"][0]["native_counts"]["outside_local_roster_relation_operands"] == 1
+    assert published["runs"][0]["results"][0]["native_counts"]["unresolved_relation_operands"] == 2
     assert published["runs"][0]["results"][0]["archive_comparison"]["qualified_links"] == 0
     repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
     assert repeated.returncode == 1 and output.read_text(encoding="utf-8") == contents

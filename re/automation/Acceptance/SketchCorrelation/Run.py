@@ -26,9 +26,9 @@ def main():
     plan = json.loads(args.plan.read_bytes())
     if plan["role"] != "discovery" or not plan["runs"]:
         raise ValueError("discovery runs required before input intake")
-    report = {"schema": "kit-sketch-correlation/1", "task": "A08c-SketchIdentityCorrelation", "plan_sha256": digest(args.plan),
+    report = {"schema": "kit-sketch-correlation/2", "task": "A08c-SketchIdentityCorrelation", "plan_sha256": digest(args.plan),
               "tool_sha256": {path.name: digest(path) for path in sorted(Path(__file__).parent.glob("*.py"))},
-              "dependencies_sha256": {name: digest(Path(__file__).resolve().parents[1] / name) for name in ("SketchIdentity/Verify.py", "SketchPromotion/Source.py")},
+              "dependencies_sha256": {name: digest(Path(__file__).resolve().parents[1] / name) for name in ("SketchIdentity/Verify.py", "SketchIdentity/OwnerScope.py", "SketchPromotion/Source.py")},
               "runs": [], "comparisons": [], "native_to_archive_bijection": False, "portable_complete": False, "native_acceptance": "not_established"}
     observed = []
     for run in plan["runs"]:
@@ -49,6 +49,8 @@ def main():
         manifest = json.loads(manifest_path.read_bytes())
         run_rows = []
         for sample, result in zip(manifest["samples"], native["results"], strict=True):
+            if result["identity"]["schema"] == "kit-sketch-identity/3":
+                raise ValueError("historical admission proof predates ordered operands")
             graph, counts = native_graph(result["identity"])
             process = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("ArchiveWorker.py"))], input=json.dumps(dict(sample, root=plan["decoder_root"], revision=plan["decoder_revision"])), capture_output=True, text=True, timeout=180, check=False)
             if process.returncode:

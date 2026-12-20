@@ -10,7 +10,7 @@ from Acceptance.SketchIdentity.OwnerScope import check_owners
 
 
 def check_inventory(identity):
-    if identity["schema"] not in {"kit-sketch-identity/1", "kit-sketch-identity/2"} or identity["native_to_archive_bijection"] is not False or identity["native_acceptance"] != "not_established" or not identity["sketches"]:
+    if identity["schema"] not in {"kit-sketch-identity/1", "kit-sketch-identity/2", "kit-sketch-identity/3"} or identity["native_to_archive_bijection"] is not False or identity["native_acceptance"] != "not_established" or not identity["sketches"]:
         raise ValueError("identity inventory missing or overclaims qualification")
     owners = set()
     for sketch in identity["sketches"]:

@@ -34,6 +34,34 @@ public sealed partial class SolidWorksCapture
             "owner_scope",Row("status","unsupported_entity","source","unsupported"));
     }
 
+    object IdentityOperands(IModelDoc2 Document,Func<object> Read,string Stage)
+    {
+        object Value;
+        try { Value=Read(); }
+        catch(Exception Error) { return Row("status","api_error","stage",Stage,"error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]); }
+        if(Value==null) return Row("status","null_result","stage",Stage,"items",new object[0]);
+        object[] Values;
+        try {
+            if(!(Value is System.Array)) return Row("status","unexpected_result","stage",Stage,"items",new object[0]);
+            Values=Array(Value);
+        } catch(Exception Error) { return Row("status","api_error","stage",Stage+".enumerate","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]); }
+        var Items=new List<object>();
+        foreach(var Entity in Values) {
+            try { Items.Add(IdentityEntity(Document,Entity)); }
+            catch(Exception Error) { Items.Add(Row("domain","observation_gap","stage",Stage+".entity","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error))); }
+        }
+        return Row("status","observed","stage",Stage,"items",Items);
+    }
+
+    object IdentityRelation(IModelDoc2 Document,ISketchRelation Relation)
+    {
+        var Current=(Dictionary<string,object>)IdentityOperands(Document,()=>Relation.GetEntities(),"GetEntities");
+        var Definition=IdentityOperands(Document,()=>Relation.GetDefinitionEntities2(),"GetDefinitionEntities2");
+        return Row("type",Relation.GetRelationType(),"entity_types",Relation.GetEntitiesType(),
+            "parameter",IdentityRelationParameter(Document,Relation),"operands",Current["items"],
+            "current_observation",Current,"definition_observation",Definition);
+    }
+
     object IdentitySketch(IModelDoc2 Document,IFeature Feature,ISketch Sketch)
     {
         var Segments=new List<object>();
@@ -49,9 +77,7 @@ public sealed partial class SolidWorksCapture
             "points",Array(Sketch.GetSketchPoints2()).Select(Point=>IdentityEntity(Document,Point)).ToArray(),
             "segments",Segments,
             "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>
-                Row("type",Relation.GetRelationType(),"entity_types",Relation.GetEntitiesType(),
-                    "parameter",IdentityRelationParameter(Document,Relation),
-                    "operands",Array(Relation.GetEntities()).Select(Entity=>IdentityEntity(Document,Entity)).ToArray())).ToArray(),
+                IdentityRelation(Document,Relation)).ToArray(),
             "contours",Array(Sketch.GetSketchContours()).Cast<ISketchContour>().Select(Contour=>IdentityContour(Document,Contour)).ToArray(),
             "regions",Array(Sketch.GetSketchRegions()).Cast<ISketchRegion>().Select(Region=>IdentityRegion(Document,Region)).ToArray(),
             "archive_handle_correspondence","not_established",
@@ -115,7 +141,7 @@ public sealed partial class SolidWorksCapture
                 "parameters",Dimensions(Feature).Select(Dimension=>IdentityParameter(Document,Dimension)).ToArray(),
                 "parameter_inventory_scope","display-backed native dimensions; non-displayed parameters not inventoried"));
         }
-        return Row("schema","kit-sketch-identity/2","sketches",Sketches,"features",FeaturesRead,
+        return Row("schema","kit-sketch-identity/3","sketches",Sketches,"features",FeaturesRead,
             "document_scope","containing_result.source_sha256",
             "identity_basis","API IDs scoped by owning sketch and entity domain; persistent references only where returned",
             "persistent_reference_comparison","opaque tokens; byte equality and cross-save stability are not established",
