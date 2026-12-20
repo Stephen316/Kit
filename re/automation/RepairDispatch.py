@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -331,13 +332,59 @@ def Rebase(args, repairs, accepted, attempts):
     return rebase
 
 
+def FailureRecord(error, running, attempts):
+    frames = []
+    trace = error.__traceback__
+    while trace is not None:
+        code = trace.tb_frame.f_code
+        if code.co_filename == __file__ and code.co_name != "DispatchState":
+            frames.append(dict(file="RepairDispatch.py", function=code.co_name, line=trace.tb_lineno))
+        trace = trace.tb_next
+    outstanding = []
+    for future, ticket in running.items():
+        identity = ticket.get("id")
+        if isinstance(identity, str) and re.fullmatch(r"[0-9a-f]{24}", identity):
+            number = attempts.get(identity)
+            outstanding.append(dict(id=identity, attempt=number if type(number) is int else None,
+                                    done=future.done()))
+    name = type(error).__name__
+    record = dict(timestamp_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                  exception=name if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,99}", name) else "UnknownException",
+                  location=frames, attempts=outstanding)
+    if isinstance(error, OSError):
+        for field in ("errno", "winerror"):
+            value = getattr(error, field, None)
+            if type(value) is int:
+                record[field] = value
+    return json.dumps(record, sort_keys=True) + "\n"
+
+
+@contextmanager
+def DispatchState(repairs):
+    running, attempts = {}, {}
+    try:
+        attempts = Read(repairs / "DispatchState.json", {})
+        yield running, attempts
+    except BaseException as error:
+        try:
+            data = FailureRecord(error, running, attempts)
+            try:
+                with (repairs / "DispatchFailures.jsonl").open("a", encoding="utf-8") as stream:
+                    stream.write(data)
+            except OSError:
+                sys.stderr.write(data)
+                sys.stderr.flush()
+        except BaseException:
+            pass
+        raise
+
+
 def Dispatch(args):
     from WindowsResources import host_resources
 
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
-            ThreadPoolExecutor(max_workers=1) as discovery:
-        running, attempts = {}, Read(repairs / "DispatchState.json", {})
+            ThreadPoolExecutor(max_workers=1) as discovery, DispatchState(repairs) as (running, attempts):
         accepted = Read(repairs / "Accepted.json", {})
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"

@@ -3196,6 +3196,9 @@ one-time retry selection. Native feature acceptance remains in the owner loop.
 
 See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryRepairDispatch.md)
 for operation and the verification boundary.
+If the dispatcher waits during shutdown, check the
+[early failure record](../../Changes/Research/Supervisor/Runtime/DispatchFailureEvidence.md)
+and [lock behavior](../../Gotchas/Research/Supervisor/Runtime/DispatcherShutdownWait.md).
 
 The follow-up `SW-RegistryReaderRepairRoute` delivers on
 `fix/repair-reader-route` above `codex/sw-owner-evidence`. The registry
