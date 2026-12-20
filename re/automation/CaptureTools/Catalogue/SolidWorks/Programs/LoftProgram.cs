@@ -66,6 +66,19 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
         return Data;
     }
+    IFeature InsertBoundary(IModelDoc2 Document,Func<IFeature> Insert,string Context)
+    {
+        var Before=new HashSet<int>(Features(Document).Select(Item=>Item.GetID()));
+        var Returned=Insert();
+        var Added=Features(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+        var Boundaries=Added.Where(Item=>Item.GetTypeName2()=="NetBlend").ToArray();
+        string State=Context+"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
+        Check(Boundaries.Length<=1,"Boundary insertion created ambiguous features: "+State);
+        var Feature=Returned ?? Boundaries.SingleOrDefault();
+        BoundaryDefinition(Document,Feature,State);
+        Check(Boundaries.Length==1 && Feature.GetID()==Boundaries[0].GetID(),"Boundary insertion did not identify a new boundary feature: "+State);
+        return Feature;
+    }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
@@ -102,8 +115,8 @@ public sealed partial class SolidWorksCapture
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var FeaturesManager=Document.FeatureManager;
-        var Feature=FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
-            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational);
+        var Feature=InsertBoundary(Document,()=>FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
+            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational),Call);
         var Data=BoundaryDefinition(Document,Feature,Call);
         Check(Feature.GetTypeName2()=="NetBlend","Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);

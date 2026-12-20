@@ -56,8 +56,8 @@ public sealed partial class SolidWorksCapture
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
             var Directions=new[]{new[]{Profiles[0],Profiles[2]},new[]{Profiles[1],Profiles[3]}};
             SelectNetBlendProfiles(Document,Directions,true);
-            Created=Document.FeatureManager.InsertNetBlend(2,(short)Directions[0].Length,(short)Directions[1].Length,false,1,false,false,false,true,false,0,0,false,
-                (short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
+            Created=InsertBoundary(Document,()=>Document.FeatureManager.InsertNetBlend(2,(short)Directions[0].Length,(short)Directions[1].Length,false,1,false,false,false,true,false,0,0,false,
+                (short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false),"Create typed boundary surface");
             BoundaryDefinition(Document,Created,"Create typed boundary surface");
         }
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
