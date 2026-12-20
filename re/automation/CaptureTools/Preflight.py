@@ -34,8 +34,13 @@ INT = r'[+-]?(?:0[xX][\da-fA-F_]+|0[bB][01_]+|\d[\d_]*)[uUlL]*'
 NUMBER = r'[+-]?(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d+)?[fFdDmM]?'
 LITERAL_DOMAINS = {
     ("IFeatureManager", "FeatureExtrusionThin2", "RevThinDir"): {0, 1, 2, 3},
+    ("IFeatureManager", "FeatureExtrusion3", "T0"): {0, 1, 2, 3},
+    ("IFeatureManager", "FeatureExtrusion3", "T1"): {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11},
     ("IFeatureManager", "FeatureExtrusionThin2", "CapEnds"): {0, 1},
     ("IFeatureManager", "InsertNetBlend2", "Type"): {0, 1, 2, 3},
+    ("IFeatureManager", "InsertNetBlend2", "ThinSolidType"): {0, 1, 2, 3},
+    ("IFeatureManager", "InsertSheetMetalBaseFlange2", "DirToUse"): {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11},
+    ("IFeatureManager", "InsertSheetMetalBaseFlange2", "ReliefType"): {1, 2, 3, 4, 5},
     ("IFeatureManager", "InsertProtrusionBlend2", "StartMatchingType"): {0, 1, 2, 3, 4},
     ("IFeatureManager", "InsertProtrusionBlend2", "EndMatchingType"): {0, 1, 2, 3, 4},
     ("IFeatureManager", "InsertProtrusionBlend2", "ThinType"): {0, 1, 2, 3},
@@ -60,6 +65,16 @@ ARBITRARY_EXAMPLES = {
     *(("ISketchManager", "CreatePoint", name) for name in ("X", "Y", "Z")),
     *(("IModelDoc2", "InsertCurveFilePoint", name) for name in ("X", "Y", "Z")),
     *(("IModelDocExtension", "SelectByID2", name) for name in ("X", "Y", "Z")),
+    *(("IModelDocExtension", "SelectByID2", name) for name in ("Name", "Mark")),
+    *(("IFeatureManager", "InsertSheetMetalBaseFlange2", name) for name in (
+        "Thickness", "Radius", "ExtrudeDist1", "ExtrudeDist2", "UseDefaultRelief", "ReliefWidth",
+        "ReliefDepth", "ReliefRatio", "UseReliefRatio", "Merge", "UseFeatScope", "UseAutoSelect")),
+    *(("IFeatureManager", "InsertNetBlend2", name) for name in (
+        "NCurvesDir2", "TessTolFactor", "WantsSolid", "MergeBody", "FeatureScope", "Thickness1",
+        "Thickness2", "EndThickness", "FilletRadius", "ForceNonRational", "CreateSolid")),
+    *(("IFeatureManager", "InsertProtrusionBlend2", name) for name in (
+        "KeepTangency", "StartTangentDir", "EndTangentDir", "Merge", "UseFeatScope")),
+    *(("IFeatureManager", "FeatureExtrusion3", name) for name in ("D1", "D2", "Dang1", "Dang2", "Merge")),
     *(("IModelDocExtension", "AddOrdinateDimension", name) for name in ("LocX", "LocY", "LocZ")),
     *(("ISketchManager", "SplitOpenSegment", name) for name in ("X", "Y", "Z")),
 }

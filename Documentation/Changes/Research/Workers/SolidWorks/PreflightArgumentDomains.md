@@ -1,0 +1,5 @@
+# SOLIDWORKS preflight argument domains
+
+The offline capture preflight recognizes documented selection names and marks, sheet flange inputs, extrusion inputs and loft and boundary feature choices as context-dependent rather than requiring values from API examples. It checks sheet and extrusion condition enums, the sheet relief enum and the boundary thin-wall enum against documented domains. The shared solid boundary builder now supplies a valid thin-wall enum even when thin mode is disabled. See the [warning triage](../../../../Reference/Research/SolidWorksPreflightWarningTriage.md) and [example domain gotcha](../../../../Gotchas/Research/Workers/SolidWorks/PreflightExamplesAreNotDomains.md).
+
+Run `python -B re/automation/CaptureTools/Preflight.py --api-docs <local-api-help-directory>` for the offline scan. At this revision it reported zero errors and 130 warnings, down from 188 warnings at the base. `powershell.exe -NoProfile -File re/automation/CaptureTools/CompileCheck.ps1` printed `compiled`. These checks do not run SOLIDWORKS or establish native feature acceptance; remaining warning groups still need review.

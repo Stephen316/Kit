@@ -26,7 +26,7 @@ the baseline, not the current scan. This is offline inspection, not native accep
 | example-literal | `FeatureByName` | 2 | `Name` | Pending call-site review |
 | example-literal | `FeatureCut4` | 7 | `AssemblyFeatureScope`, `AutoSelectComponents`, `D2`, `Dang1`, `Dang2`, `NormalCut`, `OptimizeGeometry` | Pending call-site review |
 | example-literal | `FeatureExtruRefSurface3` | 4 | `D2`, `Dang1`, `Dchk1`, `Sd` | Pending call-site review |
-| example-literal | `FeatureExtrusion3` | 9 | `D1`, `D2`, `Dang1`, `Dang2`, `Merge`, `T0`, `T1` | Pending call-site review |
+| example-literal | `FeatureExtrusion3` | 9 | `D1`, `D2`, `Dang1`, `Dang2`, `Merge`, `T0`, `T1` | Reviewed both extrusion calls and the documented `Feature` return. Depths are geometry inputs, draft angles apply when their draft flags are enabled, and merge is a documented choice; the separate combine seed requires distinct bodies. `T0` and `T1` use the reflected start and end condition enums. Native behavior remains unverified. |
 | example-literal | `FeatureLinearPattern5` | 6 | `FromCentroid1`, `FromCentroid2`, `GeometryPattern`, `Num2`, `Spacing1`, `Spacing2` | Pending call-site review |
 | example-literal | `FeatureRevolve2` | 5 | `Merge`, `OffsetDistance1`, `OffsetDistance2` | Pending call-site review |
 | example-literal | `FullyDefineSketch` | 2 | `EntitiesToFullyDefine`, `UseRelations` | Pending call-site review |
@@ -41,11 +41,11 @@ the baseline, not the current scan. This is offline inspection, not native accep
 | example-literal | `InsertFillSurface2` | 1 | `Options` | Pending call-site review |
 | example-literal | `InsertHelix` | 2 | `Height`, `Startangle` | Pending call-site review |
 | example-literal | `InsertMoveCopyBody2` | 6 | `BCopy`, `TransX`, `TransY`, `TransZ` | Pending call-site review |
-| example-literal | `InsertNetBlend2` | 14 | `CreateSolid`, `EndThickness`, `FeatureScope`, `FilletRadius`, `ForceNonRational`, `MergeBody`, `NCurvesDir2`, `TessTolFactor`, `Thickness1`, `Thickness2`, `ThinSolidType`, `WantsSolid` | Pending call-site review |
-| example-literal | `InsertProtrusionBlend2` | 10 | `EndTangentDir`, `KeepTangency`, `Merge`, `StartTangentDir`, `UseFeatScope` | Pending call-site review |
+| example-literal | `InsertNetBlend2` | 14 | `CreateSolid`, `EndThickness`, `FeatureScope`, `FilletRadius`, `ForceNonRational`, `MergeBody`, `NCurvesDir2`, `TessTolFactor`, `Thickness1`, `Thickness2`, `ThinSolidType`, `WantsSolid` | Reviewed both boundary calls against the documented `Feature` return and parameter meanings. Curve counts and tolerance are model inputs; scope, merge, solid and non-rational flags are choices. Thickness and fillet fields are inactive when thin and auto-fillet are false. `ThinSolidType` uses the reflected `swThinWallType_e` domain; the shared solid boundary builder now supplies `swThinWallOneDirection` instead of -1. Surface and solid flags are meaningful for their documented Type values. Example values are not required defaults. Native behavior remains unverified. |
+| example-literal | `InsertProtrusionBlend2` | 10 | `EndTangentDir`, `KeepTangency`, `Merge`, `StartTangentDir`, `UseFeatScope` | Reviewed both loft calls and the documented `Feature` return. The flags choose tangency preservation, tangent direction, body merge and feature scope; false is a documented choice for each and the calls select no start or end matching tangency. Example values are not required defaults. Native behavior remains unverified. |
 | example-literal | `InsertProtrusionSwept4` | 3 | `BMergeSmoothFaces`, `Merge`, `UseFeatScope` | Pending call-site review |
 | example-literal | `InsertRefPlane` | 2 | `FirstConstraintAngleOrDistance` | Pending call-site review |
-| example-literal | `InsertSheetMetalBaseFlange2` | 22 | `DirToUse`, `ExtrudeDist1`, `ExtrudeDist2`, `Merge`, `Radius`, `ReliefDepth`, `ReliefRatio`, `ReliefType`, `ReliefWidth`, `Thickness`, `UseAutoSelect`, `UseDefaultRelief`, `UseFeatScope`, `UseReliefRatio` | Pending call-site review |
+| example-literal | `InsertSheetMetalBaseFlange2` | 22 | `DirToUse`, `ExtrudeDist1`, `ExtrudeDist2`, `Merge`, `Radius`, `ReliefDepth`, `ReliefRatio`, `ReliefType`, `ReliefWidth`, `Thickness`, `UseAutoSelect`, `UseDefaultRelief`, `UseFeatScope`, `UseReliefRatio` | Reviewed both calls and the documented `Feature` return. Thickness, bend radius, extrusion distances and relief dimensions are feature inputs; default relief makes the supplied relief dimensions inactive. Merge, feature scope and auto-selection are documented boolean choices. `DirToUse` and `ReliefType` use reflected `swEndConditions_e` and `swSheetMetalReliefTypes_e` domains. Native behavior remains unverified. |
 | example-literal | `InsertSweepSurface3` | 2 | `BMergeSmoothFaces`, `UseFeatScope` | Pending call-site review |
 | example-literal | `MoveOrCopy` | 2 | `KeepRelations` | Pending call-site review |
 | example-literal | `PostSplitBody2` | 1 | `ConsumeCut` | Pending call-site review |
@@ -53,7 +53,7 @@ the baseline, not the current scan. This is offline inspection, not native accep
 | example-literal | `RotateOrCopy` | 3 | `BaseX`, `BaseY`, `NumCopies` | Pending call-site review |
 | example-literal | `ScaleOrCopy` | 3 | `BaseY`, `Copy`, `NumCopies` | Pending call-site review |
 | example-literal | `Select2` | 4 | `Mark` | Pending call-site review |
-| example-literal | `SelectByID2` | 28 | `Mark`, `Name`, `Type`, `X`, `Y` | Geometry coordinates X, Y reviewed; remaining parameters pending |
+| example-literal | `SelectByID2` | 28 | `Mark`, `Name`, `Type`, `X`, `Y` | Reviewed the documented boolean return and call sites. Names identify the selected object, or are empty for coordinate selection; marks are assigned by the consuming operation, including the boundary and sweep marks documented for those operations. Coordinates are geometry-dependent. Example names and marks are not mandatory values. Type strings remain pending domain validation. |
 | example-literal | `SelectByRay` | 2 | `Append` | Pending call-site review |
 | example-literal | `SetDynamicMirror` | 2 | `DynamicMirror` | Pending call-site review |
 | example-literal | `SetUserPreferenceInteger` | 1 | `UserPref` | Pending call-site review |
