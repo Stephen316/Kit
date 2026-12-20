@@ -680,17 +680,27 @@ public sealed partial class SolidWorksCapture
     }
     Dictionary<string,object> Measure(IModelDoc2 doc, string label, bool scanSketches)
     {
-        int bodies=Array(((IPartDoc)doc).GetBodies2(0,false)).Length;
+        var solidBodies=Array(((IPartDoc)doc).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        int bodies=solidBodies.Length;
         var extension = doc.Extension;
         var row=Row("label",label,"units_code",extension.GetUserPreferenceInteger(263,0),
             "configuration",doc.IGetActiveConfiguration().Name,"body_count",bodies,"volume_mm3",null,"center_of_mass_mm",null);
         if (bodies > 0)
         {
             int status;
-            var mass = extension.GetMassProperties2(2,out status,false) as double[];
+            double[] mass;
+            doc.ClearSelection2(true);
+            try
+            {
+                foreach (var body in solidBodies)
+                    Check(body.Select2(true,null),"Select every solid body for model mass properties");
+                mass = extension.GetMassProperties2(2,out status,true) as double[];
+            }
+            finally { doc.ClearSelection2(true); }
             Check(status==0 && mass!=null && mass.Length==12
                 && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
-                && mass[3]>0,"Measure complete model mass properties at maximum accuracy");
+                && mass[3]>0,"Measure complete model mass properties at maximum accuracy: status="+status
+                    +", values="+(mass==null?"null":mass.Length.ToString())+", bodies="+bodies);
             row["volume_mm3"]=mass[3]*1e9;
             row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }
