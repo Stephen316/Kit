@@ -45,9 +45,21 @@ public sealed partial class SolidWorksCapture
                 "entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),
                 "points",Array(Sketch.GetSketchPoints2()).Select(RelationEntity).ToArray(),
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
-                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(RelationEntity).ToArray())).ToArray()));
+                "entity_types",Relation.GetEntitiesType(),"entities",RelationEntities(Relation))).ToArray()));
         }
         Reading["feature_tree"]=Tree; Reading["sketches"]=Sketches; Reading["parameter_bindings"]=new Dictionary<string,object>();
         return Reading;
+    }
+
+    object[] RelationEntities(ISketchRelation Relation)
+    {
+        var Types=Array(Relation.GetEntitiesType());
+        return Array(Relation.GetEntities()).Select((Entity,Index)=> {
+            try { return RelationEntity(Entity); }
+            catch(Exception Error) {
+                throw new InvalidOperationException("Relation operand measurement failed: relation_type="+Relation.GetRelationType()+
+                    ", operand_index="+Index+", entity_type="+(Index<Types.Length?Convert.ToString(Types[Index]):"unavailable"),Error);
+            }
+        }).ToArray();
     }
 }
