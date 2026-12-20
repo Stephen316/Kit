@@ -604,10 +604,11 @@ public sealed partial class SolidWorksCapture
         using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
             bool held=false;
             try {
-                try { held=mutex.WaitOne(45000); }
+                Console.WriteLine("Waiting for desktop catalogue save mutex: " + Path.GetFileName(path));
+                try { mutex.WaitOne(); held=true; }
                 catch(System.Threading.AbandonedMutexException) { held=true; }
-                Check(held,"Desktop catalogue save mutex timed out");
                 double seconds=elapsed.Elapsed.TotalSeconds;
+                Console.WriteLine("Acquired desktop catalogue save mutex after " + seconds + " seconds");
                 var saved=SaveUnlocked(doc,path,copy);
                 saved["save_mutex_wait_seconds"]=seconds;
                 return saved;
