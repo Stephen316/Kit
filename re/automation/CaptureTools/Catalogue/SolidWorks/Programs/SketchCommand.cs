@@ -13,8 +13,45 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
+    sealed class SketchCommandSegment
+    {
+        public readonly int Type;
+        public readonly string Id;
+
+        public SketchCommandSegment(ISketchSegment Segment)
+        {
+            Type=Segment.GetType();
+            Id=Json.Serialize(Segment.GetID());
+        }
+    }
+
+    sealed class SketchCommandRoster
+    {
+        public readonly IFeature Owner;
+        public readonly SketchCommandSegment[] Segments;
+
+        public SketchCommandRoster(IFeature Owner,SketchCommandSegment[] Segments)
+        {
+            this.Owner=Owner;
+            this.Segments=Segments;
+        }
+    }
+
     static T RunSketchCommand<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
         int? UnmarkedSegments,params object[] Arguments)
+    {
+        return RunSketchCommandCore(Document,Member,Invoke,Accepted,UnmarkedSegments,null,Arguments);
+    }
+
+    T RunSketchCommand<T>(IModelDoc2 Document,SketchCommandRoster Roster,string Member,Func<T> Invoke,
+        Func<T,bool> Accepted,params object[] Arguments)
+    {
+        return RunSketchCommandCore(Document,Member,Invoke,Accepted,null,
+            ()=>VerifySketchCommandRoster(Document,Roster),Arguments);
+    }
+
+    static T RunSketchCommandCore<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
+        int? UnmarkedSegments,Func<object> VerifyRoster,object[] Arguments)
     {
         var Manager=Document.SketchManager;
         bool Previous=Manager.AddToDB;
@@ -25,6 +62,7 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Sketch=Manager.ActiveSketch as ISketch;
         string Result="not called";
+        object FinalRoster=null;
         try {
             Check(Sketch!=null,"Sketch is not active");
             if(Previous) Manager.AddToDB=false;
@@ -38,6 +76,7 @@ public sealed partial class SolidWorksCapture
                     Check(Selection.GetSelectedObjectMark(Index)==0,"Sketch segment selection mark differs");
                 }
             }
+            if(VerifyRoster!=null) FinalRoster=VerifyRoster();
             var Value=Invoke();
             object Returned=Value;
             Result=Returned==null?"null":Returned is bool?Returned.ToString():
@@ -54,18 +93,49 @@ public sealed partial class SolidWorksCapture
             throw new InvalidOperationException(Member+" arguments="+Json.Serialize(Arguments)+
                 " active sketch="+(Sketch!=null)+" selection="+Json.Serialize(Picks.Select(Pick=>
                     Row("mark",Pick.mark,"type",Pick.type.ToString(),"type_code",(int)Pick.type)).ToArray())+
+                (FinalRoster==null?"":" final roster="+Json.Serialize(FinalRoster))+
                 " return="+Result+" segments="+Segments+" HRESULT=0x"+Failure.HResult.ToString("X8")+" reason="+Failure.Message,Failure);
         } finally { if(Previous) Manager.AddToDB=true; }
     }
 
-    static void SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
+    object VerifySketchCommandRoster(IModelDoc2 Document,SketchCommandRoster Roster)
+    {
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Active document differs before sketch command");
+        var Sketch=Document.SketchManager.ActiveSketch as ISketch;
+        int Same=(int)swObjectEquality.swObjectSame;
+        Check(Sketch!=null && app.IsSame(NativeCast<IFeature>(Sketch),Roster.Owner)==Same,
+            "Active sketch differs before sketch command");
+
+        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Actual=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=> {
+            var Segment=Selection.GetSelectedObject6(Index,-1) as ISketchSegment;
+            var Owner=Segment==null?null:Segment.GetSketch() as ISketch;
+            var Feature=Owner==null?null:NativeCast<IFeature>(Owner);
+            return new {
+                index=Index,
+                mark=Selection.GetSelectedObjectMark(Index),
+                selection_type=Selection.GetSelectedObjectType3(Index,-1),
+                segment_type=Segment==null?(int?)null:Segment.GetType(),
+                id=Segment==null?null:Json.Serialize(Segment.GetID()),
+                name=Segment==null?null:Segment.GetName(),
+                owner=Feature==null?null:Feature.Name,
+                same_owner=Feature!=null && app.IsSame(Feature,Roster.Owner)==Same
+            };
+        }).ToArray();
+        if(Actual.Length!=Roster.Segments.Length || !Actual.Select((Pick,Index)=>
+            Pick.mark==0 && Pick.selection_type==(int)swSelectType_e.swSelSKETCHSEGS && Pick.same_owner
+            && Pick.segment_type==Roster.Segments[Index].Type && Pick.id==Roster.Segments[Index].Id).All(Matches=>Matches))
+            throw new InvalidOperationException("Final ordered sketch selection differs in "+Roster.Owner.Name+
+                " expected="+Json.Serialize(Roster.Segments)+" actual="+Json.Serialize(Actual));
+        return Actual;
+    }
+
+    static SketchCommandRoster SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
     {
         var Manager=Document.SketchManager;
         var Sketch=Manager.ActiveSketch as ISketch;
         Check(Sketch!=null,"Sketch segment selection requires an active sketch");
-        var Identities=Segments.Select(Segment=>new {
-            Type=Segment.GetType(), Id=Json.Serialize(Segment.GetID())
-        }).ToArray();
+        var Identities=Segments.Select(Segment=>new SketchCommandSegment(Segment)).ToArray();
         string SketchName=NativeCast<IFeature>(Sketch).Name;
         bool Previous=Manager.AddToDB;
         try {
@@ -112,6 +182,7 @@ public sealed partial class SolidWorksCapture
                     && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName,
                     "Command sketch segment selection identity differs: "+Name);
             }
+            return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities);
         } finally { if(Previous) Manager.AddToDB=true; }
     }
 }

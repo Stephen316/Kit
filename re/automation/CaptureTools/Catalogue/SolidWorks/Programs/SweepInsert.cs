@@ -62,7 +62,10 @@ public sealed partial class SolidWorksCapture
         if(Source is ISketchRegion) Types.Add("ISketchRegion");
         if(Source is IFace2) Types.Add("IFace2");
         Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"feature_equality",FeatureEquality,"sketch_equality",SketchEquality,"source_feature_id",SourceId,"expected_feature_id",FeatureId,"segments",Segments,"curves",Curves));
-        return Matches.ToArray();
+        bool Direct=FeatureEquality==1 || SketchEquality==1 || Segments.Contains(1) || Curves.Contains(1);
+        return Direct && Segments.Count==1 && Curves.Count==1 && (Curves[0]==null)==(Segments[0]==1)
+            && (!SourceId.HasValue || SourceId.Value==FeatureId)
+            ?Matches.ToArray():new int[0];
     }
 
     int[][] SweepSourceReadings(object Source,IFeature Feature,ISelectionMgr Selection,int Mark,List<object> Checks)
@@ -72,18 +75,19 @@ public sealed partial class SolidWorksCapture
         var Definition=Items.Select(Item=>SweepSourceEqualities(Item,Feature,DefinitionChecks)).ToArray();
         var Marked=Enumerable.Range(1,Selection.GetSelectedObjectCount2(Mark))
             .Select(Index=>SweepSourceEqualities(Selection.GetSelectedObject6(Index,Mark),Feature,MarkedChecks)).ToArray();
-        bool DefinitionMatches=Definition.Length>0 && Definition.All(Matches=>Matches.Contains(1));
-        bool MarkedMatches=Marked.Length>0 && Marked.All(Matches=>Matches.Contains(1));
+        bool DefinitionMatches=Definition.Length==1 && Definition.All(Matches=>Matches.Contains(1));
+        bool MarkedMatches=Marked.Length==1 && Marked.All(Matches=>Matches.Contains(1));
         Checks.Add(Row("definition",DefinitionChecks,"definition_equalities",Definition,
             "marked",MarkedChecks,"marked_equalities",Marked,"mark",Mark,
-            "identity_source",DefinitionMatches?"definition":MarkedMatches?"access_selections":"unmatched"));
-        return DefinitionMatches?Definition:MarkedMatches?Marked:Definition;
+            "identity_source",DefinitionMatches && MarkedMatches?"definition":"unmatched"));
+        return DefinitionMatches && MarkedMatches?Definition:new int[0][];
     }
 
     Dictionary<string,object> SweepDefinitionReading(IModelDoc2 Document,IFeature Owner,IFeature Profile,IFeature Path,bool Cut,
         bool Surface=false,Action<Dictionary<string,object>> Extra=null)
     {
         Document.ClearSelection2(true);
+        Check(Profile.GetID()!=Path.GetID(),"Sweep profile and path share an owner");
         var Data=Owner.GetDefinition() as ISweepFeatureData;
         Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep source selections");
         try {
@@ -154,7 +158,7 @@ public sealed partial class SolidWorksCapture
         var PathMatches=(int[][])Read["path_equalities"];
         Check(!(bool)Read["circular_profile"] && (bool)Read["thin"]==Thin && (int)Read["twist_type"]==Follow
             && Math.Abs((double)Read["twist_angle"])<1e-8 && ((int[])Read["profile_equalities"]).Contains(1)
-            && PathMatches.Length>0 && PathMatches.All(Matches=>Matches.Contains(1))
+            && PathMatches.Length==1 && PathMatches.All(Matches=>Matches.Contains(1))
             && (!Cut || (int)Read["cut_option"]==(int)swCutSweepOption_e.swProfileSweep)
             && (!Thin || (int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8),
             "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);

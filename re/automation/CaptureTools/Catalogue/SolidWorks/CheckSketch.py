@@ -126,6 +126,63 @@ def CheckFixedConic(Sketch, Entity, Measured, RequirePointIds=False):
         raise ValueError("fixed conic is missing a held defining point")
 
 
+def CheckTangentJoin(sketch):
+    def identity(item):
+        pair = item.get("id")
+        if not isinstance(pair, list) or len(pair) != 2 or any(type(i) is not int for i in pair):
+            raise ValueError("invalid tangent sketch identity")
+        return tuple(pair)
+
+    line, arc = (next(e for e in sketch["entities"] if e["kind"] == kind) for kind in ("line", "arc"))
+    for relation in sketch["relations"]:
+        if (type(relation["type"]) is not int or any(type(t) is not int for t in relation["entity_types"])
+                or len(relation["entity_types"]) != len(relation["entities"])):
+            raise ValueError("invalid tangent relation roster")
+    tangents = [r for r in sketch["relations"] if r["type"] == 6]
+    if len(tangents) != 1 or len(tangents[0]["entities"]) != 2:
+        raise ValueError("expected one line and arc tangency")
+    operands = tangents[0]["entities"]
+    if (any(type(e.get("segment_type")) is not int or "point_local_mm" in e for e in operands)
+            or {(e["segment_type"], identity(e)) for e in operands} != {(0, identity(line)), (1, identity(arc))}
+            or tangents[0]["entity_types"] != [3 + e["segment_type"] for e in operands]):
+        raise ValueError("tangent relation does not own the authored line and arc")
+
+    points = {}
+    for point in sketch["point_records"]:
+        key = identity(point)
+        if key in points:
+            raise ValueError("repeated tangent sketch point")
+        points[key] = point["position_mm"]
+    ends = []
+    for segment, kind in ((line, 0), (arc, 1)):
+        if type(segment["type"]) is not int or segment["type"] != kind:
+            raise ValueError("tangent segment type differs")
+        pair = []
+        for side in ("start", "end"):
+            key = identity({"id": segment.get(side + "_id")})
+            if key not in points or not VectorNear(points[key], segment[side + "_mm"]):
+                raise ValueError("tangent endpoint differs from point inventory")
+            pair.append(key)
+        ends.append(pair)
+    joins = [(a, b) for a in ends[0] for b in ends[1] if VectorNear(points[a], points[b])]
+    if len(joins) != 1:
+        raise ValueError("tangent junction is ambiguous")
+    a, b = joins[0]
+    for relation in sketch["relations"]:
+        for kind, item in zip(relation["entity_types"], relation["entities"], strict=True):
+            if kind == 2 and (identity(item) not in points or "segment_type" in item
+                              or not VectorNear(item.get("point_local_mm"), points[identity(item)])):
+                raise ValueError("tangent relation point differs from point inventory")
+    if a == b:
+        return
+    coincidences = [r for r in sketch["relations"] if r["type"] == 9
+                    and r["entity_types"] == [2, 2] and len(r["entities"]) == 2
+                    and all("point_local_mm" in item for item in r["entities"])
+                    and {identity(item) for item in r["entities"]} == {a, b}]
+    if len(coincidences) != 1:
+        raise ValueError("distinct tangent endpoints lack an explicit coincidence")
+
+
 def CheckSpatialEndpoints(Sketch):
     Relations = Sketch["relations"]
     for Entity in Sketch["entities"]:
@@ -286,7 +343,7 @@ def CheckSketch(CaseValue, Observed):
         "line": {2, 9, 17},
         "midpoint-line": {4, 12},
         "centerpoint-arc": {9, 25, 26},
-        "tangent-arc": {6, 9, 17, 25},
+        "tangent-arc": {6, 17, 25},
     }.get(CaseValue["recipe"], set())
     if not Required <= set(Types):
         raise ValueError("standalone sketch lost a required native geometric relation")
@@ -329,18 +386,7 @@ def CheckSketch(CaseValue, Observed):
             if len(Matches) != 1:
                 raise ValueError("mirror relation does not bind the exact endpoints and axis")
     if CaseValue["recipe"] == "tangent-arc":
-        SegmentIds = [Entity["id"] for Entity in Sketch["entities"]]
-        Tangencies = [
-            Relation for Relation in Sketch["relations"] if Relation["type"] == 6
-        ]
-        if len(Tangencies) != 1 or sorted(
-            [
-                Entity["id"]
-                for Entity in Tangencies[0]["entities"]
-                if "segment_type" in Entity
-            ]
-        ) != sorted(SegmentIds):
-            raise ValueError("tangent relation does not own the authored line and arc")
+        CheckTangentJoin(Sketch)
     Bindings = Observed["parameter_bindings"]
     if set(Bindings) != set(CaseValue["parameters"]):
         raise ValueError("standalone sketch driving dimension roster differs")

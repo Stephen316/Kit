@@ -42,6 +42,8 @@ def CheckProgramShape(CaseValue, Observed):
         return CheckLoftPair(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "reference_curve":
         from CaptureTools.Catalogue.SolidWorks.CheckReferenceCurve import CheckReferenceCurve
+        if "curve_segment_snapshot" in Observed:
+            raise ValueError("saved curve snapshot cannot verify geometry of the original measurement state")
         return CheckReferenceCurve(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "guided_pattern":
         from CaptureTools.Catalogue.SolidWorks.CheckGuidedPattern import CheckGuidedPattern

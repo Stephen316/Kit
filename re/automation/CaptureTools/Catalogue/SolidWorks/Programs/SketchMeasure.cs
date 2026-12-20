@@ -45,15 +45,39 @@ public sealed partial class SolidWorksCapture
         return new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z};
     }
 
+    sealed class UnsupportedParabolaEvaluationLayout : Exception
+    {
+        public UnsupportedParabolaEvaluationLayout(string Detail):base(Detail) { }
+    }
+
+    static double[] ParabolaEvaluation(ICurve Curve,double Parameter)
+    {
+        object Raw=Curve.Evaluate2(Parameter,2);
+        var Values=Raw as double[];
+        if(Values==null || Values.Length!=10)
+            throw new UnsupportedParabolaEvaluationLayout("ICurve.Evaluate2 layout at parameter "
+                +Parameter.ToString("R",System.Globalization.CultureInfo.InvariantCulture)+": expected double[10], received "
+                +(Raw==null?"null":Raw.GetType().FullName+(Values==null?"":" length "+Values.Length)));
+        return CheckedCurveEvaluation(Values,2);
+    }
+
     static Dictionary<string,object> ParabolaLengthEvidence(ICurve Curve,double[] StartPoint,double[] EndPoint)
+    {
+        try { return ParabolaLengthEvidenceCore(Curve,StartPoint,EndPoint); }
+        catch(UnsupportedParabolaEvaluationLayout Error) {
+            return Row("status","unavailable","reason","unsupported curve evaluation layout","detail",Error.Message);
+        }
+    }
+
+    static Dictionary<string,object> ParabolaLengthEvidenceCore(ICurve Curve,double[] StartPoint,double[] EndPoint)
     {
         double Start,End;
         bool Closed,Periodic;
         if(!Curve.GetEndParams(out Start,out End,out Closed,out Periodic) || Closed || Periodic ||
            !CurveFinite(Start) || !CurveFinite(End) || !CurveFinite(End-Start) || End<=Start)
             return Row("status","unavailable","reason","no finite open interval");
-        var First=CheckedCurveEvaluation(Curve.Evaluate2(Start,2),2);
-        var Last=CheckedCurveEvaluation(Curve.Evaluate2(End,2),2);
+        var First=ParabolaEvaluation(Curve,Start);
+        var Last=ParabolaEvaluation(Curve,End);
         Func<double[],double[],bool> Same=(A,B)=>Math.Sqrt(Enumerable.Range(0,3).Sum(I=>(A[I]-B[I])*(A[I]-B[I])))<=1e-10;
         if(Same(StartPoint,EndPoint)) return Row("status","unavailable","reason","coincident segment endpoints");
         var Domain=new[]{Start,End};
@@ -65,7 +89,7 @@ public sealed partial class SolidWorksCapture
                 var Closest=Curve.GetClosestPointOn(Point[0],Point[1],Point[2]) as double[];
                 if(Closest==null || Closest.Length!=5 || !Same(Closest,Point) || !CurveFinite(Closest[3])
                     || Closest[3]<Start || Closest[3]>End
-                    || !Same(CheckedCurveEvaluation(Curve.Evaluate2(Closest[3],2),2),Point))
+                    || !Same(ParabolaEvaluation(Curve,Closest[3]),Point))
                     return Row("status","unavailable","reason","segment parameter not verified",
                         "curve_endpoints_m",Endpoints,"curve_interval",Domain);
                 Parameters.Add(Closest[3]);
@@ -85,7 +109,7 @@ public sealed partial class SolidWorksCapture
                     foreach(int Sign in new[]{-1,1}) {
                         double T=Start+Half*(2*Panel+1+Sign*Nodes[I]);
                         if(!(T>Start && T<End)) return Row("status","unavailable","reason","collapsed parameter interval");
-                        var Value=CheckedCurveEvaluation(Curve.Evaluate2(T,2),2);
+                        var Value=ParabolaEvaluation(Curve,T);
                         var Derivative=Value.Skip(3).Take(3).ToArray();
                         double Speed=Math.Sqrt(Derivative.Sum(X=>X*X));
                         if(!CurveFinite(Speed) || Speed<=0) return Row("status","unavailable","reason","invalid curve speed");
