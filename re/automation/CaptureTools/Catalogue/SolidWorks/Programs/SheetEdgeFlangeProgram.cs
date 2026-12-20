@@ -15,6 +15,9 @@ using SolidWorks.Interop.swconst;
 public sealed partial class SolidWorksCapture
 {
     const int BlindFlangeOffset=(int)swFlangeOffsetTypes_e.swFlangeOffsetBlind;
+    const int EdgeFlangeDefinition=(int)swFeatureNameID_e.swFmEdgeFlange;
+    const int FlangeLengthOrigin=(int)swFlangeDimTypes_e.swFlangeDimTypeOuterVirtualSharp;
+    const int FlangePosition=(int)swFlangePositionTypes_e.swFlangePositionTypeMaterialInside;
 
     static bool IsSheetEdgeFlangeProgram(Dictionary<string,object> Program)
     {
@@ -47,20 +50,26 @@ public sealed partial class SolidWorksCapture
         Check(Edges.Length==1,"Select unique full seed edge");
         string Stage="create_definition";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
-            "CreateDefinition",37,"edges",1,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
-            "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",1,"position_type",1,
+            "CreateDefinition",EdgeFlangeDefinition,"edges",Edges.Length,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
+            "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",FlangeLengthOrigin,"position_type",FlangePosition,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
+            Stage="edge_references";
+            var EdgeReferences=Edges.Select(Edge=>Document.Extension.GetPersistReference3(Edge) as byte[]).ToArray();
+            Check(EdgeReferences.All(Reference=>Reference!=null && Reference.Length>0),"Missing persistent flange edge reference");
             Stage="flange_sketch";
-            var Sketches=new List<ISketch>();
-            foreach(var Edge in Edges) {
+            var SketchFeatures=new List<IFeature>();
+            foreach(var Reference in EdgeReferences) {
+                var Edge=ResolveFlangeEdge(Document,Reference);
+                Document.ClearSelection2(true);
+                Check(NativeCast<IEntity>(Edge).Select4(false,null),"Select edge for flange sketch insertion");
                 var SketchFeature=NativeCast<IFeature>(Document.InsertSketchForEdgeFlange(Edge,Math.PI/2,false));
                 Check(SketchFeature!=null && SketchFeature.Select2(false,0),"Select edge flange sketch");
                 Document.EditSketch();
                 var Sketch=NativeCast<ISketch>(Document.GetActiveSketch2());
                 Check(Sketch!=null,"Open edge flange sketch");
-                Check(NativeCast<IEntity>(Edge).Select4(false,null),"Select flange edge for sketch");
+                Check(NativeCast<IEntity>(ResolveFlangeEdge(Document,Reference)).Select4(false,null),"Select flange edge for sketch");
                 Check(Document.SketchManager.SketchUseEdge3(false,false),"Convert flange edge into sketch");
                 var Line=NativeCast<ISketchLine>(Array(Sketch.GetSketchSegments()).Single());
                 var Start=NativeCast<ISketchPoint>(Line.GetStartPoint2()); var End=NativeCast<ISketchPoint>(Line.GetEndPoint2());
@@ -71,21 +80,26 @@ public sealed partial class SolidWorksCapture
                 Check(Document.SketchManager.CreateLine(Start.X+Ox,Start.Y+Oy,0,End.X+Ox,End.Y+Oy,0)!=null,"Create flange profile top");
                 Check(Document.SketchManager.CreateLine(End.X+Ox,End.Y+Oy,0,End.X,End.Y,0)!=null,"Close flange profile");
                 Document.InsertSketch2(true);
-                Sketches.Add(Sketch);
+                SketchFeatures.Add(SketchFeature);
             }
+            Stage="resolve_flange_sources";
+            Document.ClearSelection2(true);
+            var FlangeEdges=EdgeReferences.Select(Reference=>ResolveFlangeEdge(Document,Reference)).ToArray();
+            var Sketches=SketchFeatures.Select(Feature=>NativeCast<ISketch>(Feature.GetSpecificFeature2())).ToArray();
+            Check(Sketches.All(Sketch=>Sketch!=null),"Missing committed flange sketch");
             Stage="create_definition";
-            var RawDefinition=Document.FeatureManager.CreateDefinition(37);
-            Check(RawDefinition!=null,"CreateDefinition(37) returned null");
+            var RawDefinition=Document.FeatureManager.CreateDefinition(EdgeFlangeDefinition);
+            Check(RawDefinition!=null,"CreateDefinition(swFmEdgeFlange) returned null");
             Stage="definition_interface";
             var Definition=RawDefinition as IEdgeFlangeFeatureData;
-            Check(Definition!=null,"CreateDefinition(37) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
+            Check(Definition!=null,"CreateDefinition(swFmEdgeFlange) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
             Stage="add_edges";
-            int EdgeError=Definition.AddEdges(Edges,Sketches.ToArray());
+            int EdgeError=Definition.AddEdges(FlangeEdges,Sketches);
             Check(EdgeError==(int)swEdgeFlangeError_e.swEdgeFlangeError_NoError,
-                "AddEdges failed with swEdgeFlangeError_e="+EdgeError+" ("+(swEdgeFlangeError_e)EdgeError+") edges="+Edges.Length+" sketches="+Sketches.Count);
+                "AddEdges failed with swEdgeFlangeError_e="+EdgeError+" ("+(swEdgeFlangeError_e)EdgeError+") edges="+FlangeEdges.Length+" sketches="+Sketches.Length);
             Stage="definition_setters";
             Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
-            Definition.OffsetType=BlindFlangeOffset; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
+            Definition.OffsetType=BlindFlangeOffset; Definition.OffsetDistance=.010; Definition.OffsetDimType=FlangeLengthOrigin; Definition.PositionType=FlangePosition;
             Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
             Stage="create_feature";
             object RawResult=Document.FeatureManager.CreateFeature(Definition);
@@ -118,6 +132,14 @@ public sealed partial class SolidWorksCapture
             }
             throw new InvalidOperationException("Edge flange phase="+Stage+" call="+Call+" feature_error="+State,Failure);
         }
+    }
+    static IEdge ResolveFlangeEdge(IModelDoc2 Document,byte[] Reference)
+    {
+        int Status;
+        var Edge=Document.Extension.GetObjectByPersistReference3(Reference,out Status) as IEdge;
+        Check(Status==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok && Edge!=null,
+            "Resolve flange edge failed with swPersistReferencedObjectStates_e="+Status);
+        return Edge;
     }
     Dictionary<string,object> SheetEdgeFlangeMeasure(IModelDoc2 Document,string Label)
     {
