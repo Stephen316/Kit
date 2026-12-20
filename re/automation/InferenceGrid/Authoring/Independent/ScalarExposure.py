@@ -169,5 +169,7 @@ def CheckHistory(catalogue_path, catalogue):
             if Checkpoint(db) != checkpoint:
                 raise ValueError("unpublished scalar source history")
         RequirePublished(root)
+        if Entries(seal)[0] != checkpoint:
+            raise ValueError("stale scalar catalogue, republish after drain")
     except (OSError, sqlite3.Error) as exc:
         raise ValueError("scalar source history unavailable") from exc

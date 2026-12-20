@@ -260,6 +260,8 @@ def Ledger(scope):
     db.execute("create table if not exists retired(recipe text, role text, request text, status text, "
                "charged real, retired real)")
     db.execute("create table if not exists repair_retry(ticket text, recipe text, primary key(ticket,recipe))")
+    db.execute("create table if not exists pending_receipt(recipe text, role text, request text, charged real, "
+               "digest text, outcome text, primary key(recipe,role))")
     db.execute("create table if not exists void(recipe text, role text, request text, batch text, reason text, "
                "voided real)")
     return db
@@ -376,8 +378,7 @@ def Orphans(db, scope):
     for (recipe,) in db.execute("select recipe from void group by recipe, role having count(*) >= 2").fetchall():
         held[recipe] = "native capture was voided twice for the same role"
     for recipe, role in db.execute("select recipe, role from charge where status='charged'").fetchall():
-        if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
-            held.setdefault(recipe, "charged role with no report holds for owner recovery")
+        held.setdefault(recipe, "unsettled charge holds for owner recovery: " + role)
     return held
 
 
@@ -430,7 +431,52 @@ def Charge(db, scope, batch):
         Require(used + len(batch) <= scope["budget"], "registry allowance exhausted")
         for recipe, role, case in batch:
             db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", time.time()))
-        Publish(scope["output"] / "ScalarExposurePending.json", dict(owner=scope["revision"], pid=os.getpid()))
+            db.execute("delete from pending_receipt where recipe=? and role=?", (recipe, role))
+        Publish(scope["output"] / "ScalarExposurePending.json",
+                dict(owner=scope["revision"], pid=os.getpid(), generation=os.urandom(16).hex()))
+
+
+def SettleReceipt(db, scope, recipe, role, request, charged, digest, outcome):
+    path = scope["output"] / "Captures" / recipe / (role + ".json")
+    try:
+        report = Load(path, digest)
+    except (OSError, ValueError):
+        return False
+    if outcome != ("rejected" if "native_rejection" in report else "reported"):
+        return False
+    with db:
+        updated = db.execute("update charge set status=? where recipe=? and role=? and status='charged' "
+                             "and request=? and charged=?", (outcome, recipe, role, request, charged))
+        if updated.rowcount != 1:
+            return False
+        db.execute("delete from pending_receipt where recipe=? and role=?", (recipe, role))
+    return True
+
+
+def RecoverReceipts(db, scope):
+    for row in db.execute("select p.* from pending_receipt p join charge c using(recipe,role,request,charged) "
+                          "where c.status='charged'").fetchall():
+        SettleReceipt(db, scope, *row)
+
+
+def CommitReceipt(db, scope, recipe, role, case, report):
+    path = scope["output"] / "Captures" / recipe / (role + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Require(not path.exists(), "receipt already exists")
+    raw = json.dumps(dict(report, capture_tools=scope["tools"]), indent=2, sort_keys=True,
+                     allow_nan=False).replace("\n", os.linesep).encode()
+    request = Digest(case)
+    outcome = "rejected" if "native_rejection" in report else "reported"
+    with db:
+        db.execute("begin immediate")
+        charge = db.execute("select charged from charge where recipe=? and role=? and request=? and status='charged'",
+                            (recipe, role, request)).fetchone()
+        Require(charge is not None, "missing receipt charge")
+        row = (recipe, role, request, charge[0], sha256(raw).hexdigest(), outcome)
+        db.execute("insert into pending_receipt values(?,?,?,?,?,?)", row)
+    with path.open("xb") as stream:
+        stream.write(raw)
+    Require(SettleReceipt(db, scope, *row), "receipt does not match pending charge")
 
 
 # one parallel native batch with per case receipts
@@ -470,10 +516,7 @@ def Capture(db, scope, batch):
     Check(scope)
     for (recipe, role, case), report in zip(batch, reports, strict=True):
         Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
-        WriteNew(scope["output"] / "Captures" / recipe / (role + ".json"), dict(report, capture_tools=scope["tools"]))
-        status = "rejected" if "native_rejection" in report else "reported"
-        with db:
-            db.execute("update charge set status=? where recipe=? and role=?", (status, recipe, role))
+        CommitReceipt(db, scope, recipe, role, case, report)
     # a systemic failure would reject every remaining recipe in seconds, so the owner stops for diagnosis instead
     if scope["infrastructure_streak"] >= 2:
         Publish(scope["output"].parent.parent / "Alert.json",
@@ -1244,9 +1287,14 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
                     del results[recipe]
                 state = "stopped"
         scope["progress"] = (plans, held.copy(), crashes.copy(), state)
+        marker = scope["output"] / "ScalarExposurePending.json"
+        pending = Load(marker) if state == "drained" and marker.exists() else None
         Summary(scope, plans, results, state)
-        if state == "drained" and not db.execute("select 1 from charge where status='charged' limit 1").fetchone():
-            (scope["output"] / "ScalarExposurePending.json").unlink(missing_ok=True)
+        if pending is not None:
+            with db:
+                db.execute("begin immediate")
+                if not db.execute("select 1 from charge where status='charged' limit 1").fetchone() and Load(marker) == pending:
+                    marker.unlink()
     if tickets and state == "capturing":
         Tickets(db, scope, plans, results)
 
@@ -1268,6 +1316,7 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
     scope["futures"], scope["result_lock"] = {}, RLock()
     with ThreadPoolExecutor(max_workers=1) as executor, closing(Ledger(scope)) as db:
         scope["executor"] = executor
+        RecoverReceipts(db, scope)
         retry = Retire(db, scope, plans)
         plans = dict(sorted(plans.items(), key=lambda row: row[0] not in retry))
         held, crashes = Orphans(db, scope), {}
