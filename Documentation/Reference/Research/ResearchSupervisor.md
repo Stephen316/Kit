@@ -765,3 +765,5 @@ At d9e70c3a45 three symmetric boss controls decoded to 10 mm total
 and 5 mm on each side. At 88cf78ef75 the assembly placement audit
 matched two declared mate classes and retained one unresolved reference.
 Neither measurement establishes independent qualification or mate topology.
+
+Desktop workers [publish attachment markers atomically](../../Changes/Research/Supervisor/Catalogue/Scheduling/AtomicDesktopAttachment.md). An unsafe shutdown still requires owner recovery before resuming.

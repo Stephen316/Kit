@@ -18,7 +18,14 @@ if (Test-Path -LiteralPath (Join-Path $OutputDirectory "Unregistered-$OwnedPid")
     throw "Owned SOLIDWORKS automation unavailable owned_rot=575 rejected_calls=0 process_exited=False"
 }
 $Attached=@{ pid=$OwnedPid; nonce=$Nonce; created=$OwnedCreated }
-[IO.File]::WriteAllText((Join-Path $SessionDirectory 'Attached.json'),($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+$MarkerPath=Join-Path $SessionDirectory 'Attached.json'
+$PendingMarker=Join-Path $SessionDirectory ([IO.Path]::GetRandomFileName())
+try {
+    [IO.File]::WriteAllText($PendingMarker,($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+    [IO.File]::Move($PendingMarker,$MarkerPath)
+} finally {
+    [IO.File]::Delete($PendingMarker)
+}
 if (Test-Path -LiteralPath (Join-Path $OutputDirectory "Slow-$OwnedPid")) {
     $Deadline=[DateTime]::UtcNow.AddSeconds(40)
     while (-not (Test-Path -LiteralPath (Join-Path $OutputDirectory "Healthy-$OwnedPid"))) {

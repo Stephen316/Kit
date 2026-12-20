@@ -34,7 +34,14 @@ try {
     $Application=[SolidOwner]::AttachOwned($Native,$Executable.FullName,120,$AttachWatch.Callback)
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed after attachment" }
     $Attached=@{ pid=$OwnedPid; nonce=$Nonce; created=$Native.StartTime.ToUniversalTime().ToFileTimeUtc() }
-    [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Attached.json'),($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+    $MarkerPath=Join-Path $SessionDirectory 'Attached.json'
+    $PendingMarker=Join-Path $SessionDirectory ([IO.Path]::GetRandomFileName())
+    try {
+        [IO.File]::WriteAllText($PendingMarker,($Attached | ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
+        [IO.File]::Move($PendingMarker,$MarkerPath)
+    } finally {
+        [IO.File]::Delete($PendingMarker)
+    }
     $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign,$SessionDirectory)
     $Result['nonce']=$Nonce
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Native.json'),($Result | ConvertTo-Json -Depth 20 -Compress),[Text.UTF8Encoding]::new($false))
