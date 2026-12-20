@@ -25,9 +25,16 @@ public sealed partial class SolidWorksCapture
         string Result="not called";
         try {
             Check(Sketch!=null,"Sketch is not active");
-            if(UnmarkedSegments.HasValue)
-                Check(Picks.Length==UnmarkedSegments.Value && Picks.All(Pick=>Pick.mark==0 &&
+            if(UnmarkedSegments.HasValue) {
+                Check(Picks.Length==UnmarkedSegments.Value && Picks.All(Pick=>
                     Pick.type==swSelectType_e.swSelSKETCHSEGS),"Unexpected sketch segment selection");
+                for(int Index=1;Index<=Picks.Length;Index++) {
+                    if(Selection.GetSelectedObjectMark(Index)!=0)
+                        Check(Selection.SetSelectedObjectMark(Index,0,(int)swSelectionMarkAction_e.swSelectionMarkSet),
+                            "Set unmarked sketch segment selection");
+                    Check(Selection.GetSelectedObjectMark(Index)==0,"Sketch segment selection mark differs");
+                }
+            }
             var Value=Invoke();
             object Returned=Value;
             Result=Returned==null?"null":Returned is bool?Returned.ToString():
