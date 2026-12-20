@@ -24,7 +24,7 @@ public sealed partial class SolidWorksCapture
         {"InsertRuledSurfaceFromEdge2",typeof(IFeatureManager)}, {"InsertFlattenSurface2",typeof(IFeatureManager)},
         {"InsertSewRefSurface",typeof(IFeatureManager)}, {"FeatureCutThicken",typeof(IFeatureManager)},
         {"InsertCutSurface",typeof(IModelDoc2)}, {"InsertProjectedSketch2",typeof(IModelDoc2)},
-        {"InsertSplitLineProject",typeof(IModelDoc2)}
+        {"InsertSplitLineProject",typeof(IModelDoc2)}, {"FeatureFillPattern",typeof(IFeatureManager)}
     };
 
     static MethodInfo InsertMethod(Dictionary<string,object> Op)
