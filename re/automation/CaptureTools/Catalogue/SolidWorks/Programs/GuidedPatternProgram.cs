@@ -98,7 +98,7 @@ public sealed partial class SolidWorksCapture
         string Method=TextValue(MapValue(Program["operation"]),"method"); var Owner=GuidedPatternOwner(Tree,"GuidedPatternFeature",Feature=>Feature.GetTypeName2()==(Method=="curve"?"CurvePattern":Method=="sketch"?"SketchPattern":"TablePattern")); var Seed=GuidedPatternOwner(Tree,"PatternSeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2);
         var SeedProfile=GuidedPatternOwner(Tree,"PatternSeedProfile",Feature=>Feature.GetSpecificFeature2() is ISketch); var SeedSketch=NativeCast<ISketch>(SeedProfile.GetSpecificFeature2());
         var SeedData=Seed.GetDefinition() as IExtrudeFeatureData2; Check(SeedData!=null && SeedData.AccessSelections(Document,null),"Access patterned seed feature");
-        try { Reading["pattern_seed"]=Row("type",Seed.GetTypeName2(),"depth_m",SeedData.GetDepth(true),"end_condition",SeedData.GetEndCondition(true),
+        try { Reading["pattern_seed"]=Row("type",Seed.GetTypeName2()=="ICE"?Seed.GetTypeName():Seed.GetTypeName2(),"depth_m",SeedData.GetDepth(true),"end_condition",SeedData.GetEndCondition(true),
             "profile_fully_defined",SeedSketch.GetConstrainedStatus()==3,"profile",Array(SeedSketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }
         finally { SeedData.ReleaseSelectionAccess(); }
         if(Method=="curve") {
