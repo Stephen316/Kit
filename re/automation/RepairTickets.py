@@ -94,7 +94,12 @@ def NativeFailure(case_folder):
         return None, None
     paths = sorted(case_folder.glob("*-timings.json"), key=lambda path: path.stat().st_mtime_ns, reverse=True)
     for path in paths:
-        timing = Read(path, {})
+        try:
+            timing = Read(path, {})
+        except ValueError:
+            continue
+        if not isinstance(timing, dict):
+            continue
         if timing.get("completed") is False and timing.get("failure"):
             return timing.get("failed_stage"), timing["failure"]
     return None, None
