@@ -67,10 +67,14 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
         return Data;
     }
-    IFeature InsertBoundary(IModelDoc2 Document,Func<IFeature> Insert,string ExpectedType,string Context)
+    IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context)
     {
+        Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
+        string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
+        bool Solid=Type!=2;
         var Before=new HashSet<int>(Features(Document).Select(Item=>Item.GetID()));
-        var Returned=Insert();
+        var Returned=Document.FeatureManager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,false,true,false,
+            0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
         var Added=Features(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(Item=>Item.GetTypeName2()==ExpectedType).ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(Returned==null?"null":Returned.GetID().ToString())
@@ -244,12 +248,8 @@ public sealed partial class SolidWorksCapture
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
-        string ExpectedType=Cut?"NetBlendCut":"NetBlend";
-        var FeaturesManager=Document.FeatureManager;
-        var Feature=InsertBoundary(Document,()=>FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
-            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational),ExpectedType,Call);
+        var Feature=InsertBoundary(Document,Type,2,0,Call);
         var Data=BoundaryDefinition(Document,Feature,Call);
-        Check(Feature.GetTypeName2()==ExpectedType,"Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
