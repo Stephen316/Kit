@@ -495,6 +495,14 @@ KSketchBuilders = {
         "written_edit": None,
         "written_recipe_sha256": "9a5fe5b0e58165f484300edac32e53bed166b09dfb56fefc895bcb95506e0656",
     },
+    "parallelogram-width": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"width_mm": 30}, "units": {"width_mm": "mm"},
+        "domains": {"width_mm": (10.0, 60.0)}, "native_fields": {"width_mm": ("RecipeProfile", "profile.width_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("width_mm", 40), "written_recipe_sha256": "43bd968675b0434bf74680f3044409909b32394941007ce9cdf19cbd1d32a80a",
+    },
     "parallelogram": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

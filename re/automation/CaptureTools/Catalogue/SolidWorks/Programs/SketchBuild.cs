@@ -520,6 +520,22 @@ public sealed partial class SolidWorksCapture
                 double Cos=Math.Cos(Math.PI/6), Sin=Math.Sin(Math.PI/6);
                 SketchChain(Document,new[]{new[]{-15*Cos+5*Sin,-15*Sin-5*Cos},new[]{15*Cos+5*Sin,15*Sin-5*Cos},
                     new[]{15*Cos-5*Sin,15*Sin+5*Cos},new[]{-15*Cos-5*Sin,-15*Sin+5*Cos}},true);
+            } else if(Recipe=="parallelogram-width") {
+                double Width=Millimetres(Params,"width_mm");
+                var A=SketchInterface<ISketchLine>(ExactLine(Document,0,0,Width,0));
+                var B=SketchInterface<ISketchLine>(ExactLine(Document,Width,0,Width+.010,.020));
+                var C=SketchInterface<ISketchLine>(ExactLine(Document,Width+.010,.020,.010,.020));
+                var D=SketchInterface<ISketchLine>(ExactLine(Document,.010,.020,0,0));
+                SketchAnchor(Document,A.IGetStartPoint2());
+                SketchRelation(Document,"sgFIXED",D.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",A.IGetEndPoint2(),B.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),D.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",D.IGetEndPoint2(),A.IGetStartPoint2());
+                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
+                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)C);
+                SketchRelation(Document,"sgPARALLEL",(ISketchSegment)B,(ISketchSegment)D);
+                EdgeDimension(Document,(ISketchSegment)A,"width_mm",Width);
             } else {
                 Check(Recipe=="parallelogram","Unbound native sketch recipe");
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);

@@ -61,6 +61,7 @@ public sealed partial class SolidWorksCapture
         {"sketch-construction",new string[0]},
         {"three-point-corner-rectangle",new string[0]},
         {"three-point-center-rectangle",new string[0]},
+        {"parallelogram-width",new[]{"width_mm"}},
         {"parallelogram",new string[0]},
         {"perimeter-circle-radius",new[]{"radius_mm"}},
         {"perimeter-circle",new string[0]},
@@ -116,6 +117,7 @@ public sealed partial class SolidWorksCapture
         {"sketch-construction","ef4ccaf74962bcc1d1a046055191ca3c3ec7c68f6d4a5c433446ed87cd6452ca"},
         {"three-point-corner-rectangle","bddcfde9df356ca5dde23d670291e8d355d7b7d32159a6d06e7a198355640db2"},
         {"three-point-center-rectangle","9a5fe5b0e58165f484300edac32e53bed166b09dfb56fefc895bcb95506e0656"},
+        {"parallelogram-width","43bd968675b0434bf74680f3044409909b32394941007ce9cdf19cbd1d32a80a"},
         {"parallelogram","e9dc9421ec7c226717f45e224eb7c2482213848c64c071318228500067b7b44e"},
         {"perimeter-circle-radius","2f2c3275506bbf05df017d3b80cfae99f38b5b28fda8dd64777845b609a5b2d5"},
         {"perimeter-circle","573fba4822cb84c2e285901695d4e108a7d573bda9100298847481779fc07c31"},
@@ -152,6 +154,7 @@ public sealed partial class SolidWorksCapture
         if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
         if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
+        if(Recipe=="parallelogram-width") Check(NumberValue(Params,"width_mm")>=10 && NumberValue(Params,"width_mm")<=60,"Parallelogram width outside supported domain");
         if(Recipe=="centerpoint-straight-slot-width") Check(NumberValue(Params,"width_mm")>=2 && NumberValue(Params,"width_mm")<=20,"Centerpoint slot width outside supported domain");
         if(Recipe=="perimeter-circle-radius") Check(NumberValue(Params,"radius_mm")>=2 && NumberValue(Params,"radius_mm")<=40,"Circle radius outside supported domain");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");

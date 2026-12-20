@@ -234,9 +234,10 @@ def SketchGeometry(Recipe, Params):
             True,
         )
         Area, Regions = 300, 1
-    elif Recipe == "parallelogram":
-        Chain([(0, 0), (30, 0), (40, 20), (10, 20)], True)
-        Area, Regions = 600, 1
+    elif Recipe in ("parallelogram", "parallelogram-width"):
+        Width = Params["width_mm"] if Recipe == "parallelogram-width" else 30
+        Chain([(0, 0), (Width, 0), (Width + 10, 20), (10, 20)], True)
+        Area, Regions = 20 * Width, 1
     elif Recipe in ("perimeter-circle", "perimeter-circle-radius"):
         Radius = Params["radius_mm"] if Recipe == "perimeter-circle-radius" else 10
         Arc((0, 0), (Radius, 0), (Radius, 0), Radius, 2 * pi, True)

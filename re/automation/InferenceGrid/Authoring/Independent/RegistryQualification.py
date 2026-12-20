@@ -524,7 +524,10 @@ def Truth(recipe, reading):
     if bindings is None:
         return MeasuredControls(fields, reading)
     if isinstance(bindings, dict):
-        return {k: v["value"] for k, v in bindings.items()}
+        from CaptureTools.Catalogue.SolidWorks.SketchControlMeasures import CheckControls
+        values = {k: v["value"] for k, v in bindings.items()}
+        CheckControls(recipe, reading, values)
+        return values
     units = KRecipeBuilders[recipe]["units"]
     return {row["name"]: row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
             for row in bindings if row.get("name") in units and row.get("driven_state") == 2}
@@ -869,7 +872,7 @@ def Structure(scope, recipe, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 

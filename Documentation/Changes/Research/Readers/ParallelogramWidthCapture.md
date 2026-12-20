@@ -1,0 +1,7 @@
+﻿# Driving parallelogram width research capture
+
+The SOLIDWORKS research catalogue adds `parallelogram-width`, a separate XY sketch recipe with one driving horizontal width dimension. The initial vertices are (0, 0), (width, 0), (width + 10, 20), and (10, 20) mm. Width accepts 10–60 mm, defaults to 30 mm, and edits the default to 40 mm. The existing fixed `parallelogram` retains its original recipe identity.
+
+The candidate anchors the origin and upper-left vertex, joins the edges and applies horizontal and parallel relations. The existing measurement and checker paths compare all reopened edges and the section area against the requested case. Capture and edit controls through the regular catalogue workflow with an isolated output directory and pinned checkout. These are research cases and do not establish native conversion acceptance or a reader decoding rule.
+
+Offline verification compiled cases at 10, 30, 57, and 60 mm, checked that each receives a distinct in-domain edit, and rejected 9 and 61 mm. Retained fixed parallelogram, fixed slot, fixed circle and parabola cases compiled unchanged. The full authoring source set, including staged C# files, compiled against the installed interop assemblies; the C# configuration validator accepted all four compiled cases and rejected 9 and 61 mm. The installed API reference lists the parallel constraint. No SOLIDWORKS process was started. Native authoring, constraint solving, reopen measurements, and checker results remain unverified.

@@ -180,6 +180,8 @@ def CheckRegions(Sketch, Expected):
 
 
 def CheckSketch(CaseValue, Observed):
+    from CaptureTools.Catalogue.SolidWorks.SketchControlMeasures import CheckControls
+    CheckControls(CaseValue["recipe"], Observed, CaseValue["parameters"])
     Expected = SketchGeometry(CaseValue["recipe"], CaseValue["parameters"])
     if (
         Observed["body_count"] != 0

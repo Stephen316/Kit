@@ -954,6 +954,34 @@
       "variations": []
     },
     {
+      "id": "parallelogram-width",
+      "name": "Parallelogram with driving width",
+      "entries": {
+        "solidworks": [
+          "family:sketchlines:parallelogram"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parallelogram through (0, 0), (width_mm, 0), (width_mm + 10, 20) and (10, 20). Anchor the origin and upper-left vertex and dimension the horizontal edge."
+      ],
+      "parameters": {
+        "width_mm": 30
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure all reopened edges, vertex locations, area, and the driving width dimension."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "width_mm",
+        "value": 40,
+        "volume_mm3": null
+      }
+    },
+    {
       "id": "polygon",
       "name": "Inscribed hexagon",
       "entries": {
