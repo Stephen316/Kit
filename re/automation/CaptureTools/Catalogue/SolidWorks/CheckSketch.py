@@ -274,6 +274,9 @@ def CheckSketch(CaseValue, Observed):
         <= {dumps(E["id"], sort_keys=True) for R in Sketch["relations"] if R["type"] == 17 for E in R["entities"]}
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
+    if CaseValue["recipe"] in ("sk-rectangle-circles-independent", "sk-rectangle-circles-lines"):
+        if any(Relation["type"] == 57 for Relation in Sketch["relations"]):
+            raise ValueError("independent circles acquired a native pattern relation")
     if CaseValue["recipe"] in ("sk-circular-pattern", "sk-linear-pattern"):
         Patterned = [R for R in Sketch["relations"] if R["type"] == 57]
         Ids = {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}

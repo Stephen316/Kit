@@ -11,7 +11,9 @@ from json import loads
 from pathlib import Path
 
 from InferenceGrid.Authoring.ReadCases import MakeCase
-from InferenceGrid.FeatureSpecs import SpecFor, UniqueFields
+from InferenceGrid.FeatureSpecs import SpecFor, UniqueFields, ReadSpecs, SpecPath
+from InferenceGrid.Authoring import ReadCases
+from InferenceGrid import FeatureSpecs
 from Records import digest
 
 
@@ -57,6 +59,13 @@ def RecipeBinding(Application, Aliases, RecipeKey):
 def PlanRecipes(SourceRoot, Catalogues):
     SourceName = "re/automation/FeatureRecipeSpecs.json"
     Raw, Pin = SourcePin(SourceRoot, SourceName)
+    if (Path(SourceRoot).resolve() != Path(ReadCases.__file__).resolve().parents[4]
+            or Path(SourceRoot).resolve() != Path(FeatureSpecs.__file__).resolve().parents[3]
+            or (Path(SourceRoot) / SourceName).resolve() != SpecPath.resolve()):
+        raise ValueError("campaign source root differs from loaded executor")
+    Specs = ReadSpecs()
+    if Specs["source_sha256"] != Pin["sha256"]:
+        raise ValueError("campaign source changed since executor validation")
     Written = loads(Raw, object_pairs_hook=UniqueFields)
     if (
         not isinstance(Written, dict)
@@ -67,7 +76,18 @@ def PlanRecipes(SourceRoot, Catalogues):
         or not isinstance(Written.get("conventions"), list)
     ):
         raise ValueError("unsupported campaign recipe specification")
-    Entries, Pins, Unmapped = {}, {SourceName: Pin}, {}
+    Routing = {
+        "version": 1,
+        "declarations": [
+            [Application, Key, Primary, sorted(Controls)]
+            for (Application, Key), (Primary, Controls) in sorted(FeatureSpecs.RoutingGroups.items())
+        ],
+        "selection": [
+            [Application, Key, Identity]
+            for (Application, Key), Identity in sorted(Specs["app_index"].items())
+        ],
+    }
+    Entries, Pins, Unmapped = {}, {SourceName: Pin, "routing": {"version": Routing["version"], "sha256": digest(Routing)}}, {}
     Seen = set()
     for Row in Written["recipes"]:
         if (
@@ -93,7 +113,8 @@ def PlanRecipes(SourceRoot, Catalogues):
                 not isinstance(FeatureKey, str) for FeatureKey in AppEntries
             ):
                 raise ValueError("recipe application entries must be feature labels")
-            Aliases = sorted(Selected.intersection(AppEntries))
+            Aliases = sorted(Key for Key in Selected.intersection(AppEntries)
+                             if Specs["app_index"].get((Application, Key)) == Row["id"])
             if not Aliases:
                 continue
             if Covered.intersection(Aliases):

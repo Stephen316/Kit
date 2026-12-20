@@ -7,6 +7,20 @@
 # to you under it immediately and permanently.
 
 KSketchBuilders = {
+    "sk-rectangle-circles-independent": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "b4516466d060b83d417506d13e248c33840dc5dd1f0a0a6904c7ce2d97a9b9af",
+    },
+    "sk-rectangle-circles-lines": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": None, "written_recipe_sha256": "66d6f1df5fa3520e009040b3ba6a9a7af28b23f9535532cca5c02d078af02767",
+    },
     "sketch-3d": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

@@ -9,6 +9,7 @@
 import argparse
 import ast
 from functools import cache
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -170,7 +171,9 @@ def ReadExpectation(Identity, Expected, Seed):
         raise ValueError(f"recipe {Identity} has an unknown volume effect")
     if not isinstance(Expected["check"], str) or not Expected["check"].strip():
         raise ValueError(f"recipe {Identity} must state what to measure")
-    Value = OptionalVolume(Expected["volume_mm3"])
+    if "volume_mm3" not in Expected and Identity not in {"chamfer-distance-study-first", "chamfer-distance-study-second"}:
+        raise ValueError(f"recipe {Identity} needs an explicit volume expectation")
+    Value = OptionalVolume(Expected.get("volume_mm3"))
     Base = None if Seed is None else Seed["volume_value_mm3"]
     if Value is not None and Base is not None:
         Relation = {
@@ -197,8 +200,20 @@ def ReadEdit(Identity, Edit, Parameters):
     return {**Edit, "volume_value_mm3": OptionalVolume(Edit["volume_mm3"])}
 
 
-# every catalogue entry belongs to at most one recipe so plans cannot disagree
-def ReadEntries(Recipe, Index):
+# Declared non-routing recipes remain available to explicit research workflows.
+RoutingGroups = {
+    ("solidworks", "family:sketchlines:parallelogram"): ("parallelogram", {"parallelogram-width"}),
+    ("solidworks", "family:sketchconics:perimeter-circle"): ("perimeter-circle", {"perimeter-circle-radius"}),
+    ("solidworks", "family:sketchconics:partial-ellipse"): ("partial-ellipse", {"partial-ellipse-major", "partial-ellipse-seam"}),
+    ("solidworks", "family:sketchconics:parabola"): ("parabola", {"parabola-focus-3", "parabola-focus-7"}),
+    ("solidworks", "family:sketchslots:centerpoint-straight-slot"): ("centerpoint-straight-slot", {"centerpoint-straight-slot-width"}),
+    ("solidworks", "family:chamfer:distance-distance-chamfer"): ("chamfer-distance-distance", {"chamfer-distance-study-first", "chamfer-distance-study-second"}),
+    ("fusion", "api:adsk.fusion.ChamferFeature"): ("chamfer-distance-distance", {"chamfer-distance-study-first", "chamfer-distance-study-second"}),
+    ("solidworks", "family:sketchpattern:circular-sketch-pattern"): ("sk-circular-pattern", {"sk-rectangle-circles-independent", "sk-rectangle-circles-lines"}),
+}
+
+
+def ReadEntries(Recipe, Groups):
     Entries = Recipe["entries"]
     if not isinstance(Entries, dict) or not set(Entries) <= set(Applications):
         raise ValueError(f"recipe {Recipe['id']} has invalid application entries")
@@ -206,13 +221,35 @@ def ReadEntries(Recipe, Index):
     for Application, Keys in Entries.items():
         if not isinstance(Keys, list):
             raise ValueError(f"recipe {Recipe['id']} entries must be arrays")
+        Seen = set()
         for Key in Keys:
-            if label(Key) in Index:
-                raise ValueError(f"catalogue entry {Key} has more than one recipe")
-            Index[Key] = Recipe["id"]
+            Key = label(Key)
+            if Key in Seen:
+                raise ValueError(f"recipe {Recipe['id']} repeats entry {Key}")
+            Seen.add(Key)
+            Groups.setdefault((Application, Key), set()).add(Recipe["id"])
             Count += 1
     if not Count:
         raise ValueError(f"recipe {Recipe['id']} covers no catalogue entry")
+
+
+def ResolveEntries(Groups):
+    Index, AppIndex = {}, {}
+    for (Application, Key), Identities in Groups.items():
+        Declaration = RoutingGroups.get((Application, Key))
+        if Declaration is not None:
+            Primary, Controls = Declaration
+            if Primary not in Identities or not Identities <= Controls | {Primary}:
+                raise ValueError(f"undeclared or missing routing identity for {Application} {Key}: {sorted(Identities)}")
+        elif len(Identities) == 1:
+            Primary = next(iter(Identities))
+        else:
+            raise ValueError(f"undeclared ambiguous recipe for {Application} {Key}: {sorted(Identities)}")
+        AppIndex[(Application, Key)] = Primary
+        if Key in Index and Index[Key] != Primary:
+            raise ValueError(f"feature {Key} routes differently across applications")
+        Index[Key] = Primary
+    return Index, AppIndex
 
 
 # reviewed executable routes must point at the same paired recipe as their written entry
@@ -244,23 +281,37 @@ def ReadSpecs(ValidateRoutes=True):
         raise ValueError("unsupported recipe specification schema")
     Seeds = ReadSeeds(Root)
     Pairs = PairIdentities()
-    Recipes, Index = {}, {}
+    Recipes, Groups = {}, {}
     for Recipe in Root["recipes"]:
         Value = ReadRecipe(Recipe, Seeds, Pairs)
         if Value["id"] in Recipes:
             raise ValueError(f"recipe {Value['id']} is repeated")
-        ReadEntries(Value, Index)
+        ReadEntries(Value, Groups)
         Recipes[Value["id"]] = Value
+    Index, AppIndex = ResolveEntries(Groups)
     if ValidateRoutes:
         CheckRoutes(Recipes, Index)
-    return {"root": Root, "seeds": Seeds, "recipes": Recipes, "index": Index}
+    return {
+        "root": Root, "seeds": Seeds, "recipes": Recipes, "index": Index,
+        "app_index": AppIndex, "source_sha256": sha256(Raw).hexdigest(),
+    }
 
 
 # catalogue planners ask for the recipe identity of one entry
-def SpecFor(Key):
+def SpecFor(Key, RecipeId=None, Application=None):
     Specs = ReadSpecs()
-    Identity = Specs["index"].get(Key)
-    return None if Identity is None else Specs["recipes"][Identity]
+    if RecipeId is None:
+        Identity = Specs["index"].get(Key)
+        return None if Identity is None else Specs["recipes"][Identity]
+    if not isinstance(RecipeId, str) or not RecipeId:
+        raise ValueError("recipe selector must be a non-empty recipe identity")
+    Group = RoutingGroups.get((Application, Key))
+    if Application != "solidworks" or not Key.startswith("family:sketch") or not Group or RecipeId not in Group[1]:
+        raise ValueError("explicit selection requires a registered SOLIDWORKS sketch control")
+    Recipe = Specs["recipes"].get(RecipeId)
+    if Recipe is None or Key not in Recipe.get("entries", {}).get(Application, ()):
+        raise ValueError("recipe selector does not belong to the requested feature and application")
+    return Recipe
 
 
 # the readable form expands the seed so one entry can be authored on its own

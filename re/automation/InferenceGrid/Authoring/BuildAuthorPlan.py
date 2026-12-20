@@ -51,6 +51,14 @@ def BuildAuthorPlan(
         if documents:
             continue
         Entry = Features[Application][Selection["feature"]]
+        # Independent circles exercise false positives and never prove a pattern was decoded.
+        if CaseValue["recipe"] in ("sk-rectangle-circles-independent", "sk-rectangle-circles-lines"):
+            Controls = Entry.setdefault("control_samples", [])
+            if Identity not in Controls:
+                Controls.append(Identity)
+            if Entry["status"] != "planned":
+                Entry["status"] = "control_only"
+            continue
         if Entry["status"] != "planned":
             Entry.update(status="planned", samples=[])
         if Identity not in Entry["samples"]:

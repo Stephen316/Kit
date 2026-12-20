@@ -62,6 +62,15 @@ def SketchGeometry(Recipe, Params):
         Area,Regions=Base*Height/2,1
     elif Recipe == "sk-segment":
         Chain([(0,0),(10,0),(20,0),(30,0)])
+    elif Recipe in ("sk-rectangle-circles-independent", "sk-rectangle-circles-lines"):
+        Corners=[(0,0),(30,0),(30,20),(0,20)]
+        for X,Y in Corners:
+            Arc((X,Y),(X+2,Y),(X+2,Y),2,2*pi,True)
+        if Recipe == "sk-rectangle-circles-lines":
+            Chain(Corners,True)
+            Area,Regions=600+12*pi,9
+        else:
+            Area,Regions=16*pi,4
     elif Recipe == "sk-circular-pattern":
         for Index in range(6):
             Angle=Index*pi/3; Center=(10*cos(Angle),10*sin(Angle))

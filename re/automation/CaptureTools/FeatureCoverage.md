@@ -6,8 +6,8 @@ Before counts the existing builders. After includes the configured insert recipe
 
 | Registry | Recipes | Covered | Uncovered | Not applicable |
 | --- | ---: | ---: | ---: | ---: |
-| Before | 177 | 65 | 124 | 81 |
-| After | 196 | 80 | 109 | 81 |
+| Before | 179 | 65 | 124 | 81 |
+| After | 198 | 80 | 109 | 81 |
 
 ## Covered
 
@@ -76,7 +76,7 @@ Before counts the existing builders. After includes the configured insert recipe
 - `CompositeCurve` — `curve-composite`
 - `Helix` — `curve-helix`, `curve-spiral`
 - `PLine` — `split-line-projected`
-- `ProfileFeature` — `center-rectangle`, `centerline`, `centerpoint-arc`, `centerpoint-arc-slot`, `centerpoint-straight-slot`, `centerpoint-straight-slot-width`, `dim-angular`, `dim-arc-length`, `dim-driven`, `dim-linked`, `dim-ordinate`, `dim-radius`, `dim-tolerance`, `ellipse`, `line`, `midpoint-line`, `parabola`, `parabola-focus-3`, `parabola-focus-7`, `parallelogram`, `parallelogram-width`, `partial-ellipse`, `partial-ellipse-major`, `partial-ellipse-seam`, `perimeter-circle`, `perimeter-circle-radius`, `polygon`, `rel-along-axis`, `rel-coincident`, `rel-collinear`, `rel-concentric`, `rel-equal`, `rel-equal-curvature`, `rel-fixed`, `rel-horizontal`, `rel-midpoint`, `rel-normal`, `rel-parallel`, `rel-perpendicular`, `rel-pierce`, `rel-symmetric`, `rel-tangent`, `rel-vertical`, `sk-chamfer`, `sk-circular-pattern`, `sk-convert`, `sk-copy`, `sk-dynamic-mirror`, `sk-extend`, `sk-fillet`, `sk-linear-pattern`, `sk-mirror`, `sk-move`, `sk-path`, `sk-rotate`, `sk-scale`, `sk-segment`, `sk-split`, `sk-trim`, `sketch-closed`, `sketch-construction`, `sketch-multi`, `sketch-on-face`, `sketch-open`, `sketch-planar`, `sketch-point`, `spline`, `straight-slot`, `tangent-arc`, `three-point-arc`, `three-point-arc-slot`, `three-point-center-rectangle`, `three-point-corner-rectangle`
+- `ProfileFeature` — `center-rectangle`, `centerline`, `centerpoint-arc`, `centerpoint-arc-slot`, `centerpoint-straight-slot`, `centerpoint-straight-slot-width`, `dim-angular`, `dim-arc-length`, `dim-driven`, `dim-linked`, `dim-ordinate`, `dim-radius`, `dim-tolerance`, `ellipse`, `line`, `midpoint-line`, `parabola`, `parabola-focus-3`, `parabola-focus-7`, `parallelogram`, `parallelogram-width`, `partial-ellipse`, `partial-ellipse-major`, `partial-ellipse-seam`, `perimeter-circle`, `perimeter-circle-radius`, `polygon`, `rel-along-axis`, `rel-coincident`, `rel-collinear`, `rel-concentric`, `rel-equal`, `rel-equal-curvature`, `rel-fixed`, `rel-horizontal`, `rel-midpoint`, `rel-normal`, `rel-parallel`, `rel-perpendicular`, `rel-pierce`, `rel-symmetric`, `rel-tangent`, `rel-vertical`, `sk-chamfer`, `sk-circular-pattern`, `sk-convert`, `sk-copy`, `sk-dynamic-mirror`, `sk-extend`, `sk-fillet`, `sk-linear-pattern`, `sk-mirror`, `sk-move`, `sk-path`, `sk-rectangle-circles-independent`, `sk-rectangle-circles-lines`, `sk-rotate`, `sk-scale`, `sk-segment`, `sk-split`, `sk-trim`, `sketch-closed`, `sketch-construction`, `sketch-multi`, `sketch-on-face`, `sketch-open`, `sketch-planar`, `sketch-point`, `spline`, `straight-slot`, `tangent-arc`, `three-point-arc`, `three-point-arc-slot`, `three-point-center-rectangle`, `three-point-corner-rectangle`
 - `RefCurve` — `curve-project-face`, `curve-project-plane-a`, `curve-project-plane-b`, `curve-project-source-a`, `curve-project-source-b`
 - `RefPoint` — `ref-point`
 - `SketchBlockDef` — `sk-block-definition`

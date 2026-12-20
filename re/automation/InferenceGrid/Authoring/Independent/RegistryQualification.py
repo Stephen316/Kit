@@ -968,6 +968,7 @@ def Graph(pairs, snapshot):
 SKETCH_VARIANTS = (
     "partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam",
     "parabola", "parabola-focus-3", "parabola-focus-7",
+    "sk-rectangle-circles-independent", "sk-rectangle-circles-lines",
 )
 
 

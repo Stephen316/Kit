@@ -2,13 +2,13 @@
   "after": {
     "covered": 80,
     "not-applicable": 81,
-    "recipes": 196,
+    "recipes": 198,
     "uncovered": 109
   },
   "before": {
     "covered": 65,
     "not-applicable": 81,
-    "recipes": 177,
+    "recipes": 179,
     "uncovered": 124
   },
   "creation_members": {
@@ -5340,6 +5340,8 @@
         "sk-mirror",
         "sk-move",
         "sk-path",
+        "sk-rectangle-circles-independent",
+        "sk-rectangle-circles-lines",
         "sk-rotate",
         "sk-scale",
         "sk-segment",

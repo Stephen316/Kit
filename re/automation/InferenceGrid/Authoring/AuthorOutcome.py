@@ -87,7 +87,13 @@ def AuthorOutcome(Directory, PlanValue, Submissions, Failures):
     Failed = bool(Failures) or any(
         Value["status"] == "failed" for Value in Samples.values()
     )
-    Complete = not PlanValue.get("document_demonstrators") and all(
+    ControlsRead = all(
+        Samples.get(Identity, {}).get("status") == "read"
+        for Features in PlanValue["features"].values()
+        for Entry in Features.values()
+        for Identity in Entry.get("control_samples", [])
+    )
+    Complete = ControlsRead and not PlanValue.get("document_demonstrators") and all(
         set(CountValue) <= {"read", "not_selected"}
         for CountValue in CountsValue.values()
     )

@@ -13,6 +13,8 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"sk-rectangle-circles-independent",new string[0]},
+        {"sk-rectangle-circles-lines",new string[0]},
         {"sk-mirror",new string[0]},
         {"sk-dynamic-mirror",new string[0]},
         {"sk-linear-pattern",new[]{"spacing_mm"}},
@@ -71,6 +73,8 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"sk-rectangle-circles-independent","b4516466d060b83d417506d13e248c33840dc5dd1f0a0a6904c7ce2d97a9b9af"},
+        {"sk-rectangle-circles-lines","66d6f1df5fa3520e009040b3ba6a9a7af28b23f9535532cca5c02d078af02767"},
         {"sk-mirror","bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009"},
         {"sk-dynamic-mirror","9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d"},
         {"sk-linear-pattern","ff576c169549e2948e9a2e91c4b1bd3191226e7fad86e99d5b151bc93dad6068"},

@@ -78,7 +78,7 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
         if (
             not isinstance(CaseValue, dict)
             or not {"application", "feature"} <= set(CaseValue)
-            or set(CaseValue) - {"application", "feature", "parameters", "options", "document_kind"}
+            or set(CaseValue) - {"application", "feature", "recipe_id", "parameters", "options", "document_kind"}
         ):
             raise ValueError("invalid catalogue authoring case fields")
         Application = CaseValue["application"]
@@ -96,7 +96,9 @@ def ReadOverrides(CasePath, Catalogues, ModeValue):
 
 # executable paired builders remain distinct from broader plain language recipe specifications
 def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
-    Written = SpecFor(FeatureKey)
+    if "recipe_id" in Overrides and (ModeValue != "qualification" or Overrides["recipe_id"] is None):
+        raise ValueError("explicit sketch control requires qualification mode and a recipe identity")
+    Written = SpecFor(FeatureKey, Overrides.get("recipe_id"), Application)
     RecipeKey = None if Written is None else Written.get("pair_recipe")
     if Written is not None and FeatureKey not in Written.get("entries", {}).get(
         Application, []
@@ -122,6 +124,7 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
         return {
             "application": Application,
             "feature": FeatureKey,
+            **({"recipe_id": Overrides["recipe_id"]} if "recipe_id" in Overrides else {}),
             "case": {"id": digest(CaseValue)[:16], **CaseValue},
         }
     if RecipeKey not in KRecipeModes[ModeValue]:
@@ -143,5 +146,6 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
     return {
         "application": Application,
         "feature": FeatureKey,
+        **({"recipe_id": Overrides["recipe_id"]} if "recipe_id" in Overrides else {}),
         "case": {"id": digest(CaseValue)[:16], **CaseValue},
     }

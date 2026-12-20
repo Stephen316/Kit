@@ -224,3 +224,10 @@ and the [projection failure](../../Gotchas/Research/Recipes/Readback/SketchProje
 For circular arcs, keep the measured midpoint and length for the
 [arc sweep check](../../Changes/Research/Capture/SolidWorks/ArcSweep.md).
 See [complementary arcs](../../Gotchas/Research/Recipes/Readback/ComplementaryArcs.md).
+
+## Independent sketch controls
+
+Use [explicit sketch controls](../../Changes/Research/Capture/SolidWorks/SketchControlRouting.md)
+for qualification cases that share a feature with a primary recipe.
+See [shared feature keys](../../Gotchas/Research/Recipes/Readback/SharedFeatureKeys.md)
+before resuming an older campaign.

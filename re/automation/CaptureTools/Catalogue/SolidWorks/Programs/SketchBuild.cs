@@ -193,6 +193,14 @@ public sealed partial class SolidWorksCapture
                     && OptionalSketchInterface<ISketchLine>(Segment)!=null && Math.Abs(Segment.GetLength()-ExpectedLength)<1e-8),
                     "Segment operation must produce three equal lines");
                 foreach(var Segment in Segments) SketchRelation(Document,"sgFIXED",Segment);
+            } else if(Recipe=="sk-rectangle-circles-independent" || Recipe=="sk-rectangle-circles-lines") {
+                var Corners=new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{30.0,20.0},new[]{0.0,20.0}};
+                foreach(var Point in Corners) {
+                    var Circle=Manager.CreateCircleByRadius(Point[0]*.001,Point[1]*.001,0,.002);
+                    Check(Circle!=null,"Create independent corner circle");
+                    SketchRelation(Document,"sgFIXED",Circle);
+                }
+                if(Recipe=="sk-rectangle-circles-lines") SketchChain(Document,Corners,true);
             } else if(Recipe=="sk-circular-pattern") {
                 var Source=Manager.CreateCircleByRadius(.010,0,0,.002);
                 Check(Source!=null,"Create circular pattern seed");

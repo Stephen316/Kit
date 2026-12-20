@@ -36,6 +36,7 @@ def ExpandCaseGrid(Selected, ModeValue, GridValue):
                         Selection["application"],
                         Selection["feature"],
                         {
+                            **({"recipe_id": Selection["recipe_id"]} if "recipe_id" in Selection else {}),
                             "parameters": {
                                 **CaseValue["parameters"],
                                 NameValue: Changed,

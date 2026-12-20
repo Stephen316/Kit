@@ -7048,6 +7048,48 @@
         "check": "Record body count, volume, centre of mass and the feature tree. Also record thickness, bend radius, K-factor and every bend."
       },
       "variations": []
+    },
+    {
+      "id": "sk-rectangle-circles-independent",
+      "name": "Independent circles at rectangle corners",
+      "entries": {
+        "solidworks": [
+          "family:sketchpattern:circular-sketch-pattern"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY create four independent nonconstruction circles of radius 2 mm at (0,0), (30,0), (30,20), (0,20); fix each circle individually. Create no lines."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record and compare every entity, construction flag, geometry and native fixed relation; distinguish four independently authored circles from a sketch pattern."
+      },
+      "variations": []
+    },
+    {
+      "id": "sk-rectangle-circles-lines",
+      "name": "Rectangle corners with independent circles and lines",
+      "entries": {
+        "solidworks": [
+          "family:sketchpattern:circular-sketch-pattern"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY create four independent nonconstruction circles of radius 2 mm at (0,0), (30,0), (30,20), (0,20); fix each circle individually. Create four nonconstruction lines between successive centres, including the closing edge; fix each line individually."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record and compare every entity, construction flag, geometry and native fixed relation; distinguish four independently authored circles from a sketch pattern."
+      },
+      "variations": []
     }
   ]
 }
