@@ -134,9 +134,8 @@ public sealed partial class SolidWorksCapture
             var Data=BoundaryDefinition(Document,Owner,"Measure boundary surface curves"); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=Array(Data.D1Curves); var Second=Array(Data.D2Curves);
-                Func<object,int[]> Matches=Item=>Profiles.Select((Profile,Index)=>Math.Max(app.IsSame(Item,Profile),Math.Max(app.IsSame(Item,Sketches[Index]),app.IsSame(Item,Segments[Index][0])))).ToArray();
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
-                    "d1_equalities",First.Select(Matches).ToArray(),"d2_equalities",Second.Select(Matches).ToArray(),"thin",Data.IsThinFeature());
+                    "d1_equalities",BoundaryProfileEqualities(First,Profiles),"d2_equalities",BoundaryProfileEqualities(Second,Profiles),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
         }
         return Reading;
