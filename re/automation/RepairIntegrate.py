@@ -107,6 +107,13 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 else:
                     ValidateDiff(tree, base, commit)
                     Git(tree, "cherry-pick", "--no-commit", commit)
+                    if Git(tree, "diff", "--cached", "--quiet", check=False).returncode == 0:
+                        Git(tree, "cherry-pick", "--abort", check=False)
+                        Git(tree, "reset", "--hard", owner)
+                        ready[identity] = {**row, "commit": owner, "repair_commit": commit}
+                        Ready(path, owner, ready, reader)
+                        Log(repairs, f"{identity} already present in {owner}")
+                        continue
                     Compile(tree, scratch, args.interop)
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                 Compare(baseline, replay, row["recipes"], count, coverage=row.get("kind") == "coverage")
