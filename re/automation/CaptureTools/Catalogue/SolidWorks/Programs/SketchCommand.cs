@@ -44,11 +44,25 @@ public sealed partial class SolidWorksCapture
         return RunSketchCommandCore(Document,Member,Invoke,Accepted,UnmarkedSegments,null,Arguments);
     }
 
-    T RunSketchCommand<T>(IModelDoc2 Document,SketchCommandRoster Roster,string Member,Func<T> Invoke,
+    T RunSketchCommand<T>(IModelDoc2 Document,ISketchSegment[] Segments,string Member,Func<T> Invoke,
         Func<T,bool> Accepted,params object[] Arguments)
     {
-        return RunSketchCommandCore(Document,Member,Invoke,Accepted,null,
-            ()=>VerifySketchCommandRoster(Document,Roster),Arguments);
+        var View=Document.IActiveView;
+        Check(View!=null,"Sketch command requires an active model view");
+        bool Graphics=View.EnableGraphicsUpdate;
+        var Manager=Document.SketchManager;
+        bool Previous=Manager.AddToDB;
+        try {
+            if(Previous) Manager.AddToDB=false;
+            View.EnableGraphicsUpdate=true;
+            View.Activate();
+            var Roster=SelectSketchSegments(Document,Segments);
+            return RunSketchCommandCore(Document,Member,Invoke,Accepted,null,
+                ()=>VerifySketchCommandRoster(Document,Roster),Arguments);
+        } finally {
+            try { View.EnableGraphicsUpdate=Graphics; }
+            finally { if(Previous) Manager.AddToDB=true; }
+        }
     }
 
     static T RunSketchCommandCore<T>(IModelDoc2 Document,string Member,Func<T> Invoke,Func<T,bool> Accepted,
@@ -131,7 +145,11 @@ public sealed partial class SolidWorksCapture
             && (Roster.Segments[Index].PickPoint==null || SketchCommandPointMatches(Pick.pick_point,Roster.Segments[Index].PickPoint))).All(Matches=>Matches))
             throw new InvalidOperationException("Final ordered sketch selection differs in "+Roster.Owner.Name+
                 " expected="+Json.Serialize(Roster.Segments)+" actual="+Json.Serialize(Actual));
-        return Actual;
+        var View=Document.IActiveView;
+        Check(View!=null && View.EnableGraphicsUpdate,"Sketch command requires an active graphics view");
+        return Row("application_visible",app.Visible,"document_visible",Document.Visible,
+            "graphics_update",View.EnableGraphicsUpdate,"add_to_db",Document.SketchManager.AddToDB,
+            "segments",Actual);
     }
 
     static double[] SketchCommandPickPoint(ISelectionMgr Selection,ISketch Sketch,int Index)
@@ -171,54 +189,62 @@ public sealed partial class SolidWorksCapture
         Check(Sketch!=null,"Sketch segment selection requires an active sketch");
         var Identities=Segments.Select(Segment=>new SketchCommandSegment(Segment)).ToArray();
         string SketchName=NativeCast<IFeature>(Sketch).Name;
-        bool Previous=Manager.AddToDB;
-        try {
-            if(Previous) Manager.AddToDB=false;
-            if(!Sketch.Is3D()) {
-                Document.ClearSelection2(true);
-                Manager.InsertSketch(true);
-                Check(Manager.ActiveSketch==null,"Close sketch before command selection");
-                Check(Document.Extension.SelectByID2(SketchName,"SKETCH",0,0,0,false,0,null,0),
-                    "Select sketch for command edit session");
-                Document.EditSketch();
-            }
-            var Current=Manager.ActiveSketch as ISketch;
-            Check(Current!=null && NativeCast<IFeature>(Current).Name==SketchName,
-                "Sketch segment selection changed owning sketch");
-            var Available=Array(Current.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
-            var Resolved=Identities.Select(Identity=> {
-                var Matches=Available.Where(Segment=>Segment.GetType()==Identity.Type
-                    && Json.Serialize(Segment.GetID())==Identity.Id).ToArray();
-                Check(Matches.Length==1,"Command segment identity must resolve uniquely in the active sketch");
-                return Matches[0];
-            }).ToArray();
+        if(!Sketch.Is3D()) {
             Document.ClearSelection2(true);
-            var Selection=(ISelectionMgr)Document.SelectionManager;
-            for(int Index=0;Index<Resolved.Length;Index++) {
-                var Segment=Resolved[Index];
-                string Name=Segment.GetName();
-                Check(!String.IsNullOrEmpty(Name),"Command sketch segment has no selection name");
-                Identities[Index].PickPoint=SketchSegmentPickPoint(Segment);
-                var Point=Identities[Index].PickPoint??new double[3];
-                Check(Document.Extension.SelectByID2(Name,"SKETCHSEGMENT",Point[0],Point[1],Point[2],Index!=0,0,null,0),
-                    "Select command sketch segment by name: "+Name);
-                var Selected=Selection.GetSelectedObject6(Index+1,-1) as ISketchSegment;
-                Check(Selection.GetSelectedObjectCount2(-1)==Index+1
-                    && Selection.GetSelectedObjectMark(Index+1)==0
-                    && Selected!=null && Selected.GetType()==Identities[Index].Type
-                    && Json.Serialize(Selected.GetID())==Identities[Index].Id
-                    && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName,
-                    "Command sketch segment selection identity differs: "+Name);
-                if(Identities[Index].PickPoint!=null) {
-                    var ModelPoint=Current.Is3D()?Point:Transform(Point,Current.ModelToSketchTransform.IInverse());
+            Manager.InsertSketch(true);
+            Check(Manager.ActiveSketch==null,"Close sketch before command selection");
+            Check(Document.Extension.SelectByID2(SketchName,"SKETCH",0,0,0,false,0,null,0),
+                "Select sketch for command edit session");
+            Document.EditSketch();
+        }
+        var Current=Manager.ActiveSketch as ISketch;
+        Check(Current!=null && NativeCast<IFeature>(Current).Name==SketchName,
+            "Sketch segment selection changed owning sketch");
+        var Available=Array(Current.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+        var Resolved=Identities.Select(Identity=> {
+            var Matches=Available.Where(Segment=>Segment.GetType()==Identity.Type
+                && Json.Serialize(Segment.GetID())==Identity.Id).ToArray();
+            Check(Matches.Length==1,"Command segment identity must resolve uniquely in the active sketch");
+            return Matches[0];
+        }).ToArray();
+        var View=Document.IActiveView;
+        Check(View!=null,"Reopened sketch requires an active model view");
+        View.Activate();
+        Document.ClearSelection2(true);
+        View.GraphicsRedraw(null);
+        var Selection=(ISelectionMgr)Document.SelectionManager;
+        for(int Index=0;Index<Resolved.Length;Index++) {
+            var Segment=Resolved[Index];
+            string Name=Segment.GetName();
+            Check(!String.IsNullOrEmpty(Name),"Command sketch segment has no selection name");
+            Identities[Index].PickPoint=SketchSegmentPickPoint(Segment);
+            var Point=Identities[Index].PickPoint;
+            var ModelPoint=Point==null?null:Current.Is3D()?Point:Transform(Point,Current.ModelToSketchTransform.IInverse());
+            var Data=Selection.CreateSelectData();
+            Check(Data!=null,"Create command segment selection data: "+Name);
+            Data.Mark=0;
+            if(ModelPoint!=null) {
+                Data.X=ModelPoint[0]; Data.Y=ModelPoint[1]; Data.Z=ModelPoint[2];
+            }
+            Check(Segment.Select4(Index!=0,Data),"Select command sketch segment with native pick data: "+Name);
+            var Selected=Selection.GetSelectedObject6(Index+1,-1) as ISketchSegment;
+            Check(Selection.GetSelectedObjectCount2(-1)==Index+1
+                && Selection.GetSelectedObjectMark(Index+1)==0
+                && Selected!=null && Selected.GetType()==Identities[Index].Type
+                && Json.Serialize(Selected.GetID())==Identities[Index].Id
+                && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName,
+                "Command sketch segment selection identity differs: "+Name);
+            if(Point!=null) {
+                var ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
+                if(!SketchCommandPointMatches(ActualPoint,Point)) {
                     Check(Selection.SetSelectionPoint2(Index+1,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]),
                         "Set command sketch segment model-space pick point: "+Name);
-                    var ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
-                    Check(SketchCommandPointMatches(ActualPoint,Point),"Command sketch segment pick point differs: "+Name
-                        +" expected="+Json.Serialize(Point)+" actual="+Json.Serialize(ActualPoint));
+                    ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
                 }
+                Check(SketchCommandPointMatches(ActualPoint,Point),"Command sketch segment pick point differs: "+Name
+                    +" expected="+Json.Serialize(Point)+" actual="+Json.Serialize(ActualPoint));
             }
-            return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities);
-        } finally { if(Previous) Manager.AddToDB=true; }
+        }
+        return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities);
     }
 }

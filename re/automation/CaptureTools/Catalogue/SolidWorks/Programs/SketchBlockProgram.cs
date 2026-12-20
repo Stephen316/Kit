@@ -39,8 +39,7 @@ public sealed partial class SolidWorksCapture
         Check(Manager.GetSketchBlockDefinitionCount()==0,"Expected an empty block definition roster");
         var AtOrigin=new[]{0.0,0.0,0.0};
         var Origin=NativeCast<MathPoint>(math.CreatePoint(AtOrigin));
-        var Roster=SelectSketchSegments(Document,Edges);
-        var Definition=RunSketchCommand(Document,Roster,"MakeSketchBlockFromSelected",()=>Manager.MakeSketchBlockFromSelected(Origin),
+        var Definition=RunSketchCommand(Document,Edges,"MakeSketchBlockFromSelected",()=>Manager.MakeSketchBlockFromSelected(Origin),
             Result=>Result!=null,(object)AtOrigin);
         var Definitions=Array(Manager.GetSketchBlockDefinitions());
         Check(Definitions.Length==1 && Manager.GetSketchBlockDefinitionCount()==1 && app.IsSame(Definitions[0],Definition)==1
