@@ -2,8 +2,9 @@
 
 The repair dispatcher refuses an empty measurement snapshot before starting
 the owner repair agent. Both dispatch and integration require at least one
-passing measurement in the candidate replay. Existing roster and regression
-checks still apply. New coverage uses its separate coverage checks and may
+measurement that passed on the pinned baseline and retains its exact result.
+A new pass alone cannot provide this control. New coverage uses its separate
+coverage checks and may
 start without historical measurements.
 
 If dispatch reports missing measurements, check the selected registry output
@@ -15,6 +16,8 @@ native observations on the affected cases.
 An isolated process replay rejected empty and entirely rejected inputs.
 Three retained chamfer measurements passed alongside a synthetic rejection.
 Changing a passing observation to a rejection blocked both repair and coverage
-integration comparisons. No worker or native application was launched.
+integration comparisons. A simulated new pass for an unrelated loft also
+failed to satisfy the gate when the baseline had no passes. No worker or
+native application was launched.
 
 See [empty replay diagnosis](../../../../Gotchas/Research/Supervisor/Runtime/EmptyOwnerReplay.md).

@@ -275,6 +275,6 @@ def Compare(baseline, candidate, recipes, count, *, coverage=False):
            (before[0] == "passed" or (recipe not in recipes and after[0] != "passed"))):
             raise ValueError(f"checker regression in {recipe}: {path}: {before} -> {after}")
     passed = sum(row[1][0] == "passed" for row in candidate.values())
-    if not coverage and not passed:
-        raise ValueError("owner repair replay has no passing measurements")
+    if not coverage and not any(row[1][0] == "passed" for row in baseline.values()):
+        raise ValueError("owner repair replay has no passing measurements in the baseline")
     return passed
