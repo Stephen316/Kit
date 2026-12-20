@@ -154,6 +154,8 @@ def Ticket(db, scope, recipe, plan, result, folders):
                   measurements=measurement, checker_output=checker, retired_attempts=history,
                   capture_tools=scope["tools"], owner_commit=scope["revision"],
                   reader_commit=scope["settings"]["reader_revision"], **{"class": classification, "member": member})
+    if result.get("training_contrast"):
+        ticket["training_contrast"] = result["training_contrast"]
     ticket["id"] = Identity(ticket)
     Publish(output / "Repairs" / recipe / "Ticket.json", ticket)
     return ticket

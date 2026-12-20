@@ -777,3 +777,5 @@ The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduli
 [Overnight registry recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/OvernightRecovery.md) covers receipt isolation, repair pauses and provider cooldown.
 
 [Measured control learning](../../Changes/Research/Supervisor/Catalogue/Scheduling/MeasuredControlLearning.md) uses reopened native controls and requires separate validation archives.
+
+[Training contrasts](../../Changes/Research/Supervisor/Catalogue/Scheduling/TrainingContrast.md) accompany missing scalar repair tickets without promoting inferred positions.

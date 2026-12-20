@@ -559,7 +559,8 @@ def Learn(scope, recipe, roles=ROLES):
     if rejected:
         return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
     try:
-        training = [row for role in roles[:len(roles) // 2] for row in Rows(reports[role])]
+        training_rows = {role: Rows(reports[role]) for role in roles[:len(roles) // 2]}
+        training = [row for group in training_rows.values() for row in group]
         validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role])]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
@@ -586,7 +587,12 @@ def Learn(scope, recipe, roles=ROLES):
         if structure["status"] != "read":
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
+    contrast = {}
+    if not done and set(training_rows) == set(ROLES[:2]):
+        from InferenceGrid.Authoring.Independent.TrainingContrast import TrainingEvidence
+        contrast = TrainingEvidence({role: reports[role] for role in training_rows}, training_rows, fields)
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields,
+                training_contrast=contrast,
                 training_sources=sorted({row["source"] for row in training}),
                 validation_sources=sorted({row["source"] for row in validation}),
                 **({"structure": structure} if measured else {}))
@@ -805,7 +811,7 @@ def Structure(scope, recipe, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [Path(__file__), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [Path(__file__), Path(__file__).with_name("TrainingContrast.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 
