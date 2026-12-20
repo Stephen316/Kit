@@ -49,13 +49,37 @@ public sealed partial class SolidWorksCapture
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
+            Stage="flange_sketch";
+            var Sketches=new List<object>();
+            foreach(var Edge in Edges) {
+                var SketchFeature=NativeCast<IFeature>(Document.InsertSketchForEdgeFlange(Edge,Math.PI/2,false));
+                Check(SketchFeature!=null && SketchFeature.Select2(false,0),"Select edge flange sketch");
+                Document.EditSketch();
+                var Sketch=NativeCast<ISketch>(Document.GetActiveSketch2());
+                Check(Sketch!=null,"Open edge flange sketch");
+                Check(NativeCast<IEntity>(Edge).Select4(false,null),"Select flange edge for sketch");
+                Check(Document.SketchManager.SketchUseEdge3(false,false),"Convert flange edge into sketch");
+                var Line=NativeCast<ISketchLine>(Array(Sketch.GetSketchSegments()).Single());
+                var Start=NativeCast<ISketchPoint>(Line.GetStartPoint2()); var End=NativeCast<ISketchPoint>(Line.GetEndPoint2());
+                double Dx=End.X-Start.X, Dy=End.Y-Start.Y, Span=Math.Sqrt(Dx*Dx+Dy*Dy);
+                Check(Span>0,"Edge flange sketch has zero length");
+                double Ox=-Dy/Span*.010, Oy=Dx/Span*.010;
+                Check(Document.SketchManager.CreateLine(Start.X,Start.Y,0,Start.X+Ox,Start.Y+Oy,0)!=null,"Create flange profile side");
+                Check(Document.SketchManager.CreateLine(Start.X+Ox,Start.Y+Oy,0,End.X+Ox,End.Y+Oy,0)!=null,"Create flange profile top");
+                Check(Document.SketchManager.CreateLine(End.X+Ox,End.Y+Oy,0,End.X,End.Y,0)!=null,"Close flange profile");
+                Document.InsertSketch2(true);
+                Sketches.Add(Sketch);
+            }
+            Stage="create_definition";
             var RawDefinition=Document.FeatureManager.CreateDefinition(37);
             Check(RawDefinition!=null,"CreateDefinition(37) returned null");
             Stage="definition_interface";
             var Definition=RawDefinition as IEdgeFlangeFeatureData;
             Check(Definition!=null,"CreateDefinition(37) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
             Stage="definition_setters";
-            Definition.Edges=new object[]{Edges[0]}; Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
+            int EdgeError=Definition.AddEdges(Edges.Cast<object>().ToArray(),Sketches.ToArray());
+            Check(EdgeError==0,"AddEdges failed with swEdgeFlangeError_e="+EdgeError);
+            Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
             Definition.OffsetType=0; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
             Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
             Stage="create_feature";
