@@ -10,14 +10,14 @@ from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
 
 
-def CheckSheetBase(case, observed):
+def CheckSheetBase(case, observed, *, derived_profile=None):
     expected=ExpectedRecipe(case); thickness=case["parameters"]["thickness_mm"]; changed=case["recipe"]=="sm-parameters"
     if (observed["body_count"]!=1 or observed["surface_body_count"]!=0
             or not CheckBody(observed["result_body"],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],expected["volume_mm3"])):
         raise ValueError("sheet base solid differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"RecipeProfile","RecipeFeature"}<=set(names)
-            or any((f["suppressed"] is not False and not FlatPatternMember(f, features)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and f is not derived_profile and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("sheet base feature tree differs")
     owner=next(f for f in features if f["name"]=="RecipeFeature")
     if (owner["type"]!="SMBaseFlange" or "RecipeProfile" not in owner["parents"]

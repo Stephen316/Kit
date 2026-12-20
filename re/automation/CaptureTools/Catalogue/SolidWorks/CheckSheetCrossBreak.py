@@ -14,7 +14,30 @@ from CaptureTools.Catalogue.SolidWorks.CheckSheetBase import CheckSheetBase
 
 
 def CheckSheetCrossBreak(case, observed):
-    CheckSheetBase(CompileRecipe({"recipe":"sm-base-flange"}), observed)
+    features=observed["feature_tree"]
+    sketches=observed["cross_break"]["sketches"]
+    if not isinstance(sketches,list) or len(sketches)!=1 or not sketches[0]:
+        raise ValueError("cross-break sketch ownership differs")
+    source=sketches[0][0].get("owner")
+    if (not isinstance(source,str) or not source or source=="RecipeProfile"
+            or any(segment.get("owner")!=source for segment in sketches[0])
+            or not any(f["name"]==source and f["type"]=="ProfileFeature" and f["suppressed"] is False
+                       and f["parents"]==["RecipeFeature"] for f in features)):
+        raise ValueError("cross-break active profile differs")
+    patterns=[f for f in features if f["type"]=="FlatPattern"]
+    if len(patterns)!=1 or patterns[0]["suppressed"] is not True:
+        raise ValueError("cross-break suppressed flat pattern differs")
+    pattern=patterns[0]
+    derived=None
+    for f in features:
+        if f["type"]!="ProfileFeature" or f["suppressed"] is False or not f.get("parents"):
+            continue
+        if (derived is not None or f["name"]=="RecipeProfile" or f["suppressed"] is not True
+                or f["parents"]!=[source,pattern["name"]] or not isinstance(pattern["parents"],list)
+                or pattern["parents"].count(source)!=1 or pattern["parents"].count("RecipeFeature")!=1):
+            raise ValueError("cross-break flat pattern sketch ownership differs")
+        derived=f
+    CheckSheetBase(CompileRecipe({"recipe":"sm-base-flange"}), observed, derived_profile=derived)
     sheet=observed["sheet"]
     if sheet["auto_relief"] is not True or sheet["relief_type"]!=1:
         raise ValueError("cross-break sheet seed relief differs")
@@ -30,19 +53,23 @@ def CheckSheetCrossBreak(case, observed):
             or type(face.get("owner_equality")) is not int or face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,1]) or not Near(face["area_mm2"],800)
             or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
         raise ValueError("cross-break native angle, radius or source face differs")
-    sketches=cross["sketches"]
-    if not isinstance(sketches,list) or len(sketches)!=1: raise ValueError("cross-break sketch ownership differs")
-    intervals=[]
+    diagonals=[[],[]]
     for segment in sketches[0]:
-        if segment.get("kind")!="line": continue
+        if segment.get("kind")!="line" or segment.get("construction") is not True:
+            raise ValueError("cross-break construction line differs")
         start,end=segment["start_mm"],segment["end_mm"]
-        if (len(start)!=3 or len(end)!=3 or not Near(start[2],1) or not Near(end[2],1)
-                or not Near(start[1],start[0]/2) or not Near(end[1],end[0]/2)): continue
+        if len(start)!=3 or len(end)!=3 or not Near(start[2],1) or not Near(end[2],1):
+            raise ValueError("cross-break sketch plane differs")
         a,b=sorted((start[0]/40,end[0]/40))
-        if a < -1e-8 or b > 1+1e-8 or Near(a,b): raise ValueError("cross-break diagonal extent differs")
-        intervals.append((a,b))
-    cursor=0.0
-    for a,b in sorted(intervals):
-        if not Near(a,cursor): raise ValueError("cross-break diagonal has gaps or overlaps")
-        cursor=b
-    if not intervals or not Near(cursor,1): raise ValueError("written cross-break diagonal is absent")
+        if a < -1e-8 or b > 1+1e-8 or Near(a,b):
+            raise ValueError("cross-break diagonal extent differs")
+        matches=[i for i in range(2) if all(Near(y,20-x/2 if i else x/2) for x,y,z in (start,end))]
+        if len(matches)!=1:
+            raise ValueError("cross-break diagonal direction differs")
+        diagonals[matches[0]].append((a,b))
+    for intervals in diagonals:
+        cursor=0.0
+        for a,b in sorted(intervals):
+            if not Near(a,cursor): raise ValueError("cross-break diagonal has gaps or overlaps")
+            cursor=b
+        if not Near(cursor,1): raise ValueError("cross-break diagonal is absent or incomplete")

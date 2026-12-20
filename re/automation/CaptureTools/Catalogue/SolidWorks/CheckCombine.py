@@ -16,10 +16,9 @@ def Near(actual, expected):
 
 
 # a suppressed flat pattern suppresses the sketches and folder SolidWorks files beneath it, so those may be suppressed too
-def FlatPatternMember(feature, features):
+def FlatPatternMember(feature):
     return feature["type"] in ("FlatPattern","FoldUpDownSketchFolder") or (
-        feature["type"]=="ProfileFeature" and (feature["name"].startswith(("Bounding-Box","Bend-Lines"))
-        or any(parent["type"]=="FlatPattern" and parent["name"] in feature["parents"] for parent in features)))
+        feature["type"]=="ProfileFeature" and feature["name"].startswith(("Bounding-Box","Bend-Lines")))
 
 
 def Vector(actual, expected):

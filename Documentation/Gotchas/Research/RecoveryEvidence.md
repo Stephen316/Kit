@@ -32,3 +32,10 @@ stuck verifier. Inspect the active Git child and the integration log before
 scheduling another run. Sparse integration requires existing worktree
 configuration isolation and keeps the measured inputs external to the
 checkout.
+
+The cross-break profile generated after reopening can be suppressed even
+though its source is active. Checking only for a flat pattern among its
+parents also allowed a suppressed recipe profile and unrelated sketches to
+pass. Use the measured segment owner and both sides of the feature
+relationship. A valid rising diagonal alone can also hide a missing falling
+construction line.

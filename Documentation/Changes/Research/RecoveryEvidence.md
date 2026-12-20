@@ -64,3 +64,15 @@ ordinary Git merge, the common configuration stayed unchanged and the
 temporary checkout was removed. Full and sparse baseline replays matched on
 those reports, with 223 passes and 151 rejections. This does not measure live
 disk performance or qualify curve geometry.
+
+For cross-break verification, identify the active construction sketch from its
+measured segments. A suppressed derived profile must name exactly that sketch
+and its unique suppressed flat pattern. The pattern must name the same source
+and seed. Both construction diagonals must span the sheet without gaps or
+overlaps. Other sheet operations retain their original suppression checks.
+
+The offline checker accepted the two retained cross-break captures and a split
+diagonal. It refused eight ownership mutations and four geometric mutations.
+The separate 374-report replay matched the earlier baseline exactly. These
+captures share a single recipe and build. They do not prove general sheet-
+metal conversion.
