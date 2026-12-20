@@ -845,6 +845,21 @@ def Entity(native, decoded):
                 return False
             if native["kind"] == "circle":
                 return True
+            # The reader orders the ends counterclockwise and can wrap through the atan2 seam.
+            sweep = g.end_angle - g.start_angle
+            if not 0 < abs(sweep) < math.tau or g.radius <= 0:
+                return False
+            sweep %= math.tau
+            midpoint = native.get("midpoint_mm")
+            length = native.get("length_mm")
+            if not isinstance(midpoint, list) or len(midpoint) != 3 or type(length) not in (int, float):
+                return False
+            if not all(type(v) in (float, int) and math.isfinite(v) for v in midpoint) or not length > 0:
+                return False
+            angle = g.start_angle + sweep / 2
+            point = [g.center.x + g.radius * math.cos(angle), g.center.y + g.radius * math.sin(angle), 0]
+            if not near(point, midpoint) or not math.isclose(g.radius * sweep, length, rel_tol=0, abs_tol=1e-6):
+                return False
             ends = [[g.center.x + g.radius * math.cos(a), g.center.y + g.radius * math.sin(a)] for a in (g.start_angle, g.end_angle)]
             want = [native["start_mm"][:2], native["end_mm"][:2]]
             return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))

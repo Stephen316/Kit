@@ -221,3 +221,6 @@ continuous controls. See the [shared insert family change](../../Changes/Researc
 For structural replay, retain the native feature tree with each reopened
 sketch. See [sketch dimensions](../../Changes/Research/Capture/SolidWorks/SketchDimensions.md)
 and the [projection failure](../../Gotchas/Research/Recipes/Readback/SketchProjection.md).
+For circular arcs, keep the measured midpoint and length for the
+[arc sweep check](../../Changes/Research/Capture/SolidWorks/ArcSweep.md).
+See [complementary arcs](../../Gotchas/Research/Recipes/Readback/ComplementaryArcs.md).
