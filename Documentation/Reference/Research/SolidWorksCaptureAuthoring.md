@@ -254,3 +254,6 @@ when a historical ticket scan is still running.
 
 Check [pattern circle operands](../../Changes/Research/Capture/SolidWorks/PatternCircleOperands.md)
 before interpreting local IDs or comparing owner observations.
+
+For rejected measurements, check [native ticket routing](../../Changes/Research/Supervisor/Runtime/NativeTicketRouting.md)
+against the active repair index.

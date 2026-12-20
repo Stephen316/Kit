@@ -60,7 +60,13 @@ def Identity(value):
 
 def Classify(message, stack, stage):
     details = message + "\n" + (stack or "")
-    classification = next((name for name, pattern in RULES if re.search(pattern, details, re.I)),
+    # Native stack signatures such as IFeature Owner can match decoder terminology.
+    rules = RULES
+    if stage == "capture":
+        rules = (*RULES, ("measurement source", r"geometry unavailable"))
+    classification = next((name for name, pattern in rules
+                           if not (stage in {"capture", "charge"} and name == "reader structure")
+                           and re.search(pattern, details, re.I)),
                           {"read": "reader structure", "structure": "reader structure",
                            "learn": "reader structure", "charge": "capture infrastructure"}.get(stage, "unknown"))
     members = [next(x for x in match.groups() if x) for match in MEMBER.finditer(details)]
