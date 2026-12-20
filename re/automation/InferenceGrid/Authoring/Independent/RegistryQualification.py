@@ -14,7 +14,7 @@ from contextlib import closing
 from concurrent.futures import ThreadPoolExecutor
 from threading import RLock
 from dataclasses import fields, is_dataclass
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -579,7 +579,7 @@ def CaptureOnly(report):
     return case["recipe"] in KChamferStudyPairs or operation.get("capture_only") is True
 
 
-def Rows(report, *, include_variants=False):
+def Rows(report, snapshot, *, include_variants=False):
     Require(not CaptureOnly(report), "capture-only study requires independent ownership evidence")
     rows = []
     reopened = report["measurements"]["observations"]["reopened_files"]
@@ -595,7 +595,7 @@ def Rows(report, *, include_variants=False):
         name = archive["file"]
         if "-baseline-" not in name and "-edit-" not in name and name not in variants:
             continue
-        raw = Path(archive["path"]).read_bytes()
+        raw = snapshot[id(report)][name]
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
         truth = Truth(report["case"]["recipe"], reopened[name])
         typed = []
@@ -656,20 +656,19 @@ def Selector(training, validation, name, unit):
         return dict(zip(columns, key))
 
 
-def Learn(scope, recipe, roles=ROLES):
-    reports = {role: Load(scope["output"] / "Captures" / recipe / (role + ".json")) for role in roles}
+def Learn(scope, recipe, reports, snapshot, roles=ROLES):
     rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
     if rejected:
         return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
     try:
-        training_rows = {role: Rows(reports[role]) for role in roles[:len(roles) // 2]}
+        training_rows = {role: Rows(reports[role], snapshot) for role in roles[:len(roles) // 2]}
         training = [row for group in training_rows.values() for row in group]
-        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role])]
+        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role], snapshot)]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     names = sorted(training[0]["truth"])
     if not names:
-        return Structure(scope, recipe, roles)
+        return Structure(scope, recipe, reports, snapshot, roles)
     Require(validation and all(sorted(row["truth"]) == names for row in training + validation),
             "inconsistent control roster across native saves")
     Require({row["source"] for row in training}.isdisjoint(row["source"] for row in validation),
@@ -686,7 +685,7 @@ def Learn(scope, recipe, roles=ROLES):
                     actual = Truth(recipe, reading)
                     Require(all(k in expected and Close(actual[k], expected[k]) for k in names),
                             "reopened control differs from the planned baseline")
-        structure = Structure(scope, recipe, roles)
+        structure = Structure(scope, recipe, reports, snapshot, roles)
         if structure["status"] != "read":
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
@@ -699,7 +698,7 @@ def Learn(scope, recipe, roles=ROLES):
     contrast = {}
     if not done and set(training_rows) == set(ROLES[:2]):
         from InferenceGrid.Authoring.Independent.TrainingContrast import TrainingEvidence
-        contrast = TrainingEvidence({role: reports[role] for role in training_rows}, training_rows, fields)
+        contrast = TrainingEvidence({role: reports[role] for role in training_rows}, training_rows, fields, snapshot)
     return dict(status="qualified" if done else "partial", stage="learn", fields=fields,
                 training_contrast=contrast,
                 training_sources=sorted({row["source"] for row in training}),
@@ -868,7 +867,7 @@ def Owner(tree):
 
 # a parameterless recipe reads when the reader decodes the recipe feature once with the native parents in every authored file;
 # a feature derived from the body, such as a centre of mass point, has no parents, so its decoded identity is the structure
-def Graph(pairs):
+def Graph(pairs, snapshot):
     from convert import open_document
     result = {}
     for report, row in pairs:
@@ -876,7 +875,7 @@ def Graph(pairs):
         if len(native) != 1:
             return {}
         want = sorted(set(native[0]["parents"]) - DATUMS)
-        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        raw = snapshot[id(report)][row["file"]]
         timeline = open_document(raw, source_format="solidworks.sldprt", strict=True,
                                  include_brep=False, include_tessellation=False).FeatureTimeline
         names = {f.EntityId: f.EntityName for f in timeline}
@@ -893,8 +892,8 @@ def Graph(pairs):
 
 
 # a structural recipe reads when every native operation fact is decoded in every authored file
-def Structure(scope, recipe, names=("structure",)):
-    reports = [Load(scope["output"] / "Captures" / recipe / (name + ".json")) for name in names]
+def Structure(scope, recipe, reports, snapshot, names=("structure",)):
+    reports = [reports[name] for name in names]
     rejected = [r["native_rejection"] for r in reports if "native_rejection" in r]
     if rejected:
         return dict(status="held", stage="capture", reason=str(rejected[0]),
@@ -902,14 +901,14 @@ def Structure(scope, recipe, names=("structure",)):
     try:
         include_variants = recipe in ("partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam")
         pairs = [(report, row) for report in reports
-                 for row in Rows(report, include_variants=include_variants)]
+                 for row in Rows(report, snapshot, include_variants=include_variants)]
         rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     fields = {}
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
-        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        raw = snapshot[id(report)][row["file"]]
         for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw)).items():
             if fields.get(key, dict(status="read"))["status"] == "read":
                 fields[key] = value
@@ -918,7 +917,7 @@ def Structure(scope, recipe, names=("structure",)):
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
     if not fields:
-        fields = Graph(pairs)
+        fields = Graph(pairs, snapshot)
     if not fields:
         return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts or sketches")
     done = all(f["status"] == "read" for f in fields.values())
@@ -928,40 +927,78 @@ def Structure(scope, recipe, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 
-def ResultKey(scope, recipe, plan):
+def ReadResultInputs(scope, recipe, roles, snapshot=None):
     folder = scope["output"] / "Captures" / recipe
     inputs = []
-    for role in plan["cases"]:
+    for role in roles:
         path = folder / (role + ".json")
+        Require(path.resolve(strict=True) == path.absolute(), "redirected input: " + path.name)
         raw = path.read_bytes()
         report = json.loads(raw)
         archives = []
+        names = set()
+        selected = {}
+        variants = set()
+        if snapshot is not None and recipe in ("partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam"):
+            prefix = report.get("case", {}).get("recipe", recipe) + "-solidworks-"
+            variants = {prefix + variant["name"] + ".SLDPRT"
+                        for variant in report.get("case", {}).get("options", {}).get("program", {}).get("variants", [])}
         for archive in report.get("archives", []):
-            pin = sha256(Path(archive["path"]).read_bytes()).hexdigest()
+            name = archive["file"]
+            Require(name not in names, "duplicate archive filename: " + name)
+            names.add(name)
+            archive_path = Path(archive["path"])
+            if snapshot is not None and ("-baseline-" in name or "-edit-" in name or name in variants):
+                selected[name] = archive_path.read_bytes()
+                pin = sha256(selected[name]).hexdigest()
+            else:
+                with archive_path.open("rb") as stream:
+                    pin = file_digest(stream, "sha256").hexdigest()
             scope.setdefault("exposed_sources", set()).add(pin)
-            archives.append((archive["file"], pin))
+            archives.append((name, pin))
+        if snapshot is not None:
+            snapshot["reports"][role] = report
+            snapshot["bytes"][id(report)] = selected
         inputs.append((role, sha256(raw).hexdigest(), archives))
+    return inputs
+
+
+def ResultKey(scope, recipe, plan, snapshot=None):
+    inputs = ReadResultInputs(scope, recipe, plan["cases"], snapshot)
     return Digest([scope["settings"]["reader_revision"], scope["result_sources"], plan.get("kind"), inputs])
+
+
+def EvaluateResult(scope, recipe, plan, snapshot):
+    stage = Structure if plan.get("kind") == "structure" else Learn
+    return stage(scope, recipe, snapshot["reports"], snapshot["bytes"], tuple(plan["cases"]))
 
 
 def ComputeResult(scope, recipe, plan):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
+    from InferenceGrid.Authoring.Independent.ScalarExposure import Record
+    snapshot = dict(reports={}, bytes={})
+    key = ResultKey(scope, recipe, plan, snapshot)
+    Record(scope["output"], scope.get("exposed_sources", set()) - scope.get("recorded_sources", set()), key)
+    scope["recorded_sources"] = scope.get("exposed_sources", set()).copy()
     if recipe in KChamferStudyPairs:
         from InferenceGrid.Authoring.Independent.ChamferCorrelation import CaptureResult
         return CaptureResult(scope["output"], recipe)
-    key = ResultKey(scope, recipe, plan)
     path = scope["output"] / "Results" / ("Input-" + key) / (recipe + ".json")
     if path.exists():
-        return Load(path)
+        result = Load(path)
+        Require(ResultKey(scope, recipe, plan) == key, "result inputs changed during learning")
+        return result
     try:
-        result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe, tuple(plan["cases"]))
+        result = EvaluateResult(scope, recipe, plan, snapshot)
     except Exception as exc:
         return dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
                     traceback=traceback.format_exc())
+    finally:
+        snapshot.clear()
     Require(ResultKey(scope, recipe, plan) == key, "result inputs changed during learning")
     WriteNew(path, result)
     return result
@@ -1038,7 +1075,10 @@ def Summary(scope, plans, results, state):
         exposed = sorted(scope.get("exposed_sources", set()) | {pin for result in results.values()
                           for key in ("training_sources", "validation_sources")
                           for pin in result.get(key, ())})
-        catalogue = dict(scalar_schema_version=2, exposed_sources=exposed, reader_revision=scope["settings"]["reader_revision"], owner_revision=scope["revision"],
+        from InferenceGrid.Authoring.Independent.ScalarExposure import History
+        exposed = History(scope["output"], exposed)
+        catalogue = dict(scalar_schema_version=2, exposure_checkpoint=Load(scope["output"] / "ScalarExposure.json"),
+                         exposed_sources=exposed, reader_revision=scope["settings"]["reader_revision"], owner_revision=scope["revision"],
                          rules=rules, native_acceptance="not_established")
         folder = scope["output"] / "Scalars" / Digest(catalogue)
         folder.mkdir(parents=True, exist_ok=True)

@@ -1,12 +1,11 @@
 """Report training-only scalar locations to the reader repair pipeline."""
 from hashlib import sha256
-from pathlib import Path
 import math
 import re
 import struct
 
 
-def TrainingEvidence(reports, rows, fields):
+def TrainingEvidence(reports, rows, fields, snapshot):
     from convert.adapters.solidworks import SldprtArchive
 
     wanted = {name for name, result in fields.items()
@@ -18,7 +17,7 @@ def TrainingEvidence(reports, rows, fields):
         archives = {a["file"]: a for a in report["archives"]}
         for row in rows[role]:
             item = archives[row["file"]]
-            raw = Path(item["path"]).read_bytes()
+            raw = snapshot[id(report)][row["file"]]
             if sha256(raw).hexdigest() != row["source"]:
                 raise ValueError("archive changed during training contrast")
             streams = SldprtArchive.from_bytes(raw).Streams

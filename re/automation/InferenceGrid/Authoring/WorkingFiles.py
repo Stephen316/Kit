@@ -435,6 +435,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     if "scalar_catalogue" in reader:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from Independent.MatchScalars import MatchScalars
+        from Independent.ScalarExposure import CheckHistory
         raw = Path(reader["scalar_catalogue"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != reader["scalar_catalogue_sha256"]:
             raise ValueError("scalar catalogue changed")
@@ -509,6 +510,7 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                     try:
                         if entry.get("scalar_hold") or "typed_scalars" not in entry:
                             raise ValueError(entry.get("scalar_hold") or "typed evidence unavailable")
+                        CheckHistory(reader["scalar_catalogue"], catalogue)
                         candidates = MatchScalars(entry["typed_scalars"], catalogue, pin, revision)
                         entry["scalar_projection"] = dict(status="research_candidates" if candidates else "unmatched",
                             candidates=candidates, catalogue_sha256=reader["scalar_catalogue_sha256"],

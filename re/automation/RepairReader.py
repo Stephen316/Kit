@@ -86,9 +86,10 @@ def Stages(qualification, snapshot):
         ):
             results[recipe] = {"status": "unavailable"}
             continue
-        stage = qualification.Structure if plan.get("kind") == "structure" else qualification.Learn
         try:
-            result = stage(scope, recipe, roles)
+            captured = dict(reports={}, bytes={})
+            qualification.ReadResultInputs(scope, recipe, roles, captured)
+            result = qualification.EvaluateResult(scope, recipe, plan, captured)
         except Exception as error:
             result = {"status": "crashed", "reason": f"{type(error).__name__}: {error}"}
         result.pop("traceback", None)
