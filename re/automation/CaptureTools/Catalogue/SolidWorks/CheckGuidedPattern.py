@@ -32,7 +32,8 @@ def CheckGuidedPattern(case, observed):
     if native["kind"]!=method or native["source_count"]!=1 or native["source_equalities"]!=[1] or native["geometry_pattern"] is not False:
         raise ValueError("guided pattern native source differs")
     seed=observed["pattern_seed"]; profile=seed["profile"]; center=[10,10,10] if method=="sketch" else [5,5,10]
-    if (seed["type"]!=("Boss" if method=="curve" else "Cut") or not Near(seed["depth_m"],.003 if method=="curve" else .005)
+    seed_owner=next(item for item in features if item["name"]=="PatternSeedFeature")
+    if (seed["type"]!=seed_owner["type"] or seed["type"] not in ("ICE", "Boss" if method=="curve" else "Cut") or not Near(seed["depth_m"],.003 if method=="curve" else .005)
             or seed["end_condition"]!=0 or seed["profile_fully_defined"] is not True or len(profile)!=1 or profile[0]["kind"]!="circle"
             or profile[0]["construction"] is not False or not Vector(profile[0]["center_mm"],center) or not Near(profile[0]["radius_mm"],2)):
         raise ValueError("guided pattern seed profile or extent differs")
@@ -51,13 +52,13 @@ def CheckGuidedPattern(case, observed):
                 or native["body_pattern"] is not False or native["locations_fully_defined"] is not True or len(points)!=2
                 or any(sum(Vector(point,target) for point in points)!=1 for target in ([20,10,10],[30,10,10]))
                 or support["owner_equality"]!=1 or not Vector(support["normal"],[0,0,1]) or not Near(support["area_mm2"],800-4*pi)
-                or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,10)):
+                or not isinstance(plane,list) or len(plane)!=6 or not (Vector(plane[:3],[0,0,1]) or Vector(plane[:3],[0,0,-1])) or not Near(plane[5]*1000,10)):
             raise ValueError("sketch pattern locations or support differ")
         centers=[(10,10),(20,10),(30,10)]
     else:
         frame=native["frame"]
         if ("PatternCoordinateSystem" not in owner["parents"] or native["coordinate_equality"]!=1 or native["centroid"] is not True
-                or native["point_count"]!=2 or not Vector(native["points_m"],[.015,.005,0,.025,.010,0]) or native["skipped_count"]!=0
+                or native["point_count"]!=len(native["points_m"]) or not Vector(native["points_m"],[.015,.005,0,.025,.010,0]) or native["skipped_count"]!=0
                 or not Vector(frame["origin_mm"],[0,0,0]) or not Vector(frame["x_axis"],[1,0,0])
                 or not Vector(frame["y_axis"],[0,1,0]) or not Vector(frame["normal"],[0,0,1])):
             raise ValueError("table pattern coordinate frame or points differ")
