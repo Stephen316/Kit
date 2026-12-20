@@ -72,23 +72,29 @@ public sealed partial class SolidWorksCapture
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
-        var Before=new HashSet<int>(Features(Document).Select(Item=>Item.GetID()));
-        var Returned=Document.FeatureManager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,false,true,false,
+        var Manager=Document.FeatureManager;
+        var Before=new HashSet<int>(Array(Manager.GetFeatures(false)).Cast<IFeature>().Select(Item=>Item.GetID()));
+        var Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,false,true,false,
             0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
-        var Added=Features(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
-        var Boundaries=Added.Where(Item=>Item.GetTypeName2()==ExpectedType).ToArray();
+        var Added=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+        var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(Returned==null?"null":Returned.GetID().ToString())
             +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
-        Check(Boundaries.Length==1,"Boundary insertion requires exactly one new feature of the requested type: "+State);
+        Check(Boundaries.Length==1 && Boundaries[0].GetTypeName2()==ExpectedType,"Boundary insertion requires exactly one new boundary of the requested type: "+State);
         int ID=Boundaries[0].GetID();
         Check(Returned==null || Returned.GetID()==ID,"Boundary insertion returned a different feature: "+State);
         Document.ClearSelection2(true);
         Rebuild(Document);
-        var Rebuilt=Features(Document).Where(Item=>Item.GetID()==ID && Item.GetTypeName2()==ExpectedType).ToArray();
-        Check(Rebuilt.Length==1,"Boundary feature identity changed during rebuild: "+State);
+        var Rebuilt=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID()) && IsBoundaryFeature(Item)).ToArray();
+        Check(Rebuilt.Length==1 && Rebuilt[0].GetID()==ID && Rebuilt[0].GetTypeName2()==ExpectedType,"Boundary feature identity changed during rebuild: "+State);
         var Feature=Rebuilt[0];
         BoundaryDefinition(Document,Feature,State);
         return Feature;
+    }
+    static bool IsBoundaryFeature(IFeature Feature)
+    {
+        string Type=Feature.GetTypeName2();
+        return Type=="NetBlend" || Type=="NetBlendCut";
     }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
