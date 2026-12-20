@@ -426,7 +426,7 @@ def BindHeld(run, learning, reader, expected):
                 transitions=transition_files,status=bound["status"],capture_authorized=False)
 
 
-def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None):
+def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,guard=None,snapshot=None,defer_publication=False):
     sdk = Path(reader["root"]).resolve(strict=True)
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
@@ -1072,9 +1072,16 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 report["held_case_bindings"] = BindHeld(run,learning,reader,current_challenge)
         except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as exc:
             errors["held case bindings"] = str(exc)
-    Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
-                              for key, reason in errors.items()])
+    if defer_publication:
+        return report, lambda summary: PublishWorking(run, report, runner_revision, catalogue, summary)
+    return PublishWorking(run, report, runner_revision, catalogue)
+
+
+def PublishWorking(run, report, runner_revision, catalogue, summary=None):
+    reader, documents, errors = report["reader"], report["documents"], report["holds"]
+    index = run / "Output" / "Documents.json"
     if catalogue is not None:
+        from Independent.ScalarExposure import CheckHistory
         if Hash(Path(reader["scalar_catalogue"])) != reader["scalar_catalogue_sha256"]:
             raise ValueError("scalar catalogue changed during working read")
         CheckHistory(reader["scalar_catalogue"], catalogue)
@@ -1082,6 +1089,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
         from WorkingResume import Runner
         Runner(Path(__file__).resolve().parents[4], runner_revision)
         report["verified_runner_revision"] = runner_revision
+    Save(run / "Retry.json", [{"source": key, "reason": reason, "findings": documents.get(key, {}).get("findings", [])}
+                              for key, reason in errors.items()])
+    if summary is not None:
+        temporary = run / "Results.tmp"
+        temporary.write_text(summary, encoding="utf-8")
+        temporary.replace(run / "Results.txt")
     report["state"] = "held" if errors else "research"
     Save(index, report)
     return report

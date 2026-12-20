@@ -32,14 +32,21 @@ print("SOLIDWORKS output", run, flush=True)
 reader = config["reader"]
 dest = run / "Output"
 if job.get("inputs"):
-    from WorkingFiles import Run
+    from WorkingFiles import Run, Save
     from WorkingResume import Runner,Ownership
     from contextlib import ExitStack
     stack=ExitStack()
     stack.enter_context(Ownership(run))
+    if args.resume:
+        dest.mkdir(exist_ok=True)
+        Save(dest / "Documents.json", dict(documents={}, holds={}, reader=reader, state="running",
+                                           portable_complete=False, native_acceptance="not_established"))
+        for previous in (run / "Results.txt", run / "Retry.json"):
+            if previous.exists():
+                previous.replace(previous.with_suffix(previous.suffix + ".previous"))
     Runner(root,config["revision"])
-    data = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
-               runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"))
+    data, publish = Run(job["inputs"], run, reader, config.get("learning"),config.get("component_libraries",[]),
+               runner_revision=config["revision"],guard=config.get("guard"),snapshot=config.get("snapshot"),defer_publication=True)
     code = 3 if data["holds"] else 0
 else:
     command = [sys.executable, "-B", "re/automation/InferenceGrid/Authoring/DecodeJob.py",
@@ -252,8 +259,10 @@ for source, item in data["documents"].items():
         rows.append("  " + item["projection"]["learning"] + " " + json.dumps(item["projection"]["fields"]))
 rows.extend(["", "Holds"])
 rows.extend(f"{k} -> {v}" for k,v in data["holds"].items())
-(run / "Results.txt").write_text("\n".join(rows), encoding="utf-8")
 if job.get("inputs"):
+    publish("\n".join(rows))
     stack.close()
+else:
+    (run / "Results.txt").write_text("\n".join(rows), encoding="utf-8")
 print(rows[0], run / "Results.txt", sep="\n")
 sys.exit(code)

@@ -38,3 +38,9 @@ the original 161 samples, including the outlying 80 mm start, and the 40 mm
 length. Native mapping remains open. On the isolated working runner, fresh and
 resumed reads agreed on all 12 documents, 11 projected values and two expected
 suppressions using a private ledger rebuilt from retained exclusions.
+
+When resuming a working run the launcher takes exclusive ownership, marks the
+index running and moves the prior text summary and retry list to sibling files
+ending in `.previous`. It renders results before checking the final pins and
+writes both side files before the terminal index. Use that index and the
+current process exit status together.

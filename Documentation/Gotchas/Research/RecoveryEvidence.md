@@ -19,3 +19,8 @@ lengths. Evaluating the first edge's interval on the underlying curve neverthele
 extended samples 40 mm outside the requested path. Compare the independent
 endpoint readings with the recorded samples. Do not infer a general sign
 change from a single straight segment.
+
+An earlier successful summary could survive a failed runner check on resume.
+The working launcher now marks the index running before that check and sets
+aside previous side files. A text summary alone cannot establish completion,
+including after an interruption between file replacements.
