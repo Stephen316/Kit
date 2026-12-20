@@ -132,9 +132,18 @@ public sealed partial class SolidWorksCapture
                 app.DocumentVisible(true,Part);
                 Document=app.INewDocument2(template,0,0,0);
                 Check(Document!=null,"Create typed sketch part");
-                Check(app.UserControl && !app.UserControlBackground && !Frame.KeepInvisible
-                    && app.Visible && Document.Visible && Object.ReferenceEquals(app.IActiveDoc2,Document),
-                    "Sketch authoring requires a foreground active part created with a graphics window");
+                bool ActualUserControl=app.UserControl;
+                bool ActualBackground=app.UserControlBackground;
+                bool ActualKeepInvisible=Frame.KeepInvisible;
+                bool ActualApplicationVisible=app.Visible;
+                bool ActualDocumentVisible=Document.Visible;
+                bool ActualActive=Object.ReferenceEquals(app.IActiveDoc2,Document);
+                Check(ActualUserControl && !ActualBackground && !ActualKeepInvisible
+                    && ActualApplicationVisible && ActualDocumentVisible && ActualActive,
+                    "Sketch authoring requires a foreground active part created with a graphics window"
+                    + ": UserControl="+ActualUserControl+", UserControlBackground="+ActualBackground
+                    + ", KeepInvisible="+ActualKeepInvisible+", application Visible="+ActualApplicationVisible
+                    + ", document Visible="+ActualDocumentVisible+", active document reference matches="+ActualActive);
                 Units(Document,5);
                 Build(Document);
                 Rebuild(Document);
