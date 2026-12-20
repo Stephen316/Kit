@@ -248,3 +248,6 @@ before relying on retained capability results.
 
 For failed reference curves, inspect [the rebuild evidence](../../Changes/Research/Capture/SolidWorks/CurveRebuildEvidence.md)
 before attributing the failure to opening the file.
+
+During handoff, follow [registry stop behavior](../../Changes/Research/Supervisor/Runtime/StopTicketScan.md)
+when a historical ticket scan is still running.

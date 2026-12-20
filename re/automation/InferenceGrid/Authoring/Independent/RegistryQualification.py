@@ -1223,15 +1223,20 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
     from RepairTickets import Tickets
 
     with scope["result_lock"]:
-        scope["progress"] = (plans, held.copy(), crashes.copy(), state)
-        results = Results(scope, plans, held)
+        # A submitted future may complete inline. Publish only after the terminal stop check.
+        scope.pop("progress", None)
+        results = Results(scope, plans, held, schedule=state != "stopped")
         results.update(crashes)
         if state == "drained":
-            for recipe in plans.keys() - results.keys():
+            pending = plans.keys() - results.keys()
+            for recipe in pending:
                 results[recipe] = dict(status="exhausted", stage="charge",
                                        reason="registry allowance or batch capacity exhausted before all roles reported")
-        if tickets and state != "capturing":
-            Tickets(db, scope, plans, results)
+            if (tickets and not Tickets(db, scope, plans, results)) or (scope["output"] / "Stop.json").exists():
+                for recipe in pending:
+                    del results[recipe]
+                state = "stopped"
+        scope["progress"] = (plans, held.copy(), crashes.copy(), state)
         Summary(scope, plans, results, state)
     if tickets and state == "capturing":
         Tickets(db, scope, plans, results)

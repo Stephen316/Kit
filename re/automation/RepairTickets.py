@@ -77,10 +77,12 @@ def Latest(paths):
     return max(paths, key=lambda path: (path.stat().st_mtime_ns, str(path)), default=None)
 
 
-def NativeFolders(output, cache=None):
+def NativeFolders(output, cache=None, stop=None):
     folders = {}
     seen = {}
     for path in (output / "Batches").glob("*/Native/Case*/ConfiguredCase.json"):
+        if stop is not None and stop.exists():
+            return None
         try:
             stamp = path.stat()
             key = (path, stamp.st_dev, stamp.st_ino, stamp.st_mtime_ns, stamp.st_size)
@@ -94,6 +96,8 @@ def NativeFolders(output, cache=None):
             seen[key] = recipe
         except (OSError, ValueError, KeyError, TypeError):
             continue
+    if stop is not None and stop.exists():
+        return None
     if cache is not None:
         cache.clear()
         cache.update(seen)
@@ -178,7 +182,12 @@ def Ticket(db, scope, recipe, plan, result, folders):
 def Tickets(db, scope, plans, results):
     repairs = scope["output"] / "Repairs"
     failures = {recipe: result for recipe, result in results.items() if result["status"] in FAILURES}
-    folders = NativeFolders(scope["output"], scope.setdefault("case_index", {})) if failures else {}
+    stop = scope["output"] / "Stop.json"
+    if stop.exists():
+        return False
+    folders = NativeFolders(scope["output"], scope.setdefault("case_index", {}), stop) if failures else {}
+    if folders is None or stop.exists():
+        return False
     tickets, groups, errors = {}, {}, {}
     owner_holds = {}
     for recipe, result in failures.items():
@@ -211,3 +220,4 @@ def Tickets(db, scope, plans, results):
         classes.append(identity)
     Publish(repairs / "TicketErrors.json", dict(revision=scope["revision"], errors=errors))
     Publish(repairs / "Classes.json", dict(tickets=tickets, classes=classes, owner_holds=owner_holds))
+    return True
