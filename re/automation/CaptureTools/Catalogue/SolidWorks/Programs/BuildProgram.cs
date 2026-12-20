@@ -119,15 +119,22 @@ public sealed partial class SolidWorksCapture
         bool PartVisible=app.GetDocumentVisible(Part);
         bool Background=app.UserControlBackground;
         bool UserControl=app.UserControl;
+        var Frame=app.Frame() as IFrame;
+        Check(Frame!=null,"Sketch authoring requires a main application frame");
+        bool KeepInvisible=Frame.KeepInvisible;
         IModelDoc2 Document=null;
         try {
             try {
+                Frame.KeepInvisible=false;
+                app.UserControlBackground=false;
+                app.UserControl=true;
                 app.Visible=true;
                 app.DocumentVisible(true,Part);
                 Document=app.INewDocument2(template,0,0,0);
                 Check(Document!=null,"Create typed sketch part");
-                Check(app.Visible && Document.Visible && Object.ReferenceEquals(app.IActiveDoc2,Document),
-                    "Sketch authoring requires a visible active part created with a graphics window");
+                Check(app.UserControl && !app.UserControlBackground && !Frame.KeepInvisible
+                    && app.Visible && Document.Visible && Object.ReferenceEquals(app.IActiveDoc2,Document),
+                    "Sketch authoring requires a foreground active part created with a graphics window");
                 Units(Document,5);
                 Build(Document);
                 Rebuild(Document);
@@ -140,14 +147,17 @@ public sealed partial class SolidWorksCapture
                 } finally {
                     try { app.DocumentVisible(PartVisible,Part); }
                     finally {
-                        if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                        if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
-                        if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                        try {
+                            if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                            if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                            if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                        } finally { Frame.KeepInvisible=KeepInvisible; }
                     }
                 }
             }
             Check(app.Visible==ApplicationVisible && app.GetDocumentVisible(Part)==PartVisible
-                && app.UserControlBackground==Background && app.UserControl==UserControl,
+                && app.UserControlBackground==Background && app.UserControl==UserControl
+                && Frame.KeepInvisible==KeepInvisible,
                 "Restore sketch authoring visibility and background lifetime");
             return Document;
         } catch(Exception failure) {
