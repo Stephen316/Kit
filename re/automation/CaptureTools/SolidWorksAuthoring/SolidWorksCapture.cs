@@ -173,7 +173,9 @@ public sealed partial class SolidWorksCapture
         var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>()
             .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
             .Select(item => "point" + Json.Serialize(item.GetID()) + "=" + (swConstrainedStatus_e)item.Status);
-        var remaining = segments.Concat(points).ToArray();
+        var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>()
+            .Select(item => "block[" + item.Name + "]");
+        var remaining = segments.Concat(points).Concat(blocks).ToArray();
         return name + " sketch constraint status " + (int)status + " (" + status + "); remaining entities: " +
             (remaining.Length == 0 ? "none reported by the entity solver" : string.Join(", ", remaining));
     }
@@ -183,12 +185,24 @@ public sealed partial class SolidWorksCapture
         const int under = (int)swConstrainedStatus_e.swUnderConstrained;
         var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => item.Status == under).ToArray();
         var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => item.Status == under).ToArray();
-        if (segments.Length + points.Length == 0) return;
+        var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>().ToArray();
+        if (segments.Length + points.Length + blocks.Length == 0) return;
 
         var before = Dimensions(feature).ToDictionary(d => d.Name, d => new { d.DrivenState, d.SystemValue });
         doc.ClearSelection2(true);
         try
         {
+            foreach (var block in blocks)
+            {
+                var fixedBlocks = Array(sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
+                    .Where(relation => relation.GetRelationType() == (int)swConstraintType_e.swConstraintType_FIXED)
+                    .SelectMany(relation => Array(relation.GetEntities())).OfType<ISketchBlockInstance>();
+                if (fixedBlocks.Any(item => item.Name == block.Name)) continue;
+                doc.ClearSelection2(true);
+                Check(block.Select(false, null), "Select free sketch block " + block.Name);
+                doc.SketchAddConstraints("sgFIXED");
+                doc.ClearSelection2(true);
+            }
             if (sketch.Is3D())
             {
                 foreach (var segment in segments)
@@ -200,7 +214,7 @@ public sealed partial class SolidWorksCapture
                         Check(sketch.RelationManager.AddRelation(new object[] { point }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
                             "Fix free 3D sketch point " + Json.Serialize(point.GetID()));
             }
-            else
+            else if (segments.Length + points.Length != 0)
             {
                 foreach (var segment in segments)
                     Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
@@ -212,6 +226,14 @@ public sealed partial class SolidWorksCapture
                 doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
                     UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
                     VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
+                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>())
+                    if (segment.Status == under)
+                        Check(sketch.RelationManager.AddRelation(new object[] { segment }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
+                            "Fix residual sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>())
+                    if (point.Status == under)
+                        Check(sketch.RelationManager.AddRelation(new object[] { point }, (int)swConstraintType_e.swConstraintType_FIXED) != null,
+                            "Fix residual sketch point " + Json.Serialize(point.GetID()));
             }
         }
         catch (COMException error)
