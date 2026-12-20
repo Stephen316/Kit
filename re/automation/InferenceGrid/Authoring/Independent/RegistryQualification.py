@@ -11,6 +11,8 @@ import sys
 import time
 import traceback
 from contextlib import closing
+from concurrent.futures import ThreadPoolExecutor
+from threading import RLock
 from dataclasses import fields, is_dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -690,11 +692,43 @@ def Structure(scope, recipe, names=("structure",)):
     return dict(status="read" if done else "partial", stage="structure", facts=len(fields), files=len(rows), fields=fields)
 
 
-# results are learned once per reader revision after all four roles report
+# owner-side learning code and registry descriptors determine the result independently of capture builders
+def ResultSources():
+    folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
+    paths = [Path(__file__), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
+
+
+def ResultKey(scope, recipe, plan):
+    folder = scope["output"] / "Captures" / recipe
+    inputs = []
+    for role in plan["cases"]:
+        path = folder / (role + ".json")
+        raw = path.read_bytes()
+        report = json.loads(raw)
+        archives = [(a["file"], sha256(Path(a["path"]).read_bytes()).hexdigest()) for a in report.get("archives", [])]
+        inputs.append((role, sha256(raw).hexdigest(), archives))
+    return Digest([scope["settings"]["reader_revision"], scope["result_sources"], plan.get("kind"), inputs])
+
+
+def ComputeResult(scope, recipe, plan):
+    key = ResultKey(scope, recipe, plan)
+    path = scope["output"] / "Results" / ("Input-" + key) / (recipe + ".json")
+    if path.exists():
+        return Load(path)
+    try:
+        result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe, tuple(plan["cases"]))
+    except Exception as exc:
+        return dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
+                    traceback=traceback.format_exc())
+    Require(ResultKey(scope, recipe, plan) == key, "result inputs changed during learning")
+    WriteNew(path, result)
+    return result
+
+
 def Results(scope, plans, held):
     results = {}
     for recipe, plan in plans.items():
-        path = scope["output"] / "Results" / (scope["settings"]["reader_revision"][:12] + "-" + scope["revision"][:8]) / (recipe + ".json")
         if "error" in plan:
             results[recipe] = dict(status="held", stage="plan", reason=plan["error"], traceback=plan.get("traceback"))
         elif recipe in scope["preflight_held"]:
@@ -704,16 +738,20 @@ def Results(scope, plans, held):
             recorded = Load(crash) if crash.exists() else {}
             results[recipe] = recorded if recorded.get("revision") == scope["revision"] else dict(
                 status="held", stage="charge", reason=held[recipe])
-        elif path.exists():
-            results[recipe] = Load(path)
         elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
-            try:
-                result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe, tuple(plan["cases"]))
-            except Exception as exc:
-                result = dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
-                              traceback=traceback.format_exc())
-            WriteNew(path, result)
-            results[recipe] = Load(path)
+            future = scope["futures"].get(recipe)
+            if future is None:
+                future = scope["executor"].submit(ComputeResult, scope, recipe, plan)
+                scope["futures"][recipe] = future
+                future.add_done_callback(lambda f: ResultReady(scope))
+            if future.done():
+                try:
+                    results[recipe] = future.result()
+                except Exception as exc:
+                    results[recipe] = dict(status="crashed", stage="learn", reason=type(exc).__name__ + ": " + str(exc),
+                                           traceback="".join(traceback.format_exception(exc)))
+            else:
+                results[recipe] = dict(status="pending result", stage="learn")
         else:
             folder = scope["output"] / "Captures" / recipe
             rejected = {p.stem: rejection for p in sorted(folder.glob("*.json"))
@@ -722,6 +760,19 @@ def Results(scope, plans, held):
                 results[recipe] = dict(status="rejected", stage="capture", roles=rejected,
                                        reason=next(iter(rejected.values())))
     return results
+
+
+def ResultReady(scope):
+    with scope["result_lock"]:
+        if "progress" in scope:
+            plans, held, crashes, state = scope["progress"]
+            results = Results(scope, plans, held)
+            results.update(crashes)
+            if state == "drained":
+                for recipe in plans.keys() - results.keys():
+                    results[recipe] = dict(status="exhausted", stage="charge",
+                                           reason="registry allowance or batch capacity exhausted before all roles reported")
+            Summary(scope, plans, results, state)
 
 
 # the summary is the single progress surface for the loop and dashboard
@@ -759,17 +810,20 @@ def PreflightHolds(scope, mode, docs, dll):
             for recipe, locations in held.items()}
 
 
-def Progress(db, scope, plans, held, crashes, state):
+def Progress(db, scope, plans, held, crashes, state, tickets=True):
     from RepairTickets import Tickets
 
-    results = Results(scope, plans, held)
-    results.update(crashes)
-    if state == "drained":
-        for recipe in plans.keys() - results.keys():
-            results[recipe] = dict(status="exhausted", stage="charge",
-                                   reason="registry allowance or batch capacity exhausted before all roles reported")
-    Tickets(db, scope, plans, results)
-    Summary(scope, plans, results, state)
+    with scope["result_lock"]:
+        scope["progress"] = (plans, held.copy(), crashes.copy(), state)
+        results = Results(scope, plans, held)
+        results.update(crashes)
+        if state == "drained":
+            for recipe in plans.keys() - results.keys():
+                results[recipe] = dict(status="exhausted", stage="charge",
+                                       reason="registry allowance or batch capacity exhausted before all roles reported")
+        if tickets:
+            Tickets(db, scope, plans, results)
+        Summary(scope, plans, results, state)
 
 
 # batches run until the plan or allowance is exhausted then results are learned
@@ -784,11 +838,15 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
     Require(Path(convert.__file__).resolve().is_relative_to(scope["reader"] / "src"), "unexpected reader")
     scope["tools"] = Tools()
     plans = Plans(scope)
-    with closing(Ledger(scope)) as db:
+    Summary(scope, plans, {}, "planning")
+    scope["result_sources"] = ResultSources()
+    scope["futures"], scope["result_lock"] = {}, RLock()
+    with ThreadPoolExecutor(max_workers=1) as executor, closing(Ledger(scope)) as db:
+        scope["executor"] = executor
         retry = Retire(db, scope, plans)
         plans = dict(sorted(plans.items(), key=lambda row: row[0] not in retry))
         held, crashes = Orphans(db, scope), {}
-        Progress(db, scope, plans, held, crashes, "capturing")
+        Progress(db, scope, plans, held, crashes, "capturing", tickets=False)
         stop = scope["output"] / "Stop.json"
         while not stop.exists() and (batch := Next(db, scope, plans, held)):
             Check(scope)
@@ -814,6 +872,11 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Check(scope)
             else:
                 Progress(db, scope, plans, held, crashes, "capturing")
+        for future in list(scope["futures"].values()):
+            try:
+                future.result()
+            except Exception:
+                pass
         Progress(db, scope, plans, held, crashes, "stopped" if stop.exists() else "drained")
 
 

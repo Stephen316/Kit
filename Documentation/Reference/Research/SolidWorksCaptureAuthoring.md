@@ -184,3 +184,6 @@ examples often use different geometry and options.
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
 cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryCheckerIsolation.md).
+
+Registry qualification caches results by reader, learning sources, receipts, and
+referenced archive bytes; see [result input caching](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryResultInputs.md).
