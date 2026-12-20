@@ -49,3 +49,10 @@ A direct sweep feature match can occur with a missing segment comparison. A
 managed replay accepted zero or two segments and a null curve after the one-
 segment guard was removed. Require one segment and a curve comparison unless
 that segment matched directly.
+
+The two marked features in both sweep attempts in batch 9505a24b3b7c6842 had
+matching feature IDs but every direct equality was zero. Both sketches had
+exactly one segment. Dropping the segment check did not resolve either
+failure. Preserve direct identity and examine the independent reference
+comparisons in the timing record before diagnosing a wrapper or document
+mismatch.

@@ -22,19 +22,55 @@ public sealed partial class SolidWorksCapture
             && Document.Extension.SelectByID2(Path.Name,"SKETCH",0,0,0,true,4,null,0);
         Check(Selected && Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==1
             && Manager.GetSelectedObjectMark(2)==4,"Sweep profile/path marks differ: "+Call);
-        VerifySweepPicks(Manager,Profile,Path,Call);
+        VerifySweepPicks(Document,Manager,Profile,Path,Call);
     }
 
-    void VerifySweepPicks(ISelectionMgr Manager,IFeature Profile,IFeature Path,string Call)
+    void VerifySweepPicks(IModelDoc2 Document,ISelectionMgr Manager,IFeature Profile,IFeature Path,string Call)
     {
         var Profiles=new List<object>();
         var Paths=new List<object>();
-        var ProfileMatches=SweepSourceEqualities(Manager.GetSelectedObject6(1,1),Profile,Profiles);
-        var PathMatches=SweepSourceEqualities(Manager.GetSelectedObject6(1,4),Path,Paths);
-        Check(ProfileMatches.Contains(1) && PathMatches.Contains(1),
+        object First=Manager.GetSelectedObject6(1,1), Second=Manager.GetSelectedObject6(1,4);
+        var ProfileMatches=SweepSourceEqualities(First,Profile,Profiles);
+        var PathMatches=SweepSourceEqualities(Second,Path,Paths);
+        if(ProfileMatches.Contains(1) && PathMatches.Contains(1)) return;
+        Check(false,
             "Sweep selected objects differ: "+Json.Serialize(Row(
                 "profile_match",ProfileMatches.Contains(1),"path_match",PathMatches.Contains(1),
-                "profile_mark_1",Profiles,"path_mark_4",Paths))+" "+Call);
+                "profile_mark_1",Profiles,"path_mark_4",Paths,
+                "profile_controls",SweepPickControls(Document,First,Profile,Path),
+                "path_controls",SweepPickControls(Document,Second,Path,Profile)))+" "+Call);
+    }
+
+    Dictionary<string,object> SweepPickControls(IModelDoc2 Document,object Selected,IFeature Expected,IFeature Other)
+    {
+        var Evidence=new Dictionary<string,object>();
+        if(Selected==null) return Evidence;
+        try {
+            Evidence["self"]=app.IsSame(Selected,Selected);
+            Evidence["expected_self"]=app.IsSame(Expected,Expected);
+            Evidence["other"]=app.IsSame(Selected,Other);
+            var Extension=Document.Extension;
+            var Pick=Extension.GetPersistReference3(Selected) as byte[];
+            var Target=Extension.GetPersistReference3(Expected) as byte[];
+            var Control=Extension.GetPersistReference3(Other) as byte[];
+            if(Pick==null || Pick.Length==0 || Target==null || Target.Length==0 || Control==null || Control.Length==0) {
+                Evidence["missing_reference"]=true;
+                return Evidence;
+            }
+            Evidence["persistent_expected"]=Extension.IsSamePersistentID(Pick,Target);
+            Evidence["persistent_other"]=Extension.IsSamePersistentID(Pick,Control);
+            foreach(var Pair in new[]{new{Key="selected",Bytes=Pick},new{Key="expected",Bytes=Target}}) {
+                int Status;
+                var Resolved=Extension.GetObjectByPersistReference3(Pair.Bytes,out Status);
+                var Feature=Resolved as IFeature;
+                Evidence[Pair.Key]=Row("status",Status,"type",Resolved==null?null:Resolved.GetType().FullName,
+                    "feature_id",Feature==null?(int?)null:Feature.GetID());
+            }
+        } catch(Exception Error) {
+            Evidence["error"]=Error.GetType().Name;
+            Evidence["hresult"]=Error.HResult;
+        }
+        return Evidence;
     }
 
     int[] SweepSourceEqualities(object Source,IFeature Feature,List<object> Evidence)

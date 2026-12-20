@@ -90,3 +90,12 @@ preserved both causes and the failure exit, even with an existing diagnostic
 file that could not be overwritten. The shared sweep source guard retains the
 verifier's one-segment requirement and rejects missing curve comparisons for
 unmatched segments.
+
+When a marked sweep pick fails direct identity checks, inspect
+profile_controls and path_controls in the first-phase timing failure. Each
+records native self and opposite-owner comparisons, persistent reference
+comparisons against both owners and resolution status, type and feature ID.
+The controls run only on failure. They cannot authorize insertion. Managed
+execution distinguished swapped and matching references without passing either
+rejected pick. Offline API preflight reported zero errors and 143 warnings.
+The native reference comparison remains unmeasured.
