@@ -17,6 +17,7 @@ from RepairVerification import (API_DOCS, CAPTURE, COAUTHOR, ROOT, WORKTREES, Ca
 
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
 MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
+REBASES = 2
 BRIEF = """Repair the shared failure mechanism described in the ticket below. Read AGENTS.md,
 especially the per-class repair rule in CAD success criteria and reverse engineering.
 Use the retained evidence and fix the shared builder, API member, or checker.
@@ -289,6 +290,33 @@ def Attempt(args, repairs, ticket, number):
         return None
 
 
+# an accepted owner repair that no longer applies to the advanced owner is withdrawn and attempted again on it
+def Rebase(args, repairs, accepted, attempts):
+    ready = Read(repairs / "Ready.json", {}).get("repairs", {})
+    rebase = Read(repairs / "Rebase.json", {})
+    for path in sorted((repairs / "Conflicts").glob("*.json"), key=lambda item: item.stat().st_mtime, reverse=True):
+        conflict = Read(path)
+        os.replace(path, path.with_suffix(".seen"))
+        identity = conflict["ticket"]
+        row = accepted.get(identity)
+        count = rebase.get(identity, {}).get("count", 0)
+        if (row is None or identity in ready or row.get("reader_sha") or count >= REBASES
+                or row["commit"] != conflict["candidate"]["commit"]):
+            continue
+        rebase[identity] = dict(owner=conflict["owner"], count=count + 1)
+        del accepted[identity]
+        attempts[identity] = 0
+        verified = repairs / "Attempts" / identity / "Verified.json"
+        if verified.exists():
+            os.replace(verified, verified.with_name(f"Verified-conflict-{count + 1}.json"))
+        Git(args.repo, "update-ref", "-d", f"refs/heads/repair/{identity}", check=False)
+        Publish(repairs / "Rebase.json", rebase)
+        Publish(repairs / "Accepted.json", accepted)
+        Publish(repairs / "DispatchState.json", attempts)
+        Log(repairs, f"{identity} withdrawn after conflict on {conflict['owner']}; rebasing")
+    return rebase
+
+
 def Dispatch(args):
     from WindowsResources import host_resources
 
@@ -313,8 +341,10 @@ def Dispatch(args):
                 accepted[identity] = verified
                 Publish(repairs / "Accepted.json", accepted)
                 Log(repairs, f"{identity} accepted {verified['commit']} replayed={verified['measurements']} passed={verified['passed']}")
+            rebase = Rebase(args, repairs, accepted, attempts)
             active = {recipe for ticket in running.values() for recipe in ticket["recipes"]}
-            pending = Pending(repairs, accepted)
+            pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
+                       for ticket in Pending(repairs, accepted)]
             reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
             reader_pin = None
             if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
