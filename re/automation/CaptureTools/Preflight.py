@@ -782,6 +782,58 @@ class Checker(ast.NodeVisitor):
                       sorted({item[3]["page"] for item in candidates}), recipes=recipes, enum=enum, measurement=".".join(keys))
 
 
+def check_insert_recipes(methods, properties, enums, emit):
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, SOURCE
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+
+    sources = SOURCE.read_text(encoding="utf-8-sig").splitlines()
+    for recipe, builder in INSERT_BUILDERS.items():
+        spec = builder["insert"]
+        line = next(i for i, text in enumerate(sources, 1) if json.dumps(recipe) in text)
+        program = ValidateSolid(dict(recipe=recipe))["options"]["program"]
+        arguments = program["operation"]["arguments"]
+        candidates = [m for m in api_methods(methods, spec["member"], spec["owner"])
+                      if {p["name"] for p in m["params"]} == set(arguments)]
+        def error(issue, actual, expected, pages=()):
+            emit(SOURCE, line, spec["member"], "error", "insert-" + issue, actual, expected,
+                 list(pages), recipes={recipe})
+        if len(candidates) != 1:
+            error("signature", list(arguments), "one documented named signature",
+                  [m["page"] for m in api_methods(methods, spec["member"], spec["owner"])])
+            continue
+        method = candidates[0]
+        if method["returns"] not in ("void", "Feature", "IFeature"):
+            error("return", method["returns"], "Feature or void", [method["page"]])
+        for parameter in method["params"]:
+            value = arguments[parameter["name"]]
+            kind = parameter["type"].removeprefix("System.")
+            allowed = {"bool": (bool,), "string": (str,), "int": (int,), "double": (float, int)}
+            if (kind in allowed and type(value) not in allowed[kind]) or (kind not in allowed and value is not None):
+                error("argument-type", [parameter["name"], value], kind, [method["page"]])
+            domain = parameter["enum"]
+            if type(value) is int and kind == "int" and domain in enums:
+                samples = [integer(sample[slot]) for _, sample in method["examples"]
+                           if len(sample) == len(method["params"])
+                           for slot, documented in enumerate(method["params"]) if documented == parameter]
+                if not enum_valid(enums[domain], value, parameter["mask"]) and value not in samples:
+                    error("argument-enum", [parameter["name"], value], expected_values(domain, enums), [method["page"]])
+        controlled = {item["property"] for item in spec["controls"].values()}
+        for name, argument in spec["readback"].items():
+            prop = api_property(properties, spec["definition"], name)
+            if prop is None or argument not in arguments:
+                error("readback", [spec["definition"], name, argument], "documented property and configured argument")
+            elif name in controlled and prop["type"].removeprefix("System.") != "double":
+                error("control", [name, prop["type"]], "double", [prop["page"]])
+        for name, control in spec["controls"].items():
+            argument = spec["readback"].get(control["property"])
+            if spec["arguments"].get(argument) != "$" + name:
+                error("binding", name, "same control in insert and editable readback")
+        if controlled:
+            for name in ("AccessSelections", "ReleaseSelectionAccess"):
+                if not api_methods(methods, name, spec["definition"]):
+                    error("edit-access", [spec["definition"], name], "documented selection lifecycle")
+
+
 def run(docs, dll, output):
     enums = vendor_enums(dll, HERE / "PreflightEnums.json")
     methods, properties = vendor_docs(docs)
@@ -797,9 +849,10 @@ def run(docs, dll, output):
         findings.append(dict(file=path.relative_to(HERE.parents[2]).as_posix(), line=line, function=function,
                              severity=severity, **{"class": issue}, actual=actual, expected=expected,
                              doc_pages=pages, recipes=sorted(recipes),
-                             builder=issue.startswith("argument-") and (
+                             builder=issue.startswith("insert-") or issue.startswith("argument-") and (
                                  path.parent == SW / "Programs" or path.name == "SolidWorksCapture.cs"
                              ) and not re.search(r"Measure|Reading|Readback", function or ""), **details))
+    check_insert_recipes(methods, properties, enums, emit)
     for path in sources:
         scan_csharp(path, methods, properties, enums, emit, readings)
     by_key = defaultdict(list)

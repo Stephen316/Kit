@@ -14,6 +14,10 @@ from pathlib import Path
 # source changes must invalidate executable assumptions rather than silently reusing old native bindings
 def RecipeHash(RecipeKey):
     Source = Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS
+
+    if RecipeKey in INSERT_BUILDERS:
+        Source = Path(__file__).with_name("FeatureInsertRecipes.json")
     if RecipeKey == "hole-support-qualification":
         Source = Path(__file__).resolve().with_name("HoleSupportQualification.json")
     if RecipeKey == "hole-depth-qualification":

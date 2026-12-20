@@ -23,7 +23,10 @@ from CaptureTools.Catalogue.Recipes.SheetRegistry import KSheetBuilders
 from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
 from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
 
+from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS
+
 KRecipeBuilders = {
+    **INSERT_BUILDERS,
     **KCircularLoftBuilders,
     **KPatchBuilders,
     **KLoftBuilders,

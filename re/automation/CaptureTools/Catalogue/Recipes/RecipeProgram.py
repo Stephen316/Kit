@@ -9,6 +9,10 @@
 
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
+    if Descriptor["operation"] == "feature_insert":
+        from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import insert_program
+
+        return insert_program(CaseValue, Descriptor)
     if "document_kind" in Descriptor:
         return DocumentProgram(CaseValue, Descriptor)
     if Descriptor["operation"] in ("sheet_base", "sheet_parameters", "sheet_tab", "sheet_convert", "sheet_cross_break", "sheet_edge_flange", "sheet_flat_pattern", "sheet_flat_config", "sheet_fold_operation", "sheet_break_corner", "sheet_sketched_bend", "sheet_jog"):

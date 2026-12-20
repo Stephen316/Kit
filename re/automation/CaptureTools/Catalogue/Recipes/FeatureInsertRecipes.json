@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "dome-face",
+      "family": "applied feature",
+      "seed": "cylinder",
+      "owner": "IModelDoc2",
+      "member": "InsertDome",
+      "type": "Dome",
+      "definition": "IDomeFeatureData2",
+      "selections": [{"kind": "face", "normal": [0, 0, 1], "mark": 1}],
+      "arguments": {"Height": "$height_mm", "ReverseDir": false, "DoEllipticSurface": false},
+      "readback": {"Height": "Height", "ReverseDir": "ReverseDir", "Elliptical": "DoEllipticSurface"},
+      "controls": {"height_mm": {"default": 3, "range": [2, 5], "property": "Height"}},
+      "surface_bodies": 0
+    },
+    {
+      "id": "wrap-emboss",
+      "family": "sketch-based feature",
+      "seed": "block",
+      "profile": {"kind": "circle", "support": "seed_top_face", "origin_mm": [20, 10, 10], "diameter_mm": 8},
+      "owner": "IFeatureManager",
+      "member": "InsertWrapFeature2",
+      "type": "Emboss",
+      "definition": "IWrapSketchFeatureData",
+      "selections": [{"kind": "face", "normal": [0, 0, 1], "mark": 1}, {"kind": "feature", "name": "InsertProfile", "mark": 4}],
+      "arguments": {"Type": 0, "Thickness": "$thickness_mm", "ReverseDir": false, "Method": 0, "MeshFactor": 5},
+      "readback": {"Type": "Type", "Thickness": "Thickness", "ReverseDirection": "ReverseDir"},
+      "controls": {"thickness_mm": {"default": 1, "range": [0.5, 2], "property": "Thickness"}},
+      "surface_bodies": 0
+    },
+    {
+      "id": "surface-radiate",
+      "family": "surface",
+      "seed": "cylinder",
+      "owner": "IModelDoc2",
+      "member": "InsertRadiateSurface",
+      "type": "RadiateRefSurface",
+      "definition": "ISurfaceRadiateFeatureData",
+      "selections": [{"kind": "feature", "name": "Front Plane", "mark": 1}, {"kind": "face_edge", "normal": [0, 0, 1], "mark": 2}],
+      "arguments": {"Distance": "$distance_mm", "FlipDir": false, "TangentPropagate": false},
+      "readback": {"Distance": "Distance", "Flip": "FlipDir", "PropagateToTangentFaces": "TangentPropagate"},
+      "controls": {"distance_mm": {"default": 3, "range": [2, 5], "property": "Distance"}},
+      "surface_bodies": 1
+    },
+    {
+      "id": "sm-hem-open",
+      "family": "sheet metal",
+      "seed": "sheet",
+      "owner": "IFeatureManager",
+      "member": "InsertSheetMetalHem2",
+      "type": "Hem",
+      "definition": "IHemFeatureData",
+      "selections": [{"kind": "edge", "start_m": [0, 0.02, 0.001], "end_m": [0.04, 0.02, 0.001], "mark": 0}],
+      "arguments": {
+        "Type": 0, "Position": 1, "Reverse": false, "DLength": "$length_mm", "DGap": 0.002,
+        "DAngle": 0, "DRad": 0, "DMiterGap": 0.001, "PCBA": null, "UseDefaultRelief": true,
+        "ReliefType": 1, "ReliefTearTypes": 1, "UseReliefRatio": false, "ReliefRatio": 0, "ReliefWidth": 0, "ReliefDepth": 0
+      },
+      "readback": {"Type": "Type", "BendPosition": "Position", "Length": "DLength", "GapDistance": "DGap"},
+      "controls": {"length_mm": {"default": 8, "range": [6, 12], "property": "Length"}},
+      "surface_bodies": 0
+    },
+    {
+      "id": "cosmetic-thread-blind",
+      "family": "applied feature",
+      "seed": "cylinder",
+      "owner": "IFeatureManager",
+      "member": "InsertCosmeticThread3",
+      "type": "CosmeticThread",
+      "definition": "ICosmeticThreadFeatureData",
+      "selections": [{"kind": "face_edge", "normal": [0, 0, 1], "mark": 0}],
+      "arguments": {"Standard": -2, "StandardType": "", "Size": "", "Diameter": 0.018, "EndType": 0, "Depth": "$depth_mm", "Note": ""},
+      "readback": {"Diameter": "Diameter", "EndCondition": "EndType", "BlindDepth": "Depth"},
+      "controls": {"depth_mm": {"default": 5, "range": [3, 7], "property": "BlindDepth"}},
+      "surface_bodies": 0
+    }
+  ]
+}

@@ -39,6 +39,7 @@ public sealed partial class SolidWorksCapture
         object programValue;
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
+            if(IsFeatureInsertProgram(MapValue(programValue))) { CheckFeatureInsertCase(value); return value; }
             if(IsReferenceProgram(MapValue(programValue))) { CheckReferenceCase(value); return value; }
             if(IsSheetFoldProgram(MapValue(programValue))) { CheckSheetFoldCase(value); return value; }
             if(IsSheetFlatPatternProgram(MapValue(programValue))) { CheckSheetFlatPatternCase(value); return value; }
