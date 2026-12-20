@@ -60,6 +60,10 @@ public sealed partial class SolidWorksCapture
         var Manager=Document.SketchManager;
         var Sketch=Manager.ActiveSketch as ISketch;
         Check(Sketch!=null,"Sketch segment selection requires an active sketch");
+        var Identities=Segments.Select(Segment=>new {
+            Type=Segment.GetType(), Id=Json.Serialize(Segment.GetID())
+        }).ToArray();
+        string SketchName=NativeCast<IFeature>(Sketch).Name;
         if(!Sketch.Is3D()) {
             var Feature=NativeCast<IFeature>(Sketch);
             bool Previous=Manager.AddToDB;
@@ -75,7 +79,17 @@ public sealed partial class SolidWorksCapture
                     "Restore sketch command edit session");
             } finally { Manager.AddToDB=Previous; }
         }
+        var Current=Manager.ActiveSketch as ISketch;
+        Check(Current!=null && NativeCast<IFeature>(Current).Name==SketchName,
+            "Sketch segment selection changed owning sketch");
+        var Available=Array(Current.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+        var Resolved=Identities.Select(Identity=> {
+            var Matches=Available.Where(Segment=>Segment.GetType()==Identity.Type
+                && Json.Serialize(Segment.GetID())==Identity.Id).ToArray();
+            Check(Matches.Length==1,"Command segment identity must resolve uniquely in the active sketch");
+            return Matches[0];
+        }).ToArray();
         Document.ClearSelection2(true);
-        foreach(var Segment in Segments) Select(Segment,true);
+        foreach(var Segment in Resolved) Select(Segment,true);
     }
 }
