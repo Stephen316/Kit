@@ -212,6 +212,8 @@ def Commit(tree, staged, message):
 def OwnerAttempt(args, scratch, tree, ticket, log, model):
     snapshot = scratch / "Measurements.jsonl"
     count = Snapshot(args.output, snapshot)
+    if not count:
+        raise ValueError("owner repair requires retained measurements before agent launch")
     baseline = Replay(tree, snapshot, scratch / "Baseline.jsonl")
     Agent(args, tree, Prompt(scratch, ticket, BRIEF), log, model)
     Stage(tree, ticket["owner_commit"], recipes=ticket["recipes"])

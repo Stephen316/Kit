@@ -266,7 +266,7 @@ def Replay(root, inputs, result):
         return dict(json.loads(line) for line in stream)
 
 
-def Compare(baseline, candidate, recipes, count):
+def Compare(baseline, candidate, recipes, count, *, coverage=False):
     if baseline.keys() != candidate.keys() or len(candidate) != count:
         raise ValueError("checker replay changed the measurement roster")
     for path, (recipe, before) in baseline.items():
@@ -274,4 +274,7 @@ def Compare(baseline, candidate, recipes, count):
         if recipe != new_recipe or (before != after and
            (before[0] == "passed" or (recipe not in recipes and after[0] != "passed"))):
             raise ValueError(f"checker regression in {recipe}: {path}: {before} -> {after}")
-    return sum(row[1][0] == "passed" for row in candidate.values())
+    passed = sum(row[1][0] == "passed" for row in candidate.values())
+    if not coverage and not passed:
+        raise ValueError("owner repair replay has no passing measurements")
+    return passed

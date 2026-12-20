@@ -259,3 +259,5 @@ For rejected measurements, check [native ticket routing](../../Changes/Research/
 against the active repair index.
 For recurring rejections, check the [request retry limit](../../Changes/Research/Supervisor/Runtime/RepeatedRequestHold.md)
 before expecting a new deployment to schedule another capture.
+Check the [owner replay requirements](../../Changes/Research/Supervisor/Runtime/OwnerReplayFloor.md)
+when the repair queue contains only failure records.

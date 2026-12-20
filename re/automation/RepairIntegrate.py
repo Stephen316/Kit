@@ -104,7 +104,7 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                     Git(tree, "cherry-pick", "--no-commit", commit)
                     Compile(tree, scratch, args.interop)
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
-                Compare(baseline, replay, row["recipes"], count)
+                Compare(baseline, replay, row["recipes"], count, coverage=row.get("kind") == "coverage")
                 message = Git(tree, "show", "-s", "--format=%B", commit).stdout.strip()
                 if message.endswith(COAUTHOR):
                     message = message[:-len(COAUTHOR)].rstrip()
