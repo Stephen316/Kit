@@ -250,7 +250,8 @@ def CheckSketch(CaseValue, Observed):
     elif (
         not CaseValue["parameters"]
         and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern")
-        and Types.count(17) != len(Expected["entities"])
+        and not {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
+        <= {dumps(E["id"], sort_keys=True) for R in Sketch["relations"] if R["type"] == 17 for E in R["entities"]}
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
     if CaseValue["recipe"] in ("sk-circular-pattern", "sk-linear-pattern"):
