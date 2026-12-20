@@ -19,11 +19,15 @@ def CheckSheetCrossBreak(case, observed):
     if sheet["auto_relief"] is not True or sheet["relief_type"]!=1:
         raise ValueError("cross-break sheet seed relief differs")
     owner=next((f for f in observed["feature_tree"] if f["name"]=="CrossBreakFeature"),None)
-    if owner is None or owner["type"]!="CrossBreak" or (owner["parents"] and "RecipeFeature" not in owner["parents"]):
+    if owner is None or owner["type"]!="CrossBreak" or not isinstance(owner.get("parents"),list):
+        raise ValueError("cross-break feature or parent roster differs")
+    parents=owner["parents"]
+    if (any(not isinstance(name,str) or not name for name in parents) or len(set(parents))!=len(parents)
+            or (parents and "RecipeFeature" not in parents)):
         raise ValueError("cross-break feature or seed parent differs")
     cross=observed["cross_break"]; face=cross["face"]; plane=face["plane_params_m"]
     if (not Near(cross["angle_rad"],pi/180) or not Near(cross["radius_m"],.001) or type(cross["reverse"]) is not bool
-            or face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,1]) or not Near(face["area_mm2"],800)
+            or type(face.get("owner_equality")) is not int or face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,1]) or not Near(face["area_mm2"],800)
             or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
         raise ValueError("cross-break native angle, radius or source face differs")
     sketches=cross["sketches"]

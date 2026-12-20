@@ -53,7 +53,7 @@ public sealed partial class SolidWorksCapture
         IFeature Result=null;
         try {
             Stage="flange_sketch";
-            var Sketches=new List<object>();
+            var Sketches=new List<ISketch>();
             foreach(var Edge in Edges) {
                 var SketchFeature=NativeCast<IFeature>(Document.InsertSketchForEdgeFlange(Edge,Math.PI/2,false));
                 Check(SketchFeature!=null && SketchFeature.Select2(false,0),"Select edge flange sketch");
@@ -79,9 +79,11 @@ public sealed partial class SolidWorksCapture
             Stage="definition_interface";
             var Definition=RawDefinition as IEdgeFlangeFeatureData;
             Check(Definition!=null,"CreateDefinition(37) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
+            Stage="add_edges";
+            int EdgeError=Definition.AddEdges(Edges,Sketches.ToArray());
+            Check(EdgeError==(int)swEdgeFlangeError_e.swEdgeFlangeError_NoError,
+                "AddEdges failed with swEdgeFlangeError_e="+EdgeError+" ("+(swEdgeFlangeError_e)EdgeError+") edges="+Edges.Length+" sketches="+Sketches.Count);
             Stage="definition_setters";
-            int EdgeError=Definition.AddEdges(Edges.Cast<object>().ToArray(),Sketches.ToArray());
-            Check(EdgeError==0,"AddEdges failed with swEdgeFlangeError_e="+EdgeError);
             Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
             Definition.OffsetType=BlindFlangeOffset; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
             Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;

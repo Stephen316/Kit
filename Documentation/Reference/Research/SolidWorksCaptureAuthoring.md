@@ -272,3 +272,7 @@ For filled squares, relation operand ownership and section failures, see the
 and [driven height observation](../../Gotchas/Research/Supervisor/Runtime/DrivenPatchHeight.md).
 For the shared sheet-metal builder, check the [blind flange length](../../Changes/Research/Supervisor/Runtime/BlindFlangeLength.md)
 and [flange end condition](../../Gotchas/Research/Supervisor/Runtime/FlangeEndCondition.md).
+For an edge association error, inspect [typed flange inputs](../../Changes/Research/Supervisor/Runtime/TypedFlangeArrays.md)
+and [array marshaling](../../Gotchas/Research/Supervisor/Runtime/FlangeArrayMarshalling.md).
+For cross-break evidence, distinguish the [parent roster](../../Changes/Research/Supervisor/Runtime/CrossBreakParentRoster.md)
+from [source face identity](../../Gotchas/Research/Supervisor/Runtime/CrossBreakFaceIdentity.md).
