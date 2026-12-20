@@ -740,8 +740,14 @@ def Entity(native, decoded):
         return all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
     def same(entity):
         g = entity.geometry
+        if native["kind"] == "ellipse" and entity.kind.value == "arc_ellipse":
+            from InferenceGrid.Authoring.Independent.SketchEllipse import PartialEllipse
+            return PartialEllipse(native, entity)
         if entity.kind.value != native["kind"] or entity.construction is not native["construction"]:
             return False
+        if native["kind"] == "ellipse" and "start_mm" in native and "end_mm" in native:
+            if not near(native["start_mm"], native["end_mm"]):
+                return False
         if native["kind"] == "line":
             ends = [[g.start.x, g.start.y], [g.end.x, g.end.y]]
             want = [native["start_mm"][:2], native["end_mm"][:2]]
@@ -872,7 +878,7 @@ def Structure(scope, recipe, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 

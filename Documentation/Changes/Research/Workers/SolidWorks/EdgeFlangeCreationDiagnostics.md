@@ -1,0 +1,5 @@
+﻿# Edge flange creation diagnostics
+
+The shared sheet-metal edge-flange builder records its selected edge endpoints and the exact definition values passed to `CreateDefinition` and `CreateFeature`. Failure text identifies the definition creation, definition interface, setter, feature creation, feature interface, native feature type, returned definition interface, naming or rebuild phase. When a feature exists, the diagnostic includes its native error and warning if available. Successful rebuilds also record an error-code readback; diagnostic read failures are captured without failing an otherwise successful build.
+
+This change only adds diagnostic reporting. It does not change the selected edge, feature definition values or capture acceptance checks. Offline verification over the exact `d982c32505` capture C# sources, with the staged file overlaid, passed the existing interop compile check. No vendor application or live replay was run; the cause of the null or rejected flange remains unknown, and no native acceptance is claimed.

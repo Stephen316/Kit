@@ -793,3 +793,7 @@ Run `RunSolidWorks.py --config <registry-output>/ScalarRunner.json <file-or-dire
 Integer operation modes such as thin-wall mode participate in selector identity. Two-distance chamfer intervention captures vary one requested side at a time and remain excluded from field learning. The sketch segmentation builder checks the number and length of resulting lines before fixing them.
 
 The perimeter circle, centerpoint slot and parallelogram controls must agree with the reopened geometry and section area before learning. The separate parallelogram-width recipe keeps the original fixed case available.
+
+Partial ellipse comparison requires measured endpoints and arc length in addition to the planar axes. Edge flange capture failures identify the failed creation or rebuild phase. Neither diagnostic establishes a qualified decoder rule.
+
+Use the [training operand comparison](../../Changes/Research/Readers/TrainingOperandComparison.md) to compare raw sketch operands without exposing validation cases.

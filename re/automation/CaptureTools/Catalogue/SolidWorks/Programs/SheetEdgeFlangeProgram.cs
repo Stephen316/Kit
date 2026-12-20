@@ -42,13 +42,53 @@ public sealed partial class SolidWorksCapture
                 (FilletPoint(Ends[1],new[]{0.0,.020,.001}) && FilletPoint(Ends[0],new[]{.040,.020,.001})));
         }).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
-        var Definition=Document.FeatureManager.CreateDefinition(37) as IEdgeFlangeFeatureData; Check(Definition!=null,"Create edge flange definition");
-        Definition.Edges=new object[]{Edges[0]}; Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
-        Definition.OffsetType=0; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
-        Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
-        var Result=Document.FeatureManager.CreateFeature(Definition) as IFeature;
-        Check(Result!=null && Result.GetTypeName2()=="EdgeFlange" && Result.GetDefinition() is IEdgeFlangeFeatureData,"Create typed edge flange");
-        Result.Name="EdgeFlangeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+        string Stage="create_definition";
+        string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
+            "CreateDefinition",37,"edges",1,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
+            "use_default_bend_radius",true,"offset_type",0,"offset_distance_m",.010,"offset_dim_type",1,"position_type",1,
+            "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
+        IFeature Result=null;
+        try {
+            var RawDefinition=Document.FeatureManager.CreateDefinition(37);
+            Check(RawDefinition!=null,"CreateDefinition(37) returned null");
+            Stage="definition_interface";
+            var Definition=RawDefinition as IEdgeFlangeFeatureData;
+            Check(Definition!=null,"CreateDefinition(37) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
+            Stage="definition_setters";
+            Definition.Edges=new object[]{Edges[0]}; Definition.BendAngle=Math.PI/2; Definition.UseDefaultBendRadius=true;
+            Definition.OffsetType=0; Definition.OffsetDistance=.010; Definition.OffsetDimType=1; Definition.PositionType=1;
+            Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
+            Stage="create_feature";
+            object RawResult=Document.FeatureManager.CreateFeature(Definition);
+            Check(RawResult!=null,"CreateFeature returned null");
+            Stage="feature_interface";
+            Result=RawResult as IFeature;
+            Check(Result!=null,"CreateFeature returned "+RawResult.GetType().FullName+" without IFeature");
+            Stage="feature_type";
+            string Type=Result.GetTypeName2();
+            Check(Type=="EdgeFlange","CreateFeature returned feature type "+Type);
+            Stage="result_definition";
+            object RawResultDefinition=Result.GetDefinition();
+            Check(RawResultDefinition is IEdgeFlangeFeatureData,"EdgeFlange definition interface differs: "+(RawResultDefinition==null?"null":RawResultDefinition.GetType().FullName));
+            Stage="name_and_clear";
+            Result.Name="EdgeFlangeFeature"; Document.ClearSelection2(true);
+            Stage="rebuild";
+            Rebuild(Document);
+            Stage="error_readback";
+            try {
+                bool Warning=false; int Error=Result.GetErrorCode2(out Warning);
+                ProgramCall("IFeature.GetErrorCode2","edge flange after rebuild",Error,Warning);
+            } catch(Exception Diagnostic) {
+                ProgramCall("IFeature.GetErrorCode2","edge flange diagnostic unavailable",Diagnostic.GetType().FullName,Diagnostic.Message);
+            }
+        } catch(Exception Failure) {
+            string State="unavailable";
+            if(Result!=null) {
+                try { bool Warning=false; int Error=Result.GetErrorCode2(out Warning); State=Json.Serialize(Row("error_code",Error,"warning",Warning)); }
+                catch(Exception Diagnostic) { State=Diagnostic.GetType().FullName+": "+Diagnostic.Message; }
+            }
+            throw new InvalidOperationException("Edge flange phase="+Stage+" call="+Call+" feature_error="+State,Failure);
+        }
     }
     Dictionary<string,object> SheetEdgeFlangeMeasure(IModelDoc2 Document,string Label)
     {
