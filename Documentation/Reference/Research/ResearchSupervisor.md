@@ -769,3 +769,5 @@ Neither measurement establishes independent qualification or mate topology.
 Desktop workers [publish attachment markers atomically](../../Changes/Research/Supervisor/Catalogue/Scheduling/AtomicDesktopAttachment.md). An unsafe shutdown still requires owner recovery before resuming.
 
 [Outstanding capture charges](../../Changes/Research/Supervisor/Catalogue/Scheduling/OutstandingCaptureCharges.md) prevent a repair handoff from retiring an interrupted recipe.
+
+[Repair conflict recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/RepairConflictRecovery.md) holds unmerged candidates until their inputs change.

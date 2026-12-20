@@ -112,6 +112,10 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                 Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                unresolved = Git(tree, "diff", "--name-only", "--diff-filter=U", "-z").stdout
+                if unresolved:
+                    Publish(repairs / "Conflicts" / (Identity([identity, owner, row]) + ".json"),
+                            dict(ticket=identity, owner=owner, candidate=row, paths=unresolved.rstrip("\0").split("\0")))
                 Git(tree, "cherry-pick", "--abort", check=False)
                 Git(tree, "reset", "--hard", owner)
                 Log(repairs, f"{identity} integration deferred: {error} {getattr(error, 'stderr', '') or ''}")
@@ -138,6 +142,8 @@ def Integrate(args):
         reader = {key: existing[key] for key in ("reader_sha", "reader") if key in existing}
         owner = Fetch(args, args.repo, OWNER)
         owner_pending = {key: row for key, row in pending.items() if not row.get("reader_sha")}
+        owner_pending = {key: row for key, row in owner_pending.items()
+                         if not (repairs / "Conflicts" / (Identity([key, owner, row]) + ".json")).exists()}
         if owner_pending:
             owner = IntegrateOwner(args, path, owner, owner_pending, ready, reader)
         for identity, row in pending.items():
