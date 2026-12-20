@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
             Check(Selection.GetSelectedObjectCount2(-1)==Profiles.Length && Enumerable.Range(0,Profiles.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
             // SOLIDWORKS faults on a boundary surface unless every curve and both curve sets carry net blend data first.
             for(short Direction=0;Direction<2;Direction++) { for(short Curve=0;Curve<2;Curve++) Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,0,0,1,true);
-                Document.FeatureManager.SetNetBlendDirectionData(Direction,(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence,0,false,false); }
+                Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false); }
             Created=Document.FeatureManager.InsertNetBlend2(2,2,2,false,1,false,false,false,true,false,0,0,false,0,false,false,0,false,0,false,false);
             Check(Created!=null && Created.GetDefinition() is IBoundaryBossFeatureData,"Create typed boundary surface");
         }
