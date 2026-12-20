@@ -775,3 +775,5 @@ Desktop workers [publish attachment markers atomically](../../Changes/Research/S
 The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduling/SparseFeatureCensus.md) runs against pinned capture tools before dispatch.
 
 [Overnight registry recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/OvernightRecovery.md) covers receipt isolation, repair pauses and provider cooldown.
+
+[Measured control learning](../../Changes/Research/Supervisor/Catalogue/Scheduling/MeasuredControlLearning.md) uses reopened native controls and requires separate validation archives.

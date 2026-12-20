@@ -454,15 +454,49 @@ def Scalars(raw):
     return values
 
 
+def MeasuredControls(fields, reading):
+    values = {}
+    for name, (_, field) in fields.items():
+        if field == "face.distance" and "face_edit" in reading:
+            values[name] = reading["face_edit"]["distance_m"] * 1000
+        elif field == "surface.distance":
+            blocks = [reading[k] for k in ("extend_surface", "offset_surface") if k in reading]
+            Require(len(blocks) == 1, "ambiguous or missing surface distance owner")
+            values[name] = blocks[0]["distance_m"] * 1000
+        elif field == "surface.thickness" and "thicken_surface" in reading:
+            values[name] = reading["thicken_surface"]["thickness_m"] * 1000
+        elif field == "sheet.thickness" and "sheet" in reading:
+            sheet = reading["sheet"]
+            value = sheet["sheet_thickness_m"] * 1000
+            Require(sheet["is_sheet_metal"] and Close(value, sheet["base_thickness_m"] * 1000),
+                    "sheet and base thickness disagree")
+            values[name] = value
+        elif field in ("profile.width_mm", "profile.diameter_mm"):
+            key = field.split(".")[1]
+            blocks = [v for v in reading.values() if isinstance(v, dict) and key in v
+                      and v.get(key.removesuffix("_mm") + "_driven_state") == 2]
+            Require(len(blocks) <= 1, "ambiguous driving profile dimension")
+            if blocks:
+                values[name] = blocks[0][key]
+            elif key == "width_mm" and "planar_boundaries" in reading:
+                surface = reading["surface"]
+                x, y, z, right, top, upper = surface["bounds_mm"]
+                Require(surface["face_owner_equality"] == 1 and surface["face_count"] == 1
+                        and surface["edge_count"] == 4 and z == upper and right > x and top > y
+                        and Close(surface["area_mm2"], (right-x)*(top-y)), "unverified rectangular profile")
+                values[name] = right-x
+    Require(not values or values.keys() == fields.keys(), "incomplete native control measurements")
+    Require(all(type(v) in (float, int) and math.isfinite(v) for v in values.values()), "invalid control reading")
+    return values
+
+
 # native bindings arrive keyed in recipe units, as listed driving dimensions in system units, or as face edit readback
 def Truth(recipe, reading):
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     bindings = reading.get("parameter_bindings")
     fields = KRecipeBuilders[recipe].get("native_fields", {})
-    if bindings is None and "face_edit" in reading:
-        return {k: reading["face_edit"]["distance_m"] * 1000 for k, (_, field) in fields.items() if field == "face.distance"}
     if bindings is None:
-        return {}
+        return MeasuredControls(fields, reading)
     if isinstance(bindings, dict):
         return {k: v["value"] for k, v in bindings.items()}
     units = KRecipeBuilders[recipe]["units"]
@@ -532,9 +566,30 @@ def Learn(scope, recipe, roles=ROLES):
     names = sorted(training[0]["truth"])
     if not names:
         return Structure(scope, recipe, roles)
+    Require(validation and all(sorted(row["truth"]) == names for row in training + validation),
+            "inconsistent control roster across native saves")
+    Require({row["source"] for row in training}.isdisjoint(row["source"] for row in validation),
+            "validation overlaps a training archive")
     fields = {name: Field(training, validation, name) for name in names}
+    measured = any("parameter_bindings" not in reading and "face_edit" not in reading
+                   for report in reports.values()
+                   for reading in report["measurements"]["observations"]["reopened_files"].values())
+    if measured:
+        for report in reports.values():
+            expected = report["case"]["parameters"]
+            for filename, reading in report["measurements"]["observations"]["reopened_files"].items():
+                if "-baseline-" in filename:
+                    actual = Truth(recipe, reading)
+                    Require(all(k in expected and Close(actual[k], expected[k]) for k in names),
+                            "reopened control differs from the planned baseline")
+        structure = Structure(scope, recipe, roles)
+        if structure["status"] != "read":
+            return structure
     done = all(f["status"] == "qualified" for f in fields.values())
-    return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
+    return dict(status="qualified" if done else "partial", stage="learn", fields=fields,
+                training_sources=sorted({row["source"] for row in training}),
+                validation_sources=sorted({row["source"] for row in validation}),
+                **({"structure": structure} if measured else {}))
 
 
 # SOLIDWORKS packs mixed vectors, so each component carries its own unit and unit directions are not facts
