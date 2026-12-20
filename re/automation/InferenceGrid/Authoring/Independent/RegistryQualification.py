@@ -781,12 +781,53 @@ def Spline(geometry):
     return point(knots[0]), point(knots[-1]), length, distance
 
 
+# The portable arc uses a dimensionless parameter along the perpendicular axis.
+def Parabola(native, entity):
+    if entity.kind.value != "arc_parabola" or entity.construction is not native.get("construction"):
+        return False
+    try:
+        g = entity.geometry
+        x, y = g.center.x, g.center.y
+        ux, uy = g.axis.x, g.axis.y
+        focal, first, last = g.focal_length, g.start_angle, g.end_angle
+        points = [native[key] for key in ("apex_mm", "focus_mm", "start_mm", "end_mm")]
+        length = native["length_mm"]
+        if not all(math.isfinite(v) for v in (x, y, ux, uy, focal, first, last, length)):
+            return False
+        if focal <= 0 or first >= last or length <= 0 or abs(math.hypot(ux, uy) - 1) > 1e-7:
+            return False
+        if any(len(p) != 3 or not all(math.isfinite(v) for v in p) or abs(p[2]) > 1e-7 for p in points):
+            return False
+        apex, focus, start, end = [p[:2] for p in points]
+        if math.dist((x, y), apex) > 1e-7 or math.dist((x + focal * ux, y + focal * uy), focus) > 1e-7:
+            return False
+
+        def point(t):
+            along, across = focal * t * t, 2 * focal * t
+            return x + along * ux - across * uy, y + along * uy + across * ux
+
+        a, b = point(first), point(last)
+        if min(max(math.dist(a, start), math.dist(b, end)),
+               max(math.dist(a, end), math.dist(b, start))) > 1e-7:
+            return False
+
+        def primitive(t):
+            return t * math.hypot(1, t) + math.asinh(t)
+
+        measured = focal * (primitive(last) - primitive(first))
+        return abs(measured - length) <= 1e-6
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return False
+
+
 # a native sketch entity reads when exactly one reader entity of its kind and construction carries its geometry
 def Entity(native, decoded):
     def near(a, b):
         return all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
     def same(entity):
         g = entity.geometry
+        if native["kind"] == "parabola":
+            return Parabola(native, entity)
         if native["kind"] == "ellipse" and entity.kind.value == "arc_ellipse":
             from InferenceGrid.Authoring.Independent.SketchEllipse import PartialEllipse
             return PartialEllipse(native, entity)
@@ -824,17 +865,34 @@ def Entity(native, decoded):
 
 
 # every native sketch entity must decode once and the reader must invent no extra curves
-def SketchFields(native, decoded):
+def SketchFields(native, decoded, tree):
     fields = {}
     for sketch in native:
         name = sketch["name"]
-        transform = sketch.get("model_to_sketch_transform") or [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+        owners = [f.get("type") for f in tree if f.get("name") == name]
+        frame = sketch.get("model_to_sketch_transform")
+        legacy = "is_3d" not in sketch
+        planar = owners == ["ProfileFeature"] and (legacy or sketch.get("is_3d") is False)
+        if legacy or frame is not None:
+            planar = planar and isinstance(frame, list) and len(frame) == 16 and all(
+                type(v) in (float, int) and math.isfinite(v) for v in frame)
+            if planar:
+                axes = [frame[i:i + 3] for i in (0, 3, 6)]
+                planar = frame[12] == 1 and all(
+                    abs(math.sumprod(a, b) - int(i == j)) <= 1e-7
+                    for i, a in enumerate(axes) for j, b in enumerate(axes))
+        if legacy and any("kind" in entity for entity in sketch["entities"]):
+            planar = False
+        transform = frame if frame is not None else [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         got = decoded.get(name, [])
+        reason = "spatial or unclassified sketch cannot be verified with planar geometry"
+        if not planar and not sketch["entities"]:
+            fields["sketch." + name + ".dimension"] = dict(status="held", reason=reason)
         for index, entity in enumerate(sketch["entities"]):
-            local = Local(entity, transform)
-            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse", "spline") and Entity(local, got)
+            local = Local(entity, transform) if planar else None
+            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse", "spline", "parabola") and Entity(local, got)
             fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind") or entity.get("type"))] = dict(status="read") if ok else dict(
-                status="held", reason="reader does not decode the native sketch entity")
+                status="held", reason="reader does not decode the native sketch entity" if planar else reason)
         if len(got) != len(sketch["entities"]):
             fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(got), len(sketch["entities"])))
     return fields
@@ -891,6 +949,13 @@ def Graph(pairs, snapshot):
     return result
 
 
+# Keep variant selection identical when reading the archive and comparing its measurements.
+SKETCH_VARIANTS = (
+    "partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam",
+    "parabola", "parabola-focus-3", "parabola-focus-7",
+)
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     reports = [reports[name] for name in names]
@@ -899,7 +964,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         return dict(status="held", stage="capture", reason=str(rejected[0]),
                     roles={name: report["native_rejection"] for name, report in zip(names, reports) if "native_rejection" in report})
     try:
-        include_variants = recipe in ("partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam")
+        include_variants = recipe in SKETCH_VARIANTS
         pairs = [(report, row) for report in reports
                  for row in Rows(report, snapshot, include_variants=include_variants)]
         rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
@@ -909,7 +974,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
         raw = snapshot[id(report)][row["file"]]
-        for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw)).items():
+        for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw), reading.get("feature_tree") or []).items():
             if fields.get(key, dict(status="read"))["status"] == "read":
                 fields[key] = value
     for name in sorted(rows[0]["facts"]):
@@ -943,7 +1008,7 @@ def ReadResultInputs(scope, recipe, roles, snapshot=None):
         names = set()
         selected = {}
         variants = set()
-        if snapshot is not None and recipe in ("partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam"):
+        if snapshot is not None and recipe in SKETCH_VARIANTS:
             prefix = report.get("case", {}).get("recipe", recipe) + "-solidworks-"
             variants = {prefix + variant["name"] + ".SLDPRT"
                         for variant in report.get("case", {}).get("options", {}).get("program", {}).get("variants", [])}

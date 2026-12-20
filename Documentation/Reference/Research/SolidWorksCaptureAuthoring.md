@@ -217,3 +217,7 @@ target a vertex by model coordinates or a surface body by its creating feature.
 Declare the expected solid and surface body counts, with `solid_bodies` defaulting
 to one. The owner uses two training and two held-out validation roles for
 continuous controls. See the [shared insert family change](../../Changes/Research/Automation/SolidWorksSharedInsertFamilies.md).
+
+For structural replay, retain the native feature tree with each reopened
+sketch. See [sketch dimensions](../../Changes/Research/Capture/SolidWorks/SketchDimensions.md)
+and the [projection failure](../../Gotchas/Research/Recipes/Readback/SketchProjection.md).
