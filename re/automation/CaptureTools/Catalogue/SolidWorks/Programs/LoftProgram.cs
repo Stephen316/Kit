@@ -50,6 +50,22 @@ public sealed partial class SolidWorksCapture
         foreach(var Segment in Segments) { if(Line) FixSegment(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
         return EndSketch(Document,Sketch,Name);
     }
+    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,IFeature Feature,string Context)
+    {
+        if(Feature==null) {
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            var Marks=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=>Selection.GetSelectedObjectMark(Index)).ToArray();
+            throw new InvalidOperationException("Boundary insertion returned null; selection_marks="+Json.Serialize(Marks)+": "+Context);
+        }
+        bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
+        string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+Warning+": "+Context;
+        Check(Error==0,"Boundary feature has a native error; "+State);
+        var Definition=Feature.GetDefinition();
+        Check(Definition!=null,"Boundary definition returned null; "+State);
+        var Data=Definition as IBoundaryBossFeatureData;
+        Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
+        return Data;
+    }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
         const int FirstMark=8193, SecondMark=16385;
@@ -74,9 +90,8 @@ public sealed partial class SolidWorksCapture
         FeaturesManager.SetNetBlendDirectionData(Direction2,GlobalInfluence,0,false,false);
         var Feature=FeaturesManager.InsertNetBlend2(Type,2,0,false,TessellationFactor,true,true,false,true,false,
             InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true,false);
-        var Data=Feature==null?null:Feature.GetDefinition() as IBoundaryBossFeatureData;
-        Check(Feature!=null && Feature.GetTypeName2()=="NetBlend" && Data!=null,
-            "Boundary returned "+(Feature==null?"null":Feature.GetTypeName2())+": "+Call);
+        var Data=BoundaryDefinition(Document,Feature,Call);
+        Check(Feature.GetTypeName2()=="NetBlend","Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
             var Sources=Array(Data.D1Curves); var Profiles=new[]{First,Second};
@@ -129,8 +144,8 @@ public sealed partial class SolidWorksCapture
         Reading["loft_profiles"]=Profiles.Select(Profile=> { var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
             return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }).ToArray();
         if(Boundary) {
-            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=Owner.GetDefinition() as IBoundaryBossFeatureData;
-            Check(Data!=null && Data.AccessSelections(Document,null),"Access boundary profiles");
+            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=BoundaryDefinition(Document,Owner,"Measure boundary profiles");
+            Check(Data.AccessSelections(Document,null),"Access boundary profiles");
             try {
                 var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray(); var Sources=Array(Data.D1Curves);
                 Reading["loft_controls"]=Row("profile_count",Data.GetCurvesCount(0),"second_direction_count",Data.GetCurvesCount(1),

@@ -64,7 +64,7 @@ public sealed partial class SolidWorksCapture
             for(short Direction=0;Direction<2;Direction++) { for(short Curve=0;Curve<2;Curve++) Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,0,0,1,true);
                 Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false); }
             Created=Document.FeatureManager.InsertNetBlend2(2,2,2,false,1,false,false,false,true,false,0,0,false,0,false,false,0,false,0,false,false);
-            Check(Created!=null && Created.GetDefinition() is IBoundaryBossFeatureData,"Create typed boundary surface");
+            BoundaryDefinition(Document,Created,"Create typed boundary surface");
         }
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
@@ -94,7 +94,7 @@ public sealed partial class SolidWorksCapture
                     "contacts",Sources.Select(Data.GetCurvatureControl).ToArray(),"constraint_count",Data.GetConstraintCurvesCount(),"merge",Data.Merge,"form_solid",Data.TryToFormSolid);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as IBoundaryBossFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access boundary surface curves");
+            var Data=BoundaryDefinition(Document,Owner,"Measure boundary surface curves"); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=Array(Data.D1Curves); var Second=Array(Data.D2Curves);
                 Func<object,int[]> Matches=Item=>Profiles.Select((Profile,Index)=>Math.Max(app.IsSame(Item,Profile),Math.Max(app.IsSame(Item,Sketches[Index]),app.IsSame(Item,Segments[Index][0])))).ToArray();
