@@ -13,6 +13,7 @@ The full capture library compiled with the installed interop assemblies.
 An offline compiled process check exercised zero and two requested derivatives,
 both successful and failed status words, nonzero upper words, invalid lengths,
 nonfinite coordinates and conversion to millimetres. Native qualification
-remains open.
+remains open. The layout follows the installed SOLIDWORKS 2026 API help.
+Compatibility with earlier runtimes has not been measured.
 
 See [the packed return layout](../../../../Gotchas/Research/Supervisor/Runtime/PackedCurveStatus.md).
