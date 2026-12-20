@@ -74,8 +74,8 @@ public sealed partial class SolidWorksCapture
         const short ThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
         const double TessellationFactor=1, InactiveLength=0;
         short Type=(short)(Cut?3:0);
-        string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
-            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true,false,
+        string Call=ProgramCall("IFeatureManager.InsertNetBlend",Cut?"cut; global influence":"base; global influence",
+            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -88,8 +88,8 @@ public sealed partial class SolidWorksCapture
         FeaturesManager.SetNetBlendCurveData(Direction1,1,NoTangency,0,1,true);
         FeaturesManager.SetNetBlendDirectionData(Direction1,GlobalInfluence,0,false,false);
         FeaturesManager.SetNetBlendDirectionData(Direction2,GlobalInfluence,0,false,false);
-        var Feature=FeaturesManager.InsertNetBlend2(Type,2,0,false,TessellationFactor,true,true,false,true,false,
-            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true,false);
+        var Feature=FeaturesManager.InsertNetBlend(Type,2,0,false,TessellationFactor,true,true,false,true,false,
+            InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,true);
         var Data=BoundaryDefinition(Document,Feature,Call);
         Check(Feature.GetTypeName2()=="NetBlend","Boundary returned "+Feature.GetTypeName2()+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
