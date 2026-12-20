@@ -26,3 +26,15 @@ A process replay with a deliberately incorrect revision retained a running
 index on both fresh and reused reads. The unpinned direct control still produced
 a research index without a verified runner revision. The recovery replay also
 preserved an empty legacy record and a 1,100,046-byte unrelated record.
+
+For a reference segment returned as an edge, inspect `edge_parameter_diagnostic`
+for edge sense, endpoint positions and the underlying curve's closest points
+and parameters. The diagnostic uses the same parameter record as the raw trim.
+It does not replace trim values or select a curve orientation. A closest point
+alone cannot establish a unique parameter on a closed curve.
+
+A managed edge replay reported endpoint parameters 0.04 and 0 while preserving
+the original 161 samples, including the outlying 80 mm start, and the 40 mm
+length. Native mapping remains open. On the isolated working runner, fresh and
+resumed reads agreed on all 12 documents, 11 projected values and two expected
+suppressions using a private ledger rebuilt from retained exclusions.

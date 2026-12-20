@@ -156,10 +156,22 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null && Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
         return Data.Take(3).Select(Coordinate=>Coordinate*1000).ToArray();
     }
+    static object CurveEdgeEndpoint(ICurve Curve,object Raw)
+    {
+        var Point=Raw as double[];
+        if(Point==null || Point.Length!=3 || !Point.All(CurveFinite))
+            return Row("status","invalid edge endpoint");
+        var Values=Curve.GetClosestPointOn(Point[0],Point[1],Point[2]) as double[];
+        if(Values==null || Values.Length!=5 || !Values.Take(4).All(CurveFinite))
+            return Row("status","invalid curve closest point","edge_xyz_m",Point);
+        return Row("status","observed","edge_xyz_m",Point,"curve_xyz_m",Values.Take(3).ToArray(),"parameter",Values[3]);
+    }
+
     static Dictionary<string,object> MeasureCurveSegment(object Raw,List<string> Seen)
     {
         var Edge=Raw as IEdge;
         var Curve=Raw as ICurve;
+        Func<object> EdgeDiagnostic=null;
         double Start,End;
         if(Edge!=null) {
             Curve=CurveRead(Seen,"IEdge.GetCurve",()=>Edge.GetCurve()) as ICurve
@@ -168,6 +180,8 @@ public sealed partial class SolidWorksCapture
             var Param=Edge.GetCurveParams3();
             Check(Param!=null,"IEdge.GetCurveParams3 returned null");
             Start=Param.UMinValue; End=Param.UMaxValue;
+            EdgeDiagnostic=()=>Row("sense",Param.Sense,"start",CurveEdgeEndpoint(Curve,Param.StartPoint),
+                "end",CurveEdgeEndpoint(Curve,Param.EndPoint));
         } else {
             Check(Curve!=null,"Expected an edge or a curve");
             bool Closed,Periodic;
@@ -181,8 +195,10 @@ public sealed partial class SolidWorksCapture
         var Targets=new[]{new[]{0.0,0,0},new[]{.010,.005,.005},new[]{.020,0,.010}};
         var Closest=Targets.Select(Target=>CurvePoint(Edge!=null?Edge.GetClosestPointOn(Target[0],Target[1],Target[2])
             :Curve.GetClosestPointOn(Target[0],Target[1],Target[2]))).ToArray();
-        return Row("raw_type",CurveValueKind(Raw),"trim",new[]{Start,End},"endpoints_mm",new[]{Samples[0],Samples[160]},
+        var Result=Row("raw_type",CurveValueKind(Raw),"trim",new[]{Start,End},"endpoints_mm",new[]{Samples[0],Samples[160]},
             "length_mm",Length,"samples_mm",Samples,"closest_mm",Closest);
+        if(EdgeDiagnostic!=null) Result["edge_parameter_diagnostic"]=EdgeDiagnostic();
+        return Result;
     }
     static Dictionary<string,object>[] CurveRoute(List<string> Seen,List<string> Routes,int? Count,
         string Key,string Route,Func<object[]> Read)

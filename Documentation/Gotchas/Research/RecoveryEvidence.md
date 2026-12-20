@@ -13,3 +13,9 @@ runner revision. A supervised handoff during the 12-file replay left that index
 on disk when the final check failed. Require the verified revision in addition
 to terminal state. An earlier index or a strict checkpoint alone does not prove
 that a working run finished.
+
+The as-built composite case `f8094632c256e65d` measured three plausible edge
+lengths. Evaluating the first edge's interval on the underlying curve nevertheless
+extended samples 40 mm outside the requested path. Compare the independent
+endpoint readings with the recorded samples. Do not infer a general sign
+change from a single straight segment.
