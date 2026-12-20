@@ -239,3 +239,6 @@ and check [document prerequisites](../../Gotchas/Research/Recipes/Readback/Docum
 See [pattern evidence](../../Changes/Research/Capture/SolidWorks/PatternEvidence.md)
 for control counts and [pattern credit](../../Gotchas/Research/Recipes/Readback/PatternCredit.md)
 for the current relation limitation.
+
+Compare [edit commands and measured bindings](../../Gotchas/Research/Recipes/Readback/MillimetreEditReadback.md)
+separately when checking saved edits and restores.
