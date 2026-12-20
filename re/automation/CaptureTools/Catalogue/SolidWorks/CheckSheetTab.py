@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetTab(case, observed):
@@ -34,7 +34,7 @@ def CheckSheetTab(case, observed):
         if len(matches)!=1: raise ValueError("tab profile geometry differs")
     support=observed["tab_support"]; plane=support["plane_params_m"]
     if (support["owner_equality"]!=1 or not Vector(support["normal"],[0,0,1]) or not Near(support["area_mm2"],800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
         raise ValueError("tab support is not the seed top face")
     sheet=observed["sheet"]
     if (sheet["is_sheet_metal"] is not True or sheet["cylindrical_face_count"]!=0 or sheet["allowance_type"]!=2

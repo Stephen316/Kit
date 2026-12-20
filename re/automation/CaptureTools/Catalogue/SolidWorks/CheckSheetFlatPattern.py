@@ -9,7 +9,7 @@
 from math import pi
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, Near, Vector
 
 
 def CheckSheetFlatPattern(case, observed):
@@ -57,7 +57,7 @@ def CheckSheetFlatPattern(case, observed):
         if len(matches)!=1: raise ValueError("flat outline geometry differs")
     flat_data=observed["flat_pattern"]; face=flat_data["fixed_face"]; plane=face["plane_params_m"]
     if (face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,-1]) or not Near(face["area_mm2"],720)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
         raise ValueError("flat pattern fixed face differs")
     lines=flat_data["bend_lines"]; y=18+3*pi/8
     if len(lines)!=1 or lines[0]["kind"]!="line" or not Near(lines[0]["length_mm"],40):

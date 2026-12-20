@@ -25,6 +25,10 @@ def Vector(actual, expected):
     return isinstance(actual,list) and len(actual)==len(expected) and all(Near(a,b) for a,b in zip(actual,expected))
 
 
+def PlaneNormal(actual, expected):
+    return Vector(actual, expected) or Vector(actual, [-value for value in expected])
+
+
 def CheckBody(body, name, bounds, center, volume):
     return (isinstance(body,dict) and (name is None or body.get("name")==name)
             and Vector(body.get("bounds_mm"),bounds) and Vector(body.get("center_of_mass_mm"),center)

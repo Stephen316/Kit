@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetSketchedBend(case, observed):
@@ -59,7 +59,7 @@ def CheckSheetSketchedBend(case, observed):
             or data["default_radius"] is not True or not Near(data["radius_m"],.001) or data["default_allowance"] is not True
             or not Vector(data["fixed_normal"],[0,0,1]) or data["fixed_owner"]!="RecipeFeature"
             or not isinstance(point,list) or len(point)!=3 or not 0<point[0]<20 or not 0<=point[1]<=20 or not Near(point[2],1)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)
             or sheet["auto_relief"] is not True or sheet["relief_type"]!=1):
         raise ValueError("sketched bend settings or fixed side differ")
     a=20-3*pi/8; cylinders=observed["bend_cylinders"]

@@ -9,7 +9,7 @@
 from math import isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, FlatPatternMember, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, FlatPatternMember, Near, Vector
 
 
 def CheckSheetConvert(case, observed):
@@ -38,7 +38,7 @@ def CheckSheetConvert(case, observed):
     conv=observed["conversion"]; face=conv["fixed_face"]; plane=face["plane_params_m"]
     if (not Near(conv["thickness_m"],.001) or conv["keep_body"] is not False or conv["bend_edge_count"]!=0 or conv["rip_sketch_count"]!=0
             or face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,-1]) or not Near(face["area_mm2"],800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
         raise ValueError("sheet conversion fixed face or native controls differ")
     sheet=observed["sheet"]; radius=sheet["bend_radius_m"]; k=sheet["k_factor"]
     if (sheet["is_sheet_metal"] is not True or sheet["cylindrical_face_count"]!=0 or not Near(sheet["sheet_thickness_m"],.001)

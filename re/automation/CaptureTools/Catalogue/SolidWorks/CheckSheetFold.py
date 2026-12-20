@@ -10,7 +10,7 @@ from math import pi
 
 from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
 
 
@@ -18,7 +18,7 @@ def CheckFoldReferences(reading, area, owners):
     face=reading["fixed_face"]; plane=face["plane_params_m"]
     if (reading["bend_names"]!=["SeedBend"] or reading["bend_equalities"]!=[1]
             or face["owner_name"] not in owners or not Vector(face["normal"],[0,0,-1]) or not Near(face["area_mm2"],area)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
         raise ValueError("fold fixed face or source bend differs")
 
 

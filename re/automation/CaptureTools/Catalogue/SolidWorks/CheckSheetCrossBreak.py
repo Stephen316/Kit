@@ -9,7 +9,7 @@
 from math import pi
 
 from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckSheetBase import CheckSheetBase
 
 
@@ -24,7 +24,7 @@ def CheckSheetCrossBreak(case, observed):
     cross=observed["cross_break"]; face=cross["face"]; plane=face["plane_params_m"]
     if (not Near(cross["angle_rad"],pi/180) or not Near(cross["radius_m"],.001) or type(cross["reverse"]) is not bool
             or face["owner_equality"]!=1 or not Vector(face["normal"],[0,0,1]) or not Near(face["area_mm2"],800)
-            or not isinstance(plane,list) or len(plane)!=6 or not Vector(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
+            or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,1]) or not Near(plane[5]*1000,1)):
         raise ValueError("cross-break native angle, radius or source face differs")
     sketches=cross["sketches"]
     if not isinstance(sketches,list) or len(sketches)!=1: raise ValueError("cross-break sketch ownership differs")
