@@ -89,7 +89,7 @@ def CoverageTickets(report, owner, api_docs):
 
 def CoverageCensus(args, owner):
     owner = Sha(owner)
-    with Worktree(args.repo, args.worktrees, "coverage-census", owner) as tree, TemporaryDirectory(
+    with Worktree(args.repo, args.worktrees, "coverage-census", owner, ("re/automation/CaptureTools",)) as tree, TemporaryDirectory(
         prefix="kit-coverage-", dir=args.worktrees
     ) as work:
         options = ["--swconst", args.interop / "SolidWorks.Interop.swconst.dll"] if args.interop else []

@@ -771,3 +771,5 @@ Desktop workers [publish attachment markers atomically](../../Changes/Research/S
 [Outstanding capture charges](../../Changes/Research/Supervisor/Catalogue/Scheduling/OutstandingCaptureCharges.md) prevent a repair handoff from retiring an interrupted recipe.
 
 [Repair conflict recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/RepairConflictRecovery.md) holds unmerged candidates until their inputs change.
+
+The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduling/SparseFeatureCensus.md) runs against pinned capture tools before dispatch.

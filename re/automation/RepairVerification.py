@@ -28,7 +28,7 @@ COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 def Git(root, *args, check=True):
     return subprocess.run(["git", "-c", "core.longpaths=true", "-C", root, *args], check=check, capture_output=True,
-                          text=True, encoding="utf-8", timeout=180)
+                          text=True, encoding="utf-8", timeout=1800 if args[:2] in (("worktree", "add"), ("worktree", "remove")) else 180)
 
 
 def Sha(value):
@@ -58,17 +58,21 @@ def Lock(path):
 
 
 @contextmanager
-def Worktree(repo, parent, prefix, revision):
+def Worktree(repo, parent, prefix, revision, paths=()):
     parent.mkdir(parents=True, exist_ok=True)
     root = Path(tempfile.mkdtemp(dir=parent, prefix=prefix + "-"))
     try:
-        Git(repo, "worktree", "add", "--quiet", "--detach", str(root), Sha(revision))
+        options = ["--no-checkout"] if paths else []
+        Git(repo, "worktree", "add", "--quiet", "--detach", *options, str(root), Sha(revision))
         try:
+            if paths:
+                Git(root, "sparse-checkout", "set", "--cone", "--", *paths)
+                Git(root, "checkout", "--quiet", "--detach", Sha(revision))
             yield root
         finally:
             Git(repo, "worktree", "remove", "--force", str(root))
     finally:
-        if root.is_dir():
+        if root.is_dir() and not any(root.iterdir()):
             root.rmdir()
 
 
