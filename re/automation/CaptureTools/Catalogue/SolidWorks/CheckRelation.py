@@ -6,7 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import isfinite
+from base64 import b64decode, b64encode
+from math import dist, isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRelation import ExpectedRelation
 from CaptureTools.Catalogue.Recipes.RelationKinds import KRelationKinds
@@ -163,6 +164,16 @@ def CheckRelation(CaseValue, Observed):
     )
     if Recipe == "rel-pierce":
         ExpectedOperands.append("line")
+    if Recipe == "rel-pierce" and "owner_observations" in Relation:
+        support = next(sketch for sketch in Sketches if sketch["name"] == "PierceSupport")
+        try:
+            Require([entity["kind"] for entity in Operands] == ["point", "point"], "pierce current roster differs")
+            Operands = PierceOperands(Relation, Profile, support, Features)
+        except (KeyError, TypeError, IndexError, AttributeError) as error:
+            raise ValueError("pierce observation incomplete") from error
+    elif Recipe == "rel-pierce":
+        Require(not any("owner_observations" in row for sketch in Sketches for row in sketch["relations"]),
+                "pierce owner observations missing")
     Require(
         sorted(Entity["kind"] for Entity in Operands) == sorted(ExpectedOperands),
         "relation operand roster differs",
@@ -235,3 +246,64 @@ def CheckRelation(CaseValue, Observed):
         == (3 if CaseValue["options"]["variant"] == "units-inch" else 5),
         "display units differ",
     )
+
+
+def PierceChannels(relation, count):
+    evidence = relation["owner_observations"]
+    Require(evidence["schema"] == "kit-sketch-relation-owner-observations/1", "pierce schema differs")
+    channels = []
+    for key, stage in (("current_observation", "GetEntities"), ("definition_observation", "GetDefinitionEntities2")):
+        channel = evidence[key]
+        Require(channel["status"] == "observed" and channel["stage"] == stage
+                and isinstance(channel["items"], list) and len(channel["items"]) == count,
+                "pierce operand observation incomplete")
+        channels.append(channel["items"])
+    return channels
+
+
+def PierceIdentity(item, entity, segment):
+    domain = "segment" if segment else "point"
+    interface = "ISketchSegment" if segment else "ISketchPoint"
+    feature = "PierceSupport" if segment else "RecipeProfile"
+    kind = "3DProfileFeature" if segment else "ProfileFeature"
+    Require(item["owner_scope"] == dict(status="observed", source=interface+".GetSketch/QueryInterface:IFeature",
+                                        feature_name=feature, feature_type=kind)
+            and item["domain"] == domain and entity["owner"] == feature and item["id"] == entity["id"]
+            and isinstance(item["id"], list) and len(item["id"]) == 2 and all(type(i) is int for i in item["id"])
+            and (not segment or type(item["type"]) is int and item["type"] == 0),
+            "pierce direct owner differs")
+    for key in ("reference", "sketch_reference"):
+        ref = item[key]
+        Require(ref["status"] == "observed" and isinstance(ref["token"], str) and ref["token"]
+                and b64encode(b64decode(ref["token"], validate=True)).decode("ascii") == ref["token"],
+                "pierce persistent reference missing")
+
+
+def PierceOperands(relation, profile, support, features):
+    current, definition = PierceChannels(relation, 2)
+    projected, point = relation["entities"]
+    Require(relation["entity_types"] == [2, 2] and profile["points"] == [point]
+            and projected["id"] != point["id"] and VectorNear(projected["position_mm"], point["position_mm"])
+            and len(support["entities"]) == 1 and support["entities"][0]["kind"] == "line"
+            and support["entities"][0]["construction"] is False,
+            "pierce point or support roster differs")
+    line = support["entities"][0]
+    Require(Near(line["length_mm"], dist(line["start_mm"], line["end_mm"])), "pierce support length differs")
+    fixed = [row for row in support["relations"] if row["type"] == 17]
+    Require(len(fixed) == 1 and fixed[0]["entities"] == [line] and fixed[0]["entity_types"] == [3],
+            "pierce fixed line differs")
+    actual, original = PierceChannels(fixed[0], 1)
+    for item, entity in zip(current, (projected, point)):
+        PierceIdentity(item, entity, False)
+    PierceIdentity(definition[0], line, True)
+    PierceIdentity(definition[1], point, False)
+    Require(actual == original == [definition[0]] and definition[1] == current[1]
+            and current[0]["sketch_reference"] == current[1]["sketch_reference"] != definition[0]["sketch_reference"]
+            and len({item["reference"]["token"] for item in [*current, definition[0]]}) == 3,
+            "pierce definition references differ")
+    tree = {feature["name"]: feature for feature in features}
+    Require(tree["RecipeProfile"]["type"] == "ProfileFeature"
+            and tree["PierceSupport"]["type"] == "3DProfileFeature"
+            and isinstance(tree["RecipeProfile"]["parents"], list)
+            and tree["RecipeProfile"]["parents"].count("PierceSupport") == 1, "pierce feature ancestry differs")
+    return [line, point]

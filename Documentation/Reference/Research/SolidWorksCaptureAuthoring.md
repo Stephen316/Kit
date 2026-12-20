@@ -280,3 +280,4 @@ For sweep receipts, verify [source agreement](../../Changes/Research/Supervisor/
 and check for [selection fallback](../../Gotchas/Research/Supervisor/Runtime/SweepSelectionFallback.md).
 Check [parabola intervals](../../Changes/Research/Supervisor/Runtime/ParabolaSegmentInterval.md) against the [underlying domain](../../Gotchas/Research/Supervisor/Runtime/UntrimmedParabolaDomain.md).
 For [refreshed tickets](../../Gotchas/Research/Supervisor/Runtime/RefreshedCaptureTickets.md), inspect [pending capture groups](../../Changes/Research/Supervisor/Runtime/PendingCaptureGroups.md).
+Verify [pierce definition operands](../../Changes/Research/Supervisor/Runtime/PierceDefinitionOperands.md) alongside the [current points](../../Gotchas/Research/Supervisor/Runtime/PierceCurrentPoints.md).
