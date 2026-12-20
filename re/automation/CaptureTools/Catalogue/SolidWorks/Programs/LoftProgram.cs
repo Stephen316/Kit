@@ -73,11 +73,17 @@ public sealed partial class SolidWorksCapture
         var Returned=Insert();
         var Added=Features(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(Item=>Item.GetTypeName2()==ExpectedType).ToArray();
-        string State=Context+"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
-        Check(Boundaries.Length<=1,"Boundary insertion created ambiguous features: "+State);
-        var Feature=Returned ?? Boundaries.SingleOrDefault();
+        string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(Returned==null?"null":Returned.GetID().ToString())
+            +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
+        Check(Boundaries.Length==1,"Boundary insertion requires exactly one new feature of the requested type: "+State);
+        int ID=Boundaries[0].GetID();
+        Check(Returned==null || Returned.GetID()==ID,"Boundary insertion returned a different feature: "+State);
+        Document.ClearSelection2(true);
+        Rebuild(Document);
+        var Rebuilt=Features(Document).Where(Item=>Item.GetID()==ID && Item.GetTypeName2()==ExpectedType).ToArray();
+        Check(Rebuilt.Length==1,"Boundary feature identity changed during rebuild: "+State);
+        var Feature=Rebuilt[0];
         BoundaryDefinition(Document,Feature,State);
-        Check(Boundaries.Length==1 && Feature.GetID()==Boundaries[0].GetID(),"Boundary insertion did not identify a new boundary feature: "+State);
         return Feature;
     }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
