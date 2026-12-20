@@ -236,6 +236,14 @@ KSketchBuilders = {
         "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
         "written_edit": ("width_mm", 6), "written_recipe_sha256": "639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595",
     },
+    "centerpoint-straight-slot-width": {
+        "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
+        "operation": "sketch", "extent": "none", "effect": "none", "seed": None,
+        "defaults": {"width_mm": 10}, "units": {"width_mm": "mm"},
+        "domains": {"width_mm": (2.0, 20.0)}, "native_fields": {"width_mm": ("RecipeProfile", "profile.width_mm")},
+        "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
+        "written_edit": ("width_mm", 6), "written_recipe_sha256": "1a772ca592bcfed22a86cf2774681bb80d6bd227f5d22953221d91c321d7e809",
+    },
     "centerpoint-straight-slot": {
         "applications": ("solidworks",), "modes": ("qualification",), "profile": "sketch_geometry",
         "operation": "sketch", "extent": "none", "effect": "none", "seed": None,

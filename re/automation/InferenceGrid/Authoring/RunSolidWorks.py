@@ -13,6 +13,8 @@ if args.inputs and args.asset:
 profile = args.config.resolve(strict=True)
 home = profile.parent
 config = json.loads(profile.read_bytes())
+if config.get("working_only") and not (args.inputs or args.resume):
+    parser.error("this profile requires a working file or directory")
 root = Path(__file__).resolve().parents[4]
 if root != Path(config["root"]).resolve(strict=True):
     raise SystemExit("Use the configured runner checkout")
@@ -240,6 +242,11 @@ for source, item in data["documents"].items():
         rows.append("  extrusion end plane " + json.dumps(plane))
     if "cut_validation" in item:
         rows.append("  cut validation " + json.dumps(item["cut_validation"]))
+    if "scalar_projection" in item:
+        projection = item["scalar_projection"]
+        rows.append("  typed research " + projection["status"] + " " + projection.get("reason", ""))
+        for candidate in projection.get("candidates", []):
+            rows.append(f"    {candidate['owner']} {candidate['field']} = {candidate['value']} {candidate['unit']}")
     if "cut_projection" in item:
         rows.append("  cut " + json.dumps(item["cut_projection"]))
     if "projection" in item:

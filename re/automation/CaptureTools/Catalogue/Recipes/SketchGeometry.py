@@ -148,7 +148,7 @@ def SketchGeometry(Recipe, Params):
         Entities.append(dict(kind="parabola",construction=False,apex_mm=[0,0,0],focus_mm=[0,Focus,0],
                              start_mm=[-10,Height,0],end_mm=[10,Height,0],
                              length_mm=2*Focus*(T*sqrt(1+T*T)+asinh(T))))
-    elif Recipe in ("straight-slot", "centerpoint-straight-slot"):
+    elif Recipe in ("straight-slot", "centerpoint-straight-slot", "centerpoint-straight-slot-width"):
         Left, Right = (0, 30) if Recipe == "straight-slot" else (-15, 15)
         Radius = Params.get("width_mm", 10) / 2
         Line((Left,-Radius), (Right,-Radius))

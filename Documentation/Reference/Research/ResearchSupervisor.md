@@ -785,3 +785,7 @@ The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduli
 When a selected builder gains editable parameters the registry owner preserves its original structure plan under `Plans/Structure`. It schedules separate training and validation roles under the existing allowance. Keep the original receipts and charges. A structure read alone cannot qualify the parameter. See [plan upgrades](../../Changes/Research/Supervisor/Catalogue/Scheduling/StructureUpgrade.md).
 
 The owner can also vary the offset-face chamfer distance and the separate radius-driven perimeter circle. The original fixed circle stays available for replay.
+
+### Working parts from the drained registry
+
+Run `RunSolidWorks.py --config <registry-output>/ScalarRunner.json <file-or-directory>` from the owner revision. The offline runner attaches typed scalar research candidates to strict part receipts. See [typed catalogue](../../Changes/Research/Readers/TypedScalarCatalogue.md). A separate centerpoint slot recipe varies its width while the original fixed recipe remains available.

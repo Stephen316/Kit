@@ -314,7 +314,16 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
-    print(json.dumps({"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    typed = []
+    scalar_hold = None
+    if strict and source.suffix.lower() == ".sldprt":
+        try:
+            sys.path.insert(0, str(Path(__file__).parent / "Independent"))
+            from TypedScalars import TypedScalars
+            typed = TypedScalars(doc)
+        except (ImportError, ValueError, TypeError, AttributeError) as exc:
+            scalar_hold = str(exc)[:240]
+    print(json.dumps({"typed_scalars":typed,"scalar_hold":scalar_hold,"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
@@ -422,6 +431,14 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=sdk, text=True).strip()
     if revision != reader["revision"] or subprocess.check_output(["git","status","--porcelain","--","src"], cwd=sdk):
         raise ValueError("reader checkout changed")
+    catalogue = None
+    if "scalar_catalogue" in reader:
+        from Independent.MatchScalars import MatchScalars
+        raw = Path(reader["scalar_catalogue"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != reader["scalar_catalogue_sha256"]:
+            raise ValueError("scalar catalogue changed")
+        catalogue = json.loads(raw)
+        MatchScalars([], catalogue, "0"*64, revision)
     files, errors = {}, {}
     for value in inputs:
         path = Path(value)
@@ -487,6 +504,16 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, read_reused=recovered is not None, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                if catalogue is not None and strict and path.suffix.lower() == ".sldprt":
+                    try:
+                        if entry.get("scalar_hold") or "typed_scalars" not in entry:
+                            raise ValueError(entry.get("scalar_hold") or "typed evidence unavailable")
+                        candidates = MatchScalars(entry["typed_scalars"], catalogue, pin, revision)
+                        entry["scalar_projection"] = dict(status="research_candidates" if candidates else "unmatched",
+                            candidates=candidates, catalogue_sha256=reader["scalar_catalogue_sha256"],
+                            native_acceptance="not_established")
+                    except (ValueError, KeyError, TypeError) as exc:
+                        entry["scalar_projection"] = dict(status="held", reason=str(exc)[:240])
                 if path.suffix.lower()==".sldasm":
                     from WorkingAssemblyPlacement import Annotate
                     Annotate(entry,folder,reader)

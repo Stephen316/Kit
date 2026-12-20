@@ -44,6 +44,7 @@ public sealed partial class SolidWorksCapture
         {"parabola-focus-7",new string[0]},
         {"parabola",new string[0]},
         {"straight-slot",new[]{"width_mm"}},
+        {"centerpoint-straight-slot-width",new[]{"width_mm"}},
         {"centerpoint-straight-slot",new string[0]},
         {"three-point-arc-slot",new string[0]},
         {"centerpoint-arc-slot",new string[0]},
@@ -98,6 +99,7 @@ public sealed partial class SolidWorksCapture
         {"parabola-focus-7","4d241e833d5b4fdcd8714e63d96c81c729c20031e807d88a36ca3227f24dda4d"},
         {"parabola","76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48"},
         {"straight-slot","639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595"},
+        {"centerpoint-straight-slot-width","1a772ca592bcfed22a86cf2774681bb80d6bd227f5d22953221d91c321d7e809"},
         {"centerpoint-straight-slot","87c89dff20d7560cdb1d1d1c2e86e70c0c35079b0fe353e8c30a821d27b3a4f3"},
         {"three-point-arc-slot","77702805266ac0ef821feaa49b5b0a8dfeb5b89d8fb4a9c46105abeaa0bd5833"},
         {"centerpoint-arc-slot","e8dfb35685c13525a567223a9f5e5e6015f8f76cd424973187c881e734d6b98f"},
@@ -150,6 +152,7 @@ public sealed partial class SolidWorksCapture
         if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
         if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
         if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
+        if(Recipe=="centerpoint-straight-slot-width") Check(NumberValue(Params,"width_mm")>=2 && NumberValue(Params,"width_mm")<=20,"Centerpoint slot width outside supported domain");
         if(Recipe=="perimeter-circle-radius") Check(NumberValue(Params,"radius_mm")>=2 && NumberValue(Params,"radius_mm")<=40,"Circle radius outside supported domain");
         if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");
         Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");

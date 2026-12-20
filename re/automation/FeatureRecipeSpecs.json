@@ -1269,6 +1269,34 @@
       }
     },
     {
+      "id": "centerpoint-straight-slot-width",
+      "name": "Centerpoint straight slot with driving width",
+      "entries": {
+        "solidworks": [
+          "family:sketchslots:centerpoint-straight-slot"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a horizontal centerpoint straight slot centered at the origin with 30 mm cap-center separation and width_mm = 10. Fix the construction spine and dimension a cap diameter."
+      ],
+      "parameters": {
+        "width_mm": 10
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure both reopened cap radii, boundary lines, region area, and the driving width dimension."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "width_mm",
+        "value": 6,
+        "volume_mm3": null
+      }
+    },
+    {
       "id": "centerpoint-straight-slot",
       "name": "Centre-point straight slot",
       "entries": {

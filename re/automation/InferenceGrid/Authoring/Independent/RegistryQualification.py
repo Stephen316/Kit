@@ -441,10 +441,16 @@ def Capture(db, scope, batch):
 
 
 # reader scalars normalized to recipe units by owner and name
-def Scalars(raw):
+def Scalars(raw, typed=None):
     from convert import open_document
     document = open_document(raw, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
+    if typed is not None:
+        try:
+            from InferenceGrid.Authoring.Independent.TypedScalars import TypedScalars
+            typed.extend(TypedScalars(document))
+        except (ImportError, ValueError, AttributeError, TypeError):
+            typed.clear()
     names = {step.id: step.name for step in document.feature_timeline}
     values = {}
     for p in document.parameters:
@@ -535,7 +541,8 @@ def Rows(report):
         raw = Path(archive["path"]).read_bytes()
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
         truth = Truth(report["case"]["recipe"], reopened[name])
-        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw)))
+        typed = []
+        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw, typed), typed=typed))
     Require(rows, "no authored files")
     return rows
 
@@ -573,6 +580,23 @@ def Field(training, validation, name):
 
 
 # a recipe qualifies when every native control binds and validates
+def Selector(training, validation, name, unit):
+    columns = ("definition", "native_type", "operation", "parameter", "unit")
+    def matches(row):
+        grouped = {}
+        for record in row["typed"]:
+            key = tuple(record[k] for k in columns)
+            grouped.setdefault(key, []).append(record["value"])
+        return {key for key, values in grouped.items() if key[-1] == unit and len(values) == 1
+                and Close(values[0], row["truth"][name])}
+    eligible = set.intersection(*(matches(row) for row in training))
+    if len(eligible) != 1:
+        return None
+    key, = eligible
+    if validation and all(key in matches(row) for row in validation):
+        return dict(zip(columns, key))
+
+
 def Learn(scope, recipe, roles=ROLES):
     reports = {role: Load(scope["output"] / "Captures" / recipe / (role + ".json")) for role in roles}
     rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
@@ -607,6 +631,12 @@ def Learn(scope, recipe, roles=ROLES):
         if structure["status"] != "read":
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
+    if done:
+        from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+        for name, result in fields.items():
+            selector = Selector(training, validation, name, KRecipeBuilders[recipe]["units"].get(name))
+            if selector:
+                result["selector"] = selector
     contrast = {}
     if not done and set(training_rows) == set(ROLES[:2]):
         from InferenceGrid.Authoring.Independent.TrainingContrast import TrainingEvidence
@@ -831,7 +861,7 @@ def Structure(scope, recipe, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [Path(__file__), Path(__file__).with_name("TrainingContrast.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [Path(__file__), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 
@@ -920,6 +950,22 @@ def Summary(scope, plans, results, state):
     counts = {}
     for result in results.values():
         counts[result["status"]] = counts.get(result["status"], 0) + 1
+    if state == "drained":
+        rules = [dict(recipe=recipe, field=name, **field["selector"],
+                      training_sources=result["training_sources"], validation_sources=result["validation_sources"])
+                 for recipe, result in sorted(results.items()) if result["status"] == "qualified"
+                 for name, field in sorted(result.get("fields", {}).items()) if field.get("selector")]
+        catalogue = dict(reader_revision=scope["settings"]["reader_revision"], owner_revision=scope["revision"],
+                         rules=rules, native_acceptance="not_established")
+        folder = scope["output"] / "Scalars" / Digest(catalogue)
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / "ScalarCatalogue.json"
+        Publish(path, catalogue)
+        profile = dict(root=str(ROOT), revision=scope["revision"], working_only=True,
+                       reader=dict(root=str(scope["reader"]), revision=catalogue["reader_revision"],
+                                   scalar_catalogue=str(path), scalar_catalogue_sha256=sha256(path.read_bytes()).hexdigest()))
+        Publish(folder / "ScalarRunner.json", profile)
+        Publish(scope["output"] / "ScalarRunner.json", profile)
     Publish(scope["output"] / "Summary.json", dict(
         state=state, pid=os.getpid(), updated=time.time(), revision=scope["revision"], recipes=len(plans),
         pending=len(plans) - len(results), counts=counts, native_acceptance="not_established",

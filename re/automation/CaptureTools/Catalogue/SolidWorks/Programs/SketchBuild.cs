@@ -397,20 +397,21 @@ public sealed partial class SolidWorksCapture
                     OriginDimension(Document,Sketch,MajorPoint,"XY",0,"major_mm",Millimetres(Params,"major_mm"));
                     OriginDimension(Document,Sketch,MinorPoint,"XY",1,"minor_mm",Millimetres(Params,"minor_mm"));
                 } else FixSegment(Document,Segment);
-            } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
+            } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="centerpoint-straight-slot-width" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
                 var Mode=Recipe=="straight-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_line
-                    :Recipe=="centerpoint-straight-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_center_line
+                    :(Recipe=="centerpoint-straight-slot" || Recipe=="centerpoint-straight-slot-width")?swSketchSlotCreationType_e.swSketchSlotCreationType_center_line
                     :Recipe=="centerpoint-arc-slot"?swSketchSlotCreationType_e.swSketchSlotCreationType_arc:swSketchSlotCreationType_e.swSketchSlotCreationType_3pointarc;
-                double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Recipe=="centerpoint-straight-slot"?.010:.006;
+                double Width=(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot-width")?Millimetres(Params,"width_mm"):Recipe=="centerpoint-straight-slot"?.010:.006;
                 Manager.AddToDB=false;
                 var Segments=CreateMeasuredSlot(Manager,Sketch,Mode,Width);
-                if(Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_line) {
+                if(Mode==swSketchSlotCreationType_e.swSketchSlotCreationType_line || Recipe=="centerpoint-straight-slot-width") {
                     var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
                     FixSegment(Document,Centre);
                     var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
                     Check(Caps.Length==2,"Straight slot requires two arc caps");
                     Document.ClearSelection2(true); Select(Caps[0]);
-                    SetName(Document.IAddDiameterDimension2(.04,.02,0),"width_mm",Width);
+                    var Dimension=SetName(Document.IAddDiameterDimension2(.04,.02,0),"width_mm",Width);
+                    if(Recipe=="centerpoint-straight-slot-width") Check(Dimension.DrivenState==2,"Slot width must be driving");
                 } else {
                     foreach(var Segment in Segments) SketchRelation(Document,"sgFIXED",Segment);
                 }
