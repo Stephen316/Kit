@@ -36,12 +36,12 @@ public sealed partial class SolidWorksCapture
         object ProfileSource=Data.Profile, PathSource=Data.Path;
         var PathItems=PathSource is System.Array?Array(PathSource):new[]{PathSource};
         var Read=Row("circular_profile",Data.CircularProfile,"thin",Data.IsThinFeature(),
-            "twist_type",Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
+            "twist_type",(int)Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
             "profile_equalities",ProfileSource==null?new int[0]:SweepSourceEqualities(ProfileSource,Profile),
             "path_equalities",PathItems.Where(Item=>Item!=null).Select(Item=>SweepSourceEqualities(Item,Path)).ToArray());
         if(Cut) Read["cut_option"]=Data.GetCutSweepOption();
         if(Data.IsThinFeature()) {
-            Read["thin_type"]=Data.ThinWallType;
+            Read["thin_type"]=(int)Data.ThinWallType;
             Read["thickness_m"]=Data.GetWallThickness(true);
         }
         return Read;
@@ -55,27 +55,17 @@ public sealed partial class SolidWorksCapture
         const int PathDirection=(int)swSweepDirection_e.swSweepDirection1;
         bool Thin=Thickness>0;
         var Manager=Document.FeatureManager;
-        string Method=Thin?"IFeatureManager.CreateFeature":Cut?"IFeatureManager.InsertCutSwept5":"IFeatureManager.InsertProtrusionSwept4";
-        object[] Args=Thin?new object[]{(int)swFeatureNameID_e.swFmSweep,true,OneDirection,true,Thickness,Follow,false,false}
-            :Cut?new object[]{false,false,Follow,false,false,NoTangency,NoTangency,false,0,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection}
-            :new object[]{false,false,Follow,false,false,NoTangency,NoTangency,false,0,0,OneDirection,0,false,false,true,0,false,false,0,PathDirection};
-        string Call=ProgramCall(Method,Thin?"typed thin boss (ThinFeature, ThinWallType, forward thickness)":
-            Cut?"selected sketch cut; no end-face alignment":"selected sketch boss",Args,Profile.Name,1,Path.Name,4);
+        string Method=Cut?"IFeatureManager.InsertCutSwept5":"IFeatureManager.InsertProtrusionSwept4";
+        object[] Args=Cut?new object[]{false,false,Follow,false,false,NoTangency,NoTangency,Thin,Thickness,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection}
+            :new object[]{false,false,Follow,false,false,NoTangency,NoTangency,Thin,Thickness,0,OneDirection,0,false,false,true,0,false,false,0,PathDirection};
+        string Call=ProgramCall(Method,Cut?"selected sketch cut; no end-face alignment":"selected sketch boss",Args,Profile.Name,1,Path.Name,4);
         SelectSweepSources(Document,Profile,Path,Call);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         IFeature Added;
-        if(Thin) {
-            var Definition=Manager.CreateDefinition((int)swFeatureNameID_e.swFmSweep) as ISweepFeatureData;
-            Check(Definition!=null,"Create thin sweep definition: "+Call);
-            Definition.CircularProfile=false; Definition.Merge=false;
-            Definition.TwistControlType=Follow;
-            Definition.ThinFeature=true; Definition.ThinWallType=OneDirection;
-            Definition.SetWallThickness(true,Thickness);
-            Added=Manager.CreateFeature(Definition) as IFeature;
-        } else if(Cut) Added=Manager.InsertCutSwept5(false,false,Follow,false,false,NoTangency,NoTangency,
-            false,0,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection);
+        if(Cut) Added=Manager.InsertCutSwept5(false,false,Follow,false,false,NoTangency,NoTangency,
+            Thin,Thickness,0,OneDirection,0,false,true,0,false,false,false,false,false,0,PathDirection);
         else Added=Manager.InsertProtrusionSwept4(false,false,Follow,false,false,NoTangency,NoTangency,
-            false,0,0,OneDirection,0,false,false,true,0,false,false,0,PathDirection);
+            Thin,Thickness,0,OneDirection,0,false,false,true,0,false,false,0,PathDirection);
         var NewTypes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).Select(Feature=>Feature.GetTypeName2()).ToArray();
         Check(Added!=null,"Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call);
         var Data=Added.GetDefinition() as ISweepFeatureData;
