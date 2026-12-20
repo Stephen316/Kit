@@ -52,7 +52,7 @@ public sealed partial class SolidWorksCapture
             Check(Created!=null && Created.GetTypeName2()=="FillRefSurface" && Created.GetDefinition() is IFillSurfaceFeatureData,"Create typed filled surface");
         } else {
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};
-            var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),P[Index],P[(Index+1)%4])).ToArray();
+            var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
             int[] Order={0,2,1,3}; int[] Marks={8193,16385,8194,16386}; Document.ClearSelection2(true);
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             for(int Index=0;Index<Profiles.Length;Index++) {
