@@ -779,3 +779,7 @@ The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduli
 [Measured control learning](../../Changes/Research/Supervisor/Catalogue/Scheduling/MeasuredControlLearning.md) uses reopened native controls and requires separate validation archives.
 
 [Training contrasts](../../Changes/Research/Supervisor/Catalogue/Scheduling/TrainingContrast.md) accompany missing scalar repair tickets without promoting inferred positions.
+
+### Upgrading structure-only captures
+
+When a selected builder gains editable parameters the registry owner preserves its original structure plan under `Plans/Structure`. It schedules separate training and validation roles under the existing allowance. Keep the original receipts and charges. A structure read alone cannot qualify the parameter. See [plan upgrades](../../Changes/Research/Supervisor/Catalogue/Scheduling/StructureUpgrade.md).

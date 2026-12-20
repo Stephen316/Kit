@@ -14,7 +14,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraftFace
 from CaptureTools.Catalogue.SolidWorks.CheckMirror import MirrorPoints
 
 
-def ExpectedVertices(method):
+def ExpectedVertices(method, distance=2):
     corners=list(product((0,40),(0,20),(0,10)))
     if method in ("distance-distance","offset-face"):
         dx,dy=(2,3) if method=="distance-distance" else (2,2)
@@ -24,7 +24,7 @@ def ExpectedVertices(method):
         corners.remove((40,20,10)); corners += [(38,20,10),(40,18,10),(40,20,8)]
     else:
         corners=[p for p in corners if not (p[1]==20 and p[2]==10)]
-        corners += [(x,18,10) for x in (0,40)] + [(x,20,8) for x in (0,40)]
+        corners += [(x,20-distance,10) for x in (0,40)] + [(x,20,10-distance) for x in (0,40)]
     return corners
 
 
@@ -33,7 +33,7 @@ def CheckFixedChamfer(case, observed):
     body=observed["result_body"]; bounds=expected["bounds_mm"][0]+expected["bounds_mm"][1]
     if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or
             not CheckBody(body,None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]) or
-            not MirrorPoints(body["vertices_mm"],ExpectedVertices(method))):
+            not MirrorPoints(body["vertices_mm"],ExpectedVertices(method,case["parameters"].get("distance_mm",2)))):
         raise ValueError("chamfer result geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"SeedProfile","SeedFeature","RecipeFeature"}<=set(names)
@@ -57,7 +57,7 @@ def CheckFixedChamfer(case, observed):
                 raise ValueError("distance chamfer definition differs")
     else:
         if (feature["type"] not in ("Fillet","Chamfer") or native["kind"]!=method or native["profile_type"]!=3
-                or native["type"]!=(0 if method=="offset-face" else 2) or not Near(native["distance_m"]*1000,2)
+                or native["type"]!=(0 if method=="offset-face" else 2) or not Near(native["distance_m"]*1000,case["parameters"].get("distance_mm",2))
                 or native["asymmetric"] is not False or native["tangent_propagation"] is not False):
             raise ValueError("face chamfer definition differs")
         if method=="face-face":

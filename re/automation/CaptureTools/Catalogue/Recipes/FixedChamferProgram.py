@@ -26,6 +26,12 @@ def FixedChamferProgram(case, descriptor):
     digest=sha256(dumps(seed,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
     if digest!=SEED_PIN:
         raise ValueError("written block seed changed")
+    face=case["recipe"]=="chamfer-face-face"
+    operation={"kind":"fixed_chamfer","method":case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"}
+    bindings={}
+    if face:
+        operation["distance_mm"]=case["parameters"]["distance_mm"]
+        bindings={"distance_mm":{"owner":"RecipeFeature","field":"face_chamfer.distance"}}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":digest},
             "profile":{"kind":"block_seed","recipe":case["recipe"]},
-            "operation":{"kind":"fixed_chamfer","method":case["recipe"].removeprefix("chamfer-"),"effect":"removes","feature_name":"RecipeFeature"},"bindings":{}}
+            "operation":operation,"bindings":bindings}

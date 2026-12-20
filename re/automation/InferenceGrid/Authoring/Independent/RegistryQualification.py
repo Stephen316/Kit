@@ -224,6 +224,19 @@ def Plans(scope):
         try:
             if not path.exists():
                 WriteNew(path, Plan(recipe, builder))
+            elif builder.get("domains") and Load(path).get("kind") == "structure":
+                previous = Load(path)
+                Require(previous["recipe"] == recipe and set(previous["cases"]) == {"structure"},
+                        "unexpected frozen structure plan")
+                candidate = Plan(recipe, builder)
+                Require("error" not in candidate, candidate.get("error", "invalid control plan"))
+                Require(candidate["kind"] == "parametric" and previous["cases"].keys().isdisjoint(candidate["cases"]),
+                        "replacement controls overlap a frozen role")
+                archived = path.parent / "Structure" / path.name
+                if not archived.exists():
+                    WriteNew(archived, previous)
+                Require(Load(archived) == previous, "archived structure plan differs")
+                Publish(path, candidate)
             elif "error" in Distinct(Load(path)):
                 Publish(path, Plan(recipe, builder))
             plans[recipe] = Distinct(Load(path))
@@ -459,6 +472,11 @@ def MeasuredControls(fields, reading):
     for name, (_, field) in fields.items():
         if field == "face.distance" and "face_edit" in reading:
             values[name] = reading["face_edit"]["distance_m"] * 1000
+        elif field == "face_chamfer.distance" and "chamfer" in reading:
+            native = reading["chamfer"]
+            Require(native["kind"] == "face-face" and native["asymmetric"] is False
+                    and len(native["face_set1"]) == len(native["face_set2"]) == 1, "ambiguous face chamfer")
+            values[name] = native["distance_m"] * 1000
         elif field == "surface.distance":
             blocks = [reading[k] for k in ("extend_surface", "offset_surface") if k in reading]
             Require(len(blocks) == 1, "ambiguous or missing surface distance owner")

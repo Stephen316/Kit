@@ -40,6 +40,8 @@ public sealed partial class SolidWorksCapture
         {"dim-radius",new[]{"radius_mm"}},
         {"ellipse",new[]{"major_mm","minor_mm"}},
         {"partial-ellipse",new string[0]},
+        {"parabola-focus-3",new string[0]},
+        {"parabola-focus-7",new string[0]},
         {"parabola",new string[0]},
         {"straight-slot",new[]{"width_mm"}},
         {"centerpoint-straight-slot",new string[0]},
@@ -91,6 +93,8 @@ public sealed partial class SolidWorksCapture
         {"dim-radius","785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872"},
         {"ellipse","0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8"},
         {"partial-ellipse","300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808"},
+        {"parabola-focus-3","87b564d9e566b02162cd02e512d0292775a87bfa7a386fb8dd1828a1a4c28657"},
+        {"parabola-focus-7","4d241e833d5b4fdcd8714e63d96c81c729c20031e807d88a36ca3227f24dda4d"},
         {"parabola","76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48"},
         {"straight-slot","639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595"},
         {"centerpoint-straight-slot","87c89dff20d7560cdb1d1d1c2e86e70c0c35079b0fe353e8c30a821d27b3a4f3"},
@@ -125,9 +129,13 @@ public sealed partial class SolidWorksCapture
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null,"Invalid standalone sketch schema or seed");
         var Profile=MapValue(Program["profile"]); var Operation=MapValue(Program["operation"]);
         string Recipe=TextValue(Profile,"recipe"); string[] Names;
-        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
+        Check(Profile.Count==(Profile.ContainsKey("fixed_focus_mm")?6:5) && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
+        if(Profile.ContainsKey("fixed_focus_mm")) {
+            double Focus=NumberValue(Profile,"fixed_focus_mm");
+            Check(!double.IsNaN(Focus) && !double.IsInfinity(Focus) && Focus>=1 && Focus<=100 && Names.Length==0,"Invalid fixed parabola focus");
+        }
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);

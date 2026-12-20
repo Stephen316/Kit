@@ -8,17 +8,23 @@
 
 
 def SketchProgram(CaseValue, Descriptor):
+    profile = {
+        "kind": "sketch_geometry",
+        "support": "space" if CaseValue["recipe"] == "sketch-3d" else "plane",
+        "origin_mm": [0, 0, 0],
+        "recipe": CaseValue["recipe"],
+        "parameters": CaseValue["parameters"],
+    }
+    if "fixed_focus_mm" in Descriptor and CaseValue["recipe"] != "parabola":
+        focus = Descriptor["fixed_focus_mm"]
+        if type(focus) not in (int, float) or not 1 <= focus <= 100:
+            raise ValueError("fixed parabola focus must be in [1, 100] mm")
+        profile["fixed_focus_mm"] = focus
     return {
         "schema": 1,
         "recipe_sha256": Descriptor["written_recipe_sha256"],
         "seed": None,
-        "profile": {
-            "kind": "sketch_geometry",
-            "support": "space" if CaseValue["recipe"] == "sketch-3d" else "plane",
-            "origin_mm": [0, 0, 0],
-            "recipe": CaseValue["recipe"],
-            "parameters": CaseValue["parameters"],
-        },
+        "profile": profile,
         "operation": {
             "kind": "sketch",
             "effect": "none",

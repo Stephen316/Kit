@@ -374,10 +374,12 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",Arc.IGetEndPoint2(),Guide);
                 Document.ClearSelection2(true); Select(Segment);
                 SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Radius);
-            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola") {
+            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola" || Profile.ContainsKey("fixed_focus_mm")) {
                 ISketchSegment Segment;
-                if(Recipe=="parabola") {
-                    Segment=Manager.CreateParabola(0,.005,0,0,0,0,-.010,.005,0,.010,.005,0);
+                if(Recipe=="parabola" || Profile.ContainsKey("fixed_focus_mm")) {
+                    double Focus=Profile.ContainsKey("fixed_focus_mm")?Millimetres(Profile,"fixed_focus_mm"):.005;
+                    double Height=.010*.010/(4*Focus);
+                    Segment=Manager.CreateParabola(0,Focus,0,0,0,0,-.010,Height,0,.010,Height,0);
                 } else {
                     double Major=Recipe=="ellipse"?Millimetres(Params,"major_mm"):.020;
                     double Minor=Recipe=="ellipse"?Millimetres(Params,"minor_mm"):.010;

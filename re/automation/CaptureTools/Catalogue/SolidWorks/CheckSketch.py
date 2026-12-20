@@ -243,7 +243,7 @@ def CheckSketch(CaseValue, Observed):
     }.get(CaseValue["recipe"], set())
     if not Required <= set(Types):
         raise ValueError("standalone sketch lost a required native geometric relation")
-    if CaseValue["recipe"] in ("parabola", "partial-ellipse"):
+    if (Expected["entities"] and Expected["entities"][0]["kind"] == "parabola") or CaseValue["recipe"] == "partial-ellipse":
         CheckFixedConic(Sketch, Expected["entities"][0])
     elif Spatial:
         CheckSpatialEndpoints(Sketch)

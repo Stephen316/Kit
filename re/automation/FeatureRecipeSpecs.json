@@ -1126,6 +1126,48 @@
       "variations": []
     },
     {
+      "id": "parabola-focus-3",
+      "name": "Parabola focus 3 mm",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:parabola"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parabola with vertex (0, 0), focus (0, 3), trimmed from x = -10 to x = 10."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record every sketch entity, constraint and dimension; compare positions with stated values. End points (?10, 8.33333333333333)."
+      },
+      "variations": []
+    },
+    {
+      "id": "parabola-focus-7",
+      "name": "Parabola focus 7 mm",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:parabola"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parabola with vertex (0, 0), focus (0, 7), trimmed from x = -10 to x = 10."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record every sketch entity, constraint and dimension; compare positions with stated values. End points (?10, 3.57142857142857)."
+      },
+      "variations": []
+    },
+    {
       "id": "parabola",
       "name": "Parabola",
       "entries": {

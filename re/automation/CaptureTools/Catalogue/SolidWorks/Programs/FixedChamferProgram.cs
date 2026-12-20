@@ -65,12 +65,23 @@ public sealed partial class SolidWorksCapture
             }
             var Data=Document.FeatureManager.CreateDefinition(1) as ISimpleFilletFeatureData2;
             Check(Data!=null && Data.Initialize(Method=="offset-face"?0:2),"Initialize native face chamfer");
-            Data.ConicTypeForCrossSectionProfile=3; Data.AsymmetricFillet=false; Data.DefaultRadius=.002;
+            Data.ConicTypeForCrossSectionProfile=3; Data.AsymmetricFillet=false; Data.DefaultRadius=Method=="face-face"?Millimetres(MapValue(Program["operation"]),"distance_mm"):.002;
             Data.PropagateToTangentFaces=false; Data.OverflowType=0;
             Feature=Document.FeatureManager.CreateFeature(Data) as IFeature;
             Check(Feature!=null && Feature.GetDefinition() is ISimpleFilletFeatureData2,"Create typed face chamfer");
         }
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
+    }
+
+    void FixedChamferEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Distance)
+    {
+        Check(TextValue(MapValue(Program["operation"]),"method")=="face-face" && Parameter=="distance_mm" && Distance>=.5 && Distance<=4,"Invalid face chamfer edit");
+        var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
+        EditDefinition<ISimpleFilletFeatureData2>(Document,Owner,"Modify face chamfer distance",
+            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
+            Data=>Data.DefaultRadius=Distance*.001,Data=>new object[]{Data.DefaultRadius},new object[]{Distance*.001},
+            editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Modify face chamfer distance",
+                ()=>NativeCast<ISimpleFilletFeatureData2>(Owner.GetDefinition()).DefaultRadius,Distance*.001));
     }
 
     Dictionary<string,object> FixedChamferMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

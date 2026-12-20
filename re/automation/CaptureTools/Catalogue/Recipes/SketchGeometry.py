@@ -8,6 +8,8 @@
 
 from math import cos, sin, pi, dist, sqrt, asinh
 
+from CaptureTools.Catalogue.Recipes.SketchRegistry import KSketchBuilders
+
 
 def SketchGeometry(Recipe, Params):
     Entities = []
@@ -137,9 +139,15 @@ def SketchGeometry(Recipe, Params):
             Entity.update(start_mm=[Major,0,0], end_mm=[0,Minor,0])
         Entities.append(Entity)
         Area, Regions = (pi*Major*Minor, 1) if Full else (None, 0)
-    elif Recipe == "parabola":
-        Entities.append(dict(kind="parabola",construction=False,apex_mm=[0,0,0],focus_mm=[0,5,0],
-                             start_mm=[-10,5,0],end_mm=[10,5,0],length_mm=10*(sqrt(2)+asinh(1))))
+    elif "fixed_focus_mm" in KSketchBuilders.get(Recipe, {}):
+        Focus = KSketchBuilders[Recipe]["fixed_focus_mm"]
+        if type(Focus) not in (int, float) or not 1 <= Focus <= 100:
+            raise ValueError("fixed parabola focus must be in [1, 100] mm")
+        Height = 25 / Focus
+        T = 5 / Focus
+        Entities.append(dict(kind="parabola",construction=False,apex_mm=[0,0,0],focus_mm=[0,Focus,0],
+                             start_mm=[-10,Height,0],end_mm=[10,Height,0],
+                             length_mm=2*Focus*(T*sqrt(1+T*T)+asinh(T))))
     elif Recipe in ("straight-slot", "centerpoint-straight-slot"):
         Left, Right = (0, 30) if Recipe == "straight-slot" else (-15, 15)
         Radius = Params.get("width_mm", 10) / 2

@@ -13,3 +13,10 @@ KFixedChamferBuilders = {name: {
     "basis": ("XY",), "direction": (1,), "supported_variants": (), "unsupported_variants": ("alternate-chamfer",),
     "written_edit": None, "written_recipe_sha256": pin,
 } for name,pin in PINS.items()}
+
+KFixedChamferBuilders["chamfer-face-face"].update(
+    defaults={"distance_mm": 2.0}, units={"distance_mm": "mm"},
+    domains={"distance_mm": (0.5, 4.0)},
+    native_fields={"distance_mm": ("RecipeFeature", "face_chamfer.distance")},
+    written_edit=None,
+)
