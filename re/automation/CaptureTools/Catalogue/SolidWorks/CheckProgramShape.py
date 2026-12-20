@@ -15,7 +15,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 
 # written recipes require measured native semantics beyond coincident solid geometry
-def CheckProgramShape(CaseValue, Observed):
+def CheckProgramShape(CaseValue, Observed, *, as_built=False):
     if CaseValue["options"]["program"]["operation"]["kind"] == "feature_insert":
         from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckFeatureInsert
         return CheckFeatureInsert(CaseValue, Observed)
@@ -101,7 +101,7 @@ def CheckProgramShape(CaseValue, Observed):
         return CheckSheetBreakCorner(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_cross_break":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckSheetCrossBreak
-        return CheckSheetCrossBreak(CaseValue, Observed)
+        return CheckSheetCrossBreak(CaseValue, Observed, as_built=as_built)
     if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_convert":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetConvert import CheckSheetConvert
         return CheckSheetConvert(CaseValue, Observed)

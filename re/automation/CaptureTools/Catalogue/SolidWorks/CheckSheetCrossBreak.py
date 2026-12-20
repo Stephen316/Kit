@@ -13,7 +13,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, Near, Ve
 from CaptureTools.Catalogue.SolidWorks.CheckSheetBase import CheckSheetBase
 
 
-def CheckSheetCrossBreak(case, observed):
+def CheckSheetCrossBreak(case, observed, *, as_built=False):
     features=observed["feature_tree"]
     sketches=observed["cross_break"]["sketches"]
     if not isinstance(sketches,list) or len(sketches)!=1 or not sketches[0]:
@@ -28,17 +28,29 @@ def CheckSheetCrossBreak(case, observed):
     if len(patterns)!=1 or patterns[0]["suppressed"] is not True:
         raise ValueError("cross-break suppressed flat pattern differs")
     pattern=patterns[0]
+    if not isinstance(pattern["parents"],list) or pattern["parents"].count("RecipeFeature")!=1:
+        raise ValueError("cross-break flat pattern seed differs")
     derived=None
     for f in features:
         if f["type"]!="ProfileFeature" or f["suppressed"] is False or not f.get("parents"):
             continue
         if (derived is not None or f["name"]=="RecipeProfile" or f["suppressed"] is not True
-                or f["parents"]!=[source,pattern["name"]] or not isinstance(pattern["parents"],list)
-                or pattern["parents"].count(source)!=1 or pattern["parents"].count("RecipeFeature")!=1):
+                or f["parents"]!=[source,pattern["name"]]
+                or pattern["parents"].count(source)!=1):
             raise ValueError("cross-break flat pattern sketch ownership differs")
         derived=f
+    if not as_built and derived is None:
+        raise ValueError("cross-break reopened flat pattern sketch is missing")
     CheckSheetBase(CompileRecipe({"recipe":"sm-base-flange"}), observed, derived_profile=derived)
     sheet=observed["sheet"]
+    by_name={f["name"]:f for f in features}
+    seed=by_name["RecipeFeature"]
+    profile=by_name["RecipeProfile"]
+    parameter=sheet["parameter_owner"]
+    if (profile["type"]!="ProfileFeature" or "Front Plane" not in profile["parents"]
+            or any(edge.get("owner")!="RecipeProfile" for edge in observed["profile"]["entities"])
+            or by_name.get(parameter,{}).get("type")!="SheetMetal" or parameter not in seed["parents"]):
+        raise ValueError("cross-break sheet source ownership differs")
     if sheet["auto_relief"] is not True or sheet["relief_type"]!=1:
         raise ValueError("cross-break sheet seed relief differs")
     owner=next((f for f in observed["feature_tree"] if f["name"]=="CrossBreakFeature"),None)
@@ -46,7 +58,7 @@ def CheckSheetCrossBreak(case, observed):
         raise ValueError("cross-break feature or parent roster differs")
     parents=owner["parents"]
     if (any(not isinstance(name,str) or not name for name in parents) or len(set(parents))!=len(parents)
-            or (parents and "RecipeFeature" not in parents)):
+            or any(name not in by_name for name in parents) or (parents and "RecipeFeature" not in parents)):
         raise ValueError("cross-break feature or seed parent differs")
     cross=observed["cross_break"]; face=cross["face"]; plane=face["plane_params_m"]
     if (not Near(cross["angle_rad"],pi/180) or not Near(cross["radius_m"],.001) or type(cross["reverse"]) is not bool
@@ -73,3 +85,13 @@ def CheckSheetCrossBreak(case, observed):
             if not Near(a,cursor): raise ValueError("cross-break diagonal has gaps or overlaps")
             cursor=b
         if not Near(cursor,1): raise ValueError("cross-break diagonal is absent or incomplete")
+
+def CheckCrossBreakContinuity(observed):
+    def identity(reading):
+        owner=next(f for f in reading["feature_tree"] if f["name"]=="CrossBreakFeature")
+        return reading["cross_break"]["reverse"], sorted(owner["parents"])
+    before=identity(observed["baseline"])
+    for reading in (observed["fresh_reopen"]["measurements"], observed["unchanged_rebuild"],
+                    *observed["reopened_files"].values()):
+        if identity(reading)!=before:
+            raise ValueError("cross-break direction or parent roster changed after reopen")

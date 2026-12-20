@@ -22,8 +22,8 @@ def CheckProgramReads(CaseValue, Observed):
     }
     if Observed["fresh_reopen"]["open_status"] != {"errors": 0, "warnings": 0}:
         raise ValueError("SOLIDWORKS written baseline reopened with diagnostics")
+    CheckProgramShape(CaseValue, Observed["baseline"], as_built=True)
     for Reading in (
-        Observed["baseline"],
         Observed["fresh_reopen"]["measurements"],
         Observed["unchanged_rebuild"],
     ):
@@ -77,4 +77,7 @@ def CheckProgramReads(CaseValue, Observed):
         if Reading["open_status"] != {"errors": 0, "warnings": 0}:
             raise ValueError("SOLIDWORKS written archive reopened with diagnostics")
         CheckProgramShape(Expected[FileName], Reading)
+    if Program["operation"]["kind"] == "sheet_cross_break":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckCrossBreakContinuity
+        CheckCrossBreakContinuity(Observed)
     return set(Expected)

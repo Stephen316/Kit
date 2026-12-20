@@ -76,3 +76,17 @@ diagonal. It refused eight ownership mutations and four geometric mutations.
 The separate 374-report replay matched the earlier baseline exactly. These
 captures share a single recipe and build. They do not prove general sheet-
 metal conversion.
+
+After a cross-break reopen, require the derived profile in every reading.
+Check profile support, edge ownership, sheet parameter linkage and stable
+direction and parent inventory. Two retained reports passed. The process
+replay refused 284 individual mutations and six lifecycle mutations across
+those reports.
+
+On retained batch failure inspect WorkerFailure.txt in the owned session
+directory. This optional diagnostic preserves nested errors separately from
+the retry log. A Windows PowerShell process with a managed failing batch
+preserved both causes and the failure exit, even with an existing diagnostic
+file that could not be overwritten. The shared sweep source guard retains the
+verifier's one-segment requirement and rejects missing curve comparisons for
+unmatched segments.

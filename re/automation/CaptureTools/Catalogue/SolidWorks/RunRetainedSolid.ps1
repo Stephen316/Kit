@@ -42,7 +42,25 @@ try {
     } finally {
         [IO.File]::Delete($PendingMarker)
     }
-    $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign,$SessionDirectory)
+    try {
+        $Result=[SolidWorksCapture]::RunRetainedBatch($Application,$Repository,$OutputDirectory,$CasePath,$Phase,$Campaign,$SessionDirectory)
+    } catch {
+        $Failure=$_.Exception
+        try {
+            $Messages=@($Failure.ToString())
+            while ($null -ne $Failure) {
+                if ($Failure -is [AggregateException]) {
+                    foreach ($Cause in $Failure.Flatten().InnerExceptions) { $Messages+=$Cause.ToString() }
+                    break
+                }
+                $Failure=$Failure.InnerException
+            }
+            $Detail=[Text.Encoding]::UTF8.GetBytes(($Messages -join [Environment]::NewLine))
+            $Stream=[IO.File]::Open((Join-Path $SessionDirectory 'WorkerFailure.txt'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write)
+            try { $Stream.Write($Detail,0,$Detail.Length) } finally { $Stream.Dispose() }
+        } catch {}
+        throw
+    }
     $Result['nonce']=$Nonce
     [IO.File]::WriteAllText((Join-Path $SessionDirectory 'Native.json'),($Result | ConvertTo-Json -Depth 20 -Compress),[Text.UTF8Encoding]::new($false))
 } finally {

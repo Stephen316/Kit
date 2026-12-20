@@ -39,3 +39,13 @@ parents also allowed a suppressed recipe profile and unrelated sketches to
 pass. Use the measured segment owner and both sides of the feature
 relationship. A valid rising diagonal alone can also hide a missing falling
 construction line.
+
+The retained composite batch recorded only an aggregate open and telemetry
+failure in Worker.log. On Windows PowerShell even the outer exception string
+omitted the second inner error. Flatten the aggregate explicitly in the
+diagnostic file. Keep retry classification on its existing evidence.
+
+A direct sweep feature match can occur with a missing segment comparison. A
+managed replay accepted zero or two segments and a null curve after the one-
+segment guard was removed. Require one segment and a curve comparison unless
+that segment matched directly.
