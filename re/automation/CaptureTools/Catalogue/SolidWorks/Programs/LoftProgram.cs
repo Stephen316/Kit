@@ -137,7 +137,8 @@ public sealed partial class SolidWorksCapture
         if(Source==null) return false;
         var Owner=Source as IFeature;
         if(Owner!=null) return Owner.GetID()==Profile.GetID();
-        if(BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile)) return true;
+        if(BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile)
+            || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
         try {
             var Extension=Document.Extension;
             var Reference=Extension.GetPersistReference3(Source) as byte[];
@@ -148,14 +149,40 @@ public sealed partial class SolidWorksCapture
                     && Resolved!=null) return Resolved.GetID()==Profile.GetID();
             }
         } catch(COMException) { }
-        var Selected=BoundarySelectedObject(Document,Source) as IFeature;
-        if(Selected!=null) return Selected.GetID()==Profile.GetID();
+        var Selected=BoundarySelectedObject(Document,Source);
+        var SelectedFeature=Selected as IFeature;
+        if(SelectedFeature!=null) return SelectedFeature.GetID()==Profile.GetID();
+        if(BoundarySketchSelectionMatches(Document,Selected,Profile)) return true;
         try {
             var Actual=Array(Source.GetSketchSegments());
             var Expected=Array(Sketch.GetSketchSegments());
             return Actual.Length>0 && Actual.Length==Expected.Length
                 && Expected.All(Item=>Actual.Count(Member=>BoundaryObjectMatches(Document,Member,Item))==1)
                 && Actual.All(Member=>Expected.Count(Item=>BoundaryObjectMatches(Document,Member,Item))==1);
+        } catch(COMException) { return false; }
+    }
+    bool BoundarySketchSelectionMatches(IModelDoc2 Document,object Source,IFeature Profile)
+    {
+        if(Source==null) return false;
+        try {
+            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            string ExpectedType,Name,Type;
+            int SelectionType;
+            string ExpectedName=Profile.GetNameForSelection(out ExpectedType);
+            if(String.IsNullOrEmpty(ExpectedName) || String.IsNullOrEmpty(ExpectedType)) return false;
+            try {
+                if(Selection.GetSelectByIdSpecification(Source,out Name,out Type,out SelectionType)
+                    && SelectionType==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name))
+                    return Name==ExpectedName && Type==ExpectedType;
+            } catch(COMException) { }
+            Selection.SuspendSelectionList();
+            try {
+                double X,Y,Z;
+                return Selection.AddSelectionListObject(Source,Selection.CreateSelectData())
+                    && Selection.GetSelectedObjectCount2(-1)==1
+                    && Selection.GetSelectionSpecification(1,out Name,out Type,out SelectionType,out X,out Y,out Z)
+                    && SelectionType==(int)swSelectType_e.swSelSKETCHES && Name==ExpectedName && Type==ExpectedType;
+            } finally { Selection.ResumeSelectionList2(false); }
         } catch(COMException) { return false; }
     }
     object BoundarySelectedObject(IModelDoc2 Document,object Source)
@@ -222,6 +249,7 @@ public sealed partial class SolidWorksCapture
             if(Feature!=null) return Feature.GetID()==Profile.GetID();
             var SourceSketch=Source as ISketch;
             if(SourceSketch!=null) return BoundarySketchMatches(Document,SourceSketch,Profile,Sketch);
+            if(BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
         }
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
         if(Region!=null) return BoundaryRegionMatches(Document,Region,Profile,Sketch,Segments);
