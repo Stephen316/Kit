@@ -242,7 +242,31 @@ def Ledger(scope):
     db.execute("create table if not exists retired(recipe text, role text, request text, status text, "
                "charged real, retired real)")
     db.execute("create table if not exists repair_retry(ticket text, recipe text, primary key(ticket,recipe))")
+    db.execute("create table if not exists void(recipe text, role text, request text, batch text, reason text, "
+               "voided real)")
     return db
+
+
+def NativeAlive():
+    listing = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SLDWORKS.exe", "/NH", "/FO", "CSV"],
+                             capture_output=True, text=True, check=True).stdout
+    return "SLDWORKS.exe" in listing
+
+
+# a charge whose native process is gone has no receipt to wait for, so it is voided and recaptured once
+def Void(db, scope, rows, batch, reason):
+    if not rows or NativeAlive():
+        return False
+    at = time.time()
+    with db:
+        db.execute("begin immediate")
+        for recipe, role, request in rows:
+            db.execute("insert into void values(?,?,?,?,?,?)", (recipe, role, request, batch, reason, at))
+            db.execute("delete from charge where recipe=? and role=? and status='charged'", (recipe, role))
+    WriteNew(scope["output"] / "Voids" / (str(time.time_ns()) + ".json"),
+             dict(batch=batch, reason=reason, voided=at, revision=scope["revision"],
+                  rows=[dict(recipe=r, role=k, request=q) for r, k, q in rows]))
+    return True
 
 
 # the capture tool tree fingerprints which builders and verifiers produced a receipt
@@ -319,12 +343,17 @@ def Retire(db, scope, plans=None):
     return retry
 
 
-# charged roles without a receipt stay held for owner recovery
+# charged roles without a receipt are voided once the native process is gone; a role voided twice holds
 def Orphans(db, scope):
+    rows = [row for row in db.execute("select recipe, role, request from charge where status='charged'").fetchall()
+            if not (scope["output"] / "Captures" / row[0] / (row[1] + ".json")).exists()]
+    Void(db, scope, rows, None, "charged role with no report after the owner stopped")
     held = {}
+    for (recipe,) in db.execute("select recipe from void group by recipe, role having count(*) >= 2").fetchall():
+        held[recipe] = "native capture was voided twice for the same role"
     for recipe, role in db.execute("select recipe, role from charge where status='charged'").fetchall():
         if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
-            held[recipe] = "charged role with no report holds for owner recovery"
+            held.setdefault(recipe, "charged role with no report holds for owner recovery")
     return held
 
 
@@ -366,10 +395,19 @@ def Capture(db, scope, batch):
                                 WaitCheck=lambda: Check(scope), RepairEvidence=True)
     except Exception as exc:
         from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
-        if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:
-            raise
-        Check(scope)
         stack = traceback.format_exc()
+        if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:
+            rows = [(recipe, role, Digest(case)) for recipe, role, case in batch]
+            if not Void(db, scope, rows, str(folder), f"{type(exc).__name__}: {exc}"):
+                raise
+            scope["infrastructure_streak"] = scope.get("infrastructure_streak", 0) + 1
+            if scope["infrastructure_streak"] >= 2:
+                Publish(scope["output"].parent.parent / "Alert.json",
+                        dict(reason="capture infrastructure failed in consecutive batches", batch=str(folder),
+                             error=f"{type(exc).__name__}: {exc}"))
+                raise SystemExit("capture infrastructure failed in consecutive batches")
+            return
+        Check(scope)
         reports = [dict(case=ValidateSolid(case), native_rejection=f"{type(exc).__name__}: {exc}",
                         rejection_stage="capture infrastructure", traceback=stack) for _, _, case in batch]
         scope["infrastructure_streak"] = scope.get("infrastructure_streak", 0) + 1
@@ -888,6 +926,7 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Progress(db, scope, plans, held, crashes, "capturing")
                 Check(scope)
             else:
+                held.update(Orphans(db, scope))
                 Progress(db, scope, plans, held, crashes, "capturing")
         for future in list(scope["futures"].values()):
             try:
