@@ -44,15 +44,16 @@ public sealed partial class SolidWorksCapture
             Parent.Name="BentBase"; Check(Parent.Name=="BentBase","Name bent configuration");
             var Derived=Document.ConfigurationManager.AddConfiguration("FlatDerived","","",0,"BentBase","");
             Check(Derived!=null && Derived.IsDerived() && Derived.GetParent()!=null && Derived.GetParent().Name=="BentBase","Create derived flat configuration");
-            Check(Document.ShowConfiguration2("FlatDerived"),"Activate derived flat configuration"); Rebuild(Document);
+            var Active=Document.IGetActiveConfiguration();
+            if(Active==null || Active.Name!=Derived.Name) Check(Document.ShowConfiguration2(Derived.Name),"Activate derived flat configuration");
+            Active=Document.IGetActiveConfiguration(); Check(Active!=null && Active.Name==Derived.Name,"Verify derived flat configuration"); Rebuild(Document);
         }
         var Flats=Features(Document).Where(Feature=>Feature.GetTypeName2()=="FlatPattern").ToArray();
         Check(Flats.Length==1,"Find unique native flat pattern"); var Flat=Flats[0]; Flat.Name="FlatPatternFeature";
-        IFace2 Face=null;
         EditDefinition<IFlatPatternFeatureData>(Document,Flat,"Set flat pattern fixed face",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>{ Face=ReferenceFace(Document,new[]{0.0,0,-1}); Data.FixedFace2=Face; },
-            Data=>new object[]{app.IsSame(Data.FixedFace2,Face)},new object[]{1});
+            Data=>{ Data.FixedFace2=ReferenceFace(Document,new[]{0.0,0,-1}); },
+            Data=>new object[]{app.IsSame(Data.FixedFace2,ReferenceFace(Document,new[]{0.0,0,-1}))},new object[]{1});
         Check(Flat.SetSuppression2(1,1,null),"Unsuppress native flat pattern"); Rebuild(Document);
         if(TextValue(Program,"recipe_sha256")=="fa476f1d451dec50790714a74ab850c249166bd164acb6f861cd14e6de1039aa") {
             var Children=new List<IFeature>(); Collect(Flat,Children,new HashSet<string>());
