@@ -56,3 +56,14 @@ exactly one segment. Dropping the segment check did not resolve either
 failure. Preserve direct identity and examine the independent reference
 comparisons in the timing record before diagnosing a wrapper or document
 mismatch.
+
+## Matching sweep IDs can conceal failed native comparisons
+
+Batch 2a422150a1d2d1a9 reached cut definition readback with feature IDs
+36 and 35. Each equality row was [0, 0, 1, 0]. The third entry came from
+the local ID comparison. All direct comparisons returned zero and both
+marked lists were empty. The thin insertion returned null before readback.
+Neither attempt qualified. Keep the two channels independent and require a
+direct match even when IDs agree. Historical measurement replay alone
+cannot exercise a changed collector. Run the compiled source compatibility
+gate before admitting a repair.

@@ -204,13 +204,22 @@ def Compile(root, temporary, interop=None):
                                                      for n in ("sldworks", "swconst"))), None)
     if interop is None:
         raise ValueError("matching SOLIDWORKS interop references are unavailable")
+    sources = CAPTURE + "Catalogue/SolidWorks/"
+    sweep = Git(root, "diff", "--name-only", "HEAD", "--", sources + "Programs/SweepInsert.cs",
+                sources + "CheckSweepSources.py").stdout.strip()
+    script = "SweepCompatibility.ps1" if sweep else "CompileCheck.ps1"
     # the capture workers compile through Add-Type, so the gate runs that same route rather than csc
     compiler = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                               str(root / "re/automation/CaptureTools/CompileCheck.ps1"),
+                               str(root / CAPTURE / script),
                                "-InteropAssembly", str(interop / "SolidWorks.Interop.sldworks.dll")],
                               capture_output=True, text=True, timeout=300)
     if compiler.returncode or "compiled" not in compiler.stdout.splitlines():
         raise ValueError("C# compilation failed:\n" + compiler.stdout + compiler.stderr)
+    if sweep:
+        evidence = temporary / "SweepCompatibility.jsonl"
+        evidence.write_text(compiler.stdout, encoding="utf-8")
+        if CapturePython(root, root / "re/automation/SweepCompatibility.py", evidence) != "compatible":
+            raise ValueError("sweep compatibility replay incomplete")
     return "compiled"
 
 

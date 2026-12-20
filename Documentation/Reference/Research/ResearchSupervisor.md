@@ -816,3 +816,12 @@ Check [retry archive exclusions](../../Changes/Research/RetryArchives.md) for bo
 Owner-only repair integration uses a [scoped checkout](../../Changes/Research/RecoveryEvidence.md) when worktree-local configuration is already enabled. Coverage batches retain the previous checkout path.
 
 Require the [verified runner revision](../../Changes/Research/RecoveryEvidence.md) before using [interrupted working results](../../Gotchas/Research/RecoveryEvidence.md).
+
+## Sweep source repairs
+
+For staged changes to the sweep collector or source checker, the owner
+compile step also compares managed source selections with the compiled
+reader and Python checker. Inspect SweepCompatibility.jsonl in the repair
+scratch directory for channel evidence. A failed comparison blocks the
+repair. A pass still requires the regular retained replay and native
+qualification. See [recovery evidence](../../Changes/Research/RecoveryEvidence.md).

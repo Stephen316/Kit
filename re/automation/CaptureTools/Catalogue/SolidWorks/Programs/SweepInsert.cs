@@ -108,9 +108,9 @@ public sealed partial class SolidWorksCapture
         if(Source is ISketchRegion) Types.Add("ISketchRegion");
         if(Source is IFace2) Types.Add("IFace2");
         Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"feature_equality",FeatureEquality,"sketch_equality",SketchEquality,"source_feature_id",SourceId,"expected_feature_id",FeatureId,"segments",Segments,"curves",Curves));
-        bool Direct=FeatureEquality==1 || SketchEquality==1 || Segments.Contains(1) || Curves.Contains(1)
-            || SourceId.HasValue && SourceId.Value==FeatureId;
-        return Direct && (!SourceId.HasValue || SourceId.Value==FeatureId)
+        bool Direct=FeatureEquality==1 || SketchEquality==1 || Segments.Contains(1) || Curves.Contains(1);
+        return Direct && Segments.Count==1 && Curves.Count==1 && (Curves[0]==null)==(Segments[0]==1)
+            && (!SourceId.HasValue || SourceId.Value==FeatureId)
             ?Matches.ToArray():new int[0];
     }
 

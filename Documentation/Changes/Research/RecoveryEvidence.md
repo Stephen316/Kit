@@ -99,3 +99,20 @@ The controls run only on failure. They cannot authorize insertion. Managed
 execution distinguished swapped and matching references without passing either
 rejected pick. Offline API preflight reported zero errors and 143 warnings.
 The native reference comparison remains unmeasured.
+
+## Sweep repair compatibility
+
+Owner dispatch and integration run an additional offline check when a staged
+repair changes SweepInsert.cs or CheckSweepSources.py. The regular interop
+compile then drives the compiled sweep definition reader with managed
+interfaces. SweepCompatibility.jsonl in the repair scratch directory feeds
+the candidate Python checker. Both the collector verdicts for each role and
+the checker verdict for each reading must match the independent roster.
+
+Eleven controls passed with the restored collector, including direct feature
+and segment matches, absent marks, missing curve evidence, wrong owners and
+empty or multiple segments. The gate rejected f381d9d56f on ID-only evidence
+and 20d8d0f5 on an empty segment roster. These checks cover source evidence
+only. They make no application calls and cannot establish native insertion.
+Existing service processes need the updated verification code before this
+gate applies to their work.
