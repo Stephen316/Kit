@@ -213,10 +213,15 @@ public sealed partial class SolidWorksCapture
         var Result=Method.Invoke(Receiver,Values) as IFeature;
         Document.ClearSelection2(true);
         Rebuild(Document);
-        if(Method.ReturnType==typeof(void))
-            Result=Features(Document).Single(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()==TextValue(Op,"type"));
-        Check(Result!=null && Result.GetTypeName2()==TextValue(Op,"type")
-            && InsertDefinition(Op).IsInstanceOfType(Result.GetDefinition()),"Inserted feature differs from configured type");
+        var Definition=InsertDefinition(Op);
+        var Created=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).ToArray();
+        var Matches=Created.Where(Feature=>Feature.GetTypeName2()==TextValue(Op,"type")
+            && Definition.IsInstanceOfType(Feature.GetDefinition())).ToArray();
+        Check(Matches.Length==1,"Inserted feature resolution requires one new "+TextValue(Op,"type")
+            +" with definition "+Definition.Name+"; found "+Matches.Length
+            +"; returned "+(Result==null?"null":Result.GetTypeName2())
+            +"; created "+string.Join(",",Created.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2())));
+        Result=Matches[0];
         Result.Name="RecipeFeature";
     }
 
