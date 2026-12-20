@@ -131,11 +131,11 @@ public sealed partial class SolidWorksCapture
                     "contacts",Sources.Select(Data.GetCurvatureControl).ToArray(),"constraint_count",Data.GetConstraintCurvesCount(),"merge",Data.Merge,"form_solid",Data.TryToFormSolid);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=BoundaryDefinition(Document,Owner,"Measure boundary surface curves"); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
+            var Data=BoundaryDefinition(Document,Owner,"Measure boundary surface curves"); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=Array(Data.D1Curves); var Second=Array(Data.D2Curves);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
-                    "d1_equalities",BoundaryProfileEqualities(First,Profiles),"d2_equalities",BoundaryProfileEqualities(Second,Profiles),"thin",Data.IsThinFeature());
+                    "d1_equalities",BoundaryProfileEqualities(Document,First,Profiles),"d2_equalities",BoundaryProfileEqualities(Document,Second,Profiles),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
         }
         return Reading;

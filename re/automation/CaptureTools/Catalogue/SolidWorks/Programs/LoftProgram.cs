@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 
@@ -100,54 +101,81 @@ public sealed partial class SolidWorksCapture
             Document.FeatureManager.SetNetBlendDirectionData(Direction,0,0,false,false);
         }
     }
-    bool BoundarySketchMatches(ISketch Source,IFeature Profile,ISketch Sketch)
+    bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected)
+    {
+        if(Source==null || Expected==null) return false;
+        if(app.IsSame(Source,Expected)==(int)swObjectEquality.swObjectSame) return true;
+        try {
+            var Extension=Document.Extension;
+            var Left=Extension.GetPersistReference3(Source) as byte[];
+            var Right=Extension.GetPersistReference3(Expected) as byte[];
+            return Left!=null && Left.Length>0 && Right!=null && Right.Length>0
+                && Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame;
+        } catch(COMException) { return false; }
+    }
+    bool BoundarySketchMatches(IModelDoc2 Document,ISketch Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
         var Owner=Source as IFeature;
         return Owner!=null ? Owner.GetID()==Profile.GetID()
-            : app.IsSame(Source,Sketch)==(int)swObjectEquality.swObjectSame;
+            : BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile);
     }
-    bool BoundarySegmentMatches(ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
+    bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
-        if(!BoundarySketchMatches(Source.GetSketch(),Profile,Sketch) || Source.GetType()!=Expected.GetType()) return false;
+        if(!BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch) || Source.GetType()!=Expected.GetType()) return false;
         var ID=Array(Source.GetID()); var ExpectedID=Array(Expected.GetID());
         return ID.Length==2 && ExpectedID.Length==2 && ID.Select(Convert.ToInt32).SequenceEqual(ExpectedID.Select(Convert.ToInt32));
     }
-    bool BoundaryProfileMatches(object Source,IFeature Profile,ISketch Sketch)
+    bool BoundaryRegionMatches(IModelDoc2 Document,ISketchRegion Region,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
+    {
+        if(!BoundarySketchMatches(Document,Region.Sketch,Profile,Sketch) || Segments.Length==0) return false;
+        var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+        if(Contours.Length==0 || Contours.Any(Contour=>!Contour.IsClosed())) return false;
+        var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments()).Cast<ISketchSegment>()).ToArray();
+        if(Members.Length!=Segments.Length || !Segments.All(Expected=>Members.Count(Item=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))==1)) return false;
+        var ExpectedEdges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).ToArray();
+        var ActualEdges=Array(Region.GetEdges());
+        return ExpectedEdges.Length>0 && ExpectedEdges.Length==ActualEdges.Length
+            && ExpectedEdges.All(Expected=>ActualEdges.Count(Item=>BoundaryObjectMatches(Document,Item,Expected))==1)
+            && ActualEdges.All(Item=>ExpectedEdges.Count(Expected=>BoundaryObjectMatches(Document,Item,Expected))==1);
+    }
+    bool BoundaryProfileMatches(IModelDoc2 Document,object Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
         var Contour=Source as ISketchContour;
+        var Region=Source as ISketchRegion;
         var Segment=Source as ISketchSegment;
-        if(Contour==null && Segment==null) {
+        if(Contour==null && Region==null && Segment==null) {
             var Feature=Source as IFeature;
             if(Feature!=null) return Feature.GetID()==Profile.GetID();
             var SourceSketch=Source as ISketch;
-            if(SourceSketch!=null) return BoundarySketchMatches(SourceSketch,Profile,Sketch);
+            if(SourceSketch!=null) return BoundarySketchMatches(Document,SourceSketch,Profile,Sketch);
         }
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
+        if(Region!=null) return BoundaryRegionMatches(Document,Region,Profile,Sketch,Segments);
         if(Contour!=null) {
-            if(!BoundarySketchMatches(Contour.Sketch,Profile,Sketch)) return false;
+            if(!BoundarySketchMatches(Document,Contour.Sketch,Profile,Sketch)) return false;
             var Members=Array(Contour.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
             return Members.Length>0 && Members.Length==Segments.Length
-                && Segments.All(Expected=>Members.Count(Item=>BoundarySegmentMatches(Item,Expected,Profile,Sketch))==1);
+                && Segments.All(Expected=>Members.Count(Item=>BoundarySegmentMatches(Document,Item,Expected,Profile,Sketch))==1);
         }
         if(Segments.Length!=1) return false;
-        if(Segment!=null) return BoundarySegmentMatches(Segment,Segments[0],Profile,Sketch);
+        if(Segment!=null) return BoundarySegmentMatches(Document,Segment,Segments[0],Profile,Sketch);
         var Edge=Source as IEdge;
         if(Edge!=null) {
             var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
             if(Contours.Length!=1) return false;
             var Edges=Array(Contours[0].GetEdges());
-            return Edges.Length==1 && app.IsSame(Edge,Edges[0])==(int)swObjectEquality.swObjectSame;
+            return Edges.Length==1 && BoundaryObjectMatches(Document,Edge,Edges[0]);
         }
         var Curve=Source as ICurve;
         var ExpectedCurve=Curve==null?null:Segments[0].GetCurve();
         return ExpectedCurve!=null && app.IsSame(Curve,ExpectedCurve)==(int)swObjectEquality.swObjectSame;
     }
-    int[][] BoundaryProfileEqualities(object[] Sources,IFeature[] Profiles)
+    int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,IFeature[] Profiles)
     {
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
-        return Sources.Select(Source=>Profiles.Select((Profile,Index)=>BoundaryProfileMatches(Source,Profile,Sketches[Index])
+        return Sources.Select(Source=>Profiles.Select((Profile,Index)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Index])
             ?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
@@ -170,6 +198,7 @@ public sealed partial class SolidWorksCapture
             InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational),ExpectedType,Call);
         var Data=BoundaryDefinition(Document,Feature,Call);
         Check(Feature.GetTypeName2()==ExpectedType,"Boundary returned "+Feature.GetTypeName2()+": "+Call);
+        Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
             var Sources=Array(Data.D1Curves); var Profiles=new[]{First,Second};
@@ -181,10 +210,10 @@ public sealed partial class SolidWorksCapture
                 var Tangency=Data.GetGuideTangencyType(0,Index);
                 Check(Tangency==(int)swBoundaryBossTangencyType_e.swBoundaryBossTangency_None,"Boundary tangency differs: index="+Index+" value="+Tangency+" "+Call);
             }
-            var Matches=BoundaryProfileEqualities(Sources,Profiles);
+            var Matches=BoundaryProfileEqualities(Document,Sources,Profiles);
             Check(Matches.Select((Values,Index)=>Values.SequenceEqual(Profiles.Select((Profile,Target)=>Index==Target?1:0))).All(Value=>Value),
                 "Boundary owner differs: equalities="+Json.Serialize(Matches)+" interfaces="+Json.Serialize(Sources.Select(Source=>Row(
-                    "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"segment",Source is ISketchSegment,"edge",Source is IEdge,"curve",Source is ICurve)).ToArray())+" "+Call);
+                    "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"region",Source is ISketchRegion,"segment",Source is ISketchSegment,"edge",Source is IEdge,"curve",Source is ICurve)).ToArray())+" "+Call);
         } finally { Data.ReleaseSelectionAccess(); }
         return Feature;
     }
@@ -230,11 +259,12 @@ public sealed partial class SolidWorksCapture
             return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }).ToArray();
         if(Boundary) {
             var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=BoundaryDefinition(Document,Owner,"Measure boundary profiles");
+            Document.ClearSelection2(true);
             Check(Data.AccessSelections(Document,null),"Access boundary profiles");
             try {
                 var Sources=Array(Data.D1Curves);
                 Reading["loft_controls"]=Row("profile_count",Data.GetCurvesCount(0),"second_direction_count",Data.GetCurvesCount(1),
-                    "source_equalities",BoundaryProfileEqualities(Sources,Profiles),
+                    "source_equalities",BoundaryProfileEqualities(Document,Sources,Profiles),
                     "thin",Data.IsThinFeature(),"tangencies",Enumerable.Range(0,Sources.Length).Select(Index=>Data.GetGuideTangencyType(0,Index)).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(!Surface) {
