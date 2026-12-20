@@ -18,6 +18,8 @@ This cache does not establish native conversion acceptance.
 An isolated Windows replay used copies of the registry receipts, their referenced
 files, and the allowance ledger with the pinned reader. A fake capture boundary
 started a ten-case first batch in 4.819 seconds, with 102 recipes marked pending.
+The previous synchronous path took 193.229 seconds with the same copied receipts
+and ledger, simulating a change to the owner revision with unchanged learner inputs.
 A zero-budget replay qualified a copied recipe, reused its result after changing
 only the owner revision, and recomputed it after its receipt changed. No native
 capture was launched and these checks do not establish CAD acceptance.
