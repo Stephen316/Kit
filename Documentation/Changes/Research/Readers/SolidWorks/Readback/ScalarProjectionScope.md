@@ -23,3 +23,10 @@ and reported one structural sketch field. The first chamfer intervention
 passed the capture checks. The measured X and Y offsets changed from 2 and
 3 mm to 2 and 4 mm. The second intervention was absent at verification.
 The study returned incomplete with zero candidates. No conversion was accepted.
+
+The four-recipe version 2 catalogue on revision `8424faa3ae` recovered
+1.82481248 scale and 10.24259817 mm translation from separate reopened
+baselines. Both edit challenges remain rejected. Two exposed inputs returned
+no candidates. Two additional disjoint controls returned 7.35 mm for the
+mid-plane depth and 10 and 3.675 mm for the two-direction depths. Resume
+reused the six documents across both runs without changing the projections.

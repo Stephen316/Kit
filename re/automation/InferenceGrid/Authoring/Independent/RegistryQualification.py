@@ -1054,9 +1054,11 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
             for recipe in plans.keys() - results.keys():
                 results[recipe] = dict(status="exhausted", stage="charge",
                                        reason="registry allowance or batch capacity exhausted before all roles reported")
-        if tickets:
+        if tickets and state != "capturing":
             Tickets(db, scope, plans, results)
         Summary(scope, plans, results, state)
+    if tickets and state == "capturing":
+        Tickets(db, scope, plans, results)
 
 
 # batches run until the plan or allowance is exhausted then results are learned

@@ -77,15 +77,26 @@ def Latest(paths):
     return max(paths, key=lambda path: (path.stat().st_mtime_ns, str(path)), default=None)
 
 
-def NativeFolders(output):
+def NativeFolders(output, cache=None):
     folders = {}
+    seen = {}
     for path in (output / "Batches").glob("*/Native/Case*/ConfiguredCase.json"):
         try:
-            case = Read(path)
-            if case:
-                folders.setdefault(case["recipe"], []).append(path.parent)
+            stamp = path.stat()
+            key = (path, stamp.st_dev, stamp.st_ino, stamp.st_mtime_ns, stamp.st_size)
+            recipe = cache.get(key) if cache is not None else None
+            if recipe is None:
+                case = Read(path)
+                if not case:
+                    continue
+                recipe = case["recipe"]
+            folders.setdefault(recipe, []).append(path.parent)
+            seen[key] = recipe
         except (OSError, ValueError, KeyError, TypeError):
             continue
+    if cache is not None:
+        cache.clear()
+        cache.update(seen)
     return folders
 
 
@@ -126,6 +137,9 @@ def Ticket(db, scope, recipe, plan, result, folders):
         except (ValueError, KeyError, TypeError):
             pass
         candidates = [p for p in candidates if Read(p / "ConfiguredCase.json") == wanted]
+    else:
+        candidates = [p for p in candidates if isinstance(row := Read(p / "ConfiguredCase.json"), dict)
+                      and row.get("recipe") == recipe]
     case_folder = Latest(candidates)
     files = case_folder / recipe if case_folder else None
     measurement = native.get("measurements")
@@ -163,11 +177,10 @@ def Ticket(db, scope, recipe, plan, result, folders):
 
 def Tickets(db, scope, plans, results):
     repairs = scope["output"] / "Repairs"
-    folders = NativeFolders(scope["output"])
+    failures = {recipe: result for recipe, result in results.items() if result["status"] in FAILURES}
+    folders = NativeFolders(scope["output"], scope.setdefault("case_index", {})) if failures else {}
     tickets, groups, errors = {}, {}, {}
-    for recipe, result in results.items():
-        if result["status"] not in FAILURES:
-            continue
+    for recipe, result in failures.items():
         try:
             ticket = Ticket(db, scope, recipe, plans[recipe], result, folders)
         except (ValueError, TypeError, KeyError, AttributeError, IndexError, OSError) as exc:

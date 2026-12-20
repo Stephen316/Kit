@@ -800,4 +800,6 @@ Use the [training operand comparison](../../Changes/Research/Readers/TrainingOpe
 
 See [native capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) for boundary feature identity, sweep rebuild checks, curve failure stages and partial ellipse length comparison.
 
-Use the [version 2 projection procedure](../../Changes/Research/Readers/SolidWorks/ScalarProjectionScope.md) for new catalogues. Chamfer study captures are separate from reader scores.
+Use the [version 2 projection procedure](../../Changes/Research/Readers/SolidWorks/Readback/ScalarProjectionScope.md) for new catalogues. Chamfer study captures are separate from reader scores.
+
+During capture, [repair tickets](../../Changes/Research/Supervisor/Runtime/RegistryTicketProgress.md) can lag the registry summary. Check the final ticket index after drain.
