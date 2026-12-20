@@ -44,17 +44,28 @@ public sealed partial class SolidWorksCapture
                 "constraint_status",Sketch.GetConstrainedStatus(),"fully_defined",Sketch.GetConstrainedStatus()==3,
                 "entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),
                 "points",Array(Sketch.GetSketchPoints2()).Select(RelationEntity).ToArray(),
-                "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
-                "entity_types",Relation.GetEntitiesType(),"entities",RelationEntities(Relation))).ToArray()));
+                "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=> {
+                    var Type=Relation.GetRelationType(); var Types=Relation.GetEntitiesType(); var Current=Relation.GetEntities();
+                    var Result=Row("type",Type,"entity_types",Types,"entities",RelationEntities(Relation,Current,Types));
+                    Result["owner_observations"]=RelationOwnerObservations(Document,Relation,Current);
+                    return Result;
+                }).ToArray()));
         }
         Reading["feature_tree"]=Tree; Reading["sketches"]=Sketches; Reading["parameter_bindings"]=new Dictionary<string,object>();
         return Reading;
     }
 
-    object[] RelationEntities(ISketchRelation Relation)
+    object RelationOwnerObservations(IModelDoc2 Document,ISketchRelation Relation,object Current)
     {
-        var Types=Array(Relation.GetEntitiesType());
-        return Array(Relation.GetEntities()).Select((Entity,Index)=> {
+        return Row("schema","kit-sketch-relation-owner-observations/1",
+            "current_observation",IdentityOperands(Document,()=>Current,"GetEntities"),
+            "definition_observation",IdentityOperands(Document,()=>Relation.GetDefinitionEntities2(),"GetDefinitionEntities2"));
+    }
+
+    object[] RelationEntities(ISketchRelation Relation,object Current,object EntityTypes)
+    {
+        var Types=Array(EntityTypes);
+        return Array(Current).Select((Entity,Index)=> {
             try { return RelationEntity(Entity); }
             catch(Exception Error) {
                 throw new InvalidOperationException("Relation operand measurement failed: relation_type="+Relation.GetRelationType()+

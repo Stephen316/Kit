@@ -177,7 +177,9 @@ public sealed partial class SolidWorksCapture
                 Document.ClearSelection2(true); Check(Feature.Select2(false,0),"Select closed sketch for section measurement");
                 var Section=Document.Extension.GetSectionProperties2(new object[]{Feature}) as double[];
                 if(Section==null || Section.Length<2 || !Section[0].Equals(0.0))
-                    throw new InvalidOperationException("Native closed sketch section measurement failed");
+                    throw new InvalidOperationException("Native closed sketch section measurement failed: regions="+Regions
+                        +" values="+(Section==null?"null":Section.Length.ToString())
+                        +" status="+(Section==null || Section.Length==0?"absent":Section[0].ToString("R",System.Globalization.CultureInfo.InvariantCulture)));
                 Area=Section[1]*1e6; Document.ClearSelection2(true);
             }
             string Recipe=TextValue(MapValue(Program["profile"]),"recipe");
@@ -192,9 +194,7 @@ public sealed partial class SolidWorksCapture
                     var Type=Relation.GetRelationType(); var Types=Relation.GetEntitiesType(); var Current=Relation.GetEntities();
                     var Result=Row("type",Type,"entity_types",Types,"entities",Array(Current).Select(DescribeEntity).ToArray());
                     if(Recipe=="sk-linear-pattern" || Recipe=="sk-circular-pattern")
-                        Result["owner_observations"]=Row("schema","kit-sketch-relation-owner-observations/1",
-                            "current_observation",IdentityOperands(Document,()=>Current,"GetEntities"),
-                            "definition_observation",IdentityOperands(Document,()=>Relation.GetDefinitionEntities2(),"GetDefinitionEntities2"));
+                        Result["owner_observations"]=RelationOwnerObservations(Document,Relation,Current);
                     return Result;
                 }).ToArray());
             if(Recipe=="sk-path") {

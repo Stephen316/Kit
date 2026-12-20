@@ -43,11 +43,54 @@ public sealed partial class SolidWorksCapture
         FixSegment(Document,Line);
         return EndSketch(Document,Sketch,Name);
     }
+    IFeature FilledPatchProfile(IModelDoc2 Document)
+    {
+        var Sketch=BeginSketch(Document,"XY",null); var Manager=Document.SketchManager;
+        var WorldPoints=new[]{World("XY",0,0,0),World("XY",.020,0,0),World("XY",.020,.020,0),World("XY",0,.020,0)};
+        var Points=WorldPoints.Select(Point=>Transform(Point,Sketch.ModelToSketchTransform)).ToArray();
+        Check(!Manager.AddToDB && Points.All(Point=>Math.Abs(Point[2])<1e-10),"Patch requires normal inference mode and an XY sketch");
+        var Edges=new ISketchSegment[4];
+        for(int Index=0;Index<4;Index++) {
+            var Start=Points[Index]; var End=Points[(Index+1)%4];
+            Edges[Index]=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
+            Check(Edges[Index]!=null,"Create independent patch line");
+        }
+        var Lines=Edges.Select(Edge=>SketchInterface<ISketchLine>(Edge)).ToArray();
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        for(int Index=0;Index<4;Index++) {
+            var A=Lines[Index].IGetEndPoint2(); var B=Lines[(Index+1)%4].IGetStartPoint2();
+            if(app.IsSame(A,B)==1) continue;
+            Document.ClearSelection2(true); Select(A); Select(B,true);
+            Check(Selection.GetSelectedObjectCount2(-1)==2 && app.IsSame(Selection.GetSelectedObject6(1,-1),A)==1
+                && app.IsSame(Selection.GetSelectedObject6(2,-1),B)==1,"Select distinct patch corner points");
+            Document.SketchAddConstraints("sgCOINCIDENT");
+        }
+        for(int Index=0;Index<4;Index++) {
+            var Start=V(Lines[Index].IGetStartPoint2()); var End=V(Lines[Index].IGetEndPoint2());
+            double Dx=Math.Abs(End[0]-Start[0]), Dy=Math.Abs(End[1]-Start[1]);
+            Check((Dx<1e-10 && Math.Abs(Dy-.020)<1e-10) || (Dy<1e-10 && Math.Abs(Dx-.020)<1e-10),"Patch edge must align with sketch axes");
+            SketchRelation(Document,Dx>Dy?"sgHORIZONTAL":"sgVERTICAL",Edges[Index]);
+        }
+        var Anchor=Lines[0].IGetStartPoint2();
+        Document.ClearSelection2(true); Origin(Document); Select(Anchor,true);
+        Check(Selection.GetSelectedObjectCount2(-1)==2 && app.IsSame(Selection.GetSelectedObject6(2,-1),Anchor)==1,"Select patch anchor and origin");
+        Document.SketchAddConstraints("sgCOINCIDENT");
+        var Width=EdgeDimension(Document,Edges[0],"width_mm",.020);
+        var Height=EdgeDimension(Document,Edges[3],"height_mm",.020);
+        Check(Width.DrivenState==(int)swDimensionDrivenState_e.swDimensionDriving && Height.DrivenState==(int)swDimensionDrivenState_e.swDimensionDriving
+            && Math.Abs(Width.SystemValue-.020)<1e-8 && Math.Abs(Height.SystemValue-.020)<1e-8,"Patch dimensions must remain independent driving values");
+        Check((swConstrainedStatus_e)Sketch.GetConstrainedStatus()==swConstrainedStatus_e.swFullyConstrained,"Patch profile must be fully constrained before finalization");
+        var Inverse=Sketch.ModelToSketchTransform.IInverse();
+        for(int Index=0;Index<4;Index++)
+            Check(ReferenceNear(Transform(V(Lines[Index].IGetStartPoint2()),Inverse),WorldPoints[Index])
+                && ReferenceNear(Transform(V(Lines[Index].IGetEndPoint2()),Inverse),WorldPoints[(Index+1)%4]),"Solved patch edge moved");
+        return EndSketch(Document,Sketch,"PatchProfile");
+    }
     void SquarePatchBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         string Method=TextValue(MapValue(Program["operation"]),"method"); IFeature Created=null;
         if(Method=="filled") {
-            var Profile=ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",20,"height_mm",20),"XY","PatchProfile",false);
+            var Profile=FilledPatchProfile(Document);
             Document.ClearSelection2(true); Check(Profile.Select2(false,1),"Select exact fill boundary sketch");
             Created=Document.FeatureManager.InsertFillSurface2(2,0,new object[]{Profile},new[]{0},null,null);
             Check(Created!=null && Created.GetTypeName2()=="FillRefSurface" && Created.GetDefinition() is IFillSurfaceFeatureData,"Create typed filled surface");
