@@ -57,6 +57,23 @@ def check_setup(row):
 
 def descriptor(row):
     check_setup(row)
+    if (row["owner"], row["member"]) == ("IFeatureManager", "FeatureCutThicken"):
+        surfaces = {step["name"] for step in row.get("setup", [])
+                    if step["kind"] in ("planar_surface", "loft_surface")}
+        consumed = set()
+        for selection in row["selections"]:
+            if selection["kind"] == "feature" and selection["name"] in surfaces:
+                consumed.add(selection["name"])
+            elif selection["kind"] == "body" and selection.get("body_type", "solid") == "surface":
+                name = selection.get("feature")
+                if name is None and len(surfaces) == 1:
+                    name = next(iter(surfaces))
+                if name not in surfaces:
+                    raise ValueError("thicken-cut requires an unambiguous setup surface body")
+                consumed.add(name)
+        if not consumed:
+            raise ValueError("thicken-cut requires a selected setup surface")
+        row = dict(row, surface_bodies=len(surfaces - consumed))
     controls = row["controls"]
     return dict(
         applications=("solidworks",), modes=("qualification",), operation="feature_insert",
