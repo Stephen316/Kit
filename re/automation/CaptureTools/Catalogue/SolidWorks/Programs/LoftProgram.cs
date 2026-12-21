@@ -82,19 +82,39 @@ public sealed partial class SolidWorksCapture
 
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
+        var Part=NativeCast<IPartDoc>(Document);
+        foreach(var Lookup in new KeyValuePair<string,Func<object>>[]{
+            new KeyValuePair<string,Func<object>>("IFeatureById",()=>Part.IFeatureById(ID)),
+            new KeyValuePair<string,Func<object>>("FeatureById",()=>Part.FeatureById(ID))}) {
+            try {
+                var Resolved=Lookup.Value() as IFeature;
+                if(Resolved==null) {
+                    Attempts.Add(Lookup.Key+": null or non-feature return");
+                    continue;
+                }
+                Check(Resolved.GetID()==ID && Resolved.GetTypeName2()==FeatureType,
+                    "Boundary definition lookup returned a different feature; "+State);
+                Attempts.Add(Lookup.Key+": matched native feature identity");
+                Data=ReadBoundaryDefinition(Resolved,Attempts);
+                if(Data!=null) return Data;
+            } catch(COMException LookupError) {
+                Attempts.Add(Lookup.Key+": "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
+            }
+        }
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        foreach(var Select in new Func<bool>[]{
-            ()=> {
+        foreach(var Select in new[]{
+            new { Silent=false, Apply=(Func<bool>)(()=> {
                 string SelectionType;
                 string SelectionName=Feature.GetNameForSelection(out SelectionType);
                 return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
                     && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0);
-            },
-            ()=>Feature.Select2(false,0),
-            ()=>Manager.AddSelectionListObject(Feature,Manager.CreateSelectData())}) {
-            Manager.SuspendSelectionList();
+            }) },
+            new { Silent=false, Apply=(Func<bool>)(()=>Feature.Select2(false,0)) },
+            new { Silent=true, Apply=(Func<bool>)(()=>Manager.AddSelectionListObject(Feature,Manager.CreateSelectData())) }}) {
+            if(Select.Silent) Manager.SuspendSelectionList();
+            else Document.ClearSelection2(true);
             try {
-                if(!Select() || Manager.GetSelectedObjectCount2(-1)!=1) {
+                if(!Select.Apply() || Manager.GetSelectedObjectCount2(-1)!=1) {
                     Attempts.Add("Boundary reselection did not produce one selected object");
                     continue;
                 }
@@ -109,7 +129,10 @@ public sealed partial class SolidWorksCapture
                 if(Data!=null) return Data;
             } catch(COMException SelectionError) {
                 Attempts.Add(SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
-            } finally { Manager.ResumeSelectionList2(false); }
+            } finally {
+                if(Select.Silent) Manager.ResumeSelectionList2(false);
+                else Document.ClearSelection2(true);
+            }
         }
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
