@@ -88,7 +88,7 @@ public sealed partial class SolidWorksCapture
             return Feature!=null && IsBoundaryFeature(Feature)?Feature:null;
         } catch(COMException) { return null; }
     }
-    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context)
+    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context,bool AllowUnavailable=false)
     {
         if(Feature==null) {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -170,7 +170,7 @@ public sealed partial class SolidWorksCapture
                 else Document.ClearSelection2(true);
             }
         }
-        Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
+        if(!AllowUnavailable) Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
     }
     static void CollectBoundaryTreeFeatures(ITreeControlItem Node,List<IFeature> Result)
@@ -246,6 +246,19 @@ public sealed partial class SolidWorksCapture
             "Boundary insertion selected a different feature: "+State);
         var Observed=Boundaries.Concat(SelectedBoundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned})
             .Select(Item=>new { ID=Item.GetID(), Name=Item.Name, Reference=BoundaryPersistentReference(Document,Item) }).ToArray();
+        var InsertionIDs=Observed.Select(Item=>Item.ID).Distinct().ToArray();
+        Check(InsertionIDs.Length<=1,"Boundary insertion reported conflicting new feature identities: "+State);
+        if(Returned==null && InsertionIDs.Length==1) {
+            var Immediate=SelectedBoundaries.Concat(Boundaries).First();
+            bool Warning=false;
+            if(Immediate.GetErrorCode2(out Warning)==0) {
+                Data=BoundaryDefinition(Document,ref Immediate,State,AllowUnavailable:true);
+                if(Data!=null) {
+                    Document.ClearSelection2(true);
+                    return Immediate;
+                }
+            }
+        }
         Document.ClearSelection2(true);
         Rebuild(Document);
         var RebuiltAdded=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
