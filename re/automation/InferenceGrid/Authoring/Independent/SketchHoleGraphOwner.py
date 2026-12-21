@@ -78,6 +78,7 @@ def ReadFace(reader, node, part):
     Require(cursor.NextIndex == maps.CounterValue, "sketch-hole support map end differs")
     reader.Cursor.OffsetValue = cursor.Offset
     node.FieldsValue.update(support_primary=face["primary"], support_frame=frame)
+    return face
 
 
 def ReadRoot(archive, data, owner_id):

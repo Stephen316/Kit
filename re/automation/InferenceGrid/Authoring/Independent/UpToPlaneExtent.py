@@ -90,7 +90,7 @@ def ReadEdge(reader, node):
     return edge
 
 
-def ReadStart(archive, data, profile, producer, stop):
+def ReadStart(archive, data, profile, producer, stop, *, bind=None):
     from SketchHoleGraphOwner import ReadFace
     from UpToPlaneEnd import OpenTypedPrefix
     from convert.adapters.solidworks.Archive.Bodies.ReadBodyMut import ReadBodyMut
@@ -109,6 +109,7 @@ def ReadStart(archive, data, profile, producer, stop):
     extended = ProfileContext(context)
     stack = []
     faces = []
+    supports = []
     edges = []
     typed_producer = None
 
@@ -120,7 +121,7 @@ def ReadStart(archive, data, profile, producer, stop):
                 Require(len(edges) < 4, "profile has extra projected edges")
                 edges.append(ReadEdge(current, node))
             elif path == ("moProfileFeature_c", "moCompRefPlane_c", "moRefPlane_c", "moFaceRefPlnData_c"):
-                ReadFace(current, node, part)
+                supports.append(ReadFace(current, node, part))
                 faces.append(node)
             else:
                 ReadBodyMut(extended, current, node)
@@ -186,11 +187,14 @@ def ReadStart(archive, data, profile, producer, stop):
             and {edge["boundary_occurrences"][0] for edge in edges} == {1, 2, 3, 4},
             "profile edges and face do not belong to one local cap")
     origin, normal = PlaceProfile(fields, saved_frame)
-    return dict(origin_mm=[value * 1000 for value in origin], normal=list(normal), cap=cap,
+    result = dict(origin_mm=[value * 1000 for value in origin], normal=list(normal), cap=cap,
                 profile_range=[node.StartOffset, node.EndOffset],
                 sketch_range=[sketch.StartOffset, sketch.EndOffset],
                 component_range=[reference.StartOffset, reference.EndOffset],
                 face_range=[face.StartOffset, face.EndOffset], profile_pose_offset=reference.EndOffset)
+    if bind is not None:
+        result["binding"] = bind(typed_producer, supports[0], fields, seam, center)
+    return result
 
 
 def Dot(first, second):

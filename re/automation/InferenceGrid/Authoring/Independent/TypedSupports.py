@@ -168,6 +168,74 @@ def origin_inputs(chain):
     return direct, expanded
 
 
+def cap_binding(producer, support, fields, seam, center):
+    from math import dist, isfinite
+    from UpToPlaneExtent import ProfilePose, Dot
+    from convert.adapters.solidworks.Resolved.FaceIdentity import KCapClass, KEdgeClass, SurfaceKey
+    from convert.adapters.solidworks.Resolved.Support.SupportPlane import RequireFaceCap
+
+    def choices(key):
+        chooser = producer.FieldsValue[key]
+        if chooser["f68"] is not producer or chooser["f48"]["n"] != 1:
+            raise ValueError("unbound extrusion chooser")
+        item, = chooser["f48"]["items"]
+        body = RequireNative(item["o"], "moPerBodyChooserData_c")
+        pair = body.FieldsValue["f08"]
+        if pair["n"] != 2 or len(pair["items"]) != 2:
+            raise ValueError("expected two saved extrusion caps")
+        return [RequireNative(row["o"], "moFaceRef_c") for row in pair["items"]]
+
+    def slots(face):
+        values = face.FieldsValue["f10"]
+        if len(values) != 6 or values[-1]["f08"] is not None:
+            raise ValueError("unexpected rectangular face roster")
+        return [row["f08"] for row in values[:-1]]
+
+    def surface(node, kind):
+        data = RequireNative(node, kind).FieldsValue
+        if data["f10"]["f08"] is not None or (kind == KCapClass and data["f3c"] != 0):
+            raise ValueError("unsupported surface selector")
+        ref = RequireNative(data["f10"]["f10"], "moFR_c").FieldsValue
+        file = RequireNative(ref["f08"], "moExtObject_c")
+        return dict(file_ref_object=file.IndexValue, feature_id=ref["f10"]["f00"],
+                    time_word=ref["f10"]["f08"], occurrence=data["f38"])
+
+    caps = []
+    for index, (face, alias) in enumerate(zip(choices("f4a8"), choices("f4c0"), strict=True)):
+        members = slots(face)
+        if any(a is not b for a, b in zip(members, slots(alias), strict=True)):
+            raise ValueError("extrusion chooser aliases disagree")
+        primary = surface(members[0], KCapClass)
+        edges = [surface(item, KEdgeClass) for item in members[1:]]
+        if (primary["occurrence"] != index or primary["feature_id"] != NativeNodeId(producer)
+                or {item["occurrence"] for item in edges} != {1, 2, 3, 4}
+                or any(SurfaceKey(item)[:3] != SurfaceKey(primary)[:3] for item in edges)):
+            raise ValueError("inconsistent extrusion face identities")
+        caps.append(dict(primary=primary, edges=edges, face_object=face.IndexValue, alias_object=alias.IndexValue))
+    if SurfaceKey(caps[0]["primary"])[:3] != SurfaceKey(caps[1]["primary"])[:3]:
+        raise ValueError("extrusion caps disagree on source")
+    selected, = [cap for cap in caps if SurfaceKey(cap["primary"]) == SurfaceKey(support["primary"])]
+    RequireFaceCap({"face": {"component": {"occurrence": support}}}, selected)
+
+    axes, shift = ProfilePose(fields["pd_ff0"])
+    points = fields["pd_f80"].FieldsValue["points"]
+
+    def local(index):
+        pos = points[index]["point"]["pos"]
+        return [pos[key] * 1000 for key in ("x", "y")]
+
+    xy = local(center)
+    radius = dist(xy, local(seam))
+    translation = [value * 1000 for value in shift]
+    delta = [v - t for v, t in zip([*xy, 0], translation, strict=True)]
+    world = [Dot(delta, column) for column in zip(*axes, strict=True)]
+    if not all(isfinite(x) for x in (*world, radius)) or radius <= 0:
+        raise ValueError("invalid embedded circle")
+    return dict(caps=caps, selected_face_object=selected["face_object"],
+                world_to_sketch_axes=[list(axis) for axis in axes], translation_mm=translation,
+                center_mm=world, radius_mm=radius)
+
+
 def face_probe(archive, data, model, boundary, held):
     from UpToPlaneExtent import ReadStart
 
@@ -184,7 +252,7 @@ def face_probe(archive, data, model, boundary, held):
             or producer.native_stream != profile.native_stream
             or not payload < profile.native_end <= len(data)):
         raise ValueError("deferred sketch belongs to a different stream or range")
-    start = ReadStart(archive, data, profile, producer, profile.native_end)
+    start = ReadStart(archive, data, profile, producer, profile.native_end, bind=cap_binding)
     if start["profile_range"][0] != boundary:
         raise ValueError("face sketch boundary differs")
     return dict(profile_id=profile.object_id, profile=profile.name,
