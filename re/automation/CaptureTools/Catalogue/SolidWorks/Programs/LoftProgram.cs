@@ -804,8 +804,10 @@ public sealed partial class SolidWorksCapture
         if(Source is System.Array) {
             var Group=Array(Source);
             var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member)??Member).ToArray();
-            if(Resolved.Length>0 && Resolved.All(Member=>Member!=null))
-                return Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Resolved,Profile,Sketches[Target])).ToArray();
+            if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
+                Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Resolved,Profile,Sketches[Target])).ToArray();
+                return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Resolved,Sketches,false);
+            }
         }
         return new bool[Profiles.Length];
     }
@@ -1206,25 +1208,44 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
-    static double[][] BoundaryLineEndpoints(object Source)
+    double[][] BoundaryLineEndpoints(object Source,ISketch KnownSketch=null)
     {
         try {
-            var Edge=Source as IEdge;
-            var Curve=Edge==null?Source as ICurve:Edge.GetCurve() as ICurve;
-            if(Curve==null || !Curve.IsLine()) return null;
             double[] Start,End;
-            if(Edge!=null) {
-                var Parameters=Edge.GetCurveParams3();
-                if(Parameters==null) return null;
-                Start=Parameters.StartPoint as double[];
-                End=Parameters.EndPoint as double[];
+            var Segment=Source as ISketchSegment;
+            if(Segment!=null) {
+                var Line=Source as ISketchLine;
+                if(Line==null || Segment.ConstructionGeometry) return null;
+                var Sketch=KnownSketch??Segment.GetSketch();
+                var First=Line.IGetStartPoint2();
+                var Last=Line.IGetEndPoint2();
+                if(Sketch==null || First==null || Last==null) return null;
+                Start=V(First);
+                End=V(Last);
+                if(!Sketch.Is3D()) {
+                    var TransformToSketch=Sketch.ModelToSketchTransform;
+                    var Inverse=TransformToSketch==null?null:TransformToSketch.IInverse();
+                    if(Inverse==null) return null;
+                    Start=Transform(Start,Inverse);
+                    End=Transform(End,Inverse);
+                }
             } else {
-                double Lower,Upper;
-                bool Closed,Periodic;
-                if(!Curve.IsTrimmedCurve() || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
-                    || Closed || Periodic || !CurveFinite(Lower) || !CurveFinite(Upper) || Upper<=Lower) return null;
-                Start=CheckedCurveEvaluation(Curve.Evaluate2(Lower,0),0).Take(3).ToArray();
-                End=CheckedCurveEvaluation(Curve.Evaluate2(Upper,0),0).Take(3).ToArray();
+                var Edge=Source as IEdge;
+                var Curve=Edge==null?Source as ICurve:Edge.GetCurve() as ICurve;
+                if(Curve==null || !Curve.IsLine()) return null;
+                if(Edge!=null) {
+                    var Parameters=Edge.GetCurveParams3();
+                    if(Parameters==null) return null;
+                    Start=Parameters.StartPoint as double[];
+                    End=Parameters.EndPoint as double[];
+                } else {
+                    double Lower,Upper;
+                    bool Closed,Periodic;
+                    if(!Curve.IsTrimmedCurve() || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
+                        || Closed || Periodic || !CurveFinite(Lower) || !CurveFinite(Upper) || Upper<=Lower) return null;
+                    Start=CheckedCurveEvaluation(Curve.Evaluate2(Lower,0),0).Take(3).ToArray();
+                    End=CheckedCurveEvaluation(Curve.Evaluate2(Upper,0),0).Take(3).ToArray();
+                }
             }
             if(Start==null || End==null || Start.Length!=3 || End.Length!=3
                 || !Start.All(CurveFinite) || !End.All(CurveFinite) || BoundaryPointMatches(Start,End)) return null;
@@ -1244,25 +1265,14 @@ public sealed partial class SolidWorksCapture
             var Face=Source as IFace2;
             var Members=Face!=null?Array(Face.GetEdges()):Source is System.Array?Array(Source):new[]{Source};
             if(Members.Length==0 || (Face!=null && Members.Length!=Face.GetEdgeCount())) return Matches;
-            var Lines=Members.Select(BoundaryLineEndpoints).ToArray();
+            var Lines=Members.Select(Member=>BoundaryLineEndpoints(Member)).ToArray();
             if(Lines.Any(Line=>Line==null)) return Matches;
             for(int Index=0;Index<Sketches.Length;Index++) {
                 var Sketch=Sketches[Index];
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                     .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 if(Lines.Length>Segments.Length || ((!AllowRepresentative || Face!=null) && Lines.Length!=Segments.Length)) continue;
-                bool Spatial=Sketch.Is3D();
-                var TransformToSketch=Spatial?null:Sketch.ModelToSketchTransform;
-                var Inverse=TransformToSketch==null?null:TransformToSketch.IInverse();
-                if(!Spatial && Inverse==null) return new bool[Sketches.Length];
-                var Expected=Segments.Select(Segment=> {
-                    var Line=Segment as ISketchLine;
-                    if(Line==null) return null;
-                    var First=Line.IGetStartPoint2(); var Last=Line.IGetEndPoint2();
-                    if(First==null || Last==null) return null;
-                    var Start=V(First); var End=V(Last);
-                    return Inverse==null?new[]{Start,End}:new[]{Transform(Start,Inverse),Transform(End,Inverse)};
-                }).ToArray();
+                var Expected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch)).ToArray();
                 var Equalities=Lines.Select(Line=>Expected.Select(Target=>Target!=null
                     && ((BoundaryPointMatches(Line[0],Target[0]) && BoundaryPointMatches(Line[1],Target[1]))
                     || (BoundaryPointMatches(Line[0],Target[1]) && BoundaryPointMatches(Line[1],Target[0])))).ToArray()).ToArray();
