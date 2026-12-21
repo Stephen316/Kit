@@ -288,3 +288,4 @@ Check the [curve source candidate](../../Changes/Research/CurveSource.md) separa
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation.
+[Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts.
