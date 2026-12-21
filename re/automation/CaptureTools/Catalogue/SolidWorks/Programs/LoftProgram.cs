@@ -1284,13 +1284,13 @@ public sealed partial class SolidWorksCapture
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
             Matches=BoundaryCorroboratedProfileMatches(Document,Resolved,Matches,Profiles,Sketches,Selections,Current.Count);
-            if(Matches.Count(Value=>Value)!=1) continue;
-            int Target=System.Array.IndexOf(Matches,true);
-            if(!UsedProfiles.Add(Target)) continue;
-            Current.Add(Source);
-            BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results);
-            Current.RemoveAt(Current.Count-1);
-            UsedProfiles.Remove(Target);
+            for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
+                if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
+                Current.Add(Source);
+                BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results);
+                Current.RemoveAt(Current.Count-1);
+                UsedProfiles.Remove(Target);
+            }
         }
     }
     Tuple<object,bool[],bool>[] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
@@ -1365,8 +1365,22 @@ public sealed partial class SolidWorksCapture
         if(Actual.Length==0 || Actual.Length>Members.Length || (!AllowRepresentative && Actual.Length!=Members.Length)
             || Actual.Any(Item=>Item==null) || Members.Any(Item=>Item==null)) return false;
         var Equalities=Actual.Select(Item=>Members.Select(Member=>BoundaryCurveMemberMatches(Document,Item,Member)).ToArray()).ToArray();
-        return Equalities.All(Row=>Row.Count(Value=>Value)==1)
-            && Enumerable.Range(0,Members.Length).All(Index=>Equalities.Count(Row=>Row[Index])<=1);
+        return UniqueBoundaryAssignment(Equalities)!=null;
+    }
+    static bool[][] UniqueBoundaryAssignment(bool[][] Equalities)
+    {
+        var Candidates=Equalities.Select(Row=>(bool[])Row.Clone()).ToArray();
+        var Result=Equalities.Select(Row=>new bool[Row.Length]).ToArray();
+        var Remaining=new HashSet<int>(Enumerable.Range(0,Candidates.Length));
+        while(Remaining.Count>0) {
+            int Row=Remaining.Where(Index=>Candidates[Index].Count(Value=>Value)==1).DefaultIfEmpty(-1).First();
+            if(Row<0) return null;
+            int Target=System.Array.IndexOf(Candidates[Row],true);
+            Result[Row][Target]=true;
+            Remaining.Remove(Row);
+            foreach(int Other in Remaining) Candidates[Other][Target]=false;
+        }
+        return Result;
     }
     bool BoundarySelectionGroupMatches(IModelDoc2 Document,object Source,object Selected)
     {
@@ -1640,9 +1654,8 @@ public sealed partial class SolidWorksCapture
                 bool AllowOpaque=Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1);
                 var Representatives=Equalities.Select((Values,Index)=>BoundaryCorroboratedProfileMatches(Document,ResolvedSources[Index],Values,Profiles,Sketches,
                     Selections,Index,AllowOpaque)).ToArray();
-                if(Representatives.All(Values=>Values.Count(Value=>Value)==1)
-                    && Enumerable.Range(0,Profiles.Length).All(Target=>Representatives.Count(Values=>Values[Target])<=1))
-                    Equalities=Representatives.ToList();
+                var Assignment=UniqueBoundaryAssignment(Representatives);
+                if(Assignment!=null) Equalities=Assignment.ToList();
             }
         }
         return Equalities.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
