@@ -13,7 +13,8 @@ the feature insert registry format.
 python -IB re/automation/InferenceGrid/Authoring/Independent/ParentContrasts.py pairs.json C:/Candidate reservation.json --reserve-designs designs.json --store C:/IndependentEvidence
 ```
 
-Add the [version 5 training inputs](ProjectionHistory.md) to the manifest.
+For version 6, include the [training inputs](ProjectionHistory.md) and
+the [three private registration hashes](ProjectionDependencies.md).
 It also needs the full `reader_revision`, the raw file
 `designs_sha256` and `pairs`, a list of two-ID lists covering every
 design exactly once. Use one selected sketch or support change between
