@@ -100,6 +100,13 @@ for source, item in data["documents"].items():
                 if "cap_candidate" in hold:
                     cap = hold["cap_candidate"]
                     rows.append(f"    embedded face candidate {cap['profile']} on {cap['producer']}, plane unresolved")
+            replay = comparison.get("neutral_replay")
+            if replay:
+                if replay["status"] == "validated_copy":
+                    rows.append("  in-memory sketch and curve copy " + replay["candidate_sha256"]
+                                + ", operation unverified, curve suffix unread")
+                else:
+                    rows.append("  relationship copy held " + replay["reason"])
             if comparison["curve_hold"]:
                 rows.append("  curve source held " + comparison["curve_hold"]["reason"])
             if comparison.get("stop", {}) and comparison["stop"]["reason"] == "completed extrusion":

@@ -161,38 +161,9 @@ def inventory_review(doc, tree, native, derived, trace):
                 origin_conflicts=sorted(conflicts), unresolved=unresolved)
 
 
-def verify_projection_copy(doc, candidate, trace):
-    from dataclasses import replace
-    from RegistryQualification import Require
-
-    candidate.assert_valid()
-    supports = {f"sldprt:sketch:{row['profile_id']}": row for row in trace["supports"].values()}
-    Require(len(supports) == len(trace["supports"]), "duplicate projection support")
-    if replace(candidate, sketches=doc.sketches, feature_timeline=doc.feature_timeline) != doc:
-        raise ValueError("unrelated document data changed")
-    for old, new in zip(doc.sketches, candidate.sketches, strict=True):
-        row = supports.pop(old.id, None)
-        if row is None:
-            Require(old == new, "unrelated sketch changed")
-            continue
-        target = f"sldprt:plane:{row['plane_id']}"
-        prior, = [p for p in doc.support_planes if p.id == old.support_plane_id]
-        plane, = [p for p in candidate.support_planes if p.id == target]
-        Require(plane.transform is not None and prior.transform == plane.transform
-                and new.support_plane_id == target and plane.name == row["plane"]
-                and new.attributes == dict(old.attributes, support_plane_native_id=row["plane_id"],
-                                           support_plane_source="research-typed-reference")
-                and replace(new, support_plane_id=old.support_plane_id, attributes=old.attributes) == old,
-                "sketch support, placement or geometry differs")
-    Require(not supports, "missing projection sketch")
-    for old, new in zip(doc.feature_timeline, candidate.feature_timeline, strict=True):
-        Require(replace(new, input_feature_ids=old.input_feature_ids) == old,
-                "non-input feature data changed")
-
-
 def projection_replay(doc, raw, trace, case, reading, predicted):
     from RegistryQualification import ProjectionLinks
-    from WorkingRelationships import projection_copy
+    from WorkingRelationships import projection_copy, verify_projection_copy, document_digest
 
     before = ProjectionLinks(case, reading, doc)
     if not before:
@@ -210,6 +181,7 @@ def projection_replay(doc, raw, trace, case, reading, predicted):
                 or any(row["status"] == "read" and after[key] != row for key, row in before.items())):
             return dict(status="held", before=before, after=after)
         return dict(status="matched", before=before, after=after,
+                    strict_sha256=document_digest(doc), candidate_sha256=document_digest(candidate),
                     recovered=sorted(key for key, row in before.items() if row["status"] == "held"))
     except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
         return dict(status="held", before=before, reason=str(exc)[:240])
@@ -271,7 +243,8 @@ def replay_case(name, report, sources):
                 matches_native=source["matches_native"] and support["matches_native"]
                 and derived[owner] == native.get(owner))
         inventory = inventory_review(doc, tree, native, derived, trace)
-        observations.append((native, decoded, candidate, with_source, derived, inventory, replay))
+        verdict = {k: v for k, v in (replay or {}).items() if k not in ("strict_sha256", "candidate_sha256")}
+        observations.append((native, decoded, candidate, with_source, derived, inventory, verdict))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
     return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
                 derived_candidate=derived, inventory_review=inventory, typed_traces=traces)

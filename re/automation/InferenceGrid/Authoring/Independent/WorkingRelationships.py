@@ -11,7 +11,11 @@ def compare(doc, source, expected):
     if sha256(raw).hexdigest() != expected or doc.source.sha256 != expected:
         raise ValueError("relationship source changed")
     archive = SldprtArchive.from_bytes(raw)
-    return compare_graph(doc, archive, archive_supports(archive, independent_origin=True))
+    trace = archive_supports(archive, independent_origin=True)
+    result = compare_graph(doc, archive, trace)
+    if trace.get("curve_source") and not result["curve_hold"]:
+        result["neutral_replay"] = replay_copy(doc, raw, trace)
+    return result
 
 
 def compare_graph(doc, archive, trace):
@@ -194,6 +198,67 @@ def projection_copy(doc, raw):
     return replace(doc, sketches=tuple(sketches.values()), feature_timeline=tuple(steps.values()))
 
 
+def verify_projection_copy(doc, candidate, trace):
+    from dataclasses import replace
+
+    def Require(condition, reason):
+        if not condition:
+            raise ValueError(reason)
+
+    candidate.assert_valid()
+    supports = {f"sldprt:sketch:{row['profile_id']}": row for row in trace["supports"].values()}
+    Require(len(supports) == len(trace["supports"]), "duplicate projection support")
+    if replace(candidate, sketches=doc.sketches, feature_timeline=doc.feature_timeline) != doc:
+        raise ValueError("unrelated document data changed")
+    for old, new in zip(doc.sketches, candidate.sketches, strict=True):
+        row = supports.pop(old.id, None)
+        if row is None:
+            Require(old == new, "unrelated sketch changed")
+            continue
+        target = f"sldprt:plane:{row['plane_id']}"
+        prior, = [p for p in doc.support_planes if p.id == old.support_plane_id]
+        plane, = [p for p in candidate.support_planes if p.id == target]
+        Require(plane.transform is not None and prior.transform == plane.transform
+                and new.support_plane_id == target and plane.name == row["plane"]
+                and new.attributes == dict(old.attributes, support_plane_native_id=row["plane_id"],
+                                           support_plane_source="research-typed-reference")
+                and replace(new, support_plane_id=old.support_plane_id, attributes=old.attributes) == old,
+                "sketch support, placement or geometry differs")
+    Require(not supports, "missing projection sketch")
+    source = trace["curve_source"]
+    curve_id = f"sldprt:feature:{source['owner_id']}"
+    parent_id = f"sldprt:feature:{source['source_id']}"
+    inputs = {f"sldprt:feature:{row['profile_id']}": (f"sldprt:feature:{row['plane_id']}",)
+              for row in trace["supports"].values()}
+    Require(parent_id in inputs and curve_id not in inputs, "unbound curve source")
+    curve, = [f for f in doc.feature_timeline if f.id == curve_id]
+    prior_inputs = curve.input_feature_ids
+    inputs[curve_id] = prior_inputs if parent_id in prior_inputs else (*prior_inputs, parent_id)
+    for old, new in zip(doc.feature_timeline, candidate.feature_timeline, strict=True):
+        expected = inputs.pop(old.id, old.input_feature_ids)
+        Require(new.input_feature_ids == expected and replace(new, input_feature_ids=old.input_feature_ids) == old,
+                "unexpected feature change in relationship copy")
+    Require(not inputs, "missing relationship owner")
+
+
+def document_digest(doc):
+    return sha256(doc.to_json(indent=None).encode("utf-8")).hexdigest()
+
+
+def replay_copy(doc, raw, trace):
+    evidence = dict(scope="typed_sketch_and_curve_inputs", operation="unverified",
+                    curve_suffix=trace["curve_source"]["suffix"], publication=False,
+                    transform_sha256=sha256(Path(__file__).read_bytes()).hexdigest())
+    try:
+        candidate = projection_copy(doc, raw)
+        verify_projection_copy(doc, candidate, trace)
+        return dict(evidence, status="validated_copy", strict_sha256=document_digest(doc),
+                    candidate_sha256=document_digest(candidate))
+    except (ImportError, OSError, ValueError, TypeError, KeyError, IndexError, AttributeError,
+            RuntimeError, OverflowError) as exc:
+        return dict(evidence, status="held", reason=str(exc)[:240] or type(exc).__name__)
+
+
 def report(doc, source, expected):
     if (not any(s.attributes.get("support_plane_source") == "stream-order" for s in doc.sketches)
             and not any(f.attributes.get("native_type") == "Extrusion" and f.sketch_id
@@ -213,6 +278,9 @@ def unresolved(comparison):
         return
     if comparison["status"] != "research_candidates":
         raise ValueError("unrecognized relationship status")
+    replay = comparison.get("neutral_replay")
+    if replay and replay["status"] == "held":
+        yield "neutral_replay", replay["reason"]
     for field in ("support_hold", "curve_hold"):
         if comparison.get(field):
             yield field.removesuffix("_hold"), comparison[field]["reason"]
@@ -222,6 +290,7 @@ def unresolved(comparison):
 
 def discovery(documents, output, revision, digest):
     rule = digest(Path(__file__).with_name("TypedSupports.py"))
+    transform = digest(Path(__file__))
     sources = {}
     groups = {}
     unavailable = {}
@@ -239,6 +308,11 @@ def discovery(documents, output, revision, digest):
                     or digest(Path(path)) != pin
                     or digest(output / entry["directory"] / "document.json") != entry["document"]):
                 raise ValueError("relationship evidence changed")
+            replay = comparison.get("neutral_replay")
+            if replay and (replay["transform_sha256"] != transform or replay["publication"] is not False
+                           or replay["status"] not in ("validated_copy", "held")
+                           or replay["status"] == "validated_copy" and replay["strict_sha256"] != entry["document"]):
+                raise ValueError("relationship copy binding changed")
             gaps = set(unresolved(comparison))
             if any(not isinstance(reason, str) or not reason.strip() for _, reason in gaps):
                 raise ValueError("missing relationship failure reason")
