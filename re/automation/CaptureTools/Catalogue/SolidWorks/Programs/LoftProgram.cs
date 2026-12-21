@@ -173,12 +173,32 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
     }
+    static void CollectBoundaryTreeFeatures(ITreeControlItem Node,List<IFeature> Result)
+    {
+        for(var Item=Node;Item!=null;Item=Item.GetNext()) {
+            if(Item.ObjectType==(int)swTreeControlItemType_e.swFeatureManagerItem_Feature) {
+                var Feature=Item.Object as IFeature;
+                if(Feature!=null && IsBoundaryFeature(Feature)) Result.Add(Feature);
+            }
+            CollectBoundaryTreeFeatures(Item.GetFirstChild(),Result);
+        }
+    }
+    static IEnumerable<IFeature> BoundaryTreeFeatureHandles(IModelDoc2 Document)
+    {
+        var Result=new List<IFeature>();
+        try {
+            var Root=Document.FeatureManager.GetFeatureTreeRootItem2((int)swFeatMgrPane_e.swFeatMgrPaneBottom);
+            if(Root!=null) CollectBoundaryTreeFeatures(Root.GetFirstChild(),Result);
+        } catch(COMException) { }
+        return Result;
+    }
     static IEnumerable<IFeature> BoundaryFeatureHandles(IModelDoc2 Document)
     {
         IFeature LastAdded=null;
         try { LastAdded=Document.Extension.GetLastFeatureAdded(); }
         catch(COMException) { }
-        var Enumerated=Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>());
+        var Enumerated=Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>())
+            .Concat(BoundaryTreeFeatureHandles(Document));
         return LastAdded==null?Enumerated:new[]{LastAdded}.Concat(Enumerated);
     }
     static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document)
