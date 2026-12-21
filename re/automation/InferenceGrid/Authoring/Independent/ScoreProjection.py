@@ -143,7 +143,7 @@ def score(args, store):
     seen = exclusions(args.catalogue, args.catalogue_sha256, record["training"])
     from ProjectionCustody import read_cohort, completed
     from Records import digest
-    cohort, job = read_cohort(owner, capture, record, recipes, store, verify)
+    cohort, job, source_pin = read_cohort(owner, capture, record, recipes, store, verify)
     build = projection_build(report["measurements"]["exact_application_build"] for report, _ in cohort.values())
     Require(build == record["training"]["application_build"], "projection build differs from training")
     Require(all(report["measurements"]["written_recipe_sha256"] == recipe_pins[name]
@@ -164,6 +164,9 @@ def score(args, store):
             "training history changed")
 
     def verify_publication():
+        from StageProjection import projection_sources
+        Require(digest(projection_sources(capture, admission["capture_revision"], record)) == source_pin,
+                "capture sources changed during scoring")
         Require(all(record[k] == v for k, v in rule_pins().items()), "scoring sources changed")
         check_training(store, record)
         store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
@@ -171,7 +174,7 @@ def score(args, store):
         completed(Path(admission["run"]) / "Store", owner["completion"], job)
         store.CheckOwner("projection-job", [baseline], digest(job))
 
-    report = dict(completion=owner["completion"], scope="reserved_comparison", publication=False,
+    report = dict(source_pins=source_pin, completion=owner["completion"], scope="reserved_comparison", publication=False,
                   native_acceptance="not_established", owner_sha256=args.owner_sha256,
                   catalogue_sha256=args.catalogue_sha256, baseline=baseline, frozen=frozen,
                   cases=cases, pair_scores=results, projection_review=review)

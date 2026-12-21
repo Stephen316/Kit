@@ -6,10 +6,9 @@ import json
 from pathlib import Path
 import sqlite3
 
-from StageProjection import schedule
+from StageProjection import projection_sources, schedule
 from RegistryQualification import Digest, Load, Require
 from InferenceGrid.Authoring.ReplayRetained import Object, Result, ReadBundle
-from InferenceGrid.Authoring.SolidSources import ReadSolidPins
 from InferenceSession import check_session
 from Records import digest
 
@@ -110,15 +109,15 @@ def read_cohort(owner, capture, record, recipes, store, verify):
     plan = schedule(admission, record, recipes, [s["case"] for s in payload["samples"]], Load(run / "SolidWorksHost.json"))
     store.CheckOwner("projection-job", [admission["baseline"]], digest(plan["job"]))
     session, records, artifacts = transport(controller, completion, plan)
-    Require(records["source_pins"] == ReadSolidPins(admission["capture_revision"], capture),
-            "capture sources differ")
     directory = run / "NativeAttempts" / session / "Capture"
     items = batch_cases(controller, directory, plan["payload"]["samples"], records, artifacts)
     cohort = {}
     for name, item in items.items():
+        Require(records["source_pins"] == projection_sources(capture, admission["capture_revision"], record),
+                "capture sources differ")
         report, saves = verify(capture, name, item, record["programs"][name])
         role = item["role"]
         Require(ReadBundle(artifact(controller, artifacts[role]), records["bundles"][role]) == saves,
                 "controller archives differ from verified saves")
         cohort[name] = report, saves
-    return cohort, plan["job"]
+    return cohort, plan["job"], digest(records["source_pins"])

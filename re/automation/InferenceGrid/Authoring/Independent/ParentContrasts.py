@@ -14,6 +14,7 @@ def rule_pins():
                               ("overlay_sha256", "WorkingRelationships.py"),
                               ("registry_sha256", "RegistryQualification.py"),
                               ("projection_collector_sha256", "../../../CaptureTools/Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs"),
+                              ("native_verifier_sha256", "../../../CaptureTools/Catalogue/SolidWorks/VerifySolid.py"),
                               ("parent_check_sha256", "../../../CaptureTools/Catalogue/SolidWorks/CheckFeatureInsert.py"),
                               ("custody_sha256", "ProjectionCustody.py"),
                               ("stage_sha256", "StageProjection.py"),

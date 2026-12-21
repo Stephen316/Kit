@@ -85,6 +85,17 @@ if batch["cases"] != cases:
                 "missing configured batch compile receipt")
 
 
+def projection_sources(root, revision, record):
+    sources = ReadSolidPins(revision, root)
+    prefix = "re/automation/CaptureTools/Catalogue/SolidWorks/"
+    for file, field in (("Programs/FeatureInsertProgram.cs", "projection_collector_sha256"),
+                        ("CheckFeatureInsert.py", "parent_check_sha256"),
+                        ("VerifySolid.py", "native_verifier_sha256")):
+        Require([s["sha256"] for s in sources if s["path"] == prefix + file] == [record[field]],
+                "projection source differs from reservation: " + file)
+    return sources
+
+
 def schedule(admission, record, recipes, cases, host):
     required = {"verification_mode", "executable", "interop_assembly"}
     seconds = host.get("phase_seconds", 600)
@@ -146,10 +157,7 @@ def prepare(args, store):
             and not run.is_relative_to(root) and not root.is_relative_to(run),
             "expected separate absolute run and capture directories")
     Clean(root, admission["capture_revision"])
-    sources = ReadSolidPins(admission["capture_revision"], root)
-    Require([s["sha256"] for s in sources if s["path"] ==
-             "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FeatureInsertProgram.cs"]
-            == [record["projection_collector_sha256"]], "projection operand collector differs from reservation")
+    sources = projection_sources(root, admission["capture_revision"], record)
     host = run / "SolidWorksHost.json"
     Require(digest(Load(host)) == admission["host_sha256"], "prepared host changed")
     cases = compile_cases(root, sorted(record["programs"]))
