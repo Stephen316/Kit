@@ -866,7 +866,7 @@ public sealed partial class SolidWorksCapture
         }
         return SetupFeatures.Where(Feature=>Feature!=null).ToArray();
     }
-    bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected)
+    bool BoundaryObjectMatches(IModelDoc2 Document,object Source,object Expected,IFeature ExpectedSketchOwner=null)
     {
         if(Source==null || Expected==null) return false;
         if(ReferenceEquals(Source,Expected)) return true;
@@ -882,6 +882,17 @@ public sealed partial class SolidWorksCapture
         } catch(COMException) { }
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+            var LeftSegment=Source as ISketchSegment;
+            var RightSegment=Expected as ISketchSegment;
+            if(LeftSegment!=null && RightSegment!=null) {
+                if(!BoundarySegmentIDMatches(LeftSegment,RightSegment)) return false;
+                var LeftOwner=LeftSegment.GetSketch() as IFeature;
+                var RightOwner=ExpectedSketchOwner??RightSegment.GetSketch() as IFeature;
+                if(LeftOwner!=null && RightOwner!=null) return LeftOwner.GetID()==RightOwner.GetID();
+                string LeftQualified=BoundarySegmentSelectionName(Selection,LeftSegment,LeftOwner);
+                string RightQualified=BoundarySegmentSelectionName(Selection,RightSegment,RightOwner);
+                return !String.IsNullOrEmpty(LeftQualified) && String.Equals(LeftQualified,RightQualified,StringComparison.Ordinal);
+            }
             string LeftName,LeftType,RightName,RightType;
             int LeftKind,RightKind;
             if(!Selection.GetSelectByIdSpecification(Source,out LeftName,out LeftType,out LeftKind)) return false;
@@ -1183,7 +1194,7 @@ public sealed partial class SolidWorksCapture
     bool BoundarySegmentMatches(IModelDoc2 Document,ISketchSegment Source,ISketchSegment Expected,IFeature Profile,ISketch Sketch)
     {
         if(Source.GetType()!=Expected.GetType()) return false;
-        if(BoundaryObjectMatches(Document,Source,Expected)) return true;
+        if(BoundaryObjectMatches(Document,Source,Expected,Profile)) return true;
         return BoundarySegmentIDMatches(Source,Expected)
             && BoundarySketchMatches(Document,Source.GetSketch(),Profile,Sketch);
     }
