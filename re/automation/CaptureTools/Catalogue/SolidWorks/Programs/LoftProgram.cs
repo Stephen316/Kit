@@ -202,8 +202,8 @@ public sealed partial class SolidWorksCapture
         Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.GetTypeName2()==ExpectedType)
             && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
             "Boundary insertion selected a different feature: "+State);
-        var ObservedNames=Boundaries.Concat(SelectedBoundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned})
-            .Select(Item=>new { ID=Item.GetID(), Name=Item.Name }).ToArray();
+        var Observed=Boundaries.Concat(SelectedBoundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned})
+            .Select(Item=>new { ID=Item.GetID(), Name=Item.Name, Reference=BoundaryPersistentReference(Document,Item) }).ToArray();
         Document.ClearSelection2(true);
         Rebuild(Document);
         var RebuiltAdded=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
@@ -217,8 +217,20 @@ public sealed partial class SolidWorksCapture
         int ID=ObservedIDs[0];
         var Part=NativeCast<IPartDoc>(Document);
         var LookupAttempts=new List<string>();
-        IFeature Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
-        string ObservedName=ObservedNames.Where(Item=>Item.ID==ID).Select(Item=>Item.Name).FirstOrDefault();
+        IFeature Feature=null;
+        foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null)) {
+            var Resolved=ResolveBoundaryPersistentReference(Document,Observation.Reference) as IFeature;
+            if(Resolved==null) {
+                LookupAttempts.Add("Persistent boundary reference: unresolved or non-feature return");
+                continue;
+            }
+            Check(Resolved.GetID()==ID && Resolved.GetTypeName2()==ExpectedType,
+                "Persistent boundary reference returned a different feature: "+State);
+            Feature=Resolved;
+            break;
+        }
+        if(Feature==null) Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
+        string ObservedName=Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name).FirstOrDefault();
         foreach(var Lookup in BoundaryFeatureLookups(Part,ID,ObservedName)) {
             if(Feature!=null) break;
             try {
@@ -297,17 +309,26 @@ public sealed partial class SolidWorksCapture
                 && Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame;
         } catch(COMException) { return false; }
     }
-    object BoundaryPersistentObject(IModelDoc2 Document,object Source)
+    static byte[] BoundaryPersistentReference(IModelDoc2 Document,object Source)
     {
         if(Source==null) return null;
         try {
-            var Extension=Document.Extension;
-            var Reference=Extension.GetPersistReference3(Source) as byte[];
-            if(Reference==null || Reference.Length==0) return null;
+            var Reference=Document.Extension.GetPersistReference3(Source) as byte[];
+            return Reference!=null && Reference.Length>0?Reference:null;
+        } catch(COMException) { return null; }
+    }
+    static object ResolveBoundaryPersistentReference(IModelDoc2 Document,byte[] Reference)
+    {
+        if(Reference==null) return null;
+        try {
             int State;
-            var Resolved=Extension.GetObjectByPersistReference3(Reference,out State);
+            var Resolved=Document.Extension.GetObjectByPersistReference3(Reference,out State);
             return State==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok?Resolved:null;
         } catch(COMException) { return null; }
+    }
+    object BoundaryPersistentObject(IModelDoc2 Document,object Source)
+    {
+        return ResolveBoundaryPersistentReference(Document,BoundaryPersistentReference(Document,Source));
     }
     bool BoundarySketchMatches(IModelDoc2 Document,ISketch Source,IFeature Profile,ISketch Sketch)
     {
