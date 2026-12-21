@@ -1451,6 +1451,7 @@ public sealed partial class SolidWorksCapture
                 bool Added=Attempt();
                 ReadOk=Added && Selection.GetSelectedObjectCount2(-1)>=(Group==null?1:Group.Length) && Read(Selection);
             } catch(COMException) { }
+            catch(InvalidComObjectException) { }
             finally {
                 try {
                     if(Selection.EnableContourSelection!=PriorContourSelection)
@@ -1466,15 +1467,40 @@ public sealed partial class SolidWorksCapture
     object BoundarySelectedObject(IModelDoc2 Document,object Source,bool AllowGroup=false)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        object Selected=null;
-        return BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
+        object Selected=null, Fallback=null;
+        Tuple<string,string,int>[] Specifications=null;
+        bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             if(Count==0 || (!AllowGroup && Count!=1)) return false;
             var Members=Enumerable.Range(1,Count).Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
             if(Members.Any(Member=>Member==null)) return false;
             Selected=Count==1?Members[0]:Members;
-            return true;
-        })?Selected:null;
+            if(Members.SelectMany(BoundarySourceMembers).All(Member=>Member!=null && !BoundaryOpaqueSource(Member))) return true;
+            if(Fallback==null) Fallback=Selected;
+            var Names=Enumerable.Range(1,Count).Select(Index=>BoundarySelectedSpecification(Current,Index)).ToArray();
+            if(Names.All(Name=>!String.IsNullOrEmpty(Name.Item1) && !String.IsNullOrEmpty(Name.Item2))
+                && Names.Distinct().Count()==Count) Specifications=Names;
+            return false;
+        });
+        if(Read) return Selected;
+        if(Specifications==null) return Fallback;
+        Selection.SuspendSelectionList();
+        try {
+            for(int Index=0;Index<Specifications.Length;Index++) {
+                var Specification=Specifications[Index];
+                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,0,0,0,Index!=0,0,null,0)) return Fallback;
+            }
+            if(Selection.GetSelectedObjectCount2(-1)!=Specifications.Length) return Fallback;
+            var Resolved=new object[Specifications.Length];
+            for(int Index=0;Index<Resolved.Length;Index++) {
+                if(!Specifications[Index].Equals(BoundarySelectedSpecification(Selection,Index+1))) return Fallback;
+                Resolved[Index]=Selection.GetSelectedObject6(Index+1,-1);
+                if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return Fallback;
+            }
+            return Resolved.Length==1?Resolved[0]:Resolved;
+        } catch(COMException) { return Fallback; }
+        catch(InvalidComObjectException) { return Fallback; }
+        finally { Selection.ResumeSelectionList2(false); }
     }
     bool[] BoundaryReselectedProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
