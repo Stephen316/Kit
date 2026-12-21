@@ -1075,7 +1075,8 @@ public sealed partial class SolidWorksCapture
             if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,false);
             if(Item.Specification.Any(Value=>Value)) return Tuple.Create(Item.Source,Item.Specification,false);
             if(AllowRepresentative) {
-                Matches=Sketches.Select(Sketch=>BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)).ToArray();
+                Resolved=BoundaryRepresentativeSource(Document,Resolved);
+                Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
                 if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
             }
             return Tuple.Create(Item.Source,Item.Specification,false);
@@ -1151,6 +1152,27 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
+    object BoundaryRepresentativeSource(IModelDoc2 Document,object Source)
+    {
+        if(Source is System.Array) return Array(Source).Select(Member=>BoundaryRepresentativeSource(Document,Member)).ToArray();
+        return BoundaryOpaqueSource(Source)?BoundarySelectedObject(Document,Source)??Source:Source;
+    }
+    bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        var Resolved=Source is System.Array?Array(Source):new[]{Source};
+        return Profiles.Select((Profile,Index)=> {
+            var Sketch=Sketches[Index];
+            if(BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)) return true;
+            if(Resolved.Length==0 || Resolved.Any(Member=>!(Member is ISketchSegment))) return false;
+            try {
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                var Equalities=Resolved.Cast<ISketchSegment>().Select(Member=>Segments.Select(Segment=>
+                    BoundarySegmentMatches(Document,Member,Segment,Profile,Sketch)).ToArray()).ToArray();
+                return Equalities.All(Row=>Row.Count(Value=>Value)==1)
+                    && Enumerable.Range(0,Segments.Length).All(Target=>Equalities.Count(Row=>Row[Target])<=1);
+            } catch(COMException) { return false; }
+        }).ToArray();
+    }
     static bool BoundaryOpaqueSource(object Source)
     {
         if(Source is System.Array) {
@@ -1205,13 +1227,15 @@ public sealed partial class SolidWorksCapture
             if(Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1)) {
                 bool[] Consistent=Enumerable.Range(0,Sources.Length).Select(Index=> {
                     if(Equalities[Index].Any(Value=>Value)) return Equalities[Index].SequenceEqual(Selections[Index].Item2);
-                    if(BoundaryOpaqueSource(ResolvedSources[Index])) return !Selections[Index].Item3;
+                    ResolvedSources[Index]=BoundaryRepresentativeSource(Document,ResolvedSources[Index]);
                     var Matches=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,ResolvedSources[Index],Item.Item1)
                         || BoundarySelectionRepresentativeMatches(Document,ResolvedSources[Index],Item.Item1)).ToArray();
                     if(Matches[Index] && Matches.Count(Value=>Value)==1) return true;
                     if(Matches.Any(Value=>Value)) return false;
-                    var RepresentativeProfiles=Sketches.Select(Sketch=>BoundarySelectionRepresentativeMatches(Document,ResolvedSources[Index],Sketch)).ToArray();
-                    return RepresentativeProfiles.Count(Value=>Value)==1 && RepresentativeProfiles.SequenceEqual(Selections[Index].Item2);
+                    var RepresentativeProfiles=BoundaryRepresentativeProfileMatches(Document,ResolvedSources[Index],Profiles,Sketches);
+                    if(RepresentativeProfiles.Any(Value=>Value))
+                        return RepresentativeProfiles.Count(Value=>Value)==1 && RepresentativeProfiles.SequenceEqual(Selections[Index].Item2);
+                    return BoundaryOpaqueSource(ResolvedSources[Index]) && !Selections[Index].Item3;
                 }).ToArray();
                 if(Consistent.All(Value=>Value)) {
                     for(int Index=0;Index<Sources.Length;Index++)
