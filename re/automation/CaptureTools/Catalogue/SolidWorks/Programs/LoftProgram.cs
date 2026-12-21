@@ -291,14 +291,32 @@ public sealed partial class SolidWorksCapture
     bool[] BoundaryReselectedProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        object[] Members=null;
+        var Matches=new bool[Profiles.Length];
         bool Read=BoundaryReadSourceSelection(Selection,Source,Current=> {
-            Members=Enumerable.Range(1,Current.GetSelectedObjectCount2(-1))
+            int Count=Current.GetSelectedObjectCount2(-1);
+            if(Count==1) {
+                Matches=BoundarySelectionSpecification(Current,1,Profiles);
+                if(Matches.Any(Value=>Value)) return true;
+            }
+            var Members=Enumerable.Range(1,Count)
                 .Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
-            return Members.All(Member=>Member!=null);
+            if(Members.Any(Member=>Member==null)) return false;
+            Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
+            return Matches.Any(Value=>Value);
         });
-        return Read?Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray()
-            :new bool[Profiles.Length];
+        return Read?Matches:new bool[Profiles.Length];
+    }
+    bool[] BoundarySelectionSpecification(ISelectionMgr Selection,int Slot,IFeature[] Profiles)
+    {
+        string Name,Type; int SelectionType; double X,Y,Z;
+        try {
+            if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)
+                || SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name)) return new bool[Profiles.Length];
+        } catch(COMException) { return new bool[Profiles.Length]; }
+        return Profiles.Select(Profile=> {
+            string ExpectedType;
+            return Profile.GetNameForSelection(out ExpectedType)==Name && ExpectedType==Type;
+        }).ToArray();
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
     {
@@ -418,22 +436,25 @@ public sealed partial class SolidWorksCapture
             var Selected=Selection.GetSelectedObject6(Slot,-1);
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
             if(Matches.Any(Value=>Value)) return Matches;
-            string Name,Type; int SelectionType; double X,Y,Z;
-            if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)
-                || SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name)) return Matches;
-            return Profiles.Select(Profile=> {
-                string ExpectedType;
-                return Profile.GetNameForSelection(out ExpectedType)==Name && ExpectedType==Type;
-            }).ToArray();
+            return BoundarySelectionSpecification(Selection,Slot,Profiles);
         }).ToArray();
+    }
+    static bool BoundaryOpaqueSource(object Source)
+    {
+        if(Source is System.Array) {
+            var Members=Array(Source);
+            return Members.Length>0 && Members.All(BoundaryOpaqueSource);
+        }
+        return Source!=null && !(Source is IFeature) && !(Source is ISketch)
+            && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
+            && !(Source is ISketchPath) && !(Source is IEdge);
     }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction)
     {
         var FeaturesInRollback=Features(Document);
         var Profiles=ProfileIds.Select(Id=>FeaturesInRollback.Single(Profile=>Profile.GetID()==Id)).ToArray();
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
-        bool[][] Selections=null;
-        var Equalities=new List<int[]>();
+        var Equalities=new List<bool[]>();
         for(int Index=0;Index<Sources.Length;Index++) {
             var Source=Sources[Index];
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
@@ -441,15 +462,18 @@ public sealed partial class SolidWorksCapture
                 && !(Source is System.Array) && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
                 && !(Source is ISketchPath) && !(Source is IEdge))
                 Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
-            if(Source!=null && !Matches.Any(Value=>Value)
-                && !(Source is System.Array) && !(Source is IFeature) && !(Source is ISketch) && !(Source is ISketchContour)
-                && !(Source is ISketchRegion) && !(Source is ISketchSegment) && !(Source is ISketchPath) && !(Source is IEdge)) {
-                if(Selections==null) Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches);
-                if(Selections.Length==Sources.Length) Matches=Selections[Index];
-            }
-            Equalities.Add(Matches.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray());
+            Equalities.Add(Matches);
         }
-        return Equalities.ToArray();
+        if(Enumerable.Range(0,Sources.Length).Any(Index=>BoundaryOpaqueSource(Sources[Index]) && !Equalities[Index].Any(Value=>Value))) {
+            var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches);
+            if(Selections.Length==Sources.Length && Selections.All(Values=>Values.Count(Value=>Value)==1)
+                && Enumerable.Range(0,Sources.Length).All(Index=>Equalities[Index].SequenceEqual(Selections[Index])
+                    || (BoundaryOpaqueSource(Sources[Index]) && !Equalities[Index].Any(Value=>Value)))) {
+                for(int Index=0;Index<Sources.Length;Index++)
+                    if(!Equalities[Index].Any(Value=>Value)) Equalities[Index]=Selections[Index];
+            }
+        }
+        return Equalities.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
