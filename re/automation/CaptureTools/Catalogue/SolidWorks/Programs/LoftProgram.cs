@@ -588,10 +588,14 @@ public sealed partial class SolidWorksCapture
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(SetupBoundaries)
-                .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
             var Inserted=Boundaries.Concat(SelectedBoundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            var InsertedIDs=Inserted.Select(Item=>Item.ID).Distinct().ToArray();
+            Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
+                "Boundary insertion observed conflicting new feature identities: "+State);
+            int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
+            var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
+                || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
             var Named=NameInsertedBoundary(Document,Inserted,ExpectedType,FeatureName,InventoryAttempts);
             int? NamedID=Named==null?(int?)null:Named.ID;
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():"unresolved")
@@ -669,8 +673,8 @@ public sealed partial class SolidWorksCapture
                         }
                         var Observation=ObserveBoundaryFeature(Document,Feature,LiveLookupAttempts,true);
                         if(Observation!=null) {
-                            if(NamedID==Group.Key && (Observation.Type!=ExpectedType || Observation.Name!=FeatureName)) {
-                                LiveLookupAttempts.Add(Lookup.Key+": named insertion feature identity did not match");
+                            if(Observation.Type!=ExpectedType) {
+                                LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature type did not match");
                                 continue;
                             }
                             Resolved.Add(Observation);
@@ -690,6 +694,8 @@ public sealed partial class SolidWorksCapture
             Check(RebuiltIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=RebuiltIDs[0];
+            Check(!InsertedID.HasValue || InsertedID.Value==ID,
+                "Observed insertion and rebuilt feature identities differ: "+State);
             Check(!ReturnedID.HasValue || ReturnedID.Value==ID,
                 "Boundary insertion return and rebuilt feature identities differ: "+State);
             Check(!NamedID.HasValue || NamedID.Value==ID,
@@ -699,10 +705,9 @@ public sealed partial class SolidWorksCapture
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
                 .Concat(NamedID==ID?new[]{FeatureName}:new string[0])
                 .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
-            var Lookups=new List<KeyValuePair<string,Func<object>>>();
+            var Lookups=BoundaryFeatureLookups(Part,ID,ObservedNames).ToList();
             foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
-            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedNames));
             foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
@@ -748,8 +753,9 @@ public sealed partial class SolidWorksCapture
                         LookupAttempts.Add(Lookup.Key+": missing requested native profile parents; actual="+Json.Serialize(ParentIDs.ToArray()));
                         continue;
                     }
-                    if(NamedID.HasValue && Feature.Name!=FeatureName) {
-                        LookupAttempts.Add(Lookup.Key+": named insertion feature changed name across rebuild");
+                    if(Feature.Name!=FeatureName) Feature.Name=FeatureName;
+                    if(Feature.Name!=FeatureName || Feature.GetID()!=ID) {
+                        LookupAttempts.Add(Lookup.Key+": rebuilt boundary name or identity was not retained");
                         continue;
                     }
                     return Feature;
