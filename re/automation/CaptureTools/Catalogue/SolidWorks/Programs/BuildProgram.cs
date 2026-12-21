@@ -122,6 +122,7 @@ public sealed partial class SolidWorksCapture
         var Frame=app.Frame() as IFrame;
         Check(Frame!=null,"Sketch authoring requires a main application frame");
         bool KeepInvisible=Frame.KeepInvisible;
+        int FrameState=app.FrameState;
         IModelDoc2 Document=null;
         try {
             try {
@@ -129,9 +130,12 @@ public sealed partial class SolidWorksCapture
                 app.UserControlBackground=false;
                 app.UserControl=true;
                 app.Visible=true;
+                if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
+                    app.FrameState=(int)swWindowState_e.swWindowNormal;
                 app.DocumentVisible(true,Part);
                 Document=app.INewDocument2(template,0,0,0);
                 Check(Document!=null,"Create typed sketch part");
+                ActivateSketchModelWindow(Frame,Document);
                 bool ActualUserControl=app.UserControl;
                 bool ActualBackground=app.UserControlBackground;
                 bool ActualKeepInvisible=Frame.KeepInvisible;
@@ -157,6 +161,7 @@ public sealed partial class SolidWorksCapture
                     try { app.DocumentVisible(PartVisible,Part); }
                     finally {
                         try {
+                            if(app.FrameState!=FrameState) app.FrameState=FrameState;
                             if(app.UserControl!=UserControl) app.UserControl=UserControl;
                             if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
                             if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
@@ -173,6 +178,32 @@ public sealed partial class SolidWorksCapture
             if(Document!=null) CloseAfterFailure(Document,failure);
             throw;
         }
+    }
+
+    void ActivateSketchModelWindow(IFrame Frame,IModelDoc2 Document)
+    {
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Sketch model window requires the active document");
+        var Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
+            .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
+        if(Windows.Length==0) {
+            app.CreateNewWindow();
+            Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
+                .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
+        }
+        Check(Windows.Length!=0,"No client model window for the active sketch document");
+        Frame.ShowModelWindow(Windows[0]);
+        Windows[0].Activate();
+        var View=Document.IActiveView;
+        Check(View!=null,"Activated sketch model window has no view");
+        if(View.FrameState==(int)swWindowState_e.swWindowMinimized)
+            View.FrameState=(int)swWindowState_e.swWindowNormal;
+        View.Activate();
+        View.GraphicsRedraw(null);
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document) && View.GetViewHWndx64()!=0
+            && app.FrameState!=(int)swWindowState_e.swWindowMinimized
+            && View.FrameState!=(int)swWindowState_e.swWindowMinimized,
+            "Sketch client window is not active and drawable: frame_state="+app.FrameState
+            +" view_frame_state="+View.FrameState+" view_handle="+View.GetViewHWndx64());
     }
 
     void ProgramSeed(IModelDoc2 Document,Dictionary<string,object> Seed,string BasisName)

@@ -162,6 +162,7 @@ public sealed partial class SolidWorksCapture
         Check(View!=null && View.EnableGraphicsUpdate,"Sketch command requires an active graphics view");
         return Row("application_visible",app.Visible,"document_visible",Document.Visible,
             "user_control",app.UserControl,"background_control",app.UserControlBackground,
+            "frame_state",app.FrameState,"view_frame_state",View.FrameState,"view_handle",View.GetViewHWndx64(),
             "graphics_update",View.EnableGraphicsUpdate,"add_to_db",Document.SketchManager.AddToDB,
             "segments",Actual);
     }
