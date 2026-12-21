@@ -478,7 +478,32 @@ public sealed partial class SolidWorksCapture
             return null;
         } finally { if(ClearAfter) Document.ClearSelection2(true); }
     }
-    IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context)
+    static int? NameInsertedBoundary(BoundaryFeatureObservation[] Candidates,string ExpectedType,int[] RequestedIDs,string Name,List<string> Attempts)
+    {
+        var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
+        if(Identities.Length!=1 || Candidates.Any(Item=>Item.Type!=ExpectedType)) return null;
+        foreach(var Candidate in Candidates) {
+            try {
+                var Feature=Candidate.Handle;
+                if(Feature.GetID()!=Candidate.ID || Feature.GetTypeName2()!=ExpectedType) continue;
+                bool Warning;
+                if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) continue;
+                var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
+                if(Parents.Any(Parent=>Parent==null)) continue;
+                var ParentIDs=new HashSet<int>(Parents.Select(Parent=>Parent.GetID()));
+                if(!RequestedIDs.All(ParentIDs.Contains)) continue;
+                Feature.Name=Name;
+                if(Feature.Name==Name && Feature.GetID()==Candidate.ID) return Candidate.ID;
+                Attempts.Add("Boundary insertion name was not retained: "+Name);
+            } catch(COMException Error) {
+                Attempts.Add("Boundary insertion name: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            } catch(InvalidComObjectException Error) {
+                Attempts.Add("Boundary insertion name: "+Error.Message);
+            }
+        }
+        return null;
+    }
+    IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string FeatureName,string Context)
     {
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
         Check(Directions.Length==2,"Boundary requires two direction sets");
@@ -544,9 +569,14 @@ public sealed partial class SolidWorksCapture
                 "Boundary insertion returned a different feature: "+State);
             var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(SetupBoundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            var Inserted=Boundaries.Concat(SelectedBoundaries)
+                .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            int? NamedID=NameInsertedBoundary(Inserted,ExpectedType,RequestedIDs,FeatureName,InventoryAttempts);
+            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():"unresolved");
+            if(NamedID.HasValue) Candidates=Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
-            if(ReturnObservation==null) {
+            if(ReturnObservation==null && !NamedID.HasValue) {
                 var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
                 if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
                     int CandidateID=Identities[0];
@@ -589,7 +619,9 @@ public sealed partial class SolidWorksCapture
             var Resolved=new List<BoundaryFeatureObservation>();
             foreach(var Group in Candidates.GroupBy(Item=>Item.ID)) {
                 if(RebuiltIDs.Contains(Group.Key)) continue;
-                var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,Group.Select(Item=>Item.Name)).ToList();
+                var LiveNames=Group.Select(Item=>Item.Name);
+                if(NamedID==Group.Key) LiveNames=new[]{FeatureName}.Concat(LiveNames);
+                var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,LiveNames).ToList();
                 foreach(var Observation in Observed.Where(Item=>Item.ID==Group.Key && Item.Reference!=null))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
                 foreach(var Specification in Group.Where(Item=>Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
@@ -614,6 +646,10 @@ public sealed partial class SolidWorksCapture
                         }
                         var Observation=ObserveBoundaryFeature(Document,Feature,LiveLookupAttempts,true);
                         if(Observation!=null) {
+                            if(NamedID==Group.Key && (Observation.Type!=ExpectedType || Observation.Name!=FeatureName)) {
+                                LiveLookupAttempts.Add(Lookup.Key+": named insertion feature identity did not match");
+                                continue;
+                            }
                             Resolved.Add(Observation);
                             break;
                         }
@@ -633,9 +669,12 @@ public sealed partial class SolidWorksCapture
             int ID=RebuiltIDs[0];
             Check(!ReturnedID.HasValue || ReturnedID.Value==ID,
                 "Boundary insertion return and rebuilt feature identities differ: "+State);
+            Check(!NamedID.HasValue || NamedID.Value==ID,
+                "Boundary insertion name and rebuilt feature identities differ: "+State);
             var LookupAttempts=new List<string>();
             var ObservedNames=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
+                .Concat(NamedID==ID?new[]{FeatureName}:new string[0])
                 .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
             var Lookups=new List<KeyValuePair<string,Func<object>>>();
             foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
@@ -684,6 +723,10 @@ public sealed partial class SolidWorksCapture
                     var ParentIDs=new HashSet<int>(Parents.Select(Parent=>Parent.GetID()));
                     if(!RequestedIDs.All(ParentIDs.Contains)) {
                         LookupAttempts.Add(Lookup.Key+": missing requested native profile parents; actual="+Json.Serialize(ParentIDs.ToArray()));
+                        continue;
+                    }
+                    if(NamedID.HasValue && Feature.Name!=FeatureName) {
+                        LookupAttempts.Add(Lookup.Key+": named insertion feature changed name across rebuild");
                         continue;
                     }
                     return Feature;
@@ -1784,11 +1827,11 @@ public sealed partial class SolidWorksCapture
         }
         return Equalities.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
-    IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
+    IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut,string Name)
     {
         short Type=(short)(Cut?3:0);
         string Call=(Cut?"cut; global influence":"base; global influence")+"; profiles="+First.Name+", "+Second.Name;
-        return InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call);
+        return InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Name,Call);
     }
 
     void LoftPairBuild(IModelDoc2 Document,Dictionary<string,object> Program)
@@ -1803,7 +1846,7 @@ public sealed partial class SolidWorksCapture
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
         Document.ClearSelection2(true);
         IFeature Created=null;
-        if(Boundary) Created=InsertSolidBoundary(Document,First,Second,Cut);
+        if(Boundary) Created=InsertSolidBoundary(Document,First,Second,Cut,TextValue(MapValue(Program["operation"]),"feature_name"));
         else {
             Check(First.Select2(false,1) && Second.Select2(true,1),"Select ordered loft profiles");
             if(Method=="boss") Created=Document.FeatureManager.InsertProtrusionBlend2(false,false,false,1,0,0,1,1,false,false,false,0,0,0,false,false,true,0);
