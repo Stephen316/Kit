@@ -792,13 +792,14 @@ public sealed partial class SolidWorksCapture
         var CurveAttempts=new List<Func<bool>>();
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
-        double[] ModelPoint=null;
+        double[] SketchPoint=null, ModelPoint=null;
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
             foreach(var Segment in Segments) {
                 var Point=SketchSegmentPickPoint(Segment);
                 if(Point==null) continue;
+                SketchPoint=Point;
                 ModelPoint=Sketch.Is3D()?Point:Transform(Point,Sketch.ModelToSketchTransform.IInverse());
                 Check(ModelPoint.Length==3 && ModelPoint.All(CurveFinite),"Invalid boundary selection point");
                 Data.X=ModelPoint[0]; Data.Y=ModelPoint[1]; Data.Z=ModelPoint[2];
@@ -809,8 +810,8 @@ public sealed partial class SolidWorksCapture
                 Curve=Segments[0];
                 var QualifiedName=BoundarySegmentSelectionName(Selection,Segments[0],Profile);
                 if(QualifiedName!=null)
-                    Attempts.Add(()=>Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",0,0,0,Append,Mark,null,0));
-                CurveAttempts.Add(()=>Segments[0].Select4(Append,Data));
+                    Attempts.Add(()=>Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",SketchPoint[0],SketchPoint[1],SketchPoint[2],Append,Mark,null,0));
+                Attempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
                 var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
                 if(Contours.Length==1) {
@@ -827,13 +828,15 @@ public sealed partial class SolidWorksCapture
                 }
             }
         }
-        Attempts.AddRange(CurveAttempts);
         try {
             string SelectionType;
             string SelectionName=Profile.GetNameForSelection(out SelectionType);
-            if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType))
-                Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0));
+            if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)) {
+                var NamedPoint=SketchPoint??new double[3];
+                Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0));
+            }
         } catch(COMException) { }
+        Attempts.AddRange(CurveAttempts);
         Attempts.Add(()=>Profile.Select2(Append,Mark));
         foreach(var Candidate in new[]{Curve,Profile}.Where(Item=>Item!=null)) {
             Attempts.Add(()=> {
@@ -867,8 +870,14 @@ public sealed partial class SolidWorksCapture
                             || BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0];
                     }
                 }
-                if(Selected && ModelPoint!=null)
-                    Selected=Selection.SetSelectionPoint2(Before+1,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]);
+                if(Selected && ModelPoint!=null) {
+                    int Slot=Before+1;
+                    if(Selection.GetSelectedObject6(Slot,-1) is ISketchSegment) {
+                        if(!SketchCommandPointMatches(SketchCommandPickPoint(Selection,Sketch,Slot),SketchPoint))
+                            Selected=Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2])
+                                && SketchCommandPointMatches(SketchCommandPickPoint(Selection,Sketch,Slot),SketchPoint);
+                    } else Selected=Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]);
+                }
                 if(Selected) return true;
             } catch(COMException) { }
             int Count=Selection.GetSelectedObjectCount2(-1);
