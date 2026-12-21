@@ -312,6 +312,7 @@ Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md)
 Use the [private score publication procedure](../../Changes/Research/ProjectionScorePublication.md) when resuming an interrupted comparison.
 Freeze the [capture dependency roster](../../Changes/Research/ProjectionDependencies.md) before private staging.
 Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md) before private scoring.
+[Compare original inputs after scoring](../../Changes/Research/ProjectionOriginals.md) before reporting a regression result.
 [Retain failed cohort exclusions](../../Changes/Research/ProjectionRejections.md) when a completed batch contains a native rejection.
 [Rescan interrupted private saves](../../Changes/Research/InterruptedProjection.md) after the owner confirms the writer has exited.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
