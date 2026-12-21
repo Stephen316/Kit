@@ -743,11 +743,17 @@ public sealed partial class SolidWorksCapture
         var Entity=Source as IEntity;
         return Entity!=null && Entity.Select4(Append,Data);
     }
+    static object[] BoundarySourceMembers(object Source)
+    {
+        if(!(Source is System.Array)) return new[]{Source};
+        var Members=Array(Source);
+        return Members.Length==0?new object[]{null}:Members.SelectMany(BoundarySourceMembers).ToArray();
+    }
     bool BoundaryReadSourceSelection(IModelDoc2 Document,ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
     {
         if(Source==null) return false;
-        var Group=Source is System.Array?Array(Source):null;
-        if(Group!=null && (Group.Length==0 || Group.Any(Member=>Member==null || Member is System.Array))) return false;
+        var Group=Source is System.Array?BoundarySourceMembers(Source):null;
+        if(Group!=null && (Group.Length==0 || Group.Any(Member=>Member==null))) return false;
         DispatchWrapper[] Wrapped=null;
         try {
             if(Group!=null) Wrapped=Group.Select(Member=>new DispatchWrapper(Member)).ToArray();
@@ -825,7 +831,7 @@ public sealed partial class SolidWorksCapture
         });
         if(Read) return Matches;
         if(Source is System.Array) {
-            var Group=Array(Source);
+            var Group=BoundarySourceMembers(Source);
             var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member)??Member).ToArray();
             if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
                 Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Resolved,Profile,Sketches[Target])).ToArray();
@@ -1034,6 +1040,7 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundaryGroupMatches(IModelDoc2 Document,object[] Sources,IFeature Profile,ISketch Sketch)
     {
+        Sources=BoundarySourceMembers(Sources);
         if(Sources.Length==1) return BoundaryProfileMatches(Document,Sources[0],Profile,Sketch);
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
         if(Sources.Length==0 || Segments.Length==0) return false;
@@ -1075,11 +1082,14 @@ public sealed partial class SolidWorksCapture
     {
         int Count=Data.GetCurvesCount(Direction);
         var Sources=Array(Direction==0?Data.D1Curves:Data.D2Curves);
+        while(Sources.Length!=Count && Sources.Length==1 && Sources[0] is System.Array)
+            Sources=Array(Sources[0]);
+        var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
+        Check(Members.All(Member=>Member!=null),"Boundary curve array contains an empty or null member: direction="+Direction+" curves="+Count);
         if(Sources.Length==Count) return Sources;
 
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
-        var Members=Sources.SelectMany(Source=>Source is System.Array?Array(Source):new[]{Source}).ToArray();
         string Context="direction="+Direction+" curves="+Count+" array_entries="+Sources.Length
             +" members="+Members.Length+" selection_groups="+Json.Serialize(Groups);
         if(Groups.Length!=Count || Groups.Sum(Group=>Group.Length)!=Members.Length)
@@ -1211,8 +1221,8 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundarySelectionGroupMatches(IModelDoc2 Document,object Source,object Selected)
     {
-        var Actual=Source is System.Array?Array(Source):new[]{Source};
-        var Members=Selected is System.Array?Array(Selected):new[]{Selected};
+        var Actual=BoundarySourceMembers(Source);
+        var Members=BoundarySourceMembers(Selected);
         if(BoundaryMemberSetsMatch(Document,Actual,Members)) return true;
         foreach(bool Edges in new[]{false,true}) {
             var ActualSets=BoundaryCurveGroupMembers(Source,Edges);
@@ -1223,7 +1233,7 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundarySelectionRepresentativeMatches(IModelDoc2 Document,object Source,object Selected)
     {
-        var Actual=Source is System.Array?Array(Source):new[]{Source};
+        var Actual=BoundarySourceMembers(Source);
         if(Actual.Length==0 || Actual.Any(Item=>!(Item is ISketchSegment) && !(Item is IEdge) && !(Item is ICurve))) return false;
         foreach(bool Edges in new[]{false,true}) {
             var MemberSets=BoundaryCurveGroupMembers(Selected,Edges);
@@ -1332,7 +1342,7 @@ public sealed partial class SolidWorksCapture
         try {
             var Lines=BoundaryLineGroupEndpoints(Source);
             if(Lines==null || Lines.Length==0) return Matches;
-            var Members=Source is System.Array?Array(Source):new[]{Source};
+            var Members=BoundarySourceMembers(Source);
             bool Representative=AllowRepresentative && Members.All(Member=>Member is ISketchSegment || Member is IEdge || Member is ICurve);
             for(int Index=0;Index<Sketches.Length;Index++) {
                 var Sketch=Sketches[Index];
@@ -1356,7 +1366,7 @@ public sealed partial class SolidWorksCapture
     }
     bool[] BoundaryRepresentativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
-        var Resolved=Source is System.Array?Array(Source):new[]{Source};
+        var Resolved=BoundarySourceMembers(Source);
         var Matches=Profiles.Select((Profile,Index)=> {
             var Sketch=Sketches[Index];
             if(BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)) return true;
