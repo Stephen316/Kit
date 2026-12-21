@@ -312,22 +312,42 @@ public sealed partial class SolidWorksCapture
     {
         return (Surface?0:8192*(Curve+1))+Direction+1;
     }
+    bool SelectNetBlendProfile(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,bool Append,int Mark)
+    {
+        var Sketch=Profile.GetSpecificFeature2() as ISketch;
+        if(Sketch!=null) {
+            var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+            var Data=Selection.CreateSelectData(); Data.Mark=Mark;
+            if(Segments.Length==1) return Segments[0].Select4(Append,Data);
+            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+            if(Contours.Length==1 && Segments.Length>1) {
+                var Members=Array(Contours[0].GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                if(Members.Length==Segments.Length
+                    && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
+                    && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1))
+                    return Contours[0].Select2(Append,Data);
+            }
+        }
+        string SelectionType;
+        string SelectionName=Profile.GetNameForSelection(out SelectionType);
+        return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+            && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0);
+    }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
         Document.ClearSelection2(true);
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Marks=new List<int>();
         for(int Direction=0;Direction<Directions.Length;Direction++) {
             for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
                 int Mark=NetBlendMark(Direction,Curve,Surface);
-                string SelectionType;
-                string SelectionName=Directions[Direction][Curve].GetNameForSelection(out SelectionType);
-                Check(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
-                    && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Marks.Count!=0,Mark,null,0),"Select boundary direction curve");
+                Check(SelectNetBlendProfile(Document,Selection,Directions[Direction][Curve],Marks.Count!=0,Mark),
+                    "Select boundary direction curve: direction="+Direction+" curve="+Curve+" mark="+Mark);
                 Marks.Add(Mark);
             }
         }
-        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         Check(Selection.GetSelectedObjectCount2(-1)==Marks.Count
             && Enumerable.Range(0,Marks.Count).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
         for(short Direction=0;Direction<Directions.Length;Direction++) {
