@@ -407,6 +407,9 @@ public sealed partial class SolidWorksCapture
         catch(COMException Error) {
             Attempts.Add("Boundary feature identity: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
             return null;
+        } catch(InvalidComObjectException Error) {
+            Attempts.Add("Boundary feature identity: "+Error.Message);
+            return null;
         }
     }
     static object[] BoundaryFeatureInventory(BoundaryFeatureObservation[] Observations)
@@ -522,9 +525,35 @@ public sealed partial class SolidWorksCapture
                 "Boundary insertion returned a different feature: "+State);
             var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(SetupBoundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
-            var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
+            if(ReturnObservation==null) {
+                var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
+                if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
+                    int CandidateID=Identities[0];
+                    var Reselected=new List<BoundaryFeatureObservation>();
+                    foreach(var Candidate in Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
+                        .GroupBy(Item=>Item.Name).Select(Group=>Group.First())) {
+                        try {
+                            Document.ClearSelection2(true);
+                            if(!Document.Extension.SelectByID2(Candidate.Name,"BODYFEATURE",0,0,0,false,0,null,0)
+                                || Selection.GetSelectedObjectCount2(-1)!=1) continue;
+                            var Feature=SelectedBoundaryFeature(Document,Selection,1,InventoryAttempts);
+                            var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,true);
+                            if(Observation!=null && Observation.ID==CandidateID && Observation.Type==ExpectedType)
+                                Reselected.Add(Observation);
+                        } catch(COMException Error) {
+                            InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                        } catch(InvalidComObjectException Error) {
+                            InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message);
+                        }
+                    }
+                    Candidates=Candidates.Concat(Reselected).ToArray();
+                    State+="; immediate_reselected_features="+Json.Serialize(BoundaryFeatureInventory(Reselected.ToArray()))
+                        +"; immediate_reselection_attempts="+Json.Serialize(InventoryAttempts);
+                }
+            }
+            var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
             Document.ClearSelection2(true);
             Rebuild(Document);
             var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,CaptureReferences:true,Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -814,6 +843,7 @@ public sealed partial class SolidWorksCapture
             var Reference=Document.Extension.GetPersistReference3(Source) as byte[];
             return Reference!=null && Reference.Length>0?Reference:null;
         } catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
     }
     static object ResolveBoundaryPersistentReference(IModelDoc2 Document,byte[] Reference)
     {
