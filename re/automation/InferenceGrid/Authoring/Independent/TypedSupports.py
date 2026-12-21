@@ -123,11 +123,25 @@ def origin_inputs(chain):
     return direct, expanded
 
 
+def trace_manager(link, result):
+    root = link.ConfigValue.RootValue
+    manager = root.FieldsValue.get("f13f8")
+    if manager is not None:
+        from convert.adapters.solidworks.Archive.Config.Members.CfgMemberTypes import KExplViewClass
+        from convert.adapters.solidworks.Archive.Config.Members.CheckCfgOwner import CheckCfgOwner
+        if (root.ClassValue.NameValue == "moPart_c" and root.ClassValue.SchemaValue == 1
+                and manager.ClassValue == KExplViewClass and manager.FieldsValue["f60"]["tail"] == 0
+                and manager.EndOffset is not None and manager.StartOffset < manager.EndOffset):
+            CheckCfgOwner(manager)
+            result["empty_exploded_views"] = dict(id=manager.FieldsValue["f08"],
+                                                  config_span=[manager.StartOffset, manager.EndOffset])
+
+
 def read_supports(raw):
-    return archive_supports(SldprtArchive.from_bytes(raw))
+    return archive_supports(SldprtArchive.from_bytes(raw), inventory=True)
 
 
-def archive_supports(archive):
+def archive_supports(archive, *, inventory=False):
     model = NativePartModel(archive, None)
     data = archive.require("Contents/Config-0-ResolvedFeatures")
     nodes = []
@@ -206,6 +220,11 @@ def archive_supports(archive):
     if sorted(expected) != sorted(r["profile_id"] for r in rows.values()):
         raise ValueError("incomplete typed coverage for fallback sketches")
     result = dict(stop=stop, supports=rows)
+    if inventory:
+        try:
+            trace_manager(link, result)
+        except (ImportError, ValueError, AttributeError, KeyError, TypeError) as exc:
+            result["manager_hold"] = str(exc)[:240]
     for extrusion in roots:
         if extrusion.ClassValue.NameValue != "moExtrusion_c":
             continue

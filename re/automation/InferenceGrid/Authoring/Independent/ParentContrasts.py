@@ -117,6 +117,47 @@ def read_case(folder, pin, exposed):
                 **replay_case(name, report, sources))
 
 
+def inventory_review(doc, tree, native, derived, trace):
+    predicted = derived.copy()
+    changes = {}
+    conflicts = set()
+    for chain in trace.get("origin_chains", []):
+        for owner, parents in chain["via_profile"].items():
+            if (owner not in derived or not set(parents) <= derived.keys()
+                    or not set(derived[owner]) <= set(parents)
+                    or changes.setdefault(owner, parents) != parents):
+                conflicts.add(owner)
+    if not conflicts:
+        predicted.update(changes)
+
+    metadata = []
+    manager = trace.get("empty_exploded_views")
+    if manager:
+        try:
+            from convert.adapters.solidworks.Core.CircleOnly.KeywordTimeline import IsEmptyExplode, ProjectKeywords
+        except ImportError as exc:
+            trace["manager_hold"] = str(exc)[:240]
+            manager = None
+    if manager and ProjectKeywords(doc) is not doc:
+        entry, = [f for f in doc.feature_timeline if IsEmptyExplode(f)]
+        name = entry.name
+        if (entry.provenance.adapter == "solidworks.sldprt"
+                and entry.attributes.get("native_type") == "Exploded Views"
+                and entry.attributes.get("native_object_id") == manager["id"]
+                and name == f"Exploded Views {manager['id']}"
+                and predicted.get(name) == []
+                and not any(name in parents for parents in predicted.values())
+                and not any(name == f["name"] or name in f["parents"]
+                            or f["type"] in ("Exploded Views", "ExplodedViewsFolder") for f in tree)):
+            metadata.append(name)
+
+    unresolved = {k: dict(native=native.get(k), predicted=predicted.get(k))
+                  for k in sorted(native.keys() | predicted.keys())
+                  if k not in metadata and native.get(k) != predicted.get(k)}
+    return dict(predicted=predicted, empty_manager_candidates=metadata,
+                origin_conflicts=sorted(conflicts), unresolved=unresolved)
+
+
 def replay_case(name, report, sources):
     from RegistryQualification import Require
     from convert import open_document
@@ -169,10 +210,11 @@ def replay_case(name, report, sources):
                 extra_parents=sorted(set(derived[owner]) - measured),
                 matches_native=source["matches_native"] and support["matches_native"]
                 and derived[owner] == native.get(owner))
-        observations.append((native, decoded, candidate, with_source, derived))
+        inventory = inventory_review(doc, tree, native, derived, trace)
+        observations.append((native, decoded, candidate, with_source, derived, inventory))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
     return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
-                derived_candidate=derived, typed_traces=traces)
+                derived_candidate=derived, inventory_review=inventory, typed_traces=traces)
 
 
 def score_pairs(cases, pairs):
