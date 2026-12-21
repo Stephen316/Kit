@@ -305,6 +305,7 @@ Check [projected wire geometry](../../Changes/Research/CurveWireFrames.md) for c
 Inspect the [inter-frame face alias](../../Changes/Research/CurveFaceAlias.md) separately from the cap match.
 [Compare opposite block caps](../../Changes/Research/ProjectionCapContrast.md) when the selected face changes under the same seed.
 [Plan a matched line variant](../../Changes/Research/ProjectionSlopePair.md) if a legacy upper cap lacks operand measurements.
+[Check prior training reports](../../Changes/Research/ProjectionTrainingHistory.md) before repeating either side.
 Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md) separately from the original strict document.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
