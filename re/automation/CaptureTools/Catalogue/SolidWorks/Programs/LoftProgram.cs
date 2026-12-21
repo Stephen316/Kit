@@ -745,9 +745,9 @@ public sealed partial class SolidWorksCapture
             var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
                 || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
             bool DirectInsertion=ReturnedID.HasValue || Boundaries.Length>0;
-            var Named=DirectInsertion?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
+            var Named=ReturnedID.HasValue?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
             int? NamedID=Named==null?(int?)null:Named.ID;
-            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():DirectInsertion?"deferred until rebuild":"unresolved")
+            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():ReturnedID.HasValue?"deferred until rebuild":"unresolved")
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
