@@ -1236,7 +1236,13 @@ public sealed partial class SolidWorksCapture
         }
         if(Equalities.Any(Values=>!Values.Any(Value=>Value))) {
             var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true);
-            if(Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1)) {
+            if(Selections.Length==0) {
+                var Representatives=Equalities.Select((Values,Index)=>Values.Any(Value=>Value)?Values:
+                    BoundaryRepresentativeProfileMatches(Document,BoundaryRepresentativeSource(Document,ResolvedSources[Index]),Profiles,Sketches)).ToArray();
+                if(Representatives.All(Values=>Values.Count(Value=>Value)==1)
+                    && Enumerable.Range(0,Profiles.Length).All(Target=>Representatives.Count(Values=>Values[Target])<=1))
+                    Equalities=Representatives.ToList();
+            } else if(Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1)) {
                 bool[] Consistent=Enumerable.Range(0,Sources.Length).Select(Index=> {
                     if(Equalities[Index].Any(Value=>Value)) return Equalities[Index].SequenceEqual(Selections[Index].Item2);
                     ResolvedSources[Index]=BoundaryRepresentativeSource(Document,ResolvedSources[Index]);
