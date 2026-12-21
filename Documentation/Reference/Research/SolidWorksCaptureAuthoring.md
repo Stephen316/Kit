@@ -285,6 +285,7 @@ Check [sketch and sweep evidence](../../Changes/Research/Supervisor/Runtime/Sket
 Review [recovery evidence](../../Changes/Research/RecoveryEvidence.md) for [missing witnesses and sweep picks](../../Gotchas/Research/RecoveryEvidence.md).
 Use [parent contrasts](../../Changes/Research/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
 Check the [curve source candidate](../../Changes/Research/CurveSource.md) separately from the remaining parent differences.
+[Check origin sketch ownership](../../Changes/Research/OriginBinding.md) before relying on profile ancestry.
 Inspect [origin dependencies](../../Changes/Research/SketchOriginDependencies.md) separately from inherited extrusion parents.
 Use [relationship discovery](../../Changes/Research/RelationshipDiscovery.md) to prioritize unresolved comparisons by distinct working-file hash.
 Inspect [embedded face candidates](../../Changes/Research/FaceSupportProbe.md) within deferred support evidence.

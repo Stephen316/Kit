@@ -1,0 +1,7 @@
+# Origin sketch ownership in working comparisons
+
+Use the [working relationship report](WorkingRelationships.md) to inspect an extrusion's [origin dependencies](SketchOriginDependencies.md). The origin can appear only in the timeline. When a sketch link or an origin sketch row exists, the comparison requires a unique active sketch with the typed identity, matching timeline link and the origin's own datum plane. A conflict holds that ancestry chain. Unrelated comparisons remain available. No neutral document is modified.
+
+At `90e9edec35`, the pinned reader `2db4199026dc3` replayed 90 distinct exposed training saves across midplane, offset-start, thin, two-direction and up-to extrusions. All three measured parent lists per save agreed, including the 20 saves with a different profile plane. Original result digests were unchanged. A foreign sketch link injected into each strict document passed all 90 comparisons before this change and none afterward. One thin extrusion also exercised synthetic linked, suppressed, duplicate, unlinked and wrong-datum sketch rows. Only the correctly bound synthetic sketch and original timeline-only control passed.
+
+The 18 exposed projection saves preserved their case records. Across the original and reversed pairs, choosing the last preceding alternative would miss four of eight selected sketches and four of eight selected planes. Both repeats count as one experiment per arm. These controls test discrimination and regression only. Independent validation and native acceptance remain open.
