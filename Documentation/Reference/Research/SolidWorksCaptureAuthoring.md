@@ -310,4 +310,5 @@ Use the [private score publication procedure](../../Changes/Research/ProjectionS
 Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md) before private scoring.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
+[Bind working gaps](../../Changes/Research/WorkingAdvice.md) to limit advice to matching exposed controls.
 [Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts.
