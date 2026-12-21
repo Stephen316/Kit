@@ -329,6 +329,8 @@ public sealed partial class SolidWorksCapture
         public readonly string Type;
         public readonly string Name;
         public readonly byte[] Reference;
+        public readonly string SelectionName;
+        public readonly string SelectionType;
 
         public BoundaryFeatureObservation(IModelDoc2 Document,IFeature Feature,List<string> Attempts,bool CaptureReference)
         {
@@ -337,7 +339,11 @@ public sealed partial class SolidWorksCapture
             Type=Feature.GetTypeName2();
             try { Name=Feature.Name; }
             catch(COMException Error) { Attempts.Add("Boundary feature name: "+Error.Message); }
-            if(CaptureReference && IsBoundaryType(Type)) Reference=BoundaryPersistentReference(Document,Feature);
+            if(CaptureReference && IsBoundaryType(Type)) {
+                Reference=BoundaryPersistentReference(Document,Feature);
+                try { SelectionName=Feature.GetNameForSelection(out SelectionType); }
+                catch(COMException Error) { Attempts.Add("Boundary selection specification: "+Error.Message); }
+            }
         }
     }
     static BoundaryFeatureObservation ObserveBoundaryFeature(IModelDoc2 Document,IFeature Feature,List<string> Attempts,bool CaptureReference)
@@ -353,6 +359,16 @@ public sealed partial class SolidWorksCapture
     {
         return Observations.GroupBy(Item=>new { Item.ID,Item.Type })
             .Select(Group=>Row("id",Group.Key.ID,"name",Group.Select(Item=>Item.Name).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name)),"type",Group.Key.Type)).ToArray();
+    }
+    static IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type)
+    {
+        Document.ClearSelection2(true);
+        try {
+            if(Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0)
+                && Selection.GetSelectedObjectCount2(-1)==1)
+                return SelectedBoundaryFeature(Selection,1);
+            return null;
+        } finally { Document.ClearSelection2(true); }
     }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context)
     {
@@ -432,7 +448,7 @@ public sealed partial class SolidWorksCapture
                 Selection.EnableContourSelection=PriorContourSelection;
             Document.ClearSelection2(true);
             Rebuild(Document);
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,CaptureReferences:true,Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
@@ -460,15 +476,15 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
             foreach(var Observation in SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType && Item.Reference!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent setup boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+            var SelectionSpecifications=Rebuilt.Concat(Candidates).Concat(SetupBoundaries)
+                .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
+                .Select(Item=>new { Item.SelectionName, Item.SelectionType }).Distinct();
+            foreach(var Specification in SelectionSpecifications)
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Qualified boundary reselection: "+Specification.SelectionType+" "+Specification.SelectionName,()=>
+                    ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType)));
             if(!String.IsNullOrEmpty(ObservedName)) {
-                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection",()=> {
-                    try {
-                        if(Document.Extension.SelectByID2(ObservedName,"BODYFEATURE",0,0,0,false,0,null,0)
-                            && Selection.GetSelectedObjectCount2(-1)==1)
-                            return SelectedBoundaryFeature(Selection,1);
-                        return null;
-                    } finally { Document.ClearSelection2(true); }
-                }));
+                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection",()=>
+                    ReselectBoundaryFeature(Document,Selection,ObservedName,"BODYFEATURE")));
             }
             if(RebuiltIDs.Contains(ID)) {
                 foreach(var Candidate in Candidates.Concat(SetupBoundaries).Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
