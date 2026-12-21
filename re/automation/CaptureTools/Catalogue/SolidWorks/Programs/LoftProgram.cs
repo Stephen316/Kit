@@ -513,14 +513,17 @@ public sealed partial class SolidWorksCapture
     {
         Document.ClearSelection2(true);
         try {
-            if(Select() && Selection.GetSelectedObjectCount2(-1)==1) {
-                var Selected=SelectedBoundaryFeature(Document,Selection,1);
-                if((Selected==null || Selected.GetID()!=ExpectedID)
-                    && BoundarySelectionMatchesFeature(Document,Selection,Expected,ExpectedID)) return Expected;
-                return Selected;
-            }
+            if(Select() && Selection.GetSelectedObjectCount2(-1)==1)
+                return ResolveReselectedBoundary(Document,Selection,Expected,ExpectedID);
             return null;
         } finally { if(ClearAfter) Document.ClearSelection2(true); }
+    }
+    IFeature ResolveReselectedBoundary(IModelDoc2 Document,ISelectionMgr Selection,IFeature Expected,int ExpectedID)
+    {
+        var Selected=SelectedBoundaryFeature(Document,Selection,1);
+        if(Selected!=null && Selected.GetID()==ExpectedID && IsBoundaryFeature(Selected)) return Selected;
+        if(BoundarySelectionMatchesFeature(Document,Selection,Expected,ExpectedID)) return Expected;
+        return null;
     }
     IFeature ReselectBoundaryFeatureSilently(IModelDoc2 Document,ISelectionMgr Selection,IFeature Expected,int ExpectedID,string ExpectedType)
     {
@@ -528,9 +531,10 @@ public sealed partial class SolidWorksCapture
         try {
             var Data=Selection.CreateSelectData();
             Data.Mark=0;
-            if(!Selection.AddSelectionListObject(Expected,Data) || Selection.GetSelectedObjectCount2(-1)!=1)
+            if(!Selection.AddSelectionListObject(Expected,Data) || Selection.GetSelectedObjectCount2(-1)!=1
+                || Selection.GetSelectedObjectMark(1)!=Data.Mark)
                 return null;
-            var Selected=SelectedBoundaryFeature(Document,Selection,1);
+            var Selected=ResolveReselectedBoundary(Document,Selection,Expected,ExpectedID);
             if(Selected!=null && Selected.GetID()==ExpectedID && Selected.GetTypeName2()==ExpectedType)
                 return Selected;
             return null;
@@ -784,7 +788,8 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection: "+Candidate.Name,()=>
                     ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID)));
             }
-            foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType)) {
+            foreach(var Candidate in Rebuilt.Concat(Candidates).Where(Item=>Item.ID==ID && Item.Type==ExpectedType)
+                .GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Silent boundary reselection",()=>
                     ReselectBoundaryFeatureSilently(Document,Selection,Candidate.Handle,ID,ExpectedType)));
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed boundary handle reselection",()=>
