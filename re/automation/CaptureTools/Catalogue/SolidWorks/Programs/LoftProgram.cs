@@ -80,6 +80,17 @@ public sealed partial class SolidWorksCapture
         }
         return Lookups.ToArray();
     }
+    static bool BoundaryFeatureMatchesSpecification(ISelectionMgr Selection,IFeature Feature,string Name,string Type,int SelectionType)
+    {
+        string CandidateName,CandidateType;
+        int CandidateSelectionType;
+        try {
+            if(Selection.GetSelectByIdSpecification(Feature,out CandidateName,out CandidateType,out CandidateSelectionType))
+                return CandidateName==Name && CandidateType==Type && CandidateSelectionType==SelectionType;
+        } catch(COMException) { }
+        CandidateName=Feature.GetNameForSelection(out CandidateType);
+        return CandidateName==Name && CandidateType==Type;
+    }
     static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null)
     {
         Attempts=Attempts??new List<string>();
@@ -101,11 +112,21 @@ public sealed partial class SolidWorksCapture
                     try {
                         var Named=Lookup() as IFeature;
                         if(Named==null || !IsBoundaryFeature(Named)) continue;
-                        if(Named.Name==Name) return Named;
-                        string NamedType;
-                        if(Named.GetNameForSelection(out NamedType)==Name && NamedType==Type) return Named;
+                        if(BoundaryFeatureMatchesSpecification(Selection,Named,Name,Type,SelectionType)) return Named;
                     } catch(COMException Error) { Attempts.Add("Selected boundary name lookup: "+Error.Message); }
                 }
+                var Matches=new List<BoundaryFeatureObservation>();
+                foreach(var Candidate in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)
+                    .Where(Item=>IsBoundaryType(Item.Type)).GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
+                    try {
+                        if(BoundaryFeatureMatchesSpecification(Selection,Candidate.Handle,Name,Type,SelectionType))
+                            Matches.Add(Candidate);
+                    } catch(COMException Error) { Attempts.Add("Boundary selection specification lookup: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { Attempts.Add("Boundary selection specification lookup: "+Error.Message); }
+                }
+                var Identities=Matches.Select(Item=>Item.ID).Distinct().ToArray();
+                Attempts.Add("Boundary selection specification matched feature IDs: "+Json.Serialize(Identities));
+                if(Identities.Length==1) return Matches[0].Handle;
             }
         } catch(COMException Error) { Attempts.Add("Boundary selection specification: "+Error.Message); }
         var Face=Selected as IFace2;
@@ -459,18 +480,12 @@ public sealed partial class SolidWorksCapture
     {
         if(Expected==null || Expected.GetID()!=ExpectedID || !IsBoundaryFeature(Expected)) return false;
         try {
-            string SelectedName,SelectedType,ExpectedName,ExpectedType;
-            int SelectionType,ExpectedSelectionType;
+            string SelectedName,SelectedType;
+            int SelectionType;
             double X,Y,Z;
             if(Selection.GetSelectionSpecification(1,out SelectedName,out SelectedType,out SelectionType,out X,out Y,out Z)
-                && !String.IsNullOrEmpty(SelectedName) && !String.IsNullOrEmpty(SelectedType)) {
-                if(Selection.GetSelectByIdSpecification(Expected,out ExpectedName,out ExpectedType,out ExpectedSelectionType)) {
-                    if(SelectedName==ExpectedName && SelectedType==ExpectedType && SelectionType==ExpectedSelectionType) return true;
-                } else {
-                    ExpectedName=Expected.GetNameForSelection(out ExpectedType);
-                    if(SelectedName==ExpectedName && SelectedType==ExpectedType) return true;
-                }
-            }
+                && !String.IsNullOrEmpty(SelectedName) && !String.IsNullOrEmpty(SelectedType)
+                && BoundaryFeatureMatchesSpecification(Selection,Expected,SelectedName,SelectedType,SelectionType)) return true;
         } catch(COMException) { }
         return BoundarySelectedFaceBelongsTo(Document,Selection,Expected);
     }
