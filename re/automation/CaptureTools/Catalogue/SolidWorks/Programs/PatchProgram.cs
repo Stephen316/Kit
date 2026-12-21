@@ -134,7 +134,7 @@ public sealed partial class SolidWorksCapture
             try {
                 var First=Array(Data.D1Curves); var Second=Array(Data.D2Curves);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
-                    "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIds),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIds),"thin",Data.IsThinFeature());
+                    "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIds,0,true),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIds,1,true),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
         }
         return Reading;

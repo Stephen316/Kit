@@ -105,6 +105,10 @@ public sealed partial class SolidWorksCapture
         string Type=Feature.GetTypeName2();
         return Type=="NetBlend" || Type=="NetBlendCut";
     }
+    static int NetBlendMark(int Direction,int Curve,bool Surface)
+    {
+        return (Surface?0:8192*(Curve+1))+Direction+1;
+    }
     void SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
@@ -112,7 +116,7 @@ public sealed partial class SolidWorksCapture
         var Marks=new List<int>();
         for(int Direction=0;Direction<Directions.Length;Direction++) {
             for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
-                int Mark=(Surface?0:8192*(Curve+1))+Direction+1;
+                int Mark=NetBlendMark(Direction,Curve,Surface);
                 Check(Document.Extension.SelectByID2(Directions[Direction][Curve].Name,"SKETCH",0,0,0,Marks.Count!=0,Mark,null,0),"Select boundary direction curve");
                 Marks.Add(Mark);
             }
@@ -277,19 +281,40 @@ public sealed partial class SolidWorksCapture
         var ExpectedCurve=Curve==null?null:Segments[0].GetCurve();
         return ExpectedCurve!=null && BoundaryObjectMatches(Document,Curve,ExpectedCurve);
     }
-    int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds)
+    object[] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,bool Surface)
+    {
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
+            .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
+            .Where(Slot=>Slot.Mark>0 && (Slot.Mark&8191)==Direction+1).ToArray();
+        if(Slots.Length!=Count || !Slots.Select(Slot=>Slot.Mark).SequenceEqual(
+            Enumerable.Range(0,Count).Select(Index=>NetBlendMark(Direction,Index,Surface)))) return new object[0];
+        return Slots.Select(Slot=>Selection.GetSelectedObject6(Slot.Index,-1)).ToArray();
+    }
+    int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction,bool Surface)
     {
         var FeaturesInRollback=Features(Document);
         var Profiles=ProfileIds.Select(Id=>FeaturesInRollback.Single(Profile=>Profile.GetID()==Id)).ToArray();
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
+        object[] Selections=null;
         var Equalities=new List<int[]>();
-        foreach(var Source in Sources) {
-            var Matches=Profiles.Select((Profile,Index)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Index])).ToArray();
+        for(int Index=0;Index<Sources.Length;Index++) {
+            var Source=Sources[Index];
+            var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
             if(Source!=null && !Matches.Any(Value=>Value)
                 && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
                 && !(Source is ISketchPath) && !(Source is IEdge) && !(Source is ICurve)) {
                 var Selected=BoundarySelectedObject(Document,Source);
-                Matches=Profiles.Select((Profile,Index)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Index])).ToArray();
+                Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
+            }
+            if(Source!=null && !Matches.Any(Value=>Value)
+                && !(Source is IFeature) && !(Source is ISketch) && !(Source is ISketchContour)
+                && !(Source is ISketchRegion) && !(Source is ISketchSegment) && !(Source is ISketchPath) && !(Source is IEdge)) {
+                if(Selections==null) Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Surface);
+                if(Selections.Length==Sources.Length) {
+                    var Selected=Selections[Index];
+                    Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
+                }
             }
             Equalities.Add(Matches.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray());
         }
@@ -324,7 +349,7 @@ public sealed partial class SolidWorksCapture
                 var Tangency=Data.GetGuideTangencyType(0,Index);
                 Check(Tangency==(int)swBoundaryBossTangencyType_e.swBoundaryBossTangency_None,"Boundary tangency differs: index="+Index+" value="+Tangency+" "+Call);
             }
-            var Matches=BoundaryProfileEqualities(Document,Sources,ProfileIds);
+            var Matches=BoundaryProfileEqualities(Document,Sources,ProfileIds,Direction1,false);
             Check(Matches.Select((Values,Index)=>Values.SequenceEqual(ProfileIds.Select((Id,Target)=>Index==Target?1:0))).All(Value=>Value),
                 "Boundary owner differs: equalities="+Json.Serialize(Matches)+" interfaces="+Json.Serialize(Sources.Select(Source=>Row(
                     "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"region",Source is ISketchRegion,"segment",Source is ISketchSegment,"path",Source is ISketchPath,"edge",Source is IEdge,"curve",Source is ICurve)).ToArray())+" "+Call);
@@ -379,7 +404,7 @@ public sealed partial class SolidWorksCapture
             try {
                 var Sources=Array(Data.D1Curves);
                 Reading["loft_controls"]=Row("profile_count",Data.GetCurvesCount(0),"second_direction_count",Data.GetCurvesCount(1),
-                    "source_equalities",BoundaryProfileEqualities(Document,Sources,ProfileIds),
+                    "source_equalities",BoundaryProfileEqualities(Document,Sources,ProfileIds,0,false),
                     "thin",Data.IsThinFeature(),"tangencies",Enumerable.Range(0,Sources.Length).Select(Index=>Data.GetGuideTangencyType(0,Index)).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(!Surface) {
