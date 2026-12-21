@@ -1032,7 +1032,7 @@ public sealed partial class SolidWorksCapture
             try {
                 if(Attempt() && Selection.GetSelectedObjectCount2(-1)==Before+1
                     && Selection.GetSelectedObjectMark(Before+1)==Mark) {
-                    var Source=Selection.GetSelectedObject6(Before+1,-1);
+                    var Source=BoundarySelectionHandle(Selection,Before+1);
                     if(Sketch==null) {
                         var Feature=Source as IFeature;
                         var Face=Source as IFace2;
@@ -1042,14 +1042,14 @@ public sealed partial class SolidWorksCapture
                     }
                     else {
                         object Resolved;
-                        Selected=BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0]
-                            || BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0];
+                        Selected=BoundarySelectionSpecification(Document,Selection,new[]{Before+1},new[]{Profile},new[]{Sketch})[0]
+                            || BoundarySourceMatches(Document,Source,new[]{Profile},new[]{Sketch},out Resolved)[0];
                     }
                 }
                 if(Selected && ModelPoint!=null) {
                     int Slot=Before+1;
                     int Kind=Selection.GetSelectedObjectType3(Slot,-1);
-                    var Source=Selection.GetSelectedObject6(Slot,-1);
+                    var Source=BoundarySelectionHandle(Selection,Slot);
                     bool SketchGeometry=Source is ISketchSegment || Source is ISketchContour || Source is ISketchRegion || Source is ISketchPath
                         || Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS
                         || Kind==(int)swSelectType_e.swSelSKETCHCONTOUR || Kind==(int)swSelectType_e.swSelSKETCHREGION;
@@ -1080,6 +1080,12 @@ public sealed partial class SolidWorksCapture
         catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
     }
+    static object BoundarySelectionHandle(ISelectionMgr Selection,int Slot)
+    {
+        try { return Selection.GetSelectedObject6(Slot,-1); }
+        catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
+    }
     bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,int[] Marks,int[] Types,object[] Sources,Tuple<string,string,int>[] Specifications,bool RequireMarks=true)
     {
         if(Selection.GetSelectedObjectCount2(-1)!=Marks.Length) return false;
@@ -1087,11 +1093,11 @@ public sealed partial class SolidWorksCapture
             int Slot=Index+1;
             if(Selection.GetSelectedObjectType3(Slot,-1)!=Types[Index]
                 || (RequireMarks && Selection.GetSelectedObjectMark(Slot)!=Marks[Index])) return false;
-            var Current=Selection.GetSelectedObject6(Slot,-1);
-            if(Current!=null && Sources[Index]!=null && BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
             var Specification=NetBlendSelectionSpecification(Selection,Slot);
-            if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)
-                || !Specification.Equals(Specifications[Index])) return false;
+            if(Specification!=null && !String.IsNullOrEmpty(Specification.Item1) && !String.IsNullOrEmpty(Specification.Item2)
+                && Specification.Equals(Specifications[Index])) continue;
+            var Current=BoundarySelectionHandle(Selection,Slot);
+            if(Current==null || Sources[Index]==null || !BoundaryObjectMatches(Document,Current,Sources[Index])) return false;
         }
         return true;
     }
@@ -1142,7 +1148,7 @@ public sealed partial class SolidWorksCapture
             Check(Selection.GetSelectedObjectCount2(-1)==Marks.Length
                 && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
             Types=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObjectType3(Index,-1)).ToArray();
-            Sources=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
+            Sources=Enumerable.Range(1,Marks.Length).Select(Index=>BoundarySelectionHandle(Selection,Index)).ToArray();
             Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
             Check(RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,"Initial boundary selection"),
                 "Set boundary profile pick points; attempts="+Json.Serialize(Attempts));
@@ -1507,11 +1513,7 @@ public sealed partial class SolidWorksCapture
         bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             if(Count==0 || (!AllowGroup && Count!=1)) return false;
-            var Members=Enumerable.Range(1,Count).Select(Index=> {
-                try { return Current.GetSelectedObject6(Index,-1); }
-                catch(COMException) { return null; }
-                catch(InvalidComObjectException) { return null; }
-            }).ToArray();
+            var Members=Enumerable.Range(1,Count).Select(Index=>BoundarySelectionHandle(Current,Index)).ToArray();
             if(Members.SelectMany(BoundarySourceMembers).All(Member=>Member!=null)) {
                 Selected=Count==1?Members[0]:Members;
                 if(Members.SelectMany(BoundarySourceMembers).All(Member=>!BoundaryOpaqueSource(Member))) return true;
@@ -1638,6 +1640,7 @@ public sealed partial class SolidWorksCapture
         try {
             foreach(int Slot in Slots) Specifications.Add(BoundarySelectedSpecification(Selection,Slot));
         } catch(COMException) { return new bool[Profiles.Length]; }
+        catch(InvalidComObjectException) { return new bool[Profiles.Length]; }
         return BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,AllowRepresentative);
     }
     bool[] BoundarySourceSpecificationMatches(IModelDoc2 Document,ISelectionMgr Selection,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
@@ -2025,11 +2028,16 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
-        var Sources=Groups.Select(Group=>new {
-            Source=Group.Length==1?Selection.GetSelectedObject6(Group[0],-1)
-                :Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray(),
-            Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches),
-            RepresentativeSpecification=AllowRepresentative?BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches,AllowRepresentative:true):new bool[Profiles.Length]
+        var Sources=Groups.Select(Group=> {
+            var Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches);
+            var RepresentativeSpecification=AllowRepresentative
+                ?BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches,AllowRepresentative:true):new bool[Profiles.Length];
+            var Handles=Group.Select(Index=>BoundarySelectionHandle(Selection,Index)).ToArray();
+            return new {
+                Source=Handles.Length==1?Handles[0]:Handles,
+                Specification,
+                RepresentativeSpecification
+            };
         }).ToArray();
         return Sources.Select(Item=> {
             object Resolved;
@@ -2296,6 +2304,7 @@ public sealed partial class SolidWorksCapture
                 Matches[Index]=UniqueBoundaryAssignment(Equalities)!=null;
             }
         } catch(COMException) { return new bool[Sketches.Length]; }
+        catch(InvalidComObjectException) { return new bool[Sketches.Length]; }
         return Matches;
     }
     object BoundaryRepresentativeSource(IModelDoc2 Document,object Source)
@@ -2360,6 +2369,7 @@ public sealed partial class SolidWorksCapture
         return Profiles.Select((Profile,Target)=> {
             try { return BoundaryProfileMatches(Document,Source,Profile,Sketches[Target]); }
             catch(COMException) { return false; }
+            catch(InvalidComObjectException) { return false; }
         }).ToArray();
     }
     bool[] BoundaryCorroboratedProfileMatches(IModelDoc2 Document,object Source,bool[] Matches,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,int Index,bool AllowOpaque=false)
