@@ -851,7 +851,7 @@ public sealed partial class SolidWorksCapture
             return true;
         },()=> {
             if(Matches.Any(Value=>Value)) return true;
-            Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
+            Matches=BoundaryNativeProfileMatches(Document,Members,Profiles,Sketches);
             if(!Matches.Any(Value=>Value)) Matches=GeometryMatches;
             return Matches.Any(Value=>Value);
         });
@@ -860,7 +860,7 @@ public sealed partial class SolidWorksCapture
             var Group=BoundarySourceMembers(Source);
             var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member)??Member).ToArray();
             if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
-                Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Resolved,Profile,Sketches[Target])).ToArray();
+                Matches=BoundaryNativeProfileMatches(Document,Resolved,Profiles,Sketches);
                 return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Resolved,Sketches,false);
             }
         }
@@ -1293,20 +1293,17 @@ public sealed partial class SolidWorksCapture
                 var Edge=Source as IEdge;
                 var Curve=Edge==null?Source as ICurve:Edge.GetCurve() as ICurve;
                 if(Curve==null) return null;
-                bool Trimmed=Curve.IsTrimmedCurve();
-                if(!Curve.IsLine()) {
-                    var BaseCurve=Trimmed?Curve.GetBaseCurve():null;
-                    if(BaseCurve==null || !BaseCurve.IsLine()) return null;
-                }
                 if(Edge!=null) {
                     var Parameters=Edge.GetCurveParams3();
                     if(Parameters==null) return null;
+                    if(Parameters.CurveType!=(int)swCurveTypes_e.LINE_TYPE && !BoundaryStraightCurve(Curve)) return null;
                     Start=Parameters.StartPoint as double[];
                     End=Parameters.EndPoint as double[];
                 } else {
                     double Lower,Upper;
                     bool Closed,Periodic;
-                    if(!Trimmed || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
+                    if(!BoundaryStraightCurve(Curve) || !Curve.IsTrimmedCurve()
+                        || !Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
                         || Closed || Periodic || !CurveFinite(Lower) || !CurveFinite(Upper) || Upper<=Lower) return null;
                     Start=CheckedCurveEvaluation(Curve.Evaluate2(Lower,0),0).Take(3).ToArray();
                     End=CheckedCurveEvaluation(Curve.Evaluate2(Upper,0),0).Take(3).ToArray();
@@ -1317,6 +1314,12 @@ public sealed partial class SolidWorksCapture
             return new[]{Start,End};
         } catch(COMException) { return null; }
         catch(InvalidOperationException) { return null; }
+    }
+    static bool BoundaryStraightCurve(ICurve Curve)
+    {
+        if(Curve.IsLine()) return true;
+        var BaseCurve=Curve.IsTrimmedCurve()?Curve.GetBaseCurve():null;
+        return BaseCurve!=null && BaseCurve.IsLine();
     }
     static bool BoundaryPointMatches(double[] Left,double[] Right)
     {
@@ -1439,18 +1442,24 @@ public sealed partial class SolidWorksCapture
             || (!(Source is ISketch) && !(Source is IFeature) && (ResolvedSource is IFeature || ResolvedSource is ISketch)))) return Source;
         return ResolvedSource??Source;
     }
+    bool[] BoundaryNativeProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
+    {
+        return Profiles.Select((Profile,Target)=> {
+            try { return BoundaryProfileMatches(Document,Source,Profile,Sketches[Target]); }
+            catch(COMException) { return false; }
+        }).ToArray();
+    }
     bool[] BoundarySourceMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,out object Resolved)
     {
         Resolved=Source;
-        var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
+        var Matches=BoundaryNativeProfileMatches(Document,Source,Profiles,Sketches);
         var OriginalGeometry=Matches.Any(Value=>Value)?null:BoundaryLineProfileMatches(Source,Sketches,false);
         if(Source!=null && !Matches.Any(Value=>Value))
             Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
         if(Source!=null && !Matches.Any(Value=>Value)) {
             Resolved=BoundaryPersistentSource(Document,Source);
             if(!ReferenceEquals(Resolved,Source)) {
-                var ResolvedSource=Resolved;
-                Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,ResolvedSource,Profile,Sketches[Target])).ToArray();
+                Matches=BoundaryNativeProfileMatches(Document,Resolved,Profiles,Sketches);
                 if(!Matches.Any(Value=>Value))
                     Matches=BoundaryReselectedProfileMatches(Document,Resolved,Profiles,Sketches);
             }
