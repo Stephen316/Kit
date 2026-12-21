@@ -531,12 +531,17 @@ def ProjectionAdvice(config, settings, approved, output, children, attempts):
     attempt = attempts[key]
     Require(attempt["settings"] == approved and "failure" not in attempt
             and not path.with_suffix(".stop").exists(), "inspect projection advice attempt")
-    if child is None and "result" not in attempt:
+    if child is None:
+        replay = "result" in attempt or path.exists()
+        if "result" in attempt:
+            Require(sha256(ReadBytes(path)).hexdigest() == attempt["result"],
+                    "interrupted or changed recommendation")
         script = ROOT / "re/automation/Investigator/ProjectionAdvice.py"
         with (output / "ProjectionAdvice.log").open("ab") as log:
             children[name] = subprocess.Popen(
                 [sys.executable, "-IB", script, source, path, "--config-sha256", pin,
-                 "--supervisor", config, "--supervisor-sha256", approved],
+                 "--supervisor", config, "--supervisor-sha256", approved,
+                 *(["--replay-only"] if replay else [])],
                 cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         children[name].advice_stop = path.with_suffix(".stop")

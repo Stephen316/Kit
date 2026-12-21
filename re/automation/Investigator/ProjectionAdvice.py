@@ -170,10 +170,13 @@ def run(args):
     Require(not args.output.resolve().is_relative_to(shared) and (args.supervisor or not args.output.exists())
             and not args.output.is_symlink(), "use an unused output outside the ledger")
 
+    if args.replay_only:
+        Require(args.supervisor and args.output.is_file(), "missing supervised advice output")
+
     def publish(value):
         if route is not None:
             value["working"] = route
-        if args.supervisor and args.output.exists():
+        if args.replay_only or (args.supervisor and args.output.exists()):
             Require(read(args.output) == value, "recovered recommendation differs")
         else:
             WriteNew(args.output, value)
@@ -226,7 +229,7 @@ def run(args):
         binding = dict(report_sha256=config["report_sha256"], controller_revision=config["controller_revision"],
                        config_sha256=args.config_sha256)
         if not (folder / "Request.json").exists():
-            Require(not folder.exists() and not args.output.exists(), "incomplete advice ledger")
+            Require(not args.replay_only and not folder.exists() and not args.output.exists(), "incomplete advice ledger")
             provider_path(provider)
             reserve(shared, folder, authorization, stopped)
             record(folder / "Binding.json", binding)
@@ -265,6 +268,7 @@ if __name__ == "__main__":
     parser.add_argument("--config-sha256", required=True)
     parser.add_argument("--supervisor", type=Path)
     parser.add_argument("--supervisor-sha256")
+    parser.add_argument("--replay-only", action="store_true")
     args = parser.parse_args()
     if args.supervisor:
         owner = lock(args.output.with_suffix(".lock"))
