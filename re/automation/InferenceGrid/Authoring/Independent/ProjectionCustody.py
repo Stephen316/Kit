@@ -124,12 +124,19 @@ def interrupted(controller, completion, plan, store, identities):
             and digest(json.loads(row["definition"])) == row["definition_hash"] == digest(job)
             and digest(json.loads(row["snapshot"])) == digest(receipt["snapshot"]) == row["fingerprint"]
             == attempt["fingerprint"] == receipt["fingerprint"], "unverified terminal projection attempt")
+    tokens, issues = set(), []
+    exclude_attempt(controller, row, plan, identities, tokens, issues)
+    retire(store, tokens, issues, "interrupted projection, unverified saves only")
+
+
+def exclude_attempt(controller, row, plan, identities, tokens, issues, session=None):
     attempts = controller.parent / "NativeAttempts"
     Require(attempts.resolve(strict=True) == attempts, "redirected attempt archive")
     folder, = attempts.iterdir()
+    Require(session is None or folder.name == session, "projection attempt session differs")
     binding = folder / "Attempt.json"
     expected = dict(session=folder.name, fingerprint=row["fingerprint"], generation=row["generation"],
-                    attempt=1, job_sha256=digest(job), cases_sha256=digest(plan["payload"]))
+                    attempt=1, job_sha256=digest(plan["job"]), cases_sha256=digest(plan["payload"]))
     Require(binding.resolve(strict=True) == binding and digest(Load(binding)) == digest(expected),
             "interrupted projection session differs")
     directory = folder / "Capture"
@@ -148,7 +155,6 @@ def interrupted(controller, completion, plan, store, identities):
     Require(manifest.resolve(strict=True) == manifest, "redirected interrupted manifest")
     Load(manifest, pin)
     from NativeAcceptance.Records import ReadBytes
-    tokens, issues = set(), []
     for file in saves:
         try:
             if not file.exists() and not file.is_symlink():
@@ -157,11 +163,14 @@ def interrupted(controller, completion, plan, store, identities):
             exclude_save(ReadBytes(file, 64 * 1024 * 1024), tokens, identities)
         except Exception as error:
             issues.append(file.name + ": " + str(error))
-    retire(store, tokens, issues, "interrupted projection, unverified saves only")
+
 
 
 def exclude_save(data, tokens, identities):
-    tokens.add("archive:" + sha256(data).hexdigest())
+    token = "archive:" + sha256(data).hexdigest()
+    if token in tokens:
+        return
+    tokens.add(token)
     tokens.update(identities([data], set()))
 
 
@@ -172,7 +181,8 @@ def retire(store, tokens, issues, reason):
     raise ValueError(reason + ": " + detail)
 
 
-def retire_rejected(controller, samples, records, artifacts, store, identities):
+def retire_rejected(controller, completion, session, plan, records, artifacts, store, identities):
+    samples = plan["payload"]["samples"]
     tokens, issues = set(), []
     for i, sample in enumerate(samples):
         role = f"bundle.{i}"
@@ -193,6 +203,10 @@ def retire_rejected(controller, samples, records, artifacts, store, identities):
                 exclude_save(data, tokens, identities)
             except Exception as error:
                 issues.append(role + ": " + str(error))
+    try:
+        exclude_attempt(controller, completion, plan, identities, tokens, issues, session)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        issues.append("unverified attempt files: " + str(error))
     retire(store, tokens, issues, "rejected private capture, retain original evidence")
 
 
@@ -215,7 +229,7 @@ def read_cohort(owner, capture, record, recipes, store, verify, identities):
     if any("native_rejection" in proof for proof in records["cases"].values()):
         Require(records["source_pins"] == projection_sources(capture, admission["capture_revision"], record),
                 "capture sources differ")
-        retire_rejected(controller, plan["payload"]["samples"], records, artifacts, store, identities)
+        retire_rejected(controller, completion, session, plan, records, artifacts, store, identities)
     directory = run / "NativeAttempts" / session / "Capture"
     items = batch_cases(controller, directory, plan["payload"]["samples"], records, artifacts)
     cohort = {}
