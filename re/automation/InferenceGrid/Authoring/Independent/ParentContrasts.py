@@ -6,6 +6,10 @@ from pathlib import Path
 import sys
 
 
+def support_rule_pin():
+    return sha256(Path(__file__).with_name("TypedSupports.py").read_bytes()).hexdigest()
+
+
 def differences(a, b, path=()):
     if isinstance(a, dict) and isinstance(b, dict) and a.keys() == b.keys():
         for key in sorted(a):
@@ -68,6 +72,7 @@ def read_case(folder, pin, exposed):
     from RegistryQualification import Load, Require, Digest
     from CaptureTools.Catalogue.SolidWorks.CheckSolidReads import CheckSolidReads
     from convert import open_document
+    from TypedSupports import read_supports
 
     report = Load(folder / "structure.json", pin)
     case, receipt, measured = report["case"], report["receipt"], report["measurements"]
@@ -95,6 +100,7 @@ def read_case(folder, pin, exposed):
             identity = (row["sha256"], row["size_bytes"])
             Require(saves.setdefault(key, identity) == identity and not row["save_errors"], "save differs")
     observations = []
+    traces = {}
     for key in sorted(files):
         path = folder / key
         Require(path.resolve(strict=True) == path.absolute(), "redirected archive")
@@ -110,11 +116,18 @@ def read_case(folder, pin, exposed):
         names = {f.EntityId: f.EntityName for f in timeline}
         Require(len(names) == len(timeline), "duplicate timeline identity")
         decoded = unique((f.EntityName, [names[i] for i in f.InputFeatureIds]) for f in timeline)
-        observations.append((native, decoded))
+        traces[key] = trace = read_supports(raw)
+        candidate = decoded.copy()
+        for owner, row in trace["supports"].items():
+            if owner not in decoded or row["plane"] not in decoded or decoded[owner] != [row["prior_plane"]]:
+                raise ValueError("expected one timeline support and both typed names")
+            candidate[owner] = [row["plane"]]
+            row["matches_native"] = candidate[owner] == native.get(owner)
+        observations.append((native, decoded, candidate))
     Require(observations[0] == observations[1], f"{name}: repeat saves disagree")
     return dict(inputs=inputs, context=[report["capture_tools"], measured["exact_application_build"]],
                 recipe_sha256=measured["written_recipe_sha256"],
-                native=native, decoded=decoded, saves=saves, report_sha256=pin)
+                native=native, decoded=decoded, support_candidate=candidate, typed_traces=traces, saves=saves, report_sha256=pin)
 
 
 def registered_plan(proposal, compiled):
@@ -265,7 +278,7 @@ def reserve_designs(args, manifest, reader):
             (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
-    record = dict(projection_version=1, reader_revision=manifest["reader_revision"],
+    record = dict(projection_version=2, support_rule_sha256=support_rule_pin(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
     Require(args.store.is_dir() and not args.output.exists() and not args.output.is_symlink(),
@@ -304,6 +317,7 @@ def main():
     if args.reserve_designs:
         sys.path.append(str(Path(__file__).resolve().parent.parent))
         return reserve_designs(args, manifest, root)
+    rule_pin = support_rule_pin()
     sys.path.insert(0, str(root / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(root / "src"), "unexpected reader")
@@ -319,11 +333,13 @@ def main():
             seen.add(digest)
         cases[name] = case
     switches = list(contrasts(cases))
+    replay = {name: dict(case, decoded=case["support_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
     Clean(root, revision)
-    WriteNew(args.output, dict(scope="training_only", publication=False, reader_revision=revision,
+    Require(rule_pin == support_rule_pin(), "support rule changed during replay")
+    WriteNew(args.output, dict(support_rule_sha256=rule_pin, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
-                               challenges=proposals, skipped_challenges=skipped))
+                               support_switches=list(contrasts(replay)), challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":

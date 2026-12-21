@@ -112,3 +112,5 @@ The reversed-only replay now reports four existing setups and two
 inherited changes, with zero new proposals. The original comparison still
 offers both registered pairs. This prevents a second reversal producing
 a new ID for a control already present in the registry.
+
+Compare the separate [typed support candidate](TypedSupports.md) on the same training inputs.
