@@ -9,6 +9,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 
@@ -62,30 +63,13 @@ public sealed partial class SolidWorksCapture
         EditDefinition<IDeleteFaceFeatureData>(Document,Created[0],"Modify delete face definition",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
             Data=>{
-                var faces=Array(Data.GetDeletedFaces());
-                Check(faces.Length==1,"Read delete face sources: expected 1, got "+faces.Length+", reported "+Data.GetDeletedFacesCount()+", option "+Data.Options);
+                var Faces=Array(Data.GetDeletedFaces()).Cast<IFace2>().ToArray();
+                Check(Faces.Length==1 && Faces.Length==Data.GetDeletedFacesCount(),"Read delete face sources: expected 1, got "+Faces.Length+", reported "+Data.GetDeletedFacesCount()+", option "+Data.Options);
+                var Sources=Faces.Select(Source=>new DispatchWrapper(Source)).ToArray();
+                Check(Data.SetDeletedFaces(Sources),"Rebind original delete face sources as dispatch array for mode "+Mode);
                 Data.Options=Mode;
-            },Data=>new object[]{Data.Options,Data.GetDeletedFacesCount()},new object[]{Mode,1},
-            editDriver:()=>EditSelectedDeleteFaces(Document,Created[0],Mode));
-    }
-    void EditSelectedDeleteFaces(IModelDoc2 Document,IFeature Feature,int Mode)
-    {
-        var Data=NativeCast<IDeleteFaceFeatureData>(Feature.GetDefinition());
-        Check(Data.AccessSelections(Document,null),"Access delete face sources for EditDeleteFace");
-        try {
-            var Faces=Array(Data.GetDeletedFaces()).Cast<IFace2>().ToArray();
-            Check(Faces.Length>0 && Faces.Length==Data.GetDeletedFacesCount(),"Read delete face sources for EditDeleteFace");
-            Document.ClearSelection2(true);
-            Check(Feature.Select2(false,0),"Select existing delete face feature for EditDeleteFace");
-            foreach(var Face in Faces)
-                Check(NativeCast<IEntity>(Face).Select4(true,null),"Select original source for EditDeleteFace");
-            int Refill=Mode==(int)swFaceDeleteOption_e.swFaceDelete_Default?0:1;
-            Check(Document.FeatureManager.EditDeleteFace(Refill),"EditDeleteFace rejected refill "+Refill+" for mode "+Mode);
-        } finally {
-            try { Data.ReleaseSelectionAccess(); }
-            finally { Document.ClearSelection2(true); }
-        }
-        Rebuild(Document);
+                Check(Data.Options==Mode,"Delete face definition rejected option "+Mode+", read back "+Data.Options);
+            },Data=>new object[]{Data.Options,Data.GetDeletedFacesCount()},new object[]{Mode,1});
     }
     int FaceDeleteOptions(IModelDoc2 Document,IFeature Feature)
     {
