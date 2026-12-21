@@ -657,6 +657,23 @@ def challenges(cases, switches):
     return plans, skipped
 
 
+def capture_dependencies(registration):
+    from subprocess import check_output
+    from InferenceGrid.Authoring.SolidSources import ReadSolidPins
+    from RegistryQualification import Digest, Require, ROOT
+
+    expected = {"re/automation/FeatureRecipeSpecs.json",
+                "re/automation/InferenceGrid/FeatureSpecs.py",
+                "re/automation/CaptureTools/Catalogue/Recipes/FeatureInsertRecipes.json"}
+    Require(isinstance(registration, dict) and registration.keys() == expected
+            and all(isinstance(pin, str) and len(pin) == 64 and all(c in "0123456789abcdef" for c in pin)
+                    for pin in registration.values()), "expected three private registration hashes")
+    revision = check_output(["git", "-C", ROOT, "rev-parse", "HEAD"], text=True).strip()
+    sources = {row["path"]: row["sha256"] for row in ReadSolidPins(revision, ROOT)}
+    Require(expected <= sources.keys(), "missing private registration dependency")
+    return Digest(sources | registration)
+
+
 def design_record(designs_path, manifest):
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
@@ -718,7 +735,10 @@ def design_record(designs_path, manifest):
             (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
-    record = dict(projection_version=5, training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
+    registration = manifest.get("registration_sha256")
+    record = dict(projection_version=6, registration_sha256=registration,
+                  capture_dependencies_sha256=capture_dependencies(registration),
+                  training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
     return record, tokens

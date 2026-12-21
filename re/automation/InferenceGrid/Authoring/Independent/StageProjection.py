@@ -87,12 +87,8 @@ if batch["cases"] != cases:
 
 def projection_sources(root, revision, record):
     sources = ReadSolidPins(revision, root)
-    prefix = "re/automation/CaptureTools/Catalogue/SolidWorks/"
-    for file, field in (("Programs/FeatureInsertProgram.cs", "projection_collector_sha256"),
-                        ("CheckFeatureInsert.py", "parent_check_sha256"),
-                        ("VerifySolid.py", "native_verifier_sha256")):
-        Require([s["sha256"] for s in sources if s["path"] == prefix + file] == [record[field]],
-                "projection source differs from reservation: " + file)
+    Require(Digest({row["path"]: row["sha256"] for row in sources}) == record["capture_dependencies_sha256"],
+            "capture dependency roster differs from reservation")
     return sources
 
 
