@@ -192,27 +192,35 @@ public sealed partial class SolidWorksCapture
                     && SelectionType==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name))
                     return Name==ExpectedName && Type==ExpectedType;
             } catch(COMException) { }
+            return BoundaryReadSourceSelection(Selection,Source,Current=> {
+                string SelectedName,SelectedType; int SelectedSelectionType;
+                double X,Y,Z;
+                return Current.GetSelectionSpecification(1,out SelectedName,out SelectedType,out SelectedSelectionType,out X,out Y,out Z)
+                    && SelectedSelectionType==(int)swSelectType_e.swSelSKETCHES && SelectedName==ExpectedName && SelectedType==ExpectedType;
+            });
+        } catch(COMException) { return false; }
+    }
+    bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read)
+    {
+        foreach(bool DefaultData in new[]{true,false}) {
             Selection.SuspendSelectionList();
             try {
-                double X,Y,Z;
-                return Selection.AddSelectionListObject(Source,Selection.CreateSelectData())
-                    && Selection.GetSelectedObjectCount2(-1)==1
-                    && Selection.GetSelectionSpecification(1,out Name,out Type,out SelectionType,out X,out Y,out Z)
-                    && SelectionType==(int)swSelectType_e.swSelSKETCHES && Name==ExpectedName && Type==ExpectedType;
-            } finally { Selection.ResumeSelectionList2(false); }
-        } catch(COMException) { return false; }
+                object SelectData=DefaultData?null:Selection.CreateSelectData();
+                if(Selection.AddSelectionListObject(Source,SelectData) && Selection.GetSelectedObjectCount2(-1)==1
+                    && Read(Selection)) return true;
+            } catch(COMException) { }
+            finally { Selection.ResumeSelectionList2(false); }
+        }
+        return false;
     }
     object BoundarySelectedObject(IModelDoc2 Document,object Source)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        Selection.SuspendSelectionList();
-        try {
-            var SelectData=Selection.CreateSelectData();
-            if(Selection.AddSelectionListObject(Source,SelectData) && Selection.GetSelectedObjectCount2(-1)==1)
-                return Selection.GetSelectedObject6(1,-1);
-            return null;
-        } catch(COMException) { return null; }
-        finally { Selection.ResumeSelectionList2(false); }
+        object Selected=null;
+        return BoundaryReadSourceSelection(Selection,Source,Current=> {
+            Selected=Current.GetSelectedObject6(1,-1);
+            return Selected!=null;
+        })?Selected:null;
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
     {
