@@ -62,11 +62,32 @@ public sealed partial class SolidWorksCapture
         bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
         string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+Warning+": "+Context;
         Check(Error==0,"Boundary feature has a native error; "+State);
-        var Definition=Feature.GetDefinition();
-        Check(Definition!=null,"Boundary definition returned null; "+State);
+        object Definition=null;
+        COMException DirectError=null;
+        try { Definition=Feature.GetDefinition(); }
+        catch(COMException ErrorReadingDefinition) { DirectError=ErrorReadingDefinition; }
         var Data=Definition as IBoundaryBossFeatureData;
-        Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; runtime_type="+Definition.GetType().FullName+"; "+State);
-        return Data;
+        if(Data!=null) return Data;
+
+        int ID=Feature.GetID();
+        string FeatureType=Feature.GetTypeName2();
+        string SelectionType;
+        string SelectionName=Feature.GetNameForSelection(out SelectionType);
+        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        Manager.SuspendSelectionList();
+        try {
+            Check(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+                && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0)
+                && Manager.GetSelectedObjectCount2(-1)==1,"Reselect boundary feature; "+State);
+            var Selected=Manager.GetSelectedObject6(1,-1) as IFeature;
+            Check(Selected!=null && Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
+                "Reselected boundary feature identity differs; "+State);
+            Definition=Selected.GetDefinition();
+            Data=Definition as IBoundaryBossFeatureData;
+            if(Data==null) throw new InvalidOperationException("Boundary definition lacks IBoundaryBossFeatureData; runtime_type="
+                +(Definition==null?"null":Definition.GetType().FullName)+"; "+State,DirectError);
+            return Data;
+        } finally { Manager.ResumeSelectionList2(false); }
     }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context)
     {
