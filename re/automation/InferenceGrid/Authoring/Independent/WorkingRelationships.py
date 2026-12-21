@@ -52,22 +52,32 @@ def compare(doc, source, expected):
             raise ValueError("strict sketch support is inconsistent")
         edges.append(dict(field="support_plane_id", owner=sketch.id, before=prior.id, candidate=support.id,
                           changed=prior.id != support.id, evidence=row))
-    curve = trace.get("curve_source")
-    if curve:
+
+    def add_curve(curve):
         step = feature(curve["owner_id"], curve["owner"], "Curve", curve["prefix_span"])
         parent = feature(curve["source_id"], curve["source"], "Sketch")
+        if not parent.sketch_id or trace["supports"][parent.name]["profile_id"] != curve["source_id"]:
+            raise ValueError("unbound source sketch")
         if parent.order >= step.order or step.sketch_id not in (None, parent.sketch_id):
             raise ValueError("curve source conflicts with timeline")
         before = list(step.input_feature_ids)
-        if any(f.id in before and f.id != parent.id and f.sketch_id for f in doc.feature_timeline):
+        if any(f.id in before and f.id != parent.id and f.attributes.get("native_type") == "Sketch"
+               for f in doc.feature_timeline):
             raise ValueError("another sketch already supplies the curve")
         after = before if parent.id in before else [*before, parent.id]
         edges.append(dict(field="input_feature_ids", owner=step.id, before=before, candidate=after,
                           changed=before != after, evidence=curve))
+
+    curve_hold = trace.get("curve_source_hold")
+    if trace.get("curve_source"):
+        try:
+            add_curve(trace["curve_source"])
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            curve_hold = dict(error=type(exc).__name__, reason=str(exc)[:240])
     if not edges:
         raise ValueError("no completed typed relationships")
     return dict(status="research_candidates", edges=edges, stop=trace["stop"],
-                curve_hold=trace.get("curve_source_hold"), changed=sum(e["changed"] for e in edges))
+                curve_hold=curve_hold, changed=sum(e["changed"] for e in edges))
 
 
 def report(doc, source, expected):

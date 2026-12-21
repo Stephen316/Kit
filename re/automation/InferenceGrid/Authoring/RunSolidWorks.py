@@ -94,6 +94,8 @@ for source, item in data["documents"].items():
             rows.append("  relationship comparison held " + comparison["reason"])
         else:
             rows.append(f"  research relationships {comparison['changed']} proposed changes, document unchanged")
+            if comparison["curve_hold"]:
+                rows.append("  curve source held " + comparison["curve_hold"]["reason"])
             for edge in comparison["edges"]:
                 if edge["changed"]:
                     rows.append(f"    {edge['owner']} {edge['field']} {edge['before']} -> {edge['candidate']}")
