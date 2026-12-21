@@ -271,7 +271,7 @@ public sealed partial class SolidWorksCapture
         },CaptureReferences);
         return Last.ToArray();
     }
-    static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true,bool CaptureReferences=false,IFeature[] Profiles=null)
+    static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null)
     {
         var Result=new List<BoundaryFeatureObservation>();
         var Last=BoundaryLastFeature(Document,Attempts,CaptureReferences);
@@ -284,9 +284,17 @@ public sealed partial class SolidWorksCapture
             CollectBoundaryFeatureObservations(Document,Result,Attempts,BodyType+" face owners",()=>
                 BoundaryFaceFeatureHandles(Document,BodyType,Attempts),CaptureReferences);
         }
-        foreach(var Profile in Profiles??new IFeature[0]) {
-            CollectBoundaryFeatureObservations(Document,Result,Attempts,"Profile child features",()=>
-                Array(Profile.GetChildren()).Select(Item=>Item as IFeature),CaptureReferences);
+        foreach(var Profile in Profiles??new KeyValuePair<int,IFeature>[0]) {
+            var Handles=Result.Where(Item=>Item.ID==Profile.Key).Select(Item=>Item.Handle)
+                .Concat(new[]{Profile.Value}).Distinct().ToArray();
+            foreach(var Handle in Handles) {
+                CollectBoundaryFeatureObservations(Document,Result,Attempts,"Profile owner feature",()=> {
+                    var Owner=Handle.GetOwnerFeature();
+                    return Owner==null?new IFeature[0]:new IFeature[]{Owner};
+                },CaptureReferences);
+                CollectBoundaryFeatureObservations(Document,Result,Attempts,"Profile child features",()=>
+                    Array(Handle.GetChildren()).Select(Item=>Item as IFeature),CaptureReferences);
+            }
         }
         Result.AddRange(Last);
         if(RequireInventory) Check(Traversed || DispatchTraversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
@@ -399,8 +407,9 @@ public sealed partial class SolidWorksCapture
         bool Solid=Type!=2;
         bool FeatureScope=Type==1 || Type==3;
         var Manager=Document.FeatureManager;
-        var RequestedProfiles=Directions.SelectMany(Profiles=>Profiles).ToArray();
-        var RequestedIDs=RequestedProfiles.Select(Profile=>Profile.GetID()).ToArray();
+        var RequestedProfiles=Directions.SelectMany(Profiles=>Profiles)
+            .Select(Profile=>new KeyValuePair<int,IFeature>(Profile.GetID(),Profile)).ToArray();
+        var RequestedIDs=RequestedProfiles.Select(Profile=>Profile.Key).ToArray();
         var InventoryAttempts=new List<string>();
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,Profiles:RequestedProfiles).Select(Item=>Item.ID));
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
