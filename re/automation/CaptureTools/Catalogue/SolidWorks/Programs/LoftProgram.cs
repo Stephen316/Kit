@@ -304,6 +304,9 @@ public sealed partial class SolidWorksCapture
         bool Traversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Typed feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>(),true),CaptureReferences);
         bool DispatchTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Automation feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Document.FirstFeature(),false,new HashSet<int>(),false),CaptureReferences);
         bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature),CaptureReferences);
+        var Part=NativeCast<IPartDoc>(Document);
+        bool PartTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Typed part feature traversal",()=>BoundaryModelFeatureHandles(Part.IFirstFeature(),false,new HashSet<int>(),true),CaptureReferences);
+        bool PartDispatchTraversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Automation part feature traversal",()=>BoundaryModelFeatureHandles((IFeature)Part.FirstFeature(),false,new HashSet<int>(),false),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"Reverse feature traversal",()=>BoundaryReverseFeatureHandles(Document,Attempts),CaptureReferences);
         foreach(var BodyType in new[]{swBodyType_e.swSolidBody,swBodyType_e.swSheetBody}) {
@@ -323,7 +326,7 @@ public sealed partial class SolidWorksCapture
             }
         }
         Result.AddRange(Last);
-        if(RequireInventory) Check(Traversed || DispatchTraversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
+        if(RequireInventory) Check(Traversed || DispatchTraversed || Enumerated || PartTraversed || PartDispatchTraversed,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
         return Result.ToArray();
     }
     static IEnumerable<IFeature> BoundaryFaceFeatureHandles(IModelDoc2 Document,swBodyType_e BodyType,List<string> Attempts)
@@ -660,6 +663,7 @@ public sealed partial class SolidWorksCapture
         bool PriorContourSelection=Selection.EnableContourSelection;
         object Curve=null;
         var Attempts=new List<Func<bool>>();
+        var CurveAttempts=new List<Func<bool>>();
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         if(Sketch!=null) {
@@ -667,7 +671,14 @@ public sealed partial class SolidWorksCapture
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
             if(Segments.Length==1) {
                 Curve=Segments[0];
-                Attempts.Add(()=>Segments[0].Select4(Append,Data));
+                try {
+                    string Name,Type;
+                    int Kind;
+                    if(Selection.GetSelectByIdSpecification(Curve,out Name,out Type,out Kind)
+                        && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type))
+                        Attempts.Add(()=>Document.Extension.SelectByID2(Name,Type,0,0,0,Append,Mark,null,0));
+                } catch(COMException) { }
+                CurveAttempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
                 var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
                 if(Contours.Length==1) {
@@ -676,7 +687,7 @@ public sealed partial class SolidWorksCapture
                         && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
                         && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
                         Curve=Contours[0];
-                        Attempts.Add(()=> {
+                        CurveAttempts.Add(()=> {
                             Selection.EnableContourSelection=true;
                             return Contours[0].Select2(Append,Data);
                         });
@@ -690,6 +701,7 @@ public sealed partial class SolidWorksCapture
             if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType))
                 Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,Append,Mark,null,0));
         } catch(COMException) { }
+        Attempts.AddRange(CurveAttempts);
         Attempts.Add(()=>Profile.Select2(Append,Mark));
         foreach(var Candidate in new[]{Curve,Profile}.Where(Item=>Item!=null)) {
             Attempts.Add(()=> {
@@ -741,6 +753,7 @@ public sealed partial class SolidWorksCapture
         Check(Directions.Length==2,"Boundary requires two direction sets");
         Document.ClearSelection2(true);
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        Selection.EnableContourSelection=false;
         var Marks=new List<int>();
         for(int Direction=0;Direction<Directions.Length;Direction++) {
             for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
