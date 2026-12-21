@@ -313,6 +313,7 @@ Use the [private score publication procedure](../../Changes/Research/ProjectionS
 Freeze the [capture dependency roster](../../Changes/Research/ProjectionDependencies.md) before private staging.
 Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md) before private scoring.
 [Retain failed cohort exclusions](../../Changes/Research/ProjectionRejections.md) when a completed batch contains a native rejection.
+[Rescan interrupted private saves](../../Changes/Research/InterruptedProjection.md) after the owner confirms the writer has exited.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
 [Bind working gaps](../../Changes/Research/WorkingAdvice.md) to limit advice to matching exposed controls.
