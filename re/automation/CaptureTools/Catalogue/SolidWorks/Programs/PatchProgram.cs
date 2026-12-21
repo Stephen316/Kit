@@ -132,7 +132,7 @@ public sealed partial class SolidWorksCapture
         } else {
             var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary surface curves"); var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
-                var First=BoundaryDirectionSources(Document,Data,0); var Second=BoundaryDirectionSources(Document,Data,1);
+                var First=BoundaryDirectionSources(Document,Data,0,ProfileIds); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIds);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
                     "d1_equalities",BoundaryProfileEqualities(Document,First,ProfileIds,0),"d2_equalities",BoundaryProfileEqualities(Document,Second,ProfileIds,1),"thin",Data.IsThinFeature());
             } finally { Data.ReleaseSelectionAccess(); }
