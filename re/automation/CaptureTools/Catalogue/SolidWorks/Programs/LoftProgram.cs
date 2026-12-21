@@ -963,6 +963,16 @@ public sealed partial class SolidWorksCapture
     {
         if(Source==null || Expected==null) return false;
         if(ReferenceEquals(Source,Expected)) return true;
+        var SourceSegment=Source as ISketchSegment;
+        var ExpectedSegment=Expected as ISketchSegment;
+        if(SourceSegment!=null && ExpectedSegment!=null) {
+            try {
+                if(!BoundarySegmentIDMatches(SourceSegment,ExpectedSegment)) return false;
+                var SourceOwner=SourceSegment.GetSketch() as IFeature;
+                var ExpectedOwner=ExpectedSketchOwner??ExpectedSegment.GetSketch() as IFeature;
+                if(SourceOwner!=null && ExpectedOwner!=null) return SourceOwner.GetID()==ExpectedOwner.GetID();
+            } catch(COMException) { }
+        }
         try {
             if(app.IsSame(Source,Expected)==(int)swObjectEquality.swObjectSame) return true;
         } catch(COMException) { }
@@ -1955,7 +1965,8 @@ public sealed partial class SolidWorksCapture
                 && Selected.Item2.Count(Value=>Value)==1 && BoundaryOpaqueSource(Representative))
                 Matches=Selected.Item2;
         }
-        if(Selected!=null && Selected.Item2.Any(Value=>Value) && !Matches.SequenceEqual(Selected.Item2))
+        if(Selected!=null && Selected.Item2.Any(Value=>Value)
+            && Matches.Where((Value,Target)=>Value && !Selected.Item2[Target]).Any())
             return new bool[Profiles.Length];
         return Matches;
     }
@@ -1979,6 +1990,18 @@ public sealed partial class SolidWorksCapture
             if(OriginalGeometry!=null && OriginalGeometry.Any(Value=>Value)) {
                 if(!Matches.Any(Value=>Value)) Matches=OriginalGeometry;
                 else Matches=Matches.Select((Value,Index)=>Value && OriginalGeometry[Index]).ToArray();
+            }
+        }
+        if(Matches.Count(Value=>Value)>1) {
+            var Geometry=OriginalGeometry??BoundaryLineProfileMatches(Source,Sketches,false);
+            if(!Geometry.Any(Value=>Value) && !ReferenceEquals(Resolved,Source))
+                Geometry=BoundaryLineProfileMatches(Resolved,Sketches,false);
+            if(Geometry.Any(Value=>Value))
+                Matches=Matches.Select((Value,Index)=>Value && Geometry[Index]).ToArray();
+            if(Matches.Count(Value=>Value)>1) {
+                var Reselected=BoundaryReselectedProfileMatches(Document,Resolved,Profiles,Sketches);
+                if(Reselected.Any(Value=>Value))
+                    Matches=Matches.Select((Value,Index)=>Value && Reselected[Index]).ToArray();
             }
         }
         return Matches;
