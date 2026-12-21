@@ -267,6 +267,10 @@ public sealed partial class SolidWorksCapture
         bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts),CaptureReferences);
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"Reverse feature traversal",()=>BoundaryReverseFeatureHandles(Document,Attempts),CaptureReferences);
+        foreach(var BodyType in new[]{swBodyType_e.swSolidBody,swBodyType_e.swSheetBody}) {
+            CollectBoundaryFeatureObservations(Document,Result,Attempts,BodyType+" face owners",()=>
+                BoundaryFaceFeatureHandles(Document,BodyType,Attempts),CaptureReferences);
+        }
         foreach(var Profile in Profiles??new IFeature[0]) {
             CollectBoundaryFeatureObservations(Document,Result,Attempts,"Profile child features",()=>
                 Array(Profile.GetChildren()).Select(Item=>Item as IFeature),CaptureReferences);
@@ -274,6 +278,28 @@ public sealed partial class SolidWorksCapture
         Result.AddRange(Last);
         if(RequireInventory) Check(Traversed || DispatchTraversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
         return Result.ToArray();
+    }
+    static IEnumerable<IFeature> BoundaryFaceFeatureHandles(IModelDoc2 Document,swBodyType_e BodyType,List<string> Attempts)
+    {
+        var Part=NativeCast<IPartDoc>(Document);
+        foreach(var Body in Array(Part.GetBodies2((int)BodyType,false)).OfType<IBody2>()) {
+            object[] Faces;
+            try { Faces=Array(Body.GetFaces()); }
+            catch(COMException Error) {
+                Attempts.Add(BodyType+" face inventory: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                continue;
+            }
+            foreach(var Face in Faces.OfType<IFace2>()) {
+                IFeature Owner=null;
+                try { Owner=Face.IGetFeature(); }
+                catch(COMException Error) { Attempts.Add("Typed face owner: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+                if(Owner==null) {
+                    try { Owner=Face.GetFeature() as IFeature; }
+                    catch(COMException Error) { Attempts.Add("Automation face owner: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+                }
+                if(Owner!=null) yield return Owner;
+            }
+        }
     }
     static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts)
     {
