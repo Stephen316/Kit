@@ -652,6 +652,8 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+            var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -674,8 +676,6 @@ public sealed partial class SolidWorksCapture
                 SelectionState.Add(Metadata);
                 CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
-            var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
             bool AfterComplete;
             var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles);
             Added=ImmediateLast.Concat(After).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -783,14 +783,18 @@ public sealed partial class SolidWorksCapture
                         +"; immediate_reselection_attempts="+Json.Serialize(InventoryAttempts);
                 }
             }
-            var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
+            var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
+                var Reference=Group.Select(Item=>Item.Reference).FirstOrDefault(Value=>Value!=null)
+                    ??BoundaryPersistentReference(Document,Group.Key);
+                return Group.Select(Item=>new { Item.ID, Item.Name, Reference }).Distinct();
+            }).ToArray();
             var RecoveryIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
             int? RecoveryID=RecoveryIDs.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)?(int?)RecoveryIDs[0]:null;
             State+="; recovery_id="+(RecoveryID.HasValue?RecoveryID.Value.ToString():"unresolved");
             Document.ClearSelection2(true);
             Rebuild(Document);
             var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:!RecoveryID.HasValue,
-                CaptureReferences:true,Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+                Profiles:RequestedProfiles).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
@@ -802,12 +806,11 @@ public sealed partial class SolidWorksCapture
                 if(RebuiltIDs.Contains(Group.Key)) continue;
                 var LiveNames=Group.Select(Item=>Item.Name);
                 if(NamedID==Group.Key) LiveNames=new[]{FeatureName}.Concat(LiveNames);
-                var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,LiveNames).ToList();
+                var LiveLookups=Group.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct()
+                    .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Handle)).ToList();
+                LiveLookups.AddRange(BoundaryFeatureLookups(Part,Group.Key,LiveNames));
                 foreach(var Observation in Observed.Where(Item=>Item.ID==Group.Key && Item.Reference!=null))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
-                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType).GroupBy(Item=>Item.Handle).Select(Handles=>Handles.First())) {
-                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Candidate.Handle));
-                }
                 foreach(var Specification in Group.Where(Item=>Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
                     .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct())
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Qualified insertion reselection",()=>
@@ -829,7 +832,7 @@ public sealed partial class SolidWorksCapture
                             LiveLookupAttempts.Add(Lookup.Key+": no matching live feature identity for ID "+Group.Key);
                             continue;
                         }
-                        var Observation=ObserveBoundaryFeature(Document,Feature,LiveLookupAttempts,true);
+                        var Observation=ObserveBoundaryFeature(Document,Feature,LiveLookupAttempts,false);
                         if(Observation!=null) {
                             if(Observation.Type!=ExpectedType) {
                                 LiveLookupAttempts.Add(Lookup.Key+": rebuilt insertion feature type did not match");
@@ -875,14 +878,24 @@ public sealed partial class SolidWorksCapture
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
                 .Concat(NamedID==ID?new[]{FeatureName}:new string[0])
                 .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
-            var Lookups=BoundaryFeatureLookups(Part,ID,ObservedNames).ToList();
-            foreach(var Reference in Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)
-                .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)).Where(Value=>Value!=null))
-                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
-            Lookups.AddRange(Rebuilt.Where(Item=>Item.ID==ID).Select(Candidate=>
-                new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle)));
-            foreach(var Handle in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct())
+            var RebuiltHandles=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Handle).Distinct().ToArray();
+            var Lookups=RebuiltHandles
+                .Select(Handle=>new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Handle)).ToList();
+            foreach(var Handle in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct().Except(RebuiltHandles))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Handle));
+            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedNames));
+            foreach(var Reference in Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference).Where(Value=>Value!=null))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
+            foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID).GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt persistent boundary reference",()=>
+                    ResolveBoundaryPersistentReference(Document,BoundaryPersistentReference(Document,Candidate.Handle))));
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt qualified boundary reselection",()=> {
+                    string SelectionType;
+                    string SelectionName=Candidate.Handle.GetNameForSelection(out SelectionType);
+                    return String.IsNullOrEmpty(SelectionName) || String.IsNullOrEmpty(SelectionType)?null:
+                        ReselectBoundaryFeature(Document,Selection,SelectionName,SelectionType,Candidate.Handle,ID);
+                }));
+            }
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
                 .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
                 .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct();
