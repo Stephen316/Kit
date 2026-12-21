@@ -1560,13 +1560,12 @@ public sealed partial class SolidWorksCapture
             return Matches.Any(Value=>Value);
         });
         if(Read) return Matches;
-        if(Source is System.Array) {
-            var Group=BoundarySourceMembers(Source);
-            var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
-            if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
-                Matches=BoundaryNativeProfileMatches(Document,Resolved,Profiles,Sketches);
-                return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Resolved,Sketches,false);
-            }
+        var Group=BoundarySourceMembers(Source);
+        var Resolved=Group.Select(Member=>BoundarySelectedObject(Document,Member,AllowGroup:true)??Member).ToArray();
+        if(Resolved.Length>0 && Resolved.All(Member=>Member!=null)) {
+            object ResolvedSource=Resolved.Length==1?Resolved[0]:Resolved;
+            Matches=BoundaryNativeProfileMatches(Document,ResolvedSource,Profiles,Sketches);
+            return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(ResolvedSource,Sketches,false);
         }
         return new bool[Profiles.Length];
     }
