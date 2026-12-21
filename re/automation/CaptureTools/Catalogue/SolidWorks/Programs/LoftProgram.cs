@@ -571,7 +571,7 @@ public sealed partial class SolidWorksCapture
             return null;
         } finally { Selection.ResumeSelectionList2(false); }
     }
-    BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,List<string> Attempts)
+    BoundaryFeatureObservation NameInsertedBoundary(IModelDoc2 Document,BoundaryFeatureObservation[] Candidates,string ExpectedType,string Name,List<string> Attempts,List<BoundaryFeatureObservation> Recovered)
     {
         var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
         if(Identities.Length!=1 || Candidates.Any(Item=>Item.Type!=ExpectedType)) return null;
@@ -604,6 +604,10 @@ public sealed partial class SolidWorksCapture
                 if(Feature==null || Feature.GetID()!=ID || Feature.GetTypeName2()!=ExpectedType) {
                     Attempts.Add(Lookup.Key+": no matching insertion identity");
                     continue;
+                }
+                if(!Candidates.Any(Item=>ReferenceEquals(Item.Handle,Feature) && Item.Reference!=null) && !Recovered.Any(Item=>ReferenceEquals(Item.Handle,Feature))) {
+                    var Observation=ObserveBoundaryFeature(Document,Feature,Attempts,true);
+                    if(Observation!=null && Observation.ID==ID && Observation.Type==ExpectedType) Recovered.Add(Observation);
                 }
                 bool Warning;
                 if(Feature.GetErrorCode2(out Warning)!=0 || Feature.IsSuppressed()) continue;
@@ -757,45 +761,16 @@ public sealed partial class SolidWorksCapture
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
             var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
                 || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
-            bool DirectInsertion=ReturnedID.HasValue || Boundaries.Length>0;
-            var Named=ReturnedID.HasValue?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
-            int? NamedID=Named==null?(int?)null:Named.ID;
-            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():ReturnedID.HasValue?"deferred until rebuild":"unresolved")
-                +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
-            if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
-            if(!DirectInsertion && Named==null) {
-                var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
-                if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
-                    int CandidateID=Identities[0];
-                    var Reselected=new List<BoundaryFeatureObservation>();
-                    foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
-                        var Selectors=new List<Func<IFeature>>{
-                            ()=>ReselectBoundaryFeatureSilently(Document,Selection,Candidate.Handle,CandidateID,ExpectedType)};
-                        if(!String.IsNullOrEmpty(Candidate.SelectionName) && !String.IsNullOrEmpty(Candidate.SelectionType))
-                            Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,CandidateID,ClearAfter:false));
-                        if(!String.IsNullOrEmpty(Candidate.Name))
-                            Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,CandidateID,ClearAfter:false));
-                        Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,CandidateID,ClearAfter:false));
-                        foreach(var Select in Selectors) {
-                            try {
-                                var Observation=ObserveBoundaryFeature(Document,Select(),InventoryAttempts,true);
-                                if(Observation==null || Observation.ID!=CandidateID || Observation.Type!=ExpectedType) continue;
-                                Reselected.Add(Observation);
-                                break;
-                            } catch(COMException Error) {
-                                InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
-                            } catch(InvalidComObjectException Error) {
-                                InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message);
-                            } finally { Document.ClearSelection2(true); }
-                        }
-                    }
-                    Candidates=Candidates.Concat(Reselected).ToArray();
-                    State+="; immediate_reselected_features="+Json.Serialize(BoundaryFeatureInventory(Reselected.ToArray()))
-                        +"; immediate_reselection_attempts="+Json.Serialize(InventoryAttempts);
-                }
-            }
+            var Recovered=new List<BoundaryFeatureObservation>();
+            var Named=ReturnedID.HasValue?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts,Recovered);
+            Candidates=Candidates.Concat(Recovered).ToArray();
+            int? NamedID=Named==null?(int?)null:Named.ID;
+            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():ReturnedID.HasValue?"deferred until rebuild":"unresolved")
+                +"; recovered_insertion_features="+Json.Serialize(BoundaryFeatureInventory(Recovered.ToArray()))
+                +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
+            if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
                 var Reference=Group.Select(Item=>Item.Reference).FirstOrDefault(Value=>Value!=null)
                     ??BoundaryPersistentReference(Document,Group.Key);
