@@ -43,7 +43,14 @@ def contrasts(cases):
                 outcome = "switch_observed"
             else:
                 outcome = "missed_switch"
-            yield dict(cases=[left, right], input_path=path, values=[before, after], owner=owner,
+            errors = []
+            for name, case, actual in ((left, a, first), (right, b, second)):
+                expected = set(case["native"][owner])
+                if actual is None or expected != set(actual):
+                    errors.append(dict(case=name, unresolved=actual is None,
+                                       missing=sorted(expected - set(actual or [])),
+                                       extra=sorted(set(actual or []) - expected)))
+            yield dict(parent_differences=errors, cases=[left, right], input_path=path, values=[before, after], owner=owner,
                        also_changed_parents=sorted(common & changed.keys()),
                        measured=[a['native'][owner], b['native'][owner]], decoded=[first, second], outcome=outcome)
 
@@ -59,6 +66,7 @@ def unique(rows):
 
 def read_case(folder, pin, exposed):
     from RegistryQualification import Load, Require, Digest
+    from CaptureTools.Catalogue.SolidWorks.CheckSolidReads import CheckSolidReads
     from convert import open_document
 
     report = Load(folder / "structure.json", pin)
@@ -73,7 +81,10 @@ def read_case(folder, pin, exposed):
     reopened = measured["observations"]["reopened_files"]
     files = {f"{name}-solidworks-baseline-{suffix}.SLDPRT" for suffix in ("a", "b")}
     Require(set(reopened) == files, f"{name}: expected two baseline saves")
-    inputs = {k: v for k, v in case.items() if k != "recipe"}
+    Require(set(CheckSolidReads(case, measured["observations"])) == files, "verified archive roster differs")
+    inputs = dict(case)
+    del inputs["recipe"]
+    inputs["options"] = dict(case["options"], program=dict(case["options"]["program"]))
     program = inputs["options"]["program"]
     Require(program.pop("recipe_sha256") == measured["written_recipe_sha256"], "recipe pin differs")
     saves = {}
@@ -111,11 +122,25 @@ def challenges(cases, switches):
     from RegistryQualification import Digest, Require
 
     plans = {}
+    skipped = []
+    seen = set()
     for switch in switches:
-        if switch["also_changed_parents"] or switch["outcome"] != "missed_switch":
-            continue
+        contrast = {key: switch[key] for key in ("cases", "owner", "input_path")}
         for name in switch["cases"]:
-            if name in plans or name not in INSERT_BUILDERS:
+            source = dict(contrast, source_recipe=name)
+            key = Digest(source)
+            if key in seen:
+                skipped.append(dict(source, reason="duplicate_contrast"))
+                continue
+            seen.add(key)
+            if switch["also_changed_parents"]:
+                skipped.append(dict(source, reason="shared_parent_also_changed"))
+                continue
+            if switch["outcome"] != "missed_switch":
+                skipped.append(dict(source, reason=switch["outcome"]))
+                continue
+            if name not in INSERT_BUILDERS:
+                skipped.append(dict(source, reason="unsupported_recipe"))
                 continue
             builder = INSERT_BUILDERS[name]
             inputs = cases[name]["inputs"]
@@ -126,17 +151,21 @@ def challenges(cases, switches):
                     f"{name}: current recipe differs from measured program")
             setup = list(original["operation"].get("setup", []))
             indices = [i for i, step in enumerate(setup) if step["name"] in switch["values"]]
-            if len(indices) != 2:
+            if len(indices) != 2 or {setup[i]["name"] for i in indices} != set(switch["values"]):
+                skipped.append(dict(source, reason="setup_targets_not_unique"))
                 continue
             i, j = indices
             if list(differences(setup[i], setup[j])) != [(("name",), setup[i]["name"], setup[j]["name"])]:
+                skipped.append(dict(source, reason="setup_targets_differ_beyond_name"))
                 continue
             setup[i], setup[j] = setup[j], setup[i]
-            proposal = dict(builder["insert"], id=name + "-reverse-order", setup=setup)
+            proposal = dict(builder["insert"], id=f"{name}-reverse-order-{key[:16]}", setup=setup)
             compiled = insert_program(inputs, descriptor(proposal))
-            plans[name] = dict(recipe=proposal, program=compiled, expected_parents=cases[name]["native"][switch["owner"]],
-                               owner=switch["owner"], status="proposed_only")
-    return plans
+            Require(proposal["id"] not in plans, "challenge recipe identity collision")
+            plans[proposal["id"]] = dict(source, recipe=proposal, program=compiled,
+                                         expected_parents=cases[name]["native"][switch["owner"]],
+                                         status="proposed_only")
+    return plans, skipped
 
 
 def main():
@@ -167,10 +196,11 @@ def main():
             seen.add(digest)
         cases[name] = case
     switches = list(contrasts(cases))
+    proposals, skipped = challenges(cases, switches)
     Clean(root, revision)
     WriteNew(args.output, dict(scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
-                               challenges=challenges(cases, switches)))
+                               challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":

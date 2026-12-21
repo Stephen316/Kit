@@ -3,6 +3,36 @@
 from math import isclose, isfinite
 
 
+def CheckProjectedParents(operation, observed):
+    def owner(name, kind):
+        rows = [f for f in observed["feature_tree"] if f["name"] == name]
+        if len(rows) != 1 or rows[0]["type"] != kind or rows[0]["suppressed"] is not False:
+            raise ValueError(f"projection owner missing, ambiguous or inactive: {name}")
+        return rows[0]
+
+    def parents(row, expected):
+        actual = row.get("parents")
+        if not isinstance(actual, list) or len(actual) != len(expected) or set(actual) != expected:
+            raise ValueError(f"projection parents differ for {row['name']}")
+
+    # The measured block controls expose the sketch support in both parent inventories.
+    source, = [s["name"] for s in operation["selections"] if s["kind"] == "feature"]
+    sketches = {}
+    for step in operation["setup"]:
+        name = step["name"]
+        if step["kind"] == "plane":
+            parents(owner(name, "RefPlane"), {step["from"]})
+        elif step["kind"] in ("polyline_sketch", "rectangle_sketch"):
+            sketches[name] = step["plane"]
+            parents(owner(name, "ProfileFeature"), {step["plane"]})
+    if source not in sketches:
+        raise ValueError("projection source is not an authored sketch")
+    owner("SeedFeature", "Extrusion")
+    expected = {source, sketches[source], "SeedFeature"}
+    parents(owner("RecipeFeature", operation["type"]), expected)
+    parents(observed["inserted_feature"], expected)
+
+
 def CheckFeatureInsert(case, observed):
     operation = case["options"]["program"]["operation"]
     feature = observed["inserted_feature"]
@@ -10,6 +40,10 @@ def CheckFeatureInsert(case, observed):
         "RecipeFeature", operation["type"], 0, False, False,
     ):
         raise ValueError("SOLIDWORKS inserted feature failed its identity or rebuild check")
+    if (operation["owner"], operation["member"]) == ("IModelDoc2", "InsertProjectedSketch2"):
+        if case["options"]["program"]["seed"]["kind"] != "block":
+            raise ValueError("unsupported projected sketch seed")
+        CheckProjectedParents(operation, observed)
     definitions = feature["definition"]
     if definitions.keys() != operation["readback"].keys():
         raise ValueError("SOLIDWORKS inserted definition readback roster differs")

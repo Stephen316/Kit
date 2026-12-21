@@ -38,3 +38,31 @@ switches and four proposals. Each proposal changed only setup order in
 the operation. A wrong receipt pin and an empty exposure roster both
 failed without output. No proposal was executed in SOLIDWORKS. No rule
 was published and no independent acceptance was measured.
+
+## Projected sketch checks
+
+The comparison runs the existing native measurement checker before using
+a report. For block-based projected sketches, the checker verifies the active
+plane and sketch owners, their supports and both copies of the curve's
+parent list. Parent order may change. The structural registry checks
+timeline links alongside sketch geometry on each reopened file. The
+curve must reference the selected sketch and seed. Its support plane may
+also appear on the curve because the native list includes sketch ancestry.
+The selected sketch must itself reference the correct plane.
+
+Each switch reports missing and extra timeline parents separately from
+the switch outcome. These are literal inventory differences, including
+possible inherited links. Challenge keys are now generated recipe IDs
+with a digest suffix over the pair, owner, input path and source recipe.
+Use `source_recipe` to look up the original. Inspect `skipped_challenges`
+for inherited changes, duplicates and other ineligible cases. Regenerate
+old offline proposals before using their IDs. Proposals remain unregistered.
+
+The five retained reports passed the full read checker. Across 25 states
+it accepted 25 reordered inventories and rejected 150 invalid mutations.
+The structural replay held all five curve inputs and the incorrect support
+in the plane A case. Two command runs emitted identical reports with
+four proposals and two inherited skips. A synthetic switch retaining only
+the changed names still reported the missing seed and plane. A second
+input path retained four proposals across two recipes, with two exact
+duplicates skipped. These checks cover exposed training data only.

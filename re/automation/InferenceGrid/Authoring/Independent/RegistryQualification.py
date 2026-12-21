@@ -794,10 +794,47 @@ def Facts(reopened):
 
 
 # reader sketch entities in sketch millimetres keyed by sketch name
-def Sketches(raw):
+def SketchDocument(raw):
     from convert import open_document
-    document = open_document(raw, source_format="solidworks.sldprt", strict=True,
-                             include_brep=False, include_tessellation=False)
+    return open_document(raw, source_format="solidworks.sldprt", strict=True,
+                         include_brep=False, include_tessellation=False)
+
+
+def ProjectionLinks(case, reading, document):
+    operation = case.get("options", {}).get("program", {}).get("operation")
+    if not isinstance(operation, dict) or (operation.get("owner"), operation.get("member")) != ("IModelDoc2", "InsertProjectedSketch2"):
+        return {}
+    from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckProjectedParents
+    try:
+        CheckProjectedParents(operation, reading)
+        timeline = document.FeatureTimeline
+        ids = {f.EntityId: f.EntityName for f in timeline}
+        Require(len(ids) == len(timeline), "duplicate timeline identity")
+        expected = {step["name"]: step["from"] if step["kind"] == "plane" else step["plane"]
+                    for step in operation["setup"] if step["kind"] in ("plane", "polyline_sketch", "rectangle_sketch")}
+        source, = [s["name"] for s in operation["selections"] if s["kind"] == "feature"]
+        for name in sorted({*expected, *expected.values(), "SeedFeature", "RecipeFeature"}):
+            Require(list(ids.values()).count(name) == 1, f"ambiguous or missing projection feature: {name}")
+        results = {}
+        for name in [*expected, "RecipeFeature"]:
+            inputs = next(f.InputFeatureIds for f in timeline if f.EntityName == name)
+            Require(all(i in ids for i in inputs), f"unresolved parent of {name}")
+            actual = sorted(ids[i] for i in inputs)
+            if name == "RecipeFeature":
+                # The native inventory also lists the source sketch's support.
+                # Verify that edge on the sketch whether or not the curve repeats it.
+                allowed = [sorted([source, "SeedFeature"]), sorted(reading["inserted_feature"]["parents"])]
+            else:
+                allowed = [[expected[name]]]
+            key = "graph.inputs." + name
+            results[key] = (dict(status="read", keys=actual) if actual in allowed else
+                            dict(status="held", reason=f"reader inputs {actual} differ from {allowed}"))
+        return results
+    except (ValueError, KeyError, TypeError) as exc:
+        return {"graph.projection": dict(status="held", reason=str(exc))}
+
+
+def SketchEntities(document):
     return {sketch.name: [e for e in sketch.entities if e.kind.value not in ("point", "native")] for sketch in document.sketches}
 
 
@@ -1052,7 +1089,10 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
         raw = snapshot[id(report)][row["file"]]
-        for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw), reading.get("feature_tree") or []).items():
+        document = SketchDocument(raw)
+        measured = SketchFields(reading.get("sketches") or [], SketchEntities(document), reading.get("feature_tree") or [])
+        measured.update(ProjectionLinks(report["case"], reading, document))
+        for key, value in measured.items():
             if fields.get(key, dict(status="read"))["status"] == "read":
                 fields[key] = value
     for name in sorted(rows[0]["facts"]):
@@ -1077,7 +1117,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/CheckFeatureInsert.py", ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 

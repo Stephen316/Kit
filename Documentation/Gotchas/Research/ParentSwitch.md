@@ -9,3 +9,10 @@ the sketch. Retain both observations and investigate the shared parent
 first. Compare reversed creation orders before trusting a positional rule.
 
 See the [retained control replay](../../Changes/Research/ParentContrasts.md).
+
+A successful sketch comparison previously prevented the fallback graph
+check from running. Even when the graph check runs, combining sketch and
+curve inputs can conceal which object owns a reference. Check the named
+projection links alongside geometry. A correct switch between alternatives
+can still omit common parents, so inspect the complete parent differences
+before interpreting a switch as evidence.
