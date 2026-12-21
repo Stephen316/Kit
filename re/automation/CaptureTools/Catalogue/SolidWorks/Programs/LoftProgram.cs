@@ -493,9 +493,9 @@ public sealed partial class SolidWorksCapture
         return Observations.GroupBy(Item=>new { Item.ID,Item.Type })
             .Select(Group=>Row("id",Group.Key.ID,"name",Group.Select(Item=>Item.Name).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name)),"type",Group.Key.Type)).ToArray();
     }
-    bool BoundarySelectedFaceBelongsTo(IModelDoc2 Document,ISelectionMgr Selection,IFeature Feature)
+    bool BoundarySelectedFaceBelongsTo(IModelDoc2 Document,ISelectionMgr Selection,IFeature Feature,int Index=1)
     {
-        var Face=Selection.GetSelectedObject6(1,-1) as IFace2;
+        var Face=Selection.GetSelectedObject6(Index,-1) as IFace2;
         return Face!=null && Array(Feature.GetFaces()).OfType<IFace2>()
             .Any(Owned=>BoundaryObjectMatches(Document,Face,Owned));
     }
@@ -629,37 +629,47 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
             var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
-            bool AfterComplete;
-            Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
-                .Where(Item=>!Before.Contains(Item.ID)).ToArray();
-            bool CompleteDelta=BeforeComplete && AfterComplete;
-            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
-            var ObservedInsertionIDs=new HashSet<int>(Boundaries.Select(Item=>Item.ID));
             bool RecoverFromSelection=ReturnObservation==null;
             var SelectionState=new List<Dictionary<string,object>>();
-            var SelectedBoundaries=new List<BoundaryFeatureObservation>();
+            var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
             int SelectedCount=0;
             try { SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
-                if(RecoverFromSelection) {
-                    try {
-                        var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
-                        if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
-                            if(ObservedInsertionIDs.Count==0 || (ObservedInsertionIDs.Contains(Selected.ID) && Selected.Type==ExpectedType))
-                                SelectedBoundaries.Add(Selected);
-                            else
-                                SelectionAttempts.Add("Selection "+Index+" does not corroborate observed insertion identity: "+Selected.ID);
-                        }
-                    } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
-                }
                 try {
                     SelectionState.Add(Row("mark",Selection.GetSelectedObjectMark(Index),"type",Selection.GetSelectedObjectType3(Index,-1)));
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
                 catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                if(RecoverFromSelection) {
+                    try {
+                        var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
+                        if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
+                            ImmediateSelected.Add(Selected);
+                        } else {
+                            foreach(var Candidate in ImmediateLast.Where(Item=>Item.Type==ExpectedType)) {
+                                if(!BoundarySelectedFaceBelongsTo(Document,Selection,Candidate.Handle,Index)) continue;
+                                ImmediateSelected.Add(Candidate);
+                                SelectionAttempts.Add("Selection "+Index+" belongs to faces of the last-added boundary: "+Candidate.ID);
+                            }
+                        }
+                    } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
+                }
+            }
+            bool AfterComplete;
+            Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
+                .Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            bool CompleteDelta=BeforeComplete && AfterComplete;
+            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+            var ObservedInsertionIDs=new HashSet<int>(Boundaries.Select(Item=>Item.ID));
+            var SelectedBoundaries=new List<BoundaryFeatureObservation>();
+            foreach(var Selected in ImmediateSelected) {
+                if(ObservedInsertionIDs.Count==0 || (ObservedInsertionIDs.Contains(Selected.ID) && Selected.Type==ExpectedType))
+                    SelectedBoundaries.Add(Selected);
+                else
+                    SelectionAttempts.Add("Immediate selection does not corroborate observed insertion identity: "+Selected.ID);
             }
             int? ReturnedID=ReturnObservation==null?(int?)null:ReturnObservation.ID;
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
@@ -669,6 +679,7 @@ public sealed partial class SolidWorksCapture
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
                 +"; inventory_attempts="+Json.Serialize(InventoryAttempts)
+                +"; immediate_selected_features="+Json.Serialize(BoundaryFeatureInventory(ImmediateSelected.ToArray()))
                 +"; selected_ids="+Json.Serialize(SelectedIDs)
                 +"; immediate_last_added="+Json.Serialize(BoundaryFeatureInventory(ImmediateLast))
                 +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
