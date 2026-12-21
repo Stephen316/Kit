@@ -50,6 +50,8 @@ def CheckSquarePatch(case, observed):
                 or native["contacts"]!=[0] or native["constraint_count"]!=0 or native["merge"] is not False or native["form_solid"] is not False):
             raise ValueError("filled surface boundary or contact differs")
     else:
+        if native.get("definition_available") is False:
+            raise ValueError(f"boundary native controls unavailable: {native['definition_attempts']}")
         if native["d1_count"]!=2 or native["d2_count"]!=2 or native["thin"] is not False:
             raise ValueError("boundary surface curve count differs")
         for key,indices in (("d1_equalities",{0,2}),("d2_equalities",{1,3})):

@@ -88,7 +88,7 @@ public sealed partial class SolidWorksCapture
             return Feature!=null && IsBoundaryFeature(Feature)?Feature:null;
         } catch(COMException) { return null; }
     }
-    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context,bool AllowUnavailable=false)
+    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context,bool AllowUnavailable=false,List<string> Diagnostics=null)
     {
         if(Feature==null) {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -98,7 +98,7 @@ public sealed partial class SolidWorksCapture
         bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
         string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+Warning+": "+Context;
         Check(Error==0,"Boundary feature has a native error; "+State);
-        var Attempts=new List<string>();
+        var Attempts=Diagnostics??new List<string>();
         var Data=ReadBoundaryDefinition(Feature,Attempts);
         if(Data!=null) return Data;
 
@@ -247,6 +247,7 @@ public sealed partial class SolidWorksCapture
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
         bool Solid=Type!=2;
         var Manager=Document.FeatureManager;
+        var RequestedIDs=Directions.SelectMany(Profiles=>Profiles).Select(Profile=>Profile.GetID()).ToArray();
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document).Select(Item=>Item.GetID()));
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         bool PriorContourSelection=Selection.EnableContourSelection;
@@ -371,7 +372,12 @@ public sealed partial class SolidWorksCapture
             }
             Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
                 "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
-            Data=BoundaryDefinition(Document,ref Feature,State);
+            Data=BoundaryDefinition(Document,ref Feature,State,AllowUnavailable:true);
+            if(Data==null) {
+                var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
+                Check(RequestedIDs.All(ParentIDs.Contains),
+                    "Boundary insertion lacks the requested native profile parents: "+State);
+            }
             return Feature;
         } finally {
             if(Selection.EnableContourSelection!=PriorContourSelection)
@@ -965,6 +971,7 @@ public sealed partial class SolidWorksCapture
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
         IBoundaryBossFeatureData Data;
         var Feature=InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call,out Data);
+        if(Data==null) return Feature;
         Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
@@ -1026,7 +1033,13 @@ public sealed partial class SolidWorksCapture
         Reading["loft_profiles"]=Profiles.Select(Profile=> { var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
             return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }).ToArray();
         if(Boundary) {
-            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary profiles");
+            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature");
+            var Attempts=new List<string>();
+            var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary profiles",AllowUnavailable:true,Diagnostics:Attempts);
+            if(Data==null) {
+                Reading["loft_controls"]=Row("definition_available",false,"definition_attempts",Attempts.ToArray());
+                return Reading;
+            }
             var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray();
             Document.ClearSelection2(true);
             Check(Data.AccessSelections(Document,null),"Access boundary profiles");

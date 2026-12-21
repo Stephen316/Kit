@@ -60,6 +60,8 @@ def CheckLoftPair(case, observed):
     if method!="surface":
         native=observed["loft_controls"]
         if boundary:
+            if native.get("definition_available") is False:
+                raise ValueError(f"boundary native controls unavailable: {native['definition_attempts']}")
             if (native["profile_count"]!=2 or native["source_equalities"]!=[[1,0],[0,1]] or native["second_direction_count"]!=0
                     or native["thin"] is not False or native["tangencies"]!=[0,0]):
                 raise ValueError("boundary solid source or controls differ")

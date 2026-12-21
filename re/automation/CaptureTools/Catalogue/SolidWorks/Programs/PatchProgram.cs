@@ -129,7 +129,13 @@ public sealed partial class SolidWorksCapture
                     "contacts",Sources.Select(Data.GetCurvatureControl).ToArray(),"constraint_count",Data.GetConstraintCurvesCount(),"merge",Data.Merge,"form_solid",Data.TryToFormSolid);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary surface curves"); var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
+            var Attempts=new List<string>();
+            var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary surface curves",AllowUnavailable:true,Diagnostics:Attempts);
+            if(Data==null) {
+                Reading["patch_controls"]=Row("kind","boundary","definition_available",false,"definition_attempts",Attempts.ToArray());
+                return Reading;
+            }
+            var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=BoundaryDirectionSources(Document,Data,0,ProfileIds); var Second=BoundaryDirectionSources(Document,Data,1,ProfileIds);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
