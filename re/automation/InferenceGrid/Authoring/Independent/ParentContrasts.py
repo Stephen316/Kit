@@ -7,9 +7,12 @@ import sys
 
 
 def rule_pins():
-    return {key: sha256(Path(__file__).with_name(file).read_bytes()).hexdigest()
+    return {key: sha256((Path(__file__).parent / file).read_bytes()).hexdigest()
             for key, file in (("support_rule_sha256", "TypedSupports.py"),
                               ("comparison_sha256", "ParentContrasts.py"),
+                              ("overlay_sha256", "WorkingRelationships.py"),
+                              ("registry_sha256", "RegistryQualification.py"),
+                              ("parent_check_sha256", "../../../CaptureTools/Catalogue/SolidWorks/CheckFeatureInsert.py"),
                               ("scoring_sha256", "ScoreProjection.py"))}
 
 
@@ -158,6 +161,60 @@ def inventory_review(doc, tree, native, derived, trace):
                 origin_conflicts=sorted(conflicts), unresolved=unresolved)
 
 
+def verify_projection_copy(doc, candidate, trace):
+    from dataclasses import replace
+    from RegistryQualification import Require
+
+    candidate.assert_valid()
+    supports = {f"sldprt:sketch:{row['profile_id']}": row for row in trace["supports"].values()}
+    Require(len(supports) == len(trace["supports"]), "duplicate projection support")
+    if replace(candidate, sketches=doc.sketches, feature_timeline=doc.feature_timeline) != doc:
+        raise ValueError("unrelated document data changed")
+    for old, new in zip(doc.sketches, candidate.sketches, strict=True):
+        row = supports.pop(old.id, None)
+        if row is None:
+            Require(old == new, "unrelated sketch changed")
+            continue
+        target = f"sldprt:plane:{row['plane_id']}"
+        prior, = [p for p in doc.support_planes if p.id == old.support_plane_id]
+        plane, = [p for p in candidate.support_planes if p.id == target]
+        Require(plane.transform is not None and prior.transform == plane.transform
+                and new.support_plane_id == target and plane.name == row["plane"]
+                and new.attributes == dict(old.attributes, support_plane_native_id=row["plane_id"],
+                                           support_plane_source="research-typed-reference")
+                and replace(new, support_plane_id=old.support_plane_id, attributes=old.attributes) == old,
+                "sketch support, placement or geometry differs")
+    Require(not supports, "missing projection sketch")
+    for old, new in zip(doc.feature_timeline, candidate.feature_timeline, strict=True):
+        Require(replace(new, input_feature_ids=old.input_feature_ids) == old,
+                "non-input feature data changed")
+
+
+def projection_replay(doc, raw, trace, case, reading, predicted):
+    from RegistryQualification import ProjectionLinks
+    from WorkingRelationships import projection_copy
+
+    before = ProjectionLinks(case, reading, doc)
+    if not before:
+        return None
+    try:
+        candidate = projection_copy(doc, raw)
+        verify_projection_copy(doc, candidate, trace)
+        names = {f.id: f.name for f in candidate.feature_timeline}
+        actual = unique((f.name, [names[i] for i in f.input_feature_ids]) for f in candidate.feature_timeline)
+        if actual != predicted:
+            raise ValueError("neutral timeline differs from direct candidate")
+        after = ProjectionLinks(case, reading, candidate)
+        if (before.keys() != after.keys() or "graph.projection" in after
+                or any(row["status"] != "read" for row in after.values())
+                or any(row["status"] == "read" and after[key] != row for key, row in before.items())):
+            return dict(status="held", before=before, after=after)
+        return dict(status="matched", before=before, after=after,
+                    recovered=sorted(key for key, row in before.items() if row["status"] == "held"))
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        return dict(status="held", before=before, reason=str(exc)[:240])
+
+
 def replay_case(name, report, sources):
     from RegistryQualification import Require
     from convert import open_document
@@ -198,6 +255,9 @@ def replay_case(name, report, sources):
             source["matches_native"] = measured.intersection(trace["supports"]) == {sketch}
             source["missing_parents"] = sorted(measured - set(with_source[owner]))
             source["extra_parents"] = sorted(set(with_source[owner]) - measured)
+        replay = projection_replay(doc, raw, trace, report["case"], reading, with_source)
+        if replay is not None:
+            trace["neutral_replay"] = replay
         derived = with_source.copy()
         operation = report["case"].get("options", {}).get("program", {}).get("operation", {})
         if source and operation.get("member") == "InsertProjectedSketch2":
@@ -211,7 +271,7 @@ def replay_case(name, report, sources):
                 matches_native=source["matches_native"] and support["matches_native"]
                 and derived[owner] == native.get(owner))
         inventory = inventory_review(doc, tree, native, derived, trace)
-        observations.append((native, decoded, candidate, with_source, derived, inventory))
+        observations.append((native, decoded, candidate, with_source, derived, inventory, replay))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
     return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
                 derived_candidate=derived, inventory_review=inventory, typed_traces=traces)
@@ -288,7 +348,8 @@ def projection_review(cases, scores):
         for file, trace in traces.items():
             curve = trace.get("curve_source", {})
             path = trace.get("via_support", {})
-            evidence[file] = (set(trace["supports"]) == sketches.keys()
+            evidence[file] = (trace.get("neutral_replay", {}).get("status") == "matched"
+                and set(trace["supports"]) == sketches.keys()
                               and all(row["plane"] == sketches[k] and row["matches_native"] is True
                                       for k, row in trace["supports"].items())
                               and curve.get("owner") == "RecipeFeature" and curve.get("source") == source

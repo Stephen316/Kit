@@ -5,18 +5,23 @@ from pathlib import Path
 
 
 def compare(doc, source, expected):
-    from TypedSupports import ReadTag, SldprtArchive, archive_supports, origin_inputs
+    from TypedSupports import SldprtArchive, archive_supports
 
     raw = source.read_bytes()
     if sha256(raw).hexdigest() != expected or doc.source.sha256 != expected:
         raise ValueError("relationship source changed")
+    archive = SldprtArchive.from_bytes(raw)
+    return compare_graph(doc, archive, archive_supports(archive, independent_origin=True))
+
+
+def compare_graph(doc, archive, trace):
+    from TypedSupports import ReadTag, origin_inputs
+
     configuration, = doc.configurations
     if not configuration.active or configuration.attributes.get("native_configuration_id") != 0:
         raise ValueError("relationship comparison requires active Config-0")
-    archive = SldprtArchive.from_bytes(raw)
     stream = "Contents/Config-0-ResolvedFeatures"
     data = archive.require(stream)
-    trace = archive_supports(archive, independent_origin=True)
 
     def bind(rows, kind, identity, name):
         row, = [v for v in rows if v.attributes.get("native_object_id") == identity]
@@ -108,7 +113,7 @@ def compare(doc, source, expected):
             add_curve(trace["curve_source"])
         except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             curve_hold = dict(error=type(exc).__name__, reason=str(exc)[:240])
-    origin_holds = trace.get("origin_holds", [])
+    origin_holds = list(trace.get("origin_holds", []))
     for chain in trace.get("origin_chains", []):
         try:
             direct, expanded = origin_inputs(chain)
@@ -145,6 +150,48 @@ def compare(doc, source, expected):
     return dict(status="research_candidates", edges=edges, stop=trace["stop"],
                 **({"support_hold": trace["support_hold"]} if "support_hold" in trace else {}),
                 curve_hold=curve_hold, origin_holds=origin_holds, changed=sum(e["changed"] for e in edges))
+
+
+def projection_copy(doc, raw):
+    """Replay only measured graph changes in memory, without changing strict output."""
+    from dataclasses import replace
+    from TypedSupports import SldprtArchive, archive_supports
+
+    if sha256(raw).hexdigest() != doc.source.sha256:
+        raise ValueError("projection source changed")
+    archive = SldprtArchive.from_bytes(raw)
+    trace = archive_supports(archive, inventory=True)
+    result = compare_graph(doc, archive, trace)
+    if result["curve_hold"] or result.get("support_hold"):
+        raise ValueError("incomplete projection support or curve evidence")
+    source = trace["curve_source"]
+    steps = {step.id: step for step in doc.feature_timeline}
+    sketches = {sketch.id: sketch for sketch in doc.sketches}
+    planes = {plane.id: plane for plane in doc.support_planes}
+    if (len(steps), len(sketches), len(planes)) != (len(doc.feature_timeline), len(doc.sketches), len(doc.support_planes)):
+        raise ValueError("ambiguous projection identity")
+    linked = set()
+    for edge in result["edges"]:
+        if edge["field"] != "support_plane_id":
+            continue
+        row = edge["evidence"]
+        sketch = sketches[edge["owner"]]
+        step = steps[f"sldprt:feature:{row['profile_id']}"]
+        plane = planes[edge["candidate"]]
+        if (plane.transform != planes[edge["before"]].transform or plane.transform is None
+                or sketch.attributes.get("unframed_support_plane_native_id") is not None):
+            raise ValueError("changing the sketch frame requires a geometry replay")
+        attrs = dict(sketch.attributes, support_plane_native_id=row["plane_id"],
+                     support_plane_source="research-typed-reference")
+        sketches[sketch.id] = replace(sketch, support_plane_id=plane.id, attributes=attrs)
+        steps[step.id] = replace(step, input_feature_ids=(f"sldprt:feature:{row['plane_id']}",))
+        linked.add(step.name)
+    curve, = [e for e in result["edges"] if e["field"] == "input_feature_ids" and e["evidence"] is source]
+    if linked != set(trace["supports"]) or source["source"] not in linked:
+        raise ValueError("missing projection sketch evidence")
+    owner = steps[curve["owner"]]
+    steps[owner.id] = replace(owner, input_feature_ids=tuple(curve["candidate"]))
+    return replace(doc, sketches=tuple(sketches.values()), feature_timeline=tuple(steps.values()))
 
 
 def report(doc, source, expected):
