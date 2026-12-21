@@ -312,13 +312,21 @@ public sealed partial class SolidWorksCapture
     }
     bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
     {
+        var Group=Source is System.Array?Array(Source):null;
+        if(Group!=null && (Group.Length==0 || Group.Any(Member=>Member==null || Member is System.Array))) return false;
+        DispatchWrapper[] Wrapped=null;
+        try {
+            if(Group!=null) Wrapped=Group.Select(Member=>new DispatchWrapper(Member)).ToArray();
+        } catch(InvalidCastException) { return false; }
+        catch(COMException) { return false; }
         foreach(bool DefaultData in new[]{true,false}) {
             bool ReadOk=false;
             Selection.SuspendSelectionList();
             try {
                 object SelectData=DefaultData?null:Selection.CreateSelectData();
-                ReadOk=Selection.AddSelectionListObject(Source,SelectData) && Selection.GetSelectedObjectCount2(-1)>0
-                    && Read(Selection);
+                bool Added=Group==null?Selection.AddSelectionListObject(Source,SelectData)
+                    :Selection.AddSelectionListObjects(Wrapped,SelectData)==Group.Length;
+                ReadOk=Added && Selection.GetSelectedObjectCount2(-1)>=(Group==null?1:Group.Length) && Read(Selection);
             } catch(COMException) { }
             finally { Selection.ResumeSelectionList2(false); }
             try {
@@ -424,7 +432,8 @@ public sealed partial class SolidWorksCapture
             if(Feature!=null) return Feature.GetID()==Profile.GetID();
             var SourceSketch=Source as ISketch;
             if(SourceSketch!=null) return BoundarySketchMatches(Document,SourceSketch,Profile,Sketch);
-            if(BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
+            if(BoundaryObjectMatches(Document,Source,Profile) || BoundaryObjectMatches(Document,Source,Sketch)
+                || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
         }
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
         if(Region!=null) return BoundaryRegionMatches(Document,Region,Profile,Sketch,Segments);
@@ -439,27 +448,31 @@ public sealed partial class SolidWorksCapture
             var Edges=Array(Contours[0].GetEdges());
             return Edges.Length==1 && BoundaryObjectMatches(Document,Edge,Edges[0]);
         }
-        var Curve=Source as ICurve;
-        var ExpectedCurve=Curve==null?null:Segments[0].GetCurve();
-        return ExpectedCurve!=null && BoundaryObjectMatches(Document,Curve,ExpectedCurve);
+        return BoundaryObjectMatches(Document,Source,Segments[0])
+            || BoundaryObjectMatches(Document,Source,Segments[0].GetCurve());
     }
     bool BoundaryGroupMatches(IModelDoc2 Document,object[] Sources,IFeature Profile,ISketch Sketch)
     {
         if(Sources.Length==1) return BoundaryProfileMatches(Document,Sources[0],Profile,Sketch);
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
         if(Sources.Length==0 || Segments.Length==0) return false;
-        if(Sources.All(Source=>Source is IEdge)) {
-            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
-            var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments())).ToArray();
-            var Edges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).ToArray();
-            return BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments) && Edges.Length==Sources.Length
-                && Edges.All(Edge=>Sources.Count(Source=>BoundaryObjectMatches(Document,Source,Edge))==1)
-                && Sources.All(Source=>Edges.Count(Edge=>BoundaryObjectMatches(Document,Source,Edge))==1);
-        }
-        if(Sources.Length!=Segments.Length || !Sources.All(Source=>Source is ISketchSegment || Source is ICurve)) return false;
-        Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>Source is ISketchSegment
+        Func<object,ISketchSegment,bool> SegmentMatches=(Source,Segment)=>Source is ISketchSegment
             ?BoundarySegmentMatches(Document,(ISketchSegment)Source,Segment,Profile,Sketch)
-            :BoundaryObjectMatches(Document,Source,Segment.GetCurve());
+            :BoundaryObjectMatches(Document,Source,Segment) || BoundaryObjectMatches(Document,Source,Segment.GetCurve());
+        if(Sources.Length==Segments.Length
+            && Segments.All(Segment=>Sources.Count(Source=>SegmentMatches(Source,Segment))==1)
+            && Sources.All(Source=>Segments.Count(Segment=>SegmentMatches(Source,Segment))==1)) return true;
+        var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+        var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments())).ToArray();
+        var Edges=BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments)
+            ?Contours.SelectMany(Contour=>Array(Contour.GetEdges())).Cast<IEdge>().ToArray():new IEdge[0];
+        if(Edges.Length==Sources.Length
+            && Edges.All(Edge=>Sources.Count(Source=>BoundaryObjectMatches(Document,Source,Edge))==1)
+            && Sources.All(Source=>Edges.Count(Edge=>BoundaryObjectMatches(Document,Source,Edge))==1)) return true;
+        if(Sources.Length!=Segments.Length) return false;
+        Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>SegmentMatches(Source,Segment)
+            || Edges.Any(Edge=>BoundaryObjectMatches(Document,Source,Edge)
+                    && BoundaryObjectMatches(Document,Edge.GetCurve(),Segment.GetCurve()));
         return Segments.All(Segment=>Sources.Count(Source=>Matches(Source,Segment))==1)
             && Sources.All(Source=>Segments.Count(Segment=>Matches(Source,Segment))==1);
     }
@@ -512,7 +525,7 @@ public sealed partial class SolidWorksCapture
             var Source=Sources[Index];
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
             if(Source!=null && !Matches.Any(Value=>Value)
-                && !(Source is System.Array) && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
+                && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
                 && !(Source is ISketchPath) && !(Source is IEdge))
                 Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
             Equalities.Add(Matches);
