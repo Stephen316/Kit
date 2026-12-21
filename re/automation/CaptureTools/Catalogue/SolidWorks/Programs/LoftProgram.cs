@@ -464,7 +464,6 @@ public sealed partial class SolidWorksCapture
             int? ReturnedID=ReturnObservation==null?(int?)null:ReturnObservation.ID;
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
-            var AddedIDs=Boundaries.Select(Item=>Item.ID).Distinct().ToArray();
             string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
@@ -473,18 +472,10 @@ public sealed partial class SolidWorksCapture
                 +"; immediate_last_added="+Json.Serialize(BoundaryFeatureInventory(ImmediateLast))
                 +"; setup_features="+Json.Serialize(BoundaryFeatureInventory(SetupBoundaries))
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
-            Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.Type==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
-            Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)
-                && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
+            Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.Type==ExpectedType)
-                && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
-                "Boundary insertion selected a different feature: "+State);
-            var Candidates=SelectedBoundaries.Concat(Boundaries)
+            var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(SetupBoundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
-            var InsertionIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
-            Check(InsertionIDs.Length<=1 && Candidates.All(Item=>Item.Type==ExpectedType),
-                "Boundary insertion reported conflicting new feature identities or types: "+State);
             var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
@@ -496,39 +487,44 @@ public sealed partial class SolidWorksCapture
             State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var Part=NativeCast<IPartDoc>(Document);
-            var SetupLookupAttempts=new List<string>();
-            var ResolvedSetup=new List<BoundaryFeatureObservation>();
-            foreach(var Group in SetupBoundaries.GroupBy(Item=>Item.ID)) {
-                if(InsertionIDs.Contains(Group.Key) || RebuiltIDs.Contains(Group.Key)) continue;
-                var SetupLookups=BoundaryFeatureLookups(Part,Group.Key,Group.Select(Item=>Item.Name)).ToList();
-                foreach(var Setup in Group.Where(Item=>Item.Reference!=null))
-                    SetupLookups.Add(new KeyValuePair<string,Func<object>>("Persistent setup reference",()=>ResolveBoundaryPersistentReference(Document,Setup.Reference)));
-                foreach(var Lookup in SetupLookups) {
+            var LiveLookupAttempts=new List<string>();
+            var Resolved=new List<BoundaryFeatureObservation>();
+            foreach(var Group in Candidates.GroupBy(Item=>Item.ID)) {
+                if(RebuiltIDs.Contains(Group.Key)) continue;
+                var LiveLookups=BoundaryFeatureLookups(Part,Group.Key,Group.Select(Item=>Item.Name)).ToList();
+                foreach(var Observation in Observed.Where(Item=>Item.ID==Group.Key && Item.Reference!=null))
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+                foreach(var Specification in Group.Where(Item=>!String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
+                    .Select(Item=>new { Item.SelectionName, Item.SelectionType }).Distinct())
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Qualified insertion reselection",()=>
+                        ReselectBoundaryFeature(Document,Selection,Specification.SelectionName,Specification.SelectionType)));
+                foreach(var Name in Group.Select(Item=>Item.Name).Where(Name=>!String.IsNullOrEmpty(Name)).Distinct())
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection: "+Name,()=>
+                        ReselectBoundaryFeature(Document,Selection,Name,"BODYFEATURE")));
+                foreach(var Lookup in LiveLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
                         if(Feature==null || Feature.GetID()!=Group.Key) {
-                            SetupLookupAttempts.Add(Lookup.Key+": no matching live setup feature identity");
+                            LiveLookupAttempts.Add(Lookup.Key+": no matching live feature identity for ID "+Group.Key);
                             continue;
                         }
-                        var Observation=ObserveBoundaryFeature(Document,Feature,SetupLookupAttempts,true);
+                        var Observation=ObserveBoundaryFeature(Document,Feature,LiveLookupAttempts,true);
                         if(Observation!=null) {
-                            ResolvedSetup.Add(Observation);
+                            Resolved.Add(Observation);
                             break;
                         }
                     } catch(COMException Error) {
-                        SetupLookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                        LiveLookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
                     }
                 }
             }
-            State+="; resolved_setup_features="+Json.Serialize(BoundaryFeatureInventory(ResolvedSetup.ToArray()))
-                +"; setup_lookup_attempts="+Json.Serialize(SetupLookupAttempts);
-            var ObservedIDs=InsertionIDs.Concat(RebuiltIDs).Concat(ResolvedSetup.Select(Item=>Item.ID)).Distinct().ToArray();
-            Check(ObservedIDs.Length==1 && Rebuilt.Concat(ResolvedSetup).All(Item=>Item.Type==ExpectedType),
-                "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
-            int ID=ObservedIDs[0];
-            Candidates=Candidates.Concat(SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType)).ToArray();
-            Rebuilt=Rebuilt.Concat(ResolvedSetup).ToArray();
+            State+="; resolved_insertion_features="+Json.Serialize(BoundaryFeatureInventory(Resolved.ToArray()))
+                +"; live_lookup_attempts="+Json.Serialize(LiveLookupAttempts);
+            Rebuilt=Rebuilt.Concat(Resolved).ToArray();
             RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
+            Check(RebuiltIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
+                "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
+            int ID=RebuiltIDs[0];
             var LookupAttempts=new List<string>();
             var ObservedNames=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
@@ -553,10 +549,8 @@ public sealed partial class SolidWorksCapture
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Observed boundary handle reselection",()=>
                     ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle)));
             }
-            if(RebuiltIDs.Contains(ID)) {
-                foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
-                    Lookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle",()=>Candidate.Handle));
-            }
+            foreach(var Candidate in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle",()=>Candidate.Handle));
             foreach(var Lookup in Lookups) {
                 try {
                     var Feature=Lookup.Value() as IFeature;
