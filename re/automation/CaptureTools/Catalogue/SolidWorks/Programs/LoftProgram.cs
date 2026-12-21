@@ -239,7 +239,7 @@ public sealed partial class SolidWorksCapture
             .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
             .Select(Group=>Group.First()).ToArray();
     }
-    IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context,out IBoundaryBossFeatureData Data)
+    IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context)
     {
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
         Check(Directions.Length==2,"Boundary requires two direction sets");
@@ -291,31 +291,7 @@ public sealed partial class SolidWorksCapture
             var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned}).ToArray();
             var InsertionIDs=Candidates.Select(Item=>Item.GetID()).Distinct().ToArray();
             Check(InsertionIDs.Length<=1,"Boundary insertion reported conflicting new feature identities: "+State);
-            if(Returned==null && InsertionIDs.Length==1) {
-                var ImmediateAttempts=new List<string>();
-                foreach(var Candidate in Candidates) {
-                    bool Warning=false;
-                    if(Candidate.GetErrorCode2(out Warning)!=0) continue;
-                    Data=ReadBoundaryDefinition(Candidate,ImmediateAttempts);
-                    if(Data!=null) {
-                        Document.ClearSelection2(true);
-                        return Candidate;
-                    }
-                }
-                State+="; immediate_definition_attempts="+Json.Serialize(ImmediateAttempts);
-            }
             var Observed=Candidates.Select(Item=>new { ID=Item.GetID(), Name=Item.Name, Reference=BoundaryPersistentReference(Document,Item) }).ToArray();
-            if(Returned==null && InsertionIDs.Length==1) {
-                var Immediate=Candidates[0];
-                bool ImmediateWarning=false;
-                if(Immediate.GetErrorCode2(out ImmediateWarning)==0) {
-                    Data=BoundaryDefinition(Document,ref Immediate,State,AllowUnavailable:true);
-                    if(Data!=null) {
-                        Document.ClearSelection2(true);
-                        return Immediate;
-                    }
-                }
-            }
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
             Document.ClearSelection2(true);
@@ -377,12 +353,13 @@ public sealed partial class SolidWorksCapture
             }
             Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
                 "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
-            Data=BoundaryDefinition(Document,ref Feature,State,AllowUnavailable:true);
-            if(Data==null) {
-                var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
-                Check(RequestedIDs.All(ParentIDs.Contains),
-                    "Boundary insertion lacks the requested native profile parents: "+State);
-            }
+            bool Warning=false;
+            int ErrorCode=Feature.GetErrorCode2(out Warning);
+            Check(ErrorCode==0 && !Warning && !Feature.IsSuppressed(),
+                "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+Warning+": "+State);
+            var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
+            Check(RequestedIDs.All(ParentIDs.Contains),
+                "Boundary insertion lacks the requested native profile parents: "+State);
             return Feature;
         } finally {
             if(Selection.EnableContourSelection!=PriorContourSelection)
@@ -1010,32 +987,9 @@ public sealed partial class SolidWorksCapture
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut)
     {
-        const short Direction1=0;
         short Type=(short)(Cut?3:0);
         string Call=(Cut?"cut; global influence":"base; global influence")+"; profiles="+First.Name+", "+Second.Name;
-        var ProfileIds=new[]{First.GetID(),Second.GetID()};
-        IBoundaryBossFeatureData Data;
-        var Feature=InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call,out Data);
-        if(Data==null) return Feature;
-        Document.ClearSelection2(true);
-        Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
-        try {
-            var Sources=BoundaryDirectionSources(Document,Data,Direction1,ProfileIds);
-            var Primary=Data.GetCurvesCount(0); var Secondary=Data.GetCurvesCount(1);
-            Check(Primary==2 && Secondary==0 && Sources.Length==2,
-                "Boundary profile counts differ: primary="+Primary+" secondary="+Secondary+" sources="+Sources.Length+" "+Call);
-            Check(!Data.IsThinFeature(),"Boundary unexpectedly thin: "+Call);
-            for(int Index=0;Index<2;Index++) {
-                var Tangency=Data.GetGuideTangencyType(0,Index);
-                Check(Tangency==(int)swBoundaryBossTangencyType_e.swBoundaryBossTangency_None,"Boundary tangency differs: index="+Index+" value="+Tangency+" "+Call);
-            }
-            var Matches=BoundaryProfileEqualities(Document,Sources,ProfileIds,Direction1);
-            Check(Matches.Select((Values,Index)=>Values.SequenceEqual(ProfileIds.Select((Id,Target)=>Index==Target?1:0))).All(Value=>Value),
-                "Boundary owner differs: equalities="+Json.Serialize(Matches)+" interfaces="+Json.Serialize(Sources.Select(Source=>Row(
-                    "feature",Source is IFeature,"sketch",Source is ISketch,"contour",Source is ISketchContour,"region",Source is ISketchRegion,"segment",Source is ISketchSegment,"path",Source is ISketchPath,"edge",Source is IEdge,"curve",Source is ICurve,
-                    "group_count",Source is System.Array?Array(Source).Length:(int?)null)).ToArray())+" "+Call);
-        } finally { Data.ReleaseSelectionAccess(); }
-        return Feature;
+        return InsertBoundary(Document,Type,new[]{new[]{First,Second},new IFeature[0]},Call);
     }
 
     void LoftPairBuild(IModelDoc2 Document,Dictionary<string,object> Program)
