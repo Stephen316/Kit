@@ -92,6 +92,20 @@ public sealed partial class SolidWorksCapture
 
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
+        try {
+            foreach(var Candidate in BoundaryFeatureHandles(Document)) {
+                try {
+                    if(Candidate.GetID()!=ID || Candidate.GetTypeName2()!=FeatureType || ReferenceEquals(Candidate,Feature)) continue;
+                    Attempts.Add("Feature enumeration: matched native feature identity");
+                    Data=ReadBoundaryDefinition(Candidate,Attempts);
+                    if(Data!=null) { Feature=Candidate; return Data; }
+                } catch(COMException LookupError) {
+                    Attempts.Add("Feature enumeration candidate: "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
+                }
+            }
+        } catch(COMException LookupError) {
+            Attempts.Add("Feature enumeration: "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
+        }
         var Part=NativeCast<IPartDoc>(Document);
         foreach(var Lookup in BoundaryFeatureLookups(Part,ID,Feature.Name)) {
             try {
@@ -147,9 +161,13 @@ public sealed partial class SolidWorksCapture
         Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
         return Data;
     }
+    static IEnumerable<IFeature> BoundaryFeatureHandles(IModelDoc2 Document)
+    {
+        return Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>());
+    }
     static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document)
     {
-        return Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>())
+        return BoundaryFeatureHandles(Document)
             .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
             .Select(Group=>Group.First()).ToArray();
     }
