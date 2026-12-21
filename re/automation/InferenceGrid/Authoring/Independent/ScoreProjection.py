@@ -13,7 +13,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from ExposureStore import ExposureStore
-from ParentContrasts import check_training, design_record, projection_build, projection_review, replay_case, score_pairs, rule_pins
+from ParentContrasts import bind_training, check_training, design_record, projection_build, projection_review, replay_case, score_pairs, rule_pins
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from ScalarExposure import CheckHistory, Checkpoint
 
@@ -120,6 +120,32 @@ def publish_score(path, report, store, tokens, verify):
             os.link(staged, path)
 
 
+def replay_originals(record, reader):
+    training = record["training"]
+    fresh = bind_training(record, reader, Path(training["store"]))
+    Require(Digest(fresh) == Digest(training), "original projection replay differs from reservation")
+    originals = fresh["originals"]
+    return dict(status="matched_frozen_controls", scope="exposed_projection_inputs",
+                training_sha256=Digest(fresh), saves=len(originals),
+                recipes=len({row["case"] for row in originals.values()}),
+                recovered_input_lists=sum(len(row["recovered"]) for row in originals.values()),
+                preserved_input_lists=sum(len(row["preserved"]) for row in originals.values()))
+
+
+def check_original_pins(training):
+    Load(Path(training["catalogue"]), training["catalogue_sha256"])
+    for location, pin in training["manifests"].items():
+        manifest = Path(location)
+        reports = Load(manifest, pin)["reports"]
+        for name, report_pin in reports.items():
+            root = manifest.parent / name
+            report = Load(root / "structure.json", report_pin)
+            for row in report["archives"]:
+                file = root / row["file"]
+                Require(file.resolve(strict=True) == file and sha256(file.read_bytes()).hexdigest() == row["sha256"],
+                        "original projection archive changed")
+
+
 def score(args, store):
     owner = Load(args.owner, args.owner_sha256)
     Require(set(owner) == {"admission", "completion"}, "expected the pinned admission and controller completion")
@@ -158,6 +184,7 @@ def score(args, store):
     review = projection_review(cases, results)
     Require(review["candidate_rules"]["archive_scopes"] == record["training"]["archive_scopes"],
             "projection archive version differs from training")
+    regression = replay_originals(record, reader)
     Clean(reader, record["reader_revision"])
     Clean(capture, admission["capture_revision"])
     Require(exclusions(args.catalogue, args.catalogue_sha256, record["training"]) == seen,
@@ -169,6 +196,7 @@ def score(args, store):
                 "capture sources changed during scoring")
         Require(all(record[k] == v for k, v in rule_pins().items()), "scoring sources changed")
         check_training(store, record)
+        check_original_pins(record["training"])
         store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)
         store.CheckOwner("projection", designs + tokens, baseline)
         completed(Path(admission["run"]) / "Store", owner["completion"], job)
@@ -177,7 +205,7 @@ def score(args, store):
     report = dict(source_pins=source_pin, completion=owner["completion"], scope="reserved_comparison", publication=False,
                   native_acceptance="not_established", owner_sha256=args.owner_sha256,
                   catalogue_sha256=args.catalogue_sha256, baseline=baseline, frozen=frozen,
-                  cases=cases, pair_scores=results, projection_review=review)
+                  cases=cases, pair_scores=results, projection_review=review, original_replay=regression)
     publish_score(args.output, report, store, tokens, verify_publication)
 
 

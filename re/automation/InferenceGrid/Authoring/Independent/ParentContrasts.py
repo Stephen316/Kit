@@ -762,6 +762,7 @@ def bind_training(manifest, reader, database):
     tokens = set()
     covered = set()
     regressions = {}
+    originals = {}
     for location, digest in sorted(spec["manifests"].items()):
         parent = Path(location)
         Require(parent.resolve(strict=True) == parent, "expected absolute training manifest")
@@ -773,6 +774,14 @@ def bind_training(manifest, reader, database):
             case = read_case(parent.parent / name, report_pin, seen)
             Require(case["recipe_sha256"] == expected[name], "training program differs")
             cases[name] = case
+            for file, (archive, _) in case["saves"].items():
+                replay = case["typed_traces"][file]["neutral_replay"]
+                Require(replay["status"] == "matched", "original projection replay held")
+                proof = dict(case=name, file=file, report_sha256=report_pin,
+                             strict_sha256=replay["strict_sha256"], candidate_sha256=replay["candidate_sha256"],
+                             recovered=replay["recovered"],
+                             preserved=sorted(k for k, v in replay["before"].items() if v["status"] == "read"))
+                Require(originals.setdefault(archive, proof) == proof, "conflicting original projection save")
             covered.add(name)
             tokens.update("archive:" + row[0] for row in case["saves"].values())
             tokens.update("resolved:" + value for value in case["resolved"].values())
@@ -792,7 +801,7 @@ def bind_training(manifest, reader, database):
     Require(all(len(scope) == 1 and scope == scopes[0] for scope in scopes), "mixed training archive versions")
     return dict(application_build=build, archive_scopes=scopes[0], store=str(database), registry=str(path.parents[2]), catalogue=str(path), catalogue_sha256=pin,
                 checkpoint=Load(path, pin)["exposure_checkpoint"], manifests=spec["manifests"],
-                tokens=sorted(tokens), regressions=regressions)
+                tokens=sorted(tokens), regressions=regressions, originals=originals)
 
 
 def check_training(store, record):
