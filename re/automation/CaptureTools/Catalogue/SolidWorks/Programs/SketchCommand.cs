@@ -30,11 +30,13 @@ public sealed partial class SolidWorksCapture
     {
         public readonly IFeature Owner;
         public readonly SketchCommandSegment[] Segments;
+        public readonly bool GraphicsPicked;
 
-        public SketchCommandRoster(IFeature Owner,SketchCommandSegment[] Segments)
+        public SketchCommandRoster(IFeature Owner,SketchCommandSegment[] Segments,bool GraphicsPicked)
         {
             this.Owner=Owner;
             this.Segments=Segments;
+            this.GraphicsPicked=GraphicsPicked;
         }
     }
 
@@ -164,6 +166,7 @@ public sealed partial class SolidWorksCapture
             "user_control",app.UserControl,"background_control",app.UserControlBackground,
             "frame_state",app.FrameState,"view_frame_state",View.FrameState,"view_handle",View.GetViewHWndx64(),
             "graphics_update",View.EnableGraphicsUpdate,"add_to_db",Document.SketchManager.AddToDB,
+            "graphics_picked",Roster.GraphicsPicked,
             "segments",Actual);
     }
 
@@ -225,30 +228,47 @@ public sealed partial class SolidWorksCapture
         var View=Document.IActiveView;
         Check(View!=null,"Reopened sketch requires an active model view");
         View.Activate();
+        Document.SetPickMode();
+        Check(Manager.ActiveSketch!=null && app.IsSame(NativeCast<IFeature>(Manager.ActiveSketch),NativeCast<IFeature>(Current))==(int)swObjectEquality.swObjectSame,
+            "Default selection mode changed the active sketch");
         Document.ClearSelection2(true);
-        View.GraphicsRedraw(null);
+        Document.ViewZoomtofit2();
+        View.GraphicsRedraw(new int[0]);
         var Selection=(ISelectionMgr)Document.SelectionManager;
+        for(int Index=0;Index<Resolved.Length;Index++)
+            Identities[Index].PickPoint=SketchSegmentPickPoint(Resolved[Index]);
+        var ModelPoints=Identities.Select(Identity=>Identity.PickPoint==null?null:Current.Is3D()?Identity.PickPoint:
+            Transform(Identity.PickPoint,Current.ModelToSketchTransform.IInverse())).ToArray();
+        bool GraphicsPicked=ModelPoints.All(Point=>Point!=null);
+        if(GraphicsPicked) {
+            for(int Index=0;Index<Resolved.Length;Index++) {
+                var Point=ModelPoints[Index];
+                if(!Document.Extension.SelectByID2("","SKETCHSEGMENT",Point[0],Point[1],Point[2],Index!=0,0,null,
+                    (int)swSelectOption_e.swSelectOptionDefault)
+                    || !MatchesSketchCommandSelection(Selection,Index+1,Identities[Index],SketchName)) {
+                    GraphicsPicked=false;
+                    break;
+                }
+            }
+        }
+        if(!GraphicsPicked) Document.ClearSelection2(true);
         for(int Index=0;Index<Resolved.Length;Index++) {
             var Segment=Resolved[Index];
             string Name=Segment.GetName();
             Check(!String.IsNullOrEmpty(Name),"Command sketch segment has no selection name");
-            Identities[Index].PickPoint=SketchSegmentPickPoint(Segment);
             var Point=Identities[Index].PickPoint;
-            var ModelPoint=Point==null?null:Current.Is3D()?Point:Transform(Point,Current.ModelToSketchTransform.IInverse());
-            var Data=Selection.CreateSelectData();
-            Check(Data!=null,"Create command segment selection data: "+Name);
-            Data.Mark=0;
-            if(ModelPoint!=null) {
-                Data.X=ModelPoint[0]; Data.Y=ModelPoint[1]; Data.Z=ModelPoint[2];
+            var ModelPoint=ModelPoints[Index];
+            if(!GraphicsPicked) {
+                var Data=Selection.CreateSelectData();
+                Check(Data!=null,"Create command segment selection data: "+Name);
+                Data.Mark=0;
+                if(ModelPoint!=null) {
+                    Data.X=ModelPoint[0]; Data.Y=ModelPoint[1]; Data.Z=ModelPoint[2];
+                }
+                Check(Segment.Select4(Index!=0,Data),"Select command sketch segment with native pick data: "+Name);
+                Check(MatchesSketchCommandSelection(Selection,Index+1,Identities[Index],SketchName),
+                    "Command sketch segment selection identity differs: "+Name);
             }
-            Check(Segment.Select4(Index!=0,Data),"Select command sketch segment with native pick data: "+Name);
-            var Selected=Selection.GetSelectedObject6(Index+1,-1) as ISketchSegment;
-            Check(Selection.GetSelectedObjectCount2(-1)==Index+1
-                && Selection.GetSelectedObjectMark(Index+1)==0
-                && Selected!=null && Selected.GetType()==Identities[Index].Type
-                && Json.Serialize(Selected.GetID())==Identities[Index].Id
-                && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName,
-                "Command sketch segment selection identity differs: "+Name);
             if(Point!=null) {
                 var ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
                 if(!SketchCommandPointMatches(ActualPoint,Point)) {
@@ -260,6 +280,16 @@ public sealed partial class SolidWorksCapture
                     +" expected="+Json.Serialize(Point)+" actual="+Json.Serialize(ActualPoint));
             }
         }
-        return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities);
+        return new SketchCommandRoster(NativeCast<IFeature>(Current),Identities,GraphicsPicked);
+    }
+
+    static bool MatchesSketchCommandSelection(ISelectionMgr Selection,int Index,SketchCommandSegment Identity,string SketchName)
+    {
+        if(Selection.GetSelectedObjectCount2(-1)!=Index || Selection.GetSelectedObjectMark(Index)!=0
+            || Selection.GetSelectedObjectType3(Index,-1)!=(int)swSelectType_e.swSelSKETCHSEGS) return false;
+        var Selected=Selection.GetSelectedObject6(Index,-1) as ISketchSegment;
+        return Selected!=null && Selected.GetType()==Identity.Type
+            && Json.Serialize(Selected.GetID())==Identity.Id
+            && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName;
     }
 }
