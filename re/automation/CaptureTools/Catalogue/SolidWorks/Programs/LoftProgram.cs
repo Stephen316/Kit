@@ -107,7 +107,7 @@ public sealed partial class SolidWorksCapture
         CandidateName=Feature.GetNameForSelection(out CandidateType);
         return CandidateName==Name && CandidateType==Type;
     }
-    static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null,Tuple<object,Tuple<string,string,int>> CapturedSelection=null)
+    static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null,Tuple<object,Tuple<string,string,int>> CapturedSelection=null,BoundaryFeatureObservation[] Inventory=null)
     {
         Attempts=Attempts??new List<string>();
         object Selected=CapturedSelection==null?null:CapturedSelection.Item1;
@@ -139,7 +139,7 @@ public sealed partial class SolidWorksCapture
                     } catch(COMException Error) { Attempts.Add("Selected boundary name lookup: "+Error.Message); }
                 }
                 var Matches=new List<BoundaryFeatureObservation>();
-                foreach(var Candidate in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)
+                foreach(var Candidate in (Inventory??BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false))
                     .Where(Item=>IsBoundaryType(Item.Type)).GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
                     try {
                         if(BoundaryFeatureMatchesSpecification(Selection,Candidate.Handle,Name,Type,SelectionType))
@@ -666,12 +666,21 @@ public sealed partial class SolidWorksCapture
             }
             var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            bool AfterComplete;
+            var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType);
+            Added=ImmediateLast.Concat(After).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            bool CompleteDelta=BeforeComplete && AfterComplete;
+            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+            bool UniqueDelta=CompleteDelta && Boundaries.Select(Item=>Item.ID).Distinct().Count()==1
+                && Boundaries.All(Item=>Item.Type==ExpectedType);
             bool RecoverFromSelection=ReturnObservation==null;
             if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
                     try {
-                        var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value),SelectionAttempts,true);
+                        var Handle=UniqueDelta?Captured.Value.Item1 as IFeature
+                            :SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value,After);
+                        var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
                         if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
                             ImmediateSelected.Add(Selected);
                         }
@@ -679,12 +688,7 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
                 }
             }
-            bool AfterComplete;
-            Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
-                .Where(Item=>!Before.Contains(Item.ID)).ToArray();
-            bool CompleteDelta=BeforeComplete && AfterComplete;
-            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
-            if(RecoverFromSelection) {
+            if(RecoverFromSelection && !UniqueDelta) {
                 foreach(var Captured in CapturedSelections) {
                     var Face=Captured.Value.Item1 as IFace2;
                     if(Face==null) continue;
@@ -710,6 +714,7 @@ public sealed partial class SolidWorksCapture
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
             string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
                 +"; complete_inventory_delta="+CompleteDelta
+                +"; unique_inventory_delta="+UniqueDelta
                 +"; selection_recovery="+RecoverFromSelection
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
