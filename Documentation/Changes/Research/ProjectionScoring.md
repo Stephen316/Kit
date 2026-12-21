@@ -1,6 +1,6 @@
 # Compare reserved projection pairs
 
-Use the [version 2 reservation](ProjectionReservations.md) and its original
+Use the [version 3 reservation](ProjectionReservations.md) and its original
 evidence store. Keep the approved capture checkout separate from the
 training registry. The capture checkout must register the reserved rows
 and written specifications at a clean revision. Use only a supervised,
@@ -32,13 +32,14 @@ describe the checked snapshot only. The scalar ledger excludes exact archive
 hashes. Resaved stream detection extends only to tokens in the shared store.
 The command cannot establish that all training streams were indexed.
 
-Read `pair_scores` in both this report and the training comparison. Only
-the support field can match, and only when both repeated saves of both
-selections match the native parent through completed typed records.
-The curve source remains held. A successful command can report holds.
+Read `pair_scores` in both this report and the training comparison. Each
+selected edge requires agreement across both saves of both selections.
+Inspect missing and extra parents even for a match. See the [curve source
+comparison](CurveSource.md) for the version 3 results and limitations.
+A successful command can report holds.
 Neither output publishes a reader rule or attests native acceptance.
 
-The two training manifests reproduced all earlier comparison fields across
+Before version 3, the two training manifests reproduced all earlier comparison fields across
 18 saves. Both support pairs matched and both curve pairs stayed held.
 A disposable process replay used the four reserved design IDs with a
 synthetic verification boundary, substituted recipe pins and retained

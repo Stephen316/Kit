@@ -11,7 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from ExposureStore import ExposureStore
-from ParentContrasts import design_record, replay_case, score_pairs, support_rule_pin
+from ParentContrasts import design_record, replay_case, score_pairs, rule_pins
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from ScalarExposure import CheckHistory, Checkpoint
 
@@ -123,7 +123,7 @@ def score(args, store):
     results = score_pairs(cases, record["pairs"])
     Clean(reader, record["reader_revision"])
     Clean(capture, admission["capture_revision"])
-    Require(record["support_rule_sha256"] == support_rule_pin() and exclusions(args.catalogue, args.catalogue_sha256) == seen,
+    Require(all(record[k] == v for k, v in rule_pins().items()) and exclusions(args.catalogue, args.catalogue_sha256) == seen,
             "support rule or training history changed")
     check_conflicts()
     store.CheckOwner("projection-cohort", [baseline], args.owner_sha256)

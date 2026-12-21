@@ -284,3 +284,4 @@ Verify [pierce definition operands](../../Changes/Research/Supervisor/Runtime/Pi
 Check [sketch and sweep evidence](../../Changes/Research/Supervisor/Runtime/SketchAndSweepEvidence.md) for a [shared tangent point](../../Gotchas/Research/Supervisor/Runtime/SharedTangentPoint.md).
 Review [recovery evidence](../../Changes/Research/RecoveryEvidence.md) for [missing witnesses and sweep picks](../../Gotchas/Research/RecoveryEvidence.md).
 Use [parent contrasts](../../Changes/Research/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
+Check the [curve source candidate](../../Changes/Research/CurveSource.md) separately from the remaining parent differences.

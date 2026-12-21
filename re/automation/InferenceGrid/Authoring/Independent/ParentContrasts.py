@@ -6,8 +6,11 @@ from pathlib import Path
 import sys
 
 
-def support_rule_pin():
-    return sha256(Path(__file__).with_name("TypedSupports.py").read_bytes()).hexdigest()
+def rule_pins():
+    return {key: sha256(Path(__file__).with_name(file).read_bytes()).hexdigest()
+            for key, file in (("support_rule_sha256", "TypedSupports.py"),
+                              ("comparison_sha256", "ParentContrasts.py"),
+                              ("scoring_sha256", "ScoreProjection.py"))}
 
 
 def differences(a, b, path=()):
@@ -135,9 +138,19 @@ def replay_case(name, report, sources):
                 raise ValueError("expected one timeline support and both typed names")
             candidate[owner] = [row["plane"]]
             row["matches_native"] = candidate[owner] == native.get(owner)
-        observations.append((native, decoded, candidate))
+        with_source = candidate.copy()
+        source = trace.get("curve_source")
+        if source:
+            owner, sketch = source["owner"], source["source"]
+            Require(owner in decoded and sketch in decoded, "curve source absent from timeline")
+            with_source[owner] = sorted(set(decoded[owner]) | {sketch})
+            measured = set(native.get(owner, []))
+            source["matches_native"] = measured.intersection(trace["supports"]) == {sketch}
+            source["missing_parents"] = sorted(measured - set(with_source[owner]))
+            source["extra_parents"] = sorted(set(with_source[owner]) - measured)
+        observations.append((native, decoded, candidate, with_source))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
-    return dict(native=native, decoded=decoded, support_candidate=candidate, typed_traces=traces)
+    return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source, typed_traces=traces)
 
 
 def score_pairs(cases, pairs):
@@ -159,12 +172,16 @@ def score_pairs(cases, pairs):
             if support:
                 Require(native == [target], "ambiguous measured support")
             for file, trace in case["typed_traces"].items():
-                row = trace["supports"].get(owner)
+                row = trace["supports"].get(owner) if support else trace.get("curve_source")
+                field = "plane" if support else "source"
+                candidate = case["support_candidate" if support else "source_candidate"].get(owner)
                 checks.append(dict(case=name, file=file, expected=target,
                                    baseline=case["decoded"].get(owner),
-                                   candidate=case["support_candidate"].get(owner),
-                                   matched=bool(support and row and row["matches_native"] and row["plane"] == target)))
-        results.append(dict(cases=[left, right], owner=owner, field="support" if support else "curve_source",
+                                   candidate=candidate, missing_parents=sorted(set(native) - set(candidate or [])),
+                                   extra_parents=sorted(set(candidate or []) - set(native)),
+                                   matched=bool(row and (support or row["owner"] == owner)
+                                                and row["matches_native"] and row[field] == target)))
+        results.append(dict(cases=[left, right], owner=owner, scope="selected_edge_only", field="support" if support else "curve_source",
                             checks=checks, status="matched" if len(checks) == 4 and all(c["matched"] for c in checks)
                             else "held"))
     return results
@@ -316,7 +333,7 @@ def design_record(designs_path, manifest):
             (path[1] == "setup" and path[3] == "plane" and choices[before]["kind"] == "plane" and
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
-    record = dict(projection_version=2, support_rule_sha256=support_rule_pin(), reader_revision=manifest["reader_revision"],
+    record = dict(projection_version=3, **rule_pins(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
     return record, tokens
@@ -364,7 +381,7 @@ def main():
     if args.reserve_designs:
         sys.path.append(str(Path(__file__).resolve().parent.parent))
         return reserve_designs(args, manifest, root)
-    rule_pin = support_rule_pin()
+    pins = rule_pins()
     sys.path.insert(0, str(root / "src"))
     import convert
     Require(Path(convert.__file__).resolve().is_relative_to(root / "src"), "unexpected reader")
@@ -381,16 +398,18 @@ def main():
         cases[name] = case
     switches = list(contrasts(cases))
     replay = {name: dict(case, decoded=case["support_candidate"]) for name, case in cases.items()}
+    sources = {name: dict(case, decoded=case["source_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
     pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
              and s["input_path"][:3] == ("options", "program", "operation")
              and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
              and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
     Clean(root, revision)
-    Require(rule_pin == support_rule_pin(), "support rule changed during replay")
-    WriteNew(args.output, dict(support_rule_sha256=rule_pin, scope="training_only", publication=False, reader_revision=revision,
+    Require(pins == rule_pins(), "support rule changed during replay")
+    WriteNew(args.output, dict(**pins, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
-                               support_switches=list(contrasts(replay)), pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
+                               support_switches=list(contrasts(replay)), source_switches=list(contrasts(sources)),
+                               pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":
