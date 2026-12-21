@@ -501,6 +501,9 @@ public sealed partial class SolidWorksCapture
                 foreach(var Name in Group.Select(Item=>Item.Name).Where(Name=>!String.IsNullOrEmpty(Name)).Distinct())
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection: "+Name,()=>
                         ReselectBoundaryFeature(Document,Selection,Name,"BODYFEATURE")));
+                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
+                        ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle)));
                 foreach(var Lookup in LiveLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
@@ -515,6 +518,8 @@ public sealed partial class SolidWorksCapture
                         }
                     } catch(COMException Error) {
                         LiveLookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                    } catch(InvalidComObjectException Error) {
+                        LiveLookupAttempts.Add(Lookup.Key+": "+Error.Message);
                     }
                 }
             }
@@ -525,6 +530,8 @@ public sealed partial class SolidWorksCapture
             Check(RebuiltIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=RebuiltIDs[0];
+            Check(!ReturnedID.HasValue || ReturnedID.Value==ID,
+                "Boundary insertion return and rebuilt feature identities differ: "+State);
             var LookupAttempts=new List<string>();
             var ObservedNames=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
