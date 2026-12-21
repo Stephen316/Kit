@@ -44,9 +44,12 @@ def RunBatchJob(SessionPath, HostPath):
     CaseRecord = read_json_input(SessionPath, PacketValue["inputs"]["cases"])
     if (
         not isinstance(CaseRecord, dict)
-        or set(CaseRecord) != ({"schema_version", "samples", "host_sha256"} if CaseRecord.get("schema_version") == 2 else {"schema_version", "samples"})
-        or type(CaseRecord["schema_version"]) is not int
-        or CaseRecord["schema_version"] not in (1, 2)
+        or type(CaseRecord.get("schema_version")) is not int
+        or set(CaseRecord) != {
+            1: {"schema_version", "samples"},
+            2: {"schema_version", "samples", "host_sha256"},
+            3: {"schema_version", "samples", "host_sha256", "projection"},
+        }.get(CaseRecord["schema_version"])
         or not isinstance(CaseRecord["samples"], list)
         or not 1 <= len(CaseRecord["samples"]) <= KSolidBatchCases
         or digest(CaseRecord) != JobValue["options"]["cases_sha256"]
@@ -66,15 +69,19 @@ def RunBatchJob(SessionPath, HostPath):
     SourcePins = ReadSolidPins(JobValue["tool_version"])
     WorkPath = SessionPath / "work"
     HostValue = read_record(HostPath)
-    if CaseRecord["schema_version"] == 2:
+    if CaseRecord["schema_version"] in (2, 3):
         if (digest(HostValue) != CaseRecord["host_sha256"] or "desktop_workers" in HostValue
                 or HostValue.get("verification_mode") != "fresh_process"):
             raise ValueError("scheduled document host differs or is not fresh-process")
     elif any(s["case"].get("document_kind", "part") != "part" for s in Samples):
         raise ValueError("document capture requires a host pin")
+    if CaseRecord["schema_version"] == 3 and set(HostValue) - {
+        "verification_mode", "executable", "interop_assembly", "phase_seconds", "native_environment", "capture_startup_profile"
+    }:
+        raise ValueError("unexpected private projection host settings")
     Sources = RestoreParents(SessionPath, PacketValue, Samples, SourcePins)
     OutputPath = MakeNativePath(SessionPath, HostPath)
-    if CaseRecord["schema_version"] == 2 and JobValue["max_attempts"] == 1:
+    if CaseRecord["schema_version"] in (2, 3) and JobValue["max_attempts"] == 1:
         write_private(OutputPath.parent / "Attempt.json", {
             "session": SessionPath.name, "fingerprint": Execution["fingerprint"],
             "generation": PacketValue.get("generation"), "attempt": PacketValue.get("attempt"),
@@ -95,6 +102,10 @@ def RunBatchJob(SessionPath, HostPath):
             life = OwnSolidRoutine(HostPath.parent, Path(__file__).resolve().parents[4],
                                    HostPath, JobValue["tool_version"])
         with life:
+            if CaseRecord["schema_version"] == 3:
+                from InferenceGrid.Authoring.Independent.StageProjection import admit_attempt
+
+                admit_attempt(HostPath, PacketValue, CaseRecord)
             Reports = RunSolidBatch(
                 [Sample["case"] for Sample in Samples],
                 OutputPath,

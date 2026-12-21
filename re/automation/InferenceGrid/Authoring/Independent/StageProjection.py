@@ -101,7 +101,7 @@ def schedule(admission, record, recipes, cases, host):
             and host["verification_mode"] == "fresh_process" and digest(host) == admission["host_sha256"],
             "expected the pinned fresh-process host")
     names = sorted(record["programs"])
-    Require(0 < len(names) <= KSolidBatchCases and [case["recipe"] for case in cases] == names,
+    Require(len(names) == 4 <= KSolidBatchCases and [case["recipe"] for case in cases] == names,
             "compiled cohort differs from reservation")
     pins = {row["id"]: descriptor(row)["written_recipe_sha256"] for row in recipes}
     samples = []
@@ -114,7 +114,9 @@ def schedule(admission, record, recipes, cases, host):
                 and Digest(program) == record["programs"][name], "compiled projection program changed")
         samples.append(dict(sample="solidworks:" + digest(case)[:16], case=case))
     Require(len({row["sample"] for row in samples}) == len(names), "repeated sample identity")
-    payload = dict(schema_version=2, samples=samples, host_sha256=digest(host))
+    payload = dict(schema_version=3, samples=samples, host_sha256=digest(host),
+                   projection=dict(baseline=admission["baseline"], store=record["training"]["store"],
+                                   run=admission["run"]))
     job = BatchCapture(payload, digest(admission), admission["capture_revision"], RESOURCE, 1, {})
     return dict(job=specification(job), payload=payload)
 
@@ -126,17 +128,61 @@ def stage(run, plan, store, baseline):
     with Ledger(path) as ledger:
         resources = list(map(tuple, ledger.db.execute("SELECT name,available,capacity FROM resources")))
         Require(resources == [(RESOURCE, 0, 1)], "private controller must have one disabled capture resource")
-        jobs = list(ledger.db.execute("SELECT id,definition,state,attempts FROM jobs"))
+        jobs = list(ledger.db.execute("SELECT id,definition,state,attempts,generation FROM jobs"))
         Require(not jobs or (len(jobs) == 1 and jobs[0]["id"] == job["id"]
                 and json.loads(jobs[0]["definition"]) == job and jobs[0]["state"] == "waiting_application"
-                and jobs[0]["attempts"] == 0),
+                and jobs[0]["attempts"] == 0 and jobs[0]["generation"] == 1),
                 "controller already contains different or active work")
+        Require(not ledger.db.execute("SELECT 1 FROM attempts LIMIT 1").fetchone(),
+                "private controller has previous attempts")
         BindGrid(ledger, job["inputs"]["cases"], ledger.objects.put_record(plan["payload"]))
         Require(not store.Reserve("projection-job", [baseline], digest(job)),
                 "a different capture job already owns this reservation")
         ledger.submit(job)
         state, = ledger.db.execute("SELECT state FROM jobs WHERE id=?", (job["id"],)).fetchone()
         Require(state == "waiting_application", "capture was not held")
+
+
+def admit_attempt(host, packet, payload):
+    import sqlite3
+    import time
+
+    binding = payload["projection"]
+    run = Path(binding["run"])
+    database = Path(binding["store"])
+    job = packet["job"]
+    baseline = binding["baseline"]
+    ledger = run / "Store/ledger.sqlite3"
+    Require(run.resolve(strict=True) == run and host == run / "SolidWorksHost.json"
+            and ledger.resolve(strict=True) == ledger and database.resolve(strict=True) == database
+            and database.is_file() and len(payload["samples"]) == 4
+            and job["max_attempts"] == packet["generation"] == packet["attempt"] == 1,
+            "invalid private projection attempt")
+    with closing(ExposureStore(database)) as store:
+        store.db.execute("BEGIN IMMEDIATE")
+        record = store.Frozen(baseline)
+        names = [s["case"]["recipe"] for s in payload["samples"]]
+        Require(record["projection_version"] == 7 and names == sorted(record["programs"]),
+                "private projection roster changed")
+        store.CheckOwner("projection-job", [baseline], digest(job))
+        store.CheckOwner("projection", record["shape_tokens"] + ["recipe:" + n for n in names], baseline)
+        check_training(store, record)
+        with closing(sqlite3.connect(ledger.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+            row, = db.execute("SELECT * FROM jobs")
+            attempt, = db.execute("SELECT * FROM attempts")
+            Require(row["state"] == "running" and row["active_attempt"] == attempt["id"]
+                    and row["id"] == job["id"] == attempt["job_id"]
+                    and row["definition_hash"] == digest(job) and attempt["ended"] is None
+                    and row["fingerprint"] == attempt["fingerprint"] == packet["fingerprint"]
+                    and row["generation"] == row["attempts"] == attempt["generation"] == attempt["number"] == 1
+                    and min(row["lease_until"], row["deadline"]) > time.time(),
+                    "private projection lease or attempt changed")
+            cursor = store.db.execute("INSERT OR IGNORE INTO exposure VALUES ('projection-launch', ?, ?)",
+                                      (baseline, packet["fingerprint"]))
+            Require(cursor.rowcount == 1, "private projection launch already consumed")
+            store.db.commit()
 
 
 def prepare(args, store):

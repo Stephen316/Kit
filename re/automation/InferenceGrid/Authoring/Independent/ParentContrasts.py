@@ -736,7 +736,7 @@ def design_record(designs_path, manifest):
              operation["setup"][path[2]]["name"] in {v["name"] for v in operation["selections"] if v["kind"] == "feature"})
         ), "expected a selected source or its support to switch")
     registration = manifest.get("registration_sha256")
-    record = dict(projection_version=6, registration_sha256=registration,
+    record = dict(projection_version=7, shape_tokens=sorted("shape:" + v for _, v in shapes), registration_sha256=registration,
                   capture_dependencies_sha256=capture_dependencies(registration),
                   training=manifest["training"], **rule_pins(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
@@ -805,13 +805,13 @@ def bind_training(manifest, reader, database):
 
 
 def check_training(store, record):
-    from ScalarExposure import CheckHistory
+    from ScoreProjection import exclusions
     from RegistryQualification import Require
 
     training = record["training"]
     database = Path(store.db.execute("PRAGMA database_list").fetchone()[2])
     Require(database.resolve(strict=True) == Path(training["store"]), "projection store differs")
-    CheckHistory(Path(training["catalogue"]), {"exposure_checkpoint": training["checkpoint"]})
+    exclusions(Path(training["catalogue"]), training["catalogue_sha256"], training)
     store.CheckOwner("projection", training["tokens"], "training")
 
 

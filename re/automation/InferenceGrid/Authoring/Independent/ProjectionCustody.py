@@ -18,8 +18,13 @@ def completed(controller, completion, job):
     Require(path.resolve(strict=True) == path, "redirected controller")
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
         db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
         row, = db.execute("SELECT * FROM jobs")
-    Require(row["id"] == job["id"] == completion["id"] and row["state"] == "completed"
+        attempt, = db.execute("SELECT * FROM attempts")
+    Require(row["generation"] == attempt["generation"] == attempt["number"] == 1
+            and attempt["job_id"] == job["id"] and attempt["ended"] is not None
+            and attempt["receipt"] == row["receipt"] and attempt["fingerprint"] == row["fingerprint"]
+            and row["id"] == job["id"] == completion["id"] and row["state"] == "completed"
             and row["attempts"] == 1 and row["definition_hash"] == digest(job)
             and digest(json.loads(row["definition"])) == digest(job)
             and digest(json.loads(row["snapshot"])) == completion["fingerprint"]
@@ -111,7 +116,7 @@ def interrupted(controller, completion, plan, store, identities):
             and all(row[k] == completion[k] for k in ("id", "state", "attempts", "receipt", "result", "fingerprint", "generation"))
             and receipt["receipt_version"] == 1 and receipt["snapshot"]["definition_hash"] == digest(job)
             and row["id"] == job["id"] == receipt["job_id"] == attempt["job_id"]
-            and row["generation"] == receipt["generation"] == attempt["generation"]
+            and row["generation"] == receipt["generation"] == attempt["generation"] == 1
             and row["attempts"] == receipt["attempt"] == attempt["number"] == 1
             and row["receipt"] == attempt["receipt"] and receipt["execution_id"] == attempt["id"]
             and attempt["ended"] is not None and receipt["outcome"] == attempt["outcome"]
@@ -201,6 +206,8 @@ def read_cohort(owner, capture, record, recipes, store, verify, identities):
     payload = json.loads(Object(controller, snapshot["inputs"]["cases"]["sha256"]))
     plan = schedule(admission, record, recipes, [s["case"] for s in payload["samples"]], Load(run / "SolidWorksHost.json"))
     store.CheckOwner("projection-job", [admission["baseline"]], digest(plan["job"]))
+    if completion.get("state") not in ("failed", "rejected"):
+        store.CheckOwner("projection-launch", [admission["baseline"]], completion["fingerprint"])
     if completion.get("state") in ("failed", "rejected"):
         projection_sources(capture, admission["capture_revision"], record)
         interrupted(controller, completion, plan, store, identities)
