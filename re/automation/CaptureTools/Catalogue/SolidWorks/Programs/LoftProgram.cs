@@ -918,7 +918,7 @@ public sealed partial class SolidWorksCapture
             return Added;
         } finally { Selection.ResumeSelectionList2(Added); }
     }
-    bool SelectNetBlendProfile(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,bool Append,int Mark,out Tuple<double[],double[]> PickPoint)
+    bool SelectNetBlendProfile(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,bool Append,int Mark,List<string> Diagnostics,out Tuple<double[],double[]> PickPoint)
     {
         PickPoint=null;
         int Before=Selection.GetSelectedObjectCount2(-1);
@@ -995,17 +995,20 @@ public sealed partial class SolidWorksCapture
                 }
                 if(Selected && ModelPoint!=null) {
                     int Slot=Before+1;
-                    if(Selection.GetSelectedObject6(Slot,-1) is ISketchSegment) {
-                        if(!SketchCommandPointMatches(SketchCommandPickPoint(Selection,Sketch,Slot),SketchPoint))
-                            Selected=Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2])
-                                && SketchCommandPointMatches(SketchCommandPickPoint(Selection,Sketch,Slot),SketchPoint);
-                    } else Selected=Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]);
+                    int Kind=Selection.GetSelectedObjectType3(Slot,-1);
+                    var Source=Selection.GetSelectedObject6(Slot,-1);
+                    bool SketchGeometry=Source is ISketchSegment || Source is ISketchContour || Source is ISketchRegion || Source is ISketchPath
+                        || Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS
+                        || Kind==(int)swSelectType_e.swSelSKETCHCONTOUR || Kind==(int)swSelectType_e.swSelSKETCHREGION;
+                    var Expected=SketchGeometry?SketchPoint:ModelPoint;
+                    Selected=SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected)
+                        || (Selection.SetSelectionPoint2(Slot,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2])
+                            && SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected));
+                    if(Selected) PickPoint=Tuple.Create(ModelPoint,Expected);
+                    else Diagnostics.Add("Boundary pick point differs: mark="+Mark+" type="+Kind
+                        +" expected="+Json.Serialize(Expected)+" observed="+Json.Serialize(NetBlendPickPoint(Selection,Slot)));
                 }
-                if(Selected) {
-                    if(ModelPoint!=null)
-                        PickPoint=Tuple.Create(ModelPoint,NetBlendPickPoint(Selection,Before+1));
-                    return true;
-                }
+                if(Selected) return true;
             } catch(COMException) { }
             int Count=Selection.GetSelectedObjectCount2(-1);
             while(Count>Before) {
@@ -1054,10 +1057,14 @@ public sealed partial class SolidWorksCapture
             int Slot=Index+1;
             var Expected=Pick.Item2;
             var Actual=NetBlendPickPoint(Selection,Slot);
-            if(Expected!=null && SketchCommandPointMatches(Actual,Expected)) continue;
+            if(SketchCommandPointMatches(Actual,Expected)) continue;
             var Point=Pick.Item1;
             if(!Selection.SetSelectionPoint2(Slot,-1,Point[0],Point[1],Point[2])
-                || (Expected!=null && !SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected))) return false;
+                || !SketchCommandPointMatches(NetBlendPickPoint(Selection,Slot),Expected)) {
+                Attempts.Add(Context+": cannot restore boundary profile pick point at slot "+Slot
+                    +"; expected="+Json.Serialize(Expected)+"; observed="+Json.Serialize(NetBlendPickPoint(Selection,Slot)));
+                return false;
+            }
             Attempts.Add(Context+": restored boundary profile pick point at slot "+Slot+"; prior="+Json.Serialize(Actual)+"; expected="+Json.Serialize(Expected));
         }
         return true;
@@ -1076,15 +1083,16 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             Selection.EnableContourSelection=false;
             for(int Index=0;Index<Profiles.Length;Index++) {
-                Check(SelectNetBlendProfile(Document,Selection,Profiles[Index],Index!=0,Marks[Index],out PickPoints[Index]),
-                    "Select boundary direction curve: profile="+Profiles[Index].Name+" mark="+Marks[Index]);
+                Check(SelectNetBlendProfile(Document,Selection,Profiles[Index],Index!=0,Marks[Index],Attempts,out PickPoints[Index]),
+                    "Select boundary direction curve: profile="+Profiles[Index].Name+" mark="+Marks[Index]+" attempts="+Json.Serialize(Attempts));
             }
             Check(Selection.GetSelectedObjectCount2(-1)==Marks.Length
                 && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
             Types=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObjectType3(Index,-1)).ToArray();
             Sources=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
             Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
-            Check(RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,"Initial boundary selection"),"Set boundary profile pick points");
+            Check(RestoreNetBlendPickPoints(Selection,PickPoints,Attempts,"Initial boundary selection"),
+                "Set boundary profile pick points; attempts="+Json.Serialize(Attempts));
         };
         Action<string> EnsureProfiles=Context=> {
             try {
