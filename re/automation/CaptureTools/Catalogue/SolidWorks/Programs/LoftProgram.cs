@@ -543,8 +543,7 @@ public sealed partial class SolidWorksCapture
         IFeature Returned;
         BoundaryFeatureObservation[] Added;
         try {
-            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid)
-                .Select(Feature=>ObserveBoundaryFeature(Document,Feature,InventoryAttempts,true))
+            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,FeatureScope,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
@@ -596,7 +595,7 @@ public sealed partial class SolidWorksCapture
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
             var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
                 || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
-            var Named=NameInsertedBoundary(Document,Inserted,ExpectedType,FeatureName,InventoryAttempts);
+            var Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
             int? NamedID=Named==null?(int?)null:Named.ID;
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():"unresolved")
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
@@ -891,7 +890,7 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
-    IFeature[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface)
+    BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
         Document.ClearSelection2(true);
@@ -908,11 +907,14 @@ public sealed partial class SolidWorksCapture
         }
         Check(Selection.GetSelectedObjectCount2(-1)==Marks.Count
             && Enumerable.Range(0,Marks.Count).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
-        var SetupFeatures=new List<IFeature>();
+        var SetupFeatures=new List<BoundaryFeatureObservation>();
         for(short Direction=0;Direction<Directions.Length;Direction++) {
-            for(short Curve=0;Curve<Directions[Direction].Length;Curve++)
-                SetupFeatures.Add(Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true));
-            SetupFeatures.Add(Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false));
+            for(short Curve=0;Curve<Directions[Direction].Length;Curve++) {
+                var Feature=Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true);
+                SetupFeatures.Add(ObserveBoundaryFeature(Document,Feature,Attempts,true));
+            }
+            var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false);
+            SetupFeatures.Add(ObserveBoundaryFeature(Document,DirectionFeature,Attempts,true));
         }
         return SetupFeatures.Where(Feature=>Feature!=null).ToArray();
     }
