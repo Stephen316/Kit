@@ -726,9 +726,40 @@ public sealed partial class SolidWorksCapture
         try { return BoundaryObjectMatches(Document,Source,Edge.GetCurve()); }
         catch(COMException) { return false; }
     }
+    bool BoundaryFaceEdgesMatch(IModelDoc2 Document,IFace2 Face,object[] ExpectedEdges)
+    {
+        try {
+            var Edges=Array(Face.GetEdges());
+            return Edges.Length>0 && Edges.Length==ExpectedEdges.Length && Edges.Length==Face.GetEdgeCount()
+                && Edges.All(Edge=>ExpectedEdges.Count(Expected=>BoundaryObjectMatches(Document,Edge,Expected))==1)
+                && ExpectedEdges.All(Expected=>Edges.Count(Edge=>BoundaryObjectMatches(Document,Edge,Expected))==1);
+        } catch(COMException) { return false; }
+    }
+    bool BoundaryFaceProfileMatches(IModelDoc2 Document,IFace2 Face,IFeature Profile,ISketch Sketch,ISketchSegment[] Segments)
+    {
+        try {
+            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+            if(Contours.Length==0 || Contours.Any(Contour=>!Contour.IsClosed())) return false;
+            var Members=Contours.SelectMany(Contour=>Array(Contour.GetSketchSegments())).ToArray();
+            if(!BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments)) return false;
+            return BoundaryFaceEdgesMatch(Document,Face,Contours.SelectMany(Contour=>Array(Contour.GetEdges())).ToArray());
+        } catch(COMException) { return false; }
+    }
     bool BoundaryCurveMemberMatches(IModelDoc2 Document,object Source,object Selected)
     {
         if(BoundaryObjectMatches(Document,Source,Selected)) return true;
+        var SourceFace=Source as IFace2;
+        var SelectedFace=Selected as IFace2;
+        try {
+            if(SourceFace!=null && Selected is ISketchContour)
+                return BoundaryFaceEdgesMatch(Document,SourceFace,Array(((ISketchContour)Selected).GetEdges()));
+            if(SourceFace!=null && Selected is ISketchRegion)
+                return BoundaryFaceEdgesMatch(Document,SourceFace,Array(((ISketchRegion)Selected).GetEdges()));
+            if(SelectedFace!=null && Source is ISketchContour)
+                return BoundaryFaceEdgesMatch(Document,SelectedFace,Array(((ISketchContour)Source).GetEdges()));
+            if(SelectedFace!=null && Source is ISketchRegion)
+                return BoundaryFaceEdgesMatch(Document,SelectedFace,Array(((ISketchRegion)Source).GetEdges()));
+        } catch(COMException) { return false; }
         if(Source is ICurve && Selected is IEdge)
             return BoundaryEdgeSourceMatches(Document,Source,(IEdge)Selected);
         if(Selected is ICurve && Source is IEdge)
@@ -749,7 +780,8 @@ public sealed partial class SolidWorksCapture
         var Region=Source as ISketchRegion;
         var Segment=Source as ISketchSegment;
         var Path=Source as ISketchPath;
-        if(Contour==null && Region==null && Segment==null && Path==null) {
+        var Face=Source as IFace2;
+        if(Contour==null && Region==null && Segment==null && Path==null && Face==null) {
             var Feature=Source as IFeature;
             if(Feature!=null) return Feature.GetID()==Profile.GetID();
             var SourceSketch=Source as ISketch;
@@ -758,6 +790,7 @@ public sealed partial class SolidWorksCapture
                 || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
         }
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>!Item.ConstructionGeometry).ToArray();
+        if(Face!=null) return BoundaryFaceProfileMatches(Document,Face,Profile,Sketch,Segments);
         if(Region!=null) return BoundaryRegionMatches(Document,Region,Profile,Sketch,Segments);
         if(Contour!=null) return BoundaryMembersMatch(Document,Contour.Sketch,Contour.GetSketchSegments(),Profile,Sketch,Segments);
         if(Path!=null) return BoundaryMembersMatch(Document,Path.GetSketch(),Path.GetSketchSegments(),Profile,Sketch,Segments);
@@ -906,7 +939,7 @@ public sealed partial class SolidWorksCapture
         }
         return Source!=null && !(Source is IFeature) && !(Source is ISketch)
             && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
-            && !(Source is ISketchPath) && !(Source is IEdge);
+            && !(Source is ISketchPath) && !(Source is IEdge) && !(Source is IFace2);
     }
     object BoundaryPersistentSource(IModelDoc2 Document,object Source)
     {
