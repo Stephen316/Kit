@@ -19,6 +19,23 @@ from Records import digest, read_record
 from InferenceGrid.Authoring.DocumentJobs import BindParents, Partition, Identity
 
 
+# Blind studies share the worker contract but keep decode jobs outside the capture queue.
+def BatchCapture(record, inputs_pin, revision, resource, attempts, edges):
+    pin = digest(record)
+    return {
+        "tool_version": revision,
+        "rule_version": "catalogue-recipe-builders@1",
+        "id": "catalogue-capture-batch:" + digest([inputs_pin, pin]),
+        "kind": "capture.catalogue.solidworks.batch",
+        "inputs": {"cases": "catalogue-cases:" + pin, **edges},
+        **({"depends_on": sorted({e["dependency"] for e in edges.values()})} if edges else {}),
+        "resources": [resource],
+        "options": {"cases_sha256": pin},
+        "timeout_seconds": 3600 * SolidBatchScale(len(record["samples"])),
+        "max_attempts": attempts,
+    }
+
+
 # a native batch amortizes process startup without sharing accepted bundles or decoder verdicts between cases
 def SubmitBatch(Directory, PlanValue, Resource):
     Samples = [
@@ -59,30 +76,12 @@ def SubmitBatch(Directory, PlanValue, Resource):
             edges = BindParents(Batch, owners) if host_pin else {}
             if host_pin:
                 CaseRecord.update(schema_version=2, host_sha256=host_pin)
-            CasePin = digest(CaseRecord)
-            Binding = "catalogue-cases:" + CasePin
-            BoundHash = StateValue.objects.put_record(CaseRecord)
-            BindGrid(StateValue, Binding, BoundHash)
-            CaptureJob = "catalogue-capture-batch:" + digest(
-                [PlanValue["inputs_sha256"], CasePin]
-            )
-            Common = {
-                "tool_version": PlanValue["source_revision"],
-                "rule_version": "catalogue-recipe-builders@1",
-            }
-            Jobs = [
-                {
-                    **Common,
-                    "id": CaptureJob,
-                    "kind": "capture.catalogue.solidworks.batch",
-                    "inputs": {"cases": Binding, **edges},
-                    **({"depends_on": sorted({e["dependency"] for e in edges.values()})} if edges else {}),
-                    "resources": [Resource],
-                    "options": {"cases_sha256": CasePin},
-                    "timeout_seconds": 3600 * SolidBatchScale(len(Batch)),
-                    "max_attempts": Attempts,
-                }
-            ]
+            Common = {"tool_version": PlanValue["source_revision"], "rule_version": "catalogue-recipe-builders@1"}
+            capture = BatchCapture(CaseRecord, PlanValue["inputs_sha256"], Common["tool_version"], Resource, Attempts, edges)
+            Binding = capture["inputs"]["cases"]
+            BindGrid(StateValue, Binding, StateValue.objects.put_record(CaseRecord))
+            CaptureJob = capture["id"]
+            Jobs = [capture]
             for IndexValue, Sample in enumerate(Batch):
                 if host_pin:
                     owners[Identity(Sample["case"])] = (CaptureJob, f"bundle.{IndexValue}")
