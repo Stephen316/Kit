@@ -8,7 +8,9 @@ needed. The owner file now contains exactly two JSON objects.
   capture root, private run, host digest, revision and reservation must
   agree. Keep the native session directory and the complete controller
   store in place.
-- `completion` is the accepted controller job status row. Preserve
+- `completion` contains the entire controller job status row, including its state.
+  Keep the original row for [interruption recovery](ProjectionAttemptFiles.md)
+  after the [single launch](ProjectionLaunch.md). For a completed job retain
   `id`, `generation`, `fingerprint`, `result` and `receipt` from the owner.
   Pass the independently trusted file digest as `--owner-sha256` and
   preserve those bytes for restart. Self-generated pins cannot establish

@@ -23,10 +23,11 @@ Windows capture host. A mode-only host record is insufficient.
 python -IB re/automation/InferenceGrid/Authoring/Independent/StageProjection.py admission.json designs.json C:/IndependentEvidence C:/PrivateRun/staged.json --admission-sha256 $admissionPin
 ```
 
-All designs must fit one batch. The compiler checks the complete written
+Stage exactly four designs in one batch. The compiler checks the complete written
 routes and qualification eligibility. Staging verifies the native source
 roster, frozen design and program pins. The existing controller gets one
-host-bound schema 2 capture job with one attempt. No decoder job enters the
+disabled, host-bound schema 3 capture job. The [first launch claim](ProjectionLaunch.md)
+spends the only attempt, even if the vendor never starts. No decoder job enters the
 queue. A restarted command with the same inputs and a fresh output path
 can recover a never-attempted waiting job. The exposure store binds one
 job digest per baseline before controller commit. After interruption keep

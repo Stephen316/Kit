@@ -1,6 +1,6 @@
 # Compare reserved projection pairs
 
-Use the [version 6 reservation](ProjectionReservations.md) and its original
+Use the [version 7 reservation](ProjectionReservations.md) and its original
 evidence store. Keep the approved capture checkout separate from the
 training registry. The capture checkout must register the reserved rows
 and written specifications at a clean revision. Use only a supervised,

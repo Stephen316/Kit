@@ -321,5 +321,7 @@ Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md)
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
 [Recheck advice on restart](../../Changes/Research/AdviceRestart.md) before relying on a saved recommendation.
+
+Check the [Windows executable path and tool isolation](../../Gotchas/Research/AdviceExecutable.md) before enabling advice.
 [Bind working gaps](../../Changes/Research/WorkingAdvice.md) to limit advice to matching exposed controls.
 [Inspect typed relationship candidates](../../Changes/Research/WorkingRelationships.md) when reprocessing working parts.

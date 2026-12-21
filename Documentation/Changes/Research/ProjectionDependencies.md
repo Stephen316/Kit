@@ -13,7 +13,7 @@ reviewed private file bytes, including any file that remains unchanged.
 - `re/automation/InferenceGrid/FeatureSpecs.py`
 - `re/automation/CaptureTools/Catalogue/Recipes/FeatureInsertRecipes.json`
 
-The version 6 reservation binds the existing SOLIDWORKS source roster to
+The current reservation binds the existing SOLIDWORKS source roster to
 the controller's tracked bytes with those three approved substitutions.
 Staging, controller receipt verification and final score publication check
 the complete private path-to-hash map. A private revision alone cannot

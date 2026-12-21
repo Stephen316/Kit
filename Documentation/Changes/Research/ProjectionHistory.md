@@ -9,7 +9,7 @@ Use the [reservation command](ProjectionReservations.md) with an additional
   to their raw SHA-256 digests. Include all exposed runs covering every
   registered projected sketch recipe at the frozen reader revision.
 
-Version 5 replays the pinned reports, checks the registered recipe digests
+The current reservation replays the pinned reports, checks the registered recipe digests
 and requires the saved archives in the sealed ledger. It records whole-file
 and resolved-stream exclusions before claiming any design. Keep the same
 evidence database at its original path. Staging and scoring check the

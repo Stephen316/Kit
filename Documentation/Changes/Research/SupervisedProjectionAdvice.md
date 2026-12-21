@@ -1,5 +1,7 @@
 # Supervised projection advice on Windows
 
+Check the [Windows executable path and tool isolation](../../Gotchas/Research/AdviceExecutable.md) before enabling advice.
+
 ## Operator setup
 
 Use the existing research supervisor with a settled guard and a clean source

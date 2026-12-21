@@ -1,7 +1,7 @@
 # Projection validation checkpoint
 
 Reserve with the [training manifest](ProjectionHistory.md) before exposing any
-independent designs. Version 5 stores the catalogue path so staging can check
+independent designs. The current reservation stores the catalogue path so staging can check
 the sealed registry before compilation and again before controller submission.
 Scoring checks the same checkpoint before reading private evidence and before
 publication of the research report.
