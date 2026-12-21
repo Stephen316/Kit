@@ -125,9 +125,10 @@ public sealed partial class SolidWorksCapture
             }
         }
         try {
-            foreach(var Candidate in BoundaryFeatureHandles(Document,Attempts)) {
+            foreach(var Observation in BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false)) {
                 try {
-                    if(Candidate.GetID()!=ID || Candidate.GetTypeName2()!=FeatureType || ReferenceEquals(Candidate,Feature)) continue;
+                    var Candidate=Observation.Handle;
+                    if(Observation.ID!=ID || Observation.Type!=FeatureType || ReferenceEquals(Candidate,Feature)) continue;
                     Attempts.Add("Feature enumeration: matched native feature identity");
                     Data=ReadBoundaryDefinition(Candidate,Attempts);
                     if(Data!=null) { Feature=Candidate; return Data; }
@@ -215,7 +216,7 @@ public sealed partial class SolidWorksCapture
         } catch(COMException Error) { Attempts.Add("FeatureManager tree: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
         return Result;
     }
-    static bool CollectBoundaryFeatureHandles(List<IFeature> Result,List<string> Attempts,string Source,Func<IEnumerable<IFeature>> Read)
+    static bool CollectBoundaryFeatureObservations(IModelDoc2 Document,List<BoundaryFeatureObservation> Result,List<string> Attempts,string Source,Func<IEnumerable<IFeature>> Read)
     {
         try {
             var Handles=Read().ToArray();
@@ -226,14 +227,11 @@ public sealed partial class SolidWorksCapture
                     Complete=false;
                     continue;
                 }
-                try {
-                    Handle.GetID();
-                    Handle.GetTypeName2();
-                    Result.Add(Handle);
-                } catch(COMException Error) {
-                    Attempts.Add(Source+" feature identity: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                var Observation=ObserveBoundaryFeature(Document,Handle,Attempts,false);
+                if(Observation==null) {
+                    Attempts.Add(Source+": unreadable feature identity");
                     Complete=false;
-                }
+                } else Result.Add(Observation);
             }
             return Complete;
         } catch(COMException Error) {
@@ -241,21 +239,21 @@ public sealed partial class SolidWorksCapture
             return false;
         }
     }
-    static IEnumerable<IFeature> BoundaryFeatureHandles(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=false)
+    static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true)
     {
-        var Result=new List<IFeature>();
-        var Last=new List<IFeature>();
-        CollectBoundaryFeatureHandles(Last,Attempts,"GetLastFeatureAdded",()=> {
+        var Result=new List<BoundaryFeatureObservation>();
+        var Last=new List<BoundaryFeatureObservation>();
+        CollectBoundaryFeatureObservations(Document,Last,Attempts,"GetLastFeatureAdded",()=> {
             var Feature=Document.Extension.GetLastFeatureAdded();
             return Feature==null?new IFeature[0]:new IFeature[]{Feature};
         });
-        bool Traversed=CollectBoundaryFeatureHandles(Result,Attempts,"Feature traversal",()=>Features(Document));
-        bool Enumerated=CollectBoundaryFeatureHandles(Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature));
+        bool Traversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Feature traversal",()=>Features(Document));
+        bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature));
         if(RequireInventory) Check(Traversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
-        CollectBoundaryFeatureHandles(Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts));
-        CollectBoundaryFeatureHandles(Result,Attempts,"Reverse feature traversal",()=>BoundaryReverseFeatureHandles(Document,Attempts));
+        CollectBoundaryFeatureObservations(Document,Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts));
+        CollectBoundaryFeatureObservations(Document,Result,Attempts,"Reverse feature traversal",()=>BoundaryReverseFeatureHandles(Document,Attempts));
         Result.AddRange(Last);
-        return Result;
+        return Result.ToArray();
     }
     static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document,List<string> Attempts)
     {
@@ -269,11 +267,37 @@ public sealed partial class SolidWorksCapture
         } catch(COMException Error) { Attempts.Add("Reverse feature traversal: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
         return Result;
     }
-    static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts)
+    sealed class BoundaryFeatureObservation
     {
-        return BoundaryFeatureHandles(Document,Attempts,RequireInventory:true)
-            .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
-            .Select(Group=>Group.First()).ToArray();
+        public readonly IFeature Handle;
+        public readonly int ID;
+        public readonly string Type;
+        public readonly string Name;
+        public readonly byte[] Reference;
+
+        public BoundaryFeatureObservation(IModelDoc2 Document,IFeature Feature,List<string> Attempts,bool CaptureReference)
+        {
+            Handle=Feature;
+            ID=Feature.GetID();
+            Type=Feature.GetTypeName2();
+            try { Name=Feature.Name; }
+            catch(COMException Error) { Attempts.Add("Boundary feature name: "+Error.Message); }
+            if(CaptureReference) Reference=BoundaryPersistentReference(Document,Feature);
+        }
+    }
+    static BoundaryFeatureObservation ObserveBoundaryFeature(IModelDoc2 Document,IFeature Feature,List<string> Attempts,bool CaptureReference)
+    {
+        if(Feature==null) return null;
+        try { return new BoundaryFeatureObservation(Document,Feature,Attempts,CaptureReference); }
+        catch(COMException Error) {
+            Attempts.Add("Boundary feature identity: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            return null;
+        }
+    }
+    static object[] BoundaryFeatureInventory(BoundaryFeatureObservation[] Observations)
+    {
+        return Observations.GroupBy(Item=>new { Item.ID,Item.Type })
+            .Select(Group=>Row("id",Group.Key.ID,"name",Group.Select(Item=>Item.Name).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name)),"type",Group.Key.Type)).ToArray();
     }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context)
     {
@@ -286,11 +310,11 @@ public sealed partial class SolidWorksCapture
         var Manager=Document.FeatureManager;
         var RequestedIDs=Directions.SelectMany(Profiles=>Profiles).Select(Profile=>Profile.GetID()).ToArray();
         var InventoryAttempts=new List<string>();
-        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts).Select(Item=>Item.GetID()));
+        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts).Select(Item=>Item.ID));
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         bool PriorContourSelection=Selection.EnableContourSelection;
         IFeature Returned;
-        IFeature[] Added;
+        BoundaryFeatureObservation[] Added;
         try {
             SelectNetBlendProfiles(Document,Directions,!Solid);
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,FeatureScope,FeatureScope,false,
@@ -302,64 +326,66 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
-            Added=BoundaryFeatureSnapshot(Document,InventoryAttempts).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
+            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            Added=BoundaryFeatureSnapshot(Document,InventoryAttempts).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var SelectionState=new List<Dictionary<string,object>>();
-            var SelectedBoundaries=new List<IFeature>();
+            var SelectedBoundaries=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
             int SelectedCount=0;
             try { SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
                 try {
-                    var Selected=SelectedBoundaryFeature(Selection,Index);
-                    if(Selected!=null && IsBoundaryFeature(Selected) && !Before.Contains(Selected.GetID()))
+                    var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Selection,Index),SelectionAttempts,true);
+                    if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
                         SelectedBoundaries.Add(Selected);
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
                 try {
                     SelectionState.Add(Row("mark",Selection.GetSelectedObjectMark(Index),"type",Selection.GetSelectedObjectType3(Index,-1)));
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
             }
-            int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
-            var SelectedIDs=SelectedBoundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
-            var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
-            var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
-            string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
+            int? ReturnedID=ReturnObservation==null?(int?)null:ReturnObservation.ID;
+            var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
+            var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+            var AddedIDs=Boundaries.Select(Item=>Item.ID).Distinct().ToArray();
+            string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
                 +"; inventory_attempts="+Json.Serialize(InventoryAttempts)
                 +"; selected_ids="+Json.Serialize(SelectedIDs)
-                +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
-            Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.GetTypeName2()==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
-            Check(!ReturnedID.HasValue || (Returned.GetTypeName2()==ExpectedType && !Before.Contains(ReturnedID.Value)
+                +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
+            Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.Type==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
+            Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)
                 && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.GetTypeName2()==ExpectedType)
+            Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.Type==ExpectedType)
                 && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
                 "Boundary insertion selected a different feature: "+State);
-            var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned}).ToArray();
-            var InsertionIDs=Candidates.Select(Item=>Item.GetID()).Distinct().ToArray();
+            var Candidates=SelectedBoundaries.Concat(Boundaries).Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            var InsertionIDs=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertionIDs.Length<=1,"Boundary insertion reported conflicting new feature identities: "+State);
-            var Observed=Candidates.Select(Item=>new { ID=Item.GetID(), Name=Item.Name, Reference=BoundaryPersistentReference(Document,Item) }).ToArray();
+            var Observed=Candidates.Select(Item=>new { Item.ID, Item.Name, Reference=Item.Reference??BoundaryPersistentReference(Document,Item.Handle) }).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
             Document.ClearSelection2(true);
             Rebuild(Document);
-            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
-            var Rebuilt=RebuiltAdded.Where(IsBoundaryFeature).ToArray();
-            var RebuiltIDs=Rebuilt.Select(Item=>Item.GetID()).Distinct().ToArray();
-            State+="; rebuilt_added_features="+Json.Serialize(RebuiltAdded.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
+            var RebuiltAdded=BoundaryFeatureSnapshot(Document,InventoryAttempts).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            var Rebuilt=RebuiltAdded.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+            var RebuiltIDs=Rebuilt.Select(Item=>Item.ID).Distinct().ToArray();
+            State+="; rebuilt_added_features="+Json.Serialize(BoundaryFeatureInventory(RebuiltAdded));
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var ObservedIDs=AddedIDs.Concat(RebuiltIDs).Concat(SelectedIDs).Concat(new[]{ReturnedID}
                 .Where(Value=>Value.HasValue).Select(Value=>Value.Value)).Distinct().ToArray();
-            Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.GetTypeName2()==ExpectedType),
+            Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
             int ID=ObservedIDs[0];
             var Part=NativeCast<IPartDoc>(Document);
             var LookupAttempts=new List<string>();
-            string ObservedName=Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name).FirstOrDefault();
+            string ObservedName=Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)
+                .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name)).FirstOrDefault(Name=>!String.IsNullOrEmpty(Name));
             var Lookups=new List<KeyValuePair<string,Func<object>>>();
-            foreach(var Candidate in Rebuilt.Where(Item=>Item.GetID()==ID))
-                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate));
+            foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
             Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedName));
             foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
@@ -388,9 +414,16 @@ public sealed partial class SolidWorksCapture
                     int ErrorCode=Feature.GetErrorCode2(out Warning);
                     Check(ErrorCode==0 && !Warning && !Feature.IsSuppressed(),
                         "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+Warning+": "+State);
-                    var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
-                    Check(RequestedIDs.All(ParentIDs.Contains),
-                        "Boundary insertion lacks the requested native profile parents: "+State);
+                    var Parents=Array(Feature.GetParents()).Select(Parent=>Parent as IFeature).ToArray();
+                    if(Parents.Any(Parent=>Parent==null)) {
+                        LookupAttempts.Add(Lookup.Key+": unreadable native parent handle");
+                        continue;
+                    }
+                    var ParentIDs=new HashSet<int>(Parents.Select(Parent=>Parent.GetID()));
+                    if(!RequestedIDs.All(ParentIDs.Contains)) {
+                        LookupAttempts.Add(Lookup.Key+": missing requested native profile parents; actual="+Json.Serialize(ParentIDs.ToArray()));
+                        continue;
+                    }
                     return Feature;
                 } catch(COMException Error) {
                     LookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
@@ -404,7 +437,10 @@ public sealed partial class SolidWorksCapture
     }
     static bool IsBoundaryFeature(IFeature Feature)
     {
-        string Type=Feature.GetTypeName2();
+        return IsBoundaryType(Feature.GetTypeName2());
+    }
+    static bool IsBoundaryType(string Type)
+    {
         return Type=="NetBlend" || Type=="NetBlendCut";
     }
     static int NetBlendMark(int Direction,int Curve,bool Surface)
