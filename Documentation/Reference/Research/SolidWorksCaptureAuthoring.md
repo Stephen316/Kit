@@ -296,6 +296,7 @@ For differing principal planes, inspect [the two datum frames](../../Changes/Res
 Check [deferred sketch supports](../../Changes/Research/OriginPrefix.md) before interpreting partial working-file evidence.
 Use the [inventory review](../../Changes/Research/ProjectionInventory.md) to separate empty manager records from unexplained graph differences.
 Check the [projection parent regressions](../../Changes/Research/ProjectionRegression.md) on both selection pairs.
+Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
