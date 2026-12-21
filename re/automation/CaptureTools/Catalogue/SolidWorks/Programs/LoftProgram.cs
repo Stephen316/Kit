@@ -1364,28 +1364,42 @@ public sealed partial class SolidWorksCapture
     static IEnumerable<IEdge[]> BoundaryContourEdgeSets(ISketch Sketch,ISketchContour[] Contours)
     {
         if(Contours.Length==0) yield break;
-        int Count=Contours.Sum(Contour=>Contour.GetEdgesCount());
+        int Count=0;
         IEdge[] ContourEdges=null;
-        try { ContourEdges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).Cast<IEdge>().ToArray(); }
+        try {
+            var Counts=Contours.Select(Contour=>Contour.GetEdgesCount()).ToArray();
+            if(Counts.All(Value=>Value>0)) {
+                Count=Counts.Sum();
+                var Sets=Contours.Select(Contour=>Array(Contour.GetEdges()).Select(Edge=>Edge as IEdge).ToArray()).ToArray();
+                if(Sets.Select(Edges=>Edges.Length).SequenceEqual(Counts))
+                    ContourEdges=Sets.SelectMany(Edges=>Edges).ToArray();
+            }
+        }
         catch(COMException) { }
-        if(Count>0 && ContourEdges!=null && ContourEdges.Length==Count && ContourEdges.All(Edge=>Edge!=null)) yield return ContourEdges;
-        if(Contours.Length==1 && Contours[0].IsClosed()) {
+        if(ContourEdges!=null && ContourEdges.All(Edge=>Edge!=null)) yield return ContourEdges;
+        if(Contours.Length==1) {
             IEdge[] ModelEdges=null;
+            int EdgeCount=0;
             try {
                 var Transform=Sketch.ModelToSketchTransform;
                 var Inverse=Transform==null?null:Transform.IInverse();
-                int EdgeCount=Sketch.GetContourEdgeCount();
-                if(Inverse!=null && EdgeCount>0 && EdgeCount==Count)
-                    ModelEdges=Array(Sketch.GetContourEdges(Inverse.ArrayData)).Cast<IEdge>().ToArray();
+                EdgeCount=Sketch.GetContourEdgeCount();
+                if(Inverse!=null && EdgeCount>0)
+                    ModelEdges=Array(Sketch.GetContourEdges(Inverse.ArrayData)).Select(Edge=>Edge as IEdge).ToArray();
             } catch(COMException) { }
-            if(ModelEdges!=null && ModelEdges.Length==Count && ModelEdges.All(Edge=>Edge!=null)) yield return ModelEdges;
+            if(ModelEdges!=null && ModelEdges.Length==EdgeCount && ModelEdges.All(Edge=>Edge!=null)) {
+                if(Count==0) Count=EdgeCount;
+                yield return ModelEdges;
+            }
         }
-        if(Count<=0 || Contours.Any(Contour=>!Contour.IsClosed())) yield break;
+        if(Count<=0) yield break;
         IEdge[] RegionEdges=null;
         try {
-            var Regions=Array(Sketch.GetSketchRegions()).Cast<ISketchRegion>().ToArray();
-            if(Regions.Length==1 && Regions[0].GetEdgesCount()==Count)
-                RegionEdges=Array(Regions[0].GetEdges()).Cast<IEdge>().ToArray();
+            if(Contours.All(Contour=>Contour.IsClosed())) {
+                var Regions=Array(Sketch.GetSketchRegions()).Select(Region=>Region as ISketchRegion).ToArray();
+                if(Regions.Length==1 && Regions[0]!=null && Regions[0].GetEdgesCount()==Count)
+                    RegionEdges=Array(Regions[0].GetEdges()).Select(Edge=>Edge as IEdge).ToArray();
+            }
         } catch(COMException) { }
         if(RegionEdges!=null && RegionEdges.Length==Count && RegionEdges.All(Edge=>Edge!=null)) yield return RegionEdges;
     }
