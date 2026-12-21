@@ -652,12 +652,11 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
-            var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
             var CapturedSelections=new Dictionary<int,Tuple<object,Tuple<string,string,int>>>();
+            var ResolvedSelections=new HashSet<int>();
             int SelectedCount=0;
             try { SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -676,6 +675,20 @@ public sealed partial class SolidWorksCapture
                 SelectionState.Add(Metadata);
                 CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
+            var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            if(ReturnObservation==null) {
+                foreach(var Captured in CapturedSelections) {
+                    try {
+                        var Handle=SelectedBoundaryFeature(Document,Selection,Captured.Key,SelectionAttempts,Captured.Value,new BoundaryFeatureObservation[0]);
+                        var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
+                        if(Selected==null || !IsBoundaryType(Selected.Type) || Before.Contains(Selected.ID)) continue;
+                        ImmediateSelected.Add(Selected);
+                        ResolvedSelections.Add(Captured.Key);
+                    } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" owner: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Captured.Key+" owner: "+Error.Message); }
+                }
+            }
             bool AfterComplete;
             var After=BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles);
             Added=ImmediateLast.Concat(After).Where(Item=>!Before.Contains(Item.ID)).ToArray();
@@ -687,9 +700,9 @@ public sealed partial class SolidWorksCapture
             if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
+                    if(ResolvedSelections.Contains(Index)) continue;
                     try {
-                        var Handle=UniqueDelta?Captured.Value.Item1 as IFeature
-                            :SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value,After);
+                        var Handle=SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts,Captured.Value,UniqueDelta?Boundaries:After);
                         var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
                         if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
                             ImmediateSelected.Add(Selected);
@@ -736,8 +749,8 @@ public sealed partial class SolidWorksCapture
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            var Inserted=Boundaries.Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
-                .Concat(SelectedBoundaries).ToArray();
+            var Inserted=(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
+                .Concat(SelectedBoundaries).Concat(Boundaries).ToArray();
             var InsertedIDs=Inserted.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion observed conflicting new feature identities: "+State);
