@@ -339,6 +339,12 @@ public sealed partial class SolidWorksCapture
     }
     static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null,HashSet<int> Before=null,string ExpectedType=null)
     {
+        bool CompleteInventory;
+        return BoundaryFeatureSnapshot(Document,Attempts,out CompleteInventory,RequireInventory,CaptureReferences,Profiles,Before,ExpectedType);
+    }
+    static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,out bool CompleteInventory,bool RequireInventory=true,bool CaptureReferences=false,KeyValuePair<int,IFeature>[] Profiles=null,HashSet<int> Before=null,string ExpectedType=null)
+    {
+        CompleteInventory=false;
         var Result=new List<BoundaryFeatureObservation>();
         var Last=BoundaryLastFeature(Document,Attempts,CaptureReferences);
         bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature),CaptureReferences);
@@ -364,6 +370,7 @@ public sealed partial class SolidWorksCapture
                 .Where(Item=>!Before.Contains(Item.ID) && IsBoundaryType(Item.Type)).ToArray();
             if(Complete && (Before==null || (AddedBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
                 && AddedBoundaries.All(Item=>Item.Type==ExpectedType)))) {
+                CompleteInventory=true;
                 Attempts.Add("GetFeatures: complete inventory confirmed by counts, top-level, profile and last-added identities");
                 return Result.Concat(TopLevel).Concat(Last).ToArray();
             }
@@ -602,7 +609,8 @@ public sealed partial class SolidWorksCapture
             .Select(Profile=>new KeyValuePair<int,IFeature>(Profile.GetID(),Profile)).ToArray();
         var RequestedIDs=RequestedProfiles.Select(Profile=>Profile.Key).ToArray();
         var InventoryAttempts=new List<string>();
-        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,Profiles:RequestedProfiles).Select(Item=>Item.ID));
+        bool BeforeComplete;
+        var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document,InventoryAttempts,out BeforeComplete,Profiles:RequestedProfiles).Select(Item=>Item.ID));
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         bool PriorContourSelection=Selection.EnableContourSelection;
         IFeature Returned;
@@ -621,28 +629,36 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
             var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+            bool AfterComplete;
+            Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,out AfterComplete,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
+                .Where(Item=>!Before.Contains(Item.ID)).ToArray();
+            bool CompleteDelta=BeforeComplete && AfterComplete;
             var SelectionState=new List<Dictionary<string,object>>();
             var SelectedBoundaries=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
             int SelectedCount=0;
             try { SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
+            catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
-                try {
-                    var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
-                    if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
-                        SelectedBoundaries.Add(Selected);
-                } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
+                if(!CompleteDelta) {
+                    try {
+                        var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
+                        if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
+                            SelectedBoundaries.Add(Selected);
+                    } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
+                }
                 try {
                     SelectionState.Add(Row("mark",Selection.GetSelectedObjectMark(Index),"type",Selection.GetSelectedObjectType3(Index,-1)));
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
             }
-            Added=ImmediateLast.Concat(BoundaryFeatureSnapshot(Document,InventoryAttempts,RequireInventory:false,CaptureReferences:true,Profiles:RequestedProfiles,Before:Before,ExpectedType:ExpectedType))
-                .Where(Item=>!Before.Contains(Item.ID)).ToArray();
             int? ReturnedID=ReturnObservation==null?(int?)null:ReturnObservation.ID;
             var SelectedIDs=SelectedBoundaries.Select(Item=>Item.ID).Distinct().ToArray();
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():Returned==null?"null":"unreadable")
+                +"; complete_inventory_delta="+CompleteDelta
                 +"; selections="+Json.Serialize(SelectionState)
                 +"; selection_attempts="+Json.Serialize(SelectionAttempts)
                 +"; inventory_attempts="+Json.Serialize(InventoryAttempts)
