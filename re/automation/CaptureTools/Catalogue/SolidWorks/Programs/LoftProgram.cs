@@ -219,9 +219,9 @@ public sealed partial class SolidWorksCapture
     static bool CollectBoundaryFeatureObservations(IModelDoc2 Document,List<BoundaryFeatureObservation> Result,List<string> Attempts,string Source,Func<IEnumerable<IFeature>> Read)
     {
         try {
-            var Handles=Read().ToArray();
-            bool Complete=Handles.Length!=0;
-            foreach(var Handle in Handles) {
+            bool Complete=true, Found=false;
+            foreach(var Handle in Read()) {
+                Found=true;
                 if(Handle==null) {
                     Attempts.Add(Source+": null feature handle");
                     Complete=false;
@@ -233,10 +233,19 @@ public sealed partial class SolidWorksCapture
                     Complete=false;
                 } else Result.Add(Observation);
             }
-            return Complete;
+            return Complete && Found;
         } catch(COMException Error) {
             Attempts.Add(Source+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
             return false;
+        }
+    }
+    static IEnumerable<IFeature> BoundaryModelFeatureHandles(IFeature First,bool SubFeatures,HashSet<int> Seen)
+    {
+        for(var Feature=First;Feature!=null;Feature=SubFeatures?Feature.IGetNextSubFeature():Feature.IGetNextFeature()) {
+            if(!Seen.Add(Feature.GetID())) continue;
+            yield return Feature;
+            foreach(var Child in BoundaryModelFeatureHandles(Feature.IGetFirstSubFeature(),true,Seen))
+                yield return Child;
         }
     }
     static BoundaryFeatureObservation[] BoundaryFeatureSnapshot(IModelDoc2 Document,List<string> Attempts,bool RequireInventory=true)
@@ -247,7 +256,7 @@ public sealed partial class SolidWorksCapture
             var Feature=Document.Extension.GetLastFeatureAdded();
             return Feature==null?new IFeature[0]:new IFeature[]{Feature};
         });
-        bool Traversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Feature traversal",()=>Features(Document));
+        bool Traversed=CollectBoundaryFeatureObservations(Document,Result,Attempts,"Feature traversal",()=>BoundaryModelFeatureHandles(Document.IFirstFeature(),false,new HashSet<int>()));
         bool Enumerated=CollectBoundaryFeatureObservations(Document,Result,Attempts,"GetFeatures",()=>Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature));
         if(RequireInventory) Check(Traversed || Enumerated,"Cannot establish boundary feature inventory; attempts="+Json.Serialize(Attempts));
         CollectBoundaryFeatureObservations(Document,Result,Attempts,"FeatureManager tree",()=>BoundaryTreeFeatureHandles(Document,Attempts));
@@ -317,7 +326,7 @@ public sealed partial class SolidWorksCapture
         BoundaryFeatureObservation[] Added;
         try {
             var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid)
-                .Select(Feature=>ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false))
+                .Select(Feature=>ObserveBoundaryFeature(Document,Feature,InventoryAttempts,true))
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,FeatureScope,FeatureScope,false,
                 NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false};
@@ -392,6 +401,8 @@ public sealed partial class SolidWorksCapture
             Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedName));
             foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+            foreach(var Observation in SetupBoundaries.Where(Item=>Item.ID==ID && Item.Type==ExpectedType && Item.Reference!=null))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent setup boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
             if(!String.IsNullOrEmpty(ObservedName)) {
                 Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection",()=> {
                     try {
