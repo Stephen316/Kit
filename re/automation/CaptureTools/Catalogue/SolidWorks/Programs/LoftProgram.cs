@@ -218,8 +218,20 @@ public sealed partial class SolidWorksCapture
         try { LastAdded=Document.Extension.GetLastFeatureAdded(); }
         catch(COMException) { }
         var Enumerated=Features(Document).Concat(Array(Document.FeatureManager.GetFeatures(false)).Cast<IFeature>())
-            .Concat(BoundaryTreeFeatureHandles(Document));
+            .Concat(BoundaryTreeFeatureHandles(Document)).Concat(BoundaryReverseFeatureHandles(Document));
         return LastAdded==null?Enumerated:new[]{LastAdded}.Concat(Enumerated);
+    }
+    static IEnumerable<IFeature> BoundaryReverseFeatureHandles(IModelDoc2 Document)
+    {
+        var Result=new List<IFeature>();
+        try {
+            int Count=Document.GetFeatureCount();
+            for(int Position=0;Position<Count;Position++) {
+                var Feature=Document.IFeatureByPositionReverse(Position);
+                if(Feature!=null && IsBoundaryFeature(Feature)) Result.Add(Feature);
+            }
+        } catch(COMException) { }
+        return Result;
     }
     static IFeature[] BoundaryFeatureSnapshot(IModelDoc2 Document)
     {
@@ -239,6 +251,9 @@ public sealed partial class SolidWorksCapture
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         bool PriorContourSelection=Selection.EnableContourSelection;
         IFeature Returned;
+        IFeature[] SelectedBoundaries;
+        Dictionary<string,object>[] SelectionState;
+        IFeature[] Added;
         try {
             SelectNetBlendProfiles(Document,Directions,!Solid);
             Returned=Solid
@@ -246,18 +261,18 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
+            var SelectionIndices=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).ToArray();
+            SelectionState=SelectionIndices.Select(Index=>Row("mark",Selection.GetSelectedObjectMark(Index),
+                "type",Selection.GetSelectedObjectType3(Index,-1))).ToArray();
+            SelectedBoundaries=SelectionIndices.Select(Index=>SelectedBoundaryFeature(Selection,Index))
+                .Where(Item=>Item!=null && IsBoundaryFeature(Item) && !Before.Contains(Item.GetID())).ToArray();
+            Added=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         } finally {
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
         }
         int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
-        var SelectionIndices=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).ToArray();
-        var SelectionState=SelectionIndices.Select(Index=>Row("mark",Selection.GetSelectedObjectMark(Index),
-            "type",Selection.GetSelectedObjectType3(Index,-1))).ToArray();
-        var SelectedBoundaries=SelectionIndices.Select(Index=>SelectedBoundaryFeature(Selection,Index))
-            .Where(Item=>Item!=null && IsBoundaryFeature(Item) && !Before.Contains(Item.GetID())).ToArray();
         var SelectedIDs=SelectedBoundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
-        var Added=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
         var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
