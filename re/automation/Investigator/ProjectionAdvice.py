@@ -63,6 +63,12 @@ def working_route(spec, revision, report):
         if challenge and gaps["curve_suffix"].intersection(challenge["sources"]):
             summary["held_experiment"] = dict(stage="curve_suffix", recipe=challenge["recipe"]["id"],
                                               capture_authorized=False, required_evidence=challenge["required_evidence"])
+            pair = challenge.get("matched_pair")
+            if pair:
+                summary["held_experiment"]["matched_pair"] = [
+                    dict(recipe=c["recipe"]["id"], registered_equivalents=c["registered_equivalents"])
+                    for c in pair["controls"]]
+                summary["held_experiment"]["reason"] = pair["reason"]
     return gaps, summary
 
 

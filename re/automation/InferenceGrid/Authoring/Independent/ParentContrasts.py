@@ -507,6 +507,41 @@ def face_contrasts(cases, review):
     return results
 
 
+def fresh_cap_pair(case, upper, lower):
+    """Change the slope on both sides when the archived cap lacks native operand evidence."""
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
+    from RegistryQualification import Digest, Require
+
+    if "projection_normals" in case or len(upper["setup"]) != 2 or upper["controls"]:
+        return None
+    plane, sketch = upper["setup"]
+    if (plane["kind"] != "plane" or plane["from"] != "Front Plane" or sketch["kind"] != "polyline_sketch"
+            or sketch["plane"] != plane["name"] or len(sketch["points_mm"]) != 2
+            or not all(t.get("curve_geometry_probe", {}).get("configured_projection", {}).get("distinguishes_cap")
+                       for t in case["typed_traces"].values())):
+        return None
+    first, last = sketch["points_mm"]
+    middle = (first[1] + last[1]) / 2
+    if first[0] == last[0] or abs(middle - last[1]) <= 1e-6:
+        return None
+    variant = dict(sketch, points_mm=[first, [last[0], middle, last[2]]])
+    controls = []
+    for side, base in (("upper", upper), ("lower", lower)):
+        row = dict(base, setup=[plane, variant], id=upper["id"] + "-slope-" + side)
+        program = insert_program(case["inputs"], descriptor(row))
+        equivalent = sorted(name for name, builder in INSERT_BUILDERS.items()
+                            if Digest(dict(builder["insert"], id=row["id"])) == Digest(row))
+        controls.append(dict(recipe=row, program=program, registered_equivalents=equivalent))
+    a, b = [item["program"]["operation"] for item in controls]
+    original = case["inputs"]["options"]["program"]["operation"]
+    change = ("setup", 1, "points_mm", 1, 1)
+    Require(list(differences(original, a)) == [(change, last[1], middle)]
+            and list(differences(a, b)) == [(("selections", 1, "normal", 2), 1, -1)],
+            "unexpected paired cap variation")
+    return dict(status="held", capture_authorized=False, reason="legacy_target_unmeasured",
+                shared_change=change, controls=controls, required_context="same_capture_tools_and_build")
+
+
 def face_challenge(cases, review):
     """Select one minimal training contrast for a known projected curve with an unread suffix."""
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
@@ -550,6 +585,7 @@ def face_challenge(cases, review):
     return dict(stage="curve_suffix", status="held", capture_authorized=False,
                 source_recipe=name, sources=sorted(row[0] for row in case["saves"].values()),
                 input_path=path, recipe=proposal, program=compiled, registered_equivalents=matches,
+                matched_pair=fresh_cap_pair(case, builder["insert"], proposal),
                 required_evidence=["successful_projection_both_caps", "reopened_target_face_identity",
                                    "unchanged_source_sketch_and_seed", "typed_target_reference"])
 
