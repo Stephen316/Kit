@@ -713,6 +713,28 @@ public sealed partial class SolidWorksCapture
         return Contours.Length==1 && Regions.Length==1 && Regions[0].GetEdgesCount()==ActualEdges.Length
             && (BoundaryObjectMatches(Document,Region,Regions[0]) || BoundarySketchMatches(Document,Region.Sketch,Profile,Sketch));
     }
+    bool BoundaryEdgeSourceMatches(IModelDoc2 Document,object Source,IEdge Edge)
+    {
+        if(BoundaryObjectMatches(Document,Source,Edge)) return true;
+        if(!(Source is ICurve)) return false;
+        try { return BoundaryObjectMatches(Document,Source,Edge.GetCurve()); }
+        catch(COMException) { return false; }
+    }
+    bool BoundaryCurveMemberMatches(IModelDoc2 Document,object Source,object Selected)
+    {
+        if(BoundaryObjectMatches(Document,Source,Selected)) return true;
+        if(Source is ICurve && Selected is IEdge)
+            return BoundaryEdgeSourceMatches(Document,Source,(IEdge)Selected);
+        if(Selected is ICurve && Source is IEdge)
+            return BoundaryEdgeSourceMatches(Document,Selected,(IEdge)Source);
+        try {
+            if(Source is ICurve && Selected is ISketchSegment)
+                return BoundaryObjectMatches(Document,Source,((ISketchSegment)Selected).GetCurve());
+            if(Selected is ICurve && Source is ISketchSegment)
+                return BoundaryObjectMatches(Document,Selected,((ISketchSegment)Source).GetCurve());
+        } catch(COMException) { }
+        return false;
+    }
     bool BoundaryProfileMatches(IModelDoc2 Document,object Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
@@ -735,15 +757,18 @@ public sealed partial class SolidWorksCapture
         if(Path!=null) return BoundaryMembersMatch(Document,Path.GetSketch(),Path.GetSketchSegments(),Profile,Sketch,Segments);
         if(Segments.Length!=1) return false;
         if(Segment!=null) return BoundarySegmentMatches(Document,Segment,Segments[0],Profile,Sketch);
-        var Edge=Source as IEdge;
-        if(Edge!=null) {
-            var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
-            if(Contours.Length!=1) return false;
-            var Edges=Array(Contours[0].GetEdges());
-            return Edges.Length==1 && BoundaryObjectMatches(Document,Edge,Edges[0]);
+        if(BoundaryObjectMatches(Document,Source,Segments[0])
+            || BoundaryObjectMatches(Document,Source,Segments[0].GetCurve())) return true;
+        if(Source is IEdge || Source is ICurve) {
+            try {
+                var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+                if(Contours.Length==1) {
+                    var Edges=Array(Contours[0].GetEdges()).Cast<IEdge>().ToArray();
+                    if(Edges.Length==1 && BoundaryEdgeSourceMatches(Document,Source,Edges[0])) return true;
+                }
+            } catch(COMException) { }
         }
-        return BoundaryObjectMatches(Document,Source,Segments[0])
-            || BoundaryObjectMatches(Document,Source,Segments[0].GetCurve());
+        return false;
     }
     bool BoundaryGroupMatches(IModelDoc2 Document,object[] Sources,IFeature Profile,ISketch Sketch)
     {
@@ -761,11 +786,11 @@ public sealed partial class SolidWorksCapture
         var Edges=BoundaryMembersMatch(Document,Sketch,Members,Profile,Sketch,Segments)
             ?Contours.SelectMany(Contour=>Array(Contour.GetEdges())).Cast<IEdge>().ToArray():new IEdge[0];
         if(Edges.Length==Sources.Length
-            && Edges.All(Edge=>Sources.Count(Source=>BoundaryObjectMatches(Document,Source,Edge))==1)
-            && Sources.All(Source=>Edges.Count(Edge=>BoundaryObjectMatches(Document,Source,Edge))==1)) return true;
+            && Edges.All(Edge=>Sources.Count(Source=>BoundaryEdgeSourceMatches(Document,Source,Edge))==1)
+            && Sources.All(Source=>Edges.Count(Edge=>BoundaryEdgeSourceMatches(Document,Source,Edge))==1)) return true;
         if(Sources.Length!=Segments.Length) return false;
         Func<object,ISketchSegment,bool> Matches=(Source,Segment)=>SegmentMatches(Source,Segment)
-            || Edges.Any(Edge=>BoundaryObjectMatches(Document,Source,Edge)
+            || Edges.Any(Edge=>BoundaryEdgeSourceMatches(Document,Source,Edge)
                     && BoundaryObjectMatches(Document,Edge.GetCurve(),Segment.GetCurve()));
         return Segments.All(Segment=>Sources.Count(Source=>Matches(Source,Segment))==1)
             && Sources.All(Source=>Segments.Count(Segment=>Matches(Source,Segment))==1);
@@ -803,14 +828,14 @@ public sealed partial class SolidWorksCapture
         for(int Curve=0;Curve<Count;Curve++) {
             var Selected=Groups[Curve].Select(Slot=>Selection.GetSelectedObject6(Slot,-1)).ToArray();
             var Actual=Members.Skip(Offset).Take(Selected.Length).ToArray();
-            var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryObjectMatches(Document,Source,Item)).ToArray()).ToArray();
+            var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Source,Item)).ToArray()).ToArray();
             for(int Index=0;Index<Actual.Length;Index++) {
                 if(Equalities[Index].Any(Value=>Value)) continue;
                 var Reselected=BoundarySelectedObject(Document,Actual[Index]);
-                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Reselected,Item)).ToArray();
+                Equalities[Index]=Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Reselected,Item)).ToArray();
                 if(Equalities[Index].Any(Value=>Value)) continue;
                 var Resolved=BoundaryPersistentSource(Document,Actual[Index]);
-                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
+                Equalities[Index]=Selected.Select(Item=>BoundaryCurveMemberMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
             }
             if(!Equalities.All(Row=>Row.Count(Value=>Value)==1)
                 || !Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1))
