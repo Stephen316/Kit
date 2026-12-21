@@ -721,22 +721,23 @@ public sealed partial class SolidWorksCapture
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            var Inserted=SelectedBoundaries.Concat(Boundaries)
-                .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
+            var Inserted=Boundaries.Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation})
+                .Concat(SelectedBoundaries).ToArray();
             var InsertedIDs=Inserted.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
                 "Boundary insertion observed conflicting new feature identities: "+State);
             int? InsertedID=InsertedIDs.Length==1?(int?)InsertedIDs[0]:null;
             var Candidates=Inserted.Concat(SetupBoundaries.Where(Item=>!InsertedID.HasValue
                 || (Item.ID==InsertedID.Value && Item.Type==ExpectedType))).ToArray();
-            var Named=NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
+            bool DirectInsertion=ReturnedID.HasValue || Boundaries.Length>0;
+            var Named=DirectInsertion?null:NameInsertedBoundary(Document,Candidates,ExpectedType,FeatureName,InventoryAttempts);
             int? NamedID=Named==null?(int?)null:Named.ID;
-            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():"unresolved")
+            State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():DirectInsertion?"deferred until rebuild":"unresolved")
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
-            if(ReturnObservation==null && Named==null) {
+            if(!DirectInsertion && Named==null) {
                 var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
                 if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
                     int CandidateID=Identities[0];
