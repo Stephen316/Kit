@@ -11,7 +11,7 @@ from InferenceInputs import parse_metadata, read_file
 from Investigator.Actions import validate
 from Investigator.Storage import digest, read, record, reserve
 from Investigator.Transport import recommend, recommendation_request
-from ParentContrasts import challenges, contrasts
+from ParentContrasts import challenges, contrasts, rule_pins, score_pairs
 from RegistryQualification import Clean, Require, WriteNew
 from Supervisor import lock
 
@@ -22,9 +22,15 @@ def pinned(path, pin):
     return parse_metadata(raw)
 
 
-def options(report):
+def options(report, prior=()):
     Require(report["scope"] == "training_only" and report["publication"] is False, "training report required")
+    Require(all(report.get(k) == v for k, v in rule_pins().items()), "refresh the training comparison")
     cases = report["cases"]
+    measured = set()
+    for evidence in (report, *prior):
+        Require(evidence["scope"] == "training_only" and evidence["publication"] is False,
+                "previous experiments require training evidence")
+        measured.update((name, case["recipe_sha256"]) for name, case in evidence["cases"].items())
     switches = list(contrasts(cases))
     proposals, skipped = challenges(cases, switches)
     Require(digest([switches, proposals, skipped]) == digest([
@@ -41,6 +47,13 @@ def options(report):
         if any(r["recipe"]["member"] != "InsertProjectedSketch2" for r in rows):
             continue
         pair = [r["registry_plan"] for r in rows]
+        if any((item["recipe"]["id"], item["program"]["recipe_sha256"]) in measured for item in rows):
+            continue
+        score, = score_pairs(cases, [switch["cases"]])
+        Require(score["owner"] == switch["owner"] and score in report["pair_scores"],
+                "projection edge score differs from replay")
+        if score["status"] == "matched":
+            continue
         key = digest(pair)
         Require(key not in plans, "ambiguous experiment pair")
         plans[key] = pair
@@ -50,15 +63,18 @@ def options(report):
                             unresolved=sum(row["unresolved"] for row in switch["parent_differences"]),
                             inherited_changes=sum(switch["owner"] in s["also_changed_parents"]
                                                   for s in switches if s["cases"] == switch["cases"]))
-    Require(1 < len(plans) <= 16, "advice requires two to sixteen eligible pairs")
+    Require(len(plans) <= 16, "advice accepts at most sixteen eligible pairs")
     return {"choices": choices}, plans
 
 
 def run(args):
     config = pinned(args.config, args.config_sha256)
-    Require(set(config) == {"schema", "controller_revision", "report", "report_sha256",
+    Require(set(config) - {"prior_reports"} == {"schema", "controller_revision", "report", "report_sha256",
                             "shared_ledger", "authorization"} and type(config["schema"]) is int
             and config["schema"] == 1, "invalid projection advice configuration")
+    prior = config.get("prior_reports", {})
+    Require(isinstance(prior, dict) and all(Path(key).is_absolute() for key in prior),
+            "expected pinned prior training reports")
     shared = Path(config["shared_ledger"])
     Require(shared.is_absolute() and Path(config["report"]).is_absolute(), "absolute evidence paths required")
     shared = shared.resolve()
@@ -72,9 +88,18 @@ def run(args):
         Require(not stopped(), "advice paused")
         Clean(ROOT, config["controller_revision"])
         pinned(args.config, args.config_sha256)
-        return options(pinned(config["report"], config["report_sha256"]))
+        return options(pinned(config["report"], config["report_sha256"]),
+                       [pinned(path, pin) for path, pin in prior.items()])
 
     context, plans = check()
+    if len(plans) < 2:
+        Require(check() == (context, plans), "advice context changed")
+        WriteNew(args.output, dict(status="recommended" if plans else "held", dispatch=False,
+                                   response=None, plans=next(iter(plans.values()), []), charge=None,
+                                   reason="single_eligible_pair" if plans else "no_eligible_pairs",
+                                   config_sha256=args.config_sha256, report_sha256=config["report_sha256"],
+                                   controller_revision=config["controller_revision"], native_acceptance="not_established"))
+        return
     request, schema = recommendation_request(context)
     folder = shared / "ProjectionAdvice" / digest(context)
     Require(folder.resolve() == folder, "redirected decision folder")
