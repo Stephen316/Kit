@@ -425,6 +425,52 @@ def registered_plan(proposal, compiled):
     return dict(status="registered_training", registry_plan=plan)
 
 
+def face_challenge(cases, review):
+    """Select one minimal training contrast for a known projected curve with an unread suffix."""
+    from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
+    from RegistryQualification import Digest, Require
+
+    eligible = []
+    for name, result in review["cases"].items():
+        case = cases[name]
+        if result["status"] != "matched" or name not in INSERT_BUILDERS:
+            continue
+        if not all(t["curve_source"]["suffix"] == "unread" for t in case["typed_traces"].values()):
+            continue
+        program = case["inputs"]["options"]["program"]
+        op = program["operation"]
+        picks = op["selections"]
+        faces = [i for i, pick in enumerate(picks) if pick["kind"] == "face"]
+        if (len(faces) != 1 or picks[faces[0]].get("normal") != [0, 0, 1]
+                or (program.get("seed") or {}).get("kind") != "block"):
+            continue
+        eligible.append((len(op["setup"]), name, faces[0]))
+    if not eligible:
+        return None
+
+    _, name, index = min(eligible)
+    case = cases[name]
+    builder = INSERT_BUILDERS[name]
+    original = insert_program(case["inputs"], builder)
+    Require(original.pop("recipe_sha256") == case["recipe_sha256"]
+            and all(Digest(case["inputs"]["options"]["program"][k]) == Digest(v) for k, v in original.items()),
+            "face contrast source differs from measured program")
+    picks = list(builder["insert"]["selections"])
+    picks[index] = dict(picks[index], normal=[0, 0, -1])
+    proposal = dict(builder["insert"], id=f"{name}-opposite-cap", selections=picks)
+    compiled = insert_program(case["inputs"], descriptor(proposal))
+    delta = list(differences(original, {k: compiled[k] for k in original}))
+    path = ("operation", "selections", index, "normal", 2)
+    Require(delta == [(path, 1, -1)], "face contrast changed another input")
+    matches = sorted(key for key, row in INSERT_BUILDERS.items()
+                     if Digest(dict(row["insert"], id=proposal["id"])) == Digest(proposal))
+    return dict(stage="curve_suffix", status="held", capture_authorized=False,
+                source_recipe=name, sources=sorted(row[0] for row in case["saves"].values()),
+                input_path=path, recipe=proposal, program=compiled, registered_equivalents=matches,
+                required_evidence=["successful_projection_both_caps", "reopened_target_face_identity",
+                                   "unchanged_source_sketch_and_seed", "typed_target_reference"])
+
+
 def challenges(cases, switches):
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
     from RegistryQualification import Digest, Require
@@ -688,13 +734,16 @@ def main():
     derived = {name: dict(case, decoded=case["derived_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
     scores = projection_scores(cases, switches)
+    review = projection_review(cases, scores)
+    face = face_challenge(cases, review)
     Clean(root, revision)
     Require(pins == rule_pins(), "support rule changed during replay")
     WriteNew(args.output, dict(**pins, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
                                support_switches=list(contrasts(replay)), source_switches=list(contrasts(sources)),
                                derived_switches=list(contrasts(derived)), pair_scores=scores,
-                               projection_review=projection_review(cases, scores), challenges=proposals, skipped_challenges=skipped))
+                               projection_review=review, face_challenge=face,
+                               challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":

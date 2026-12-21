@@ -281,6 +281,11 @@ def unresolved(comparison):
     replay = comparison.get("neutral_replay")
     if replay and replay["status"] == "held":
         yield "neutral_replay", replay["reason"]
+    if replay:
+        if replay["operation"] == "unverified":
+            yield "curve_operation", "reference curve operation unverified"
+        if replay["curve_suffix"] == "unread":
+            yield "curve_suffix", "reference curve suffix unread"
     for field in ("support_hold", "curve_hold"):
         if comparison.get(field):
             yield field.removesuffix("_hold"), comparison[field]["reason"]
