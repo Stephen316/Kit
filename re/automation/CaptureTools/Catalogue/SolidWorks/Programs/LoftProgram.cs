@@ -546,11 +546,12 @@ public sealed partial class SolidWorksCapture
         if(Identities.Length!=1 || Candidates.Any(Item=>Item.Type!=ExpectedType)) return null;
         int ID=Identities[0];
         var Part=NativeCast<IPartDoc>(Document);
-        var Lookups=BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)).ToList();
+        var Lookups=Candidates.Select(Item=>Item.Handle).Distinct()
+            .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle)).ToList();
+        Lookups.AddRange(BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)));
         foreach(var Candidate in Candidates) {
             if(Candidate.Reference!=null)
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent insertion reference",()=>ResolveBoundaryPersistentReference(Document,Candidate.Reference)));
-            Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Candidate.Handle));
         }
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
@@ -666,7 +667,7 @@ public sealed partial class SolidWorksCapture
             if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
-            if(ReturnObservation==null) {
+            if(ReturnObservation==null && Named==null) {
                 var Identities=Candidates.Select(Item=>Item.ID).Distinct().ToArray();
                 if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
                     int CandidateID=Identities[0];
@@ -776,6 +777,8 @@ public sealed partial class SolidWorksCapture
             foreach(var Reference in Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)).Where(Value=>Value!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
+            foreach(var Handle in Candidates.Where(Item=>Item.ID==ID && Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct())
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle after rebuild",()=>Handle));
             var SelectionSpecifications=Rebuilt.Concat(Candidates)
                 .Where(Item=>Item.ID==ID && Item.Type==ExpectedType && !String.IsNullOrEmpty(Item.SelectionName) && !String.IsNullOrEmpty(Item.SelectionType))
                 .Select(Item=>new { Item.SelectionName, Item.SelectionType, Item.Handle }).Distinct();
