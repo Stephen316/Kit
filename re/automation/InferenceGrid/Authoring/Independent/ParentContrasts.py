@@ -9,6 +9,7 @@ import sys
 def rule_pins():
     return {key: sha256((Path(__file__).parent / file).read_bytes()).hexdigest()
             for key, file in (("support_rule_sha256", "TypedSupports.py"),
+                              ("geometry_probe_sha256", "CurveGeometry.py"),
                               ("comparison_sha256", "ParentContrasts.py"),
                               ("overlay_sha256", "WorkingRelationships.py"),
                               ("registry_sha256", "RegistryQualification.py"),
@@ -244,6 +245,13 @@ def replay_case(name, report, sources):
         derived = with_source.copy()
         operation = report["case"].get("options", {}).get("program", {}).get("operation", {})
         if source and operation.get("member") == "InsertProjectedSketch2":
+            geometry = trace.get("curve_geometry_probe", {})
+            if "endpoints_mm" in geometry:
+                from CurveGeometry import compare
+                try:
+                    geometry["configured_projection"] = compare(report["case"]["options"]["program"], geometry)
+                except (ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
+                    geometry["comparison_hold"] = str(exc)[:240]
             support = trace["supports"][sketch]
             plane = support["plane"]
             derived[owner] = sorted(set(with_source[owner]) | {plane})

@@ -607,6 +607,11 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
                 result["curve_face_probe"] = dict(status="held", reason=str(exc)[:240])
             else:
                 try:
+                    from CurveGeometry import inspect
+                    result["curve_geometry_probe"] = inspect(data, result["curve_face_probe"]["unread_tail"])
+                except (ImportError, ValueError, TypeError, KeyError, IndexError, OverflowError, StructError) as exc:
+                    result["curve_geometry_probe"] = dict(status="held", reason=str(exc)[:240])
+                try:
                     result["curve_atom_probe"] = curve_atom_probe(reader, following, feature, result["curve_face_probe"])
                 except (ValueError, TypeError, KeyError, AttributeError, IndexError, StructError) as exc:
                     result["curve_atom_probe"] = dict(status="held", reason=str(exc)[:240])
