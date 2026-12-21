@@ -846,6 +846,17 @@ public sealed partial class SolidWorksCapture
         try { ContourEdges=Contours.SelectMany(Contour=>Array(Contour.GetEdges())).Cast<IEdge>().ToArray(); }
         catch(COMException) { }
         if(Count>0 && ContourEdges!=null && ContourEdges.Length==Count && ContourEdges.All(Edge=>Edge!=null)) yield return ContourEdges;
+        if(Contours.Length==1 && Contours[0].IsClosed()) {
+            IEdge[] ModelEdges=null;
+            try {
+                var Transform=Sketch.ModelToSketchTransform;
+                var Inverse=Transform==null?null:Transform.IInverse();
+                int EdgeCount=Sketch.GetContourEdgeCount();
+                if(Inverse!=null && EdgeCount>0 && EdgeCount==Count)
+                    ModelEdges=Array(Sketch.GetContourEdges(Inverse.ArrayData)).Cast<IEdge>().ToArray();
+            } catch(COMException) { }
+            if(ModelEdges!=null && ModelEdges.Length==Count && ModelEdges.All(Edge=>Edge!=null)) yield return ModelEdges;
+        }
         if(Count<=0 || Contours.Any(Contour=>!Contour.IsClosed())) yield break;
         IEdge[] RegionEdges=null;
         try {
@@ -1044,24 +1055,28 @@ public sealed partial class SolidWorksCapture
             return Tuple.Create(Item.Source,Matches.Any(Value=>Value)?Matches:Item.Specification);
         }).ToArray();
     }
-    object[] BoundaryCurveGroupMembers(object Source,bool Edges)
+    object[][] BoundaryCurveGroupMembers(object Source,bool Edges)
     {
-        if(Source==null) return new object[0];
+        if(Source==null) return new object[0][];
         try {
             if(Source is System.Array) {
-                var Groups=Array(Source).Select(Member=>BoundaryCurveGroupMembers(Member,Edges)).ToArray();
-                return Groups.Any(Group=>Group.Length==0)?new object[0]:Groups.SelectMany(Group=>Group).ToArray();
+                var Groups=new[]{new object[0]};
+                foreach(var Member in Array(Source)) {
+                    var Alternatives=BoundaryCurveGroupMembers(Member,Edges).Where(Alternative=>Alternative.Length>0).ToArray();
+                    Groups=Groups.SelectMany(Group=>Alternatives.Select(Alternative=>Group.Concat(Alternative).ToArray())).ToArray();
+                }
+                return Groups;
             }
             var Contour=Source as ISketchContour;
-            if(Contour!=null) return Array(Edges?Contour.GetEdges():Contour.GetSketchSegments());
+            if(Contour!=null) return new[]{Array(Edges?Contour.GetEdges():Contour.GetSketchSegments())};
             var Path=Source as ISketchPath;
-            if(Path!=null && !Edges) return Array(Path.GetSketchSegments());
+            if(Path!=null && !Edges) return new[]{Array(Path.GetSketchSegments())};
             var Region=Source as ISketchRegion;
-            if(Region!=null && Edges) return Array(Region.GetEdges());
+            if(Region!=null && Edges) return new[]{Array(Region.GetEdges())};
             var Face=Source as IFace2;
             if(Face!=null && Edges) {
                 var Members=Array(Face.GetEdges());
-                return Members.Length==Face.GetEdgeCount()?Members:new object[0];
+                return Members.Length==Face.GetEdgeCount()?new[]{Members}:new object[0][];
             }
             var Sketch=Source as ISketch;
             var Feature=Source as IFeature;
@@ -1069,17 +1084,16 @@ public sealed partial class SolidWorksCapture
             if(Sketch!=null) {
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                     .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
-                if(!Edges) return Segments.Cast<object>().ToArray();
+                if(!Edges) return new[]{Segments.Cast<object>().ToArray()};
                 var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
                 var Members=Contours.SelectMany(Item=>Array(Item.GetSketchSegments())).Cast<ISketchSegment>().ToArray();
                 if(Segments.Length==0 || Members.Length!=Segments.Length
                     || !Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
-                    || !Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) return new object[0];
-                var SketchEdges=BoundaryContourEdgeSets(Sketch,Contours).FirstOrDefault();
-                return SketchEdges==null?new object[0]:SketchEdges.Cast<object>().ToArray();
+                    || !Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) return new object[0][];
+                return BoundaryContourEdgeSets(Sketch,Contours).Select(SketchEdges=>SketchEdges.Cast<object>().ToArray()).ToArray();
             }
-            return new[]{Source};
-        } catch(COMException) { return new object[0]; }
+            return new[]{new[]{Source}};
+        } catch(COMException) { return new object[0][]; }
     }
     bool BoundaryMemberSetsMatch(IModelDoc2 Document,object[] Actual,object[] Members)
     {
@@ -1094,8 +1108,11 @@ public sealed partial class SolidWorksCapture
         var Actual=Source is System.Array?Array(Source):new[]{Source};
         var Members=Selected is System.Array?Array(Selected):new[]{Selected};
         if(BoundaryMemberSetsMatch(Document,Actual,Members)) return true;
-        foreach(bool Edges in new[]{false,true})
-            if(BoundaryMemberSetsMatch(Document,BoundaryCurveGroupMembers(Source,Edges),BoundaryCurveGroupMembers(Selected,Edges))) return true;
+        foreach(bool Edges in new[]{false,true}) {
+            var ActualSets=BoundaryCurveGroupMembers(Source,Edges);
+            var MemberSets=BoundaryCurveGroupMembers(Selected,Edges);
+            if(ActualSets.Any(ActualSet=>MemberSets.Any(MemberSet=>BoundaryMemberSetsMatch(Document,ActualSet,MemberSet)))) return true;
+        }
         return false;
     }
     static bool BoundaryOpaqueSource(object Source)
