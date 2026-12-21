@@ -1269,6 +1269,11 @@ public sealed partial class SolidWorksCapture
         return Sources.Select(Item=> {
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Item.Source,Profiles,Sketches,out Resolved);
+            if(Matches.Any(Value=>Value) && Item.Specification.Any(Value=>Value)) {
+                var Consistent=Matches.Select((Value,Index)=>Value && Item.Specification[Index]).ToArray();
+                Check(Consistent.Any(Value=>Value),"Boundary selection object and specification identify different profiles: direction="+Direction);
+                return Tuple.Create(Resolved,Consistent,false);
+            }
             if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,false);
             if(Item.Specification.Any(Value=>Value)) return Tuple.Create(Item.Source,Item.Specification,false);
             if(AllowRepresentative) {
@@ -1533,6 +1538,12 @@ public sealed partial class SolidWorksCapture
     bool[] BoundaryCorroboratedProfileMatches(IModelDoc2 Document,object Source,bool[] Matches,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,int Index,bool AllowOpaque=false)
     {
         var Selected=Index<Selections.Length?Selections[Index]:null;
+        if(Matches.Count(Value=>Value)>1 && Selected!=null && Selected.Item2.Count(Value=>Value)==1) {
+            var Groups=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,Source,Item.Item1)
+                || BoundarySelectionRepresentativeMatches(Document,Source,Item.Item1)).ToArray();
+            if(Groups[Index] && Groups.Count(Value=>Value)==1)
+                return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
+        }
         if(!Matches.Any(Value=>Value)) {
             var Representative=BoundaryRepresentativeSource(Document,Source);
             if(Selected!=null) {
@@ -1587,7 +1598,7 @@ public sealed partial class SolidWorksCapture
         for(int Index=0;Index<Sources.Length;Index++) {
             Equalities.Add(BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index]));
         }
-        if(Equalities.Any(Values=>!Values.Any(Value=>Value))) {
+        if(Equalities.Any(Values=>Values.Count(Value=>Value)!=1)) {
             var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true);
             if(Selections.Length==0 || Selections.Length==Sources.Length) {
                 bool AllowOpaque=Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1);
