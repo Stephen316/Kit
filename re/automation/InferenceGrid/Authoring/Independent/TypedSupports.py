@@ -60,16 +60,47 @@ def support_plane(link, profile, planes):
     return ref, plane
 
 
+def offset_ancestry(part, model, link, following, planes, bind):
+    boss = part.Boss
+    profile, = [n for n in link.ResolvedValue.RootsValue if n.IndexValue == boss["profile_object"]]
+    owner, = [f for f in model.features if f.object_id == boss["native_feature_id"]]
+    if (owner.class_name != "moExtrusion_c" or owner.name != boss["name"]
+            or owner.native_offset != boss["offset"] or owner.native_end != boss["end"]
+            or following.ClassValue.NameValue != owner.class_name or following.ClassValue.SchemaValue != 1
+            or following.IndexValue != boss["object_index"] or following.StartOffset != boss["offset"]
+            or not boss["offset"] < boss["profile_ref_offset"] < boss["end"]
+            or profile.IndexValue != part.Profile.ObjectIndex or profile.StartOffset != part.Profile.Offset
+            or profile.EndOffset != boss["offset"] or NativeNodeId(profile) != part.Profile.FeatureId
+            or ReadNativeName(profile) != part.Profile.NameValue):
+        raise ValueError("terminal offset owner disagrees with typed profile")
+    evidence = profile_chain(link, profile, boss["offset"], planes, bind)
+    if (evidence["origin_id"] != part.Origin.FeatureId or evidence["plane_id"] != part.Datum.FeatureId):
+        raise ValueError("terminal offset sketch references differ")
+    return dict(**evidence, extrusion=owner.name, extrusion_id=owner.object_id,
+                extrusion_record=[boss["offset"], boss["end"]], profile_object=profile.IndexValue,
+                profile_ref_offset=boss["profile_ref_offset"], from_end_object=boss["from_end_object"])
+
+
 def origin_chain(link, extrusion, planes, bind):
+    from convert.adapters.solidworks.Core.TypedResolved.ReadParents import ReadParents
+
+    profile, = ReadParents(extrusion)
+    evidence = profile_chain(link, profile, extrusion.StartOffset, planes, bind)
+    owner = bind(extrusion)
+    if owner.native_offset == extrusion.StartOffset:
+        evidence["extrusion_record"] = [extrusion.StartOffset, extrusion.EndOffset]
+    return dict(**evidence, extrusion=owner.name, extrusion_id=NativeNodeId(extrusion))
+
+
+def profile_chain(link, profile, owner_start, planes, bind):
     from convert.adapters.solidworks.Core.TypedResolved.BindAnnCentre import (
         LocalPointSlot, ReadOriginComp, ReadOriginPoint, ReadPointValue)
     from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
     from convert.adapters.solidworks.Core.TypedResolved.ReadParents import ReadParents
 
-    profile, = ReadParents(extrusion)
     RequireNative(profile, "moProfileFeature_c")
     if (not any(profile is n for n in link.ResolvedValue.RootsValue)
-            or profile.EndOffset > extrusion.StartOffset or ReadParents(profile)):
+            or profile.EndOffset > owner_start or ReadParents(profile)):
         raise ValueError("expected a preceding local extrusion profile without concept parents")
     fields = RequireNative(profile.FieldsValue["pd_f80"], "sgSketch").FieldsValue
     points = NativeRows(fields["points"])
@@ -114,12 +145,9 @@ def origin_chain(link, extrusion, planes, bind):
     if not all(profile.StartOffset < n.StartOffset < n.EndOffset <= profile.EndOffset
                for n in (*handles, component)):
         raise ValueError("coincidence evidence outside the profile")
-    owner = bind(extrusion)
-    if owner.native_offset == extrusion.StartOffset:
-        placement["extrusion_record"] = [extrusion.StartOffset, extrusion.EndOffset]
-    return dict(**placement, extrusion=owner.name, profile=bind(profile).name, origin=bind(origin).name,
+    return dict(**placement, profile=bind(profile).name, origin=bind(origin).name,
                 plane=bind(support).name, origin_id=identity, origin_slot=slot,
-                extrusion_id=NativeNodeId(extrusion), profile_id=NativeNodeId(profile),
+                profile_id=NativeNodeId(profile),
                 plane_id=NativeNodeId(support), operand_slots=slots, proxy_slot=proxy, local_slot=local,
                 local_point_id=vertex["f0c"], proxy_point_id=peer["f0c"],
                 relation_type=rule["f80"], component_span=[component.StartOffset, component.EndOffset],
@@ -172,12 +200,16 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
     class PrefixComplete(Exception):
         pass
 
-    deferred = completed_extrusion = None
+    deferred = completed_extrusion = offset_part = None
 
     def observe(reader, node):
         nonlocal completed_extrusion
         if stop is not None:
             return
+        if offset_part and reader.NestingDepth == 1 and node.StartOffset == offset_part.Boss["offset"]:
+            if any(n.EndOffset is None for n in nodes):
+                raise ValueError("open node at offset extrusion boundary")
+            raise PrefixComplete(reader, node)
         if (reader.NestingDepth == 1 and roots
                 and roots[-1].ClassValue.NameValue == "moExtrusion_c"
                 and roots[-1].EndOffset == node.StartOffset and all(n.EndOffset is not None for n in nodes)):
@@ -202,10 +234,31 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
         try:
             link = ReadNativeLink(archive, 0, ReadSource=None, ObserveBody=observe)
         except BodyUnsupported as exc:
-            if attempt or not independent_origin or completed_extrusion is None:
+            if attempt or not independent_origin:
                 raise
-            # Replay only the closed extrusion prefix with a fresh object map.
-            deferred = dict(reason=str(exc)[:240], profile_ids=expected)
+            if completed_extrusion is None:
+                if (boundary is not None or not roots or roots[-1].ClassValue.NameValue != "moExtrusion_c"
+                        or nodes[-1].ClassValue.NameValue != "moFromEndSpec_c"
+                        or nodes[-1].ClassValue.SchemaValue != 1 or nodes[-1].FieldsValue.get("t") != 5):
+                    raise
+                from convert.adapters.solidworks.Container.Archive import ContainerMo
+                from convert.adapters.solidworks.Container.Format import KitResolvedStream
+                from convert.adapters.solidworks.Resolved.RectanglePart import ReadRectPart
+
+                generation = ContainerMo(archive.streams)
+                if archive.format_version != 4 or generation != 19000 or KitResolvedStream in archive.streams:
+                    raise
+                offset_part = ReadRectPart(archive.require("Contents/Config-0"), data, generation,
+                                           HeaderData=archive.streams.get("Contents/Config-0-ModelHeader"))
+                boss = offset_part.Boss
+                if (not offset_part.IsTerminalBaseBoss or not boss or boss["start_mode"] != 5
+                        or boss["stream_end"] != len(data) or boss["offset"] != roots[-1].StartOffset
+                        or boss["from_end_object"] != nodes[-1].IndexValue):
+                    raise
+                completed_extrusion = boss["offset"]
+            else:
+                deferred = dict(reason=str(exc)[:240], profile_ids=expected)
+            # Replay only the closed prefix with a fresh object map.
             expected, boundary = [], None
             nodes.clear()
             roots.clear()
@@ -266,6 +319,9 @@ def archive_supports(archive, *, inventory=False, independent_origin=False):
     if sorted(expected) != sorted(r["profile_id"] for r in rows.values()):
         raise ValueError("incomplete typed coverage for fallback sketches")
     result = dict(stop=stop, supports=rows)
+    if offset_part:
+        stop["reason"] = "completed profile before independently parsed offset extrusion"
+        result["origin_chains"] = [offset_ancestry(offset_part, model, link, following, planes, bind)]
     if deferred:
         result["support_hold"] = deferred
     if inventory:
