@@ -979,31 +979,71 @@ public sealed partial class SolidWorksCapture
         }
         return false;
     }
+    static Tuple<string,string,int> NetBlendSelectionSpecification(ISelectionMgr Selection,int Slot)
+    {
+        try { return BoundarySelectedSpecification(Selection,Slot); }
+        catch(COMException) { return null; }
+        catch(InvalidComObjectException) { return null; }
+    }
+    bool NetBlendSelectionMatches(IModelDoc2 Document,ISelectionMgr Selection,int[] Marks,object[] Sources,Tuple<string,string,int>[] Specifications)
+    {
+        if(Selection.GetSelectedObjectCount2(-1)!=Marks.Length) return false;
+        for(int Index=0;Index<Marks.Length;Index++) {
+            int Slot=Index+1;
+            if(Selection.GetSelectedObjectMark(Slot)!=Marks[Index]) return false;
+            var Current=Selection.GetSelectedObject6(Slot,-1);
+            if(Current!=null && Sources[Index]!=null && BoundaryObjectMatches(Document,Current,Sources[Index])) continue;
+            var Specification=NetBlendSelectionSpecification(Selection,Slot);
+            if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)
+                || !Specification.Equals(Specifications[Index])) return false;
+        }
+        return true;
+    }
     BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
-        Document.ClearSelection2(true);
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        Selection.EnableContourSelection=false;
-        var Marks=new List<int>();
-        for(int Direction=0;Direction<Directions.Length;Direction++) {
-            for(int Curve=0;Curve<Directions[Direction].Length;Curve++) {
-                int Mark=NetBlendMark(Direction,Curve,Surface);
-                Check(SelectNetBlendProfile(Document,Selection,Directions[Direction][Curve],Marks.Count!=0,Mark),
-                    "Select boundary direction curve: direction="+Direction+" curve="+Curve+" mark="+Mark);
-                Marks.Add(Mark);
+        var Profiles=Directions.SelectMany(Items=>Items).ToArray();
+        var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve,Surface))).ToArray();
+        object[] Sources=null;
+        Tuple<string,string,int>[] Specifications=null;
+        Action SelectProfiles=()=> {
+            Document.ClearSelection2(true);
+            Selection.EnableContourSelection=false;
+            for(int Index=0;Index<Profiles.Length;Index++) {
+                Check(SelectNetBlendProfile(Document,Selection,Profiles[Index],Index!=0,Marks[Index]),
+                    "Select boundary direction curve: profile="+Profiles[Index].Name+" mark="+Marks[Index]);
             }
-        }
-        Check(Selection.GetSelectedObjectCount2(-1)==Marks.Count
-            && Enumerable.Range(0,Marks.Count).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
+            Check(Selection.GetSelectedObjectCount2(-1)==Marks.Length
+                && Enumerable.Range(0,Marks.Length).All(Index=>Selection.GetSelectedObjectMark(Index+1)==Marks[Index]),"Boundary direction selection differs");
+            Sources=Enumerable.Range(1,Marks.Length).Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
+            Specifications=Enumerable.Range(1,Marks.Length).Select(Index=>NetBlendSelectionSpecification(Selection,Index)).ToArray();
+        };
+        Action<string> EnsureProfiles=Context=> {
+            bool Matches=false;
+            try { Matches=NetBlendSelectionMatches(Document,Selection,Marks,Sources,Specifications); }
+            catch(COMException Error) { Attempts.Add(Context+": cannot read boundary selection: "+Error.Message); }
+            catch(InvalidComObjectException Error) { Attempts.Add(Context+": cannot read boundary selection: "+Error.Message); }
+            if(Matches) return;
+            Attempts.Add(Context+": restoring marked boundary profiles after setup changed the selection");
+            SelectProfiles();
+        };
+        SelectProfiles();
         var SetupFeatures=new List<BoundaryFeatureObservation>();
         for(short Direction=0;Direction<Directions.Length;Direction++) {
             for(short Curve=0;Curve<Directions[Direction].Length;Curve++) {
-                var Feature=Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,(short)swTangencyType_e.swTangencyNone,0,1,true);
+                short Tangency=(short)swTangencyType_e.swTangencyNone;
+                string Call=ProgramCall("IFeatureManager.SetNetBlendCurveData","boundary curve setup",Direction,Curve,Tangency,0d,1d,true);
+                Attempts.Add(Call);
+                var Feature=Document.FeatureManager.SetNetBlendCurveData(Direction,Curve,Tangency,0,1,true);
                 SetupFeatures.Add(ObserveBoundaryFeature(Document,Feature,Attempts,true));
+                EnsureProfiles(Call);
             }
+            string DirectionCall=ProgramCall("IFeatureManager.SetNetBlendDirectionData","boundary direction setup",Direction,NetBlendGlobalInfluence,(short)0,false,false);
+            Attempts.Add(DirectionCall);
             var DirectionFeature=Document.FeatureManager.SetNetBlendDirectionData(Direction,NetBlendGlobalInfluence,0,false,false);
             SetupFeatures.Add(ObserveBoundaryFeature(Document,DirectionFeature,Attempts,true));
+            EnsureProfiles(DirectionCall);
         }
         return SetupFeatures.Where(Feature=>Feature!=null).ToArray();
     }
