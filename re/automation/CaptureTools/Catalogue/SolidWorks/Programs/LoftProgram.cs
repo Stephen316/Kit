@@ -460,8 +460,13 @@ public sealed partial class SolidWorksCapture
             var SourceFeature=Source as IFeature;
             if(SourceFeature!=null && BoundarySketchSpecificationMatches(Document,RightName,RightType,RightKind,SourceFeature)) return true;
             if(LeftKind!=RightKind || LeftType!=RightType || String.IsNullOrEmpty(LeftName) || LeftName!=RightName) return false;
-            return LeftKind==(int)swSelectType_e.swSelSKETCHES;
+            return LeftKind==(int)swSelectType_e.swSelSKETCHES || BoundaryQualifiedSegment(LeftName,LeftKind);
         } catch(COMException) { return false; }
+    }
+    static bool BoundaryQualifiedSegment(string Name,int Kind)
+    {
+        return !String.IsNullOrEmpty(Name) && Name.IndexOf('@')>0 && Name[Name.Length-1]!='@'
+            && (Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS);
     }
     static byte[] BoundaryPersistentReference(IModelDoc2 Document,object Source)
     {
@@ -630,11 +635,8 @@ public sealed partial class SolidWorksCapture
         object[] Members=null;
         bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
-            Matches=new bool[Profiles.Length];
-            if(Count==1) {
-                Matches=BoundarySelectionSpecification(Document,Current,1,Profiles);
-                if(Matches.Any(Value=>Value)) return true;
-            }
+            Matches=BoundarySelectionSpecification(Document,Current,Enumerable.Range(1,Count).ToArray(),Profiles,Sketches);
+            if(Matches.Any(Value=>Value)) return true;
             Members=Enumerable.Range(1,Count)
                 .Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
             return Members.All(Member=>Member!=null);
@@ -652,14 +654,36 @@ public sealed partial class SolidWorksCapture
         }
         return new bool[Profiles.Length];
     }
-    bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int Slot,IFeature[] Profiles)
+    bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int[] Slots,IFeature[] Profiles,ISketch[] Sketches)
     {
-        string Name,Type; int SelectionType; double X,Y,Z;
+        var Specifications=new List<Tuple<string,string,int>>();
         try {
-            if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)
-                || SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name)) return new bool[Profiles.Length];
+            foreach(int Slot in Slots) {
+                string Name,Type; int SelectionType; double X,Y,Z;
+                if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z))
+                    return new bool[Profiles.Length];
+                Specifications.Add(Tuple.Create(Name,Type,SelectionType));
+            }
         } catch(COMException) { return new bool[Profiles.Length]; }
-        return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile)).ToArray();
+        if(Specifications.Count==1 && Specifications[0].Item3==(int)swSelectType_e.swSelSKETCHES) {
+            var Specification=Specifications[0];
+            return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Specification.Item1,Specification.Item2,Specification.Item3,Profile)).ToArray();
+        }
+        if(Specifications.Count==0 || Specifications.Any(Item=>!BoundaryQualifiedSegment(Item.Item1,Item.Item3))
+            || Specifications.Distinct().Count()!=Specifications.Count) return new bool[Profiles.Length];
+        return Sketches.Select(Sketch=> {
+            try {
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                if(Segments.Length!=Specifications.Count) return false;
+                var Expected=new List<Tuple<string,string,int>>();
+                foreach(var Segment in Segments) {
+                    string Name,Type; int Kind;
+                    if(!Selection.GetSelectByIdSpecification(Segment,out Name,out Type,out Kind) || !BoundaryQualifiedSegment(Name,Kind)) return false;
+                    Expected.Add(Tuple.Create(Name,Type,Kind));
+                }
+                return Expected.Distinct().Count()==Expected.Count && Expected.All(Specifications.Contains);
+            } catch(COMException) { return false; }
+        }).ToArray();
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
     {
@@ -919,7 +943,7 @@ public sealed partial class SolidWorksCapture
         var Sources=Groups.Select(Group=>new {
             Source=Group.Length==1?Selection.GetSelectedObject6(Group[0],-1)
                 :Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray(),
-            Specification=Group.Length==1?BoundarySelectionSpecification(Document,Selection,Group[0],Profiles):new bool[Profiles.Length]
+            Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches)
         }).ToArray();
         return Sources.Select(Item=> {
             object Resolved;
