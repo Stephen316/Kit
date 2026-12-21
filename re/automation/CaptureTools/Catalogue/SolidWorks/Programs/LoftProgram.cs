@@ -356,62 +356,47 @@ public sealed partial class SolidWorksCapture
             int ID=ObservedIDs[0];
             var Part=NativeCast<IPartDoc>(Document);
             var LookupAttempts=new List<string>();
-            IFeature Feature=null;
             string ObservedName=Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name).FirstOrDefault();
-            foreach(var Lookup in BoundaryFeatureLookups(Part,ID,ObservedName)) {
-                if(Feature!=null) break;
+            var Lookups=new List<KeyValuePair<string,Func<object>>>();
+            foreach(var Candidate in Rebuilt.Where(Item=>Item.GetID()==ID))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate));
+            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedName));
+            foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null))
+                Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Observation.Reference)));
+            if(!String.IsNullOrEmpty(ObservedName)) {
+                Lookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE reselection",()=> {
+                    try {
+                        if(Document.Extension.SelectByID2(ObservedName,"BODYFEATURE",0,0,0,false,0,null,0)
+                            && Selection.GetSelectedObjectCount2(-1)==1)
+                            return SelectedBoundaryFeature(Selection,1);
+                        return null;
+                    } finally { Document.ClearSelection2(true); }
+                }));
+            }
+            foreach(var Lookup in Lookups) {
                 try {
-                    Feature=Lookup.Value() as IFeature;
-                    if(Feature!=null) {
-                        if(Feature.GetID()!=ID || Feature.GetTypeName2()!=ExpectedType) {
-                            LookupAttempts.Add(Lookup.Key+": returned a different native feature identity");
-                            Feature=null;
-                            continue;
-                        }
-                        break;
+                    var Feature=Lookup.Value() as IFeature;
+                    if(Feature==null) {
+                        LookupAttempts.Add(Lookup.Key+": null or non-feature return");
+                        continue;
                     }
-                    LookupAttempts.Add(Lookup.Key+": null or non-feature return");
+                    if(Feature.GetID()!=ID || Feature.GetTypeName2()!=ExpectedType) {
+                        LookupAttempts.Add(Lookup.Key+": returned a different native feature identity");
+                        continue;
+                    }
+                    bool Warning=false;
+                    int ErrorCode=Feature.GetErrorCode2(out Warning);
+                    Check(ErrorCode==0 && !Warning && !Feature.IsSuppressed(),
+                        "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+Warning+": "+State);
+                    var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
+                    Check(RequestedIDs.All(ParentIDs.Contains),
+                        "Boundary insertion lacks the requested native profile parents: "+State);
+                    return Feature;
                 } catch(COMException Error) {
                     LookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
-                    Feature=null;
                 }
             }
-            if(Feature==null) Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
-            if(Feature==null) {
-                foreach(var Observation in Observed.Where(Item=>Item.ID==ID && Item.Reference!=null)) {
-                    var Resolved=ResolveBoundaryPersistentReference(Document,Observation.Reference) as IFeature;
-                    if(Resolved==null) {
-                        LookupAttempts.Add("Persistent boundary reference: unresolved or non-feature return");
-                        continue;
-                    }
-                    if(Resolved.GetID()!=ID || Resolved.GetTypeName2()!=ExpectedType) {
-                        LookupAttempts.Add("Persistent boundary reference returned a different native feature identity");
-                        continue;
-                    }
-                    Feature=Resolved;
-                    break;
-                }
-            }
-            if(Feature==null && !String.IsNullOrEmpty(ObservedName)) {
-                try {
-                    if(Document.Extension.SelectByID2(ObservedName,"BODYFEATURE",0,0,0,false,0,null,0)
-                        && Selection.GetSelectedObjectCount2(-1)==1)
-                        Feature=SelectedBoundaryFeature(Selection,1);
-                    if(Feature==null) LookupAttempts.Add("BODYFEATURE reselection: no boundary feature or face owner");
-                } catch(COMException Error) {
-                    LookupAttempts.Add("BODYFEATURE reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
-                } finally { Document.ClearSelection2(true); }
-            }
-            Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
-                "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
-            bool Warning=false;
-            int ErrorCode=Feature.GetErrorCode2(out Warning);
-            Check(ErrorCode==0 && !Warning && !Feature.IsSuppressed(),
-                "Boundary feature has a native error, warning or suppression; error="+ErrorCode+"; warning="+Warning+": "+State);
-            var ParentIDs=new HashSet<int>(Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.GetID()));
-            Check(RequestedIDs.All(ParentIDs.Contains),
-                "Boundary insertion lacks the requested native profile parents: "+State);
-            return Feature;
+            throw new InvalidOperationException("Cannot resolve and validate rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
         } finally {
             if(Selection.EnableContourSelection!=PriorContourSelection)
                 Selection.EnableContourSelection=PriorContourSelection;
