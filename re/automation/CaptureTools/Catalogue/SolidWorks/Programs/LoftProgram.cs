@@ -1955,8 +1955,11 @@ public sealed partial class SolidWorksCapture
         while(Sources.Length!=Count && Sources.Length==1 && Sources[0] is System.Array)
             Sources=Array(Sources[0]);
         if(Sources.Length==0 && Count>0) return new object[Count];
-        if(Sources.Length==Count && Sources.All(Source=>Source==null || BoundarySourceMembers(Source).All(Member=>Member!=null)))
-            return Sources;
+        if(Sources.Length==Count) {
+            Sources=Sources.Select(Source=>BoundarySourceMembers(Source).All(Member=>Member==null)?null:Source).ToArray();
+            if(Sources.All(Source=>Source==null || BoundarySourceMembers(Source).All(Member=>Member!=null)))
+                return Sources;
+        }
         var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
         Check(Members.All(Member=>Member!=null),"Boundary curve array contains an empty or null member: direction="+Direction+" curves="+Count);
 
@@ -2043,38 +2046,67 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
-        var Sources=Groups.Select(Group=> {
-            var Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches);
-            var RepresentativeSpecification=AllowRepresentative
-                ?BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches,AllowRepresentative:true):new bool[Profiles.Length];
-            var Handles=Group.Select(Index=>BoundarySelectionHandle(Selection,Index)).ToArray();
-            return new {
-                Source=Handles.Length==1?Handles[0]:Handles,
-                Specification,
-                RepresentativeSpecification
-            };
-        }).ToArray();
-        return Sources.Select(Item=> {
-            object Resolved;
-            var Matches=BoundarySourceMatches(Document,Item.Source,Profiles,Sketches,out Resolved);
-            if(Matches.Any(Value=>Value) && Item.Specification.Any(Value=>Value)) {
-                var Consistent=Matches.Select((Value,Index)=>Value && Item.Specification[Index]).ToArray();
-                Check(Consistent.Any(Value=>Value),"Boundary selection object and specification identify different profiles: direction="+Direction);
-                return Tuple.Create(Resolved,Consistent,false);
+        bool RecoverGroups=Groups.Length==0 && Count>0;
+        if(RecoverGroups) {
+            const int DirectionMask=4095;
+            var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
+                .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
+                .Where(Slot=>Slot.Mark>0 && (Slot.Mark&DirectionMask)==Direction+1).ToArray();
+            if(Slots.Length<=Count || Slots.Any(Slot=>Slot.Mark!=Direction+1)) return new Tuple<object,bool[],bool>[0];
+            Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
+        }
+        var Observations=Groups.Select(Group=>Group.Select(Slot=>Tuple.Create(BoundarySelectionHandle(Selection,Slot),NetBlendSelectionSpecification(Selection,Slot))).ToArray()).ToArray();
+        if(!RecoverGroups)
+            return Observations.Select(Group=>ReadBoundaryDirectionSelection(Document,Selection,Group,Profiles,Sketches,Direction,AllowRepresentative)).ToArray();
+
+        var Runs=new List<List<Tuple<object,Tuple<string,string,int>>>>();
+        var Targets=new List<int>();
+        foreach(var Observation in Observations) {
+            var Member=ReadBoundaryDirectionSelection(Document,Selection,Observation,Profiles,Sketches,Direction,true);
+            if(Member.Item2.Count(Value=>Value)!=1) return new Tuple<object,bool[],bool>[0];
+            int Target=System.Array.IndexOf(Member.Item2,true);
+            if(Targets.Count==0 || Targets[Targets.Count-1]!=Target) {
+                if(Targets.Contains(Target)) return new Tuple<object,bool[],bool>[0];
+                Targets.Add(Target);
+                Runs.Add(new List<Tuple<object,Tuple<string,string,int>>>());
             }
-            if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,false);
-            if(Item.Specification.Any(Value=>Value)) return Tuple.Create(Item.Source,Item.Specification,false);
-            if(AllowRepresentative) {
-                Resolved=BoundaryRepresentativeSource(Document,Resolved);
-                Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
-                if(Item.RepresentativeSpecification.Any(Value=>Value)) {
-                    if(!Matches.Any(Value=>Value)) Matches=Item.RepresentativeSpecification;
-                    else Matches=Matches.Select((Value,Index)=>Value && Item.RepresentativeSpecification[Index]).ToArray();
-                }
-                if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
+            Runs[Runs.Count-1].AddRange(Observation);
+        }
+        if(Runs.Count!=Count) return new Tuple<object,bool[],bool>[0];
+        var Recovered=Runs.Select(Run=>ReadBoundaryDirectionSelection(Document,Selection,Run.ToArray(),Profiles,Sketches,Direction,false)).ToArray();
+        if(Recovered.Where((Group,Index)=>Group.Item2.Count(Value=>Value)!=1 || !Group.Item2[Targets[Index]]).Any())
+            return new Tuple<object,bool[],bool>[0];
+        return Recovered;
+    }
+    Tuple<object,bool[],bool> ReadBoundaryDirectionSelection(IModelDoc2 Document,ISelectionMgr Selection,Tuple<object,Tuple<string,string,int>>[] Group,IFeature[] Profiles,ISketch[] Sketches,int Direction,bool AllowRepresentative)
+    {
+        var Specifications=Group.Select(Item=>Item.Item2).ToList();
+        bool CompleteSpecification=Specifications.All(Item=>Item!=null);
+        var Specification=CompleteSpecification
+            ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,false):new bool[Profiles.Length];
+        var RepresentativeSpecification=AllowRepresentative && CompleteSpecification
+            ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length];
+        var Handles=Group.Select(Item=>Item.Item1).ToArray();
+        object Source=Handles.Length==1?Handles[0]:Handles;
+        object Resolved;
+        var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
+        if(Matches.Any(Value=>Value) && Specification.Any(Value=>Value)) {
+            var Consistent=Matches.Select((Value,Index)=>Value && Specification[Index]).ToArray();
+            Check(Consistent.Any(Value=>Value),"Boundary selection object and specification identify different profiles: direction="+Direction);
+            return Tuple.Create(Resolved,Consistent,false);
+        }
+        if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,false);
+        if(Specification.Any(Value=>Value)) return Tuple.Create(Source,Specification,false);
+        if(AllowRepresentative) {
+            Resolved=BoundaryRepresentativeSource(Document,Resolved);
+            Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
+            if(RepresentativeSpecification.Any(Value=>Value)) {
+                if(!Matches.Any(Value=>Value)) Matches=RepresentativeSpecification;
+                else Matches=Matches.Select((Value,Index)=>Value && RepresentativeSpecification[Index]).ToArray();
             }
-            return Tuple.Create(Item.Source,Item.Specification,false);
-        }).ToArray();
+            if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
+        }
+        return Tuple.Create(Source,Specification,false);
     }
     object[][] BoundaryCurveGroupMembers(object Source,bool Edges)
     {
