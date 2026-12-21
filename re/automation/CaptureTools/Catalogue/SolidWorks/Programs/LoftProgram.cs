@@ -82,21 +82,37 @@ public sealed partial class SolidWorksCapture
 
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
-        string SelectionType;
-        string SelectionName=Feature.GetNameForSelection(out SelectionType);
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        Manager.SuspendSelectionList();
-        try {
-            Check(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
-                && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0)
-                && Manager.GetSelectedObjectCount2(-1)==1,"Reselect boundary feature; "+State);
-            var Selected=Manager.GetSelectedObject6(1,-1) as IFeature;
-            Check(Selected!=null && Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
-                "Reselected boundary feature identity differs; "+State);
-            Data=ReadBoundaryDefinition(Selected,Attempts);
-            Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
-            return Data;
-        } finally { Manager.ResumeSelectionList2(false); }
+        foreach(var Select in new Func<bool>[]{
+            ()=> {
+                string SelectionType;
+                string SelectionName=Feature.GetNameForSelection(out SelectionType);
+                return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
+                    && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0);
+            },
+            ()=>Feature.Select2(false,0),
+            ()=>Manager.AddSelectionListObject(Feature,Manager.CreateSelectData())}) {
+            Manager.SuspendSelectionList();
+            try {
+                if(!Select() || Manager.GetSelectedObjectCount2(-1)!=1) {
+                    Attempts.Add("Boundary reselection did not produce one selected object");
+                    continue;
+                }
+                var Selected=Manager.GetSelectedObject6(1,-1) as IFeature;
+                if(Selected==null) {
+                    Attempts.Add("Boundary reselection returned no IFeature");
+                    continue;
+                }
+                Check(Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
+                    "Reselected boundary feature identity differs; "+State);
+                Data=ReadBoundaryDefinition(Selected,Attempts);
+                if(Data!=null) return Data;
+            } catch(COMException SelectionError) {
+                Attempts.Add(SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
+            } finally { Manager.ResumeSelectionList2(false); }
+        }
+        Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
+        return Data;
     }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context)
     {
@@ -111,25 +127,22 @@ public sealed partial class SolidWorksCapture
             :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
                 0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
         int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
-        int? SelectedID=null;
-        if(!ReturnedID.HasValue) {
-            var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-            if(Selection.GetSelectedObjectCount2(0)==1) {
-                var Selected=Selection.GetSelectedObject6(1,0) as IFeature;
-                if(Selected!=null && IsBoundaryFeature(Selected) && !Before.Contains(Selected.GetID()))
-                    SelectedID=Selected.GetID();
-            }
-        }
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var SelectedBoundaries=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
+            .Select(Index=>Selection.GetSelectedObject6(Index,-1) as IFeature)
+            .Where(Item=>Item!=null && IsBoundaryFeature(Item) && !Before.Contains(Item.GetID())).ToArray();
+        var SelectedIDs=SelectedBoundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         var Added=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
         var AddedIDs=Boundaries.Select(Item=>Item.GetID()).Distinct().ToArray();
         string State=Context+"; expected_type="+ExpectedType+"; returned_id="+(ReturnedID.HasValue?ReturnedID.Value.ToString():"null")
-            +"; selected_id="+(SelectedID.HasValue?SelectedID.Value.ToString():"null")
+            +"; selected_ids="+Json.Serialize(SelectedIDs)
             +"; added_features="+Json.Serialize(Added.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
         Check(AddedIDs.Length<=1 && Boundaries.All(Item=>Item.GetTypeName2()==ExpectedType),"Boundary insertion created unexpected boundaries: "+State);
         Check(!ReturnedID.HasValue || (!Before.Contains(ReturnedID.Value) && AddedIDs.All(AddedID=>AddedID==ReturnedID.Value)),
             "Boundary insertion returned a different feature: "+State);
-        Check(!SelectedID.HasValue || AddedIDs.All(AddedID=>AddedID==SelectedID.Value),
+        Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.GetTypeName2()==ExpectedType)
+            && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
             "Boundary insertion selected a different feature: "+State);
         Document.ClearSelection2(true);
         Rebuild(Document);
@@ -137,15 +150,16 @@ public sealed partial class SolidWorksCapture
         var Rebuilt=RebuiltAdded.Where(IsBoundaryFeature).ToArray();
         var RebuiltIDs=Rebuilt.Select(Item=>Item.GetID()).Distinct().ToArray();
         State+="; rebuilt_added_features="+Json.Serialize(RebuiltAdded.Select(Item=>Row("id",Item.GetID(),"name",Item.Name,"type",Item.GetTypeName2())).ToArray());
-        var ObservedIDs=AddedIDs.Concat(RebuiltIDs).Concat(new[]{ReturnedID,SelectedID}
+        var ObservedIDs=AddedIDs.Concat(RebuiltIDs).Concat(SelectedIDs).Concat(new[]{ReturnedID}
             .Where(Value=>Value.HasValue).Select(Value=>Value.Value)).Distinct().ToArray();
         Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.GetTypeName2()==ExpectedType),
             "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
         int ID=ObservedIDs[0];
         var Part=NativeCast<IPartDoc>(Document);
         var LookupAttempts=new List<string>();
-        IFeature Feature=null;
+        IFeature Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
         foreach(var Lookup in new Func<object>[]{()=>Part.IFeatureById(ID),()=>Part.FeatureById(ID)}) {
+            if(Feature!=null) break;
             try {
                 Feature=Lookup() as IFeature;
                 if(Feature!=null) {
@@ -159,7 +173,6 @@ public sealed partial class SolidWorksCapture
                 Feature=null;
             }
         }
-        if(Feature==null) Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
         Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
             "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
         BoundaryDefinition(Document,Feature,State);
