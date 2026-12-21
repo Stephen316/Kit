@@ -297,6 +297,18 @@ public sealed partial class SolidWorksCapture
                 && Extension.IsSamePersistentID(Left,Right)==(int)swObjectEquality.swObjectSame;
         } catch(COMException) { return false; }
     }
+    object BoundaryPersistentObject(IModelDoc2 Document,object Source)
+    {
+        if(Source==null) return null;
+        try {
+            var Extension=Document.Extension;
+            var Reference=Extension.GetPersistReference3(Source) as byte[];
+            if(Reference==null || Reference.Length==0) return null;
+            int State;
+            var Resolved=Extension.GetObjectByPersistReference3(Reference,out State);
+            return State==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok?Resolved:null;
+        } catch(COMException) { return null; }
+    }
     bool BoundarySketchMatches(IModelDoc2 Document,ISketch Source,IFeature Profile,ISketch Sketch)
     {
         if(Source==null) return false;
@@ -304,16 +316,8 @@ public sealed partial class SolidWorksCapture
         if(Owner!=null) return Owner.GetID()==Profile.GetID();
         if(BoundaryObjectMatches(Document,Source,Sketch) || BoundaryObjectMatches(Document,Source,Profile)
             || BoundarySketchSelectionMatches(Document,Source,Profile)) return true;
-        try {
-            var Extension=Document.Extension;
-            var Reference=Extension.GetPersistReference3(Source) as byte[];
-            if(Reference!=null && Reference.Length>0) {
-                int State;
-                var Resolved=Extension.GetObjectByPersistReference3(Reference,out State) as IFeature;
-                if(State==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok
-                    && Resolved!=null) return Resolved.GetID()==Profile.GetID();
-            }
-        } catch(COMException) { }
+        var Resolved=BoundaryPersistentObject(Document,Source) as IFeature;
+        if(Resolved!=null) return Resolved.GetID()==Profile.GetID();
         var Selected=BoundarySelectedObject(Document,Source);
         var SelectedFeature=Selected as IFeature;
         if(SelectedFeature!=null) return SelectedFeature.GetID()==Profile.GetID();
@@ -558,8 +562,11 @@ public sealed partial class SolidWorksCapture
             var Equalities=Actual.Select(Source=>Selected.Select(Item=>BoundaryObjectMatches(Document,Source,Item)).ToArray()).ToArray();
             for(int Index=0;Index<Actual.Length;Index++) {
                 if(Equalities[Index].Any(Value=>Value)) continue;
-                var Resolved=BoundarySelectedObject(Document,Actual[Index]);
-                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Resolved,Item)).ToArray();
+                var Reselected=BoundarySelectedObject(Document,Actual[Index]);
+                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Reselected,Item)).ToArray();
+                if(Equalities[Index].Any(Value=>Value)) continue;
+                var Resolved=BoundaryPersistentSource(Document,Actual[Index]);
+                Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
             }
             Check(Equalities.All(Row=>Row.Count(Value=>Value)==1)
                 && Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1),
@@ -595,24 +602,44 @@ public sealed partial class SolidWorksCapture
             && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
             && !(Source is ISketchPath) && !(Source is IEdge);
     }
+    object BoundaryPersistentSource(IModelDoc2 Document,object Source)
+    {
+        if(Source is System.Array) {
+            var Members=Array(Source);
+            var Resolved=Members.Select(Member=>BoundaryPersistentSource(Document,Member)).ToArray();
+            return Members.Where((Member,Index)=>!ReferenceEquals(Member,Resolved[Index])).Any()?Resolved:Source;
+        }
+        if(!BoundaryOpaqueSource(Source)) return Source;
+        return BoundaryPersistentObject(Document,Source)??Source;
+    }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction)
     {
         var FeaturesInRollback=Features(Document);
         var Profiles=ProfileIds.Select(Id=>FeaturesInRollback.Single(Profile=>Profile.GetID()==Id)).ToArray();
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
         var Equalities=new List<bool[]>();
+        var ResolvedSources=(object[])Sources.Clone();
         for(int Index=0;Index<Sources.Length;Index++) {
             var Source=Sources[Index];
             var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
             if(Source!=null && !Matches.Any(Value=>Value))
                 Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
+            if(Source!=null && !Matches.Any(Value=>Value)) {
+                Source=BoundaryPersistentSource(Document,Source);
+                ResolvedSources[Index]=Source;
+                if(!ReferenceEquals(Source,Sources[Index])) {
+                    Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Source,Profile,Sketches[Target])).ToArray();
+                    if(!Matches.Any(Value=>Value))
+                        Matches=BoundaryReselectedProfileMatches(Document,Source,Profiles,Sketches);
+                }
+            }
             Equalities.Add(Matches);
         }
-        if(Enumerable.Range(0,Sources.Length).Any(Index=>BoundaryOpaqueSource(Sources[Index]) && !Equalities[Index].Any(Value=>Value))) {
+        if(Enumerable.Range(0,Sources.Length).Any(Index=>BoundaryOpaqueSource(ResolvedSources[Index]) && !Equalities[Index].Any(Value=>Value))) {
             var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches);
             if(Selections.Length==Sources.Length && Selections.All(Values=>Values.Count(Value=>Value)==1)
                 && Enumerable.Range(0,Sources.Length).All(Index=>Equalities[Index].SequenceEqual(Selections[Index])
-                    || (BoundaryOpaqueSource(Sources[Index]) && !Equalities[Index].Any(Value=>Value)))) {
+                    || (BoundaryOpaqueSource(ResolvedSources[Index]) && !Equalities[Index].Any(Value=>Value)))) {
                 for(int Index=0;Index<Sources.Length;Index++)
                     if(!Equalities[Index].Any(Value=>Value)) Equalities[Index]=Selections[Index];
             }
