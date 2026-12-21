@@ -22,7 +22,53 @@ def pinned(path, pin):
     return parse_metadata(raw)
 
 
-def working_route(spec, revision, report):
+def history(cases, reports):
+    names, inputs = {}, set()
+    for evidence in reports:
+        Require(evidence["scope"] == "training_only" and evidence["publication"] is False,
+                "previous experiments require training evidence")
+        for name, case in evidence["cases"].items():
+            fingerprint = digest(case.get("inputs"))
+            names.setdefault(name, set()).add((case["recipe_sha256"], fingerprint))
+            inputs.add(fingerprint)
+
+    def exclusion(item):
+        source = cases[item["source_recipe"]]["inputs"]
+        program = dict(item["program"])
+        pin = program.pop("recipe_sha256")
+        options = dict(source["options"], program=dict(source["options"]["program"], **program))
+        fingerprint = digest(dict(source, options=options))
+        prior = names.get(item["recipe"]["id"])
+        if prior and prior != {(pin, fingerprint)}:
+            return "conflicting_controls"
+        if fingerprint in inputs:
+            return "reported_controls"
+        return "remaining_controls"
+
+    return exclusion
+
+
+def cap_summary(challenge, exclusion):
+    summary = dict(stage="curve_suffix", capture_authorized=False, required_evidence=challenge["required_evidence"])
+    pair = challenge.get("matched_pair")
+    controls = pair["controls"] if pair else [challenge]
+    groups = dict(reported_controls=[], conflicting_controls=[], remaining_controls=[])
+    for control in controls:
+        item = dict(control, source_recipe=challenge["source_recipe"])
+        groups[exclusion(item)].append(control["recipe"]["id"])
+    opposite = exclusion(challenge)
+    if groups["reported_controls"] or groups["conflicting_controls"] or opposite != "remaining_controls":
+        return dict(summary, **groups, opposite_cap=opposite, reason="review_training_history")
+    summary["recipe"] = challenge["recipe"]["id"]
+    if pair:
+        summary["matched_pair"] = [
+            dict(recipe=c["recipe"]["id"], registered_equivalents=c["registered_equivalents"])
+            for c in controls]
+        summary["reason"] = pair["reason"]
+    return summary
+
+
+def working_route(spec, revision, report, exclusion):
     from InferenceGrid.Authoring.WorkingFiles import Hash
     from InferenceGrid.Authoring.WorkingResume import Recover
     from WorkingRelationships import discovery
@@ -61,26 +107,14 @@ def working_route(spec, revision, report):
         challenge = face_challenge(report["cases"], projection_review(report["cases"], report["pair_scores"]))
         Require(digest(challenge) == digest(report["face_challenge"]), "working face challenge differs")
         if challenge and gaps["curve_suffix"].intersection(challenge["sources"]):
-            summary["held_experiment"] = dict(stage="curve_suffix", recipe=challenge["recipe"]["id"],
-                                              capture_authorized=False, required_evidence=challenge["required_evidence"])
-            pair = challenge.get("matched_pair")
-            if pair:
-                summary["held_experiment"]["matched_pair"] = [
-                    dict(recipe=c["recipe"]["id"], registered_equivalents=c["registered_equivalents"])
-                    for c in pair["controls"]]
-                summary["held_experiment"]["reason"] = pair["reason"]
+            summary["held_experiment"] = cap_summary(challenge, exclusion)
     return gaps, summary
 
 
-def options(report, prior=(), gaps=None):
+def options(report, exclusion, gaps):
     Require(report["scope"] == "training_only" and report["publication"] is False, "training report required")
     Require(all(report.get(k) == v for k, v in rule_pins().items()), "refresh the training comparison")
     cases = report["cases"]
-    measured = set()
-    for evidence in (report, *prior):
-        Require(evidence["scope"] == "training_only" and evidence["publication"] is False,
-                "previous experiments require training evidence")
-        measured.update((name, case["recipe_sha256"]) for name, case in evidence["cases"].items())
     switches = list(contrasts(cases))
     proposals, skipped = challenges(cases, switches)
     Require(digest([switches, proposals, skipped]) == digest([
@@ -97,7 +131,7 @@ def options(report, prior=(), gaps=None):
         if any(r["recipe"]["member"] != "InsertProjectedSketch2" for r in rows):
             continue
         pair = [r["registry_plan"] for r in rows]
-        if any((item["recipe"]["id"], item["program"]["recipe_sha256"]) in measured for item in rows):
+        if any(exclusion(item) != "remaining_controls" for item in rows):
             continue
         score, = score_pairs(cases, [switch["cases"]])
         Require(score["owner"] == switch["owner"] and score in report["pair_scores"],
@@ -164,9 +198,11 @@ def run(args):
         Clean(ROOT, config["controller_revision"])
         pinned(args.config, args.config_sha256)
         report = pinned(config["report"], config["report_sha256"])
-        gaps, route = (working_route(config["working"], config["controller_revision"], report)
+        reports = [report, *(pinned(path, pin) for path, pin in prior.items())]
+        exclusion = history(report["cases"], reports)
+        gaps, route = (working_route(config["working"], config["controller_revision"], report, exclusion)
                        if "working" in config else (None, None))
-        context, plans = options(report, [pinned(path, pin) for path, pin in prior.items()], gaps)
+        context, plans = options(report, exclusion, gaps)
         return context, plans, route
 
     context, plans, route = check()
