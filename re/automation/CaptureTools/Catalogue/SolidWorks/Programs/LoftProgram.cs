@@ -80,11 +80,34 @@ public sealed partial class SolidWorksCapture
         }
         return Lookups.ToArray();
     }
-    static IFeature SelectedBoundaryFeature(ISelectionMgr Selection,int Index)
+    static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null)
     {
-        var Selected=Selection.GetSelectedObject6(Index,-1);
+        Attempts=Attempts??new List<string>();
+        object Selected=null;
+        try { Selected=Selection.GetSelectedObject6(Index,-1); }
+        catch(COMException Error) { Attempts.Add("Selected boundary object: "+Error.Message); }
         var Feature=Selected as IFeature;
-        if(Feature!=null) return Feature;
+        try { if(Feature!=null && IsBoundaryFeature(Feature)) return Feature; }
+        catch(COMException Error) { Attempts.Add("Selected boundary type: "+Error.Message); }
+        try {
+            string Name,Type;
+            int SelectionType;
+            double X,Y,Z;
+            if(Selection.GetSelectionSpecification(Index,out Name,out Type,out SelectionType,out X,out Y,out Z)
+                && !String.IsNullOrEmpty(Name)) {
+                Attempts.Add("Boundary selection specification: name="+Name+"; type="+Type+"; selection_type="+SelectionType);
+                var Part=NativeCast<IPartDoc>(Document);
+                foreach(var Lookup in new Func<object>[]{()=>Part.IFeatureByName(Name),()=>Part.FeatureByName(Name)}) {
+                    try {
+                        var Named=Lookup() as IFeature;
+                        if(Named==null || !IsBoundaryFeature(Named)) continue;
+                        if(Named.Name==Name) return Named;
+                        string NamedType;
+                        if(Named.GetNameForSelection(out NamedType)==Name && NamedType==Type) return Named;
+                    } catch(COMException Error) { Attempts.Add("Selected boundary name lookup: "+Error.Message); }
+                }
+            }
+        } catch(COMException Error) { Attempts.Add("Boundary selection specification: "+Error.Message); }
         var Face=Selected as IFace2;
         if(Face==null) return null;
         try {
@@ -121,7 +144,7 @@ public sealed partial class SolidWorksCapture
         }
         for(int Index=1;Index<=SelectedCount;Index++) {
             try {
-                var Selected=SelectedBoundaryFeature(Manager,Index);
+                var Selected=SelectedBoundaryFeature(Document,Manager,Index,Attempts);
                 if(Selected==null || Selected.GetID()!=ID || Selected.GetTypeName2()!=FeatureType) continue;
                 Attempts.Add("Existing selection: matched native feature identity");
                 Data=ReadBoundaryDefinition(Selected,Attempts);
@@ -185,7 +208,7 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add("Boundary reselection did not produce one selected object");
                     continue;
                 }
-                var Selected=SelectedBoundaryFeature(Manager,1);
+                var Selected=SelectedBoundaryFeature(Document,Manager,1,Attempts);
                 if((Selected==null || Selected.GetID()!=ID) && BoundarySelectedFaceBelongsTo(Document,Manager,Original))
                     Selected=Original;
                 if(Selected==null) {
@@ -403,7 +426,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         try {
             if(Select() && Selection.GetSelectedObjectCount2(-1)==1) {
-                var Selected=SelectedBoundaryFeature(Selection,1);
+                var Selected=SelectedBoundaryFeature(Document,Selection,1);
                 if(Expected!=null && (Selected==null || Selected.GetID()!=ExpectedID)
                     && BoundarySelectedFaceBelongsTo(Document,Selection,Expected)) return Expected;
                 return Selected;
@@ -452,7 +475,7 @@ public sealed partial class SolidWorksCapture
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
                 try {
-                    var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Selection,Index),SelectionAttempts,true);
+                    var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
                     if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
                         SelectedBoundaries.Add(Selected);
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
