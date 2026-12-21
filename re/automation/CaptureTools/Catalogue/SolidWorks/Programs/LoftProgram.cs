@@ -1013,7 +1013,7 @@ public sealed partial class SolidWorksCapture
         }
         return new bool[Profiles.Length];
     }
-    bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int[] Slots,IFeature[] Profiles,ISketch[] Sketches)
+    bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int[] Slots,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
     {
         var Specifications=new List<Tuple<string,string,int>>();
         try {
@@ -1035,14 +1035,14 @@ public sealed partial class SolidWorksCapture
         return Sketches.Select(Sketch=> {
             try {
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
-                if(Segments.Length!=Specifications.Count) return false;
+                if(Segments.Length<Specifications.Count || (!AllowRepresentative && Segments.Length!=Specifications.Count)) return false;
                 var ExpectedNames=new HashSet<string>(StringComparer.Ordinal);
                 foreach(var Segment in Segments) {
                     string Name,Type; int Kind;
                     if(!Selection.GetSelectByIdSpecification(Segment,out Name,out Type,out Kind) || !BoundaryQualifiedSegment(Name,Kind)) return false;
                     if(!ExpectedNames.Add(Name)) return false;
                 }
-                return ExpectedNames.SetEquals(ActualNames);
+                return AllowRepresentative?ActualNames.IsSubsetOf(ExpectedNames):ExpectedNames.SetEquals(ActualNames);
             } catch(COMException) { return false; }
         }).ToArray();
     }
@@ -1329,7 +1329,8 @@ public sealed partial class SolidWorksCapture
         var Sources=Groups.Select(Group=>new {
             Source=Group.Length==1?Selection.GetSelectedObject6(Group[0],-1)
                 :Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray(),
-            Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches)
+            Specification=BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches),
+            RepresentativeSpecification=AllowRepresentative?BoundarySelectionSpecification(Document,Selection,Group,Profiles,Sketches,AllowRepresentative:true):new bool[Profiles.Length]
         }).ToArray();
         return Sources.Select(Item=> {
             object Resolved;
@@ -1344,6 +1345,10 @@ public sealed partial class SolidWorksCapture
             if(AllowRepresentative) {
                 Resolved=BoundaryRepresentativeSource(Document,Resolved);
                 Matches=BoundaryRepresentativeProfileMatches(Document,Resolved,Profiles,Sketches);
+                if(Item.RepresentativeSpecification.Any(Value=>Value)) {
+                    if(!Matches.Any(Value=>Value)) Matches=Item.RepresentativeSpecification;
+                    else Matches=Matches.Select((Value,Index)=>Value && Item.RepresentativeSpecification[Index]).ToArray();
+                }
                 if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
             }
             return Tuple.Create(Item.Source,Item.Specification,false);
@@ -1581,7 +1586,14 @@ public sealed partial class SolidWorksCapture
                 return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { return false; }
         }).ToArray();
-        return Matches.Any(Value=>Value)?Matches:BoundaryLineProfileMatches(Source,Sketches,true);
+        if(Matches.Any(Value=>Value)) return Matches;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        if(BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
+            int Count=Current.GetSelectedObjectCount2(-1);
+            Matches=BoundarySelectionSpecification(Document,Current,Enumerable.Range(1,Count).ToArray(),Profiles,Sketches,AllowRepresentative:true);
+            return Matches.Any(Value=>Value);
+        })) return Matches;
+        return BoundaryLineProfileMatches(Source,Sketches,true);
     }
     static bool BoundaryOpaqueSource(object Source)
     {
