@@ -15,7 +15,7 @@ using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
-    const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
+    const short NetBlendGlobalInfluence=0;
     const double NetBlendInactiveLength=-1;
     const double NetBlendTessellationFactor=0.0001;
     const short NetBlendThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
