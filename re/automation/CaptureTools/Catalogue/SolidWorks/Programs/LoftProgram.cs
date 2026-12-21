@@ -1538,6 +1538,8 @@ public sealed partial class SolidWorksCapture
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
         string Context="direction="+Direction+" curves="+Count+" array_entries="+Sources.Length
             +" members="+Members.Length+" selection_groups="+Json.Serialize(Groups);
+        if(Sources.Any(Source=>Source is System.Array))
+            return BoundaryPartitionSources(Document,Sources,Count,ProfileIds,Direction,Context);
         if(Groups.Length!=Count || Groups.Sum(Group=>Group.Length)!=Members.Length)
             return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,Context);
         var Result=new object[Count];
@@ -1564,14 +1566,30 @@ public sealed partial class SolidWorksCapture
         }
         return Result;
     }
+    IFeature[] BoundaryProfilesInRollback(IModelDoc2 Document,int[] ProfileIds)
+    {
+        var Part=NativeCast<IPartDoc>(Document);
+        return ProfileIds.Select(ID=> {
+            foreach(var Lookup in BoundaryFeatureLookups(Part,ID,new string[0])) {
+                try {
+                    var Profile=Lookup.Value() as IFeature;
+                    if(Profile!=null && Profile.GetID()==ID && Profile.GetSpecificFeature2() is ISketch)
+                        return Profile;
+                } catch(COMException) { }
+                catch(InvalidComObjectException) { }
+            }
+            return Features(Document).Single(Profile=>Profile.GetID()==ID);
+        }).ToArray();
+    }
     object[] BoundaryPartitionSources(IModelDoc2 Document,object[] Members,int Count,int[] ProfileIds,int Direction,string Context)
     {
-        var Tree=Features(Document);
-        var Profiles=ProfileIds.Select(Id=>Tree.Single(Profile=>Profile.GetID()==Id)).ToArray();
+        var Profiles=BoundaryProfilesInRollback(Document,ProfileIds);
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
         var Selections=BoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches,AllowRepresentative:true);
         var Partitions=new List<object[]>();
         BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions);
+        if(Partitions.Count==0 && Members.Any(Member=>Member is System.Array))
+            BoundaryProfilePartitions(Document,Members.SelectMany(BoundarySourceMembers).ToArray(),0,Count,Profiles,Sketches,Selections,new List<object>(),new HashSet<int>(),Partitions);
         Check(Partitions.Count==1,"Boundary curve array has no unique ordered profile grouping: "+Context
             +" candidate_groupings="+Partitions.Count);
         return Partitions[0];
@@ -1954,8 +1972,7 @@ public sealed partial class SolidWorksCapture
     }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,int[] ProfileIds,int Direction)
     {
-        var FeaturesInRollback=Features(Document);
-        var Profiles=ProfileIds.Select(Id=>FeaturesInRollback.Single(Profile=>Profile.GetID()==Id)).ToArray();
+        var Profiles=BoundaryProfilesInRollback(Document,ProfileIds);
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
         var Equalities=new List<bool[]>();
         var ResolvedSources=(object[])Sources.Clone();
