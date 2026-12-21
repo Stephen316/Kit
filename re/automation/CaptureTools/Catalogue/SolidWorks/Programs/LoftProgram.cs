@@ -1487,7 +1487,7 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         object Selected=null, Fallback=null;
-        Tuple<string,string,int>[] Specifications=null;
+        Tuple<string,string,int,double,double,double>[] Specifications=null;
         bool Read=BoundaryReadSourceSelection(Document,Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
             if(Count==0 || (!AllowGroup && Count!=1)) return false;
@@ -1496,9 +1496,8 @@ public sealed partial class SolidWorksCapture
             Selected=Count==1?Members[0]:Members;
             if(Members.SelectMany(BoundarySourceMembers).All(Member=>Member!=null && !BoundaryOpaqueSource(Member))) return true;
             if(Fallback==null) Fallback=Selected;
-            var Names=Enumerable.Range(1,Count).Select(Index=>BoundarySelectedSpecification(Current,Index)).ToArray();
-            if(Names.All(Name=>!String.IsNullOrEmpty(Name.Item1) && !String.IsNullOrEmpty(Name.Item2))
-                && Names.Distinct().Count()==Count) Specifications=Names;
+            var Names=Enumerable.Range(1,Count).Select(Index=>BoundaryReselectionSpecification(Current,Index)).ToArray();
+            if(Names.All(Name=>Name!=null) && Names.Distinct().Count()==Count) Specifications=Names;
             return false;
         });
         if(Read) return Selected;
@@ -1507,12 +1506,15 @@ public sealed partial class SolidWorksCapture
         try {
             for(int Index=0;Index<Specifications.Length;Index++) {
                 var Specification=Specifications[Index];
-                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,0,0,0,Index!=0,0,null,0)) return Fallback;
+                if(!Document.Extension.SelectByID2(Specification.Item1,Specification.Item2,Specification.Item4,Specification.Item5,Specification.Item6,Index!=0,0,null,0)) return Fallback;
             }
             if(Selection.GetSelectedObjectCount2(-1)!=Specifications.Length) return Fallback;
             var Resolved=new object[Specifications.Length];
             for(int Index=0;Index<Resolved.Length;Index++) {
-                if(!Specifications[Index].Equals(BoundarySelectedSpecification(Selection,Index+1))) return Fallback;
+                var Expected=Specifications[Index];
+                var Actual=BoundaryReselectionSpecification(Selection,Index+1);
+                if(Actual==null || Actual.Item1!=Expected.Item1 || Actual.Item2!=Expected.Item2 || Actual.Item3!=Expected.Item3
+                    || !BoundaryPointMatches(new[]{Actual.Item4,Actual.Item5,Actual.Item6},new[]{Expected.Item4,Expected.Item5,Expected.Item6})) return Fallback;
                 Resolved[Index]=Selection.GetSelectedObject6(Index+1,-1);
                 if(BoundarySourceMembers(Resolved[Index]).Any(Member=>Member==null || BoundaryOpaqueSource(Member))) return Fallback;
             }
@@ -1520,6 +1522,19 @@ public sealed partial class SolidWorksCapture
         } catch(COMException) { return Fallback; }
         catch(InvalidComObjectException) { return Fallback; }
         finally { Selection.ResumeSelectionList2(false); }
+    }
+    static Tuple<string,string,int,double,double,double> BoundaryReselectionSpecification(ISelectionMgr Selection,int Slot)
+    {
+        var Named=BoundarySelectedSpecification(Selection,Slot);
+        if(!String.IsNullOrEmpty(Named.Item1) && !String.IsNullOrEmpty(Named.Item2))
+            return Tuple.Create(Named.Item1,Named.Item2,Named.Item3,0d,0d,0d);
+        string Name,Type;
+        int Kind;
+        double X,Y,Z;
+        if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out Kind,out X,out Y,out Z)
+            || !String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type) || Kind!=Named.Item3
+            || !CurveFinite(X) || !CurveFinite(Y) || !CurveFinite(Z)) return null;
+        return Tuple.Create("",Type,Kind,X,Y,Z);
     }
     bool[] BoundaryReselectedProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches)
     {
