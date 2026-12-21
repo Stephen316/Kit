@@ -442,11 +442,11 @@ public sealed partial class SolidWorksCapture
         } catch(COMException) { }
         return BoundarySelectedFaceBelongsTo(Document,Selection,Expected);
     }
-    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type,IFeature Expected,int ExpectedID)
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,string Type,IFeature Expected,int ExpectedID,bool ClearAfter=true)
     {
-        return ReselectBoundaryFeature(Document,Selection,()=>Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0),Expected,ExpectedID);
+        return ReselectBoundaryFeature(Document,Selection,()=>Document.Extension.SelectByID2(Name,Type,0,0,0,false,0,null,0),Expected,ExpectedID,ClearAfter);
     }
-    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select,IFeature Expected,int ExpectedID)
+    IFeature ReselectBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,Func<bool> Select,IFeature Expected,int ExpectedID,bool ClearAfter=true)
     {
         Document.ClearSelection2(true);
         try {
@@ -457,7 +457,7 @@ public sealed partial class SolidWorksCapture
                 return Selected;
             }
             return null;
-        } finally { Document.ClearSelection2(true); }
+        } finally { if(ClearAfter) Document.ClearSelection2(true); }
     }
     IFeature InsertBoundary(IModelDoc2 Document,short Type,IFeature[][] Directions,string Context)
     {
@@ -532,20 +532,24 @@ public sealed partial class SolidWorksCapture
                 if(Identities.Length==1 && Candidates.All(Item=>Item.Type==ExpectedType)) {
                     int CandidateID=Identities[0];
                     var Reselected=new List<BoundaryFeatureObservation>();
-                    foreach(var Candidate in Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
-                        .GroupBy(Item=>Item.Name).Select(Group=>Group.First())) {
-                        try {
-                            Document.ClearSelection2(true);
-                            if(!Document.Extension.SelectByID2(Candidate.Name,"BODYFEATURE",0,0,0,false,0,null,0)
-                                || Selection.GetSelectedObjectCount2(-1)!=1) continue;
-                            var Feature=SelectedBoundaryFeature(Document,Selection,1,InventoryAttempts);
-                            var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,true);
-                            if(Observation!=null && Observation.ID==CandidateID && Observation.Type==ExpectedType)
+                    foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
+                        var Selectors=new List<Func<IFeature>>();
+                        if(!String.IsNullOrEmpty(Candidate.SelectionName) && !String.IsNullOrEmpty(Candidate.SelectionType))
+                            Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,CandidateID,ClearAfter:false));
+                        if(!String.IsNullOrEmpty(Candidate.Name))
+                            Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,CandidateID,ClearAfter:false));
+                        Selectors.Add(()=>ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,CandidateID,ClearAfter:false));
+                        foreach(var Select in Selectors) {
+                            try {
+                                var Observation=ObserveBoundaryFeature(Document,Select(),InventoryAttempts,true);
+                                if(Observation==null || Observation.ID!=CandidateID || Observation.Type!=ExpectedType) continue;
                                 Reselected.Add(Observation);
-                        } catch(COMException Error) {
-                            InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
-                        } catch(InvalidComObjectException Error) {
-                            InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message);
+                                break;
+                            } catch(COMException Error) {
+                                InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                            } catch(InvalidComObjectException Error) {
+                                InventoryAttempts.Add("Immediate boundary reselection: "+Error.Message);
+                            } finally { Document.ClearSelection2(true); }
                         }
                     }
                     Candidates=Candidates.Concat(Reselected).ToArray();
@@ -580,6 +584,8 @@ public sealed partial class SolidWorksCapture
                 foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
                     LiveLookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
                         ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,Group.Key)));
+                foreach(var Candidate in Group.Where(Item=>Item.Type==ExpectedType))
+                    LiveLookups.Add(new KeyValuePair<string,Func<object>>("Insertion-time boundary handle after rebuild",()=>Candidate.Handle));
                 foreach(var Lookup in LiveLookups) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
