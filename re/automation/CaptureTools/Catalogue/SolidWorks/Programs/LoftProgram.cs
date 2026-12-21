@@ -853,13 +853,24 @@ public sealed partial class SolidWorksCapture
     {
         return (Surface?0:8192*(Curve+1))+Direction+1;
     }
+    static bool AddNetBlendProfileSelection(ISelectionMgr Selection,object Source,SelectData Data,int Mark)
+    {
+        if(Source is ISketchContour) Selection.EnableContourSelection=true;
+        bool Added=false;
+        Selection.SuspendSelectionList();
+        try {
+            Added=Selection.AddSelectionListObject(Source,Data)
+                && Selection.GetSelectedObjectCount2(-1)==1
+                && Selection.GetSelectedObjectMark(1)==Mark;
+            return Added;
+        } finally { Selection.ResumeSelectionList2(Added); }
+    }
     bool SelectNetBlendProfile(IModelDoc2 Document,ISelectionMgr Selection,IFeature Profile,bool Append,int Mark)
     {
         int Before=Selection.GetSelectedObjectCount2(-1);
         bool PriorContourSelection=Selection.EnableContourSelection;
         object Curve=null;
         var Attempts=new List<Func<bool>>();
-        var CurveAttempts=new List<Func<bool>>();
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         double[] SketchPoint=null, ModelPoint=null;
@@ -890,7 +901,7 @@ public sealed partial class SolidWorksCapture
                         && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
                         && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
                         Curve=Contours[0];
-                        CurveAttempts.Add(()=> {
+                        Attempts.Add(()=> {
                             Selection.EnableContourSelection=true;
                             return Contours[0].Select2(Append,Data);
                         });
@@ -898,6 +909,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
         }
+        if(Curve!=null) Attempts.Add(()=>AddNetBlendProfileSelection(Selection,Curve,Data,Mark));
         try {
             string SelectionType;
             string SelectionName=Profile.GetNameForSelection(out SelectionType);
@@ -906,21 +918,8 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0));
             }
         } catch(COMException) { }
-        Attempts.AddRange(CurveAttempts);
         Attempts.Add(()=>Profile.Select2(Append,Mark));
-        foreach(var Candidate in new[]{Curve,Profile}.Where(Item=>Item!=null)) {
-            Attempts.Add(()=> {
-                if(Candidate is ISketchContour) Selection.EnableContourSelection=true;
-                bool Added=false;
-                Selection.SuspendSelectionList();
-                try {
-                    Added=Selection.AddSelectionListObject(Candidate,Data)
-                        && Selection.GetSelectedObjectCount2(-1)==1
-                        && Selection.GetSelectedObjectMark(1)==Mark;
-                    return Added;
-                } finally { Selection.ResumeSelectionList2(Added); }
-            });
-        }
+        Attempts.Add(()=>AddNetBlendProfileSelection(Selection,Profile,Data,Mark));
         foreach(var Attempt in Attempts) {
             bool Selected=false;
             try {
