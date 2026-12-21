@@ -74,8 +74,11 @@ public sealed partial class SolidWorksCapture
         bool Solid=Type!=2;
         var Manager=Document.FeatureManager;
         var Before=new HashSet<int>(Array(Manager.GetFeatures(false)).Cast<IFeature>().Select(Item=>Item.GetID()));
-        var Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,Solid,Solid,false,true,false,
-            0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
+        var Returned=Solid
+            ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
+                0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false,false)
+            :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
+                0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
         int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var Added=Array(Manager.GetFeatures(false)).Cast<IFeature>().Where(Item=>!Before.Contains(Item.GetID())).ToArray();
         var Boundaries=Added.Where(IsBoundaryFeature).ToArray();
@@ -341,8 +344,8 @@ public sealed partial class SolidWorksCapture
         const double TessellationFactor=1, InactiveLength=0;
         const bool ForceNonRational=false;
         short Type=(short)(Cut?3:0);
-        string Call=ProgramCall("IFeatureManager.InsertNetBlend",Cut?"cut; global influence":"base; global influence",
-            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,
+        string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
+            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,false,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,GlobalInfluence},new[]{Direction2,GlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
