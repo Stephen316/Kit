@@ -142,9 +142,26 @@ public sealed partial class SolidWorksCapture
         Check(ObservedIDs.Length==1 && Rebuilt.All(Item=>Item.GetTypeName2()==ExpectedType),
             "Boundary insertion and rebuild require exactly one new boundary identity of the requested type: "+State);
         int ID=ObservedIDs[0];
-        var Feature=NativeCast<IPartDoc>(Document).IFeatureById(ID);
+        var Part=NativeCast<IPartDoc>(Document);
+        var LookupAttempts=new List<string>();
+        IFeature Feature=null;
+        foreach(var Lookup in new Func<object>[]{()=>Part.IFeatureById(ID),()=>Part.FeatureById(ID)}) {
+            try {
+                Feature=Lookup() as IFeature;
+                if(Feature!=null) {
+                    Check(Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
+                        "Boundary lookup returned a different feature: "+State);
+                    break;
+                }
+                LookupAttempts.Add("null or non-feature return");
+            } catch(COMException Error) {
+                LookupAttempts.Add(Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                Feature=null;
+            }
+        }
+        if(Feature==null) Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
         Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
-            "Cannot resolve rebuilt boundary by native feature ID: "+State);
+            "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
         BoundaryDefinition(Document,Feature,State);
         return Feature;
     }
