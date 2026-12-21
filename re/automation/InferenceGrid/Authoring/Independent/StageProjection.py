@@ -47,9 +47,51 @@ print(json.dumps(cases, allow_nan=False))
         cwd=root, input=json.dumps(names).encode(), timeout=120))
 
 
+def preflight(root, run, host, cases):
+    from os import environ
+    from tempfile import TemporaryDirectory
+    from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
+
+    if sys.platform != "win32":
+        raise ValueError("projection staging requires the Windows capture host")
+    script = Path("re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1")
+    Require((root / script).read_bytes() == (HERE.parents[4] / script).read_bytes(),
+            "private capture launcher differs from reviewed compile-only script")
+    for key in ("executable", "interop_assembly"):
+        path = Path(host[key])
+        Require(path.is_absolute() and path.is_file(), "missing or relative SOLIDWORKS host file")
+    environment = NativeSolidEnv(host)
+    shell = Path(environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    code = """
+import sys,json
+sys.path[:0] = sys.argv[1:3]
+from CaptureTools.Catalogue.SolidWorks.PrepareBatch import PrepareBatch
+cases = json.load(sys.stdin)
+batch = PrepareBatch(cases, sys.argv[3])
+if batch["cases"] != cases:
+    raise ValueError("prepared projection cases differ from scheduled cases")
+"""
+    automation = root / "re/automation"
+    with TemporaryDirectory(dir=run, prefix="Preflight-") as scratch:
+        batch = Path(scratch) / "Batch"
+        subprocess.run([sys.executable, "-IB", "-c", code, str(automation), str(automation / "ApplicationWorkers"),
+                        str(batch)], cwd=root, input=json.dumps(cases).encode(), check=True, timeout=120)
+        output = subprocess.check_output(
+            [str(shell), "-NoProfile", "-NonInteractive", "-STA", "-File", str(root / script),
+             "-CompileOnly", "-Batch", "-Phase", "first", "-CasePath", str(batch / "BatchManifest.json"),
+             "-OutputDirectory", str(batch), "-InteropAssembly", host["interop_assembly"],
+             "-ExecutablePath", host["executable"]], cwd=root, env=environment, timeout=120)
+        Require(output.splitlines()[-1:] == [b"Compiled configured SOLIDWORKS authoring without starting an application"],
+                "missing configured batch compile receipt")
+
+
 def schedule(admission, record, recipes, cases, host):
-    Require(host.get("verification_mode") == "fresh_process" and "desktop_workers" not in host
-            and "routine_owner" not in host and digest(host) == admission["host_sha256"],
+    required = {"verification_mode", "executable", "interop_assembly"}
+    seconds = host.get("phase_seconds", 600)
+    Require(required <= host.keys() <= required | {"phase_seconds", "native_environment", "capture_startup_profile"}
+            and all(isinstance(host[k], str) and host[k] for k in required)
+            and type(seconds) is int and 1 <= seconds <= 86400
+            and host["verification_mode"] == "fresh_process" and digest(host) == admission["host_sha256"],
             "expected the pinned fresh-process host")
     names = sorted(record["programs"])
     Require(0 < len(names) <= KSolidBatchCases and [case["recipe"] for case in cases] == names,
@@ -109,14 +151,18 @@ def prepare(args, store):
     Require(digest(Load(host)) == admission["host_sha256"], "prepared host changed")
     cases = compile_cases(root, sorted(record["programs"]))
     recipes = Load(args.designs, record["designs_sha256"])["recipes"]
-    plan = schedule(admission, record, recipes, cases, Load(host))
+    config = Load(host)
+    plan = schedule(admission, record, recipes, cases, config)
+    preflight(root, run, config, cases)
+    Require(Load(host) == config and ReadSolidPins(admission["capture_revision"], root) == sources,
+            "projection host or sources changed during preflight")
     Clean(root, admission["capture_revision"])
     check_training(store, record)
     store.CheckOwner("projection", tokens, baseline)
     stage(run, plan, store, baseline)
     Require(digest(Load(host)) == admission["host_sha256"], "host changed during staging")
     WriteNew(args.output, dict(**plan, admission_sha256=args.admission_sha256, baseline=baseline,
-                               source_pins=digest(sources), capture_authorized=False,
+                               source_pins=digest(sources), compiled_batch=True, capture_authorized=False,
                                status="waiting_application", publication=False))
 
 

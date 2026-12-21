@@ -15,7 +15,9 @@ owner's admission JSON and its independently obtained raw SHA-256. It must
 contain the reservation `baseline`, absolute canonical paths `run` and
 `capture_root`, full `capture_revision` and `host_sha256` computed with
 Records.digest on the prepared host record. Only use trusted checkouts.
-The command executes the capture checkout's recipe compiler.
+The command executes the capture checkout's recipe compiler and
+[compile-only host preflight](ProjectionHost.md). Run it on the prepared
+Windows capture host. A mode-only host record is insufficient.
 
 ```powershell
 python -IB re/automation/InferenceGrid/Authoring/Independent/StageProjection.py admission.json designs.json C:/IndependentEvidence C:/PrivateRun/staged.json --admission-sha256 $admissionPin
