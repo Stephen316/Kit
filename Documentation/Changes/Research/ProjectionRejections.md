@@ -16,9 +16,9 @@ affected bundle. Inspect any reported omissions before using that store
 for further validation.
 
 These exclusions do not update a shared training catalogue. Keep private
-outputs isolated. Interrupted jobs, rejected cases without bundles, invalid
-transport and files outside the verified artifacts need separate custody
-review. Never rearm a spent attempt or treat missing evidence as unused.
+outputs isolated. Check [unbundled attempt files](ProjectionAttemptFiles.md) and
+[interrupted jobs](InterruptedProjection.md) separately. Invalid transport
+and files outside these checks need separate custody review. Never rearm a spent attempt or treat missing evidence as unused.
 
 An offline synthetic four-case replay at a2107c0 used one rejection and
 three sibling bundles. Both initial and resumed scoring refused the cohort.

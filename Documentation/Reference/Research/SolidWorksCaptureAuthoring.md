@@ -315,6 +315,7 @@ Use the [single private attempt procedure](../../Changes/Research/ProjectionLaun
 Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md) before private scoring.
 [Compare original inputs after scoring](../../Changes/Research/ProjectionOriginals.md) before reporting a regression result.
 [Retain failed cohort exclusions](../../Changes/Research/ProjectionRejections.md) when a completed batch contains a native rejection.
+[Check unbundled saves](../../Changes/Research/ProjectionAttemptFiles.md) after a private verification rejection.
 [Rescan interrupted private saves](../../Changes/Research/InterruptedProjection.md) after the owner confirms the writer has exited.
 [Check the registered build and private batch](../../Changes/Research/ProjectionHost.md) before enabling any resource.
 [Exclude completed controls](../../Changes/Research/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/SupervisedProjectionAdvice.md) for an approved Windows decision.
