@@ -13,7 +13,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from ExposureStore import ExposureStore
-from ParentContrasts import check_training, design_record, projection_review, replay_case, score_pairs, rule_pins
+from ParentContrasts import check_training, design_record, projection_build, projection_review, replay_case, score_pairs, rule_pins
 from RegistryQualification import Clean, Digest, Load, Require, WriteNew
 from ScalarExposure import CheckHistory, Checkpoint
 
@@ -142,8 +142,8 @@ def score(args, store):
     from ProjectionCustody import read_cohort, completed
     from Records import digest
     cohort, job = read_cohort(owner, capture, record, recipes, store, verify)
-    Require(len({report["measurements"]["exact_application_build"] for report, _ in cohort.values()}) == 1,
-            "mixed application builds")
+    build = projection_build(report["measurements"]["exact_application_build"] for report, _ in cohort.values())
+    Require(build == record["training"]["application_build"], "projection build differs from training")
     Require(all(report["measurements"]["written_recipe_sha256"] == recipe_pins[name]
                 for name, (report, _) in cohort.items()), "written recipe differs from reserved design")
     tokens = identities((raw for _, saves in cohort.values() for raw in saves.values()), seen)
@@ -153,6 +153,9 @@ def score(args, store):
         cases[name] = dict(inputs=report["case"], archives={k: sha256(v).hexdigest() for k, v in saves.items()},
                            **replay_case(name, report, saves))
     results = score_pairs(cases, record["pairs"])
+    review = projection_review(cases, results)
+    Require(review["candidate_rules"]["archive_scopes"] == record["training"]["archive_scopes"],
+            "projection archive version differs from training")
     Clean(reader, record["reader_revision"])
     Clean(capture, admission["capture_revision"])
     Require(exclusions(args.catalogue, args.catalogue_sha256, record["training"]) == seen,
@@ -169,7 +172,7 @@ def score(args, store):
     report = dict(completion=owner["completion"], scope="reserved_comparison", publication=False,
                   native_acceptance="not_established", owner_sha256=args.owner_sha256,
                   catalogue_sha256=args.catalogue_sha256, baseline=baseline, frozen=frozen,
-                  cases=cases, pair_scores=results, projection_review=projection_review(cases, results))
+                  cases=cases, pair_scores=results, projection_review=review)
     publish_score(args.output, report, store, tokens, verify_publication)
 
 

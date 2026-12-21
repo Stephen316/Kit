@@ -256,7 +256,8 @@ def replay_case(name, report, sources):
         verdict = {k: v for k, v in (replay or {}).items() if k not in ("strict_sha256", "candidate_sha256")}
         observations.append((native, decoded, candidate, with_source, derived, inventory, verdict))
     Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
-    return dict(native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
+    return dict(application_build=projection_build([report["measurements"]["exact_application_build"]]),
+                native=native, decoded=decoded, support_candidate=candidate, source_candidate=with_source,
                 derived_candidate=derived, inventory_review=inventory, typed_traces=traces)
 
 
@@ -300,6 +301,48 @@ def projection_scores(cases, switches):
              and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
              and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
     return score_pairs(cases, pairs)
+
+
+def projection_rules(cases, results, fields, pairs):
+    """Describe only the reader paths exercised by this replay."""
+    definitions = {
+        "support": dict(owner="moProfileFeature_c", path="pd_f78.moCompRefPlane_c.ff0.f00",
+                        encoding="signed_i32", target="moRefPlane_c",
+                        conditions=["local_config_root", "no_external_component", "unique_prior_plane_id"],
+                        unverified=["stamp_semantics", "external_support"]),
+        "curve_source": dict(owner="moRefCurve_c", path="moConcept_c.f60.list.items[0].o",
+                             encoding="archive_node_alias", target="moProfileFeature_c",
+                             conditions=["one_item", "zero_tail", "prior_profile_object", "typed_support"],
+                             unverified=["concrete_curve_suffix", "subtype", "direct_plane", "target_face"]),
+    }
+    builds = sorted({cases[name]["application_build"] for name in results})
+    scopes = {tuple(sorted(trace["archive_scope"].items())) for name in results
+              for trace in cases[name]["typed_traces"].values()}
+    evidence = {}
+    for name in results:
+        case = cases[name]
+        evidence[name] = ({file: row[0] for file, row in case["saves"].items()}
+                          if "saves" in case else case["archives"])
+    held = sorted(name for name, result in results.items() if result["status"] != "matched")
+    rules = {}
+    for field, definition in definitions.items():
+        failures = [p["cases"] for p in pairs if p["field"] == field and p["status"] != "improved"]
+        candidate = fields[field] == "improved" and not held and len(builds) == len(scopes) == 1
+        rules[field] = dict(**definition, type="feature_reference", cardinality=1, units=None,
+                            trace_path="supports.*.reference_span" if field == "support" else "curve_source.prefix_span",
+                            status="candidate" if candidate else "held", failed_pairs=failures)
+    return dict(direction="read", application_builds=builds, archive_scopes=[dict(s) for s in sorted(scopes)],
+                stream="Contents/Config-0-ResolvedFeatures", evidence=evidence, held_cases=held,
+                fields=rules, independently_verified=False, publication=False)
+
+
+def projection_build(builds):
+    from RegistryQualification import Require
+
+    values = list(builds)
+    Require(values and all(isinstance(v, str) and v.strip() and v == values[0] for v in values),
+            "missing or mixed projection application builds")
+    return values[0]
 
 
 def projection_review(cases, scores):
@@ -356,8 +399,10 @@ def projection_review(cases, scores):
     fields = {field: "untested" if not any(p["field"] == field for p in pairs)
               else "improved" if all(p["status"] == "improved" for p in pairs if p["field"] == field)
               else "held" for field in ("support", "curve_source")}
-    passed = pairs and "held" not in fields.values() and all(r["status"] == "matched" for r in results.values())
+    rules = projection_rules(cases, results, fields, pairs)
+    passed = pairs and len(rules["application_builds"]) == 1 and "held" not in fields.values() and all(r["status"] == "matched" for r in results.values())
     return dict(scope="projection_parents_via_support", cases=results, pairs=pairs, fields=fields,
+                candidate_rules=rules,
                 both_switches_improved=bool(passed and "untested" not in fields.values()),
                 status="improved" if passed else "held", direct_plane_reference="unverified")
 
@@ -556,7 +601,11 @@ def bind_training(manifest, reader, database):
             == {"support", "curve_source"}, "missing projection regression pair")
     Require(covered and covered == set(expected), "projection training roster incomplete")
     Require(seen == exclusions(path, pin), "training history changed while reserving")
-    return dict(store=str(database), registry=str(path.parents[2]), catalogue=str(path), catalogue_sha256=pin,
+    build = projection_build(value for review in regressions.values()
+                             for value in review["candidate_rules"]["application_builds"])
+    scopes = [review["candidate_rules"]["archive_scopes"] for review in regressions.values()]
+    Require(all(len(scope) == 1 and scope == scopes[0] for scope in scopes), "mixed training archive versions")
+    return dict(application_build=build, archive_scopes=scopes[0], store=str(database), registry=str(path.parents[2]), catalogue=str(path), catalogue_sha256=pin,
                 checkpoint=Load(path, pin)["exposure_checkpoint"], manifests=spec["manifests"],
                 tokens=sorted(tokens), regressions=regressions)
 

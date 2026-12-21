@@ -1,7 +1,7 @@
 """Read sketch support candidates from completed typed objects at a verified feature boundary."""
 from struct import error as StructError
 
-from convert.adapters.solidworks.Container.Archive import ReadTag
+from convert.adapters.solidworks.Container.Archive import ContainerMo, ReadTag
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Adapter import NativePartModel
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
@@ -320,7 +320,10 @@ def trace_manager(link, result):
 
 
 def read_supports(raw):
-    return archive_supports(SldprtArchive.from_bytes(raw), inventory=True)
+    archive = SldprtArchive.from_bytes(raw)
+    result = archive_supports(archive, inventory=True)
+    result["archive_scope"] = dict(format_version=archive.format_version, generation=ContainerMo(archive.streams))
+    return result
 
 
 def archive_supports(archive, *, inventory=False, independent_origin=False):
