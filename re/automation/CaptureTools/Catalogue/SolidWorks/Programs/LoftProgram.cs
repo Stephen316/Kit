@@ -18,6 +18,7 @@ public sealed partial class SolidWorksCapture
     const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
     const double NetBlendInactiveLength=-1;
     const double NetBlendTessellationFactor=0.0001;
+    const short NetBlendThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
     {
         object Value; return Program.TryGetValue("operation",out Value) && (TextValue(MapValue(Value),"kind")=="loft_pair" || TextValue(MapValue(Value),"kind")=="boundary_pair");
@@ -545,14 +546,14 @@ public sealed partial class SolidWorksCapture
             var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,FeatureScope,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
+                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
             Context=ProgramCall(Solid?"IFeatureManager.InsertNetBlend2":"IFeatureManager.InsertNetBlend",Context,
                 Solid?Arguments.Concat(new object[]{false}).ToArray():Arguments);
             Returned=Solid
                 ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,true,true,FeatureScope,FeatureScope,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false)
                 :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,false,false,FeatureScope,FeatureScope,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
             var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
             var SelectionState=new List<Dictionary<string,object>>();

@@ -604,11 +604,6 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
         for (method, ordered), parameter in zip(positional, params):
             key = (method["owner"], member, parameter["name"])
             domain = LITERAL_DOMAINS.get(key)
-            if (key in (("IFeatureManager", "InsertNetBlend", "ThinSolidType"),
-                        ("IFeatureManager", "InsertNetBlend2", "ThinSolidType"))
-                    and any(p["name"] == "Thin" and value == "false"
-                            for p, value in zip(method["params"], ordered))):
-                domain = domain | {-1}
             literal_domains.append(domain)
         if number is not None and typed and all(domain is not None for domain in literal_domains):
             if all(number not in domain for domain in literal_domains):
