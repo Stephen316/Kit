@@ -311,6 +311,7 @@ Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md)
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
 Use the [private score publication procedure](../../Changes/Research/ProjectionScorePublication.md) when resuming an interrupted comparison.
 Freeze the [capture dependency roster](../../Changes/Research/ProjectionDependencies.md) before private staging.
+Use the [single private attempt procedure](../../Changes/Research/ProjectionLaunch.md) for a four-case projection cohort.
 Check the [reserved source gate](../../Changes/Research/ProjectionSourceGate.md) before private scoring.
 [Compare original inputs after scoring](../../Changes/Research/ProjectionOriginals.md) before reporting a regression result.
 [Retain failed cohort exclusions](../../Changes/Research/ProjectionRejections.md) when a completed batch contains a native rejection.
