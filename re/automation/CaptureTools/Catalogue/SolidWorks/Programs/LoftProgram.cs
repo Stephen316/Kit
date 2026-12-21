@@ -1060,7 +1060,7 @@ public sealed partial class SolidWorksCapture
             Current.RemoveAt(Current.Count-1);
         }
     }
-    Tuple<object,bool[]>[] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches)
+    Tuple<object,bool[],bool>[] BoundaryDirectionSelections(IModelDoc2 Document,int Direction,int Count,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative=false)
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
@@ -1072,7 +1072,13 @@ public sealed partial class SolidWorksCapture
         return Sources.Select(Item=> {
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Item.Source,Profiles,Sketches,out Resolved);
-            return Matches.Any(Value=>Value)?Tuple.Create(Resolved,Matches):Tuple.Create(Item.Source,Item.Specification);
+            if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,false);
+            if(Item.Specification.Any(Value=>Value)) return Tuple.Create(Item.Source,Item.Specification,false);
+            if(AllowRepresentative) {
+                Matches=Sketches.Select(Sketch=>BoundarySelectionRepresentativeMatches(Document,Resolved,Sketch)).ToArray();
+                if(Matches.Count(Value=>Value)==1) return Tuple.Create(Resolved,Matches,true);
+            }
+            return Tuple.Create(Item.Source,Item.Specification,false);
         }).ToArray();
     }
     object[][] BoundaryCurveGroupMembers(object Source,bool Edges)
@@ -1153,7 +1159,7 @@ public sealed partial class SolidWorksCapture
         }
         return Source!=null && !(Source is IFeature) && !(Source is ISketch)
             && !(Source is ISketchContour) && !(Source is ISketchRegion) && !(Source is ISketchSegment)
-            && !(Source is ISketchPath) && !(Source is IEdge) && !(Source is IFace2);
+            && !(Source is ISketchPath) && !(Source is IEdge) && !(Source is ICurve) && !(Source is IFace2);
     }
     object BoundaryPersistentSource(IModelDoc2 Document,object Source)
     {
@@ -1195,14 +1201,17 @@ public sealed partial class SolidWorksCapture
             Equalities.Add(BoundarySourceMatches(Document,Sources[Index],Profiles,Sketches,out ResolvedSources[Index]));
         }
         if(Equalities.Any(Values=>!Values.Any(Value=>Value))) {
-            var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches);
+            var Selections=BoundaryDirectionSelections(Document,Direction,Sources.Length,Profiles,Sketches,AllowRepresentative:true);
             if(Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1)) {
                 bool[] Consistent=Enumerable.Range(0,Sources.Length).Select(Index=> {
                     if(Equalities[Index].Any(Value=>Value)) return Equalities[Index].SequenceEqual(Selections[Index].Item2);
-                    if(BoundaryOpaqueSource(ResolvedSources[Index])) return true;
+                    if(BoundaryOpaqueSource(ResolvedSources[Index])) return !Selections[Index].Item3;
                     var Matches=Selections.Select(Item=>BoundarySelectionGroupMatches(Document,ResolvedSources[Index],Item.Item1)
                         || BoundarySelectionRepresentativeMatches(Document,ResolvedSources[Index],Item.Item1)).ToArray();
-                    return Matches[Index] && Matches.Count(Value=>Value)==1;
+                    if(Matches[Index] && Matches.Count(Value=>Value)==1) return true;
+                    if(Matches.Any(Value=>Value)) return false;
+                    var RepresentativeProfiles=Sketches.Select(Sketch=>BoundarySelectionRepresentativeMatches(Document,ResolvedSources[Index],Sketch)).ToArray();
+                    return RepresentativeProfiles.Count(Value=>Value)==1 && RepresentativeProfiles.SequenceEqual(Selections[Index].Item2);
                 }).ToArray();
                 if(Consistent.All(Value=>Value)) {
                     for(int Index=0;Index<Sources.Length;Index++)
