@@ -1003,22 +1003,23 @@ public sealed partial class SolidWorksCapture
             if(SelectedFace!=null && Source is ISketchRegion)
                 return BoundaryFaceEdgesMatch(Document,SelectedFace,Array(((ISketchRegion)Source).GetEdges()));
         } catch(COMException) { return false; }
-        if(Source is ICurve && Selected is IEdge)
-            return BoundaryEdgeSourceMatches(Document,Source,(IEdge)Selected);
-        if(Selected is ICurve && Source is IEdge)
-            return BoundaryEdgeSourceMatches(Document,Selected,(IEdge)Source);
+        if(Source is ICurve && Selected is IEdge
+            && BoundaryEdgeSourceMatches(Document,Source,(IEdge)Selected)) return true;
+        if(Selected is ICurve && Source is IEdge
+            && BoundaryEdgeSourceMatches(Document,Selected,(IEdge)Source)) return true;
         try {
             if(Source is ISketchSegment && Selected is ISketchSegment) {
                 var Left=(ISketchSegment)Source; var Right=(ISketchSegment)Selected;
                 return BoundarySegmentIDMatches(Left,Right)
                     && BoundaryObjectMatches(Document,Left.GetSketch(),Right.GetSketch());
             }
-            if(Source is ICurve && Selected is ISketchSegment)
-                return BoundaryObjectMatches(Document,Source,((ISketchSegment)Selected).GetCurve());
-            if(Selected is ICurve && Source is ISketchSegment)
-                return BoundaryObjectMatches(Document,Selected,((ISketchSegment)Source).GetCurve());
+            if(Source is ICurve && Selected is ISketchSegment
+                && BoundaryObjectMatches(Document,Source,((ISketchSegment)Selected).GetCurve())) return true;
+            if(Selected is ICurve && Source is ISketchSegment
+                && BoundaryObjectMatches(Document,Selected,((ISketchSegment)Source).GetCurve())) return true;
         } catch(COMException) { }
-        return false;
+        if(!(Source is ICurve || Source is IEdge || Selected is ICurve || Selected is IEdge)) return false;
+        return BoundaryLinesMatch(BoundaryLineEndpoints(Source),BoundaryLineEndpoints(Selected));
     }
     bool BoundaryProfileMatches(IModelDoc2 Document,object Source,IFeature Profile,ISketch Sketch)
     {
@@ -1098,7 +1099,7 @@ public sealed partial class SolidWorksCapture
     object[] BoundaryDirectionSources(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction,int[] ProfileIds)
     {
         int Count=Data.GetCurvesCount(Direction);
-        var Sources=Array(Direction==0?Data.D1Curves:Data.D2Curves);
+        var Sources=CurveItems(Direction==0?Data.D1Curves:Data.D2Curves);
         while(Sources.Length!=Count && Sources.Length==1 && Sources[0] is System.Array)
             Sources=Array(Sources[0]);
         var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
@@ -1312,6 +1313,12 @@ public sealed partial class SolidWorksCapture
     {
         return Enumerable.Range(0,3).All(Index=>Math.Abs(Left[Index]-Right[Index])<=1e-8);
     }
+    static bool BoundaryLinesMatch(double[][] Left,double[][] Right)
+    {
+        return Left!=null && Right!=null
+            && ((BoundaryPointMatches(Left[0],Right[0]) && BoundaryPointMatches(Left[1],Right[1]))
+                || (BoundaryPointMatches(Left[0],Right[1]) && BoundaryPointMatches(Left[1],Right[0])));
+    }
     double[][][] BoundaryLineGroupEndpoints(object Source)
     {
         if(Source==null) return null;
@@ -1372,9 +1379,7 @@ public sealed partial class SolidWorksCapture
                     .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 if(Lines.Length>Segments.Length || (!Representative && Lines.Length!=Segments.Length)) continue;
                 var Expected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch)).ToArray();
-                var Equalities=Lines.Select(Line=>Expected.Select(Target=>Target!=null
-                    && ((BoundaryPointMatches(Line[0],Target[0]) && BoundaryPointMatches(Line[1],Target[1]))
-                    || (BoundaryPointMatches(Line[0],Target[1]) && BoundaryPointMatches(Line[1],Target[0])))).ToArray()).ToArray();
+                var Equalities=Lines.Select(Line=>Expected.Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray()).ToArray();
                 Matches[Index]=Equalities.All(Row=>Row.Count(Value=>Value)==1)
                     && Enumerable.Range(0,Expected.Length).All(Target=>Equalities.Count(Row=>Row[Target])<=1);
             }
