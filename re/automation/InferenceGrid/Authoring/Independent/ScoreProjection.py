@@ -143,7 +143,7 @@ def score(args, store):
     seen = exclusions(args.catalogue, args.catalogue_sha256, record["training"])
     from ProjectionCustody import read_cohort, completed
     from Records import digest
-    cohort, job, source_pin = read_cohort(owner, capture, record, recipes, store, verify)
+    cohort, job, source_pin = read_cohort(owner, capture, record, recipes, store, verify, identities)
     build = projection_build(report["measurements"]["exact_application_build"] for report, _ in cohort.values())
     Require(build == record["training"]["application_build"], "projection build differs from training")
     Require(all(report["measurements"]["written_recipe_sha256"] == recipe_pins[name]

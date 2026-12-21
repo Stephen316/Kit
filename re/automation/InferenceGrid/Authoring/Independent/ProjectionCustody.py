@@ -98,7 +98,35 @@ def batch_cases(controller, directory, samples, records, artifacts):
     return items
 
 
-def read_cohort(owner, capture, record, recipes, store, verify):
+def retire_rejected(controller, samples, records, artifacts, store, identities):
+    tokens, issues = set(), []
+    for i, sample in enumerate(samples):
+        role = f"bundle.{i}"
+        if role not in artifacts:
+            if "native_rejection" not in records["cases"].get(sample["sample"], {}):
+                issues.append(role + " missing")
+            continue
+        try:
+            proof = records["cases"][sample["sample"]]
+            Require(Digest(proof["case"]) == Digest(sample["case"]) and proof["bundle_artifact"] == role
+                    and proof["archives"] == records["bundles"][role], "unbound private bundle")
+            saves = ReadBundle(artifact(controller, artifacts[role]), proof["archives"])
+        except Exception as error:
+            issues.append(role + ": " + str(error))
+            continue
+        for data in saves.values():
+            tokens.add("archive:" + sha256(data).hexdigest())
+            try:
+                tokens.update(identities([data], set()))
+            except Exception as error:
+                issues.append(role + ": " + str(error))
+    Require(not store.Reserve("projection-retired", sorted(tokens), "training", all_or_none=True),
+            "private exclusion owner differs")
+    detail = " | ".join(issues) if issues else "available bundles excluded"
+    raise ValueError("rejected private capture, retain original evidence: " + detail)
+
+
+def read_cohort(owner, capture, record, recipes, store, verify, identities):
     admission, completion = owner["admission"], owner["completion"]
     run = Path(admission["run"])
     Require(run.resolve(strict=True) == run and Path(admission["capture_root"]) == capture,
@@ -109,6 +137,10 @@ def read_cohort(owner, capture, record, recipes, store, verify):
     plan = schedule(admission, record, recipes, [s["case"] for s in payload["samples"]], Load(run / "SolidWorksHost.json"))
     store.CheckOwner("projection-job", [admission["baseline"]], digest(plan["job"]))
     session, records, artifacts = transport(controller, completion, plan)
+    if any("native_rejection" in proof for proof in records["cases"].values()):
+        Require(records["source_pins"] == projection_sources(capture, admission["capture_revision"], record),
+                "capture sources differ")
+        retire_rejected(controller, plan["payload"]["samples"], records, artifacts, store, identities)
     directory = run / "NativeAttempts" / session / "Capture"
     items = batch_cases(controller, directory, plan["payload"]["samples"], records, artifacts)
     cohort = {}
