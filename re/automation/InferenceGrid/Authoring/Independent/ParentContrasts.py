@@ -128,7 +128,17 @@ def read_case(folder, pin, exposed):
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     resolved = {key: sha256(SldprtArchive.from_bytes(raw).require("Contents/Config-0-ResolvedFeatures")).hexdigest()
                 for key, raw in sources.items()}
-    return dict(inputs=inputs, resolved=resolved, context=[report["capture_tools"], measured["exact_application_build"]],
+    witness = {}
+    if (program.get("operation") or {}).get("member") == "InsertProjectedSketch2":
+        obs = measured["observations"]
+        states = dict(baseline=obs["baseline"], fresh_reopen=obs["fresh_reopen"]["measurements"],
+                      unchanged_rebuild=obs["unchanged_rebuild"], **reopened)
+        if any("projection_operands" in row for row in states.values()):
+            from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckProjectionLifecycle
+            CheckProjectionLifecycle(program["operation"], obs, required=True)
+            witness["projection_normals"] = {key: row["projection_operands"]["face_normal"]
+                                             for key, row in states.items()}
+    return dict(**witness, inputs=inputs, resolved=resolved, context=[report["capture_tools"], measured["exact_application_build"]],
                 recipe_sha256=measured["written_recipe_sha256"], saves=saves, report_sha256=pin,
                 **replay_case(name, report, sources))
 
@@ -435,15 +445,69 @@ def registered_plan(proposal, compiled):
     return dict(status="registered_training", registry_plan=plan)
 
 
+def face_contrasts(cases, review):
+    """Report one-axis target contrasts independently of the unchanged parent names."""
+    results = []
+    for left, right in combinations(sorted(review["cases"]), 2):
+        a, b = cases[left], cases[right]
+        delta = list(differences(a["inputs"], b["inputs"]))
+        if len(delta) != 1:
+            continue
+        path, before, after = delta[0]
+        if (path != ("options", "program", "operation", "selections", 1, "normal", 2)
+                or type(before) not in (int, float) or type(after) not in (int, float)
+                or {before, after} != {-1, 1}):
+            continue
+        issues = []
+        if a["context"] != b["context"]:
+            issues.append("capture context differs")
+        if a["native"] != b["native"]:
+            issues.append("native parents changed")
+        if len({v for case in (a, b) for v in case["resolved"].values()}) != 4:
+            issues.append("repeated resolved stream")
+        checks = []
+        for name, case, side in ((left, a, before), (right, b, after)):
+            if review["cases"][name]["status"] != "matched":
+                issues.append(name + ": unresolved ancestry")
+            normals = case.get("projection_normals", {})
+            if (normals.keys() != {"baseline", "fresh_reopen", "unchanged_rebuild", *case["saves"]}
+                    or any(len(n) != 3 or not all(type(v) in (float, int) and abs(v - target) < 1e-8
+                                                  for v, target in zip(n, (0, 0, side)))
+                           for n in normals.values())):
+                issues.append(name + ": missing or inconsistent native face observations")
+            occurrences = []
+            for file, trace in case["typed_traces"].items():
+                face = trace.get("curve_face_probe", {})
+                geometry = trace.get("curve_geometry_probe", {})
+                occurrence = face.get("primary", {}).get("occurrence")
+                wire = geometry.get("configured_projection", {}).get("distinguishes_cap") is True
+                alias = "face_object" in geometry.get("face_alias", {})
+                checks.append(dict(case=name, file=file, normal_z=side, occurrence=occurrence,
+                                   wire_matches=wire, repeated_reference=alias))
+                if (face.get("producer") != "SeedFeature" or type(occurrence) is not int
+                        or occurrence not in (0, 1) or not alias or not wire):
+                    issues.append(file + ": incomplete or conflicting target evidence")
+                occurrences.append(occurrence)
+            if len(occurrences) != 2 or occurrences[0] != occurrences[1]:
+                issues.append(name + ": inconsistent repeat saves")
+        if len({row["occurrence"] for row in checks}) != 2:
+            issues.append("no cap occurrence switch")
+        results.append(dict(cases=[left, right], input_path=path, checks=checks, issues=issues,
+                            evidence="incomplete" if issues else "conditional_switch",
+                            status="held", owner_binding="unverified", capture_authorized=False))
+    return results
+
+
 def face_challenge(cases, review):
     """Select one minimal training contrast for a known projected curve with an unread suffix."""
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
     from RegistryQualification import Digest, Require
 
+    measured = {name for row in face_contrasts(cases, review) for name in row["cases"]}
     eligible = []
     for name, result in review["cases"].items():
         case = cases[name]
-        if result["status"] != "matched" or name not in INSERT_BUILDERS:
+        if name in measured or result["status"] != "matched" or name not in INSERT_BUILDERS:
             continue
         if not all(t["curve_source"]["suffix"] == "unread" for t in case["typed_traces"].values()):
             continue
@@ -752,7 +816,7 @@ def main():
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
                                support_switches=list(contrasts(replay)), source_switches=list(contrasts(sources)),
                                derived_switches=list(contrasts(derived)), pair_scores=scores,
-                               projection_review=review, face_challenge=face,
+                               projection_review=review, face_challenge=face, face_contrasts=face_contrasts(cases, review),
                                challenges=proposals, skipped_challenges=skipped))
 
 
