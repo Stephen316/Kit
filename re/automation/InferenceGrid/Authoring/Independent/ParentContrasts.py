@@ -71,8 +71,6 @@ def unique(rows):
 def read_case(folder, pin, exposed):
     from RegistryQualification import Load, Require, Digest
     from CaptureTools.Catalogue.SolidWorks.CheckSolidReads import CheckSolidReads
-    from convert import open_document
-    from TypedSupports import read_supports
 
     report = Load(folder / "structure.json", pin)
     case, receipt, measured = report["case"], report["receipt"], report["measurements"]
@@ -99,8 +97,7 @@ def read_case(folder, pin, exposed):
             key = row["file"]
             identity = (row["sha256"], row["size_bytes"])
             Require(saves.setdefault(key, identity) == identity and not row["save_errors"], "save differs")
-    observations = []
-    traces = {}
+    sources = {}
     for key in sorted(files):
         path = folder / key
         Require(path.resolve(strict=True) == path.absolute(), "redirected archive")
@@ -108,7 +105,22 @@ def read_case(folder, pin, exposed):
         Require(digest in exposed, "unexposed archive is ineligible for training")
         raw = path.read_bytes()
         Require(len(raw) == size and sha256(raw).hexdigest() == digest, "archive digest differs")
-        tree = reopened[key]["feature_tree"]
+        sources[key] = raw
+    return dict(inputs=inputs, context=[report["capture_tools"], measured["exact_application_build"]],
+                recipe_sha256=measured["written_recipe_sha256"], saves=saves, report_sha256=pin,
+                **replay_case(name, report, sources))
+
+
+def replay_case(name, report, sources):
+    from RegistryQualification import Require
+    from convert import open_document
+    from TypedSupports import read_supports
+
+    observations = []
+    traces = {}
+    for key, raw in sorted(sources.items()):
+        reading = report["measurements"]["observations"]["reopened_files"][key]
+        tree = reading["feature_tree"]
         native = unique((f["name"], f["parents"]) for f in tree if not f["suppressed"])
         doc = open_document(raw, source_format="solidworks.sldprt", strict=True,
                             include_brep=False, include_tessellation=False)
@@ -124,10 +136,38 @@ def read_case(folder, pin, exposed):
             candidate[owner] = [row["plane"]]
             row["matches_native"] = candidate[owner] == native.get(owner)
         observations.append((native, decoded, candidate))
-    Require(observations[0] == observations[1], f"{name}: repeat saves disagree")
-    return dict(inputs=inputs, context=[report["capture_tools"], measured["exact_application_build"]],
-                recipe_sha256=measured["written_recipe_sha256"],
-                native=native, decoded=decoded, support_candidate=candidate, typed_traces=traces, saves=saves, report_sha256=pin)
+    Require(len(observations) == 2 and observations[0] == observations[1], f"{name}: repeat saves disagree")
+    return dict(native=native, decoded=decoded, support_candidate=candidate, typed_traces=traces)
+
+
+def score_pairs(cases, pairs):
+    from RegistryQualification import Require
+
+    results = []
+    for left, right in pairs:
+        operation = cases[left]["inputs"]["options"]["program"]["operation"]
+        other = cases[right]["inputs"]["options"]["program"]["operation"]
+        (path, before, after), = differences(operation, other)
+        support = path[0] == "setup" and path[-1] == "plane"
+        owner = operation["setup"][path[1]]["name"] if support else "RecipeFeature"
+        checks = []
+        for name, target in ((left, before), (right, after)):
+            case = cases[name]
+            native = case["native"][owner]
+            Require(target in native and (after if target == before else before) not in native,
+                    "measured parent switch missing")
+            if support:
+                Require(native == [target], "ambiguous measured support")
+            for file, trace in case["typed_traces"].items():
+                row = trace["supports"].get(owner)
+                checks.append(dict(case=name, file=file, expected=target,
+                                   baseline=case["decoded"].get(owner),
+                                   candidate=case["support_candidate"].get(owner),
+                                   matched=bool(support and row and row["matches_native"] and row["plane"] == target)))
+        results.append(dict(cases=[left, right], owner=owner, field="support" if support else "curve_source",
+                            checks=checks, status="matched" if len(checks) == 4 and all(c["matched"] for c in checks)
+                            else "held"))
+    return results
 
 
 def registered_plan(proposal, compiled):
@@ -215,12 +255,10 @@ def challenges(cases, switches):
     return plans, skipped
 
 
-def reserve_designs(args, manifest, reader):
-    from contextlib import closing
+def design_record(designs_path, manifest):
     from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS, descriptor, insert_program
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
-    from RegistryQualification import Clean, Digest, Load, Require, WriteNew
-    from ExposureStore import ExposureStore
+    from RegistryQualification import Digest, Load, Require
 
     def program(row):
         return {k: v for k, v in insert_program({"parameters": {}}, descriptor(row)).items()
@@ -241,7 +279,7 @@ def reserve_designs(args, manifest, reader):
                        for k, v in step.items()} for step in setup]
         return Digest(contract), Digest([contract, normalized, names[source["name"]]])
 
-    designs = Load(args.reserve_designs, manifest["designs_sha256"])
+    designs = Load(designs_path, manifest["designs_sha256"])
     Require(designs["schema_version"] == 1, "unsupported design schema")
     rows = {r["id"]: r for r in designs["recipes"]}
     pairs = manifest["pairs"]
@@ -281,6 +319,15 @@ def reserve_designs(args, manifest, reader):
     record = dict(projection_version=2, support_rule_sha256=support_rule_pin(), reader_revision=manifest["reader_revision"],
                   designs_sha256=manifest["designs_sha256"], pairs=pairs, programs=pins)
     tokens = ["shape:" + v for _, v in sorted(shapes)] + ["recipe:" + name for name in rows]
+    return record, tokens
+
+
+def reserve_designs(args, manifest, reader):
+    from contextlib import closing
+    from RegistryQualification import Clean, Require, WriteNew
+    from ExposureStore import ExposureStore
+
+    record, tokens = design_record(args.reserve_designs, manifest)
     Require(args.store.is_dir() and not args.output.exists() and not args.output.is_symlink(),
             "use an existing evidence directory and unused report path")
     database = args.store.resolve() / "Exposure.sqlite3"
@@ -335,11 +382,15 @@ def main():
     switches = list(contrasts(cases))
     replay = {name: dict(case, decoded=case["support_candidate"]) for name, case in cases.items()}
     proposals, skipped = challenges(cases, switches)
+    pairs = [s["cases"] for s in switches if not s["also_changed_parents"]
+             and s["input_path"][:3] == ("options", "program", "operation")
+             and len(s["input_path"]) == 6 and s["input_path"][3::2] in (("setup", "plane"), ("selections", "name"))
+             and cases[s["cases"][0]]["inputs"]["options"]["program"]["operation"].get("member") == "InsertProjectedSketch2"]
     Clean(root, revision)
     Require(rule_pin == support_rule_pin(), "support rule changed during replay")
     WriteNew(args.output, dict(support_rule_sha256=rule_pin, scope="training_only", publication=False, reader_revision=revision,
                                catalogue_sha256=manifest["catalogue_sha256"], cases=cases, switches=switches,
-                               support_switches=list(contrasts(replay)), challenges=proposals, skipped_challenges=skipped))
+                               support_switches=list(contrasts(replay)), pair_scores=score_pairs(cases, pairs), challenges=proposals, skipped_challenges=skipped))
 
 
 if __name__ == "__main__":

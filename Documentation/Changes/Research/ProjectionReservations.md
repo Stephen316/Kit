@@ -45,3 +45,5 @@ six required identities. Running it with Python 3.14 and `-IB` replayed
 12 distinct plans and rejected 52 overlaps through the shared store.
 
 Version 2 also freezes the [support rule](TypedSupports.md). Keep its exact source bytes on restart.
+
+Use the [reserved pair comparison](ProjectionScoring.md) after an authorized private capture.
