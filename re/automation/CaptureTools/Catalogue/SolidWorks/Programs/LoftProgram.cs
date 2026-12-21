@@ -216,14 +216,21 @@ public sealed partial class SolidWorksCapture
         bool Solid=Type!=2;
         var Manager=Document.FeatureManager;
         var Before=new HashSet<int>(BoundaryFeatureSnapshot(Document).Select(Item=>Item.GetID()));
-        SelectNetBlendProfiles(Document,Directions,!Solid);
-        var Returned=Solid
-            ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
-            :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
-        int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        bool PriorContourSelection=Selection.EnableContourSelection;
+        IFeature Returned;
+        try {
+            SelectNetBlendProfiles(Document,Directions,!Solid);
+            Returned=Solid
+                ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
+                :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
+        } finally {
+            if(Selection.EnableContourSelection!=PriorContourSelection)
+                Selection.EnableContourSelection=PriorContourSelection;
+        }
+        int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var SelectionIndices=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).ToArray();
         var SelectionState=SelectionIndices.Select(Index=>Row("mark",Selection.GetSelectedObjectMark(Index),
             "type",Selection.GetSelectedObjectType3(Index,-1))).ToArray();
@@ -332,14 +339,22 @@ public sealed partial class SolidWorksCapture
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
             var Data=Selection.CreateSelectData(); Data.Mark=Mark;
-            if(Segments.Length==1) return Segments[0].Select4(Append,Data);
+            if(Segments.Length==1) {
+                int Before=Selection.GetSelectedObjectCount2(-1);
+                if(Segments[0].Select4(Append,Data)) return true;
+                return Selection.GetSelectedObjectCount2(-1)==Before && Selection.AddSelectionListObject(Segments[0],Data);
+            }
             var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
             if(Contours.Length==1 && Segments.Length>1) {
                 var Members=Array(Contours[0].GetSketchSegments()).Cast<ISketchSegment>().ToArray();
                 if(Members.Length==Segments.Length
                     && Segments.All(Segment=>Members.Count(Member=>BoundarySegmentIDMatches(Member,Segment))==1)
-                    && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1))
-                    return Contours[0].Select2(Append,Data);
+                    && Members.All(Member=>Segments.Count(Segment=>BoundarySegmentIDMatches(Member,Segment))==1)) {
+                    Selection.EnableContourSelection=true;
+                    int Before=Selection.GetSelectedObjectCount2(-1);
+                    if(Contours[0].Select2(Append,Data)) return true;
+                    return Selection.GetSelectedObjectCount2(-1)==Before && Selection.AddSelectionListObject(Contours[0],Data);
+                }
             }
         }
         string SelectionType;
@@ -478,9 +493,15 @@ public sealed partial class SolidWorksCapture
         var Segment=Source as ISketchSegment;
         if(Segment!=null) return Segment.Select4(Append,Data);
         var Contour=Source as ISketchContour;
-        if(Contour!=null) return Contour.Select2(Append,Data);
+        if(Contour!=null) {
+            Selection.EnableContourSelection=true;
+            return Contour.Select2(Append,Data);
+        }
         var Region=Source as ISketchRegion;
-        if(Region!=null) return Region.Select2(Append,Data);
+        if(Region!=null) {
+            Selection.EnableContourSelection=true;
+            return Region.Select2(Append,Data);
+        }
         var Path=Source as ISketchPath;
         if(Path!=null) return Path.Select(Append,Data);
         var Entity=Source as IEntity;
@@ -520,12 +541,18 @@ public sealed partial class SolidWorksCapture
         });
         foreach(var Attempt in Attempts) {
             bool ReadOk=false;
+            bool PriorContourSelection=Selection.EnableContourSelection;
             Selection.SuspendSelectionList();
             try {
                 bool Added=Attempt();
                 ReadOk=Added && Selection.GetSelectedObjectCount2(-1)>=(Group==null?1:Group.Length) && Read(Selection);
             } catch(COMException) { }
-            finally { Selection.ResumeSelectionList2(false); }
+            finally {
+                try {
+                    if(Selection.EnableContourSelection!=PriorContourSelection)
+                        Selection.EnableContourSelection=PriorContourSelection;
+                } finally { Selection.ResumeSelectionList2(false); }
+            }
             try {
                 if(ReadOk && (Verify==null || Verify())) return true;
             } catch(COMException) { }
