@@ -68,7 +68,15 @@ public sealed partial class SolidWorksCapture
         }
         return null;
     }
-    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,IFeature Feature,string Context)
+    static KeyValuePair<string,Func<object>>[] BoundaryFeatureLookups(IPartDoc Part,int ID,string Name)
+    {
+        return new[]{
+            new KeyValuePair<string,Func<object>>("IFeatureById",()=>Part.IFeatureById(ID)),
+            new KeyValuePair<string,Func<object>>("FeatureById",()=>Part.FeatureById(ID)),
+            new KeyValuePair<string,Func<object>>("IFeatureByName",()=>Part.IFeatureByName(Name)),
+            new KeyValuePair<string,Func<object>>("FeatureByName",()=>Part.FeatureByName(Name))};
+    }
+    IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,ref IFeature Feature,string Context)
     {
         if(Feature==null) {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -85,9 +93,7 @@ public sealed partial class SolidWorksCapture
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
         var Part=NativeCast<IPartDoc>(Document);
-        foreach(var Lookup in new KeyValuePair<string,Func<object>>[]{
-            new KeyValuePair<string,Func<object>>("IFeatureById",()=>Part.IFeatureById(ID)),
-            new KeyValuePair<string,Func<object>>("FeatureById",()=>Part.FeatureById(ID))}) {
+        foreach(var Lookup in BoundaryFeatureLookups(Part,ID,Feature.Name)) {
             try {
                 var Resolved=Lookup.Value() as IFeature;
                 if(Resolved==null) {
@@ -98,21 +104,23 @@ public sealed partial class SolidWorksCapture
                     "Boundary definition lookup returned a different feature; "+State);
                 Attempts.Add(Lookup.Key+": matched native feature identity");
                 Data=ReadBoundaryDefinition(Resolved,Attempts);
-                if(Data!=null) return Data;
+                if(Data!=null) { Feature=Resolved; return Data; }
             } catch(COMException LookupError) {
                 Attempts.Add(Lookup.Key+": "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
             }
         }
         var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        var Original=Feature;
         foreach(var Select in new[]{
+            new { Silent=false, Apply=(Func<bool>)(()=>Document.Extension.SelectByID2(Original.Name,"BODYFEATURE",0,0,0,false,0,null,0)) },
             new { Silent=false, Apply=(Func<bool>)(()=> {
                 string SelectionType;
-                string SelectionName=Feature.GetNameForSelection(out SelectionType);
+                string SelectionName=Original.GetNameForSelection(out SelectionType);
                 return !String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)
                     && Document.Extension.SelectByID2(SelectionName,SelectionType,0,0,0,false,0,null,0);
             }) },
-            new { Silent=false, Apply=(Func<bool>)(()=>Feature.Select2(false,0)) },
-            new { Silent=true, Apply=(Func<bool>)(()=>Manager.AddSelectionListObject(Feature,Manager.CreateSelectData())) }}) {
+            new { Silent=false, Apply=(Func<bool>)(()=>Original.Select2(false,0)) },
+            new { Silent=true, Apply=(Func<bool>)(()=>Manager.AddSelectionListObject(Original,Manager.CreateSelectData())) }}) {
             if(Select.Silent) Manager.SuspendSelectionList();
             else Document.ClearSelection2(true);
             try {
@@ -128,7 +136,7 @@ public sealed partial class SolidWorksCapture
                 Check(Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
                     "Reselected boundary feature identity differs; "+State);
                 Data=ReadBoundaryDefinition(Selected,Attempts);
-                if(Data!=null) return Data;
+                if(Data!=null) { Feature=Selected; return Data; }
             } catch(COMException SelectionError) {
                 Attempts.Add(SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
             } finally {
@@ -145,7 +153,7 @@ public sealed partial class SolidWorksCapture
             .GroupBy(Item=>new { ID=Item.GetID(), Type=Item.GetTypeName2() })
             .Select(Group=>Group.First()).ToArray();
     }
-    IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context)
+    IFeature InsertBoundary(IModelDoc2 Document,short Type,short PrimaryCount,short SecondaryCount,string Context,out IBoundaryBossFeatureData Data)
     {
         Check(Type>=0 && Type<=3,"Invalid boundary operation type: "+Type);
         string ExpectedType=Type==3?"NetBlendCut":"NetBlend";
@@ -176,6 +184,8 @@ public sealed partial class SolidWorksCapture
         Check(SelectedIDs.Length<=1 && SelectedBoundaries.All(Item=>Item.GetTypeName2()==ExpectedType)
             && (SelectedIDs.Length==0 || AddedIDs.All(AddedID=>AddedID==SelectedIDs[0])),
             "Boundary insertion selected a different feature: "+State);
+        var ObservedNames=Boundaries.Concat(SelectedBoundaries).Concat(Returned==null?new IFeature[0]:new IFeature[]{Returned})
+            .Select(Item=>new { ID=Item.GetID(), Name=Item.Name }).ToArray();
         Document.ClearSelection2(true);
         Rebuild(Document);
         var RebuiltAdded=BoundaryFeatureSnapshot(Document).Where(Item=>!Before.Contains(Item.GetID())).ToArray();
@@ -190,24 +200,35 @@ public sealed partial class SolidWorksCapture
         var Part=NativeCast<IPartDoc>(Document);
         var LookupAttempts=new List<string>();
         IFeature Feature=Rebuilt.FirstOrDefault(Item=>Item.GetID()==ID);
-        foreach(var Lookup in new Func<object>[]{()=>Part.IFeatureById(ID),()=>Part.FeatureById(ID)}) {
+        string ObservedName=ObservedNames.Where(Item=>Item.ID==ID).Select(Item=>Item.Name).FirstOrDefault();
+        foreach(var Lookup in BoundaryFeatureLookups(Part,ID,ObservedName)) {
             if(Feature!=null) break;
             try {
-                Feature=Lookup() as IFeature;
+                Feature=Lookup.Value() as IFeature;
                 if(Feature!=null) {
                     Check(Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
                         "Boundary lookup returned a different feature: "+State);
                     break;
                 }
-                LookupAttempts.Add("null or non-feature return");
+                LookupAttempts.Add(Lookup.Key+": null or non-feature return");
             } catch(COMException Error) {
-                LookupAttempts.Add(Error.Message+" (HRESULT="+Error.ErrorCode+")");
+                LookupAttempts.Add(Lookup.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
                 Feature=null;
             }
         }
+        if(Feature==null && !String.IsNullOrEmpty(ObservedName)) {
+            try {
+                if(Document.Extension.SelectByID2(ObservedName,"BODYFEATURE",0,0,0,false,0,null,0)
+                    && Selection.GetSelectedObjectCount2(-1)==1)
+                    Feature=Selection.GetSelectedObject6(1,-1) as IFeature;
+                if(Feature==null) LookupAttempts.Add("BODYFEATURE reselection: null or non-feature return");
+            } catch(COMException Error) {
+                LookupAttempts.Add("BODYFEATURE reselection: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            } finally { Document.ClearSelection2(true); }
+        }
         Check(Feature!=null && Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
             "Cannot resolve rebuilt boundary by native feature ID; attempts="+Json.Serialize(LookupAttempts)+": "+State);
-        BoundaryDefinition(Document,Feature,State);
+        Data=BoundaryDefinition(Document,ref Feature,State);
         return Feature;
     }
     static bool IsBoundaryFeature(IFeature Feature)
@@ -594,8 +615,8 @@ public sealed partial class SolidWorksCapture
             new[]{Direction1,NoTangency,NetBlendGlobalInfluence},new[]{Direction2,NetBlendGlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
         var ProfileIds=new[]{First.GetID(),Second.GetID()};
-        var Feature=InsertBoundary(Document,Type,2,0,Call);
-        var Data=BoundaryDefinition(Document,Feature,Call);
+        IBoundaryBossFeatureData Data;
+        var Feature=InsertBoundary(Document,Type,2,0,Call,out Data);
         Document.ClearSelection2(true);
         Check(Data.AccessSelections(Document,null),"Access boundary definition: "+Call);
         try {
@@ -657,7 +678,7 @@ public sealed partial class SolidWorksCapture
         Reading["loft_profiles"]=Profiles.Select(Profile=> { var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
             return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }).ToArray();
         if(Boundary) {
-            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=BoundaryDefinition(Document,Owner,"Measure boundary profiles");
+            var Owner=Tree.Single(Feature=>Feature.Name=="LoftFeature"); var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary profiles");
             var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray();
             Document.ClearSelection2(true);
             Check(Data.AccessSelections(Document,null),"Access boundary profiles");

@@ -99,8 +99,8 @@ public sealed partial class SolidWorksCapture
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
             var Directions=new[]{new[]{Profiles[0],Profiles[2]},new[]{Profiles[1],Profiles[3]}};
             SelectNetBlendProfiles(Document,Directions,true);
-            Created=InsertBoundary(Document,2,(short)Directions[0].Length,(short)Directions[1].Length,"Create typed boundary surface");
-            BoundaryDefinition(Document,Created,"Create typed boundary surface");
+            IBoundaryBossFeatureData Data;
+            Created=InsertBoundary(Document,2,(short)Directions[0].Length,(short)Directions[1].Length,"Create typed boundary surface",out Data);
         }
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
@@ -130,7 +130,7 @@ public sealed partial class SolidWorksCapture
                     "contacts",Sources.Select(Data.GetCurvatureControl).ToArray(),"constraint_count",Data.GetConstraintCurvesCount(),"merge",Data.Merge,"form_solid",Data.TryToFormSolid);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=BoundaryDefinition(Document,Owner,"Measure boundary surface curves"); var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
+            var Data=BoundaryDefinition(Document,ref Owner,"Measure boundary surface curves"); var ProfileIds=Profiles.Select(Profile=>Profile.GetID()).ToArray(); Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access boundary surface curves");
             try {
                 var First=BoundaryDirectionSources(Document,Data,0); var Second=BoundaryDirectionSources(Document,Data,1);
                 Reading["patch_controls"]=Row("kind","boundary","d1_count",Data.GetCurvesCount(0),"d2_count",Data.GetCurvesCount(1),
