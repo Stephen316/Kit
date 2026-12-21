@@ -107,11 +107,11 @@ public sealed partial class SolidWorksCapture
         CandidateName=Feature.GetNameForSelection(out CandidateType);
         return CandidateName==Name && CandidateType==Type;
     }
-    static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null,object CapturedSelection=null)
+    static IFeature SelectedBoundaryFeature(IModelDoc2 Document,ISelectionMgr Selection,int Index,List<string> Attempts=null,Tuple<object,Tuple<string,string,int>> CapturedSelection=null)
     {
         Attempts=Attempts??new List<string>();
-        object Selected=CapturedSelection;
-        try { if(Selected==null) Selected=Selection.GetSelectedObject6(Index,-1); }
+        object Selected=CapturedSelection==null?null:CapturedSelection.Item1;
+        try { if(CapturedSelection==null) Selected=Selection.GetSelectedObject6(Index,-1); }
         catch(COMException Error) { Attempts.Add("Selected boundary object: "+Error.Message); }
         catch(InvalidComObjectException Error) { Attempts.Add("Selected boundary object: "+Error.Message); }
         var Feature=Selected as IFeature;
@@ -125,11 +125,10 @@ public sealed partial class SolidWorksCapture
         } catch(COMException Error) { Attempts.Add("Selected boundary persistent reference: "+Error.Message); }
         catch(InvalidComObjectException Error) { Attempts.Add("Selected boundary persistent reference: "+Error.Message); }
         try {
-            string Name,Type;
-            int SelectionType;
-            double X,Y,Z;
-            if(Selection.GetSelectionSpecification(Index,out Name,out Type,out SelectionType,out X,out Y,out Z)
-                && !String.IsNullOrEmpty(Name)) {
+            var Specification=CapturedSelection==null?NetBlendSelectionSpecification(Selection,Index):CapturedSelection.Item2;
+            if(Specification!=null && !String.IsNullOrEmpty(Specification.Item1) && !String.IsNullOrEmpty(Specification.Item2)) {
+                string Name=Specification.Item1, Type=Specification.Item2;
+                int SelectionType=Specification.Item3;
                 Attempts.Add("Boundary selection specification: name="+Name+"; type="+Type+"; selection_type="+SelectionType);
                 var Part=NativeCast<IPartDoc>(Document);
                 foreach(var Lookup in new Func<object>[]{()=>Part.IFeatureByName(Name),()=>Part.FeatureByName(Name)}) {
@@ -569,12 +568,8 @@ public sealed partial class SolidWorksCapture
         int ID=Identities[0];
         var Part=NativeCast<IPartDoc>(Document);
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        var Lookups=Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
-            .GroupBy(Item=>new { Item.Name, Item.Handle }).Select(Group=>Group.First())
-            .Select(Candidate=>new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
-                ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false))).ToList();
-        Lookups.AddRange(Candidates.Select(Item=>Item.Handle).Distinct()
-            .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle)));
+        var Lookups=Candidates.Select(Item=>Item.Handle).Distinct()
+            .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle)).ToList();
         Lookups.AddRange(BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)));
         foreach(var Candidate in Candidates) {
             if(Candidate.Reference!=null)
@@ -589,6 +584,10 @@ public sealed partial class SolidWorksCapture
             Lookups.Add(new KeyValuePair<string,Func<object>>("Observed insertion handle reselection",()=>
                 ReselectBoundaryFeature(Document,Selection,()=>Candidate.Handle.Select2(false,0),Candidate.Handle,ID,ClearAfter:false)));
         }
+        Lookups.AddRange(Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
+            .GroupBy(Item=>new { Item.Name, Item.Handle }).Select(Group=>Group.First())
+            .Select(Candidate=>new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
+                ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false))));
         foreach(var Lookup in Lookups) {
             try {
                 var Feature=Lookup.Value() as IFeature;
@@ -646,18 +645,24 @@ public sealed partial class SolidWorksCapture
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
-            var CapturedSelections=new Dictionary<int,object>();
+            var CapturedSelections=new Dictionary<int,Tuple<object,Tuple<string,string,int>>>();
             int SelectedCount=0;
             try { SelectedCount=Selection.GetSelectedObjectCount2(-1); }
             catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
             for(int Index=1;Index<=SelectedCount;Index++) {
-                CapturedSelections[Index]=null;
+                object Selected=null;
+                var Metadata=Row("slot",Index);
                 try {
-                    CapturedSelections[Index]=Selection.GetSelectedObject6(Index,-1);
-                    SelectionState.Add(Row("mark",Selection.GetSelectedObjectMark(Index),"type",Selection.GetSelectedObjectType3(Index,-1)));
+                    Selected=Selection.GetSelectedObject6(Index,-1);
+                    Metadata["mark"]=Selection.GetSelectedObjectMark(Index);
+                    Metadata["type"]=Selection.GetSelectedObjectType3(Index,-1);
                 } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
                 catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
+                var Specification=NetBlendSelectionSpecification(Selection,Index);
+                Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
+                SelectionState.Add(Metadata);
+                CapturedSelections[Index]=Tuple.Create(Selected,Specification);
             }
             var ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
             var ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
@@ -681,7 +686,7 @@ public sealed partial class SolidWorksCapture
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
             if(RecoverFromSelection) {
                 foreach(var Captured in CapturedSelections) {
-                    var Face=Captured.Value as IFace2;
+                    var Face=Captured.Value.Item1 as IFace2;
                     if(Face==null) continue;
                     foreach(var Candidate in Boundaries.Where(Item=>Item.Type==ExpectedType).GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
                         try {
