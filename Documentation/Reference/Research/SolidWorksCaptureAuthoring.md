@@ -303,6 +303,7 @@ Compare [curve face array candidates](../../Changes/Research/CurveFaceProbe.md) 
 Examine [curve wire identity](../../Changes/Research/CurveWireProbe.md) before attributing additional dependencies.
 Check [projected wire geometry](../../Changes/Research/CurveWireFrames.md) for conditional cap comparisons.
 Inspect the [inter-frame face alias](../../Changes/Research/CurveFaceAlias.md) separately from the cap match.
+[Compare opposite block caps](../../Changes/Research/ProjectionCapContrast.md) when the selected face changes under the same seed.
 Inspect [document replay](../../Changes/Research/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
 Compare the [working curve replay](../../Changes/Research/WorkingCurveReplay.md) separately from the original strict document.
 [Freeze the projection training history](../../Changes/Research/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/ProjectionCheckpoint.md) unchanged through scoring.
