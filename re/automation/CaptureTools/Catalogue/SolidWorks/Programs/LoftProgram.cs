@@ -725,13 +725,9 @@ public sealed partial class SolidWorksCapture
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
             if(Segments.Length==1) {
                 Curve=Segments[0];
-                try {
-                    string Name,Type;
-                    int Kind;
-                    if(Selection.GetSelectByIdSpecification(Curve,out Name,out Type,out Kind)
-                        && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type))
-                        Attempts.Add(()=>Document.Extension.SelectByID2(Name,Type,0,0,0,Append,Mark,null,0));
-                } catch(COMException) { }
+                var QualifiedName=BoundarySegmentSelectionName(Selection,Segments[0],Profile);
+                if(QualifiedName!=null)
+                    Attempts.Add(()=>Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",0,0,0,Append,Mark,null,0));
                 CurveAttempts.Add(()=>Segments[0].Select4(Append,Data));
             } else if(Segments.Length>1) {
                 var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
@@ -861,6 +857,29 @@ public sealed partial class SolidWorksCapture
         return !String.IsNullOrEmpty(Name) && Name.IndexOf('@')>0 && Name[Name.Length-1]!='@'
             && (Kind==(int)swSelectType_e.swSelSKETCHSEGS || Kind==(int)swSelectType_e.swSelEXTSKETCHSEGS);
     }
+    static string BoundarySegmentSelectionName(ISelectionMgr Selection,ISketchSegment Segment,IFeature Profile)
+    {
+        if(Segment==null) return null;
+        try {
+            Profile=Profile??Segment.GetSketch() as IFeature;
+            if(Profile!=null) {
+                string Type;
+                string SketchName=Profile.GetNameForSelection(out Type);
+                string SegmentName=Segment.GetName();
+                if(!String.IsNullOrEmpty(SketchName) && !String.IsNullOrEmpty(SegmentName)) {
+                    if(SegmentName.IndexOf('@')<0) return SegmentName+"@"+SketchName;
+                    if(SegmentName.EndsWith("@"+SketchName,StringComparison.Ordinal)) return SegmentName;
+                }
+            }
+        } catch(COMException) { }
+        try {
+            string Name,Type;
+            int Kind;
+            if(Selection.GetSelectByIdSpecification(Segment,out Name,out Type,out Kind)
+                && BoundaryQualifiedSegment(Name,Kind)) return Name;
+        } catch(COMException) { }
+        return null;
+    }
     static byte[] BoundaryPersistentReference(IModelDoc2 Document,object Source)
     {
         if(Source==null) return null;
@@ -943,11 +962,18 @@ public sealed partial class SolidWorksCapture
             if(BoundarySelectTypedSource(Selection,Source,Append)) return true;
         } catch(COMException) { }
         if(Selection.GetSelectedObjectCount2(-1)!=Before) return false;
-        string Name,Type;
-        int Kind;
-        return Selection.GetSelectByIdSpecification(Source,out Name,out Type,out Kind)
-            && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)
-            && Document.Extension.SelectByID2(Name,Type,0,0,0,Append,0,null,0);
+        var Segment=Source as ISketchSegment;
+        if(Segment!=null) {
+            var QualifiedName=BoundarySegmentSelectionName(Selection,Segment,null);
+            return QualifiedName!=null && Document.Extension.SelectByID2(QualifiedName,"EXTSKETCHSEGMENT",0,0,0,Append,0,null,0);
+        }
+        try {
+            string Name,Type;
+            int Kind;
+            return Selection.GetSelectByIdSpecification(Source,out Name,out Type,out Kind)
+                && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)
+                && Document.Extension.SelectByID2(Name,Type,0,0,0,Append,0,null,0);
+        } catch(COMException) { return false; }
     }
     bool BoundarySelectTypedSource(ISelectionMgr Selection,object Source,bool Append)
     {
@@ -1074,8 +1100,13 @@ public sealed partial class SolidWorksCapture
         try {
             foreach(int Slot in Slots) {
                 string Name,Type; int SelectionType; double X,Y,Z;
-                if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z))
-                    return new bool[Profiles.Length];
+                if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)) {
+                    Name=null; Type=null; SelectionType=Selection.GetSelectedObjectType3(Slot,-1);
+                }
+                if(SelectionType==(int)swSelectType_e.swSelSKETCHSEGS || SelectionType==(int)swSelectType_e.swSelEXTSKETCHSEGS) {
+                    var Segment=Selection.GetSelectedObject6(Slot,-1) as ISketchSegment;
+                    Name=BoundarySegmentSelectionName(Selection,Segment,null)??Name;
+                }
                 Specifications.Add(Tuple.Create(Name,Type,SelectionType));
             }
         } catch(COMException) { return new bool[Profiles.Length]; }
@@ -1087,15 +1118,14 @@ public sealed partial class SolidWorksCapture
             return new bool[Profiles.Length];
         var ActualNames=new HashSet<string>(Specifications.Select(Item=>Item.Item1),StringComparer.Ordinal);
         if(ActualNames.Count!=Specifications.Count) return new bool[Profiles.Length];
-        return Sketches.Select(Sketch=> {
+        return Sketches.Select((Sketch,Index)=> {
             try {
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 if(Segments.Length<Specifications.Count || (!AllowRepresentative && Segments.Length!=Specifications.Count)) return false;
                 var ExpectedNames=new HashSet<string>(StringComparer.Ordinal);
                 foreach(var Segment in Segments) {
-                    string Name,Type; int Kind;
-                    if(!Selection.GetSelectByIdSpecification(Segment,out Name,out Type,out Kind) || !BoundaryQualifiedSegment(Name,Kind)) return false;
-                    if(!ExpectedNames.Add(Name)) return false;
+                    string Name=BoundarySegmentSelectionName(Selection,Segment,Profiles[Index]);
+                    if(String.IsNullOrEmpty(Name) || !ExpectedNames.Add(Name)) return false;
                 }
                 return AllowRepresentative?ActualNames.IsSubsetOf(ExpectedNames):ExpectedNames.SetEquals(ActualNames);
             } catch(COMException) { return false; }
