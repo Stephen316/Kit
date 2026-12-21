@@ -634,7 +634,8 @@ public sealed partial class SolidWorksCapture
                 .Where(Item=>!Before.Contains(Item.ID)).ToArray();
             bool CompleteDelta=BeforeComplete && AfterComplete;
             var Boundaries=Added.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
-            bool RecoverFromSelection=ReturnObservation==null && Boundaries.Length==0;
+            var ObservedInsertionIDs=new HashSet<int>(Boundaries.Select(Item=>Item.ID));
+            bool RecoverFromSelection=ReturnObservation==null;
             var SelectionState=new List<Dictionary<string,object>>();
             var SelectedBoundaries=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -646,8 +647,12 @@ public sealed partial class SolidWorksCapture
                 if(RecoverFromSelection) {
                     try {
                         var Selected=ObserveBoundaryFeature(Document,SelectedBoundaryFeature(Document,Selection,Index,SelectionAttempts),SelectionAttempts,true);
-                        if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID))
-                            SelectedBoundaries.Add(Selected);
+                        if(Selected!=null && IsBoundaryType(Selected.Type) && !Before.Contains(Selected.ID)) {
+                            if(ObservedInsertionIDs.Count==0 || (ObservedInsertionIDs.Contains(Selected.ID) && Selected.Type==ExpectedType))
+                                SelectedBoundaries.Add(Selected);
+                            else
+                                SelectionAttempts.Add("Selection "+Index+" does not corroborate observed insertion identity: "+Selected.ID);
+                        }
                     } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" owner: "+Error.Message); }
                 }
@@ -670,7 +675,7 @@ public sealed partial class SolidWorksCapture
                 +"; added_features="+Json.Serialize(BoundaryFeatureInventory(Added));
             Check(!ReturnedID.HasValue || (ReturnObservation.Type==ExpectedType && !Before.Contains(ReturnedID.Value)),
                 "Boundary insertion returned a different feature: "+State);
-            var Inserted=Boundaries.Concat(SelectedBoundaries)
+            var Inserted=SelectedBoundaries.Concat(Boundaries)
                 .Concat(ReturnObservation==null?new BoundaryFeatureObservation[0]:new[]{ReturnObservation}).ToArray();
             var InsertedIDs=Inserted.Select(Item=>Item.ID).Distinct().ToArray();
             Check(InsertedIDs.Length<=1 && Inserted.All(Item=>Item.Type==ExpectedType),
@@ -808,9 +813,9 @@ public sealed partial class SolidWorksCapture
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Name))
                 .Concat(NamedID==ID?new[]{FeatureName}:new string[0])
                 .Where(Name=>!String.IsNullOrEmpty(Name)).Distinct().ToArray();
-            var Lookups=BoundaryFeatureLookups(Part,ID,ObservedNames).ToList();
-            foreach(var Candidate in Rebuilt.Where(Item=>Item.ID==ID))
-                Lookups.Add(new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle));
+            var Lookups=Rebuilt.Where(Item=>Item.ID==ID).Select(Candidate=>
+                new KeyValuePair<string,Func<object>>("Rebuilt inventory",()=>Candidate.Handle)).ToList();
+            Lookups.AddRange(BoundaryFeatureLookups(Part,ID,ObservedNames));
             foreach(var Reference in Rebuilt.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)
                 .Concat(Observed.Where(Item=>Item.ID==ID).Select(Item=>Item.Reference)).Where(Value=>Value!=null))
                 Lookups.Add(new KeyValuePair<string,Func<object>>("Persistent boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)));
