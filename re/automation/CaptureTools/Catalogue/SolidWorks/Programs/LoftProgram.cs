@@ -1162,14 +1162,14 @@ public sealed partial class SolidWorksCapture
         var Tree=Features(Document);
         var Profiles=ProfileIds.Select(Id=>Tree.Single(Profile=>Profile.GetID()==Id)).ToArray();
         var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
-        var Selections=BoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches).Select(Item=>Item.Item2).ToArray();
+        var Selections=BoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches,AllowRepresentative:true);
         var Partitions=new List<object[]>();
         BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),Partitions);
         Check(Partitions.Count==1,"Boundary curve array has no unique ordered profile grouping: "+Context
             +" candidate_groupings="+Partitions.Count);
         return Partitions[0];
     }
-    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,bool[][] Selections,List<object> Current,List<object[]> Results)
+    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,List<object> Current,List<object[]> Results)
     {
         if(Remaining==0) {
             if(Offset==Members.Length) Results.Add(Current.ToArray());
@@ -1180,9 +1180,17 @@ public sealed partial class SolidWorksCapture
             object Source=Length==1?Members[Offset]:Members.Skip(Offset).Take(Length).ToArray();
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
+            if(Current.Count<Selections.Length) {
+                var Selected=Selections[Current.Count];
+                if(!Matches.Any(Value=>Value) && Selected.Item2.Count(Value=>Value)==1) {
+                    Resolved=BoundaryRepresentativeSource(Document,Resolved);
+                    if(BoundarySelectionGroupMatches(Document,Resolved,Selected.Item1)
+                        || BoundarySelectionRepresentativeMatches(Document,Resolved,Selected.Item1))
+                        Matches=Selected.Item2;
+                }
+                if(Selected.Item2.Any(Value=>Value) && !Matches.SequenceEqual(Selected.Item2)) continue;
+            }
             if(Matches.Count(Value=>Value)!=1) continue;
-            if(Current.Count<Selections.Length && Selections[Current.Count].Any(Value=>Value)
-                && !Matches.SequenceEqual(Selections[Current.Count])) continue;
             Current.Add(Source);
             BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,Results);
             Current.RemoveAt(Current.Count-1);
