@@ -52,6 +52,20 @@ public sealed partial class SolidWorksCapture
         foreach(var Segment in Segments) { if(Line) FixSegment(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
         return EndSketch(Document,Sketch,Name);
     }
+    static IBoundaryBossFeatureData ReadBoundaryDefinition(IFeature Feature,List<string> Attempts)
+    {
+        foreach(var Reader in new Func<object>[]{Feature.GetDefinition,Feature.IGetDefinition}) {
+            try {
+                var Definition=Reader();
+                var Data=Definition as IBoundaryBossFeatureData;
+                if(Data!=null) return Data;
+                Attempts.Add(Reader.Method.Name+": runtime_type="+(Definition==null?"null":Definition.GetType().FullName));
+            } catch(COMException Error) {
+                Attempts.Add(Reader.Method.Name+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
+            }
+        }
+        return null;
+    }
     IBoundaryBossFeatureData BoundaryDefinition(IModelDoc2 Document,IFeature Feature,string Context)
     {
         if(Feature==null) {
@@ -62,11 +76,8 @@ public sealed partial class SolidWorksCapture
         bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
         string State="name="+Feature.Name+"; type="+Feature.GetTypeName2()+"; error="+Error+"; warning="+Warning+": "+Context;
         Check(Error==0,"Boundary feature has a native error; "+State);
-        object Definition=null;
-        COMException DirectError=null;
-        try { Definition=Feature.GetDefinition(); }
-        catch(COMException ErrorReadingDefinition) { DirectError=ErrorReadingDefinition; }
-        var Data=Definition as IBoundaryBossFeatureData;
+        var Attempts=new List<string>();
+        var Data=ReadBoundaryDefinition(Feature,Attempts);
         if(Data!=null) return Data;
 
         int ID=Feature.GetID();
@@ -82,10 +93,8 @@ public sealed partial class SolidWorksCapture
             var Selected=Manager.GetSelectedObject6(1,-1) as IFeature;
             Check(Selected!=null && Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
                 "Reselected boundary feature identity differs; "+State);
-            Definition=Selected.GetDefinition();
-            Data=Definition as IBoundaryBossFeatureData;
-            if(Data==null) throw new InvalidOperationException("Boundary definition lacks IBoundaryBossFeatureData; runtime_type="
-                +(Definition==null?"null":Definition.GetType().FullName)+"; "+State,DirectError);
+            Data=ReadBoundaryDefinition(Selected,Attempts);
+            Check(Data!=null,"Boundary definition lacks IBoundaryBossFeatureData; attempts="+Json.Serialize(Attempts)+"; "+State);
             return Data;
         } finally { Manager.ResumeSelectionList2(false); }
     }
