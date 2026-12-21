@@ -937,9 +937,14 @@ public sealed partial class SolidWorksCapture
             var RightSegment=Expected as ISketchSegment;
             if(LeftSegment!=null && RightSegment!=null) {
                 if(!BoundarySegmentIDMatches(LeftSegment,RightSegment)) return false;
-                var LeftOwner=LeftSegment.GetSketch() as IFeature;
-                var RightOwner=ExpectedSketchOwner??RightSegment.GetSketch() as IFeature;
+                var LeftSketch=LeftSegment.GetSketch();
+                var RightSketch=RightSegment.GetSketch();
+                var LeftOwner=LeftSketch as IFeature;
+                var RightOwner=ExpectedSketchOwner??RightSketch as IFeature;
                 if(LeftOwner!=null && RightOwner!=null) return LeftOwner.GetID()==RightOwner.GetID();
+                if(LeftSketch!=null && RightSketch!=null && BoundaryObjectMatches(Document,LeftSketch,RightSketch)) return true;
+                if(LeftSketch!=null && RightOwner!=null && BoundaryObjectMatches(Document,LeftSketch,RightOwner)) return true;
+                if(RightSketch!=null && LeftOwner!=null && BoundaryObjectMatches(Document,RightSketch,LeftOwner)) return true;
                 string LeftQualified=BoundarySegmentSelectionName(Selection,LeftSegment,LeftOwner);
                 string RightQualified=BoundarySegmentSelectionName(Selection,RightSegment,RightOwner);
                 return !String.IsNullOrEmpty(LeftQualified) && String.Equals(LeftQualified,RightQualified,StringComparison.Ordinal);
@@ -966,15 +971,19 @@ public sealed partial class SolidWorksCapture
     {
         if(Segment==null) return null;
         try {
-            Profile=Profile??Segment.GetSketch() as IFeature;
-            if(Profile!=null) {
-                string Type;
-                string SketchName=Profile.GetNameForSelection(out Type);
-                string SegmentName=Segment.GetName();
-                if(!String.IsNullOrEmpty(SketchName) && !String.IsNullOrEmpty(SegmentName)) {
-                    if(SegmentName.IndexOf('@')<0) return SegmentName+"@"+SketchName;
-                    if(SegmentName.EndsWith("@"+SketchName,StringComparison.Ordinal)) return SegmentName;
-                }
+            var Sketch=Profile==null?Segment.GetSketch():null;
+            Profile=Profile??Sketch as IFeature;
+            string SketchName=null, Type;
+            if(Profile!=null) SketchName=Profile.GetNameForSelection(out Type);
+            else if(Sketch!=null) {
+                int Kind;
+                if(!Selection.GetSelectByIdSpecification(Sketch,out SketchName,out Type,out Kind)
+                    || Kind!=(int)swSelectType_e.swSelSKETCHES) SketchName=null;
+            }
+            string SegmentName=Segment.GetName();
+            if(!String.IsNullOrEmpty(SketchName) && !String.IsNullOrEmpty(SegmentName)) {
+                if(SegmentName.IndexOf('@')<0) return SegmentName+"@"+SketchName;
+                if(SegmentName.EndsWith("@"+SketchName,StringComparison.Ordinal)) return SegmentName;
             }
         } catch(COMException) { }
         try {
