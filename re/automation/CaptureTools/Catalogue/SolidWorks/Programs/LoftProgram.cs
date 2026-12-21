@@ -104,6 +104,23 @@ public sealed partial class SolidWorksCapture
 
         int ID=Feature.GetID();
         string FeatureType=Feature.GetTypeName2();
+        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
+        int SelectedCount=0;
+        try { SelectedCount=Manager.GetSelectedObjectCount2(-1); }
+        catch(COMException SelectionError) {
+            Attempts.Add("Existing selection count: "+SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
+        }
+        for(int Index=1;Index<=SelectedCount;Index++) {
+            try {
+                var Selected=SelectedBoundaryFeature(Manager,Index);
+                if(Selected==null || Selected.GetID()!=ID || Selected.GetTypeName2()!=FeatureType) continue;
+                Attempts.Add("Existing selection: matched native feature identity");
+                Data=ReadBoundaryDefinition(Selected,Attempts);
+                if(Data!=null) { Feature=Selected; return Data; }
+            } catch(COMException SelectionError) {
+                Attempts.Add("Existing selection: "+SelectionError.Message+" (HRESULT="+SelectionError.ErrorCode+")");
+            }
+        }
         try {
             foreach(var Candidate in BoundaryFeatureHandles(Document)) {
                 try {
@@ -126,8 +143,10 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add(Lookup.Key+": null or non-feature return");
                     continue;
                 }
-                Check(Resolved.GetID()==ID && Resolved.GetTypeName2()==FeatureType,
-                    "Boundary definition lookup returned a different feature; "+State);
+                if(Resolved.GetID()!=ID || Resolved.GetTypeName2()!=FeatureType) {
+                    Attempts.Add(Lookup.Key+": returned a different native feature identity");
+                    continue;
+                }
                 Attempts.Add(Lookup.Key+": matched native feature identity");
                 Data=ReadBoundaryDefinition(Resolved,Attempts);
                 if(Data!=null) { Feature=Resolved; return Data; }
@@ -135,7 +154,6 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add(Lookup.Key+": "+LookupError.Message+" (HRESULT="+LookupError.ErrorCode+")");
             }
         }
-        var Manager=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Original=Feature;
         foreach(var Select in new[]{
             new { Silent=false, Apply=(Func<bool>)(()=>Document.Extension.SelectByID2(Original.Name,"BODYFEATURE",0,0,0,false,0,null,0)) },
@@ -159,8 +177,10 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add("Boundary reselection returned no boundary feature or face owner");
                     continue;
                 }
-                Check(Selected.GetID()==ID && Selected.GetTypeName2()==FeatureType,
-                    "Reselected boundary feature identity differs; "+State);
+                if(Selected.GetID()!=ID || Selected.GetTypeName2()!=FeatureType) {
+                    Attempts.Add("Boundary reselection returned a different native feature identity");
+                    continue;
+                }
                 Data=ReadBoundaryDefinition(Selected,Attempts);
                 if(Data!=null) { Feature=Selected; return Data; }
             } catch(COMException SelectionError) {
@@ -286,8 +306,10 @@ public sealed partial class SolidWorksCapture
                 LookupAttempts.Add("Persistent boundary reference: unresolved or non-feature return");
                 continue;
             }
-            Check(Resolved.GetID()==ID && Resolved.GetTypeName2()==ExpectedType,
-                "Persistent boundary reference returned a different feature: "+State);
+            if(Resolved.GetID()!=ID || Resolved.GetTypeName2()!=ExpectedType) {
+                LookupAttempts.Add("Persistent boundary reference returned a different native feature identity");
+                continue;
+            }
             Feature=Resolved;
             break;
         }
@@ -298,8 +320,11 @@ public sealed partial class SolidWorksCapture
             try {
                 Feature=Lookup.Value() as IFeature;
                 if(Feature!=null) {
-                    Check(Feature.GetID()==ID && Feature.GetTypeName2()==ExpectedType,
-                        "Boundary lookup returned a different feature: "+State);
+                    if(Feature.GetID()!=ID || Feature.GetTypeName2()!=ExpectedType) {
+                        LookupAttempts.Add(Lookup.Key+": returned a different native feature identity");
+                        Feature=null;
+                        continue;
+                    }
                     break;
                 }
                 LookupAttempts.Add(Lookup.Key+": null or non-feature return");
