@@ -573,16 +573,8 @@ public sealed partial class SolidWorksCapture
         var Members=Sources.SelectMany(Source=>Source is System.Array?Array(Source):new[]{Source}).ToArray();
         string Context="direction="+Direction+" curves="+Count+" array_entries="+Sources.Length
             +" members="+Members.Length+" selection_groups="+Json.Serialize(Groups);
-        if(Groups.Length!=Count || Groups.Sum(Group=>Group.Length)!=Members.Length) {
-            var Tree=Features(Document);
-            var Profiles=ProfileIds.Select(Id=>Tree.Single(Profile=>Profile.GetID()==Id)).ToArray();
-            var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
-            var Partitions=new List<object[]>();
-            BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,new List<object>(),Partitions);
-            Check(Partitions.Count==1,"Boundary curve array has no unique ordered profile grouping: "+Context
-                +" candidate_groupings="+Partitions.Count);
-            return Partitions[0];
-        }
+        if(Groups.Length!=Count || Groups.Sum(Group=>Group.Length)!=Members.Length)
+            return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,Context);
         var Result=new object[Count];
         int Offset=0;
         for(int Curve=0;Curve<Count;Curve++) {
@@ -597,15 +589,28 @@ public sealed partial class SolidWorksCapture
                 var Resolved=BoundaryPersistentSource(Document,Actual[Index]);
                 Equalities[Index]=Selected.Select(Item=>BoundaryObjectMatches(Document,Resolved,BoundaryPersistentSource(Document,Item))).ToArray();
             }
-            Check(Equalities.All(Row=>Row.Count(Value=>Value)==1)
-                && Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1),
-                "Boundary curve array members differ from native selection group: curve="+Curve+" "+Context);
+            if(!Equalities.All(Row=>Row.Count(Value=>Value)==1)
+                || !Enumerable.Range(0,Selected.Length).All(Index=>Equalities.Count(Row=>Row[Index])==1))
+                return BoundaryPartitionSources(Document,Members,Count,ProfileIds,Direction,
+                    "selection member identity unresolved at curve="+Curve+" "+Context);
             Result[Curve]=Actual.Length==1?Actual[0]:Actual;
             Offset+=Actual.Length;
         }
         return Result;
     }
-    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,List<object> Current,List<object[]> Results)
+    object[] BoundaryPartitionSources(IModelDoc2 Document,object[] Members,int Count,int[] ProfileIds,int Direction,string Context)
+    {
+        var Tree=Features(Document);
+        var Profiles=ProfileIds.Select(Id=>Tree.Single(Profile=>Profile.GetID()==Id)).ToArray();
+        var Sketches=Profiles.Select(Profile=>NativeCast<ISketch>(Profile.GetSpecificFeature2())).ToArray();
+        var Selections=BoundaryDirectionSelections(Document,Direction,Count,Profiles,Sketches);
+        var Partitions=new List<object[]>();
+        BoundaryProfilePartitions(Document,Members,0,Count,Profiles,Sketches,Selections,new List<object>(),Partitions);
+        Check(Partitions.Count==1,"Boundary curve array has no unique ordered profile grouping: "+Context
+            +" candidate_groupings="+Partitions.Count);
+        return Partitions[0];
+    }
+    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,bool[][] Selections,List<object> Current,List<object[]> Results)
     {
         if(Remaining==0) {
             if(Offset==Members.Length) Results.Add(Current.ToArray());
@@ -617,8 +622,10 @@ public sealed partial class SolidWorksCapture
             object Resolved;
             var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved);
             if(Matches.Count(Value=>Value)!=1) continue;
+            if(Current.Count<Selections.Length && Selections[Current.Count].Any(Value=>Value)
+                && !Matches.SequenceEqual(Selections[Current.Count])) continue;
             Current.Add(Source);
-            BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Current,Results);
+            BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,Results);
             Current.RemoveAt(Current.Count-1);
         }
     }
@@ -626,16 +633,15 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Groups=BoundaryDirectionSlots(Selection,Direction,Count);
-        return Groups.Select(Group=> {
-            if(Group.Length>1) {
-                var Members=Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray();
-                return Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
-            }
-            int Slot=Group[0];
-            var Selected=Selection.GetSelectedObject6(Slot,-1);
-            var Matches=Profiles.Select((Profile,Target)=>BoundaryProfileMatches(Document,Selected,Profile,Sketches[Target])).ToArray();
-            if(Matches.Any(Value=>Value)) return Matches;
-            return BoundarySelectionSpecification(Selection,Slot,Profiles);
+        var Sources=Groups.Select(Group=>new {
+            Source=Group.Length==1?Selection.GetSelectedObject6(Group[0],-1)
+                :Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray(),
+            Specification=Group.Length==1?BoundarySelectionSpecification(Selection,Group[0],Profiles):new bool[Profiles.Length]
+        }).ToArray();
+        return Sources.Select(Item=> {
+            object Resolved;
+            var Matches=BoundarySourceMatches(Document,Item.Source,Profiles,Sketches,out Resolved);
+            return Matches.Any(Value=>Value)?Matches:Item.Specification;
         }).ToArray();
     }
     static bool BoundaryOpaqueSource(object Source)
