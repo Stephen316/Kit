@@ -319,8 +319,12 @@ public sealed partial class SolidWorksCapture
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             string LeftName,LeftType,RightName,RightType;
             int LeftKind,RightKind;
-            if(!Selection.GetSelectByIdSpecification(Source,out LeftName,out LeftType,out LeftKind)
-                || !Selection.GetSelectByIdSpecification(Expected,out RightName,out RightType,out RightKind)) return false;
+            if(!Selection.GetSelectByIdSpecification(Source,out LeftName,out LeftType,out LeftKind)) return false;
+            var ExpectedFeature=Expected as IFeature;
+            if(ExpectedFeature!=null && BoundarySketchSpecificationMatches(Document,LeftName,LeftType,LeftKind,ExpectedFeature)) return true;
+            if(!Selection.GetSelectByIdSpecification(Expected,out RightName,out RightType,out RightKind)) return false;
+            var SourceFeature=Source as IFeature;
+            if(SourceFeature!=null && BoundarySketchSpecificationMatches(Document,RightName,RightType,RightKind,SourceFeature)) return true;
             if(LeftKind!=RightKind || LeftType!=RightType || String.IsNullOrEmpty(LeftName) || LeftName!=RightName) return false;
             return LeftKind==(int)swSelectType_e.swSelSKETCHES;
         } catch(COMException) { return false; }
@@ -372,22 +376,30 @@ public sealed partial class SolidWorksCapture
         if(Source==null) return false;
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-            string ExpectedType,Name,Type;
-            int SelectionType;
-            string ExpectedName=Profile.GetNameForSelection(out ExpectedType);
-            if(String.IsNullOrEmpty(ExpectedName) || String.IsNullOrEmpty(ExpectedType)) return false;
+            string Name=null,Type=null;
+            int SelectionType=0;
             try {
                 if(Selection.GetSelectByIdSpecification(Source,out Name,out Type,out SelectionType)
-                    && SelectionType==(int)swSelectType_e.swSelSKETCHES && !String.IsNullOrEmpty(Name))
-                    return Name==ExpectedName && Type==ExpectedType;
+                    && BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile)) return true;
             } catch(COMException) { }
             return BoundaryReadSourceSelection(Selection,Source,Current=> {
                 if(Current.GetSelectedObjectCount2(-1)!=1) return false;
-                string SelectedName,SelectedType; int SelectedSelectionType;
                 double X,Y,Z;
-                return Current.GetSelectionSpecification(1,out SelectedName,out SelectedType,out SelectedSelectionType,out X,out Y,out Z)
-                    && SelectedSelectionType==(int)swSelectType_e.swSelSKETCHES && SelectedName==ExpectedName && SelectedType==ExpectedType;
-            });
+                return Current.GetSelectionSpecification(1,out Name,out Type,out SelectionType,out X,out Y,out Z);
+            },()=>BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile));
+        } catch(COMException) { return false; }
+    }
+    bool BoundarySketchSpecificationMatches(IModelDoc2 Document,string Name,string Type,int SelectionType,IFeature Profile)
+    {
+        if(SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name) || String.IsNullOrEmpty(Type)) return false;
+        try {
+            string ExpectedType;
+            string ExpectedName=Profile.GetNameForSelection(out ExpectedType);
+            if(Name==ExpectedName && Type==ExpectedType) return true;
+        } catch(COMException) { }
+        try {
+            var Named=NativeCast<IPartDoc>(Document).FeatureByName(Name) as IFeature;
+            return Named!=null && Named.GetID()==Profile.GetID() && Named.GetTypeName2()==Profile.GetTypeName2();
         } catch(COMException) { return false; }
     }
     bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
@@ -436,7 +448,7 @@ public sealed partial class SolidWorksCapture
             int Count=Current.GetSelectedObjectCount2(-1);
             Matches=new bool[Profiles.Length];
             if(Count==1) {
-                Matches=BoundarySelectionSpecification(Current,1,Profiles);
+                Matches=BoundarySelectionSpecification(Document,Current,1,Profiles);
                 if(Matches.Any(Value=>Value)) return true;
             }
             Members=Enumerable.Range(1,Count)
@@ -456,17 +468,14 @@ public sealed partial class SolidWorksCapture
         }
         return new bool[Profiles.Length];
     }
-    bool[] BoundarySelectionSpecification(ISelectionMgr Selection,int Slot,IFeature[] Profiles)
+    bool[] BoundarySelectionSpecification(IModelDoc2 Document,ISelectionMgr Selection,int Slot,IFeature[] Profiles)
     {
         string Name,Type; int SelectionType; double X,Y,Z;
         try {
             if(!Selection.GetSelectionSpecification(Slot,out Name,out Type,out SelectionType,out X,out Y,out Z)
                 || SelectionType!=(int)swSelectType_e.swSelSKETCHES || String.IsNullOrEmpty(Name)) return new bool[Profiles.Length];
         } catch(COMException) { return new bool[Profiles.Length]; }
-        return Profiles.Select(Profile=> {
-            string ExpectedType;
-            return Profile.GetNameForSelection(out ExpectedType)==Name && ExpectedType==Type;
-        }).ToArray();
+        return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Name,Type,SelectionType,Profile)).ToArray();
     }
     bool BoundarySegmentIDMatches(ISketchSegment Source,ISketchSegment Expected)
     {
@@ -654,7 +663,7 @@ public sealed partial class SolidWorksCapture
         var Sources=Groups.Select(Group=>new {
             Source=Group.Length==1?Selection.GetSelectedObject6(Group[0],-1)
                 :Group.Select(Index=>Selection.GetSelectedObject6(Index,-1)).ToArray(),
-            Specification=Group.Length==1?BoundarySelectionSpecification(Selection,Group[0],Profiles):new bool[Profiles.Length]
+            Specification=Group.Length==1?BoundarySelectionSpecification(Document,Selection,Group[0],Profiles):new bool[Profiles.Length]
         }).ToArray();
         return Sources.Select(Item=> {
             object Resolved;
