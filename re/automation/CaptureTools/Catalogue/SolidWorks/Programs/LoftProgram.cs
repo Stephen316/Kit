@@ -16,6 +16,8 @@ using SolidWorks.Interop.swconst;
 public sealed partial class SolidWorksCapture
 {
     const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
+    const short NetBlendInactiveThinType=-1;
+    const double NetBlendInactiveLength=-1;
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
     {
         object Value; return Program.TryGetValue("operation",out Value) && (TextValue(MapValue(Value),"kind")=="loft_pair" || TextValue(MapValue(Value),"kind")=="boundary_pair");
@@ -146,9 +148,9 @@ public sealed partial class SolidWorksCapture
         var Before=new HashSet<int>(Array(Manager.GetFeatures(false)).Cast<IFeature>().Select(Item=>Item.GetID()));
         var Returned=Solid
             ?Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,1,true,true,false,true,false,
-                0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false,false)
+                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false,false)
             :Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,1,false,false,false,true,false,
-                0,0,false,(short)swThinWallType_e.swThinWallOneDirection,false,false,0,false,0,false);
+                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,false);
         int? ReturnedID=Returned==null?(int?)null:Returned.GetID();
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var SelectedBoundaries=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
@@ -301,16 +303,20 @@ public sealed partial class SolidWorksCapture
             });
         } catch(COMException) { return false; }
     }
-    bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read)
+    bool BoundaryReadSourceSelection(ISelectionMgr Selection,object Source,Func<ISelectionMgr,bool> Read,Func<bool> Verify=null)
     {
         foreach(bool DefaultData in new[]{true,false}) {
+            bool ReadOk=false;
             Selection.SuspendSelectionList();
             try {
                 object SelectData=DefaultData?null:Selection.CreateSelectData();
-                if(Selection.AddSelectionListObject(Source,SelectData) && Selection.GetSelectedObjectCount2(-1)>0
-                    && Read(Selection)) return true;
+                ReadOk=Selection.AddSelectionListObject(Source,SelectData) && Selection.GetSelectedObjectCount2(-1)>0
+                    && Read(Selection);
             } catch(COMException) { }
             finally { Selection.ResumeSelectionList2(false); }
+            try {
+                if(ReadOk && (Verify==null || Verify())) return true;
+            } catch(COMException) { }
         }
         return false;
     }
@@ -328,15 +334,19 @@ public sealed partial class SolidWorksCapture
     {
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Matches=new bool[Profiles.Length];
+        object[] Members=null;
         bool Read=BoundaryReadSourceSelection(Selection,Source,Current=> {
             int Count=Current.GetSelectedObjectCount2(-1);
+            Matches=new bool[Profiles.Length];
             if(Count==1) {
                 Matches=BoundarySelectionSpecification(Current,1,Profiles);
                 if(Matches.Any(Value=>Value)) return true;
             }
-            var Members=Enumerable.Range(1,Count)
+            Members=Enumerable.Range(1,Count)
                 .Select(Index=>Current.GetSelectedObject6(Index,-1)).ToArray();
-            if(Members.Any(Member=>Member==null)) return false;
+            return Members.All(Member=>Member!=null);
+        },()=> {
+            if(Matches.Any(Value=>Value)) return true;
             Matches=Profiles.Select((Profile,Target)=>BoundaryGroupMatches(Document,Members,Profile,Sketches[Target])).ToArray();
             return Matches.Any(Value=>Value);
         });
@@ -516,12 +526,11 @@ public sealed partial class SolidWorksCapture
         const int FirstMark=8193, SecondMark=16385;
         const short Direction1=0, Direction2=1;
         const short NoTangency=(short)swTangencyType_e.swTangencyNone;
-        const short ThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
-        const double TessellationFactor=1, InactiveLength=0;
+        const double TessellationFactor=1;
         const bool ForceNonRational=false;
         short Type=(short)(Cut?3:0);
         string Call=ProgramCall("IFeatureManager.InsertNetBlend2",Cut?"cut; global influence":"base; global influence",
-            Type,2,0,false,TessellationFactor,true,true,false,true,false,InactiveLength,InactiveLength,false,ThinWallType,false,false,InactiveLength,false,InactiveLength,ForceNonRational,false,
+            Type,2,0,false,TessellationFactor,true,true,false,true,false,NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendInactiveThinType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,ForceNonRational,false,
             First.Name,FirstMark,Second.Name,SecondMark,
             new[]{Direction1,NoTangency,NetBlendGlobalInfluence},new[]{Direction2,NetBlendGlobalInfluence});
         SelectNetBlendProfiles(Document,new[]{new[]{First,Second},new IFeature[0]},false);
